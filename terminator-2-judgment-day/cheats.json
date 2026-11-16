@@ -4,7 +4,7 @@
   "roms": [
     "dbf35d2f94d0f5f6b39621e8a29e864eeaede173"
   ],
-  "source": "terminator-2-judgment-day/STATUS.md §17-§24, fceux/GAME-GENIE.md",
+  "source": "terminator-2-judgment-day/STATUS.md §17-§32, fceux/GAME-GENIE.md",
   "cheats": [
     {
       "id": "gun",
@@ -333,6 +333,26 @@
       ]
     },
     {
+      "id": "unlock",
+      "name": "Level 1’s screen never locks",
+      "note": "the truck stop and the bar are open to their ends from the start: walk straight to the bar (§31)",
+      "genie": [
+        "OSOXPKEY",
+        "ENUZLGAI",
+        "AEUXGGAE",
+        "OZOPZPSX",
+        "AAOPLPOI"
+      ]
+    },
+    {
+      "id": "bar-boss",
+      "name": "The bar starts at its boss",
+      "note": "its two waves of bikers before him skipped (§31)",
+      "genie": [
+        "AAXZIGTE"
+      ]
+    },
+    {
       "id": "noclip",
       "name": "The bike rides through everything",
       "note": "cars, the crate, the oil, the gates and the T-1000’s truck pass through (§30)",
@@ -350,6 +370,17 @@
       "note": "it rides without a new key card each time (§30)",
       "genie": [
         "EUOXOAEI"
+      ]
+    },
+    {
+      "id": "t1000",
+      "name": "The T-1000 dies of the first blow",
+      "note": "in the hospital a shot or a punch and he is gone for good; in the game he splashes and comes back (§32)",
+      "genie": [
+        "AUSXGXKU",
+        "EUSXIZNA",
+        "LOSXTZIA",
+        "AENXTZIA"
       ]
     },
     {

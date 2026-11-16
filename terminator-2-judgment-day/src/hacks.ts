@@ -122,7 +122,8 @@ const HACKS: Hack[] = [
     name: 'Shoot in the jump',
     gives: 'B fires in the air too, and the jump goes on along its arc.',
     game: 'B does nothing in the air.',
-    clip: { cheats: ['gun', 'ammo', 'pose-big', 'jump-shot'], from: 1700, pads: [[8, A], [2, A | B], [2, A], [8, 0], [2, B], [60, 0]], show: [1700, 1760], poster: 1712, band: [72, 144] },
+    // From 2100 the camera stays: a jump in place, B 8 frames up, and a biker falls to the shot (2132).
+    clip: { cheats: ['gun', 'ammo', 'pose-big', 'level-1', 'jump-shot'], from: 2100, pads: [[2, R], [2, A], [6, A], [1, A | B], [11, A], [60, 0]], show: [2101, 2150], poster: 2112, band: [48, 112] },
     fceuxOnly: 'Besides its three Genie codes it keeps a small routine in the console’s RAM, in cells the game never uses: the Lua script does it; by hand, add the 23 address:value cheats too (Tools › Cheats). A Game Genie alone cannot do it.',
   },
   {
@@ -182,6 +183,22 @@ const HACKS: Hack[] = [
     clip: { cheats: ['punch'], from: 1640, pads: [[2, R], ...taps(100)], show: [1640, 1730], poster: 1662, band: [88, 128], compare: true },
   },
   {
+    id: 'unlock',
+    of: ['unlock'],
+    name: 'Level 1’s screen never locks',
+    gives: 'The truck stop and the bar are open to their ends from the start: walk straight on to the bar’s door (at the very end: jump onto the step at the back, then up).',
+    game: 'The screen stops at each wave of bikers until all of it is beaten — six waves at the truck stop, three in the bar.',
+    clip: { cheats: ['unlock'], from: 1200, pads: [[300, -1], [700, R]], show: [1836, 1956], poster: 1900, band: [104, 112], compare: true, caption: 'above: the game — the screen stops, then its red TARGET PROGRAM screens · below: with it' },
+  },
+  {
+    id: 'bar-boss',
+    of: ['bar-boss'],
+    name: 'The bar starts at its boss',
+    gives: 'Into the bar and walk on: its boss comes out at once, and his fall ends the level.',
+    game: 'Two waves of bikers first, each holding the screen until it is beaten.',
+    clip: { cheats: ['bar-boss'], from: 6700, pads: [[90, -1], [700, R]], show: [7200, 7330], poster: 7300, band: [64, 160], compare: true },
+  },
+  {
     id: 'noclip',
     of: ['noclip'],
     name: 'The bike rides through everything',
@@ -196,6 +213,14 @@ const HACKS: Hack[] = [
     gives: 'Up at an elevator door and it rides, card or no card.',
     game: 'Every ride takes a key card found on that floor; without a new one the door stays shut.',
     clip: { cheats: ['elevator'], from: 13575, pads: [[10, 0], [6, 16], [24, 0], [6, 16], [80, 0]], show: [13580, 13690], poster: 13640, band: [96, 120], compare: true },
+  },
+  {
+    id: 't1000',
+    of: ['t1000'],
+    name: 'The T-1000 dies of the first blow',
+    gives: 'In the hospital one shot or one punch and the T-1000 is gone for good.',
+    game: 'Shots only knock him back; after enough he splashes apart and pulls himself together again. (His fights in the steel mill are the game’s own wrestling: no code changes them.)',
+    clip: { cheats: ['t1000'], from: 16810, pads: [[2, R], ...taps(100)], show: [16826, 16905], poster: 16846, band: [16, 80], compare: true },
   },
   {
     id: 'deposit-all',
@@ -229,7 +254,8 @@ const GROUP_OF: Record<string, string> = {
   immortal: 'The T-800', lives: 'The T-800', walk: 'The T-800', 'jump-high': 'The T-800', 'jump-far': 'The T-800',
   'level-1': 'Level 1 — the truck stop and the bar', boss: 'Level 1 — the truck stop and the bar',
   biker: 'Level 1 — the truck stop and the bar', punch: 'Level 1 — the truck stop and the bar',
-  noclip: 'Level 2 — the flood channel', elevator: 'Level 3 — the hospital',
+  unlock: 'Level 1 — the truck stop and the bar', 'bar-boss': 'Level 1 — the truck stop and the bar',
+  noclip: 'Level 2 — the flood channel', elevator: 'Level 3 — the hospital', t1000: 'Level 3 — the hospital',
   'deposit-all': 'Level 4 — Cyberdyne', 'carry-all': 'Level 4 — Cyberdyne', timer: 'Level 4 — Cyberdyne',
 };
 

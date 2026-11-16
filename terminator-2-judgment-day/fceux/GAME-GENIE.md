@@ -92,6 +92,13 @@ Cheats (address:value): 07E0:AD 07E1:17 07E2:07 07E3:10 07E4:0A 07E5:4E 07E6:17 
 | IESPKGZA IEVPEGZA IAVOVAZA | jumps much farther, ×2.5 |
 | AAUOULZA AAELLPZA | one punch knocks level 1's bikers and thugs out (without the gun codes: with them B fires) |
 
+## Level 1: the truck stop and the bar
+
+| code | what it does |
+|---|---|
+| OSOXPKEY ENUZLGAI AEUXGGAE OZOPZPSX AAOPLPOI | the screen never locks: the truck stop and the bar are open to their ends from the start, no waves of bikers to beat first and no red TARGET PROGRAM screens for the ones walked past — walk right to the bar's door (at the very end: jump onto the step at the back, then up) |
+| AAXZIGTE | the bar starts at its boss: the two waves of bikers before him are skipped |
+
 ## Level 2: the flood channel
 
 | code | what it does |
@@ -103,6 +110,7 @@ Cheats (address:value): 07E0:AD 07E1:17 07E2:07 07E3:10 07E4:0A 07E5:4E 07E6:17 
 | code | what it does |
 |---|---|
 | EUOXOAEI | the elevator needs no card: it rides without a new key card each time |
+| AUSXGXKU EUSXIZNA LOSXTZIA AENXTZIA | the T-1000 dies of the first blow: a shot or a punch and he is gone for good (in the game he splashes apart and comes back); his fights in the steel mill are the game's own wrestling and take no shot |
 
 ## Level 4: Cyberdyne
 
@@ -121,8 +129,9 @@ EXNONIKZ · TAEPEVXT · EZXPXTKZ · TAXPUVXT · EZUOUTKZ · TAUOKVXT
 ## Notes
 
 - With the gun codes B never punches, on any level.
-- Clear the first bikers fast and the game shows its red "TARGET PROGRAM — FIND LEADER — USE ARROWS"
-  screens for a while: that is the game's own, not a hang.
+- Clear the first bikers fast, or walk past a wave, and the game shows its red "TARGET PROGRAM — FIND
+  LEADER — USE ARROWS" screens for a while: that is the game's own, not a hang (the level-1 unlock's
+  last two codes leave them out).
 - The shots of level 1 are dark grey on the night: that level's sprite colours.
 - From the hospital on, the game's enemies take shots in their own way; the codes do not change
   that.

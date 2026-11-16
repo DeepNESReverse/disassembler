@@ -86,6 +86,21 @@ export const SETS: Record<string, Code[]> = {
   // The rounds kept (STATUS §27): `DEC $EB / BNE $9E19` at `$9E11` (a round spent; at none the gun is
   // dropped, `$E9` = 0) -> `JMP $9E19`. With `ammo` (an empty gun still fires) the rounds never run out.
   ammoKeep: [P(0x9e11, 0x4c, 0xc6), P(0x9e12, 0x19, 0xeb), P(0x9e13, 0x9e, 0xd0)],
+  // STATUS §31. Level 1's screen never locks: the camera's stop (`$03D0/1`) is a wave's, from
+  // `$A4AD,X`/`$A4B6,X` by the wave `$F8` (`LDX $F8` at `$A498`, bank 3) -> `LDX $D1`, the area (6 the
+  // truck stop, 8 the bar), and the table's 6th and 8th the last waves' stops: 6th `$0050` -> `$08F0`.
+  // And the arrow ($23, `$90AA` in bank 0) shows no red TARGET PROGRAM screens (~850 frames, the
+  // objects stopped) for a wave walked past: `LDA $D1 / CMP #$06 / BNE` at `$9112` -> `LDA #$00`.
+  unlock: [P(0xa499, 0xd1, 0xf8), P(0xa4b3, 0xf0, 0x50), P(0xa4bc, 0x08, 0x00), P(0x9112, 0xa9, 0xa5), P(0x9113, 0x00, 0xd1)],
+  // The bar starts at its last wave, the boss's: `LDA #$06 / STA $F8` at `$A424` (the bar's first
+  // wave, bank 3) -> #$08.
+  barBoss: [P(0xa425, 0x08, 0x06)],
+  // STATUS §32. The T-1000 ($02, `$9CDB` in bank 0) dies of the first blow: a shot adds 7 to his
+  // harm `$0588` (a punch $11) and knocks him back (state $0A, `$A2B1`, bank 1); its end asks
+  // `LDY $0587,X / CMP $A4B1,Y / BCS $A2F2` (the harm against his encounter's $7F or $1F) ->
+  // `SEC / BCS $A2F2`, and there `$A4A9,Y` < $1E (all but one encounter: he splashes and comes back,
+  // state 9) `BCC $A304` -> the next line, state $1F: he is gone (kind 0) and the level's music back.
+  t1000: [P(0xa2dc, 0x38, 0xbc), P(0xa2dd, 0xb0, 0x87), P(0xa2de, 0x13, 0x05), P(0xa2fe, 0x00, 0x05)],
   // The jump's shot (STATUS §26, §27): the jump's animation step `LDA $F6` at `$9CE4` -> `JMP $07E0`,
   // a routine held in the console's RAM there, which the game never touches (src/cheats.ts
   // JUMP_SHOT; no use without it).

@@ -692,3 +692,61 @@ The user asked for a no-clip for level 2, for the elevator's key cards (level 3)
   `DEC $0742` → `LDA $0742` (SZVXVUVK: 78 kept from 29 960 to 30 600).
 - The hacks page groups them (hacks.json `group`, src/hacks.ts GROUPS): the T-800's own, then level 1
   to 4, with "all" and a switch a group at the top (HacksBoard).
+
+## 31. Level 1 unlocked: the truck stop and the bar open to their ends
+
+The user asked for level 1 and its bar without the locked screen, to run straight to the end
+(`src/experiments/unlock-try.ts`).
+
+- **The lock.** The camera's stop, `$03D0/1`, is a wave's: `$A498` (bank 3) does `LDX $F8 / LDA
+  $A4AD,X / STA $03D0 / LDA $A4B6,X / STA $03D1 / LDA $F451,X / STA $0744` — `$F8` the wave, `$0744`
+  its bikers still to come. The stops: the truck stop's waves 0-5 at 448, 1 072, 1 520, 1 856, 2 192,
+  2 288; the bar's 6-8 at 80, 288, 496. A wave beaten (`$0744` = 0) is the next (`INC $F8 / JSR
+  $A498` at `$AA28`), but not after 5 or 8, the last; the bar starts at 6 (`LDA #$06 / STA $F8` at
+  `$A424`). `$A498` is called only in the truck stop (area `$D1` 6) and the bar (8).
+- **Unlocked.** `LDX $F8` → `LDX $D1` (OSOXPKEY): the area picks the stop, and the table's 6th and
+  8th are made the two last stops — the 8th is the bar's already; the 6th `$0050` → `$08F0`
+  (ENUZLGAI AEUXGGAE). Every wave then has `$F451[6]` or `[8]` bikers (4, 3).
+- **The bar's door** (`$A98B`, every frame of the truck stop): the T-800 standing (`$E8` = 0) at x
+  `$09C0`-`$09CF` and y below `$C9` — on the step at the back, which the TAS jumps onto at 2 422 —
+  is taken into the bar (`$06F8` = 5); no wave is asked. The bar's end is its boss (`$24`): its death
+  (`$E312`, the fixed bank) is the level's end (`$06F8` = 1) and the shotgun (`$E9` = 2); no wave is
+  asked there either.
+- **The red screens.** Walking on past a wave, the arrow over the T-800 (`$23`, `$90AA`, bank 0)
+  starts the game's red "TARGET PROGRAM / FIND LEADER" screens (`JSR $D042` #$01, `$A1` = $0C, ~850
+  frames, every object stopped) when the area is the truck stop and none of the wave is beaten yet
+  (`$0744` = `$F451,Y`) or its own count `$05A7` is under $14. Held right from 1 500, the unlocked
+  T-800 stood in them from 1 932 to 2 855. `LDA $D1` at `$9112` → `LDA #$00` (OZOPZPSX AAOPLPOI):
+  never the truck stop for it, no screens (both compares bank 0's alone, at `$8000`).
+- **The bar at its boss.** `LDA #$06` at `$A424` → #$08 (AAXZIGTE): the bar starts at its last wave,
+  the boss's.
+- Tried from the run's frame 1 200 (the level's start) with right held, immortal, A on the step,
+  up at the door: with the five codes the bar from 3 267 (the TAS: 6 777; without the red screens'
+  two, 4 267); with the bar's code the boss out at ~3 780 as the T-800 walks to the bar's end
+  (x 740); with the gun, level 1's and the boss's codes and B tapped at him, level 2 from 4 202 (the
+  TAS: 9 019). The camera codes' compares are bank 3's own at `$A000` (`$A4BC`'s 00 is in bank 11
+  too, never there).
+
+## 32. The T-1000 dies of the first blow
+
+The user asked for the T-1000 killed at the first try (`src/experiments/t1000-try.ts`).
+
+- **He is `$02`** (handler `$9CDB` in bank 0, its states' routines `$A1AA` and flags `$A236` by the
+  state `$05A8`). In the hospital (encounter `$0587` = 3) he walks at the T-800 (state 2) and hits
+  him (8); a shot (`$04E8` low bits, `$9D83`) adds 7 to his harm `$0588`, a punch (`$B8CE`, `$9D73`)
+  $11, and either knocks him back (state $0A, `$A2B1`, bank 1).
+- **Knocked back, then:** his harm against the encounter's `$A4B1,Y` (7F for all but the 2nd's 1F):
+  below and under 8, he walks again (2); below, 8 or more, he reels (`$0B`, the harm going down);
+  at or over it, `$A4A9,Y` (4 1 7 7 4 4 1B 1E) below $1E — he splashes apart (state 9: harm 7F and up
+  again from state 7), else he is gone (state `$1F`, `$A309`: kind 0, the level's music back by
+  `$FC1D`). Only the 8th encounter's is $1E (the T-1000 the run meets in area 2, the hospital's
+  elevator, at 15 476 and 16 191).
+- **The code:** `LDY $0587,X` at `$A2DC` → `SEC / BCS $A2F2` (AUSXGXKU EUSXIZNA LOSXTZIA) and `BCC
+  $A304` at `$A2FD` → the next line (AENXTZIA): the first knock-back ends in `$1F`. Shot from 16 810
+  (the hospital's T-1000 at 16 800) with the gun codes and B tapped, turned right: knocked at
+  16 843, `$1F` at 16 851, gone at 16 895 and not back in 1 500 frames. All four compares are bank 1's
+  own at `$A000` (`$A2DE`'s 05 is in bank 14 too, never there).
+- **The steel mill's T-1000** (encounters 0 and 4, area 0) is the game's wrestling: states 4, $0C, 3,
+  $22, $21 have flags 7 or B — bit 0 no shot, bit 1 no fist — so the code does not touch them. With
+  the code and the TAS's own pads, the hospital (14 000-18 500) and the mill (35 000-41 500) run as
+  without it, every T-1000 state change on the same frame.
