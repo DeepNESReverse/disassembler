@@ -45,7 +45,7 @@ export const NAMES: Record<number, [string, string, string?]> = {
   0x07: ['guard', 'enemy', 'the hospital’s and Cyberdyne’s'],
   0x08: ['biker, thrown', 'enemy', 'put by the truck stop’s own code'],
   0x09: ['overpass', 'other', 'dark sprites over the bike where the channel runs under a road'],
-  0x0a: ['biker on a motorbike', 'enemy'],
+  0x0a: ['biker on a motorbike', 'enemy', 'cannot be killed: he runs the T-800 down, rides off and waits again — jump him (STATUS §23)'],
   0x0b: ['biker', 'enemy'],
   0x0c: ['fire burst', 'hazard'],
   0x0d: ['biker', 'enemy'],

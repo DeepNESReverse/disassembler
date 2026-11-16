@@ -502,3 +502,20 @@ kind, its group, how many the spawn lists place, on which levels. Seen at `http:
   checked by ear or by the user yet: `$05` (the elevator car's roof), `$08` (a thrown biker), `$09`
   (the overpass's dark), `$13` (a black square over a hook's chain), `$1A` (a tick), `$27` (a dirt bike
   at the channel's end).
+
+## 23. The biker on a motorbike (`$0A`) cannot be killed
+
+The user asked whether the truck stop's biker on a motorbike can be killed. No:
+
+- Its handler (`$B96E`, bank 1 at `$A000`; the handlers' table is `$DBEB`/`$DC25` by `$0547`, read at
+  `$DBCE`) never asks `$B8CE`, never reads a shot's mark (bit 0 of `$04E8`) or a fist's (bit 6), and
+  never touches its health `$04E7` (1 throughout). It waits off the screen at x 434 (`$05A7` ≥ 0),
+  then rides left; when it touches the T-800 (bit 7 of `$04E8`, within 16 px across by `$DE66` and 8
+  down, `$E8` ≠ 2) it hurts him (`JSR $EADF` with 8), takes state `$FF` (`DEC $05A8`), rides off the
+  left edge and waits again at 434.
+- In the run (`src/experiments/kind-fate.ts 0a`): seven rides, health 1, state 0, no hit flag ever —
+  the TAS jumps them all.
+- Tried (`src/experiments/biker-shot.ts`): from frame 2 478, the T-800 standing, punching (PUNCH=1) —
+  a fist's flag on frame 2 531, nothing happens to the biker; it runs him down (state `$7F`) and rides
+  on to x 79, then waits again. Shooting with the play page's codes — a shot's mark on it for 126
+  frames (its handler never takes it off), health 1, state 0 throughout.
