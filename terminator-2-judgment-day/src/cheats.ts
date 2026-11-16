@@ -43,6 +43,44 @@ const JUMP_SHOT = [
 const WALK_AT = 0x07c6;
 const WALK_FAST = [0xa9, 0x05, 0x4c, 0xab, 0x9a];
 
+/**
+ * B kills every enemy at once (STATUS §34): `$99FF`'s `JMP $9DBA` (B pressed) comes here. Over the
+ * object slots ($1E down to 2), a guard, a biker (on foot, in a vest, on a motorbike), a SWAT officer
+ * or an orderly (KILL_KINDS) is made a dying one as the game makes its bikers die (`$B92F`: its
+ * picture kept, kind `$08`, which blinks it out — in 24 frames, half the game's for its fallen, as these still stand) and a biker on foot or in a vest counts
+ * off the wave (`DEC $0744`, as their own fall does); then the attack. The T-1000 and the bosses are
+ * left to their own ends. The routine lies in the stack page's bottom ($0193-$01C7), which no frame
+ * of the run touches (the stack reaches $01D0 at most), its kinds at $07AD.
+ */
+const KILL_AT = 0x0193;
+const KINDS_AT = 0x07ad;
+const KILL_KINDS = [0x07, 0x0a, 0x1d, 0x22, 0x0b, 0x0d]; // the last two count off the wave
+const KILL_ALL = [
+  0xa2, 0x1e, //       LDX #$1E
+  0xbd, 0x47, 0x05, // LDA $0547,X      (+2)
+  0xa0, 0x05, //       LDY #$05
+  0xd9, KINDS_AT & 0xff, KINDS_AT >> 8, // CMP KINDS,Y (+7)
+  0xf0, 0x05, //       BEQ +5           (to +17)
+  0x88, //             DEY
+  0x10, 0xf8, //       BPL -8           (to +7)
+  0x30, 0x1d, //       BMI +29          (to +46, the next slot)
+  0xc0, 0x04, //       CPY #$04         (+17)
+  0x90, 0x03, //       BCC +3
+  0xce, 0x44, 0x07, // DEC $0744
+  0xbd, 0xa7, 0x04, // LDA $04A7,X      (+24: its picture kept)
+  0x9d, 0x67, 0x05, // STA $0567,X
+  0xbd, 0xa8, 0x04, // LDA $04A8,X
+  0x9d, 0x68, 0x05, // STA $0568,X
+  0xa9, 0x18, //       LDA #$18
+  0x9d, 0xa7, 0x05, // STA $05A7,X      (24 frames: the game's fallen 48, lying)
+  0xa9, 0x08, //       LDA #$08
+  0x9d, 0x47, 0x05, // STA $0547,X      (kind $08)
+  0xca, 0xca, //       DEX / DEX        (+46)
+  0xd0, 0xd0, //       BNE -48          (to +2)
+  0x4c, 0xba, 0x9d, // JMP $9DBA        (the attack)
+];
+const hex4 = (a: number) => `$${a.toString(16).toUpperCase().padStart(4, '0')}`;
+
 const genie = (...sets: string[]) => sets.flatMap((s) => SETS[s]).map(encode);
 const cheats = [
   { id: 'gun', name: 'A gun from the start', note: 'B always fires, never punches, on every level (§17); on level 1 he has no rounds, so it needs them', needs: ['ammo'], genie: genie('gun') },
@@ -77,6 +115,13 @@ const cheats = [
   { id: 'jump-far', name: 'Jumps farther', pick: 'across', note: '×1.5: 3 px a frame in the air for 2 (§28)', genie: genie('jumpFar', 'camera') },
   { id: 'jump-farther', name: 'Jumps much farther', pick: 'across', note: '×2.5: 5 px a frame (§29)', genie: genie('jumpFarther', 'camera') },
   { id: 'punch', name: 'One punch knocks a biker out', note: 'level 1, fists (without the gun codes, B fires instead) (§28)', genie: genie('punch') },
+  {
+    id: 'kill-all',
+    name: 'B kills every enemy at once',
+    note: 'guards, bikers, SWAT, orderlies: every one about blinks out as the game’s fallen do; a routine kept in the console’s RAM (§34)',
+    genie: genie('killAll'),
+    ram: [...KILL_ALL.map((value, i) => ({ address: hex4(KILL_AT + i), value })), ...KILL_KINDS.map((value, i) => ({ address: hex4(KINDS_AT + i), value }))],
+  },
   { id: 'unlock', name: 'Level 1’s screen never locks', note: 'the truck stop and the bar are open to their ends from the start: walk straight to the bar (§31)', genie: genie('unlock') },
   { id: 'bar-boss', name: 'The bar starts at its boss', note: 'its two waves of bikers before him skipped (§31)', genie: genie('barBoss') },
   { id: 'noclip', name: 'The bike rides through everything', note: 'cars, the crate, the oil, the gates and the T-1000’s truck pass through (§30)', genie: genie('noclip') },
@@ -99,7 +144,7 @@ const file = {
   game: 'Terminator 2: Judgment Day',
   for: 'the USA cartridge',
   roms: [sha1],
-  source: 'terminator-2-judgment-day/STATUS.md §17-§33, fceux/GAME-GENIE.md',
+  source: 'terminator-2-judgment-day/STATUS.md §17-§34, fceux/GAME-GENIE.md',
   cheats,
 };
 writeFileSync('cheats.json', JSON.stringify(file, null, 2) + '\n');

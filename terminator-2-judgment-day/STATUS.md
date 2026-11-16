@@ -768,3 +768,32 @@ The user asked for the flood channel's speed slowed down.
   pad and the no-clip: the channel ridden in 5 897 frames (to the hospital at 15 297) for 3 017
   (12 417) at the game's speed. Without the no-clip and with no pad at all, the bike is lost at either
   speed (the T-1000's truck, the road): it does not come of the slowness.
+
+## 34. B kills every enemy at once
+
+The user asked for a mega cheat: the punch's button kills every enemy on the screen
+(`src/experiments/kill-try.ts`).
+
+- **How the game's enemies die.** A biker on foot (`$0B`) or in a vest (`$0D`) falls (its state 8),
+  then counts off the wave (`DEC $0744` at `$9B46` / `$B248`) and goes to `$B92F` (bank 1): its
+  picture `$04A7/8` kept in `$0567/8`, `$05A7` = $30, kind `$08`, whose handler `$B946` blinks the
+  picture for 48 frames and empties the slot (`$DF17`). Over the whole run kind `$08`'s handler and
+  the guards' (`$B58F`) run from bank 1 at `$A000` in every area that has enemies: the object
+  handlers have it there, so a `$08` made anywhere dies the same way.
+- **When B is pressed** (`$99F7`: `LDA $0717 / BPL / LSR $0717 / JMP $9DBA`) bank 3 is at `$A000` in
+  every area, so `$B92F` cannot be called from there: the routine does its four stores itself.
+- **Room for it.** Over the run's 41 000 frames no instruction reads or writes `$0193-$01CF` (the
+  stack never goes below `$01D0`) nor `$07AD-$07BE`, besides `$07C6-$07FF` (§27). The routine,
+  53 bytes, lies at `$0193-$01C7`; its six kinds at `$07AD`.
+- **The routine** (src/cheats.ts KILL_ALL): for X = $1E down to 2, the kind `$0547,X` looked up in
+  07 0A 1D 22 0B 0D (a guard, the biker on a motorbike, a SWAT officer, an orderly, the bikers on foot
+  and in vests — the last two also `DEC $0744`), then `$B92F`'s stores, the blink 24 frames (the game's 48 are for a body lying; these still stand); at the end `JMP $9DBA`, the
+  attack the press was for. `JMP $9DBA` at `$99FF` → `JMP $0193` (UPEPEXXL PAEPOXSP; both compares
+  bank 2's alone at `$8000`). The T-1000 (his mill fights are the game's script, §32) and the bosses
+  (the bar's ends the level by its own death) are not in the list. The first try branched past the
+  `DEX / DEX` for a slot not in the list and spun on it (the CPU in `$019A-$01A0` from then on):
+  `BMI` now goes to the `DEX`.
+- Tried with the run's own pads and B at: 1 720 (the truck stop: three bikers, `$0744` 6 → 3, all
+  three `$08` and gone, the wave's next ones coming), 7 200 (the bar), 19 060 (the hospital's guards
+  `$07`), 23 000 (Cyberdyne's SWAT `$1D`): each enemy in the slots `$08` on the next frame, the game
+  going on (Cyberdyne to the next area by 23 300).

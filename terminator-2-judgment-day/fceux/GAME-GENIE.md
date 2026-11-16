@@ -77,6 +77,17 @@ Genie: GKVPKGSX · EVVPSGVY · YEVPVGAL
 Cheats (address:value): 07E0:AD 07E1:17 07E2:07 07E3:10 07E4:0A 07E5:4E 07E6:17 07E7:07 07E8:20 07E9:BA 07EA:9D 07EB:A9
 07EC:02 07ED:85 07EE:E8 07EF:A5 07F0:F6 07F1:30 07F2:03 07F3:20 07F4:B7 07F5:9E 07F6:60
 
+## B kills every enemy at once (FCEUX cheats, not a Genie alone)
+
+Press B (punch or shot, on the ground) and every guard, biker, SWAT officer and orderly about blinks
+out as the game's fallen do; level 1's bikers count off their wave. The T-1000 and the bosses are
+left to their own ends. Like the jump's shot it needs a routine kept in the console's RAM: 2 Genie
+codes and 59 plain cheats (Tools › Cheats… → Address, Value → Add) — or the Lua script from xrom.dev.
+
+Genie: UPEPEXXL · PAEPOXSP
+
+Cheats (address:value): 0193:A2 0194:1E 0195:BD 0196:47 0197:05 0198:A0 0199:05 019A:D9 019B:AD 019C:07 019D:F0 019E:05 019F:88 01A0:10 01A1:F8 01A2:30 01A3:1D 01A4:C0 01A5:04 01A6:90 01A7:03 01A8:CE 01A9:44 01AA:07 01AB:BD 01AC:A7 01AD:04 01AE:9D 01AF:67 01B0:05 01B1:BD 01B2:A8 01B3:04 01B4:9D 01B5:68 01B6:05 01B7:A9 01B8:30 01B9:9D 01BA:A7 01BB:05 01BC:A9 01BD:08 01BE:9D 01BF:47 01C0:05 01C1:CA 01C2:CA 01C3:D0 01C4:D0 01C5:4C 01C6:BA 01C7:9D 07AD:07 07AE:0A 07AF:1D 07B0:22 07B1:0B 07B2:0D
+
 ## The T-800 himself
 
 | code | what it does |

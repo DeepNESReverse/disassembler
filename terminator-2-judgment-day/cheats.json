@@ -4,7 +4,7 @@
   "roms": [
     "dbf35d2f94d0f5f6b39621e8a29e864eeaede173"
   ],
-  "source": "terminator-2-judgment-day/STATUS.md §17-§33, fceux/GAME-GENIE.md",
+  "source": "terminator-2-judgment-day/STATUS.md §17-§34, fceux/GAME-GENIE.md",
   "cheats": [
     {
       "id": "gun",
@@ -330,6 +330,253 @@
       "genie": [
         "AAUOULZA",
         "AAELLPZA"
+      ]
+    },
+    {
+      "id": "kill-all",
+      "name": "B kills every enemy at once",
+      "note": "guards, bikers, SWAT, orderlies: every one about blinks out as the game’s fallen do; a routine kept in the console’s RAM (§34)",
+      "genie": [
+        "UPEPEXXL",
+        "PAEPOXSP"
+      ],
+      "ram": [
+        {
+          "address": "$0193",
+          "value": 162
+        },
+        {
+          "address": "$0194",
+          "value": 30
+        },
+        {
+          "address": "$0195",
+          "value": 189
+        },
+        {
+          "address": "$0196",
+          "value": 71
+        },
+        {
+          "address": "$0197",
+          "value": 5
+        },
+        {
+          "address": "$0198",
+          "value": 160
+        },
+        {
+          "address": "$0199",
+          "value": 5
+        },
+        {
+          "address": "$019A",
+          "value": 217
+        },
+        {
+          "address": "$019B",
+          "value": 173
+        },
+        {
+          "address": "$019C",
+          "value": 7
+        },
+        {
+          "address": "$019D",
+          "value": 240
+        },
+        {
+          "address": "$019E",
+          "value": 5
+        },
+        {
+          "address": "$019F",
+          "value": 136
+        },
+        {
+          "address": "$01A0",
+          "value": 16
+        },
+        {
+          "address": "$01A1",
+          "value": 248
+        },
+        {
+          "address": "$01A2",
+          "value": 48
+        },
+        {
+          "address": "$01A3",
+          "value": 29
+        },
+        {
+          "address": "$01A4",
+          "value": 192
+        },
+        {
+          "address": "$01A5",
+          "value": 4
+        },
+        {
+          "address": "$01A6",
+          "value": 144
+        },
+        {
+          "address": "$01A7",
+          "value": 3
+        },
+        {
+          "address": "$01A8",
+          "value": 206
+        },
+        {
+          "address": "$01A9",
+          "value": 68
+        },
+        {
+          "address": "$01AA",
+          "value": 7
+        },
+        {
+          "address": "$01AB",
+          "value": 189
+        },
+        {
+          "address": "$01AC",
+          "value": 167
+        },
+        {
+          "address": "$01AD",
+          "value": 4
+        },
+        {
+          "address": "$01AE",
+          "value": 157
+        },
+        {
+          "address": "$01AF",
+          "value": 103
+        },
+        {
+          "address": "$01B0",
+          "value": 5
+        },
+        {
+          "address": "$01B1",
+          "value": 189
+        },
+        {
+          "address": "$01B2",
+          "value": 168
+        },
+        {
+          "address": "$01B3",
+          "value": 4
+        },
+        {
+          "address": "$01B4",
+          "value": 157
+        },
+        {
+          "address": "$01B5",
+          "value": 104
+        },
+        {
+          "address": "$01B6",
+          "value": 5
+        },
+        {
+          "address": "$01B7",
+          "value": 169
+        },
+        {
+          "address": "$01B8",
+          "value": 24
+        },
+        {
+          "address": "$01B9",
+          "value": 157
+        },
+        {
+          "address": "$01BA",
+          "value": 167
+        },
+        {
+          "address": "$01BB",
+          "value": 5
+        },
+        {
+          "address": "$01BC",
+          "value": 169
+        },
+        {
+          "address": "$01BD",
+          "value": 8
+        },
+        {
+          "address": "$01BE",
+          "value": 157
+        },
+        {
+          "address": "$01BF",
+          "value": 71
+        },
+        {
+          "address": "$01C0",
+          "value": 5
+        },
+        {
+          "address": "$01C1",
+          "value": 202
+        },
+        {
+          "address": "$01C2",
+          "value": 202
+        },
+        {
+          "address": "$01C3",
+          "value": 208
+        },
+        {
+          "address": "$01C4",
+          "value": 208
+        },
+        {
+          "address": "$01C5",
+          "value": 76
+        },
+        {
+          "address": "$01C6",
+          "value": 186
+        },
+        {
+          "address": "$01C7",
+          "value": 157
+        },
+        {
+          "address": "$07AD",
+          "value": 7
+        },
+        {
+          "address": "$07AE",
+          "value": 10
+        },
+        {
+          "address": "$07AF",
+          "value": 29
+        },
+        {
+          "address": "$07B0",
+          "value": 34
+        },
+        {
+          "address": "$07B1",
+          "value": 11
+        },
+        {
+          "address": "$07B2",
+          "value": 13
+        }
       ]
     },
     {

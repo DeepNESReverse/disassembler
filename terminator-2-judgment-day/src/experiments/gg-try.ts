@@ -78,6 +78,10 @@ export const SETS: Record<string, Code[]> = {
   // STATUS §33. The bike slower: its least speed `$074F` (`LDA #$91` at `$82D8`, bank 2, the level's
   // start; the speed `$074E` falls to it with A let go, 6 a frame) -> #$00: 2 px a frame for 4.
   bikeSlow: [P(0x82d9, 0x00, 0x91)],
+  // STATUS §34. B kills every enemy at once: the attack's `JMP $9DBA` at `$99FF` (B pressed, on the
+  // ground) -> `JMP $0193`, a routine held in the stack page's bottom, which no frame of the run ever
+  // reaches (src/cheats.ts KILL_ALL), then the attack.
+  killAll: [P(0x9a00, 0x93, 0xba), P(0x9a01, 0x01, 0x9d)],
   // The hospital's elevator rides without a new card: `LDA $0736 / CMP $0737 / BNE` (cards held,
   // cards at the last ride) at `$A899` -> `BCS` (never fewer: always).
   elevator: [P(0xa899, 0xb0, 0xd0)],

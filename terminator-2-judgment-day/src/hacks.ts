@@ -117,6 +117,16 @@ const HACKS: Hack[] = [
     clip: { cheats: ['gun', 'ammo', 'pose-big', 'biker'], from: 6690, pads: [[2, R], [12, 0], ...taps(24), [60, 0]], show: [6705, 6772], poster: 6712, band: [156, 60], cols: [111, 145] },
   },
   {
+    id: 'kill-all',
+    of: ['kill-all'],
+    name: 'B kills every enemy at once',
+    gives: 'One press of the punch (or the shot) and every guard, biker, SWAT officer and orderly about blinks out, as the game’s fallen do; the truck stop’s bikers count off their wave.',
+    game: 'One enemy at a time, and a biker in a white vest takes six punches. (The T-1000 and the bosses are left to their own ends.)',
+    // Three bikers about the T-800 at the truck stop; B at 1 720 and all three fall.
+    clip: { cheats: ['kill-all'], from: 1700, pads: [[6, -1], [14, 0], [2, B], [60, 0]], show: [1712, 1770], poster: 1724, band: [48, 176] },
+    fceuxOnly: 'Besides its two Genie codes it keeps a small routine in the console’s RAM, in cells the game never uses: the Lua script does it; by hand, add the 59 address:value cheats too (Tools › Cheats). A Game Genie alone cannot do it.',
+  },
+  {
     id: 'jump-shot',
     of: ['jump-shot'],
     name: 'Shoot in the jump',
@@ -188,7 +198,7 @@ const HACKS: Hack[] = [
     name: 'Level 1’s screen never locks',
     gives: 'The truck stop and the bar are open to their ends from the start: walk straight on to the bar’s door (at the very end: jump onto the step at the back, then up).',
     game: 'The screen stops at each wave of bikers until all of it is beaten — six waves at the truck stop, three in the bar.',
-    clip: { cheats: ['unlock'], from: 1200, pads: [[300, -1], [700, R]], show: [1836, 1956], poster: 1900, band: [104, 112], compare: true, caption: 'above: the game — the screen stops, then its red TARGET PROGRAM screens · below: with it' },
+    clip: { cheats: ['unlock'], from: 1200, pads: [[300, -1], [700, R]], show: [1905, 2125], poster: 2000, band: [104, 112] }, // 1 876-2 206: no blow, 2 px every frame — past the first wave's stop (x 692)
   },
   {
     id: 'bar-boss',
@@ -259,7 +269,7 @@ const HACKS: Hack[] = [
 
 /** The page's groups: the T-800's own, then each level's. */
 const GROUP_OF: Record<string, string> = {
-  gun: 'The T-800', ammo: 'The T-800', pose: 'The T-800', power: 'The T-800', 'jump-shot': 'The T-800',
+  gun: 'The T-800', ammo: 'The T-800', pose: 'The T-800', power: 'The T-800', 'jump-shot': 'The T-800', 'kill-all': 'The T-800',
   immortal: 'The T-800', lives: 'The T-800', walk: 'The T-800', 'jump-high': 'The T-800', 'jump-far': 'The T-800',
   'level-1': 'Level 1 — the truck stop and the bar', boss: 'Level 1 — the truck stop and the bar',
   biker: 'Level 1 — the truck stop and the bar', punch: 'Level 1 — the truck stop and the bar',
