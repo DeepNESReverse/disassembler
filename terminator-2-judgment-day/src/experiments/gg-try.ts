@@ -45,9 +45,13 @@ export const SETS: Record<string, Code[]> = {
   // (`$BA01`-`$BA12`) becomes `LDA $04E8,X / LSR A / BCC $BA13 / JMP $B92F` — a shot's mark on it, and
   // it dies as the game's enemies die. ($BA06 is $0C already.)
   biker: [P(0xba01, 0xbd, 0xa5), P(0xba02, 0xe8, 0x66), P(0xba03, 0x04, 0x29), P(0xba04, 0x4a, 0x1f), P(0xba05, 0x90, 0xd0), P(0xba07, 0x4c, 0x20), P(0xba08, 0x2f, 0x6e), P(0xba09, 0xb9, 0xc7)],
-  // The jump's shot (STATUS §26): the jump's animation step `LDA $F6` at `$9CE4` -> `JMP $6000`, a
-  // routine held in the cartridge's RAM there (src/cheats.ts JUMP_SHOT; no use without it).
-  jumpShot: [P(0x9ce4, 0x4c, 0xa5), P(0x9ce5, 0x00, 0xf6), P(0x9ce6, 0x60, 0x30)],
+  // The rounds kept (STATUS §27): `DEC $EB / BNE $9E19` at `$9E11` (a round spent; at none the gun is
+  // dropped, `$E9` = 0) -> `JMP $9E19`. With `ammo` (an empty gun still fires) the rounds never run out.
+  ammoKeep: [P(0x9e11, 0x4c, 0xc6), P(0x9e12, 0x19, 0xeb), P(0x9e13, 0x9e, 0xd0)],
+  // The jump's shot (STATUS §26, §27): the jump's animation step `LDA $F6` at `$9CE4` -> `JMP $07E0`,
+  // a routine held in the console's RAM there, which the game never touches (src/cheats.ts
+  // JUMP_SHOT; no use without it).
+  jumpShot: [P(0x9ce4, 0x4c, 0xa5), P(0x9ce5, 0xe0, 0xf6), P(0x9ce6, 0x07, 0x30)],
 };
 
 if (import.meta.url === `file://${process.argv[1]}`) {

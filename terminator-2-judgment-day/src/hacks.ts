@@ -54,11 +54,19 @@ interface Hack {
 const HACKS: Hack[] = [
   {
     id: 'gun',
-    of: ['gun', 'ammo'],
+    of: ['gun'],
     name: 'A gun from the first screen',
-    gives: 'B fires instead of punching, on every level, and the rounds never run out — pick below which gun he holds.',
-    game: 'Level 1 is fists only — the first gun waits at the end of the bar, with a few dozen rounds.',
+    gives: 'B fires instead of punching, on every level — pick below which gun he holds.',
+    game: 'Level 1 is fists only — the first gun waits at the end of the bar.',
     clip: { cheats: ['gun', 'ammo', 'pose-big'], from: 1535, pads: [[3, R], ...taps(150)], show: [1536, 1690], poster: 1560, band: [88, 128] },
+  },
+  {
+    id: 'ammo',
+    of: ['ammo'],
+    name: 'Rounds never run out',
+    gives: 'The count of rounds stays where it is: every shot is free, and the gun is never taken away.',
+    game: 'A gun comes with a few dozen rounds; when the last is fired, the T-800 is back to his fists.',
+    clip: { cheats: ['ammo'], from: 13070, pads: [[2, R], ...taps(200)], show: [13072, 13250], poster: 13150, band: [16, 200] },
   },
   {
     id: 'pose',
@@ -98,7 +106,7 @@ const HACKS: Hack[] = [
     gives: 'B fires in the air too, and the jump goes on along its arc.',
     game: 'B does nothing in the air.',
     clip: { cheats: ['gun', 'ammo', 'pose-big', 'jump-shot'], from: 1700, pads: [[8, A], [2, A | B], [2, A], [8, 0], [2, B], [60, 0]], show: [1700, 1760], poster: 1712, band: [72, 144] },
-    fceuxOnly: 'Besides its three Genie codes it lays a small routine in the cartridge’s RAM: in FCEUX, enter the 23 address:value cheats too (Tools › Cheats). A Game Genie alone cannot do it.',
+    fceuxOnly: 'Besides its three Genie codes it keeps a small routine in the console’s RAM, in cells the game never uses: the Lua script does it; by hand, add the 23 address:value cheats too (Tools › Cheats). A Game Genie alone cannot do it.',
   },
   {
     id: 'power',
@@ -150,7 +158,7 @@ for (const h of HACKS) {
     gives: h.gives,
     game: h.game,
     needs: [...new Set(cheats.flatMap((c) => c.needs ?? []))].filter((n) => !h.of.includes(n)),
-    codes: cheats.map((c) => ({ id: c.id, name: c.name, ...(c.pick ? { pick: c.pick } : {}), genie: c.genie ?? [], ...(c.ram ? { ram: c.ram.map((r) => `${String(r.address).replace('$', '')}:${r.value.toString(16).toUpperCase().padStart(2, '0')}`) } : {}) })),
+    codes: cheats.map((c) => ({ id: c.id, name: c.name, ...(c.pick ? { pick: c.pick } : {}), ...(c.needs?.length ? { needs: c.needs } : {}), genie: c.genie ?? [], ...(c.ram ? { ram: c.ram.map((r) => `${String(r.address).replace('$', '')}:${r.value.toString(16).toUpperCase().padStart(2, '0')}`) } : {}) })),
     ...(h.fceuxOnly ? { fceuxOnly: h.fceuxOnly } : {}),
   };
   if (h.clip && (!only || only.includes(h.id))) {

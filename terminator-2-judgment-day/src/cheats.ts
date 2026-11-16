@@ -19,28 +19,30 @@ const body = rom.subarray(16 + (rom[6] & 4 ? 512 : 0), 16 + (rom[6] & 4 ? 512 : 
 const sha1 = createHash('sha1').update(body).digest('hex');
 
 /**
- * The jump's shot (STATUS §26): a routine in the cartridge's RAM at $6000 (held cells, as FCEUX's
- * cheats hold them), called instead of the jump's animation step (`$9CE4` → `JMP $6000`): B pressed
+ * The jump's shot (STATUS §26, §27): a routine at $07E0, in the console's own RAM where the game never
+ * reads or writes ($07C6-$07FF over the whole run) — held cells, as FCEUX's cheats hold them —
+ * called instead of the jump's animation step (`$9CE4` → `JMP $07E0`): B pressed
  * (`$0717`) → the attack `$9DBA` (with the gun codes, a shot), the jump's mode put back (`$E8` = 2;
  * the shot sets $0E), then the animation step it replaced (`LDA $F6 / BMI / JSR $9EB7`).
  */
+const JUMP_AT = 0x07e0;
 const JUMP_SHOT = [
   0xad, 0x17, 0x07, // LDA $0717
-  0x10, 0x0a, //       BPL $600F
+  0x10, 0x0a, //       BPL $07EF
   0x4e, 0x17, 0x07, // LSR $0717
   0x20, 0xba, 0x9d, // JSR $9DBA
   0xa9, 0x02, //       LDA #$02
   0x85, 0xe8, //       STA $E8
-  0xa5, 0xf6, //       LDA $F6      ($600F)
-  0x30, 0x03, //       BMI $6016
+  0xa5, 0xf6, //       LDA $F6      ($07EF)
+  0x30, 0x03, //       BMI $07F6
   0x20, 0xb7, 0x9e, // JSR $9EB7
-  0x60, //             RTS          ($6016)
+  0x60, //             RTS          ($07F6)
 ];
 
 const genie = (...sets: string[]) => sets.flatMap((s) => SETS[s]).map(encode);
 const cheats = [
-  { id: 'gun', name: 'A gun from the start', note: 'B always fires, never punches, on every level (§17)', genie: genie('gun') },
-  { id: 'ammo', name: 'Rounds never run out', genie: genie('ammo') },
+  { id: 'gun', name: 'A gun from the start', note: 'B always fires, never punches, on every level (§17); on level 1 he has no rounds, so it needs them', needs: ['ammo'], genie: genie('gun') },
+  { id: 'ammo', name: 'Rounds never run out', note: 'the count stays, an empty gun still fires, the gun is never dropped (§17, §27)', genie: genie('ammo', 'ammoKeep') },
   { id: 'pose-big', name: 'Holding Cyberdyne’s big gun', pick: 'pose', needs: ['gun'], genie: genie('pose1') },
   { id: 'pose-bar', name: 'Holding the bar’s gun', pick: 'pose', needs: ['gun'], genie: genie('pose2') },
   { id: 'level-1', name: 'Level 1’s enemies die of one shot', note: 'there the game has no gun: its enemies only ever feel a fist (§18, §19, §25)', needs: ['gun'], genie: genie('askShot', 'takeMark', 'oneBlow', 'vest') },
@@ -52,7 +54,7 @@ const cheats = [
     note: 'B fires in the air too, and the jump goes on (§26)',
     needs: ['gun'],
     genie: genie('jumpShot'),
-    ram: JUMP_SHOT.map((value, i) => ({ address: `$${(0x6000 + i).toString(16).toUpperCase()}`, value })),
+    ram: JUMP_SHOT.map((value, i) => ({ address: `$${(JUMP_AT + i).toString(16).toUpperCase().padStart(4, '0')}`, value })),
   },
   { id: 'power', name: 'The strongest shot, five at once', note: 'Cyberdyne’s gun at full power (§19)', needs: ['gun'], genie: genie('power6') },
 ];

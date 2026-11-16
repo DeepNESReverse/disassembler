@@ -588,3 +588,25 @@ jump's mode must be put back.
   B on its 8th and 20th frames — without the cheat no shot; with it shots on 1 709 and 1 721, the
   jump's heights frame for frame the same as without (128 … 102 … 128, mode 0 on landing),
   runs/jump-shot.png. Not tried in FCEUX; GAME-GENIE.md lists the 23 cells for its Cheats window.
+
+## 27. The rounds kept; the jump's routine in the console's RAM
+
+The user asked for "rounds never run out" as a hack of its own, and for one Lua script of the
+chosen hacks on xrom's Hacks page.
+
+- §17's `ammo` only lets an empty gun fire (`BEQ` at `$9DFD`): the count still goes down (`DEC $EB`
+  at `$9E11`), and at none the gun is dropped (`$E9` = 0, `$9E15`). Three codes more (`ammoKeep`):
+  `DEC $EB / BNE $9E19` → `JMP $9E19` — no round spent, the gun never dropped (each compared byte in
+  bank 2 only). Tried in the hospital from 13 070, B every 10 frames, 20 shots: without, the rounds
+  go 53 → 36; with `ammo` and `ammoKeep`, 55 throughout and the gun kept. The cheat "Rounds never run
+  out" is both; "A gun from the start" needs it (on level 1 the T-800 has no rounds).
+- The jump's routine (§26) moved from the cartridge's RAM at `$6000` to the console's own at `$07E0`:
+  whether FCEUX's MMC3 answers at `$6000` before a game turns its RAM on is not sure, and the
+  console's RAM is always there. `$07C6`-`$07FF` is never read or written over the whole run (every
+  CPU access of the TAS, power-on to the end); the routine is `$07E0`-`$07F6`, the Genie codes
+  `JMP $07E0` (GKVPKGSX EVVPSGVY YEVPVGAL). Tried as the Lua script does it — the codes on, the
+  cells written before every frame — shots in the jump on 1 709 and 1 721, the jump to its landing.
+- xrom's Hacks page builds one FCEUX Lua script of the ticked hacks (`emu.addgamegenie` for every
+  code, taken off by `emu.delgamegenie` when the script stops; the cells written every frame by
+  `memory.writebyte`): the five functions are in FCEUX 2.6.6's binary; the script has not been run in
+  FCEUX.

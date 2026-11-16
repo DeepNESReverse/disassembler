@@ -9,7 +9,10 @@
     {
       "id": "gun",
       "name": "A gun from the start",
-      "note": "B always fires, never punches, on every level (§17)",
+      "note": "B always fires, never punches, on every level (§17); on level 1 he has no rounds, so it needs them",
+      "needs": [
+        "ammo"
+      ],
       "genie": [
         "XXKPOIVZ",
         "ZEKPXSOT"
@@ -18,8 +21,12 @@
     {
       "id": "ammo",
       "name": "Rounds never run out",
+      "note": "the count stays, an empty gun still fires, the gun is never dropped (§17, §27)",
       "genie": [
-        "AENOVSUY"
+        "AENOVSUY",
+        "GGOPOTVK",
+        "PPOPXVUV",
+        "VPOPUTES"
       ]
     },
     {
@@ -108,100 +115,100 @@
       ],
       "genie": [
         "GKVPKGSX",
-        "AEVPSGVY",
-        "AVVPVGAL"
+        "EVVPSGVY",
+        "YEVPVGAL"
       ],
       "ram": [
         {
-          "address": "$6000",
+          "address": "$07E0",
           "value": 173
         },
         {
-          "address": "$6001",
+          "address": "$07E1",
           "value": 23
         },
         {
-          "address": "$6002",
+          "address": "$07E2",
           "value": 7
         },
         {
-          "address": "$6003",
+          "address": "$07E3",
           "value": 16
         },
         {
-          "address": "$6004",
+          "address": "$07E4",
           "value": 10
         },
         {
-          "address": "$6005",
+          "address": "$07E5",
           "value": 78
         },
         {
-          "address": "$6006",
+          "address": "$07E6",
           "value": 23
         },
         {
-          "address": "$6007",
+          "address": "$07E7",
           "value": 7
         },
         {
-          "address": "$6008",
+          "address": "$07E8",
           "value": 32
         },
         {
-          "address": "$6009",
+          "address": "$07E9",
           "value": 186
         },
         {
-          "address": "$600A",
+          "address": "$07EA",
           "value": 157
         },
         {
-          "address": "$600B",
+          "address": "$07EB",
           "value": 169
         },
         {
-          "address": "$600C",
+          "address": "$07EC",
           "value": 2
         },
         {
-          "address": "$600D",
+          "address": "$07ED",
           "value": 133
         },
         {
-          "address": "$600E",
+          "address": "$07EE",
           "value": 232
         },
         {
-          "address": "$600F",
+          "address": "$07EF",
           "value": 165
         },
         {
-          "address": "$6010",
+          "address": "$07F0",
           "value": 246
         },
         {
-          "address": "$6011",
+          "address": "$07F1",
           "value": 48
         },
         {
-          "address": "$6012",
+          "address": "$07F2",
           "value": 3
         },
         {
-          "address": "$6013",
+          "address": "$07F3",
           "value": 32
         },
         {
-          "address": "$6014",
+          "address": "$07F4",
           "value": 183
         },
         {
-          "address": "$6015",
+          "address": "$07F5",
           "value": 158
         },
         {
-          "address": "$6016",
+          "address": "$07F6",
           "value": 96
         }
       ]

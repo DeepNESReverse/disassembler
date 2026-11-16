@@ -8,13 +8,16 @@ compare, so it changes the code only where it is meant to.
 **FCEUX:** Tools › Cheats… → type a code into the Game Genie field → Add (repeat for every code).
 The codes are for the USA cartridge.
 
-## The gun (5 codes)
+## The gun (8 codes)
 
 | code | what it does |
 |---|---|
 | XXKPOIVZ | B always fires a gun, never a punch (the attack reads "gun in hand" as 2) |
 | ZEKPXSOT | — the second half of the above |
-| AENOVSUY | the rounds never stop a shot |
+| AENOVSUY | the rounds never stop a shot… |
+| GGOPOTVK | …and none is spent: the count stays and the gun is never dropped |
+| PPOPXVUV | |
+| VPOPUTES | |
 | XXVOVZVZ | the T-800 holds the gun… |
 | PEVONXOT | …the big one Cyberdyne gives (use **ZEVONXOT** instead for the bar's, held at the shoulder) |
 
@@ -64,15 +67,15 @@ needed with them.
 
 ## Shooting in the jump (FCEUX cheats, not a Genie alone)
 
-In the game B does nothing in the air. This one needs a small routine laid in the cartridge's RAM, so
-besides 3 Genie codes it takes 23 plain cheats (Tools › Cheats… → Address, Value → Add), every one;
-with the gun codes, B fires in the jump and the jump goes on.
+In the game B does nothing in the air. This one needs a small routine kept in the console's RAM (in
+cells the game never uses), so besides 3 Genie codes it takes 23 plain cheats (Tools › Cheats… →
+Address, Value → Add), every one — or the Lua script from xrom.dev, which does it all; with the gun
+codes, B fires in the jump and the jump goes on.
 
-Genie: GKVPKGSX · AEVPSGVY · AVVPVGAL
+Genie: GKVPKGSX · EVVPSGVY · YEVPVGAL
 
-Cheats (address:value): 6000:AD 6001:17 6002:07 6003:10 6004:0A 6005:4E 6006:17 6007:07 6008:20
-6009:BA 600A:9D 600B:A9 600C:02 600D:85 600E:E8 600F:A5 6010:F6 6011:30 6012:03 6013:20 6014:B7
-6015:9E 6016:60
+Cheats (address:value): 07E0:AD 07E1:17 07E2:07 07E3:10 07E4:0A 07E5:4E 07E6:17 07E7:07 07E8:20 07E9:BA 07EA:9D 07EB:A9
+07EC:02 07ED:85 07EE:E8 07EF:A5 07F0:F6 07F1:30 07F2:03 07F3:20 07F4:B7 07F5:9E 07F6:60
 
 ## More power (6 codes, optional)
 
