@@ -181,7 +181,59 @@ const HACKS: Hack[] = [
     game: 'A thug takes four punches, a biker in a white vest six. With the gun codes on, B fires instead.',
     clip: { cheats: ['punch'], from: 1640, pads: [[2, R], ...taps(100)], show: [1640, 1730], poster: 1662, band: [88, 128], compare: true },
   },
+  {
+    id: 'noclip',
+    of: ['noclip'],
+    name: 'The bike rides through everything',
+    gives: 'Cars, the crate, the oil, the gates and the T-1000’s truck pass through: let go of the pad and the bike rides the whole channel to its end.',
+    game: 'Each car or crate hit takes energy, a wrong lane at a gate or a jump into a wall ends the bike, and the truck behind rams it.',
+    clip: { cheats: ['noclip'], from: 9460, pads: [[400, 0]], show: [9580, 9730], poster: 9604, band: [40, 176], compare: true },
+  },
+  {
+    id: 'elevator',
+    of: ['elevator'],
+    name: 'The elevator needs no card',
+    gives: 'Up at an elevator door and it rides, card or no card.',
+    game: 'Every ride takes a key card found on that floor; without a new one the door stays shut.',
+    clip: { cheats: ['elevator'], from: 13575, pads: [[10, 0], [6, 16], [24, 0], [6, 16], [80, 0]], show: [13580, 13690], poster: 13640, band: [96, 120], compare: true },
+  },
+  {
+    id: 'deposit-all',
+    of: ['deposit-all'],
+    name: 'One delivery counts as all ten bombs',
+    gives: 'The first bombs left at the deposit start the planting: no hunt for the other eight.',
+    game: 'All ten bombs, gathered through the labs, must be brought to the deposit before the planting starts.',
+    clip: { cheats: ['deposit-all'], from: 21300, pads: [], show: [21320, 21440], poster: 21430, band: [40, 136], cols: [0, 176], compare: true },
+  },
+  {
+    id: 'carry-all',
+    of: ['carry-all'],
+    name: 'Carry all the bombs at once',
+    gives: 'Standing at the deposit, the T-800 takes every bomb — one trip instead of five.',
+    game: 'Two bombs at a time, back and forth between the deposit and the labs.',
+    clip: { cheats: ['carry-all'], from: 30336, pads: [[50, 0]], show: [30337, 30380], poster: 30360, band: [120, 96], cols: [0, 208], compare: true },
+  },
+  {
+    id: 'timer',
+    of: ['timer'],
+    name: 'The bomb timer stops',
+    gives: 'The 80 seconds to plant the bombs never run down.',
+    game: 'Eighty seconds; at zero the T-800 is terminated.',
+    clip: { cheats: ['timer'], from: 29960, pads: [[200, 0]], show: [29961, 30140], poster: 30130, band: [112, 56], cols: [8, 104], compare: true },
+  },
 ];
+
+/** The page's groups: the T-800's own, then each level's. */
+const GROUP_OF: Record<string, string> = {
+  gun: 'The T-800', ammo: 'The T-800', pose: 'The T-800', power: 'The T-800', 'jump-shot': 'The T-800',
+  immortal: 'The T-800', lives: 'The T-800', walk: 'The T-800', 'jump-high': 'The T-800', 'jump-far': 'The T-800',
+  'level-1': 'Level 1 — the truck stop and the bar', boss: 'Level 1 — the truck stop and the bar',
+  biker: 'Level 1 — the truck stop and the bar', punch: 'Level 1 — the truck stop and the bar',
+  noclip: 'Level 2 — the flood channel', elevator: 'Level 3 — the hospital',
+  'deposit-all': 'Level 4 — Cyberdyne', 'carry-all': 'Level 4 — Cyberdyne', timer: 'Level 4 — Cyberdyne',
+};
+
+const GROUPS = ['The T-800', 'Level 1 — the truck stop and the bar', 'Level 2 — the flood channel', 'Level 3 — the hospital', 'Level 4 — Cyberdyne', 'Other'];
 
 const byId = new Map(file.cheats.map((c) => [c.id, c]));
 const withNeeds = (ids: string[]) => {
@@ -219,6 +271,7 @@ for (const h of HACKS) {
   const cheats = h.of.map((id) => byId.get(id)!);
   const row: Record<string, unknown> = {
     id: h.id,
+    group: GROUP_OF[h.id] ?? 'Other',
     name: h.name,
     gives: h.gives,
     game: h.game,
@@ -311,6 +364,7 @@ writeFileSync(resolve(out, 'hacks.json'), JSON.stringify({
   game: file.game,
   for: file.for,
   fceux: 'FCEUX: Tools › Cheats… → type a code into the Game Genie field → Add, for every code. For the USA cartridge.',
-  hacks: rows,
+  // Grouped as the page shows them: the T-800's own, then level by level (each in its own order).
+  hacks: [...rows].sort((p, q) => GROUPS.indexOf(String(p.group)) - GROUPS.indexOf(String(q.group))),
 }, null, 1) + '\n');
 console.log(`out: ${out}`);

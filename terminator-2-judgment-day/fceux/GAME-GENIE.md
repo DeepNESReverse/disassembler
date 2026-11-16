@@ -92,6 +92,26 @@ Cheats (address:value): 07E0:AD 07E1:17 07E2:07 07E3:10 07E4:0A 07E5:4E 07E6:17 
 | IESPKGZA IEVPEGZA IAVOVAZA | jumps much farther, ×2.5 |
 | AAUOULZA AAELLPZA | one punch knocks level 1's bikers and thugs out (without the gun codes: with them B fires) |
 
+## Level 2: the flood channel
+
+| code | what it does |
+|---|---|
+| AOEUEUAU AANUSYEA GGEPYNOX PPEOAYPA NPEOPYAZ | the bike rides through everything: cars, the crate, the oil, the gates, the T-1000's truck |
+
+## Level 3: the hospital
+
+| code | what it does |
+|---|---|
+| EUOXOAEI | the elevator needs no card: it rides without a new key card each time |
+
+## Level 4: Cyberdyne
+
+| code | what it does |
+|---|---|
+| PESLOVZA EUSLXTEY | the first bombs left at the deposit count as all ten: the planting starts |
+| ZENLKTZE | carry all the bombs at once, not two at a time |
+| SZVXVUVK | the bomb timer stops |
+
 ## More power (6 codes, optional)
 
 Five shots may fly at once and the strongest shot, as Cyberdyne's gun at full power.

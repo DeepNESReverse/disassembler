@@ -69,6 +69,20 @@ export const SETS: Record<string, Code[]> = {
   jumpFarther: [P(0x9cd4, 0x05, 0x02), P(0x9ce0, 0x05, 0x02)], // 5 px a frame (4 might skip a wall's test)
   // A punch that knocks a biker out: oneBlow (the thugs, `$9B3A`) and the vests' `BPL` at `$B102`.
   punch: [P(0x9b3b, 0x00, 0x02), P(0xb103, 0x00, 0x02)],
+  // STATUS §30. The bike rides through everything: the road's obstacles' hit test `$BB1F` answers no
+  // (`SEC` at `$BB88` -> `CLC`); the gates' ($34) wrong lane is no crash (`LDA #$80 / JMP $D042` at
+  // `$BF7C` -> `LDA #$00`); the T-1000's truck catching up hurts not (`LDA #$01 / JSR $EADF` at
+  // `$9707` -> `JMP $9711`).
+  noclip: [P(0xbb88, 0x18, 0x38), P(0xbf7d, 0x00, 0x80), P(0x9707, 0x4c, 0xa9), P(0x9708, 0x11, 0x01), P(0x9709, 0x97, 0x20)],
+  // The hospital's elevator rides without a new card: `LDA $0736 / CMP $0737 / BNE` (cards held,
+  // cards at the last ride) at `$A899` -> `BCS` (never fewer: always).
+  elevator: [P(0xa899, 0xb0, 0xd0)],
+  // Cyberdyne: the first bombs laid at the deposit count as all ten (`CMP #$0A / BEQ` at `$BED0` ->
+  // `CMP #$01 / BCS`); all the bombs carried at once (at most 2: `CMP #$02` at `$BEF3` -> #$0A); the
+  // timer stopped (`DEC $0742`, its frames to a second, at `$AB6E` in bank 3 -> `LDA $0742`).
+  depositAll: [P(0xbed1, 0x01, 0x0a), P(0xbed2, 0xb0, 0xf0)],
+  carryAll: [P(0xbef4, 0x0a, 0x02)],
+  timer: [P(0xab6e, 0xad, 0xce)],
   // The rounds kept (STATUS §27): `DEC $EB / BNE $9E19` at `$9E11` (a round spent; at none the gun is
   // dropped, `$E9` = 0) -> `JMP $9E19`. With `ammo` (an empty gun still fires) the rounds never run out.
   ammoKeep: [P(0x9e11, 0x4c, 0xc6), P(0x9e12, 0x19, 0xeb), P(0x9e13, 0x9e, 0xd0)],

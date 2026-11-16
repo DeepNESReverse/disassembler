@@ -77,6 +77,11 @@ const cheats = [
   { id: 'jump-far', name: 'Jumps farther', pick: 'across', note: '×1.5: 3 px a frame in the air for 2 (§28)', genie: genie('jumpFar', 'camera') },
   { id: 'jump-farther', name: 'Jumps much farther', pick: 'across', note: '×2.5: 5 px a frame (§29)', genie: genie('jumpFarther', 'camera') },
   { id: 'punch', name: 'One punch knocks a biker out', note: 'level 1, fists (without the gun codes, B fires instead) (§28)', genie: genie('punch') },
+  { id: 'noclip', name: 'The bike rides through everything', note: 'cars, the crate, the oil, the gates and the T-1000’s truck pass through (§30)', genie: genie('noclip') },
+  { id: 'elevator', name: 'The elevator needs no card', note: 'it rides without a new key card each time (§30)', genie: genie('elevator') },
+  { id: 'deposit-all', name: 'One delivery counts as all ten bombs', note: 'the first bombs left at the deposit start the planting (§30)', genie: genie('depositAll') },
+  { id: 'carry-all', name: 'Carry all the bombs at once', note: 'not two at a time (§30)', genie: genie('carryAll') },
+  { id: 'timer', name: 'The bomb timer stops', note: 'the 80 seconds never run down (§30)', genie: genie('timer') },
   { id: 'power', name: 'The strongest shot, five at once', note: 'Cyberdyne’s gun at full power (§19)', needs: ['gun'], genie: genie('power6') },
 ];
 

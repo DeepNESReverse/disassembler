@@ -662,3 +662,33 @@ of levels in cheats.json (one at a time), measured as §28's were:
 - The hacks page shows each with the game and every level side by side (src/hacks.ts `variants`): the
   jump's heights in columns at the truck stop's open sky, the walk and the jump across in rows in the
   hospital.
+
+## 30. A level's own: the bike's no-clip, the elevator's cards, Cyberdyne's bombs
+
+The user asked for a no-clip for level 2, for the elevator's key cards (level 3) and for the bombs
+(level 4), and for the hacks grouped by the T-800 and by level, with switches on the page.
+
+- **Level 2, through everything.** The road's obstacles (`$18` car, `$1B` crate, `$26` oil, `$33`
+  overturned car, `$36`; handlers `$BAD5`, `$985F`, `$983C`, `$BAFD`, `$BAA1`) all ask `$BB1F` (bank 1):
+  it counts the object's life down and answers a hit with `SEC` at `$BB88` — then a blow (`$EADF`)
+  or, at speed, a crash (`$D042` #$80). `SEC` → `CLC`: no hit, the life kept (AOEUEUAU). The gates `$34`
+  (§22's "grate") kill with a wrong lane (`$0749` outside $18-$3A as the bike passes): `LDA #$80 / JMP
+  $D042` at `$BF7C` → `LDA #$00` (AANUSYEA). The T-1000's truck, caught up, takes a point a frame
+  (`LDA #$01 / JSR $EADF` at `$9707`) → `JMP $9711` (GGEPYNOX PPEOAYPA NPEOPYAZ). Tried with no pad
+  at all from 9 460: without, energy down from 9 602 and dead on 9 670; with the five, no blow and no
+  death, and the bike rides the channel to the hospital (area 1 → 3 by 12 760).
+- **Level 3, the elevator.** Cards held are `$0736` (the hospital's five, one a floor: 13 107-16 189);
+  a door (`$06`, `$A86C`) rides only if `$0736` ≠ `$0737`, the cards at the last ride (then
+  `$0737` = `$0736`), else `JSR $D042` #$01 (the red "no" screen). `BNE` at `$A899` → `BCS` (never
+  fewer: always) (EUOXOAEI). Up at the door just after a ride (13 575): without, no ride; with, it
+  rides (area 4 from 13 627).
+- **Level 4, the bombs.** `$073E` is held (HOLDING), `$073F` left at the deposit, `$0736` bombs
+  taken; the deposit (`$32`, `$BEA5`): in the first part a touch adds the held to `$073F` and at ten
+  (`CMP #$0A / BEQ` at `$BED0`) the planting starts — `$073F` 8 to take, the timer 80 (`$0740`/`$0741`
+  decimal digits; `$0742` frames to a second, `$AB6E` in bank 3; at 00 the T-800 is terminated); in
+  the second a touch takes one a frame up to two (`CMP #$02` at `$BEF3`). Codes: the first delivery as
+  all ten, `CMP #$01 / BCS` (PESLOVZA EUSLXTEY: at the run's first, 21 331, the planting starts with 2
+  held); all at once, #$0A (ZENLKTZE: at the deposit 30 337 — 8 held by 30 344, for 2); the timer,
+  `DEC $0742` → `LDA $0742` (SZVXVUVK: 78 kept from 29 960 to 30 600).
+- The hacks page groups them (hacks.json `group`, src/hacks.ts GROUPS): the T-800's own, then level 1
+  to 4, with "all" and a switch a group at the top (HacksBoard).

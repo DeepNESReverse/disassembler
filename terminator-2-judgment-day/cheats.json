@@ -333,6 +333,51 @@
       ]
     },
     {
+      "id": "noclip",
+      "name": "The bike rides through everything",
+      "note": "cars, the crate, the oil, the gates and the T-1000’s truck pass through (§30)",
+      "genie": [
+        "AOEUEUAU",
+        "AANUSYEA",
+        "GGEPYNOX",
+        "PPEOAYPA",
+        "NPEOPYAZ"
+      ]
+    },
+    {
+      "id": "elevator",
+      "name": "The elevator needs no card",
+      "note": "it rides without a new key card each time (§30)",
+      "genie": [
+        "EUOXOAEI"
+      ]
+    },
+    {
+      "id": "deposit-all",
+      "name": "One delivery counts as all ten bombs",
+      "note": "the first bombs left at the deposit start the planting (§30)",
+      "genie": [
+        "PESLOVZA",
+        "EUSLXTEY"
+      ]
+    },
+    {
+      "id": "carry-all",
+      "name": "Carry all the bombs at once",
+      "note": "not two at a time (§30)",
+      "genie": [
+        "ZENLKTZE"
+      ]
+    },
+    {
+      "id": "timer",
+      "name": "The bomb timer stops",
+      "note": "the 80 seconds never run down (§30)",
+      "genie": [
+        "SZVXVUVK"
+      ]
+    },
+    {
       "id": "power",
       "name": "The strongest shot, five at once",
       "note": "Cyberdyne’s gun at full power (§19)",
