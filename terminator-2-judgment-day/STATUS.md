@@ -610,3 +610,31 @@ chosen hacks on xrom's Hacks page.
   code, taken off by `emu.delgamegenie` when the script stops; the cells written every frame by
   `memory.writebyte`): the five functions are in FCEUX 2.6.6's binary; the script has not been run in
   FCEUX.
+
+## 28. The T-800's own cheats: immortal, lives, walk, jump, punch
+
+The user asked for them (and for a run's speed: the game has no run — the T-800 walks, at one speed).
+
+- **Health** is `$071B` (56 full, `$AC74` at a level's start); a blow on him goes `JSR $EADF` → `$EAFC`
+  (`EOR #$FF / SEC / ADC $071B`: health less A; below 0 → 0 and `$CF` |= $80). Immortal: `EOR #$FF` →
+  `LDA #$FF` — the sum is the health itself (OXNVKXPK, the fixed bank). Standing still from 2 478 for
+  600 frames: without, health 56 → 0 (the biker, the thugs); with, 56 throughout.
+- **Lives** are `$071C` (4, 3, 2… seen at each death: "TERMINATED", then back at 56). `DEC $071C` at
+  `$8196` (bank 2) → `LDA $071C` (SXOATOVK; its `BMI` then never game over). Dying from 2 478: 4 → 3
+  without, 4 kept with.
+- **Walking**: mode 0 moves `LDA #$02 / JSR $9A70` (left, `$9A1D`) or `JSR $9AAB` (right, `$9A39`),
+  2 px a frame. Left's #$02 → #$03; right's #$02 is bank 8's too (the sound driver's bank, at `$8000`
+  while it plays), so its `LDA #` becomes `ADC #` (A 0, carry set there: 3) (LAOOVZZA PTUOOXOX). Right
+  for 59 frames from 1 700: 106 px → 154 (left is walled by the screen's edge there).
+- **Jump across**: the jump's own `LDA #$02` at `$9CD3`/`$9CDF` → #$03 (LESPKGZA LEVPEGZA): 2 → 3 px a
+  frame in the air, a jump's 70 px across → 105.
+- **Jump height**: the jump starts `$F1`/`$F2` (its speed up) at `LDA #$FC` (`$99EC`); #$FB: 48 px up
+  for 26, 48 frames in the air for 36 (UNVOSOKN); #$FA would be 77.
+- **Punch**: a thug's blow is `DEC $04E7,X / BNE` (`$9B37`, §21's oneBlow) and a vest's its own `BPL`
+  (`$B102`, §25): both → the last blow (AAUOULZA AAELLPZA). Fists from 1 640: the first thug down on
+  1 660 (health 2 left) with, on 1 720 after four punches without. With the gun codes B fires instead.
+- Every compared byte was looked for in the banks that sit at its window (bank 2's at `$8000`: 0, 2,
+  4, 6, 8; the fixed bank's are its own) — the walk's right is the one that needed another way.
+- The hacks page's clips of these show the game above and the hack below (src/hacks.ts `compare`): the
+  walk and the jumps in the hospital's grey (the T-800 is dark on the night), immortal at the truck
+  stop with the energy bar, the punch on the truck's roof; lives a still of "TERMINATED".

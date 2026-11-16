@@ -40,6 +40,11 @@ interface Clip {
   band: [number, number];
   /** The columns shown, [first, count] (all 256 when not said): the action's, a little larger. */
   cols?: [number, number];
+  /**
+   * Shown against the game: the same frames twice, the game as it is above (the clip's cheats but
+   * the hack's own) and with the hack below, a grey line between.
+   */
+  compare?: boolean;
 }
 
 interface Hack {
@@ -50,6 +55,8 @@ interface Hack {
   gives: string;
   game: string;
   clip?: Clip;
+  /** A still instead of a clip: one frame (the cheats named on), cut to its band. */
+  still?: { from: number; pads: Pads; frame: number; band: [number, number]; cheats: string[]; label: string };
   fceuxOnly?: string;
 }
 
@@ -118,6 +125,54 @@ const HACKS: Hack[] = [
     game: 'The power grows with what the T-800 picks up; the bar’s shotgun fires two at a time.',
     clip: { cheats: ['gun', 'ammo', 'pose-big', 'power'], from: 1535, pads: [[3, R], ...taps(150)], show: [1536, 1690], poster: 1575, band: [88, 128] },
   },
+  {
+    id: 'immortal',
+    of: ['immortal'],
+    name: 'Immortal',
+    gives: 'Bullets, fists and bikes pass through his health: the bar stays full.',
+    game: 'Every blow takes a piece of the energy bar; at the end of it, the T-800 is terminated.',
+    clip: { cheats: ['immortal'], from: 2478, pads: [[150, 0]], show: [2500, 2620], poster: 2615, band: [16, 200], compare: true },
+  },
+  {
+    id: 'lives',
+    of: ['lives'],
+    name: 'Lives never run out',
+    gives: 'Terminated as often as you like: he is back on the spot, with no life spent.',
+    game: 'Four lives, then the game is over.',
+    still: { from: 2478, pads: [[400, 0]], frame: 2850, band: [56, 72], cheats: [], label: 'Terminated — and no life spent' },
+  },
+  {
+    id: 'walk',
+    of: ['walk'],
+    name: 'Walks faster',
+    gives: 'Half as fast again: 3 pixels a frame for 2 (the game above, the hack below).',
+    game: 'A steady walk — there is no run in this game.',
+    clip: { cheats: ['walk'], from: 13070, pads: [[90, R]], show: [13072, 13160], poster: 13130, band: [160, 56], compare: true },
+  },
+  {
+    id: 'jump-high',
+    of: ['jump-high'],
+    name: 'Jumps higher',
+    gives: 'Nearly twice as high: 48 pixels up for 26 (the game above, the hack below).',
+    game: 'A jump of 26 pixels.',
+    clip: { cheats: ['jump-high'], from: 13070, pads: [[12, A], [70, 0]], show: [13070, 13130], poster: 13094, band: [112, 104], compare: true },
+  },
+  {
+    id: 'jump-far',
+    of: ['jump-far'],
+    name: 'Jumps farther',
+    gives: 'Half as far again across: 3 pixels a frame in the air for 2 (the game above, the hack below).',
+    game: 'About 70 pixels across in a jump.',
+    clip: { cheats: ['jump-far'], from: 13070, pads: [[12, A | R], [50, R]], show: [13070, 13115], poster: 13098, band: [144, 72], compare: true },
+  },
+  {
+    id: 'punch',
+    of: ['punch'],
+    name: 'One punch knocks a biker out',
+    gives: 'Level 1’s bikers and thugs fall at the first punch (the game above, the hack below).',
+    game: 'A thug takes four punches, a biker in a white vest six. With the gun codes on, B fires instead.',
+    clip: { cheats: ['punch'], from: 1640, pads: [[2, R], ...taps(100)], show: [1640, 1730], poster: 1662, band: [88, 128], compare: true },
+  },
 ];
 
 const byId = new Map(file.cheats.map((c) => [c.id, c]));
@@ -141,10 +196,10 @@ function frames(c: Clip, each: (f: number, px: Uint32Array) => void) {
   }
 }
 
-const rgb = (px: Uint32Array, scale: number, [top, lines]: [number, number], [left, cols]: [number, number] = [0, 256]) => {
+const rgb = (px: Uint32Array, scale: number, [top, lines]: [number, number], [left, cols]: [number, number] = [0, 256], stride = 256) => {
   const W = cols * scale, H = lines * scale, b = Buffer.alloc(W * H * 3);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const p = px[(top + ((y / scale) | 0)) * 256 + left + ((x / scale) | 0)], o = (y * W + x) * 3;
+    const p = px[(top + ((y / scale) | 0)) * stride + left + ((x / scale) | 0)], o = (y * W + x) * 3;
     // The NES picture's pixels are 0xRRGGBB.
     b[o] = (p >> 16) & 0xff, b[o + 1] = (p >> 8) & 0xff, b[o + 2] = p & 0xff;
   }
@@ -166,28 +221,53 @@ for (const h of HACKS) {
   if (h.clip && (!only || only.includes(h.id))) {
     const c = h.clip;
     const scale = 2;
+    const cols = c.cols?.[1] ?? 256, gap = 2, H = c.compare ? 2 * c.band[1] + gap : c.band[1];
     const ff = spawnSync('ffmpeg', [
-      '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${(c.cols?.[1] ?? 256) * scale}x${c.band[1] * scale}`, '-r', '60', '-i', '-',
+      '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${cols * scale}x${H * scale}`, '-r', '60', '-i', '-',
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', resolve(out, `${h.id}.mp4`),
     ], {
       input: (() => {
-        const parts: Buffer[] = [];
-        frames(c, (f, px) => {
-          parts.push(rgb(px, scale, c.band, c.cols));
-          if (f === c.poster) {
-            const [left, cols] = c.cols ?? [0, 256], cut = new Uint32Array(cols * c.band[1]);
-            for (let y = 0; y < c.band[1]; y++) for (let x = 0; x < cols; x++) cut[y * cols + x] = px[(c.band[0] + y) * 256 + left + x];
-            writeFileSync(resolve(out, `${h.id}.png`), encodePng(cut, cols, c.band[1], 1));
-          }
-        });
-        return Buffer.concat(parts);
+        const [left] = c.cols ?? [0, 256];
+        const cut = (px: Uint32Array) => {
+          const o = new Uint32Array(cols * c.band[1]);
+          for (let y = 0; y < c.band[1]; y++) for (let x = 0; x < cols; x++) o[y * cols + x] = px[(c.band[0] + y) * 256 + left + x];
+          return o;
+        };
+        // Each frame's picture, the band cut: with the hack, and (compared) without it.
+        const shots = (cheats: string[]) => {
+          const list: Uint32Array[] = [], posters: Uint32Array[] = [];
+          frames({ ...c, cheats }, (f, px) => {
+            list.push(cut(px));
+            if (f === c.poster) posters.push(cut(px));
+          });
+          return { list, poster: posters[0] };
+        };
+        const withIt = shots(c.cheats);
+        const without = c.compare ? shots(c.cheats.filter((id) => !h.of.includes(id))) : null;
+        const stack = (a: Uint32Array, b: Uint32Array | null) => {
+          if (!b) return a;
+          const o = new Uint32Array(cols * H).fill(0x9090a0);
+          o.set(b, 0);
+          o.set(a, cols * (c.band[1] + gap));
+          return o;
+        };
+        writeFileSync(resolve(out, `${h.id}.png`), encodePng(stack(withIt.poster, without?.poster ?? null), cols, H, 1));
+        return Buffer.concat(withIt.list.map((a, i) => rgb(stack(a, without?.list[i] ?? null), scale, [0, H], [0, cols], cols)));
       })(),
       maxBuffer: 1 << 30,
     });
     if (ff.status) throw new Error(`ffmpeg: ${ff.stderr}`);
     console.log(`${h.id}: ${c.show[1] - c.show[0] + 1} frames`);
   }
-  if (h.clip) Object.assign(row, { clip: `${h.id}.mp4`, poster: `${h.id}.png`, width: h.clip.cols?.[1] ?? 256, height: h.clip.band[1] });
+  if (h.clip) Object.assign(row, { clip: `${h.id}.mp4`, poster: `${h.id}.png`, width: h.clip.cols?.[1] ?? 256, height: h.clip.compare ? 2 * h.clip.band[1] + 2 : h.clip.band[1], ...(h.clip.compare ? { compare: true } : {}) });
+  if (h.still) {
+    const st = h.still;
+    if (!only || only.includes(h.id)) {
+      frames({ cheats: st.cheats, from: st.from, pads: st.pads, show: [st.frame, st.frame], poster: st.frame, band: st.band }, (_f, px) =>
+        writeFileSync(resolve(out, `${h.id}.png`), encodePng(px.subarray(st.band[0] * 256, (st.band[0] + st.band[1]) * 256), 256, st.band[1], 1)));
+    }
+    Object.assign(row, { stills: [{ src: `${h.id}.png`, label: st.label, width: 256, height: st.band[1] }] });
+  }
   rows.push(row);
 }
 

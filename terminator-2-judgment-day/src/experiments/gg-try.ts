@@ -45,6 +45,20 @@ export const SETS: Record<string, Code[]> = {
   // (`$BA01`-`$BA12`) becomes `LDA $04E8,X / LSR A / BCC $BA13 / JMP $B92F` — a shot's mark on it, and
   // it dies as the game's enemies die. ($BA06 is $0C already.)
   biker: [P(0xba01, 0xbd, 0xa5), P(0xba02, 0xe8, 0x66), P(0xba03, 0x04, 0x29), P(0xba04, 0x4a, 0x1f), P(0xba05, 0x90, 0xd0), P(0xba07, 0x4c, 0x20), P(0xba08, 0x2f, 0x6e), P(0xba09, 0xb9, 0xc7)],
+  // STATUS §28. Immortal: the blow on the T-800 (`$EAFC`: `EOR #$FF / SEC / ADC $071B`, his health
+  // less A) -> `LDA #$FF / SEC / ADC $071B`, his health less nothing.
+  immortal: [P(0xeafc, 0xa9, 0x49)],
+  // Lives kept: `DEC $071C` at `$8196` (a life lost) -> `LDA $071C`.
+  lives: [P(0x8196, 0xad, 0xce)],
+  // Walking faster, 3 px a frame for 2: left `LDA #$02` at `$9A1D` -> #$03; right `LDA #$02` at
+  // `$9A39` -> `ADC #$02` (A is 0 and the carry set there: 3) — its #$02 is in bank 8's music too.
+  walk: [P(0x9a1e, 0x03, 0x02), P(0x9a39, 0x69, 0xa9)],
+  // A longer jump: the jump's own steps across, `LDA #$02` at `$9CD3` and `$9CDF` -> #$03.
+  jumpFar: [P(0x9cd4, 0x03, 0x02), P(0x9ce0, 0x03, 0x02)],
+  // A higher jump: its first speed up, `LDA #$FC` at `$99EC` (into $F1 and $F2) -> #$FB (48 px for 26).
+  jumpHigh: [P(0x99ed, 0xfb, 0xfc)],
+  // A punch that knocks a biker out: oneBlow (the thugs, `$9B3A`) and the vests' `BPL` at `$B102`.
+  punch: [P(0x9b3b, 0x00, 0x02), P(0xb103, 0x00, 0x02)],
   // The rounds kept (STATUS §27): `DEC $EB / BNE $9E19` at `$9E11` (a round spent; at none the gun is
   // dropped, `$E9` = 0) -> `JMP $9E19`. With `ammo` (an empty gun still fires) the rounds never run out.
   ammoKeep: [P(0x9e11, 0x4c, 0xc6), P(0x9e12, 0x19, 0xeb), P(0x9e13, 0x9e, 0xd0)],

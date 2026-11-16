@@ -77,6 +77,17 @@ Genie: GKVPKGSX · EVVPSGVY · YEVPVGAL
 Cheats (address:value): 07E0:AD 07E1:17 07E2:07 07E3:10 07E4:0A 07E5:4E 07E6:17 07E7:07 07E8:20 07E9:BA 07EA:9D 07EB:A9
 07EC:02 07ED:85 07EE:E8 07EF:A5 07F0:F6 07F1:30 07F2:03 07F3:20 07F4:B7 07F5:9E 07F6:60
 
+## The T-800 himself
+
+| code | what it does |
+|---|---|
+| OXNVKXPK | immortal: no blow takes any of his health |
+| SXOATOVK | lives never run out: dying costs no life |
+| LAOOVZZA PTUOOXOX | walks faster: 3 pixels a frame for 2 (there is no run in this game) |
+| UNVOSOKN | jumps higher: nearly twice as high |
+| LESPKGZA LEVPEGZA | jumps farther: half as far again across |
+| AAUOULZA AAELLPZA | one punch knocks level 1's bikers and thugs out (without the gun codes: with them B fires) |
+
 ## More power (6 codes, optional)
 
 Five shots may fly at once and the strongest shot, as Cyberdyne's gun at full power.

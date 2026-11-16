@@ -56,6 +56,12 @@ const cheats = [
     genie: genie('jumpShot'),
     ram: JUMP_SHOT.map((value, i) => ({ address: `$${(JUMP_AT + i).toString(16).toUpperCase().padStart(4, '0')}`, value })),
   },
+  { id: 'immortal', name: 'Immortal', note: 'no blow takes any of his health (§28)', genie: genie('immortal') },
+  { id: 'lives', name: 'Lives never run out', note: 'dying costs no life (§28)', genie: genie('lives') },
+  { id: 'walk', name: 'Walks faster', note: '3 px a frame for 2 (§28)', genie: genie('walk') },
+  { id: 'jump-high', name: 'Jumps higher', note: 'nearly twice as high (§28)', genie: genie('jumpHigh') },
+  { id: 'jump-far', name: 'Jumps farther', note: 'half as far again across (§28)', genie: genie('jumpFar') },
+  { id: 'punch', name: 'One punch knocks a biker out', note: 'level 1, fists (without the gun codes, B fires instead) (§28)', genie: genie('punch') },
   { id: 'power', name: 'The strongest shot, five at once', note: 'Cyberdyne’s gun at full power (§19)', needs: ['gun'], genie: genie('power6') },
 ];
 
