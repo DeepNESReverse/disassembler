@@ -2,9 +2,12 @@
  * The player's page for any game of the ROM library (/?rom=<file>, server.ts): the cartridge on
  * xrom-libs' NES at the NES's rate, the pads from the keyboard (nes-explorer's keys) or a gamepad,
  * the sound through @xromdev/apu, a save slot and a reset. client.ts without Alien 3's switches.
+ * The game's cheats, when a game folder of the repository has them for this cartridge (/cheats,
+ * cheats.ts): switches beside the picture, remembered per game in this browser.
  */
 import { Apu, mixApu, OutputFilters, type ChannelBuffers } from '@xromdev/apu';
 import { BUTTON, Machine, loadState, saveState } from '../machine.ts';
+import { Cheats, toggle, type CheatFile } from './cheats.ts';
 
 const HZ = 60.0988;
 const $ = (id: string) => document.getElementById(id) as HTMLElement & HTMLInputElement;
@@ -24,6 +27,55 @@ try {
   throw e;
 }
 $('cart').textContent = `mapper ${m.cart.mapper} (${m.nes.mapper.name}), PRG ${m.cart.prg.length / 1024} KB, CHR ${m.cart.chr.length / 1024} KB`;
+
+// The cheats: none unless a game folder has them for this cartridge.
+const cheats = new Cheats(m);
+const cheatKey = `cheats:${name}`;
+let cheatFile: CheatFile | null = null;
+let cheatsOn = new Set<string>();
+try {
+  const response = await fetch(`/cheats?file=${encodeURIComponent(name)}`);
+  if (response.ok) cheatFile = (await response.json()) as CheatFile;
+} catch { /* no cheats */ }
+function showCheats() {
+  if (!cheatFile) return;
+  const file = cheatFile;
+  cheats.set(file.cheats.filter((c) => cheatsOn.has(c.id)));
+  try { localStorage.setItem(cheatKey, JSON.stringify([...cheatsOn])); } catch { /* not kept */ }
+  const box = $('cheats');
+  box.replaceChildren(
+    ...file.cheats.map((c) => {
+      const label = document.createElement('label');
+      label.className = 'sw';
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.checked = cheatsOn.has(c.id);
+      input.onchange = () => {
+        cheatsOn = toggle(file, cheatsOn, c.id, input.checked);
+        showCheats();
+        toast(`${c.name}: ${input.checked ? 'on' : 'off'}`);
+        input.blur();
+      };
+      const text = document.createElement('span');
+      text.textContent = c.name;
+      const note = document.createElement('span');
+      note.className = 'note';
+      note.textContent = [c.note, c.genie?.length ? c.genie.join(' ') : ''].filter(Boolean).join(' — ');
+      text.append(note);
+      label.append(input, text);
+      return label;
+    })
+  );
+  $('cheatFor').textContent = `${file.game}${file.for ? `, ${file.for}` : ''}${file.source ? ` · ${file.source}` : ''}`;
+  $('cheatBox').hidden = false;
+}
+if (cheatFile) {
+  try {
+    const kept = JSON.parse(localStorage.getItem(cheatKey) ?? '[]') as string[];
+    cheatsOn = new Set(kept.filter((id) => cheatFile!.cheats.some((c) => c.id === id)));
+  } catch { /* none kept */ }
+  showCheats();
+}
 
 // The picture.
 const canvas = $('screen') as unknown as HTMLCanvasElement;
@@ -141,6 +193,7 @@ function pad(): number {
 
 function step(quiet = false) {
   const frameStart = m.cpu.cycles;
+  cheats.frame();
   m.frame(pad());
   sound(frameStart, quiet);
 }

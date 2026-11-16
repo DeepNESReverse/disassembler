@@ -30,3 +30,31 @@ The cartridges are not here and never will be: bring your own dumps. The FCEUX r
 `recordings` release, one archive per game.
 
 Each folder used to be its own `disasm-<game>` repository; their histories are kept here.
+
+## Cheats
+
+Whatever taking a game apart finds that changes play — a cell that holds the health, a branch that makes a gun of
+a fist — goes into that game folder's `cheats.json`, in one format, so every player here offers it: the player of
+any cartridge (`alien-3/src/play`, `/?rom=<file>`, the workshop's Play button) finds the file by the cartridge
+itself and shows its cheats as switches.
+
+```json
+{
+  "game": "Terminator 2: Judgment Day",
+  "for": "the USA cartridge",
+  "roms": ["<SHA-1 of the PRG and CHR, the 16-byte header (and any trainer) left out>"],
+  "source": "where the findings are proved (STATUS sections)",
+  "cheats": [
+    { "id": "gun", "name": "A gun from the start", "note": "…", "genie": ["XXKPOIVZ", "ZEKPXSOT"] },
+    { "id": "pose-big", "name": "…", "pick": "pose", "needs": ["gun"], "genie": ["…"] },
+    { "id": "lives", "name": "…", "ram": [{ "address": "$0711", "value": 9 }] }
+  ]
+}
+```
+
+- `genie`: Game Genie codes, 6 or 8 letters — the 8-letter ones compare the cartridge's byte, so a code changes
+  only its own bank's code; they work the same in FCEUX (Tools › Cheats) and on a real Genie.
+- `ram`: cells held at a value every frame (FCEUX's own cheats).
+- `pick`: cheats of a group exclude each other; `needs`: the cheats switched on with it.
+- A code must be proved on the game as the rest of the folder's findings are (STATUS). Where a game builds the file
+  from its experiments, rebuild it rather than edit it (`terminator-2-judgment-day/src/cheats.ts`).
