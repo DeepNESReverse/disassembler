@@ -45,6 +45,8 @@ const HOUSE = WORLD.house.inside.section;
 // A section shown apart from the whole mountain (none now: section 14 is glued, by the user's word).
 const APART = WORLD.apart[0] ?? -1;
 const LAST = SECTIONS - 1;
+/** `?short`: the page as a vertical promo (maps-run's short.js; the script is `SHORT` below). */
+const IN_SHORT = new URLSearchParams(location.search).has('short');
 // The page's levels: 0 the whole mountain, n section n as the user counts them (from 1) — the
 // site's links open a section's map on `#level=n`, its number in levels.json.
 const WHOLE = 0;
@@ -284,7 +286,8 @@ const run = {
     document.getElementById('house').classList.toggle('on', inside);
     // After the page's frame: onFrame runs inside it, before it scrolls by the zoom and follow it
     // read at its start, which would undo these.
-    if (page) setTimeout(() => run.houseView(inside));
+    // (Not in the short: its own camera moves the view.)
+    if (page && !IN_SHORT) setTimeout(() => run.houseView(inside));
   },
   houseView(inside) {
     const follow = document.getElementById('tkFollow');
@@ -317,11 +320,78 @@ const run = {
   },
 };
 
+// ---------------------------------------------------------------- the short: the mountain glued
+// The user's pick (2026-11-16): "the glued mountain". One screen of the game first, alone; it turns
+// out to be a window on a map; the map turns out to be the whole mountain, the run climbing it fast;
+// then the view sweeps the mountain from its foot to its top with the whole route on it.
+// The run's frames are the whole mountain's kept ones (the story screens and starts cut, as on the
+// page): at ×1 for the first seconds, then faster and faster to the top by T_TOP; from T_TOP the run
+// stands at its first frame again, so that the route ahead of it is the whole climb. The sound is
+// the run's own from its first frame, at ×1 (section 1's tune), whatever the picture's speed.
+const SHORT = (() => {
+  const T_SLOW = 5.5, T_FAST = 8, T_TOP = 17, END = 22.5;
+  let kept = null;
+  const keptFrames = () => {
+    if (kept) return kept;
+    const span = spans.find((sp) => sp[0] === WHOLE);
+    kept = [];
+    for (let f = span[1]; f <= span[2]; f++) if (!cut[f]) kept.push(f);
+    return kept;
+  };
+  /** The index into the kept frames at t: ×1, then a ramp to speed S, which reaches the top at T_TOP. */
+  const indexAt = (t) => {
+    const n = keptFrames().length - 1, hz = 60;
+    const a = hz * T_SLOW, ramp = hz * (T_FAST - T_SLOW);
+    const S = (n - a - ramp / 2) / (ramp / 2 + hz * (T_TOP - T_FAST));
+    if (t < T_SLOW) return hz * t;
+    if (t < T_FAST) { const d = t - T_SLOW; return a + hz * (d + ((S - 1) * d * d) / (2 * (T_FAST - T_SLOW))); }
+    if (t < T_TOP) return a + (ramp * (1 + S)) / 2 + hz * S * (t - T_FAST);
+    return 0;
+  };
+  // The sweep: the whole height of the mountain in the stage, from its foot (left) to its top.
+  const Z_SWEEP = 0.2, HALF = 540 / 2 / Z_SWEEP;
+  return {
+    game: 'Cliffhanger', folder: 'cliffhanger', level: WHOLE, start: 0, music: END,
+    frameAt: (t) => { const k = keptFrames(); return k[Math.max(0, Math.min(k.length - 1, Math.round(indexAt(t))))]; },
+    buttons: [{ id: 'trailBox', label: 'route' }, { id: 'itemsBox', label: 'items' }],
+    initial: { trailBox: false, itemsBox: false },
+    cams: [
+      { t: 0, cam: { z: 'frame', clamp: false } },
+      // The camera keeps the game's frame in the middle (no clamp: the mountain is a staircase, the
+      // dark round it is fine); a section is a band ~384 px high, so the climb is seen close.
+      { t: 3.4, dur: 1.8, cam: { z: 1, clamp: false } },
+      { t: 5.8, dur: 2.2, cam: { z: 0.6, clamp: false } },
+      { t: T_TOP - 0.2, dur: 1.2, cam: { z: Z_SWEEP, cx: HALF, cy: WORLD.h / 2 } },
+      { t: T_TOP + 1, dur: 4, cam: { z: Z_SWEEP, cx: WORLD.w - HALF, cy: WORLD.h / 2 } },
+    ],
+    // The dark round the game's frame: whole at first, gone as the map shows, a little back while the
+    // run climbs (the frame is the camera), gone for the sweep.
+    mask: [{ t: 0, dur: 0.01, to: 1 }, { t: 3.4, dur: 1.4, to: 0 }, { t: 8.6, dur: 1, to: 0.4 }, { t: T_TOP - 0.4, dur: 0.8, to: 0 }],
+    events: [
+      { t: 9, click: 'trailBox' },
+      { t: 12.8, click: 'itemsBox' },
+    ],
+    captions: [
+      { from: 0, to: 3.3, text: 'An ordinary NES screen…', sub: 'Cliffhanger (1993)', big: true },
+      { from: 3.6, to: 5.7, text: '…is a window on a map' },
+      { from: 6, to: 8.8, text: 'The game splits it into 15 sections', sub: 'and never shows them together' },
+      { from: 9.1, to: 12.6, text: 'We glued them back', sub: 'straight from the cartridge' },
+      { from: 12.9, to: 16.8, text: 'One mountain, one climb', sub: 'klmz&#39;s speedrun, every item on the way' },
+      { from: 17.2, to: 22.3, text: 'The whole mountain', sub: 'all 15 sections in one piece' },
+    ],
+    end: { path: '/games/cliffhanger/maps', line: 'The whole mountain, the speedrun,<br>every object — open it there' },
+    // The cover: the mountain's first step — sections 2 and 3 meeting the climb up section 3 (the
+    // pieces at x 4944 / 5264), the route on it, the hook big.
+    cover: { t: 19.5, z: 0.42, cx: 5100, cy: 1720, eye: 600, text: 'The whole mountain', sub: 'Cliffhanger (NES) · glued from 15 sections' },
+  };
+})();
+
 // Set by mountRunPage's return; its hooks may run before (the first level is picked in it).
 let page = null;
 page = mountRunPage({
   title: 'Cliffhanger',
   levelWord: 'map',
+  short: SHORT,
   levels: [
     { n: WHOLE, label: `The whole mountain (1-${APART >= 0 ? APART : SECTIONS})` },
     ...Array.from({ length: SECTIONS }, (_, s) => ({ n: levelOfSection(s), label: `Section ${s + 1}${s === HOUSE ? ' — the house' : s === LAST ? ' — the last fight' : ''}` })),
