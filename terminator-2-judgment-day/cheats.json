@@ -100,6 +100,113 @@
       ]
     },
     {
+      "id": "jump-shot",
+      "name": "Shoot in the jump",
+      "note": "B fires in the air too, and the jump goes on (§26)",
+      "needs": [
+        "gun"
+      ],
+      "genie": [
+        "GKVPKGSX",
+        "AEVPSGVY",
+        "AVVPVGAL"
+      ],
+      "ram": [
+        {
+          "address": "$6000",
+          "value": 173
+        },
+        {
+          "address": "$6001",
+          "value": 23
+        },
+        {
+          "address": "$6002",
+          "value": 7
+        },
+        {
+          "address": "$6003",
+          "value": 16
+        },
+        {
+          "address": "$6004",
+          "value": 10
+        },
+        {
+          "address": "$6005",
+          "value": 78
+        },
+        {
+          "address": "$6006",
+          "value": 23
+        },
+        {
+          "address": "$6007",
+          "value": 7
+        },
+        {
+          "address": "$6008",
+          "value": 32
+        },
+        {
+          "address": "$6009",
+          "value": 186
+        },
+        {
+          "address": "$600A",
+          "value": 157
+        },
+        {
+          "address": "$600B",
+          "value": 169
+        },
+        {
+          "address": "$600C",
+          "value": 2
+        },
+        {
+          "address": "$600D",
+          "value": 133
+        },
+        {
+          "address": "$600E",
+          "value": 232
+        },
+        {
+          "address": "$600F",
+          "value": 165
+        },
+        {
+          "address": "$6010",
+          "value": 246
+        },
+        {
+          "address": "$6011",
+          "value": 48
+        },
+        {
+          "address": "$6012",
+          "value": 3
+        },
+        {
+          "address": "$6013",
+          "value": 32
+        },
+        {
+          "address": "$6014",
+          "value": 183
+        },
+        {
+          "address": "$6015",
+          "value": 158
+        },
+        {
+          "address": "$6016",
+          "value": 96
+        }
+      ]
+    },
+    {
       "id": "power",
       "name": "The strongest shot, five at once",
       "note": "Cyberdyne’s gun at full power (§19)",

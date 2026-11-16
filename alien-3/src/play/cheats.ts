@@ -2,11 +2,11 @@
  * Cheats for the player of any game (any.ts): a game folder's cheats.json — what its analysis found
  * that changes play, in the repository's one format (README, "Cheats") — put on the NES while the
  * page plays. A cheat is Game Genie codes (6 or 8 letters, the 8-letter ones with the cartridge's
- * byte to compare, so they change the code only in its own bank) and/or RAM cells held at a value
- * every frame (FCEUX's own cheats); `pick` makes cheats of a group exclusive, `needs` turns on the
- * cheats one cannot work without.
+ * byte to compare, so they change the code only in its own bank) and/or cells below $8000 held at a
+ * value (FCEUX's own cheats: the reads answered); `pick` makes cheats of a group exclusive, `needs`
+ * turns on the cheats one cannot work without.
  *
- *   const cheats = new Cheats(machine);  cheats.set([...]);  // and before every frame: cheats.frame()
+ *   const cheats = new Cheats(machine);  cheats.set([...]);
  */
 import type { Machine } from '../machine.ts';
 
@@ -42,17 +42,23 @@ const addressOf = (a: string | number) => (typeof a === 'number' ? a : parseInt(
 
 export class Cheats {
   private codes = new Map<number, Code>();
-  private held: { address: number; value: number }[] = [];
-  private m: Machine;
+  private held = new Map<number, number>();
 
+  /**
+   * Both kinds act on the CPU's reads, as FCEUX's do: a held cell answers its value while the game's
+   * own writes stay in the RAM under it — so a cell of the cartridge's RAM ($6000-$7FFF) can hold code
+   * too (a routine laid there, called by a Genie code's JSR).
+   */
   constructor(m: Machine) {
-    this.m = m;
     const n = m.nes as unknown as { read(a: number): number };
     const read = n.read.bind(n);
     n.read = (a: number) => {
       const v = read(a);
-      if (a < 0x8000 || !this.codes.size) return v;
-      const c = this.codes.get(a);
+      if (a < 0x8000) {
+        const h = this.held.size ? this.held.get(a) : undefined;
+        return h ?? v;
+      }
+      const c = this.codes.size ? this.codes.get(a) : undefined;
       return c && (c.compare === undefined || c.compare === v) ? c.value : v;
     };
   }
@@ -60,13 +66,11 @@ export class Cheats {
   /** The cheats on now (replacing the earlier set). */
   set(on: Cheat[]) {
     this.codes = new Map(on.flatMap((c) => (c.genie ?? []).map(decodeGenie)).map((c) => [c.address, c]));
-    this.held = on.flatMap((c) => (c.ram ?? []).map((r) => ({ address: addressOf(r.address) & 0x7ff, value: r.value & 0xff })));
+    this.held = new Map(on.flatMap((c) => (c.ram ?? []).map((r) => [addressOf(r.address), r.value & 0xff] as const)));
   }
 
-  /** Before each frame: the held RAM cells put back. */
-  frame() {
-    for (const h of this.held) this.m.ram[h.address] = h.value;
-  }
+  /** Kept for the callers: the held cells answer reads, nothing to do between frames. */
+  frame() {}
 }
 
 /**

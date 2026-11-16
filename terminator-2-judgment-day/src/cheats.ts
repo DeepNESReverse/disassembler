@@ -18,6 +18,25 @@ const rom = romFile();
 const body = rom.subarray(16 + (rom[6] & 4 ? 512 : 0), 16 + (rom[6] & 4 ? 512 : 0) + rom[4] * 0x4000 + rom[5] * 0x2000);
 const sha1 = createHash('sha1').update(body).digest('hex');
 
+/**
+ * The jump's shot (STATUS §26): a routine in the cartridge's RAM at $6000 (held cells, as FCEUX's
+ * cheats hold them), called instead of the jump's animation step (`$9CE4` → `JMP $6000`): B pressed
+ * (`$0717`) → the attack `$9DBA` (with the gun codes, a shot), the jump's mode put back (`$E8` = 2;
+ * the shot sets $0E), then the animation step it replaced (`LDA $F6 / BMI / JSR $9EB7`).
+ */
+const JUMP_SHOT = [
+  0xad, 0x17, 0x07, // LDA $0717
+  0x10, 0x0a, //       BPL $600F
+  0x4e, 0x17, 0x07, // LSR $0717
+  0x20, 0xba, 0x9d, // JSR $9DBA
+  0xa9, 0x02, //       LDA #$02
+  0x85, 0xe8, //       STA $E8
+  0xa5, 0xf6, //       LDA $F6      ($600F)
+  0x30, 0x03, //       BMI $6016
+  0x20, 0xb7, 0x9e, // JSR $9EB7
+  0x60, //             RTS          ($6016)
+];
+
 const genie = (...sets: string[]) => sets.flatMap((s) => SETS[s]).map(encode);
 const cheats = [
   { id: 'gun', name: 'A gun from the start', note: 'B always fires, never punches, on every level (§17)', genie: genie('gun') },
@@ -27,11 +46,21 @@ const cheats = [
   { id: 'level-1', name: 'Level 1’s enemies die of one shot', note: 'there the game has no gun: its enemies only ever feel a fist (§18, §19, §25)', needs: ['gun'], genie: genie('askShot', 'takeMark', 'oneBlow', 'vest') },
   { id: 'boss', name: 'The bar’s boss takes shots', note: 'a point of health a shot, seven kill it (§20)', needs: ['gun', 'level-1'], genie: genie('boss') },
   { id: 'biker', name: 'The biker on a motorbike dies of a shot', note: 'in the game he cannot be killed at all (§23, §24)', needs: ['gun'], genie: genie('biker') },
+  {
+    id: 'jump-shot',
+    name: 'Shoot in the jump',
+    note: 'B fires in the air too, and the jump goes on (§26)',
+    needs: ['gun'],
+    genie: genie('jumpShot'),
+    ram: JUMP_SHOT.map((value, i) => ({ address: `$${(0x6000 + i).toString(16).toUpperCase()}`, value })),
+  },
   { id: 'power', name: 'The strongest shot, five at once', note: 'Cyberdyne’s gun at full power (§19)', needs: ['gun'], genie: genie('power6') },
 ];
 
 const doc = readFileSync('fceux/GAME-GENIE.md', 'utf8');
-const missing = cheats.flatMap((c) => c.genie).filter((code) => !doc.includes(code));
+// The jump's shot needs RAM cheats too, which a Game Genie has not: GAME-GENIE.md names it apart.
+const ramToo = new Set(cheats.filter((c) => 'ram' in c).flatMap((c) => c.genie));
+const missing = cheats.flatMap((c) => c.genie).filter((code) => !ramToo.has(code) && !doc.includes(code));
 if (missing.length) throw new Error(`not in fceux/GAME-GENIE.md: ${missing.join(' ')}`);
 
 const file = {

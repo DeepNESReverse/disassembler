@@ -565,3 +565,26 @@ been tried on the thugs `$0B` only.
   game.
 - The codes' compared bytes are each in bank 1 only. In GAME-GENIE.md and in cheats.json's "Level 1"
   (now 12 codes).
+
+## 26. Shooting in the jump
+
+The user asked for it. The T-800's modes go by `$E8` through the table at `$994C` (an RTS jump at
+`$9941`): 0 standing and walking, 2 the jump (`$9C62`), $0C a punch, $0E a shot. Only mode 0 reads B:
+the scanline IRQ sets `$0717` on a press, `$99F7` takes it to the attack `$9DBA`; the jump reads none
+of it and clears it on landing (`$9C7E`). The attack's gun path ends in mode $0E (two frames still,
+then mode 0 — on the ground a stand, in the air a straight fall), so calling it is not enough: the
+jump's mode must be put back.
+
+- There is no room for that in the code: no run of free bytes in the fixed banks or the player's bank
+  (the one 25-byte run, `$9E88`, is a table). The cartridge's RAM is: the board's $6000-$7FFF is never
+  protected (`$A001` is never written), the game never writes there and reads only `$713D/$713E`
+  (`$92A9`, `$8C07`, `$8DEA`).
+- So the cheat lays a routine at `$6000`-`$6016` as held cells (`src/cheats.ts` JUMP_SHOT): `LDA $0717 /
+  BPL / LSR $0717 / JSR $9DBA / LDA #2 / STA $E8`, then the jump's own animation step `LDA $F6 / BMI /
+  JSR $9EB7 / RTS`; and three Genie codes turn that step at `$9CE4` into `JMP $6000` (each compared
+  byte in bank 2 only; banks 0, 2, 4, 6, 8 sit at `$8000` over the run). The player's cheats now answer
+  reads, as FCEUX's do, so held cells may be code (alien-3/src/play/cheats.ts).
+- Tried (`src/experiments/jump-shot.ts 1700`, through the player's Cheats and cheats.json): a jump with
+  B on its 8th and 20th frames — without the cheat no shot; with it shots on 1 709 and 1 721, the
+  jump's heights frame for frame the same as without (128 … 102 … 128, mode 0 on landing),
+  runs/jump-shot.png. Not tried in FCEUX; GAME-GENIE.md lists the 23 cells for its Cheats window.

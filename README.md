@@ -54,7 +54,10 @@ itself and shows its cheats as switches.
 
 - `genie`: Game Genie codes, 6 or 8 letters — the 8-letter ones compare the cartridge's byte, so a code changes
   only its own bank's code; they work the same in FCEUX (Tools › Cheats) and on a real Genie.
-- `ram`: cells held at a value every frame (FCEUX's own cheats).
+- `ram`: cells below $8000 held at a value — the CPU's reads of them answered, the game's writes kept
+  under them, as FCEUX's own cheats do. Cells of the cartridge's RAM ($6000-$7FFF, where the game leaves
+  it alone) can so hold a routine of the cheat's own, called by a Genie code's `JMP`/`JSR` — room the
+  game's code has not (`terminator-2-judgment-day`, shooting in the jump).
 - `pick`: cheats of a group exclude each other; `needs`: the cheats switched on with it.
 - A code must be proved on the game as the rest of the folder's findings are (STATUS). Where a game builds the file
   from its experiments, rebuild it rather than edit it (`terminator-2-judgment-day/src/cheats.ts`).

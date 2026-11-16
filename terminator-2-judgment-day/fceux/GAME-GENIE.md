@@ -62,6 +62,18 @@ needed with them.
 | YZEUEXTV | |
 | OLEUOZNK | …(8 codes, one change of 9 bytes; his engine's random roar is gone for it) |
 
+## Shooting in the jump (FCEUX cheats, not a Genie alone)
+
+In the game B does nothing in the air. This one needs a small routine laid in the cartridge's RAM, so
+besides 3 Genie codes it takes 23 plain cheats (Tools › Cheats… → Address, Value → Add), every one;
+with the gun codes, B fires in the jump and the jump goes on.
+
+Genie: GKVPKGSX · AEVPSGVY · AVVPVGAL
+
+Cheats (address:value): 6000:AD 6001:17 6002:07 6003:10 6004:0A 6005:4E 6006:17 6007:07 6008:20
+6009:BA 600A:9D 600B:A9 600C:02 600D:85 600E:E8 600F:A5 6010:F6 6011:30 6012:03 6013:20 6014:B7
+6015:9E 6016:60
+
 ## More power (6 codes, optional)
 
 Five shots may fly at once and the strongest shot, as Cyberdyne's gun at full power.
