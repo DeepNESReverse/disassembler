@@ -38,6 +38,8 @@ interface Clip {
   poster: number;
   /** The lines shown, [first, count]: the band where it happens (the sky above is empty). */
   band: [number, number];
+  /** The columns shown, [first, count] (all 256 when not said): the action's, a little larger. */
+  cols?: [number, number];
 }
 
 interface Hack {
@@ -97,7 +99,7 @@ const HACKS: Hack[] = [
     name: 'The biker on a motorbike can be shot',
     gives: 'One bullet and he blinks out, like any enemy the game kills.',
     game: 'He cannot be hurt at all: he runs the T-800 down, rides off and comes back — you can only jump him.',
-    clip: { cheats: ['gun', 'ammo', 'pose-big', 'biker'], from: 6690, pads: [[2, R], [53, 0], ...taps(70)], show: [6722, 6800], poster: 6745, band: [156, 60] },
+    clip: { cheats: ['gun', 'ammo', 'pose-big', 'biker'], from: 6690, pads: [[2, R], [12, 0], ...taps(24), [60, 0]], show: [6700, 6772], poster: 6712, band: [156, 60], cols: [111, 145] },
   },
   {
     id: 'jump-shot',
@@ -139,10 +141,10 @@ function frames(c: Clip, each: (f: number, px: Uint32Array) => void) {
   }
 }
 
-const rgb = (px: Uint32Array, scale: number, [top, lines]: [number, number]) => {
-  const W = 256 * scale, H = lines * scale, b = Buffer.alloc(W * H * 3);
+const rgb = (px: Uint32Array, scale: number, [top, lines]: [number, number], [left, cols]: [number, number] = [0, 256]) => {
+  const W = cols * scale, H = lines * scale, b = Buffer.alloc(W * H * 3);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const p = px[(top + ((y / scale) | 0)) * 256 + ((x / scale) | 0)], o = (y * W + x) * 3;
+    const p = px[(top + ((y / scale) | 0)) * 256 + left + ((x / scale) | 0)], o = (y * W + x) * 3;
     // The NES picture's pixels are 0xRRGGBB.
     b[o] = (p >> 16) & 0xff, b[o + 1] = (p >> 8) & 0xff, b[o + 2] = p & 0xff;
   }
@@ -165,14 +167,18 @@ for (const h of HACKS) {
     const c = h.clip;
     const scale = 2;
     const ff = spawnSync('ffmpeg', [
-      '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${256 * scale}x${c.band[1] * scale}`, '-r', '60', '-i', '-',
+      '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${(c.cols?.[1] ?? 256) * scale}x${c.band[1] * scale}`, '-r', '60', '-i', '-',
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', resolve(out, `${h.id}.mp4`),
     ], {
       input: (() => {
         const parts: Buffer[] = [];
         frames(c, (f, px) => {
-          parts.push(rgb(px, scale, c.band));
-          if (f === c.poster) writeFileSync(resolve(out, `${h.id}.png`), encodePng(px.subarray(c.band[0] * 256, (c.band[0] + c.band[1]) * 256), 256, c.band[1], 1));
+          parts.push(rgb(px, scale, c.band, c.cols));
+          if (f === c.poster) {
+            const [left, cols] = c.cols ?? [0, 256], cut = new Uint32Array(cols * c.band[1]);
+            for (let y = 0; y < c.band[1]; y++) for (let x = 0; x < cols; x++) cut[y * cols + x] = px[(c.band[0] + y) * 256 + left + x];
+            writeFileSync(resolve(out, `${h.id}.png`), encodePng(cut, cols, c.band[1], 1));
+          }
         });
         return Buffer.concat(parts);
       })(),
@@ -181,7 +187,7 @@ for (const h of HACKS) {
     if (ff.status) throw new Error(`ffmpeg: ${ff.stderr}`);
     console.log(`${h.id}: ${c.show[1] - c.show[0] + 1} frames`);
   }
-  if (h.clip) Object.assign(row, { clip: `${h.id}.mp4`, poster: `${h.id}.png`, width: 256, height: h.clip.band[1] });
+  if (h.clip) Object.assign(row, { clip: `${h.id}.mp4`, poster: `${h.id}.png`, width: h.clip.cols?.[1] ?? 256, height: h.clip.band[1] });
   rows.push(row);
 }
 
