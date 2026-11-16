@@ -4,7 +4,7 @@
   "roms": [
     "dbf35d2f94d0f5f6b39621e8a29e864eeaede173"
   ],
-  "source": "terminator-2-judgment-day/STATUS.md §17-§36, fceux/GAME-GENIE.md",
+  "source": "terminator-2-judgment-day/STATUS.md §17-§37, fceux/GAME-GENIE.md",
   "cheats": [
     {
       "id": "gun",
@@ -727,6 +727,51 @@
           "address": "$07B2",
           "value": 13
         }
+      ]
+    },
+    {
+      "id": "start-bar",
+      "name": "Start in the bar",
+      "pick": "start",
+      "note": "a new game begins there, its own scenes first (§37)",
+      "genie": [
+        "IAOAGAAA"
+      ]
+    },
+    {
+      "id": "start-bike",
+      "name": "Start on the bike",
+      "pick": "start",
+      "note": "a new game begins there, its own scenes first (§37)",
+      "genie": [
+        "PAOAGAAA"
+      ]
+    },
+    {
+      "id": "start-hospital",
+      "name": "Start in the hospital",
+      "pick": "start",
+      "note": "a new game begins there, its own scenes first (§37)",
+      "genie": [
+        "ZAOAGAAA"
+      ]
+    },
+    {
+      "id": "start-cyberdyne",
+      "name": "Start at Cyberdyne",
+      "pick": "start",
+      "note": "a new game begins there, its own scenes first (§37)",
+      "genie": [
+        "LAOAGAAA"
+      ]
+    },
+    {
+      "id": "start-mill",
+      "name": "Start in the steel mill",
+      "pick": "start",
+      "note": "a new game begins there, its own scenes first (§37)",
+      "genie": [
+        "GAOAGAAA"
       ]
     },
     {

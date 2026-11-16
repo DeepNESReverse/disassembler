@@ -91,6 +91,15 @@ export const SETS: Record<string, Code[]> = {
   // `$BD2C`) `8B×6` -> ×1. And a thug winding up (state 5, the picture $64 for 14 frames) takes a blow:
   // `CMP #$64 / BNE $991D` at `$9914` (bank 0) -> `BCS` (all its pictures are $64 and up).
   reelShort: [P(0xbacd, 0x01, 0x08), P(0xbd2e, 0x01, 0x06), P(0x9916, 0xb0, 0xd0)],
+  // STATUS §37. A new game on another level: `LDX #$00` at `$8013` (the level's index `$06F8` into
+  // the order at `$8037`: 6 the truck stop, 1 the bike, 3 the hospital, 5 Cyberdyne, 0 the steel
+  // mill, 8 the bar) -> `LDX #n`. Bank 2's alone of the banks read at `$8014` (bank 5 has a 00 there
+  // too, never at `$8000` in the run).
+  start5: [P(0x8014, 5, 0x00)],
+  start1: [P(0x8014, 1, 0x00)],
+  start2: [P(0x8014, 2, 0x00)],
+  start3: [P(0x8014, 3, 0x00)],
+  start4: [P(0x8014, 4, 0x00)],
   // The hospital's elevator rides without a new card: `LDA $0736 / CMP $0737 / BNE` (cards held,
   // cards at the last ride) at `$A899` -> `BCS` (never fewer: always).
   elevator: [P(0xa899, 0xb0, 0xd0)],

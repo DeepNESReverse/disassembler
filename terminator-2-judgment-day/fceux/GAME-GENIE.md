@@ -8,6 +8,20 @@ compare, so it changes the code only where it is meant to.
 **FCEUX:** Tools › Cheats… → type a code into the Game Genie field → Add (repeat for every code).
 The codes are for the USA cartridge.
 
+## Start on any level (one of these)
+
+A new game begins on that level instead of the truck stop, with its own scenes first (press Start
+through them, as the game asks) and the gun the game gives there; the levels after it follow as in
+the game.
+
+| code | the game starts in |
+|---|---|
+| IAOAGAAA | the bar (level 1’s end) |
+| PAOAGAAA | level 2 — the flood channel |
+| ZAOAGAAA | level 3 — the hospital |
+| LAOAGAAA | level 4 — Cyberdyne |
+| GAOAGAAA | level 5 — the steel mill |
+
 ## The gun (8 codes)
 
 | code | what it does |

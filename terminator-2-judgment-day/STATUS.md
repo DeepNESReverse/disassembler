@@ -842,3 +842,23 @@ The user asked for the bikers to take blows faster: with §35's fists most punch
   three blows at 1 642, 1 650, 1 660) for 1 724 without the codes; a vest from 2 906, a blow every 5
   frames for every 10, down at 2 939 for 2 964. With the game's own fists the thug is down at 1 683
   for 1 720.
+
+## 37. Start on any level
+
+The user asked for the levels to be picked (`src/experiments/start-try.ts`).
+
+- **The game's order.** A new game (`$8000`, bank 2) does `LDX #$00 / LDA $8037,X / STX $06F8 / STA
+  $D1` at `$8013`: `$06F8` is the level's index into the areas at `$8037` — 6 (the truck stop), 1 (the
+  bike), 3 (the hospital), 5 (Cyberdyne), 0 (the steel mill), 8 (the bar) — and after an area
+  (`$8092 JSR $8DCE` returns) `$80A4` takes the next from `$06F8`, which the areas set themselves (the
+  bar's door 5, its boss 1; the run: 1 on 9 005, 2 on 12 421, 3 on 17 430, 4 on 34 234).
+- **The codes:** `LDX #$00` → `#n` at `$8014` (IAOAGAAA PAOAGAAA ZAOAGAAA LAOAGAAA GAOAGAAA: the bar, the bike, the hospital,
+  Cyberdyne, the mill). Of the banks the run reads at `$8014` (0, 2, 4, 6, 8) only bank 2 has its 00;
+  bank 5 has one too and is never there.
+- Tried from the power-on with the run's pads to 1 250 (the title, Start), then right held and the
+  immortal code: every one is in its area by 1 040 with health 56 and 4 lives, its own scenes first
+  (the T-1000 and John for the hospital, the mission bonus for Cyberdyne and the mill). The bike rides
+  (x 1 412 by 4 560), Cyberdyne gives its big gun (`$E9` 1) and walks (x 1 508 by 3 960), the bar
+  walks (x 324 by 2 040), the mill plays (lives lost to it, right held). The hospital waits on the
+  T-800's portrait for Start (the run presses it there, 12 464-12 698); with Start pressed it begins
+  with the bar's shotgun (`$E9` 2).

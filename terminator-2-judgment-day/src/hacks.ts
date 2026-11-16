@@ -117,6 +117,13 @@ const HACKS: Hack[] = [
     clip: { cheats: ['gun', 'ammo', 'pose-big', 'biker'], from: 6690, pads: [[2, R], [12, 0], ...taps(24), [60, 0]], show: [6705, 6772], poster: 6712, band: [156, 60], cols: [111, 145] },
   },
   {
+    id: 'start',
+    of: ['start-bar', 'start-bike', 'start-hospital', 'start-cyberdyne', 'start-mill'],
+    name: 'Start on any level',
+    gives: 'A new game begins on the level you pick — the bar, the bike, the hospital, Cyberdyne or the steel mill — with its own scenes first (Start through them) and the gun the game gives there. The levels after it follow as in the game.',
+    game: 'Always the truck stop first, and every level in turn.',
+  },
+  {
     id: 'kill-all',
     of: ['kill-all'],
     name: 'B kills every enemy at once',
@@ -288,6 +295,7 @@ const HACKS: Hack[] = [
 
 /** The page's groups: the T-800's own, then each level's. */
 const GROUP_OF: Record<string, string> = {
+  start: 'Levels',
   gun: 'The T-800', ammo: 'The T-800', pose: 'The T-800', power: 'The T-800', 'jump-shot': 'The T-800', 'kill-all': 'The T-800', 'punch-speed': 'The T-800',
   immortal: 'The T-800', lives: 'The T-800', walk: 'The T-800', 'jump-high': 'The T-800', 'jump-far': 'The T-800',
   'level-1': 'Level 1 — the truck stop and the bar', boss: 'Level 1 — the truck stop and the bar',
@@ -297,7 +305,7 @@ const GROUP_OF: Record<string, string> = {
   'deposit-all': 'Level 4 — Cyberdyne', 'carry-all': 'Level 4 — Cyberdyne', timer: 'Level 4 — Cyberdyne',
 };
 
-const GROUPS = ['The T-800', 'Level 1 — the truck stop and the bar', 'Level 2 — the flood channel', 'Level 3 — the hospital', 'Level 4 — Cyberdyne', 'Other'];
+const GROUPS = ['Levels', 'The T-800', 'Level 1 — the truck stop and the bar', 'Level 2 — the flood channel', 'Level 3 — the hospital', 'Level 4 — Cyberdyne', 'Other'];
 
 const byId = new Map(file.cheats.map((c) => [c.id, c]));
 const withNeeds = (ids: string[]) => {
@@ -432,6 +440,21 @@ if (!only || only.includes('pose')) {
     });
   }
 }
+const LEVEL_STILLS = [
+  ['start-bar', 7100, 'the bar (level 1’s end)'],
+  ['start-bike', 9650, 'level 2 — the flood channel'],
+  ['start-hospital', 13030, 'level 3 — the hospital'],
+  ['start-cyberdyne', 19060, 'level 4 — Cyberdyne'],
+  ['start-mill', 35200, 'level 5 — the steel mill'],
+] as const;
+// Each level's start: a frame of the run there, as a game begun there by its code shows it (src/experiments/start-try.ts).
+if (!only || only.includes('start')) {
+  for (const [id, frame] of LEVEL_STILLS) {
+    frames({ cheats: [], from: frame - 1, pads: [], show: [frame, frame], poster: frame, band: [16, 200] }, (_f, px) =>
+      writeFileSync(resolve(out, `${id}.png`), encodePng(px.subarray(16 * 256, 216 * 256), 256, 200, 1)));
+  }
+}
+Object.assign(rows.find((r) => r.id === 'start')!, { stills: LEVEL_STILLS.map(([id, , label]) => ({ src: `${id}.png`, label, width: 256, height: 200 })) });
 Object.assign(rows.find((r) => r.id === 'pose')!, { stills: [{ src: 'pose-big.png', label: 'Cyberdyne’s big gun', width: 56, height: 48 }, { src: 'pose-bar.png', label: 'the bar’s shotgun', width: 56, height: 48 }] });
 
 writeFileSync(resolve(out, 'hacks.json'), JSON.stringify({

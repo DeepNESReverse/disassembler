@@ -150,6 +150,11 @@ const cheats = [
     genie: genie('killAll'),
     ram: [...KILL_ALL.map((value, i) => ({ address: hex4(KILL_AT + i), value })), ...KILL_KINDS.map((value, i) => ({ address: hex4(KINDS_AT + i), value }))],
   },
+  { id: 'start-bar', name: 'Start in the bar', pick: 'start', note: 'a new game begins there, its own scenes first (§37)', genie: genie('start5') },
+  { id: 'start-bike', name: 'Start on the bike', pick: 'start', note: 'a new game begins there, its own scenes first (§37)', genie: genie('start1') },
+  { id: 'start-hospital', name: 'Start in the hospital', pick: 'start', note: 'a new game begins there, its own scenes first (§37)', genie: genie('start2') },
+  { id: 'start-cyberdyne', name: 'Start at Cyberdyne', pick: 'start', note: 'a new game begins there, its own scenes first (§37)', genie: genie('start3') },
+  { id: 'start-mill', name: 'Start in the steel mill', pick: 'start', note: 'a new game begins there, its own scenes first (§37)', genie: genie('start4') },
   { id: 'unlock', name: 'Level 1’s screen never locks', note: 'the truck stop and the bar are open to their ends from the start: walk straight to the bar (§31)', genie: genie('unlock') },
   { id: 'bar-boss', name: 'The bar starts at its boss', note: 'its two waves of bikers before him skipped (§31)', genie: genie('barBoss') },
   { id: 'noclip', name: 'The bike rides through everything', note: 'cars, the crate, the oil, the gates and the T-1000’s truck pass through (§30)', genie: genie('noclip') },
@@ -172,7 +177,7 @@ const file = {
   game: 'Terminator 2: Judgment Day',
   for: 'the USA cartridge',
   roms: [sha1],
-  source: 'terminator-2-judgment-day/STATUS.md §17-§36, fceux/GAME-GENIE.md',
+  source: 'terminator-2-judgment-day/STATUS.md §17-§37, fceux/GAME-GENIE.md',
   cheats,
 };
 writeFileSync('cheats.json', JSON.stringify(file, null, 2) + '\n');
