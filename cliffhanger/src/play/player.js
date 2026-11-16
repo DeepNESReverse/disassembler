@@ -417,7 +417,8 @@ const SHORT = (() => {
   };
   return {
     game: 'Cliffhanger', folder: 'cliffhanger', level: WHOLE, start: 0, music: END,
-    buttons: [{ id: 'trailBox', label: 'route' }, { id: 'itemsBox', label: 'items' }],
+    // The route only: the items are too small to read in the flight (the user: useless here).
+    buttons: [{ id: 'trailBox', label: 'route' }],
     initial: { trailBox: false, itemsBox: false },
     cams: [
       { t: 0, cam: { z: 'frame', clamp: false } },
@@ -446,7 +447,6 @@ const SHORT = (() => {
     mask: [{ t: 0, dur: 0.01, to: 1 }, { t: 3.4, dur: 1.4, to: 0 }],
     events: [
       { t: 7, click: 'trailBox' },
-      { t: 11.2, click: 'itemsBox' },
     ],
     captions: [
       { from: 0, to: 3.3, text: 'An ordinary NES screen…', sub: 'Cliffhanger (1993)', big: true },
