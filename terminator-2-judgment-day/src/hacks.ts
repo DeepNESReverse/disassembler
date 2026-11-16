@@ -296,7 +296,9 @@ const HACKS: Hack[] = [
 /** The page's groups: the T-800's own, then each level's. */
 const GROUP_OF: Record<string, string> = {
   start: 'Levels',
-  gun: 'The T-800', ammo: 'The T-800', pose: 'The T-800', power: 'The T-800', 'jump-shot': 'The T-800', 'kill-all': 'The T-800', 'punch-speed': 'The T-800',
+  gun: 'The T-800', ammo: 'The T-800', pose: 'The T-800', power: 'The T-800',
+  // Those that keep a routine in the console's RAM: FCEUX's Lua script (or its RAM cheats), not a Genie alone.
+  'jump-shot': 'Lua scripts', 'kill-all': 'Lua scripts', 'punch-speed': 'Lua scripts',
   immortal: 'The T-800', lives: 'The T-800', walk: 'The T-800', 'jump-high': 'The T-800', 'jump-far': 'The T-800',
   'level-1': 'Level 1 — the truck stop and the bar', boss: 'Level 1 — the truck stop and the bar',
   biker: 'Level 1 — the truck stop and the bar', punch: 'Level 1 — the truck stop and the bar',
@@ -305,7 +307,7 @@ const GROUP_OF: Record<string, string> = {
   'deposit-all': 'Level 4 — Cyberdyne', 'carry-all': 'Level 4 — Cyberdyne', timer: 'Level 4 — Cyberdyne',
 };
 
-const GROUPS = ['Levels', 'The T-800', 'Level 1 — the truck stop and the bar', 'Level 2 — the flood channel', 'Level 3 — the hospital', 'Level 4 — Cyberdyne', 'Other'];
+const GROUPS = ['Levels', 'The T-800', 'Level 1 — the truck stop and the bar', 'Level 2 — the flood channel', 'Level 3 — the hospital', 'Level 4 — Cyberdyne', 'Lua scripts', 'Other'];
 
 const byId = new Map(file.cheats.map((c) => [c.id, c]));
 const withNeeds = (ids: string[]) => {
