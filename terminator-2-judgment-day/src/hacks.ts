@@ -52,6 +52,9 @@ interface Clip {
    */
   variants?: string[][];
   side?: boolean;
+  /** Each run's name, written on its own part of the clip (a compare's: the game, with it). */
+  labels?: string[];
+  /** What is said under the clip besides. */
   caption?: string;
 }
 
@@ -140,7 +143,7 @@ const HACKS: Hack[] = [
     gives: 'The punches come twice or three times as fast — 7½ or 11½ a second — still left, right, left as you press B.',
     game: 'A punch takes a quarter of a second, 4 a second at most. (A biker reels after each blow and takes none meanwhile, so the faster fists land more, not all.)',
     // B every other frame, the thug before him at the truck stop's start.
-    clip: { cheats: ['punch-fast'], from: 1640, pads: [[2, R], ...Array.from({ length: 50 }, () => [[1, B], [1, 0]] as Pads).flat()], show: [1644, 1730], poster: 1660, band: [76, 60], cols: [72, 128], variants: [[], ['punch-fast'], ['punch-faster']], caption: 'top to bottom: the game · faster · much faster' },
+    clip: { cheats: ['punch-fast'], from: 1640, pads: [[2, R], ...Array.from({ length: 50 }, () => [[1, B], [1, 0]] as Pads).flat()], show: [1644, 1730], poster: 1660, band: [76, 60], cols: [72, 128], variants: [[], ['punch-fast'], ['punch-faster']], labels: ['the game', 'faster', 'much faster'] },
     fceuxOnly: 'Besides its two Genie codes it keeps a small routine in the console’s RAM, in cells the game never uses: the Lua script does it; by hand, add its 11 or 18 address:value cheats too (Tools › Cheats).',
   },
   {
@@ -183,7 +186,7 @@ const HACKS: Hack[] = [
     name: 'Walks faster',
     gives: 'Pick how much: ×1.5 (3 pixels a frame for 2) or ×2.5 (5), the camera keeping up.',
     game: 'A steady walk — there is no run in this game.',
-    clip: { cheats: ['walk'], from: 12968, pads: [[12, 0], [90, R]], show: [12970, 13022], poster: 13016, band: [160, 56], variants: [[], ['walk'], ['walk-fast']], caption: 'top to bottom: the game · faster · much faster' },
+    clip: { cheats: ['walk'], from: 12968, pads: [[12, 0], [90, R]], show: [12970, 13022], poster: 13016, band: [160, 56], variants: [[], ['walk'], ['walk-fast']], labels: ['the game', 'faster', 'much faster'] },
   },
   {
     id: 'jump-high',
@@ -191,7 +194,7 @@ const HACKS: Hack[] = [
     name: 'Jumps higher',
     gives: 'Pick how high: ×1.8 (48 pixels up for 26), ×3 (77), or to the top of the screen (113).',
     game: 'A jump of 26 pixels.',
-    clip: { cheats: ['jump-high'], from: 1700, pads: [[12, A], [90, 0]], show: [1700, 1775], poster: 1736, band: [0, 140], cols: [84, 72], variants: [[], ['jump-high'], ['jump-higher'], ['jump-highest']], side: true, caption: 'left to right: the game · higher · much higher · the top of the screen' },
+    clip: { cheats: ['jump-high'], from: 1700, pads: [[12, A], [90, 0]], show: [1700, 1775], poster: 1736, band: [0, 140], cols: [84, 72], variants: [[], ['jump-high'], ['jump-higher'], ['jump-highest']], side: true, labels: ['the game', '×1.8', '×3', 'the top'] },
   },
   {
     id: 'jump-far',
@@ -199,7 +202,7 @@ const HACKS: Hack[] = [
     name: 'Jumps farther',
     gives: 'Pick how far: ×1.5 (3 pixels a frame in the air for 2) or ×2.5 (5), the camera keeping up.',
     game: 'About 70 pixels across in a jump.',
-    clip: { cheats: ['jump-far'], from: 13070, pads: [[12, A | R], [50, R]], show: [13070, 13115], poster: 13098, band: [144, 72], variants: [[], ['jump-far'], ['jump-farther']], caption: 'top to bottom: the game · farther · much farther' },
+    clip: { cheats: ['jump-far'], from: 13070, pads: [[12, A | R], [50, R]], show: [13070, 13115], poster: 13098, band: [144, 72], variants: [[], ['jump-far'], ['jump-farther']], labels: ['the game', 'farther', 'much farther'] },
   },
   {
     id: 'punch',
@@ -216,7 +219,7 @@ const HACKS: Hack[] = [
     gives: 'After a blow a biker reels only a moment and can be hit again at once — even while he winds up his bat. With the faster fists a biker goes down in a third of a second.',
     game: 'A biker reels for a quarter of a second after each blow and takes none meanwhile, nor while he winds up: faster fists hit the air.',
     // The thug before the T-800 at the truck stop's start, both with the much faster fists: he falls at 1 724 above, 1 667 below.
-    clip: { cheats: ['punch-faster', 'reel-short'], from: 1640, pads: [[2, R], ...Array.from({ length: 45 }, () => [[1, B], [1, 0]] as Pads).flat()], show: [1640, 1730], poster: 1660, band: [76, 60], cols: [72, 128], compare: true, caption: 'above: the much faster fists alone · below: with it too' },
+    clip: { cheats: ['punch-faster', 'reel-short'], from: 1640, pads: [[2, R], ...Array.from({ length: 45 }, () => [[1, B], [1, 0]] as Pads).flat()], show: [1640, 1730], poster: 1660, band: [76, 60], cols: [72, 128], compare: true, labels: ['the much faster fists', 'with it too'] },
   },
   {
     id: 'unlock',
@@ -249,7 +252,7 @@ const HACKS: Hack[] = [
     gives: 'Half speed through the flood channel — more time to see a car, a crate or a gate coming. Hold A and it speeds up as before.',
     game: 'The bike never goes below its starting speed: 4 pixels a frame, A only makes it faster.',
     // Both with the no-clip, so neither crashes: the same road, at its two speeds.
-    clip: { cheats: ['noclip', 'bike-slow'], from: 9400, pads: [[460, 0]], show: [9580, 9730], poster: 9640, band: [40, 176], compare: true, caption: 'above: the game’s speed · below: with it (both with the no-clip)' },
+    clip: { cheats: ['noclip', 'bike-slow'], from: 9400, pads: [[460, 0]], show: [9580, 9730], poster: 9640, band: [40, 176], compare: true, labels: ['the game’s speed', 'with it'], caption: 'both with the no-clip' },
   },
   {
     id: 'elevator',
@@ -416,7 +419,9 @@ for (const h of HACKS) {
       poster: `${h.id}.png`,
       width: c.side ? n * cols + (n - 1) * 2 : cols,
       height: c.side ? c.band[1] : n * c.band[1] + (n - 1) * 2,
-      ...(c.caption || c.compare ? { caption: c.caption ?? 'above: the game · below: with it' } : {}),
+      ...(c.caption ? { caption: c.caption } : {}),
+      // Each run's name at its part's top left corner, in % of the clip.
+      ...(n > 1 ? { panes: (c.labels ?? ['the game', 'with it']).map((label, k) => ({ label, left: c.side ? (100 * k * (cols + 2)) / (n * cols + (n - 1) * 2) : 0, top: c.side ? 0 : (100 * k * (c.band[1] + 2)) / (n * c.band[1] + (n - 1) * 2) })) } : {}),
     });
   }
   if (h.still) {
