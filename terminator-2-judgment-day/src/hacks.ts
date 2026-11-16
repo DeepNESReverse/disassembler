@@ -83,7 +83,7 @@ const HACKS: Hack[] = [
     name: 'Rounds never run out',
     gives: 'The count of rounds stays where it is: every shot is free, and the gun is never taken away.',
     game: 'A gun comes with a few dozen rounds; when the last is fired, the T-800 is back to his fists.',
-    clip: { cheats: ['ammo'], from: 13070, pads: [[2, R], ...taps(200)], show: [13072, 13250], poster: 13150, band: [16, 200] },
+    clip: { cheats: ['ammo'], from: 13070, pads: [[2, R], ...taps(200)], show: [13083, 13250], poster: 13150, band: [16, 200] },
   },
   {
     id: 'pose',
@@ -98,7 +98,7 @@ const HACKS: Hack[] = [
     name: 'Level 1’s enemies die of one shot',
     gives: 'Every biker and thug of the truck stop and the bar falls to a single bullet, from any distance.',
     game: 'Level 1’s enemies only ever feel a fist: a shot goes through them, and a biker in a white vest takes six punches.',
-    clip: { cheats: ['gun', 'ammo', 'pose-big', 'level-1'], from: 1800, pads: [[2, R], [10, 0], ...taps(110)], show: [1802, 1900], poster: 1846, band: [88, 128] },
+    clip: { cheats: ['gun', 'ammo', 'pose-big', 'level-1'], from: 1800, pads: [[2, R], [10, 0], ...taps(110)], show: [1811, 1900], poster: 1846, band: [88, 128] },
   },
   {
     id: 'boss',
@@ -106,7 +106,7 @@ const HACKS: Hack[] = [
     name: 'The bar’s boss takes bullets',
     gives: 'Each shot takes a point of his health — seven bring him down, from across the bar.',
     game: 'He only takes a punch, and only from close up.',
-    clip: { cheats: ['gun', 'ammo', 'pose-big', 'level-1', 'boss'], from: 8478, pads: [[3, R], ...taps(130)], show: [8480, 8600], poster: 8560, band: [56, 128] },
+    clip: { cheats: ['gun', 'ammo', 'pose-big', 'level-1', 'boss'], from: 8478, pads: [[3, R], ...taps(130)], show: [8516, 8600], poster: 8560, band: [56, 128] },
   },
   {
     id: 'biker',
@@ -114,7 +114,7 @@ const HACKS: Hack[] = [
     name: 'The biker on a motorbike can be shot',
     gives: 'One bullet and he blinks out, like any enemy the game kills.',
     game: 'He cannot be hurt at all: he runs the T-800 down, rides off and comes back — you can only jump him.',
-    clip: { cheats: ['gun', 'ammo', 'pose-big', 'biker'], from: 6690, pads: [[2, R], [12, 0], ...taps(24), [60, 0]], show: [6700, 6772], poster: 6712, band: [156, 60], cols: [111, 145] },
+    clip: { cheats: ['gun', 'ammo', 'pose-big', 'biker'], from: 6690, pads: [[2, R], [12, 0], ...taps(24), [60, 0]], show: [6705, 6772], poster: 6712, band: [156, 60], cols: [111, 145] },
   },
   {
     id: 'jump-shot',
@@ -201,9 +201,9 @@ const HACKS: Hack[] = [
     id: 'deposit-all',
     of: ['deposit-all'],
     name: 'One delivery counts as all ten bombs',
-    gives: 'The first bombs left at the deposit start the planting: no hunt for the other eight.',
+    gives: 'The first bombs left at the deposit start the planting — “10 barrels charged, now position charges” — no hunt for the other eight.',
     game: 'All ten bombs, gathered through the labs, must be brought to the deposit before the planting starts.',
-    clip: { cheats: ['deposit-all'], from: 21300, pads: [], show: [21320, 21440], poster: 21430, band: [40, 136], cols: [0, 176], compare: true },
+    clip: { cheats: ['deposit-all'], from: 21300, pads: [[31, -1], [500, 0]], show: [21340, 21720], poster: 21660, band: [24, 164], cols: [16, 176], compare: true },
   },
   {
     id: 'carry-all',
@@ -211,7 +211,7 @@ const HACKS: Hack[] = [
     name: 'Carry all the bombs at once',
     gives: 'Standing at the deposit, the T-800 takes every bomb — one trip instead of five.',
     game: 'Two bombs at a time, back and forth between the deposit and the labs.',
-    clip: { cheats: ['carry-all'], from: 30336, pads: [[50, 0]], show: [30337, 30380], poster: 30360, band: [120, 96], cols: [0, 208], compare: true },
+    clip: { cheats: ['carry-all'], from: 30336, pads: [[60, 0]], show: [30350, 30385], poster: 30360, band: [120, 96], cols: [0, 208], compare: true },
   },
   {
     id: 'timer',
@@ -247,13 +247,23 @@ const withNeeds = (ids: string[]) => {
 function frames(c: Clip, each: (f: number, px: Uint32Array) => void) {
   const run = new Run();
   let f = c.from;
-  for (const [n, b] of c.pads) for (let i = 0; i < n; i++) run.pads[f++] = b;
+  // A press of -1 keeps the run's own pads for its frames.
+  for (const [n, b] of c.pads) for (let i = 0; i < n; i++, f++) if (b >= 0) run.pads[f] = b;
   run.to(c.from);
   new Cheats(run.m as never).set(withNeeds(c.cheats).map((id) => byId.get(id)!));
+  // CAMERA=1: the frames of the clip the camera moves on (`$C4`-`$C7`), to keep a clip's start still.
+  const cam = () => `${run.m.ram[0xc4] | (run.m.ram[0xc5] << 8)},${run.m.ram[0xc6] | (run.m.ram[0xc7] << 8)}`;
+  let last = '';
+  const moved: number[] = [];
   for (let g = c.from + 1; g <= c.show[1]; g++) {
     run.to(g);
-    if (g >= c.show[0]) each(g, run.m.ppu.pixels.subarray(0, WIDTH * 240) as Uint32Array);
+    if (g >= c.show[0]) {
+      if (last && cam() !== last) moved.push(g);
+      last = cam();
+      each(g, run.m.ppu.pixels.subarray(0, WIDTH * 240) as Uint32Array);
+    }
   }
+  if (process.env.CAMERA) console.log(`  [${c.cheats}] camera moves on ${moved.length} of ${c.show[1] - c.show[0]} frames${moved.length ? `: ${moved.join(' ')}${moved.length > 10 ? ' …' : ''}` : ''}`);
 }
 
 const rgb = (px: Uint32Array, scale: number, [top, lines]: [number, number], [left, cols]: [number, number] = [0, 256], stride = 256) => {
