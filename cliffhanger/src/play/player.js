@@ -32,6 +32,8 @@ const LEVELS = PUBLIC ? '' : '/levels/';
 const WORLD = await (await fetch(LEVELS + 'world.json')).json();
 /** Per section the frame the player first moves (src/starts.ts): the tune's wait ends there. */
 const STARTS = await (await fetch(LEVELS + 'starts.json')).json();
+/** The route on the whole mountain (tas-world.json's level 0), for the short's flight along it. */
+const ROUTE = new URLSearchParams(location.search).has('short') ? (await (await fetch(LEVELS + 'tas-world.json')).json()).levels['0'].segments : null;
 /**
  * What the player picks up (src/items.ts, STATUS §15): the money, the knife, the pistol, the
  * dynamite, the boots, the 1-up, the campfires — not the enemies. Per section, each at the place the
@@ -322,67 +324,89 @@ const run = {
 
 // ---------------------------------------------------------------- the short: the mountain glued
 // The user's pick (2026-11-16): "the glued mountain". One screen of the game first, alone; it turns
-// out to be a window on a map; the map turns out to be the whole mountain, the run climbing it fast;
-// then the view sweeps the mountain from its foot to its top with the whole route on it.
-// The run's frames are the whole mountain's kept ones (the story screens and starts cut, as on the
-// page): at ×1 for the first seconds, then faster and faster to the top by T_TOP; from T_TOP the run
-// stands at its first frame again, so that the route ahead of it is the whole climb. The sound is
-// the run's own from its first frame, at ×1 (section 1's tune), whatever the picture's speed.
+// out to be a window on a map; then the camera leaves it and flies along the route, from the hero to
+// the top of the mountain — gathering speed, drawing back a little on the way, slowing to the end
+// (the user: no run sped up, its sound is a squeal; fly the camera instead). The run plays at ×1
+// all the while (section 1, its tune), the route ahead of it is the whole climb.
 const SHORT = (() => {
-  const T_SLOW = 5.5, T_FAST = 8, T_TOP = 17, END = 22.5;
-  let kept = null;
-  const keptFrames = () => {
-    if (kept) return kept;
-    const span = spans.find((sp) => sp[0] === WHOLE);
-    kept = [];
-    for (let f = span[1]; f <= span[2]; f++) if (!cut[f]) kept.push(f);
-    return kept;
+  const T_FLY = 6, T_TOP = 19, END = 22.5;
+  const Z_NEAR = 0.8, Z_FAR = 0.34, Z_TOP = 0.6;
+  // The route on the world, smoothed (the jumps' wiggles out), as points with their distance along it.
+  let path = null;
+  const pathOf = () => {
+    if (path || !ROUTE) return path;
+    const pts = ROUTE.flat().sort((a, b) => a[2] - b[2]);
+    const R = 40; // a moving average over the points within ±R of each, by index
+    const sm = pts.map((_, i) => {
+      let x = 0, y = 0, n = 0;
+      for (let j = Math.max(0, i - R); j <= Math.min(pts.length - 1, i + R); j++) (x += pts[j][0]), (y += pts[j][1]), n++;
+      return { x: x / n, y: y / n, f: pts[i][2], d: 0 };
+    });
+    for (let i = 1; i < sm.length; i++) sm[i].d = sm[i - 1].d + Math.hypot(sm[i].x - sm[i - 1].x, sm[i].y - sm[i - 1].y);
+    return (path = sm);
   };
-  /** The index into the kept frames at t: ×1, then a ramp to speed S, which reaches the top at T_TOP. */
-  const indexAt = (t) => {
-    const n = keptFrames().length - 1, hz = 60;
-    const a = hz * T_SLOW, ramp = hz * (T_FAST - T_SLOW);
-    const S = (n - a - ramp / 2) / (ramp / 2 + hz * (T_TOP - T_FAST));
-    if (t < T_SLOW) return hz * t;
-    if (t < T_FAST) { const d = t - T_SLOW; return a + hz * (d + ((S - 1) * d * d) / (2 * (T_FAST - T_SLOW))); }
-    if (t < T_TOP) return a + (ramp * (1 + S)) / 2 + hz * S * (t - T_FAST);
-    return 0;
+  /** The point at distance d along the route. */
+  const along = (d) => {
+    const p = pathOf();
+    let lo = 0, hi = p.length - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (p[m].d < d) lo = m + 1; else hi = m; }
+    const b = p[lo], a = p[Math.max(0, lo - 1)];
+    const k = b.d > a.d ? (d - a.d) / (b.d - a.d) : 0;
+    return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
   };
-  // The sweep: the whole height of the mountain in the stage, from its foot (left) to its top.
-  const Z_SWEEP = 0.2, HALF = 540 / 2 / Z_SWEEP;
+  // Smoothstep twice over: slow away, fast in the middle, slow to the end.
+  const ease = (u) => { u = Math.max(0, Math.min(1, u)); const s = u * u * (3 - 2 * u); return s * s * (3 - 2 * s); };
+  let from = null;
   return {
     game: 'Cliffhanger', folder: 'cliffhanger', level: WHOLE, start: 0, music: END,
-    frameAt: (t) => { const k = keptFrames(); return k[Math.max(0, Math.min(k.length - 1, Math.round(indexAt(t))))]; },
     buttons: [{ id: 'trailBox', label: 'route' }, { id: 'itemsBox', label: 'items' }],
     initial: { trailBox: false, itemsBox: false },
     cams: [
       { t: 0, cam: { z: 'frame', clamp: false } },
-      // The camera keeps the game's frame in the middle (no clamp: the mountain is a staircase, the
-      // dark round it is fine); a section is a band ~384 px high, so the climb is seen close.
-      { t: 3.4, dur: 1.8, cam: { z: 1, clamp: false } },
-      { t: 5.8, dur: 2.2, cam: { z: 0.6, clamp: false } },
-      { t: T_TOP - 0.2, dur: 1.2, cam: { z: Z_SWEEP, cx: HALF, cy: WORLD.h / 2 } },
-      { t: T_TOP + 1, dur: 4, cam: { z: Z_SWEEP, cx: WORLD.w - HALF, cy: WORLD.h / 2 } },
+      { t: 3.4, dur: 2.2, cam: { z: Z_NEAR, clamp: false } },
     ],
-    // The dark round the game's frame: whole at first, gone as the map shows, a little back while the
-    // run climbs (the frame is the camera), gone for the sweep.
-    mask: [{ t: 0, dur: 0.01, to: 1 }, { t: 3.4, dur: 1.4, to: 0 }, { t: 8.6, dur: 1, to: 0.4 }, { t: T_TOP - 0.4, dur: 0.8, to: 0 }],
+    /** From T_FLY: the flight. It starts on the game's frame where the keys left it, and goes along the route to its end. */
+    camAt(t) {
+      const p = pathOf();
+      if (t < T_FLY || !p) { from = null; return null; }
+      const at = page?.at ?? { x: 0, y: 0 };
+      // Where the frame is when the flight starts: kept for the whole flight.
+      if (!from || t <= T_FLY + 1e-6) {
+        const cx = at.x + W / 2, cy = at.y + H / 2;
+        let best = 0;
+        for (let i = 0; i < p.length; i += 4) if (Math.hypot(p[i].x - cx, p[i].y - cy) < Math.hypot(p[best].x - cx, p[best].y - cy)) best = i;
+        from = { cx, cy, d: p[best].d };
+      }
+      const u = Math.min(1, (t - T_FLY) / (T_TOP - T_FLY));
+      const k = ease(u);
+      const pt = along(from.d + (p[p.length - 1].d - from.d) * k);
+      // Off the frame onto the route in the first second.
+      const b = ease(Math.min(1, (t - T_FLY) / 1.2));
+      const cx = from.cx + (pt.x - from.cx) * b, cy = from.cy + (pt.y - from.cy) * b;
+      // Drawing back as it speeds up, near again to the end; then a little back at the top.
+      // (log scale: from near to the top's zoom, dipping to far in the middle of the flight)
+      const L = Math.log, base = L(Z_NEAR) + (L(Z_TOP) - L(Z_NEAR)) * ease(u);
+      const dip = (L(Z_FAR) - (L(Z_NEAR) + L(Z_TOP)) / 2) * Math.sin(Math.PI * u) ** 0.7;
+      const z = u < 1 ? Math.exp(base + dip) : Math.exp(L(Z_TOP) + (L(0.45) - L(Z_TOP)) * ease((t - T_TOP) / 3));
+      return { z, cx, cy };
+    },
+    mask: [{ t: 0, dur: 0.01, to: 1 }, { t: 3.4, dur: 1.4, to: 0 }],
     events: [
-      { t: 9, click: 'trailBox' },
-      { t: 12.8, click: 'itemsBox' },
+      { t: 6.4, click: 'trailBox' },
+      { t: 10.4, click: 'itemsBox' },
     ],
     captions: [
       { from: 0, to: 3.3, text: 'An ordinary NES screen…', sub: 'Cliffhanger (1993)', big: true },
-      { from: 3.6, to: 5.7, text: '…is a window on a map' },
-      { from: 6, to: 8.8, text: 'The game splits it into 15 sections', sub: 'and never shows them together' },
-      { from: 9.1, to: 12.6, text: 'We glued them back', sub: 'straight from the cartridge' },
-      { from: 12.9, to: 16.8, text: 'One mountain, one climb', sub: 'klmz&#39;s speedrun, every item on the way' },
-      { from: 17.2, to: 22.3, text: 'The whole mountain', sub: 'all 15 sections in one piece' },
+      { from: 3.6, to: 6.2, text: '…is a window on a map' },
+      { from: 6.5, to: 10.2, text: 'The game splits it into 15 sections', sub: 'and never shows them together' },
+      { from: 10.5, to: 14.6, text: 'We glued them back', sub: 'straight from the cartridge' },
+      { from: 14.9, to: 18.8, text: 'One mountain, one climb', sub: 'the route of klmz&#39;s speedrun' },
+      { from: 19.2, to: 22.3, text: 'The whole mountain', sub: 'all 15 sections in one piece' },
     ],
     end: { path: '/games/cliffhanger/maps', line: 'The whole mountain, the speedrun,<br>every object — open it there' },
     // The cover: the mountain's first step — sections 2 and 3 meeting the climb up section 3 (the
     // pieces at x 4944 / 5264), the route on it, the hook big.
-    cover: { t: 19.5, z: 0.42, cx: 5100, cy: 1720, eye: 600, text: 'The whole mountain', sub: 'Cliffhanger (NES) · glued from 15 sections' },
+    cover: { t: 12, z: 0.42, cx: 5100, cy: 1720, eye: 600, text: 'The whole mountain', sub: 'Cliffhanger (NES) · glued from 15 sections' },
   };
 })();
 
