@@ -499,7 +499,7 @@ kind, its group, how many the spawn lists place, on which levels. Seen at `http:
   hospital, liquid metal in the steel mill), 2 bosses (the bar's, the T-1000's truck), 3 shots, 15
   hazards, 5 pieces of gear (energy, the bomb and its set place, the key card, the deposit), and 16
   others (the doors drawn open as dark sprites over the wall, the elevator, Sarah twice, John…). Not
-  checked by ear or by the user yet: `$05` (the elevator car's roof), `$08` (a thrown biker), `$09`
+  checked by ear or by the user yet: `$05` (the elevator car's roof), `$09`
   (the overpass's dark), `$13` (a black square over a hook's chain), `$1A` (a tick), `$27` (a dirt bike
   at the channel's end).
 
@@ -519,3 +519,29 @@ The user asked whether the truck stop's biker on a motorbike can be killed. No:
   a fist's flag on frame 2 531, nothing happens to the biker; it runs him down (state `$7F`) and rides
   on to x 79, then waits again. Shooting with the play page's codes — a shot's mark on it for 126
   frames (its handler never takes it off), health 1, state 0 throughout.
+
+## 24. A shot kills the biker on a motorbike (the play page, Game Genie codes)
+
+The user asked for it after §23.
+
+- **How the game kills an enemy** (`src/experiments/kind-maker.ts 08`): a thug dying (state 8,
+  `$9B41`) goes to `$B92D` — `PLA / PLA`, then `$B92F`-`$B945`: its picture `$04A7/8` kept in
+  `$0567/8`, `$05A7` = $30, its kind `$0547` = **`$08`, the dying enemy**. `$08`'s handler (`$B946`)
+  counts `$05A7` down, hides the picture three frames in four, and frees the slot at 0 (`$DF17`) — 48
+  frames (the run: slots 1a, 1e, 1c from 1 737, 1 917, 2 032, 48 frames each). `$08` in the objects
+  table, named "a thrown biker" from its picture before, is this.
+- **The play page** (`src/shots-hurt.ts`): when the biker's handler `$B96E` starts with a shot's mark
+  on it (bit 0 of `$04E8`) while it rides (`$05A7` bit 7), the mark is taken off and it is made `$08`
+  as above (`$B945`, RTS).
+- **As Game Genie codes** (`fceux/GAME-GENIE.md`, the set `biker` of `src/experiments/gg-try.ts`): the
+  riding code's random engine roar (`$BA01`-`$BA12`, `LDA $66 / AND #$1F / BNE / JSR $C76E …`)
+  becomes `LDA $04E8,X / LSR A / BCC $BA13 / JMP $B92F` — 8 codes (`$BA06` is $0C already). Two of the
+  bytes compared ($BA01 $A5, $BA03 $29) are found in bank 14 too, which never sits at `$A000` (banks
+  1, 3, 13 only over the whole run). The roar's random number is not drawn any more, so the game's
+  randomness differs from there (no matter to a player; a TAS would not keep in step).
+- Tried (`src/experiments/biker-shot.ts`, from frame 2 478, the T-800 standing and shooting): with
+  HOOK=1 the biker hit on 2 503 is `$08` on 2 504; with SETS=gun,ammo,biker on 2 507-2 520; it blinks
+  out and the list puts a new biker waiting at x 434 later.
+- **Not a hang:** with every enemy of the first wave dead early (oneBlow), the game shows its red
+  "TARGET PROGRAM / FIND LEADER / USE ARROWS ← → TO LOCATE TARGETS" screens for ~950 frames, the
+  objects stopped — the TAS sees them too, shorter (2 575-2 625). Noted in GAME-GENIE.md.

@@ -36,6 +36,10 @@ export const SETS: Record<string, Code[]> = {
   // The bar's boss: no fist's reach test (`BCS` at $E1A4 -> next line), and every blow on it as on it
   // stunned (`BNE` at $E1BB -> $E1BD).
   boss: [P(0xe1a5, 0x00, 0x29), P(0xe1bc, 0x00, 0x0a)],
+  // The biker on a motorbike dies of a shot (STATUS §24): its riding code's random engine roar
+  // (`$BA01`-`$BA12`) becomes `LDA $04E8,X / LSR A / BCC $BA13 / JMP $B92F` — a shot's mark on it, and
+  // it dies as the game's enemies die. ($BA06 is $0C already.)
+  biker: [P(0xba01, 0xbd, 0xa5), P(0xba02, 0xe8, 0x66), P(0xba03, 0x04, 0x29), P(0xba04, 0x4a, 0x1f), P(0xba05, 0x90, 0xd0), P(0xba07, 0x4c, 0x20), P(0xba08, 0x2f, 0x6e), P(0xba09, 0xb9, 0xc7)],
 };
 
 if (import.meta.url === `file://${process.argv[1]}`) {

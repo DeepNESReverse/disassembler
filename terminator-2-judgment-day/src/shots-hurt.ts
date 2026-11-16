@@ -21,6 +21,13 @@
  * knocked back or dying already (states 5, 6), when the boss takes no blow either (`$E1AF`-`$E1B5`)
  * and the shot is spent (STATUS §20).
  *
+ * The biker on a motorbike (`$0547` $0A, handler `$B96E`) never asks anything of the kind: it cannot
+ * be killed in the game (STATUS §23). By the user's wish it dies of a shot here: when its handler
+ * starts with a shot's mark on it while it rides (`$05A7` bit 7; waiting off the screen it is out of
+ * reach), the mark is taken off and it dies as the game's own enemies die (`$B92F`-`$B945`, STATUS
+ * §24): its picture kept (`$04A7/8` → `$0567/8`), 48 frames (`$05A7` = $30) as the dying kind `$08`,
+ * which blinks it out and frees the slot.
+ *
  *   shotsHurt(machine) — installs it (the machine's exec hook, any earlier hook still called).
  */
 import type { Machine } from './machine.ts';
@@ -31,11 +38,25 @@ const AREAS = new Set([6, 8]); // the truck stop and the bar ($D1)
 const BOSSES = new Set([0x24]);
 /** Where `$B8CE` returns to in the bar's boss's handler (`JSR $B8CE` at `$E19A`), and its blow on it stunned. */
 const BOSS_ASKS = 0xe19d, BOSS_HIT = 0xe1bd;
+/** The biker on a motorbike's handler (bank 1 at $A000), and the kind a dying enemy becomes. */
+const BIKER = 0xb96e, BIKER_PRG = 0x396e, DYING = 0x08;
 
 export function shotsHurt(m: Machine, onHit?: (slot: number, boss: boolean) => void) {
   const before = m.hooks.exec;
   m.hooks.exec = (pc) => {
     before?.(pc);
+    if (pc === BIKER && m.prgOffset(pc) === BIKER_PRG && AREAS.has(m.ram[0xd1])) {
+      const x = m.cpu.x;
+      if (!(m.ram[0x4e8 + x] & 1) || !(m.ram[0x5a7 + x] & 0x80)) return;
+      m.ram[0x4e8 + x] &= ~1;
+      m.ram[0x567 + x] = m.ram[0x4a7 + x];
+      m.ram[0x568 + x] = m.ram[0x4a8 + x];
+      m.ram[0x5a7 + x] = 0x30;
+      m.ram[0x547 + x] = DYING;
+      m.cpu.pc = 0xb945; // RTS
+      onHit?.(x, false);
+      return;
+    }
     if (pc !== 0xb8ce || m.prgOffset(pc) !== ASK || !AREAS.has(m.ram[0xd1])) return;
     const x = m.cpu.x;
     if (!(m.ram[0x4e8 + x] & 1)) return;

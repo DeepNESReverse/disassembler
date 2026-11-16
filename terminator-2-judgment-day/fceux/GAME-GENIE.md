@@ -41,6 +41,23 @@ them ask about the shot instead.
 | AEXTIOPZ | the boss takes a hit from afar, not only from a fist's reach |
 | AEUVGOZA | every hit takes a point of health off (seven shots kill it) |
 
+## The biker on a motorbike (8 codes)
+
+In the game he cannot be killed at all — no punch, no shot: he runs the T-800 down, rides off and
+comes back. With these, a shot kills him as the others die (he blinks out). Only the gun codes are
+needed with them.
+
+| code | what it does |
+|---|---|
+| SLELOZSX | the biker on a motorbike dies of a shot… |
+| ETELXZTV | |
+| GAELUXPZ | |
+| ZGELKXYO | |
+| EPELSZEI | |
+| GGELNZAX | |
+| YZEUEXTV | |
+| OLEUOZNK | …(8 codes, one change of 9 bytes; his engine's random roar is gone for it) |
+
 ## More power (6 codes, optional)
 
 Five shots may fly at once and the strongest shot, as Cyberdyne's gun at full power.
@@ -50,6 +67,8 @@ EXNONIKZ · TAEPEVXT · EZXPXTKZ · TAXPUVXT · EZUOUTKZ · TAUOKVXT
 ## Notes
 
 - With the gun codes B never punches, on any level.
+- Clear the first bikers fast and the game shows its red "TARGET PROGRAM — FIND LEADER — USE ARROWS"
+  screens for a while: that is the game's own, not a hang.
 - The shots of level 1 are dark grey on the night: that level's sprite colours.
 - From the hospital on, the game's enemies take shots in their own way; the codes do not change
   that.
