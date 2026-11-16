@@ -57,6 +57,16 @@ export const SETS: Record<string, Code[]> = {
   jumpFar: [P(0x9cd4, 0x03, 0x02), P(0x9ce0, 0x03, 0x02)],
   // A higher jump: its first speed up, `LDA #$FC` at `$99EC` (into $F1 and $F2) -> #$FB (48 px for 26).
   jumpHigh: [P(0x99ed, 0xfb, 0xfc)],
+  jumpHigher: [P(0x99ed, 0xfa, 0xfc)], // 77 px
+  jumpHighest: [P(0x99ed, 0xf9, 0xfc)], // 113 px: the screen's top (#$F8 is no higher, 127)
+  // The camera may follow faster (STATUS §29): its speed is `$9867` by |`$072D`| / 16, at most the
+  // 8th, `$986E` = 2 px a frame — a faster walk ran into the screen's edge; #$05 (never more than the
+  // T-800 has gone past the middle, so plain play is as it was).
+  camera: [P(0x986e, 0x05, 0x02)],
+  // Walking 5 px a frame: left's #$02 -> #$05; right's `JSR $9AAB` at `$9A3B` -> `JSR $07C6`, a
+  // routine held in the console's RAM (`LDA #$05 / JMP $9AAB`, src/cheats.ts WALK_FAST).
+  walkFast: [P(0x9a1e, 0x05, 0x02), P(0x9a3c, 0xc6, 0xab), P(0x9a3d, 0x07, 0x9a)],
+  jumpFarther: [P(0x9cd4, 0x05, 0x02), P(0x9ce0, 0x05, 0x02)], // 5 px a frame (4 might skip a wall's test)
   // A punch that knocks a biker out: oneBlow (the thugs, `$9B3A`) and the vests' `BPL` at `$B102`.
   punch: [P(0x9b3b, 0x00, 0x02), P(0xb103, 0x00, 0x02)],
   // The rounds kept (STATUS §27): `DEC $EB / BNE $9E19` at `$9E11` (a round spent; at none the gun is

@@ -45,6 +45,14 @@ interface Clip {
    * the hack's own) and with the hack below, a grey line between.
    */
   compare?: boolean;
+  /**
+   * Instead of `compare`: several runs side by side — each its own cheats (the first, the game) —
+   * across (`side`, for what goes up and down) or one above the other, and what the page says of
+   * their order.
+   */
+  variants?: string[][];
+  side?: boolean;
+  caption?: string;
 }
 
 interface Hack {
@@ -143,27 +151,27 @@ const HACKS: Hack[] = [
   },
   {
     id: 'walk',
-    of: ['walk'],
+    of: ['walk', 'walk-fast'],
     name: 'Walks faster',
-    gives: 'Half as fast again: 3 pixels a frame for 2 (the game above, the hack below).',
+    gives: 'Pick how much: ×1.5 (3 pixels a frame for 2) or ×2.5 (5), the camera keeping up.',
     game: 'A steady walk — there is no run in this game.',
-    clip: { cheats: ['walk'], from: 13070, pads: [[90, R]], show: [13072, 13160], poster: 13130, band: [160, 56], compare: true },
+    clip: { cheats: ['walk'], from: 13070, pads: [[90, R]], show: [13072, 13160], poster: 13130, band: [160, 56], variants: [[], ['walk'], ['walk-fast']], caption: 'top to bottom: the game · faster · much faster' },
   },
   {
     id: 'jump-high',
-    of: ['jump-high'],
+    of: ['jump-high', 'jump-higher', 'jump-highest'],
     name: 'Jumps higher',
-    gives: 'Nearly twice as high: 48 pixels up for 26 (the game above, the hack below).',
+    gives: 'Pick how high: ×1.8 (48 pixels up for 26), ×3 (77), or to the top of the screen (113).',
     game: 'A jump of 26 pixels.',
-    clip: { cheats: ['jump-high'], from: 13070, pads: [[12, A], [70, 0]], show: [13070, 13130], poster: 13094, band: [112, 104], compare: true },
+    clip: { cheats: ['jump-high'], from: 1700, pads: [[12, A], [90, 0]], show: [1700, 1775], poster: 1736, band: [0, 140], cols: [84, 72], variants: [[], ['jump-high'], ['jump-higher'], ['jump-highest']], side: true, caption: 'left to right: the game · higher · much higher · the top of the screen' },
   },
   {
     id: 'jump-far',
-    of: ['jump-far'],
+    of: ['jump-far', 'jump-farther'],
     name: 'Jumps farther',
-    gives: 'Half as far again across: 3 pixels a frame in the air for 2 (the game above, the hack below).',
+    gives: 'Pick how far: ×1.5 (3 pixels a frame in the air for 2) or ×2.5 (5), the camera keeping up.',
     game: 'About 70 pixels across in a jump.',
-    clip: { cheats: ['jump-far'], from: 13070, pads: [[12, A | R], [50, R]], show: [13070, 13115], poster: 13098, band: [144, 72], compare: true },
+    clip: { cheats: ['jump-far'], from: 13070, pads: [[12, A | R], [50, R]], show: [13070, 13115], poster: 13098, band: [144, 72], variants: [[], ['jump-far'], ['jump-farther']], caption: 'top to bottom: the game · farther · much farther' },
   },
   {
     id: 'punch',
@@ -221,9 +229,12 @@ for (const h of HACKS) {
   if (h.clip && (!only || only.includes(h.id))) {
     const c = h.clip;
     const scale = 2;
-    const cols = c.cols?.[1] ?? 256, gap = 2, H = c.compare ? 2 * c.band[1] + gap : c.band[1];
+    const cols = c.cols?.[1] ?? 256, gap = 2;
+    const runs = c.variants ?? (c.compare ? [c.cheats.filter((id) => !h.of.includes(id)), c.cheats] : [c.cheats]);
+    const n = runs.length;
+    const W = c.side ? n * cols + (n - 1) * gap : cols, H = c.side ? c.band[1] : n * c.band[1] + (n - 1) * gap;
     const ff = spawnSync('ffmpeg', [
-      '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${cols * scale}x${H * scale}`, '-r', '60', '-i', '-',
+      '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${W * scale}x${H * scale}`, '-r', '60', '-i', '-',
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', resolve(out, `${h.id}.mp4`),
     ], {
       input: (() => {
@@ -233,33 +244,44 @@ for (const h of HACKS) {
           for (let y = 0; y < c.band[1]; y++) for (let x = 0; x < cols; x++) o[y * cols + x] = px[(c.band[0] + y) * 256 + left + x];
           return o;
         };
-        // Each frame's picture, the band cut: with the hack, and (compared) without it.
-        const shots = (cheats: string[]) => {
-          const list: Uint32Array[] = [], posters: Uint32Array[] = [];
+        // Each run's frames, the band cut; laid together, a grey line between.
+        const shots = runs.map((cheats) => {
+          const list: Uint32Array[] = [];
+          let poster = new Uint32Array(0);
           frames({ ...c, cheats }, (f, px) => {
             list.push(cut(px));
-            if (f === c.poster) posters.push(cut(px));
+            if (f === c.poster) poster = cut(px);
           });
-          return { list, poster: posters[0] };
-        };
-        const withIt = shots(c.cheats);
-        const without = c.compare ? shots(c.cheats.filter((id) => !h.of.includes(id))) : null;
-        const stack = (a: Uint32Array, b: Uint32Array | null) => {
-          if (!b) return a;
-          const o = new Uint32Array(cols * H).fill(0x9090a0);
-          o.set(b, 0);
-          o.set(a, cols * (c.band[1] + gap));
+          return { list, poster };
+        });
+        const lay = (parts: Uint32Array[]) => {
+          const o = new Uint32Array(W * H).fill(0x9090a0);
+          parts.forEach((p, k) => {
+            for (let y = 0; y < c.band[1]; y++) for (let x = 0; x < cols; x++) {
+              const X = c.side ? k * (cols + gap) + x : x, Y = c.side ? y : k * (c.band[1] + gap) + y;
+              o[Y * W + X] = p[y * cols + x];
+            }
+          });
           return o;
         };
-        writeFileSync(resolve(out, `${h.id}.png`), encodePng(stack(withIt.poster, without?.poster ?? null), cols, H, 1));
-        return Buffer.concat(withIt.list.map((a, i) => rgb(stack(a, without?.list[i] ?? null), scale, [0, H], [0, cols], cols)));
+        writeFileSync(resolve(out, `${h.id}.png`), encodePng(lay(shots.map((s) => s.poster)), W, H, 1));
+        return Buffer.concat(shots[0].list.map((_, i) => rgb(lay(shots.map((s) => s.list[i])), scale, [0, H], [0, W], W)));
       })(),
       maxBuffer: 1 << 30,
     });
     if (ff.status) throw new Error(`ffmpeg: ${ff.stderr}`);
     console.log(`${h.id}: ${c.show[1] - c.show[0] + 1} frames`);
   }
-  if (h.clip) Object.assign(row, { clip: `${h.id}.mp4`, poster: `${h.id}.png`, width: h.clip.cols?.[1] ?? 256, height: h.clip.compare ? 2 * h.clip.band[1] + 2 : h.clip.band[1], ...(h.clip.compare ? { compare: true } : {}) });
+  if (h.clip) {
+    const c = h.clip, cols = c.cols?.[1] ?? 256, n = c.variants?.length ?? (c.compare ? 2 : 1);
+    Object.assign(row, {
+      clip: `${h.id}.mp4`,
+      poster: `${h.id}.png`,
+      width: c.side ? n * cols + (n - 1) * 2 : cols,
+      height: c.side ? c.band[1] : n * c.band[1] + (n - 1) * 2,
+      ...(c.caption || c.compare ? { caption: c.caption ?? 'above: the game · below: with it' } : {}),
+    });
+  }
   if (h.still) {
     const st = h.still;
     if (!only || only.includes(h.id)) {

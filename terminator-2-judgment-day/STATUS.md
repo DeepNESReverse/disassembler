@@ -638,3 +638,27 @@ The user asked for them (and for a run's speed: the game has no run — the T-80
 - The hacks page's clips of these show the game above and the hack below (src/hacks.ts `compare`): the
   walk and the jumps in the hospital's grey (the T-800 is dark on the night), immortal at the truck
   stop with the energy bar, the punch on the truck's roof; lives a still of "TERMINATED".
+
+## 29. How much: levels of the walk and the jumps; the camera kept up
+
+The user asked to choose how much faster and higher, from a little to the most. Each is now a `pick`
+of levels in cheats.json (one at a time), measured as §28's were:
+
+- **The camera** stopped a faster walk: it follows at `$9867`[|`$072D`| / 16], `$072D` growing while
+  the T-800 is past the screen's middle and held at $7F — the 8th, `$986E`, 2 px a frame. So a T-800
+  walking 3 or 5 reached the right edge (screen x 229) and went on at 2. `$986E` → #$05 (IAVOVAZA,
+  bank 2 only): the camera never moves more than he has gone past the middle, so plain play is as it
+  was (150 frames right: 300 and 282 px with and without it, in the hospital and at the truck stop).
+- **Walk**: ×1.5 (§28's two codes and the camera: 450 px in 150 frames for 300) or ×2.5 — left's #$02
+  → #$05, and right's `JSR $9AAB` at `$9A3B` → `JSR $07C6`, a routine kept in the console's RAM
+  (`LDA #$05 / JMP $9AAB`; `$07C6`-`$07CA`, never touched by the game, §27): 750 px in 150 frames.
+  Right's own #$02 at `$9A3A` cannot change: bank 8's music reads that byte (8 times over the run).
+  Left is walled by the screen's edge — the camera does not go back — so it shows no gain there.
+- **Jump height** (`$99EC`'s first speed): #$FB 48 px up (×1.8), #$FA 77 (×3), #$F9 113 — the T-800's
+  feet at screen line 15, his head over the top (#$F8 is no more, 127).
+- **Jump across** (`$9CD3`/`$9CDF`): 3 px a frame (×1.5) or 5 (×2.5) — 70 px across → 105 → 175; 6
+  and 7 go no farther; 4 is left out: with an even step the walls' tests (`x & 7` ≥ 6 right, < 2
+  left) may never come up.
+- The hacks page shows each with the game and every level side by side (src/hacks.ts `variants`): the
+  jump's heights in columns at the truck stop's open sky, the walk and the jump across in rows in the
+  hospital.

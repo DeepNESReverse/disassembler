@@ -83,9 +83,13 @@ Cheats (address:value): 07E0:AD 07E1:17 07E2:07 07E3:10 07E4:0A 07E5:4E 07E6:17 
 |---|---|
 | OXNVKXPK | immortal: no blow takes any of his health |
 | SXOATOVK | lives never run out: dying costs no life |
-| LAOOVZZA PTUOOXOX | walks faster: 3 pixels a frame for 2 (there is no run in this game) |
-| UNVOSOKN | jumps higher: nearly twice as high |
-| LESPKGZA LEVPEGZA | jumps farther: half as far again across |
+| LAOOVZZA PTUOOXOX IAVOVAZA | walks faster, ×1.5: 3 pixels a frame for 2, and the camera keeps up (there is no run in this game) |
+| IAOOVZZA VGUOKXUZ YAUOSXXP IAVOVAZA | walks much faster, ×2.5 — with 5 cheats more: 07C6:A9 07C7:05 07C8:4C 07C9:AB 07CA:9A (or the Lua script) |
+| UNVOSOKN | jumps higher, ×1.8 (one of these three) |
+| XNVOSOKN | jumps much higher, ×3 |
+| ONVOSOKN | jumps to the top of the screen, ×4.3 |
+| LESPKGZA LEVPEGZA IAVOVAZA | jumps farther, ×1.5 (one of these two) |
+| IESPKGZA IEVPEGZA IAVOVAZA | jumps much farther, ×2.5 |
 | AAUOULZA AAELLPZA | one punch knocks level 1's bikers and thugs out (without the gun codes: with them B fires) |
 
 ## More power (6 codes, optional)

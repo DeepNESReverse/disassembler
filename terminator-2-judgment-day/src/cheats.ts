@@ -39,6 +39,10 @@ const JUMP_SHOT = [
   0x60, //             RTS          ($07F6)
 ];
 
+/** Walking right at 5 px a frame (STATUS §29): `JSR $9AAB` at `$9A3B` comes here (`LDA #$05 / JMP $9AAB`). */
+const WALK_AT = 0x07c6;
+const WALK_FAST = [0xa9, 0x05, 0x4c, 0xab, 0x9a];
+
 const genie = (...sets: string[]) => sets.flatMap((s) => SETS[s]).map(encode);
 const cheats = [
   { id: 'gun', name: 'A gun from the start', note: 'B always fires, never punches, on every level (§17); on level 1 he has no rounds, so it needs them', needs: ['ammo'], genie: genie('gun') },
@@ -58,9 +62,20 @@ const cheats = [
   },
   { id: 'immortal', name: 'Immortal', note: 'no blow takes any of his health (§28)', genie: genie('immortal') },
   { id: 'lives', name: 'Lives never run out', note: 'dying costs no life (§28)', genie: genie('lives') },
-  { id: 'walk', name: 'Walks faster', note: '3 px a frame for 2 (§28)', genie: genie('walk') },
-  { id: 'jump-high', name: 'Jumps higher', note: 'nearly twice as high (§28)', genie: genie('jumpHigh') },
-  { id: 'jump-far', name: 'Jumps farther', note: 'half as far again across (§28)', genie: genie('jumpFar') },
+  { id: 'walk', name: 'Walks faster', pick: 'walk', note: '×1.5: 3 px a frame for 2, the camera keeping up (§28, §29)', genie: genie('walk', 'camera') },
+  {
+    id: 'walk-fast',
+    name: 'Walks much faster',
+    pick: 'walk',
+    note: '×2.5: 5 px a frame; a routine kept in the console’s RAM (§29)',
+    genie: genie('walkFast', 'camera'),
+    ram: WALK_FAST.map((value, i) => ({ address: `$${(WALK_AT + i).toString(16).toUpperCase().padStart(4, '0')}`, value })),
+  },
+  { id: 'jump-high', name: 'Jumps higher', pick: 'height', note: '×1.8: 48 px up for 26 (§28)', genie: genie('jumpHigh') },
+  { id: 'jump-higher', name: 'Jumps much higher', pick: 'height', note: '×3: 77 px (§29)', genie: genie('jumpHigher') },
+  { id: 'jump-highest', name: 'Jumps to the top of the screen', pick: 'height', note: '×4.3: 113 px (§29)', genie: genie('jumpHighest') },
+  { id: 'jump-far', name: 'Jumps farther', pick: 'across', note: '×1.5: 3 px a frame in the air for 2 (§28)', genie: genie('jumpFar', 'camera') },
+  { id: 'jump-farther', name: 'Jumps much farther', pick: 'across', note: '×2.5: 5 px a frame (§29)', genie: genie('jumpFarther', 'camera') },
   { id: 'punch', name: 'One punch knocks a biker out', note: 'level 1, fists (without the gun codes, B fires instead) (§28)', genie: genie('punch') },
   { id: 'power', name: 'The strongest shot, five at once', note: 'Cyberdyne’s gun at full power (§19)', needs: ['gun'], genie: genie('power6') },
 ];

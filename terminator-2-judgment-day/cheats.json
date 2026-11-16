@@ -232,27 +232,95 @@
     {
       "id": "walk",
       "name": "Walks faster",
-      "note": "3 px a frame for 2 (§28)",
+      "pick": "walk",
+      "note": "×1.5: 3 px a frame for 2, the camera keeping up (§28, §29)",
       "genie": [
         "LAOOVZZA",
-        "PTUOOXOX"
+        "PTUOOXOX",
+        "IAVOVAZA"
+      ]
+    },
+    {
+      "id": "walk-fast",
+      "name": "Walks much faster",
+      "pick": "walk",
+      "note": "×2.5: 5 px a frame; a routine kept in the console’s RAM (§29)",
+      "genie": [
+        "IAOOVZZA",
+        "VGUOKXUZ",
+        "YAUOSXXP",
+        "IAVOVAZA"
+      ],
+      "ram": [
+        {
+          "address": "$07C6",
+          "value": 169
+        },
+        {
+          "address": "$07C7",
+          "value": 5
+        },
+        {
+          "address": "$07C8",
+          "value": 76
+        },
+        {
+          "address": "$07C9",
+          "value": 171
+        },
+        {
+          "address": "$07CA",
+          "value": 154
+        }
       ]
     },
     {
       "id": "jump-high",
       "name": "Jumps higher",
-      "note": "nearly twice as high (§28)",
+      "pick": "height",
+      "note": "×1.8: 48 px up for 26 (§28)",
       "genie": [
         "UNVOSOKN"
       ]
     },
     {
+      "id": "jump-higher",
+      "name": "Jumps much higher",
+      "pick": "height",
+      "note": "×3: 77 px (§29)",
+      "genie": [
+        "XNVOSOKN"
+      ]
+    },
+    {
+      "id": "jump-highest",
+      "name": "Jumps to the top of the screen",
+      "pick": "height",
+      "note": "×4.3: 113 px (§29)",
+      "genie": [
+        "ONVOSOKN"
+      ]
+    },
+    {
       "id": "jump-far",
       "name": "Jumps farther",
-      "note": "half as far again across (§28)",
+      "pick": "across",
+      "note": "×1.5: 3 px a frame in the air for 2 (§28)",
       "genie": [
         "LESPKGZA",
-        "LEVPEGZA"
+        "LEVPEGZA",
+        "IAVOVAZA"
+      ]
+    },
+    {
+      "id": "jump-farther",
+      "name": "Jumps much farther",
+      "pick": "across",
+      "note": "×2.5: 5 px a frame (§29)",
+      "genie": [
+        "IESPKGZA",
+        "IEVPEGZA",
+        "IAVOVAZA"
       ]
     },
     {
