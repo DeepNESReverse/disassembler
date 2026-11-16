@@ -1,0 +1,71 @@
+/**
+ * Game Genie patches tried on the run (STATUS §21): the run's own pads to `from`, then the patches
+ * named (see SETS) put on the NES (src/game-genie.ts) — nothing written to the RAM — and B tapped
+ * every 12 frames standing; per frame the shots made, and every change of the enemy
+ * slots' health and state, to see a thug or the bar's boss die.
+ *   node --experimental-strip-types --no-warnings src/experiments/gg-try.ts <from> <frames> <set,…>
+ */
+import { gameGenie, encode, decode, type Code } from '../game-genie.ts';
+import { Run } from '../run.ts';
+
+const P = (address: number, value: number, compare: number): Code => ({ address, value, compare });
+export const SETS: Record<string, Code[]> = {
+  // B always takes the gun's way: `LDX $E9` at $9DC1 -> `LDX #$02` (the attack's "gun in hand?").
+  gun: [P(0x9dc1, 0xa2, 0xa6), P(0x9dc2, 0x02, 0xe9)],
+  // The rounds never stop a shot: `BEQ` at $9DFD (no rounds: no shot) -> a branch to the next line.
+  ammo: [P(0x9dfe, 0x00, 0xfb)],
+  // The T-800's pose: `LDX $E9` at $9AEE -> `LDX #$01` (Cyberdyne's big gun) or #$02 (the bar's).
+  pose1: [P(0x9aee, 0xa2, 0xa6), P(0x9aef, 0x01, 0xe9)],
+  pose2: [P(0x9aee, 0xa2, 0xa6), P(0x9aef, 0x02, 0xe9)],
+  // The power: `LDY $EA` at $9DFF, $9E22, $9E3B -> `LDY #$06`.
+  power6: [P(0x9dff, 0xa0, 0xa4), P(0x9e00, 0x06, 0xea), P(0x9e22, 0xa0, 0xa4), P(0x9e23, 0x06, 0xea), P(0x9e3b, 0xa0, 0xa4), P(0x9e3c, 0x06, 0xea)],
+  // A shot's mark also as a fist's: `ORA #$01` at $9CBD -> `ORA #$41`.
+  markFist: [P(0x9cbe, 0x41, 0x01)],
+  // `$B8CE` asks the shot's mark (bit 0) instead of the fist's (bit 6): ASL/BPL -> LSR/BCC.
+  askShot: [P(0xb8d1, 0x4a, 0x0a), P(0xb8d2, 0x90, 0x10)],
+  // `$B8CE` lets more than one hit through a blow: `BNE` on `$E6` at $B8E8 -> the next line.
+  manyHits: [P(0xb8e9, 0x00, 0x0e)],
+  // A plain enemy's blow is its last: `BNE` after `DEC $04E7,X` at $9B3A -> the next line (state 8).
+  oneBlow: [P(0x9b3b, 0x00, 0x02)],
+  // `$B8CE` takes the shot's mark off as it answers "hit": `INC $E6 / LDA #$00 / LDY…` at $B8EA ->
+  // `DEC $04E8,X` (bit 0 off — it is set, so only it) `/ SEC / RTS`.
+  takeMark: [P(0xb8ea, 0xde, 0xe6), P(0xb8eb, 0xe8, 0xe6), P(0xb8ec, 0x04, 0xa9), P(0xb8ed, 0x38, 0x00), P(0xb8ee, 0x60, 0xa4)],
+  // A shot's mark lives a frame: the hit flags' every-frame redo (`AND #$1F` at $A5A1 and $A659)
+  // drops bit 0 too (`AND #$1E`).
+  markOnce: [P(0xa5a2, 0x1e, 0x1f), P(0xa65a, 0x1e, 0x1f)],
+  // The bar's boss: no fist's reach test (`BCS` at $E1A4 -> next line), and every blow on it as on it
+  // stunned (`BNE` at $E1BB -> $E1BD).
+  boss: [P(0xe1a5, 0x00, 0x29), P(0xe1bc, 0x00, 0x0a)],
+};
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const from = Number(process.argv[2] ?? 1535);
+  const count = Number(process.argv[3] ?? 300);
+  const sets = (process.argv[4] ?? 'gun,ammo').split(',');
+  // CODES="XXKPOIVZ …": the Genie's letters themselves instead of the sets (decoded back).
+  const codes = process.env.CODES ? process.env.CODES.split(/[\s,]+/).filter(Boolean).map(decode) : sets.flatMap((s) => SETS[s] ?? []);
+  console.log(`codes: ${codes.map(encode).join(' ')}`);
+  const run = new Run();
+  for (let i = 0; i < count + 2; i++) run.pads[from + i] = i % 12 < 2 ? 2 : 0;
+  // The codes from `from` on: the run to there is the TAS's own (with them, its punches are shots).
+  run.to(from);
+  gameGenie(run.m, codes);
+  const m = run.m;
+  let shots = 0, lastEd = m.ram[0xed];
+  const last = new Map<number, string>();
+  const events: string[] = [];
+  for (let f = from + 1; f <= from + count; f++) {
+    run.to(f);
+    if (m.ram[0xed] > lastEd) shots++;
+    lastEd = m.ram[0xed];
+    for (let y = 2; y < 0x20; y += 2) {
+      const kind = m.ram[0x547 + y];
+      if (!(process.env.KINDS ?? '0a,0b,0d,24').split(',').map((h) => parseInt(h, 16)).includes(kind)) { last.delete(y); continue; }
+      const k = `${kind.toString(16)} hp ${m.ram[0x4e7 + y]} state ${(m.ram[0x5a8 + y] & 0x7f).toString(16)}`;
+      if (last.get(y) !== k && last.has(y)) events.push(`${f} slot ${y.toString(16)}: ${k}`);
+      last.set(y, k);
+    }
+  }
+  console.log(`${shots} shots; E9 ${m.ram[0xe9]}, rounds ${m.ram[0xeb]}`);
+  console.log(events.slice(0, 60).join('\n'));
+}

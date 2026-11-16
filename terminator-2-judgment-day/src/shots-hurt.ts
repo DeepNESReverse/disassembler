@@ -9,7 +9,17 @@
  * and the routine answers as for a blow: it goes to `$B8F6` (SEC / RTS) with A = 0, the plain blow's
  * value. A plain enemy has its health (`$04E7,X`) put to 0 first, so the blow is its last: it reels
  * and dies (its state 1 handler `$9B30` sends it to state 8 on 0) — one shot, as the later levels'
- * enemies die (by the user's word). The bar's boss (`$0547` $24, health 6) takes a shot as one blow.
+ * enemies die (by the user's word).
+ *
+ * The bar's boss (`$0547` $24, health 6) asks `$B8CE` from its own handler, `JSR $B8CE` at `$E19A`,
+ * and then `$DE66` with $16: is the T-800 within 22 px across (a fist's reach)? A shot from further
+ * fails there. With fists, a first blow stuns it (state 7) and the next, while it is stunned, takes a
+ * point of health (`$E1BD`-`$E1C6`); but a stunned boss with the T-800 out of reach is up again the
+ * next frame (state 4), so shots from afar would only ever stun it. For it, then, the hook does not
+ * return: it drops `$B8CE`'s return address and goes on at `$E1BD`, the blow on the stunned boss —
+ * a point of health a shot, knocked back (state 5), dying (state 6) below 0 — unless it is being
+ * knocked back or dying already (states 5, 6), when the boss takes no blow either (`$E1AF`-`$E1B5`)
+ * and the shot is spent (STATUS §20).
  *
  *   shotsHurt(machine) — installs it (the machine's exec hook, any earlier hook still called).
  */
@@ -19,6 +29,8 @@ const ASK = 0x38ce; // PRG offset of $B8CE in bank 1 at $A000
 const AREAS = new Set([6, 8]); // the truck stop and the bar ($D1)
 /** Level 1's boss: the bar's ($0547 $24, src/experiments/enemy-kinds.ts). */
 const BOSSES = new Set([0x24]);
+/** Where `$B8CE` returns to in the bar's boss's handler (`JSR $B8CE` at `$E19A`), and its blow on it stunned. */
+const BOSS_ASKS = 0xe19d, BOSS_HIT = 0xe1bd;
 
 export function shotsHurt(m: Machine, onHit?: (slot: number, boss: boolean) => void) {
   const before = m.hooks.exec;
@@ -29,9 +41,21 @@ export function shotsHurt(m: Machine, onHit?: (slot: number, boss: boolean) => v
     if (!(m.ram[0x4e8 + x] & 1)) return;
     m.ram[0x4e8 + x] &= ~1;
     const boss = BOSSES.has(m.ram[0x547 + x]);
-    if (!boss) m.ram[0x4e7 + x] = 0;
-    m.cpu.a = 0;
-    m.cpu.pc = 0xb8f6;
+    const s = m.cpu.s;
+    const back = ((m.ram[0x100 + ((s + 2) & 0xff)] << 8) | m.ram[0x100 + ((s + 1) & 0xff)]) + 1;
+    if (boss && back === BOSS_ASKS) {
+      const state = m.ram[0x5a8 + x] & 0x7f;
+      if (state === 5 || state === 6) {
+        m.cpu.pc = 0xb8f8; // CLC / RTS: no blow
+        return;
+      }
+      m.cpu.s = (s + 2) & 0xff;
+      m.cpu.pc = BOSS_HIT;
+    } else {
+      if (!boss) m.ram[0x4e7 + x] = 0;
+      m.cpu.a = 0;
+      m.cpu.pc = 0xb8f6;
+    }
     onHit?.(x, boss);
   };
 }

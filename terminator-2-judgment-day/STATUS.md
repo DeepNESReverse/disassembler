@@ -414,3 +414,46 @@ The user saw no change between the guns of §17 and wanted shots that kill as la
   1 663, state 8 on 1 677, gone 1 696; the next thug likewise on 1 879-1 912). The bar's boss
   (`$0547` $24, health 6 — `src/experiments/enemy-kinds.ts`; plain ones: $0B health 4, $0D 5, $0A 1)
   takes a shot as one blow.
+
+## 20. Shots on the bar's boss
+
+The user found the shots did nothing to level 1's boss. Its handler (`$E17D`, fixed bank) asks
+`JSR $B8CE` at `$E19A`, then `$DE66` with $16: is the T-800 within 22 px across (`$DE10`)? — a fist's
+reach; a shot from further fails there. Past it: in state 7 (stunned) a blow takes a point of
+health (`$E1BD`-`$E1C6`: `DEC $04E7,X`, knocked back, state 5; below 0, state 6, dying); in states 5
+and 6 no blow is taken; else the blow stuns it (state 7). With the T-800 out of reach a stunned boss is
+up again the next frame (state 4), so through its own test shots from afar only ever stunned it.
+
+`src/shots-hurt.ts` (the play page): when the boss asks `$B8CE` with a shot's mark on it (its return
+address on the stack is `$E19D`), the return address is dropped and it goes on at `$E1BD`, the blow on
+the stunned boss — unless it is in state 5 or 6 (CLC / RTS, the shot spent).
+`src/experiments/boss-check.ts 8480` (Cyberdyne's gun at power 6, B tapped from 108 px off): a point a
+shot, health 6 → -1 in seven shots (8 495-8 567), state 6, gone on 8 786, and the level goes on. The
+plain enemies still die of one shot (`src/experiments/death-check.ts`).
+
+## 21. The same as Game Genie codes (`src/game-genie.ts`, `fceux/GAME-GENIE.md`)
+
+The user wanted codes any player can type into FCEUX. A Genie code only changes a byte the CPU reads
+from the cartridge (here eight letters: with the byte to compare, so a switched-out bank is left
+alone) — no RAM, so every change of the play page is made in the code. `src/game-genie.ts` encodes
+and decodes the letters (checked on Super Mario Bros.' SXIOPO = `$91D9` ← $AD) and puts codes on the
+NES's reads; `src/experiments/gg-try.ts <from> <frames> <sets>` (or CODES="…") runs the TAS to `from`,
+then puts the codes on and taps B. The sets (`SETS` there):
+- gun: `$9DC1` `LDX $E9` → `LDX #$02`; ammo: `$9DFE` the no-rounds branch → 0; pose: `$9AEE`
+  `LDX $E9` → `LDX #$01` (or #$02); power6: the three `LDY $EA` → `LDY #$06`.
+- askShot: `$B8CE`'s `ASL / BPL` (bit 6, a fist) → `LSR / BCC` (bit 0, a shot's mark).
+- takeMark: `$B8EA`-`$B8EE` (`INC $E6 / LDA #$00 / LDY…`) → `DEC $04E8,X / SEC / RTS`: the mark is
+  taken off as the hit is answered (it is set, so DEC clears only it); without it nothing on level 1
+  clears bit 0 and one shot melted the boss a point every 10 frames.
+- oneBlow: `$9B3B` the "still alive" branch after `DEC $04E7,X` → 0: a plain enemy's blow is its last.
+- boss: `$E1A5` the reach test's branch → 0, `$E1BC` → 0 (`BNE` falls into `$E1BD`, the blow on it
+  stunned).
+
+Tried and dropped: marking a shot as a fist too (`$9CBE` `ORA #$01` → #$41) — bits 5-7 are redone
+every frame (`$A59C`/`$A5AB`) before the enemy reads them, nothing was hit; clearing bit 0 in that redo
+(`AND #$1F` → #$1E at `$A5A2`, `$A65A`) — the mark is gone before the enemy asks, nothing was hit.
+
+Checked with the letters themselves (CODES=): from frame 1 535 the thugs die of one shot each (1 663 →
+1 677, 1 879 → 1 893, as with the page); from 8 480 the boss dies on 8 567 after seven; from power-on
+the game runs on to level 1 with the codes on; in the hospital (12 950) its enemies take the shots
+in their own way as before.

@@ -1,0 +1,55 @@
+# Terminator 2: Judgment Day (NES, USA) — a gun from level 1, Game Genie codes
+
+A gun from the start: B fires instead of punching, from the truck stop on, and level 1's enemies
+die of the shots — the plain ones of one, the bar's boss of seven. Found in the game's code and
+tried on it (STATUS.md §17-§21); every code is eight letters, with the cartridge's own byte to
+compare, so it changes the code only where it is meant to.
+
+**FCEUX:** Tools › Cheats… → type a code into the Game Genie field → Add (repeat for every code).
+The codes are for the USA cartridge.
+
+## The gun (5 codes)
+
+| code | what it does |
+|---|---|
+| XXKPOIVZ | B always fires a gun, never a punch (the attack reads "gun in hand" as 2) |
+| ZEKPXSOT | — the second half of the above |
+| AENOVSUY | the rounds never stop a shot |
+| XXVOVZVZ | the T-800 holds the gun… |
+| PEVONXOT | …the big one Cyberdyne gives (use **ZEVONXOT** instead for the bar's, held at the shoulder) |
+
+## Shots that kill on level 1 (8 codes)
+
+On level 1 the game has no gun: its enemies only ever ask whether a fist is on them. These make
+them ask about the shot instead.
+
+| code | what it does |
+|---|---|
+| ZKSLOEZE | the enemies of level 1 feel a shot's hit… |
+| EOSLXAAP | …instead of a fist's |
+| VSVUXAVV | the hit is used once (5 codes, one change of 5 bytes) |
+| EVVUUAVV | |
+| GEVUKEOZ | |
+| AUVUSAAE | |
+| AVVUVAKZ | |
+| AAUOULZA | one hit kills a plain enemy |
+
+## The bar's boss (2 codes)
+
+| code | what it does |
+|---|---|
+| AEXTIOPZ | the boss takes a hit from afar, not only from a fist's reach |
+| AEUVGOZA | every hit takes a point of health off (seven shots kill it) |
+
+## More power (6 codes, optional)
+
+Five shots may fly at once and the strongest shot, as Cyberdyne's gun at full power.
+
+EXNONIKZ · TAEPEVXT · EZXPXTKZ · TAXPUVXT · EZUOUTKZ · TAUOKVXT
+
+## Notes
+
+- With the gun codes B never punches, on any level.
+- The shots of level 1 are dark grey on the night: that level's sprite colours.
+- From the hospital on, the game's enemies take shots in their own way; the codes do not change
+  that.
