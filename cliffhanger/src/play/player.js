@@ -32,8 +32,6 @@ const LEVELS = PUBLIC ? '' : '/levels/';
 const WORLD = await (await fetch(LEVELS + 'world.json')).json();
 /** Per section the frame the player first moves (src/starts.ts): the tune's wait ends there. */
 const STARTS = await (await fetch(LEVELS + 'starts.json')).json();
-/** The route on the whole mountain (tas-world.json's level 0), for the short's flight along it. */
-const ROUTE = new URLSearchParams(location.search).has('short') ? (await (await fetch(LEVELS + 'tas-world.json')).json()).levels['0'].segments : null;
 /**
  * What the player picks up (src/items.ts, STATUS §15): the money, the knife, the pistol, the
  * dynamite, the boots, the 1-up, the campfires — not the enemies. Per section, each at the place the
@@ -324,39 +322,99 @@ const run = {
 
 // ---------------------------------------------------------------- the short: the mountain glued
 // The user's pick (2026-11-16): "the glued mountain". One screen of the game first, alone; it turns
-// out to be a window on a map; then the camera leaves it and flies along the route, from the hero to
-// the top of the mountain — gathering speed, drawing back a little on the way, slowing to the end
-// (the user: no run sped up, its sound is a squeal; fly the camera instead). The run plays at ×1
-// all the while (section 1, its tune), the route ahead of it is the whole climb.
+// out to be a window on a map; then the view draws back and flies over the whole mountain, from its
+// foot to its top, gathering speed and slowing to the end. The run plays at ×1 all the while
+// (section 1, its tune); the route ahead of it is the whole climb.
+// Not the run sped up (its sound a squeal), and not along the hero's route (its ladders and jumps
+// shook the camera, the user's word): along the mountain's own spine — the middle of each wide
+// section, straight up or down each tall one —, its corners rounded, at a constant zoom.
+/** Where the game's frame lies on the whole mountain at frame f: its state rebuilt apart, the run's own left as it is. */
+function frameOnWorld(f) {
+  const s = keys[Math.floor(f / 600)].slice();
+  for (let g = Math.floor(f / 600) * 600 + 1; g <= f; g++) {
+    let p = offsets[g];
+    const count = data[p] | (data[p + 1] << 8);
+    p += 2;
+    for (let k = 0; k < count; k++, p += 3) s[data[p] | (data[p + 1] << 8)] = data[p + 2];
+  }
+  const o = originOf(s[0]) ?? { x: 0, y: 0 };
+  return { x: o.x + i16(s[2], s[3]), y: o.y + i16(s[4], s[5]) };
+}
 const SHORT = (() => {
-  const T_FLY = 6, T_TOP = 19, END = 22.5;
-  const Z_NEAR = 0.8, Z_FAR = 0.34, Z_TOP = 0.6;
-  // The route on the world, smoothed (the jumps' wiggles out), as points with their distance along it.
-  let path = null;
-  const pathOf = () => {
-    if (path || !ROUTE) return path;
-    const pts = ROUTE.flat().sort((a, b) => a[2] - b[2]);
-    const R = 40; // a moving average over the points within ±R of each, by index
-    const sm = pts.map((_, i) => {
-      let x = 0, y = 0, n = 0;
-      for (let j = Math.max(0, i - R); j <= Math.min(pts.length - 1, i + R); j++) (x += pts[j][0]), (y += pts[j][1]), n++;
-      return { x: x / n, y: y / n, f: pts[i][2], d: 0 };
+  const T_FLY = 6.5, T_TOP = 21.5, END = 25.5;
+  const Z_NEAR = 0.8, Z_FLY = 0.28, Z_TOP = 0.45;
+  let spine = null;
+  const spineOf = () => {
+    if (spine) return spine;
+    const ps = WORLD.pieces.filter((p) => p.section !== HOUSE).sort((a, b) => a.section - b.section);
+    const mid = (p) => p.y + p.h / 2;
+    let pts = [];
+    ps.forEach((p, i) => {
+      if (p.w >= p.h) pts.push([p.x, mid(p)], [p.x + p.w, mid(p)]);
+      else {
+        // A tall one: from the band before it to the band after it (the top, for the last).
+        const from = i > 0 ? mid(ps[i - 1]) : p.y + p.h, to = i < ps.length - 1 ? mid(ps[i + 1]) : p.y + 120;
+        pts.push([p.x + p.w / 2, from], [p.x + p.w / 2, to]);
+      }
     });
-    for (let i = 1; i < sm.length; i++) sm[i].d = sm[i - 1].d + Math.hypot(sm[i].x - sm[i - 1].x, sm[i].y - sm[i - 1].y);
-    return (path = sm);
+    // Corners rounded: Chaikin's cutting, six times.
+    for (let n = 0; n < 6; n++) {
+      const out = [pts[0]];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [a, b] = [pts[i], pts[i + 1]];
+        out.push([0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]], [0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1]]);
+      }
+      out.push(pts[pts.length - 1]);
+      pts = out;
+    }
+    const sp = pts.map(([x, y]) => ({ x, y, d: 0 }));
+    for (let i = 1; i < sp.length; i++) sp[i].d = sp[i - 1].d + Math.hypot(sp[i].x - sp[i - 1].x, sp[i].y - sp[i - 1].y);
+    return (spine = sp);
   };
-  /** The point at distance d along the route. */
+  /** The point at distance d along the spine. */
   const along = (d) => {
-    const p = pathOf();
+    const p = spineOf();
     let lo = 0, hi = p.length - 1;
     while (lo < hi) { const m = (lo + hi) >> 1; if (p[m].d < d) lo = m + 1; else hi = m; }
     const b = p[lo], a = p[Math.max(0, lo - 1)];
     const k = b.d > a.d ? (d - a.d) / (b.d - a.d) : 0;
     return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
   };
-  // Smoothstep twice over: slow away, fast in the middle, slow to the end.
-  const ease = (u) => { u = Math.max(0, Math.min(1, u)); const s = u * u * (3 - 2 * u); return s * s * (3 - 2 * s); };
+  const smooth = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+  /** Smoother still at the ends (the derivative's too): for the flight's speed. */
+  const smoother = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * u * (u * (6 * u - 15) + 10); };
+  // Where the flight starts: the game's frame, its middle, and the spine's point nearest it.
   let from = null;
+  // The flight, worked out once for every 1/120 s and smoothed in time (a Gaussian of 0.45 s): the
+  // spine's corners where a tall section meets a wide one are rounded as much as the speed needs,
+  // and the step off the game's frame onto the spine is soft. The renderer asks for any t, so it is
+  // a table, not a filter run as the clock goes.
+  const RATE = 120, SIGMA = 0.45;
+  let flight = null;
+  const flightOf = () => {
+    if (flight) return flight;
+    const sp = spineOf(), total = sp[sp.length - 1].d;
+    const n = Math.ceil((T_TOP - T_FLY) * RATE) + 1;
+    const raw = [];
+    for (let i = 0; i < n; i++) {
+      const t = T_FLY + i / RATE, u = (t - T_FLY) / (T_TOP - T_FLY);
+      const pt = along(from.d + (total - from.d) * smoother(u));
+      const b = smooth((t - T_FLY) / 2);
+      raw.push([from.cx + (pt.x - from.cx) * b, from.cy + (pt.y - from.cy) * b]);
+    }
+    const r = Math.ceil(3 * SIGMA * RATE), w = [];
+    for (let k = -r; k <= r; k++) w.push(Math.exp(-((k / RATE) ** 2) / (2 * SIGMA * SIGMA)));
+    flight = raw.map((_, i) => {
+      let x = 0, y = 0, sw = 0;
+      for (let k = -r; k <= r; k++) {
+        const q = raw[Math.max(0, Math.min(n - 1, i + k))];
+        x += q[0] * w[k + r], y += q[1] * w[k + r], sw += w[k + r];
+      }
+      return [x / sw, y / sw];
+    });
+    // The ends stay where they were (the frame's middle; the top).
+    return flight;
+  };
   return {
     game: 'Cliffhanger', folder: 'cliffhanger', level: WHOLE, start: 0, music: END,
     buttons: [{ id: 'trailBox', label: 'route' }, { id: 'itemsBox', label: 'items' }],
@@ -365,43 +423,38 @@ const SHORT = (() => {
       { t: 0, cam: { z: 'frame', clamp: false } },
       { t: 3.4, dur: 2.2, cam: { z: Z_NEAR, clamp: false } },
     ],
-    /** From T_FLY: the flight. It starts on the game's frame where the keys left it, and goes along the route to its end. */
     camAt(t) {
-      const p = pathOf();
-      if (t < T_FLY || !p) { from = null; return null; }
-      const at = page?.at ?? { x: 0, y: 0 };
-      // Where the frame is when the flight starts: kept for the whole flight.
-      if (!from || t <= T_FLY + 1e-6) {
-        const cx = at.x + W / 2, cy = at.y + H / 2;
-        let best = 0;
-        for (let i = 0; i < p.length; i += 4) if (Math.hypot(p[i].x - cx, p[i].y - cy) < Math.hypot(p[best].x - cx, p[best].y - cy)) best = i;
-        from = { cx, cy, d: p[best].d };
+      if (t < T_FLY) return null;
+      const sp = spineOf();
+      if (!from) {
+        // The game's frame at T_FLY, from the packed run (the renderer may ask for any t first).
+        const a = frameOnWorld(spans.find((s) => s[0] === WHOLE)[1] + Math.floor(T_FLY * 60.0988));
+        const cx = a.x + W / 2, cy = a.y + H / 2;
+        let best = sp[0];
+        for (const q of sp) if (Math.hypot(q.x - cx, q.y - cy) < Math.hypot(best.x - cx, best.y - cy)) best = q;
+        from = { cx, cy, d: best.d };
       }
-      const u = Math.min(1, (t - T_FLY) / (T_TOP - T_FLY));
-      const k = ease(u);
-      const pt = along(from.d + (p[p.length - 1].d - from.d) * k);
-      // Off the frame onto the route in the first second.
-      const b = ease(Math.min(1, (t - T_FLY) / 1.2));
-      const cx = from.cx + (pt.x - from.cx) * b, cy = from.cy + (pt.y - from.cy) * b;
-      // Drawing back as it speeds up, near again to the end; then a little back at the top.
-      // (log scale: from near to the top's zoom, dipping to far in the middle of the flight)
-      const L = Math.log, base = L(Z_NEAR) + (L(Z_TOP) - L(Z_NEAR)) * ease(u);
-      const dip = (L(Z_FAR) - (L(Z_NEAR) + L(Z_TOP)) / 2) * Math.sin(Math.PI * u) ** 0.7;
-      const z = u < 1 ? Math.exp(base + dip) : Math.exp(L(Z_TOP) + (L(0.45) - L(Z_TOP)) * ease((t - T_TOP) / 3));
+      const fl = flightOf(), q = Math.min(fl.length - 1, Math.max(0, (t - T_FLY) * RATE));
+      const i = Math.floor(q), k = q - i, a = fl[i], c = fl[Math.min(fl.length - 1, i + 1)];
+      const cx = a[0] + (c[0] - a[0]) * k, cy = a[1] + (c[1] - a[1]) * k;
+      const L = Math.log;
+      const z = t < T_TOP
+        ? Math.exp(L(Z_NEAR) + (L(Z_FLY) - L(Z_NEAR)) * smooth((t - T_FLY) / 2))
+        : Math.exp(L(Z_FLY) + (L(Z_TOP) - L(Z_FLY)) * smooth((t - T_TOP) / 2.5));
       return { z, cx, cy };
     },
     mask: [{ t: 0, dur: 0.01, to: 1 }, { t: 3.4, dur: 1.4, to: 0 }],
     events: [
-      { t: 6.4, click: 'trailBox' },
-      { t: 10.4, click: 'itemsBox' },
+      { t: 7, click: 'trailBox' },
+      { t: 11.2, click: 'itemsBox' },
     ],
     captions: [
       { from: 0, to: 3.3, text: 'An ordinary NES screen…', sub: 'Cliffhanger (1993)', big: true },
-      { from: 3.6, to: 6.2, text: '…is a window on a map' },
-      { from: 6.5, to: 10.2, text: 'The game splits it into 15 sections', sub: 'and never shows them together' },
-      { from: 10.5, to: 14.6, text: 'We glued them back', sub: 'straight from the cartridge' },
-      { from: 14.9, to: 18.8, text: 'One mountain, one climb', sub: 'the route of klmz&#39;s speedrun' },
-      { from: 19.2, to: 22.3, text: 'The whole mountain', sub: 'all 15 sections in one piece' },
+      { from: 3.6, to: 6.4, text: '…is a window on a map' },
+      { from: 6.7, to: 10.9, text: 'The game splits it into 15 sections', sub: 'and never shows them together' },
+      { from: 11.2, to: 15.6, text: 'We glued them back', sub: 'straight from the cartridge' },
+      { from: 15.9, to: 21.2, text: 'One mountain, one climb', sub: 'the route of klmz&#39;s speedrun' },
+      { from: 21.6, to: 25.3, text: 'The whole mountain', sub: 'all 15 sections in one piece' },
     ],
     end: { path: '/games/cliffhanger/maps', line: 'The whole mountain, the speedrun,<br>every object — open it there' },
     // The cover: the mountain's first step — sections 2 and 3 meeting the climb up section 3 (the
