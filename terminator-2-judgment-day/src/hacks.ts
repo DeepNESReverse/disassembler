@@ -97,7 +97,7 @@ const HACKS: Hack[] = [
     name: 'The biker on a motorbike can be shot',
     gives: 'One bullet and he blinks out, like any enemy the game kills.',
     game: 'He cannot be hurt at all: he runs the T-800 down, rides off and comes back — you can only jump him.',
-    clip: { cheats: ['gun', 'ammo', 'pose-big', 'biker'], from: 6690, pads: [[2, R], [43, 0], ...taps(70)], show: [6698, 6792], poster: 6737, band: [88, 128] },
+    clip: { cheats: ['gun', 'ammo', 'pose-big', 'biker'], from: 6690, pads: [[2, R], [53, 0], ...taps(70)], show: [6722, 6800], poster: 6745, band: [156, 60] },
   },
   {
     id: 'jump-shot',
