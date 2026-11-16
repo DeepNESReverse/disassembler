@@ -183,7 +183,7 @@ const HACKS: Hack[] = [
     name: 'Walks faster',
     gives: 'Pick how much: ×1.5 (3 pixels a frame for 2) or ×2.5 (5), the camera keeping up.',
     game: 'A steady walk — there is no run in this game.',
-    clip: { cheats: ['walk'], from: 12980, pads: [[90, R]], show: [12982, 13062], poster: 13012, band: [160, 56], variants: [[], ['walk'], ['walk-fast']], caption: 'top to bottom: the game · faster · much faster' },
+    clip: { cheats: ['walk'], from: 12968, pads: [[12, 0], [90, R]], show: [12970, 13022], poster: 13016, band: [160, 56], variants: [[], ['walk'], ['walk-fast']], caption: 'top to bottom: the game · faster · much faster' },
   },
   {
     id: 'jump-high',
