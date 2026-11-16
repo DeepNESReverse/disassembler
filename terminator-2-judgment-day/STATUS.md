@@ -457,3 +457,43 @@ Checked with the letters themselves (CODES=): from frame 1 535 the thugs die of 
 1 677, 1 879 → 1 893, as with the page); from 8 480 the boss dies on 8 567 after seven; from power-on
 the game runs on to level 1 with the codes on; in the hospital (12 950) its enemies take the shots
 in their own way as before.
+
+## 22. The objects table (`src/objects-table.ts` → `out/levels/kinds.json`, `out/levels/kinds/`)
+
+As Cliffhanger's, for xrom's Objects chapter (the user's ask): every kind of object, one picture a
+kind, its group, how many the spawn lists place, on which levels. Seen at `http://127.0.0.1:4330/objects`.
+
+- **A kind is the slot's handler, `$0547,X`** — byte 1 of a list entry's kind (§15); the game's own
+  code sets it for what no list places. 56 kinds are ever in a slot over the run
+  (`src/experiments/enemy-kinds.ts 0 43000`).
+- **Which sprites are whose, exactly** (`src/experiments/oam-writers.ts`, `oam-slots.ts`): the frame's
+  loop (`$8076`/`$808A`, bank 4) calls `$80AE` for each slot with a kind; the drawer (`$8300`-`$85FF`)
+  reads the slot's mirror byte `$0527,X` (then `$0528,X`) before laying its sprites, so the sprites
+  written after that read are that slot's. Left out: the status bar's (`$AD44`/`$AD49`), the
+  page's clearing (`$8027`, `$80A7`). The page is the one the next `$4014` sends; each sprite is drawn
+  with the CHR banks of its own line and the frame's sprite colours; per kind the commonest set, among
+  the common ones the fullest (the T-800: the commonest, in the hospital — on the bike he is all bike,
+  on the truck stop dark on the night).
+- **The T-800's shots** are the kinds that come into a slot on the frame `$ED` goes up
+  (`src/experiments/shot-kind.ts`): `$01` (his gun, 61 of 61) and `$2F` (from the bike, 100 of 114).
+- **The bike level's obstacles are the road's own tiles.** The car `$18` (and `$36`), the crate `$1B`,
+  the oil `$26`, the overturned car `$33` lay no sprite (only the clearing writes the page while they
+  are on), and the frame differs from the decoded road nowhere near them — 0 pixels on every frame
+  tried, the road fitting at −4, 2 (`src/experiments/bg-try.ts`; one routine writes the whole field,
+  `bg-writers.ts`). Their slots are only what the bike runs into; their pictures are cut from the road
+  round the list's first place (`src/bg-objects.ts`, boxes measured on `6-corridor.png`).
+- **The T-1000's truck `$1C`** stays at the bike's left edge and the drawer clips its sprites there: it
+  is never on the screen whole; the table has the fullest part seen (32 sprites).
+- **Eight kinds lay no sprite and are not in the road**, left out of the table: `$0E` (7 216 frames in
+  a slot on the truck stop and in the bar, the list's every 256 px at y 128), `$20`, `$29` (hp 80, at
+  the hospital's doors and Cyberdyne's), `$30`, `$31` (the steel mill's end), `$35`, `$38`, `$39` (one
+  frame) — triggers and controllers by their places (`src/experiments/unseen-kinds.ts` cuts the frame
+  round each: nothing drawn at any).
+- **The names are read off the pictures in place** (`src/experiments/kind-frames.ts`: the frame each
+  picture was taken from): 47 kinds — the T-800, 7 enemies (the T-1000 `$02`: a policeman in the
+  hospital, liquid metal in the steel mill), 2 bosses (the bar's, the T-1000's truck), 3 shots, 15
+  hazards, 5 pieces of gear (energy, the bomb and its set place, the key card, the deposit), and 14
+  others (the doors drawn open as dark sprites over the wall, the elevator, Sarah and John…). Not
+  checked by ear or by the user yet: `$05` (the elevator car's roof), `$08` (a thrown biker), `$09`
+  (the overpass's dark), `$13` (a black square over a hook's chain), `$1A` (a tick), `$27` (a dirt bike
+  at the channel's end).
