@@ -797,3 +797,26 @@ The user asked for a mega cheat: the punch's button kills every enemy on the scr
   three `$08` and gone, the wave's next ones coming), 7 200 (the bar), 19 060 (the hospital's guards
   `$07`), 23 000 (Cyberdyne's SWAT `$1D`): each enemy in the slots `$08` on the next frame, the game
   going on (Cyberdyne to the next area by 23 300).
+
+## 35. Faster fists
+
+The user asked for the T-800 to punch faster (`src/experiments/punch-try.ts`).
+
+- **A punch** is the T-800's mode `$0C` (`$9D6F`): B (`$9DBA`, no gun) starts an animation script —
+  the left fist `$9F31`, the right `$9F3D` by turns (`$E4`), a hook `$9F49` — of picture/frames pairs
+  stepped by `$9EB7` once a frame (`$F6` the frames left): `16×2 17×4 18×6 17×2`, the command `$82`
+  (`$9F23`: `$E4` bit 7, the next press now taken for the other fist, `$9DA9`), `16×1`, `$80` (the end,
+  `$9EF1`: mode 0, `PLA / PLA` back past the caller). 15 frames a punch: B mashed every other frame,
+  8 punches in 120 frames.
+- **Not by the scripts' frame counts:** `$9F36`'s 06 is read from bank 6 at `$8000` too (4 times in
+  the run, a 06 there as well), so a Genie code on it would change that bank's byte.
+- **By the step:** `JSR $9EB7` at `$9D9C` (the punch's own call, bank 2) → `JSR $07CB` (UKOOSINU
+  YEOOVSVP; both compares bank 2's alone), a routine in `$07CB-$07DC` (free, §27): `JSR $9EB7 / BIT
+  $E4 / BMI out / JMP $9EB7 / out: RTS` (×2), or two extra steps (×3). The extra steps stop once `$82`
+  has run: stepping on through it ran each punch to its end before the game could take the next
+  press — single punches with 2 frames of standing between, ×1.5 only. A second step after the
+  `$80` (back in mode 0) is harmless.
+- Tried, B every other frame: from 1 570 (no one about) 8 / 15 / 23 punches in 120 frames — 4, 7½,
+  11½ a second; from 2 830 (the bikers in vests) 20 / 37 / 59 punches in 300 frames and 5 / 6 / 8 blows
+  on their health: a biker reels after a blow and takes none meanwhile, so more punches land, not
+  all.

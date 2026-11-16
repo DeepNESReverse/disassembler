@@ -82,6 +82,9 @@ export const SETS: Record<string, Code[]> = {
   // ground) -> `JMP $0193`, a routine held in the stack page's bottom, which no frame of the run ever
   // reaches (src/cheats.ts KILL_ALL), then the attack.
   killAll: [P(0x9a00, 0x93, 0xba), P(0x9a01, 0x01, 0x9d)],
+  // STATUS §35. Faster punches: the punch's animation step `JSR $9EB7` at `$9D9C` -> `JSR $07CB`, a
+  // routine held in the console's RAM that steps it 2 or 3 times a frame (src/cheats.ts PUNCH_FAST).
+  punchFast: [P(0x9d9d, 0xcb, 0xb7), P(0x9d9e, 0x07, 0x9e)],
   // The hospital's elevator rides without a new card: `LDA $0736 / CMP $0737 / BNE` (cards held,
   // cards at the last ride) at `$A899` -> `BCS` (never fewer: always).
   elevator: [P(0xa899, 0xb0, 0xd0)],

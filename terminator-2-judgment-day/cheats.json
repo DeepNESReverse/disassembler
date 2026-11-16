@@ -4,7 +4,7 @@
   "roms": [
     "dbf35d2f94d0f5f6b39621e8a29e864eeaede173"
   ],
-  "source": "terminator-2-judgment-day/STATUS.md §17-§34, fceux/GAME-GENIE.md",
+  "source": "terminator-2-judgment-day/STATUS.md §17-§35, fceux/GAME-GENIE.md",
   "cheats": [
     {
       "id": "gun",
@@ -321,6 +321,146 @@
         "IESPKGZA",
         "IEVPEGZA",
         "IAVOVAZA"
+      ]
+    },
+    {
+      "id": "punch-fast",
+      "name": "Punches faster",
+      "pick": "punch-speed",
+      "note": "×2: 7½ punches a second for 4; a routine kept in the console’s RAM (§35)",
+      "genie": [
+        "UKOOSINU",
+        "YEOOVSVP"
+      ],
+      "ram": [
+        {
+          "address": "$07CB",
+          "value": 32
+        },
+        {
+          "address": "$07CC",
+          "value": 183
+        },
+        {
+          "address": "$07CD",
+          "value": 158
+        },
+        {
+          "address": "$07CE",
+          "value": 36
+        },
+        {
+          "address": "$07CF",
+          "value": 228
+        },
+        {
+          "address": "$07D0",
+          "value": 48
+        },
+        {
+          "address": "$07D1",
+          "value": 3
+        },
+        {
+          "address": "$07D2",
+          "value": 76
+        },
+        {
+          "address": "$07D3",
+          "value": 183
+        },
+        {
+          "address": "$07D4",
+          "value": 158
+        },
+        {
+          "address": "$07D5",
+          "value": 96
+        }
+      ]
+    },
+    {
+      "id": "punch-faster",
+      "name": "Punches much faster",
+      "pick": "punch-speed",
+      "note": "×3: 11½ punches a second; a routine kept in the console’s RAM (§35)",
+      "genie": [
+        "UKOOSINU",
+        "YEOOVSVP"
+      ],
+      "ram": [
+        {
+          "address": "$07CB",
+          "value": 32
+        },
+        {
+          "address": "$07CC",
+          "value": 183
+        },
+        {
+          "address": "$07CD",
+          "value": 158
+        },
+        {
+          "address": "$07CE",
+          "value": 36
+        },
+        {
+          "address": "$07CF",
+          "value": 228
+        },
+        {
+          "address": "$07D0",
+          "value": 48
+        },
+        {
+          "address": "$07D1",
+          "value": 10
+        },
+        {
+          "address": "$07D2",
+          "value": 32
+        },
+        {
+          "address": "$07D3",
+          "value": 183
+        },
+        {
+          "address": "$07D4",
+          "value": 158
+        },
+        {
+          "address": "$07D5",
+          "value": 36
+        },
+        {
+          "address": "$07D6",
+          "value": 228
+        },
+        {
+          "address": "$07D7",
+          "value": 48
+        },
+        {
+          "address": "$07D8",
+          "value": 3
+        },
+        {
+          "address": "$07D9",
+          "value": 76
+        },
+        {
+          "address": "$07DA",
+          "value": 183
+        },
+        {
+          "address": "$07DB",
+          "value": 158
+        },
+        {
+          "address": "$07DC",
+          "value": 96
+        }
       ]
     },
     {

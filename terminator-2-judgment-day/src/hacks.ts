@@ -127,6 +127,16 @@ const HACKS: Hack[] = [
     fceuxOnly: 'Besides its two Genie codes it keeps a small routine in the console’s RAM, in cells the game never uses: the Lua script does it; by hand, add the 59 address:value cheats too (Tools › Cheats). A Game Genie alone cannot do it.',
   },
   {
+    id: 'punch-speed',
+    of: ['punch-fast', 'punch-faster'],
+    name: 'Faster fists',
+    gives: 'The punches come twice or three times as fast — 7½ or 11½ a second — still left, right, left as you press B.',
+    game: 'A punch takes a quarter of a second, 4 a second at most. (A biker reels after each blow and takes none meanwhile, so the faster fists land more, not all.)',
+    // B every other frame, the thug before him at the truck stop's start.
+    clip: { cheats: ['punch-fast'], from: 1640, pads: [[2, R], ...Array.from({ length: 50 }, () => [[1, B], [1, 0]] as Pads).flat()], show: [1644, 1730], poster: 1660, band: [76, 60], cols: [72, 128], variants: [[], ['punch-fast'], ['punch-faster']], caption: 'top to bottom: the game · faster · much faster' },
+    fceuxOnly: 'Besides its two Genie codes it keeps a small routine in the console’s RAM, in cells the game never uses: the Lua script does it; by hand, add its 11 or 18 address:value cheats too (Tools › Cheats).',
+  },
+  {
     id: 'jump-shot',
     of: ['jump-shot'],
     name: 'Shoot in the jump',
@@ -269,7 +279,7 @@ const HACKS: Hack[] = [
 
 /** The page's groups: the T-800's own, then each level's. */
 const GROUP_OF: Record<string, string> = {
-  gun: 'The T-800', ammo: 'The T-800', pose: 'The T-800', power: 'The T-800', 'jump-shot': 'The T-800', 'kill-all': 'The T-800',
+  gun: 'The T-800', ammo: 'The T-800', pose: 'The T-800', power: 'The T-800', 'jump-shot': 'The T-800', 'kill-all': 'The T-800', 'punch-speed': 'The T-800',
   immortal: 'The T-800', lives: 'The T-800', walk: 'The T-800', 'jump-high': 'The T-800', 'jump-far': 'The T-800',
   'level-1': 'Level 1 — the truck stop and the bar', boss: 'Level 1 — the truck stop and the bar',
   biker: 'Level 1 — the truck stop and the bar', punch: 'Level 1 — the truck stop and the bar',

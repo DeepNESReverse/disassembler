@@ -81,6 +81,17 @@ const KILL_ALL = [
 ];
 const hex4 = (a: number) => `$${a.toString(16).toUpperCase().padStart(4, '0')}`;
 
+/**
+ * Faster punches (STATUS §35): the punch's animation step (`$9EB7`, one picture-frame a frame from the
+ * scripts `$9F31`/`$9F3D`: 15 frames a punch) comes here and is taken 2 or 3 times a frame — the extra
+ * ones only until the punch's `$82` has set `$E4`'s bit 7, the frame where the game takes the next
+ * press for the other fist (else the left-right run of punches broke into single ones).
+ *   JSR $9EB7 / BIT $E4 / BMI out / [JSR $9EB7 / BIT $E4 / BMI out /] JMP $9EB7 / out: RTS
+ */
+const PUNCH_AT = 0x07cb;
+const PUNCH_FAST = [0x20, 0xb7, 0x9e, 0x24, 0xe4, 0x30, 0x03, 0x4c, 0xb7, 0x9e, 0x60];
+const PUNCH_FASTER = [0x20, 0xb7, 0x9e, 0x24, 0xe4, 0x30, 0x0a, 0x20, 0xb7, 0x9e, 0x24, 0xe4, 0x30, 0x03, 0x4c, 0xb7, 0x9e, 0x60];
+
 const genie = (...sets: string[]) => sets.flatMap((s) => SETS[s]).map(encode);
 const cheats = [
   { id: 'gun', name: 'A gun from the start', note: 'B always fires, never punches, on every level (§17); on level 1 he has no rounds, so it needs them', needs: ['ammo'], genie: genie('gun') },
@@ -114,6 +125,22 @@ const cheats = [
   { id: 'jump-highest', name: 'Jumps to the top of the screen', pick: 'height', note: '×4.3: 113 px (§29)', genie: genie('jumpHighest') },
   { id: 'jump-far', name: 'Jumps farther', pick: 'across', note: '×1.5: 3 px a frame in the air for 2 (§28)', genie: genie('jumpFar', 'camera') },
   { id: 'jump-farther', name: 'Jumps much farther', pick: 'across', note: '×2.5: 5 px a frame (§29)', genie: genie('jumpFarther', 'camera') },
+  {
+    id: 'punch-fast',
+    name: 'Punches faster',
+    pick: 'punch-speed',
+    note: '×2: 7½ punches a second for 4; a routine kept in the console’s RAM (§35)',
+    genie: genie('punchFast'),
+    ram: PUNCH_FAST.map((value, i) => ({ address: hex4(PUNCH_AT + i), value })),
+  },
+  {
+    id: 'punch-faster',
+    name: 'Punches much faster',
+    pick: 'punch-speed',
+    note: '×3: 11½ punches a second; a routine kept in the console’s RAM (§35)',
+    genie: genie('punchFast'),
+    ram: PUNCH_FASTER.map((value, i) => ({ address: hex4(PUNCH_AT + i), value })),
+  },
   { id: 'punch', name: 'One punch knocks a biker out', note: 'level 1, fists (without the gun codes, B fires instead) (§28)', genie: genie('punch') },
   {
     id: 'kill-all',
@@ -144,7 +171,7 @@ const file = {
   game: 'Terminator 2: Judgment Day',
   for: 'the USA cartridge',
   roms: [sha1],
-  source: 'terminator-2-judgment-day/STATUS.md §17-§34, fceux/GAME-GENIE.md',
+  source: 'terminator-2-judgment-day/STATUS.md §17-§35, fceux/GAME-GENIE.md',
   cheats,
 };
 writeFileSync('cheats.json', JSON.stringify(file, null, 2) + '\n');
