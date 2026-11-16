@@ -18,7 +18,7 @@ The codes are for the USA cartridge.
 | XXVOVZVZ | the T-800 holds the gun… |
 | PEVONXOT | …the big one Cyberdyne gives (use **ZEVONXOT** instead for the bar's, held at the shoulder) |
 
-## Shots that kill on level 1 (8 codes)
+## Shots that kill on level 1 (12 codes)
 
 On level 1 the game has no gun: its enemies only ever ask whether a fist is on them. These make
 them ask about the shot instead.
@@ -33,6 +33,10 @@ them ask about the shot instead.
 | AUVUSAAE | |
 | AVVUVAKZ | |
 | AAUOULZA | one hit kills a plain enemy |
+| GKVULEOX | the bikers in white vests die of one shot too, from anywhere… |
+| ENVUGAAO | (4 codes: they have a fist's reach test and their own health) |
+| EUVUIAAZ | |
+| AAELLPZA | …|
 
 ## The bar's boss (2 codes)
 

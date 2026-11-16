@@ -545,3 +545,23 @@ The user asked for it after §23.
 - **Not a hang:** with every enemy of the first wave dead early (oneBlow), the game shows its red
   "TARGET PROGRAM / FIND LEADER / USE ARROWS ← → TO LOCATE TARGETS" screens for ~950 frames, the
   objects stopped — the TAS sees them too, shorter (2 575-2 625). Noted in GAME-GENIE.md.
+
+## 25. The bikers in white vests (`$0D`) and one shot
+
+The user found the bikers in white vests no longer died of the first bullet in the Play button's
+player (cheats.json, §21's codes); on the play page (`src/shots-hurt.ts`) they did. §21's codes had
+been tried on the thugs `$0B` only.
+
+- `$0D`'s handler (`$B0A8`, bank 1) asks `$B8CE` and then, unlike `$0B`, a fist's reach
+  (`LDA #$10 / JSR $DE7E` at `$B0EB`) or a punch's pose (`$E3` ≥ $1C), and takes the blow with its own
+  `DEC $04E7,X / BPL` (`$B0FF`; health 5, state $0B reeling, $0C dying) — oneBlow (`$9B3A`) is not on
+  its way. With §21's codes a shot took a point, and only from close by (`gg-try.ts 2830 300`,
+  FACE=right, KINDS=0d: health 5 → 4 → 3 …).
+- Four codes more (the set `vest`): `$B0EB` → `JMP $B0F8` (no reach test) and the `BPL` at `$B102` →
+  the next line. With them (and through the player's own `Cheats`, alien-3/src/play/cheats.ts, from
+  cheats.json) the six bikers in white vests of frames 2 830-3 530 die of their first hit, health
+  full (2 944, 2 987, 3 145, 3 238, 3 348, 3 419); the thugs `$0B` still die of one (1 684, 1 911).
+  While a biker in a white vest jumps down from the truck (states 1, 4, 6) shots pass him, as in the
+  game.
+- The codes' compared bytes are each in bank 1 only. In GAME-GENIE.md and in cheats.json's "Level 1"
+  (now 12 codes).

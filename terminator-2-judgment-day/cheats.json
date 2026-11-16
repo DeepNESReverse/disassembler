@@ -49,7 +49,7 @@
     {
       "id": "level-1",
       "name": "Level 1’s enemies die of one shot",
-      "note": "there the game has no gun: its enemies only ever feel a fist (§18, §19)",
+      "note": "there the game has no gun: its enemies only ever feel a fist (§18, §19, §25)",
       "needs": [
         "gun"
       ],
@@ -61,7 +61,11 @@
         "GEVUKEOZ",
         "AUVUSAAE",
         "AVVUVAKZ",
-        "AAUOULZA"
+        "AAUOULZA",
+        "GKVULEOX",
+        "ENVUGAAO",
+        "EUVUIAAZ",
+        "AAELLPZA"
       ]
     },
     {

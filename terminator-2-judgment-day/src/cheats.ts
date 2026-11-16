@@ -24,7 +24,7 @@ const cheats = [
   { id: 'ammo', name: 'Rounds never run out', genie: genie('ammo') },
   { id: 'pose-big', name: 'Holding Cyberdyne’s big gun', pick: 'pose', needs: ['gun'], genie: genie('pose1') },
   { id: 'pose-bar', name: 'Holding the bar’s gun', pick: 'pose', needs: ['gun'], genie: genie('pose2') },
-  { id: 'level-1', name: 'Level 1’s enemies die of one shot', note: 'there the game has no gun: its enemies only ever feel a fist (§18, §19)', needs: ['gun'], genie: genie('askShot', 'takeMark', 'oneBlow') },
+  { id: 'level-1', name: 'Level 1’s enemies die of one shot', note: 'there the game has no gun: its enemies only ever feel a fist (§18, §19, §25)', needs: ['gun'], genie: genie('askShot', 'takeMark', 'oneBlow', 'vest') },
   { id: 'boss', name: 'The bar’s boss takes shots', note: 'a point of health a shot, seven kill it (§20)', needs: ['gun', 'level-1'], genie: genie('boss') },
   { id: 'biker', name: 'The biker on a motorbike dies of a shot', note: 'in the game he cannot be killed at all (§23, §24)', needs: ['gun'], genie: genie('biker') },
   { id: 'power', name: 'The strongest shot, five at once', note: 'Cyberdyne’s gun at full power (§19)', needs: ['gun'], genie: genie('power6') },

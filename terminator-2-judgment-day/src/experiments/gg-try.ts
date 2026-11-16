@@ -36,6 +36,11 @@ export const SETS: Record<string, Code[]> = {
   // The bar's boss: no fist's reach test (`BCS` at $E1A4 -> next line), and every blow on it as on it
   // stunned (`BNE` at $E1BB -> $E1BD).
   boss: [P(0xe1a5, 0x00, 0x29), P(0xe1bc, 0x00, 0x0a)],
+  // The bikers in white vests ($0D, handler `$B0A8`) take a blow their own way (STATUS §25): after
+  // `$B8CE` they ask a fist's reach (`LDA #$10 / JSR $DE7E` at `$B0EB`) or a punch's pose, then
+  // `DEC $04E7,X / BPL` at `$B0FF` (health 5: six blows). `$B0EB` -> `JMP $B0F8` (no reach test) and
+  // the `BPL` at `$B102` -> the next line: one shot from anywhere, and it dies.
+  vest: [P(0xb0eb, 0x4c, 0xa9), P(0xb0ec, 0xf8, 0x10), P(0xb0ed, 0xb0, 0x20), P(0xb103, 0x00, 0x02)],
   // The biker on a motorbike dies of a shot (STATUS §24): its riding code's random engine roar
   // (`$BA01`-`$BA12`) becomes `LDA $04E8,X / LSR A / BCC $BA13 / JMP $B92F` — a shot's mark on it, and
   // it dies as the game's enemies die. ($BA06 is $0C already.)
@@ -50,7 +55,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const codes = process.env.CODES ? process.env.CODES.split(/[\s,]+/).filter(Boolean).map(decode) : sets.flatMap((s) => SETS[s] ?? []);
   console.log(`codes: ${codes.map(encode).join(' ')}`);
   const run = new Run();
-  for (let i = 0; i < count + 2; i++) run.pads[from + i] = i % 12 < 2 ? 2 : 0;
+  // FACE=right/left: that way for 2 frames first (to face the enemy), then B taps.
+  const face = process.env.FACE === 'right' ? 128 : process.env.FACE === 'left' ? 64 : 0;
+  for (let i = 0; i < count + 2; i++) run.pads[from + i] = face && i < 2 ? face : i % 12 < 2 ? 2 : 0;
   // The codes from `from` on: the run to there is the TAS's own (with them, its punches are shots).
   run.to(from);
   gameGenie(run.m, codes);
