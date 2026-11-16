@@ -54,6 +54,8 @@ interface Clip {
   side?: boolean;
   /** Each run's name, written on its own part of the clip (a compare's: the game, with it). */
   labels?: string[];
+  /** The names at the parts' bottom left corners (the top shows what matters: the energy bar). */
+  labelsBelow?: boolean;
   /** What is said under the clip besides. */
   caption?: string;
 }
@@ -168,9 +170,9 @@ const HACKS: Hack[] = [
     id: 'immortal',
     of: ['immortal'],
     name: 'Immortal',
-    gives: 'Bullets, fists and bikes pass through his health: the bar stays full.',
+    gives: 'Bullets, fists and bikes pass through his health: the energy bar never goes down.',
     game: 'Every blow takes a piece of the energy bar; at the end of it, the T-800 is terminated.',
-    clip: { cheats: ['immortal'], from: 2478, pads: [[150, 0]], show: [2500, 2620], poster: 2615, band: [16, 200], compare: true },
+    clip: { cheats: ['immortal'], from: 7298, pads: [[160, 0]], show: [7300, 7445], poster: 7420, band: [16, 200], compare: true, labelsBelow: true },
   },
   {
     id: 'lives',
@@ -420,8 +422,12 @@ for (const h of HACKS) {
       width: c.side ? n * cols + (n - 1) * 2 : cols,
       height: c.side ? c.band[1] : n * c.band[1] + (n - 1) * 2,
       ...(c.caption ? { caption: c.caption } : {}),
-      // Each run's name at its part's top left corner, in % of the clip.
-      ...(n > 1 ? { panes: (c.labels ?? ['the game', 'with it']).map((label, k) => ({ label, left: c.side ? (100 * k * (cols + 2)) / (n * cols + (n - 1) * 2) : 0, top: c.side ? 0 : (100 * k * (c.band[1] + 2)) / (n * c.band[1] + (n - 1) * 2) })) } : {}),
+      // Each run's name at its part's top (or bottom) left corner, in % of the clip.
+      ...(n > 1 ? { panes: (c.labels ?? ['the game', 'with it']).map((label, k) => {
+        const left = c.side ? (100 * k * (cols + 2)) / (n * cols + (n - 1) * 2) : 0, row = c.labelsBelow ? n - 1 - k : k;
+        const at = c.side ? 0 : (100 * row * (c.band[1] + 2)) / (n * c.band[1] + (n - 1) * 2);
+        return { label, left, ...(c.labelsBelow ? { bottom: at } : { top: at }) };
+      }) } : {}),
     });
   }
   if (h.still) {
