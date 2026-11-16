@@ -81,7 +81,7 @@ const HACKS: Hack[] = [
     name: 'Level 1’s enemies die of one shot',
     gives: 'Every biker and thug of the truck stop and the bar falls to a single bullet, from any distance.',
     game: 'Level 1’s enemies only ever feel a fist: a shot goes through them, and a biker in a white vest takes six punches.',
-    clip: { cheats: ['gun', 'ammo', 'pose-big', 'level-1'], from: 2900, pads: [[3, R], ...taps(110)], show: [2925, 3000], poster: 2946, band: [88, 128] },
+    clip: { cheats: ['gun', 'ammo', 'pose-big', 'level-1'], from: 1800, pads: [[2, R], [10, 0], ...taps(110)], show: [1802, 1900], poster: 1846, band: [88, 128] },
   },
   {
     id: 'boss',
@@ -97,7 +97,7 @@ const HACKS: Hack[] = [
     name: 'The biker on a motorbike can be shot',
     gives: 'One bullet and he blinks out, like any enemy the game kills.',
     game: 'He cannot be hurt at all: he runs the T-800 down, rides off and comes back — you can only jump him.',
-    clip: { cheats: ['gun', 'ammo', 'pose-big', 'biker'], from: 2478, pads: [[2, R], ...taps(100)], show: [2482, 2560], poster: 2505, band: [88, 128] },
+    clip: { cheats: ['gun', 'ammo', 'pose-big', 'biker'], from: 6690, pads: [[2, R], [43, 0], ...taps(70)], show: [6698, 6792], poster: 6737, band: [88, 128] },
   },
   {
     id: 'jump-shot',
@@ -130,7 +130,7 @@ const withNeeds = (ids: string[]) => {
 function frames(c: Clip, each: (f: number, px: Uint32Array) => void) {
   const run = new Run();
   let f = c.from;
-  for (const [n, b] of c.pads) for (let i = 0; i < n; i++) run.pads[f + i] = b, f++;
+  for (const [n, b] of c.pads) for (let i = 0; i < n; i++) run.pads[f++] = b;
   run.to(c.from);
   new Cheats(run.m as never).set(withNeeds(c.cheats).map((id) => byId.get(id)!));
   for (let g = c.from + 1; g <= c.show[1]; g++) {
