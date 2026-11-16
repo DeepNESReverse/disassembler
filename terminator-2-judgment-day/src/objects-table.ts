@@ -43,9 +43,9 @@ export const NAMES: Record<number, [string, string, string?]> = {
   0x05: ['elevator car’s roof', 'other'],
   0x06: ['elevator door, open', 'other', 'one a floor in the hospital'],
   0x07: ['guard', 'enemy', 'the hospital’s and Cyberdyne’s'],
-  0x08: ['dying enemy', 'other', 'what a killed enemy becomes: its last picture blinks out in 48 frames (STATUS §24)'],
+  0x08: ['dying enemy', 'other', 'what a killed enemy becomes: its last picture blinks out in 48 frames'],
   0x09: ['overpass', 'other', 'dark sprites over the bike where the channel runs under a road'],
-  0x0a: ['biker on a motorbike', 'enemy', 'cannot be killed in the game: he runs the T-800 down, rides off and waits again — jump him (STATUS §23); a shot kills him on the play page and with Game Genie codes (§24)'],
+  0x0a: ['biker on a motorbike', 'enemy', 'cannot be killed in the game: he runs the T-800 down, rides off and waits again — jump him; one of the Hacks makes a shot kill him'],
   0x0b: ['biker', 'enemy'],
   0x0c: ['fire burst', 'hazard'],
   0x0d: ['biker', 'enemy'],
@@ -76,7 +76,7 @@ export const NAMES: Record<number, [string, string, string?]> = {
   0x2a0: ['Sarah Connor', 'other', 'at the hospital’s end'],
   0x2a2: ['Sarah Connor', 'other', 'at the steel mill’s end'],
   0x2a3: ['John Connor', 'other', 'at the steel mill’s end, beside Sarah'],
-  0x2b: ['bomb', 'gear', 'to carry to the labs (STATUS §15)'],
+  0x2b: ['bomb', 'gear', 'to carry to the labs'],
   0x2c: ['bomb, set', 'gear', 'the ten places in the labs'],
   0x2d: ['key card', 'gear'],
   0x2f: ['shot', 'shot', 'the T-800’s, from the bike'],
@@ -279,5 +279,24 @@ for (const kind of [...all].sort((a, b) => order(a) - order(b))) {
 }
 writeFileSync('runs/kinds-raw.json', JSON.stringify(out, null, 1) + '\n');
 const KEEP = ['kind', 'id', 'name', 'group', 'item', 'worth', 'count', 'sections', 'note', 'img', 'w', 'h'];
-writeFileSync('out/levels/kinds.json', JSON.stringify({ objects: out.map((o) => Object.fromEntries(KEEP.filter((k) => k in o).map((k) => [k, o[k]]))) }) + '\n');
+/**
+ * What the site's table says of this game (xrom's Objects chapter reads it beside the rows): the
+ * page's words, the place's column, what `sections` counts, and each group's line.
+ */
+const WORDS = {
+  intro:
+    'Everything the game puts in its five levels, kind by kind, read from the cartridge and drawn as the game draws it. The id is the kind of handler the object’s slot runs ($0547 in the RAM): the spawn lists name it, and so does the game’s own code for what no list places. Sarah and John share one kind, told apart by a byte of their entry. The bike level’s cars, crate and oil are the road’s own tiles: their slot is only what the bike runs into. Eight kinds draw nothing at all — triggers and the like — and are left out.',
+  place: 'in the game',
+  where: 'level',
+  groups: {
+    hero: 'Not one of the lists: he has slot 0.',
+    boss: 'The bar’s, and the T-1000’s truck behind the bike.',
+    enemy: 'They come at you — the bikers and thugs, the guards, the T-1000.',
+    shot: 'Yours and theirs, put in by the game’s code as they are fired.',
+    hazard: 'Fire, steam, hooks and the robot arm — and the bike level’s road.',
+    gear: 'Energy, the bombs and their places, the key card, the deposit.',
+    other: 'Doors drawn open, the elevator, Sarah and John, signs.',
+  },
+};
+writeFileSync('out/levels/kinds.json', JSON.stringify({ words: WORDS, objects: out.map((o) => Object.fromEntries(KEEP.filter((k) => k in o).map((k) => [k, o[k]]))) }) + '\n');
 console.log(`${out.length} kinds${missing.length ? `; never drawn whole:\n  ${missing.join('\n  ')}` : ''}`);
