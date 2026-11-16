@@ -141,6 +141,7 @@ const cheats = [
     genie: genie('punchFast'),
     ram: PUNCH_FASTER.map((value, i) => ({ address: hex4(PUNCH_AT + i), value })),
   },
+  { id: 'reel-short', name: 'The bikers take blows faster', note: 'a biker reels a moment, not a quarter of a second, and one winding up his bat can be hit: with the faster fists they go down twice as fast (§36)', genie: genie('reelShort') },
   { id: 'punch', name: 'One punch knocks a biker out', note: 'level 1, fists (without the gun codes, B fires instead) (§28)', genie: genie('punch') },
   {
     id: 'kill-all',
@@ -171,7 +172,7 @@ const file = {
   game: 'Terminator 2: Judgment Day',
   for: 'the USA cartridge',
   roms: [sha1],
-  source: 'terminator-2-judgment-day/STATUS.md §17-§35, fceux/GAME-GENIE.md',
+  source: 'terminator-2-judgment-day/STATUS.md §17-§36, fceux/GAME-GENIE.md',
   cheats,
 };
 writeFileSync('cheats.json', JSON.stringify(file, null, 2) + '\n');

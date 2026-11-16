@@ -820,3 +820,25 @@ The user asked for the T-800 to punch faster (`src/experiments/punch-try.ts`).
   11½ a second; from 2 830 (the bikers in vests) 20 / 37 / 59 punches in 300 frames and 5 / 6 / 8 blows
   on their health: a biker reels after a blow and takes none meanwhile, so more punches land, not
   all.
+
+## 36. The bikers take blows faster
+
+The user asked for the bikers to take blows faster: with §35's fists most punches hit the air.
+
+- **A thug (`$0B`, `$98E8`, bank 0).** A blow (`$B8CE`) puts it in state 6 (`$9939` → `$9BEC`), whose
+  animation must end (`$9B29`: `JSR $DEC2 / BCC`) before its health goes down and it is state 1 —
+  then at once 5, its swing. Hits are let through by `$99D5[state]` (0 yes), but state 5 only when its
+  picture is not $64 (`$990D-$9916`): its swing's wind-up, $64 for 14 frames. From 1 640 (the run's
+  own pads): blows at 1 650, 1 680, 1 710, one in 30 frames.
+- **The objects' animations** (`$DD9B`, fixed bank) are scripts in bank 9, which it maps at `$A000`
+  for the moment (MMC3 R7): three bytes a step, the picture's word and its frames, a word of $80 and
+  up the end (`$05A8` bit 7, which `$DEC2` answers). The thug's reel `$BAC8`: `64×4 68×8`; its swing
+  `$BAA7`: `64×14 6B×4 6A×6 6B×4 6C×10 64×4`. A vest's (`$0D`) reel, state `$0B`: `$BD2C` `8B×6`.
+- **The codes (PEKUSXAA PAXUVITA ELOPVPEI):** `$BACD` 8 → 1 (`$BACA`'s 4 is read from bank 1 at `$A000` too, 83 times
+  in the run, so it stays: the thug reels 5 frames, not 12), `$BD2E` 6 → 1, and `BNE` at `$9916` →
+  `BCS` (its pictures are all $64 and up: the wind-up takes blows). Over the run `$BACD` and `$BD2E`
+  hold their values only in bank 9 and `$9916`'s `D0` only in bank 0 of the banks they are read from.
+- Tried with the much faster fists (§35), B every other frame: the thug from 1 640 down at 1 667 (its
+  three blows at 1 642, 1 650, 1 660) for 1 724 without the codes; a vest from 2 906, a blow every 5
+  frames for every 10, down at 2 939 for 2 964. With the game's own fists the thug is down at 1 683
+  for 1 720.

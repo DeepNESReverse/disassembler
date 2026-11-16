@@ -203,6 +203,15 @@ const HACKS: Hack[] = [
     clip: { cheats: ['punch'], from: 1640, pads: [[2, R], ...taps(100)], show: [1640, 1730], poster: 1662, band: [88, 128], compare: true },
   },
   {
+    id: 'reel-short',
+    of: ['reel-short'],
+    name: 'The bikers take blows faster',
+    gives: 'After a blow a biker reels only a moment and can be hit again at once — even while he winds up his bat. With the faster fists a biker goes down in a third of a second.',
+    game: 'A biker reels for a quarter of a second after each blow and takes none meanwhile, nor while he winds up: faster fists hit the air.',
+    // The thug before the T-800 at the truck stop's start, both with the much faster fists: he falls at 1 724 above, 1 667 below.
+    clip: { cheats: ['punch-faster', 'reel-short'], from: 1640, pads: [[2, R], ...Array.from({ length: 45 }, () => [[1, B], [1, 0]] as Pads).flat()], show: [1640, 1730], poster: 1660, band: [76, 60], cols: [72, 128], compare: true, caption: 'above: the much faster fists alone · below: with it too' },
+  },
+  {
     id: 'unlock',
     of: ['unlock'],
     name: 'Level 1’s screen never locks',
@@ -283,7 +292,7 @@ const GROUP_OF: Record<string, string> = {
   immortal: 'The T-800', lives: 'The T-800', walk: 'The T-800', 'jump-high': 'The T-800', 'jump-far': 'The T-800',
   'level-1': 'Level 1 — the truck stop and the bar', boss: 'Level 1 — the truck stop and the bar',
   biker: 'Level 1 — the truck stop and the bar', punch: 'Level 1 — the truck stop and the bar',
-  unlock: 'Level 1 — the truck stop and the bar', 'bar-boss': 'Level 1 — the truck stop and the bar',
+  unlock: 'Level 1 — the truck stop and the bar', 'reel-short': 'Level 1 — the truck stop and the bar', 'bar-boss': 'Level 1 — the truck stop and the bar',
   noclip: 'Level 2 — the flood channel', 'bike-slow': 'Level 2 — the flood channel', elevator: 'Level 3 — the hospital', t1000: 'Level 3 — the hospital',
   'deposit-all': 'Level 4 — Cyberdyne', 'carry-all': 'Level 4 — Cyberdyne', timer: 'Level 4 — Cyberdyne',
 };

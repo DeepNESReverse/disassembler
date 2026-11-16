@@ -4,7 +4,7 @@
   "roms": [
     "dbf35d2f94d0f5f6b39621e8a29e864eeaede173"
   ],
-  "source": "terminator-2-judgment-day/STATUS.md §17-§35, fceux/GAME-GENIE.md",
+  "source": "terminator-2-judgment-day/STATUS.md §17-§36, fceux/GAME-GENIE.md",
   "cheats": [
     {
       "id": "gun",
@@ -461,6 +461,16 @@
           "address": "$07DC",
           "value": 96
         }
+      ]
+    },
+    {
+      "id": "reel-short",
+      "name": "The bikers take blows faster",
+      "note": "a biker reels a moment, not a quarter of a second, and one winding up his bat can be hit: with the faster fists they go down twice as fast (§36)",
+      "genie": [
+        "PEKUSXAA",
+        "PAXUVITA",
+        "ELOPVPEI"
       ]
     },
     {

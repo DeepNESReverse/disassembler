@@ -6,7 +6,8 @@
  *   node --experimental-strip-types --no-warnings src/experiments/punch-try.ts <from> <frames>
  */
 import { Cheats } from '../../../alien-3/src/play/cheats.ts';
-import { encode } from '../game-genie.ts';
+import { encode, gameGenie } from '../game-genie.ts';
+import { SETS } from './gg-try.ts';
 import { Run } from '../run.ts';
 
 const from = Number(process.argv[2] ?? 1570);
@@ -18,6 +19,9 @@ for (const times of [1, 2, 3]) {
   // FACE=left: that way for 2 frames first.
   for (let f = from; f < from + frames; f++) run.pads[f] = f < from + 2 ? (process.env.FACE === 'left' ? 64 : 128) : f % 2 === 0 ? 2 : 0;
   run.to(from - 1);
+  // SETS=a,b: gg-try's sets on too (Genie codes alone).
+  const also = (process.env.SETS ?? '').split(',').filter(Boolean).flatMap((n) => SETS[n]);
+  if (also.length) gameGenie(m, also);
   if (times > 1) {
     // JSR $9EB7 / BIT $E4 / BMI out … (the extra steps only until the punch's $82 has set $E4's bit 7,
     // the window where the game takes the next press) / JMP $9EB7 / out: RTS.

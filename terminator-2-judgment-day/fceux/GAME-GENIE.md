@@ -102,6 +102,7 @@ Cheats (address:value): 0193:A2 0194:1E 0195:BD 0196:47 0197:05 0198:A0 0199:05 
 | LESPKGZA LEVPEGZA IAVOVAZA | jumps farther, ×1.5 (one of these two) |
 | IESPKGZA IEVPEGZA IAVOVAZA | jumps much farther, ×2.5 |
 | AAUOULZA AAELLPZA | one punch knocks level 1's bikers and thugs out (without the gun codes: with them B fires) |
+| PEKUSXAA PAXUVITA ELOPVPEI | level 1's bikers take blows faster: a moment's reel after a blow (not a quarter of a second), and a biker winding up his bat can be hit — best with the faster fists |
 | UKOOSINU YEOOVSVP | punches faster, ×2 — with 11 cheats more: 07CB:20 07CC:B7 07CD:9E 07CE:24 07CF:E4 07D0:30 07D1:03 07D2:4C 07D3:B7 07D4:9E 07D5:60 (or the Lua script) |
 | UKOOSINU YEOOVSVP | punches much faster, ×3 — with 18 cheats more: 07CB:20 07CC:B7 07CD:9E 07CE:24 07CF:E4 07D0:30 07D1:0A 07D2:20 07D3:B7 07D4:9E 07D5:24 07D6:E4 07D7:30 07D8:03 07D9:4C 07DA:B7 07DB:9E 07DC:60 (one of these two) |
 

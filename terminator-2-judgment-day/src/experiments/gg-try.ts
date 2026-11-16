@@ -85,6 +85,12 @@ export const SETS: Record<string, Code[]> = {
   // STATUS §35. Faster punches: the punch's animation step `JSR $9EB7` at `$9D9C` -> `JSR $07CB`, a
   // routine held in the console's RAM that steps it 2 or 3 times a frame (src/cheats.ts PUNCH_FAST).
   punchFast: [P(0x9d9d, 0xcb, 0xb7), P(0x9d9e, 0x07, 0x9e)],
+  // STATUS §36. The bikers reel shorter after a blow (invulnerable meanwhile): their animation scripts
+  // in bank 9 (`$DD9B` maps it at `$A000`: picture word, frames) — a thug's (`$0B` state 6, `$BAC8`)
+  // `64×4 68×8` -> `68×1` (`$BACA`'s 04 is read from bank 1 too: left), a vest's (`$0D` state $0B,
+  // `$BD2C`) `8B×6` -> ×1. And a thug winding up (state 5, the picture $64 for 14 frames) takes a blow:
+  // `CMP #$64 / BNE $991D` at `$9914` (bank 0) -> `BCS` (all its pictures are $64 and up).
+  reelShort: [P(0xbacd, 0x01, 0x08), P(0xbd2e, 0x01, 0x06), P(0x9916, 0xb0, 0xd0)],
   // The hospital's elevator rides without a new card: `LDA $0736 / CMP $0737 / BNE` (cards held,
   // cards at the last ride) at `$A899` -> `BCS` (never fewer: always).
   elevator: [P(0xa899, 0xb0, 0xd0)],
