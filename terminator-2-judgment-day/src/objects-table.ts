@@ -30,6 +30,7 @@ import { encodePng } from '../libs/nes/src/png.ts';
 import { NES_RGB } from '../libs/nes/src/palette.ts';
 import { romFile } from './rom.ts';
 import { objectsOf } from './objects.ts';
+import { prg } from './level.ts';
 import { Run } from './run.ts';
 import { roadPictures } from './bg-objects.ts';
 
@@ -72,7 +73,9 @@ export const NAMES: Record<number, [string, string, string?]> = {
   0x26: ['oil', 'hazard', 'the road’s own tiles: the slot is only what the bike runs into'],
   0x27: ['dirt bike', 'other', 'at the channel’s end'],
   0x28: ['energy', 'gear', 'health'],
-  0x2a: ['Sarah and John Connor', 'other', 'at the hospital’s end and the steel mill’s'],
+  0x2a0: ['Sarah Connor', 'other', 'at the hospital’s end'],
+  0x2a2: ['Sarah Connor', 'other', 'at the steel mill’s end'],
+  0x2a3: ['John Connor', 'other', 'at the steel mill’s end, beside Sarah'],
   0x2b: ['bomb', 'gear', 'to carry to the labs (STATUS §15)'],
   0x2c: ['bomb, set', 'gear', 'the ten places in the labs'],
   0x2d: ['key card', 'gear'],
@@ -90,6 +93,16 @@ const EDGE = new Set([0x1c]);
 /** The area a kind's picture is taken from, where it has one of its own. */
 const PREFER: Record<number, number> = { [-1]: 2, 0x02: 3 };
 
+/**
+ * `$2A` is the people the T-800 reaches: one handler, told apart by `$05A7,X`, which byte 4 of the
+ * list entry's kind sets (0 at the hospital's end, 2 and 3 at the steel mill's; the two `$2A` slots of
+ * frame 42 807 differ in it, src/experiments/slot-diff.ts). Each is a row of its own, keyed $2A0 + it.
+ */
+const PEOPLE = 0x2a;
+const person = (kind: number, who: number) => (kind === PEOPLE ? (PEOPLE << 4) | (who & 15) : kind);
+/** The table's order: the people where `$2A` would be. */
+const order = (k: number) => (k > 0xff ? (k >> 4) + (k & 15) / 16 : k);
+
 /** The game's level of each area `$D1` (src/maps.ts). */
 export const LEVEL_OF_AREA: Record<number, number> = { 6: 1, 8: 1, 1: 2, 2: 3, 3: 3, 4: 3, 5: 4, 7: 4, 0: 5 };
 
@@ -97,7 +110,7 @@ export const LEVEL_OF_AREA: Record<number, number> = { 6: 1, 8: 1, 1: 2, 2: 3, 3
 const placed = new Map<number, { n: number; areas: Set<number> }>();
 for (let d1 = 0; d1 < 9; d1++) {
   for (const p of objectsOf(d1)) {
-    const k = p.kindBytes[1];
+    const k = person(p.kindBytes[1], prg[0xc000 + p.kind - 0x8000 + 4]);
     const w = placed.get(k) ?? { n: 0, areas: new Set<number>() };
     w.n++;
     w.areas.add(d1);
@@ -121,7 +134,7 @@ const DRAWER = (pc: number) => pc >= 0x8300 && pc < 0x8600 && m.prgOffset(pc) ==
 m.hooks.read = (a) => {
   if (a >= 0x527 && a < 0x547 && !((a - 0x527) & 1)) {
     slot = a - 0x527;
-    buildingKinds.set(slot, slot === 0 ? HERO : m.ram[0x547 + slot]);
+    buildingKinds.set(slot, slot === 0 ? HERO : person(m.ram[0x547 + slot], m.ram[0x5a7 + slot]));
   }
 };
 m.hooks.write = (a) => {
@@ -215,6 +228,8 @@ function draw(look: Look, file: string) {
       }
     }
   }
+  // A set drawn from banks that no longer hold it (the game's end, past the movie, fading) is empty.
+  if (px.every((c) => c === -1)) return null;
   writeFileSync(file, encodePng(px, w, h, 1));
   return { w, h };
 }
@@ -229,11 +244,11 @@ const named = (kind: number, id: string) => {
   return { name, group, item: group === 'gear', worth: null, ...(note ? { note } : {}) };
 };
 const missing: string[] = [];
-for (const kind of [...all].sort((a, b) => a - b)) {
+for (const kind of [...all].sort((a, b) => order(a) - order(b))) {
   let ways = [...(seen.get(kind)?.values() ?? [])].sort((a, b) => b.n - a.n);
   if (kind in PREFER && ways.some((v) => v.d1 === PREFER[kind])) ways = ways.filter((v) => v.d1 === PREFER[kind]);
   const hero = kind === HERO;
-  const id = hero ? 'slot 0' : `$${kind.toString(16).toUpperCase().padStart(2, '0')}`;
+  const id = hero ? 'slot 0' : kind > 0xff ? `$${(kind >> 4).toString(16).toUpperCase()}.${kind & 15}` : `$${kind.toString(16).toUpperCase().padStart(2, '0')}`;
   const where = placed.get(kind);
   const areas = [...new Set([...(where?.areas ?? []), ...(areasSeen.get(kind) ?? [])])];
   const levels = [...new Set(areas.map((a) => LEVEL_OF_AREA[a]))].sort((a, b) => a - b);
@@ -249,9 +264,16 @@ for (const kind of [...all].sort((a, b) => a - b)) {
     missing.push(`${id} (${inSlot.get(kind) ?? 0} frames in a slot, ${drawn.get(kind) ?? 0} drawn)`);
     continue;
   }
-  const look = hero ? ways[0] : ways.filter((w) => w.n >= ways[0].n * 0.2).sort((a, b) => b.sprites.length - a.sprites.length || b.n - a.n)[0];
+  const best = hero ? ways : ways.filter((w) => w.n >= ways[0].n * 0.2).sort((a, b) => b.sprites.length - a.sprites.length || b.n - a.n);
   const file = `kinds/${hero ? 'hero' : kind.toString(16).padStart(2, '0')}.png`;
-  const { w, h } = draw(look, `out/levels/${file}`);
+  // The first that draws (then the rest, commonest first).
+  let look = best[0], size = null;
+  for (const v of [...best, ...ways]) if ((size = draw((look = v), `out/levels/${file}`))) break;
+  if (!size) {
+    missing.push(`${id} (every set it was seen as draws empty)`);
+    continue;
+  }
+  const { w, h } = size;
   out.push({ kind, id, ...named(kind, id), count: where?.n ?? null, inSlot: inSlot.get(kind) ?? 0, drawn: drawn.get(kind) ?? 0, areas: areas.sort((a, b) => a - b), sections: levels, img: file, w, h, frame: look.frame, looks: ways.length });
   console.log(`${id}: ${look.sprites.length} sprites, ${look.n} of ${ways.reduce((t, v) => t + v.n, 0)} frames (first ${look.frame}), ${w} × ${h}, placed ${where?.n ?? '-'}, levels ${levels.join(',')}`);
 }

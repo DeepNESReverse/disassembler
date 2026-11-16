@@ -489,11 +489,16 @@ kind, its group, how many the spawn lists place, on which levels. Seen at `http:
   the hospital's doors and Cyberdyne's), `$30`, `$31` (the steel mill's end), `$35`, `$38`, `$39` (one
   frame) — triggers and controllers by their places (`src/experiments/unseen-kinds.ts` cuts the frame
   round each: nothing drawn at any).
+- **`$2A` is three people, told apart by `$05A7,X`** — set from byte 4 of the list entry's kind: 0
+  Sarah at the hospital's end, 2 Sarah and 3 John at the steel mill's (the two `$2A` slots of frame
+  42 807 differ there, `src/experiments/slot-diff.ts`). The user asked where John was: one picture a
+  kind had shown only Sarah. They are rows `$2A.0`, `$2A.2`, `$2A.3`. A set drawn past the movie's end
+  (the game fading, other banks) can draw empty; the next one is taken then.
 - **The names are read off the pictures in place** (`src/experiments/kind-frames.ts`: the frame each
-  picture was taken from): 47 kinds — the T-800, 7 enemies (the T-1000 `$02`: a policeman in the
+  picture was taken from): 49 rows — the T-800, 7 enemies (the T-1000 `$02`: a policeman in the
   hospital, liquid metal in the steel mill), 2 bosses (the bar's, the T-1000's truck), 3 shots, 15
-  hazards, 5 pieces of gear (energy, the bomb and its set place, the key card, the deposit), and 14
-  others (the doors drawn open as dark sprites over the wall, the elevator, Sarah and John…). Not
+  hazards, 5 pieces of gear (energy, the bomb and its set place, the key card, the deposit), and 16
+  others (the doors drawn open as dark sprites over the wall, the elevator, Sarah twice, John…). Not
   checked by ear or by the user yet: `$05` (the elevator car's roof), `$08` (a thrown biker), `$09`
   (the overpass's dark), `$13` (a black square over a hook's chain), `$1A` (a tick), `$27` (a dirt bike
   at the channel's end).
