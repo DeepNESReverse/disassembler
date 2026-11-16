@@ -4,7 +4,7 @@
   "roms": [
     "dbf35d2f94d0f5f6b39621e8a29e864eeaede173"
   ],
-  "source": "terminator-2-judgment-day/STATUS.md §17-§32, fceux/GAME-GENIE.md",
+  "source": "terminator-2-judgment-day/STATUS.md §17-§33, fceux/GAME-GENIE.md",
   "cheats": [
     {
       "id": "gun",
@@ -362,6 +362,14 @@
         "GGEPYNOX",
         "PPEOAYPA",
         "NPEOPYAZ"
+      ]
+    },
+    {
+      "id": "bike-slow",
+      "name": "The bike rides slower",
+      "note": "half speed: 2 px a frame for 4 with A let go; A still speeds it up (§33)",
+      "genie": [
+        "AESEPZOP"
       ]
     },
     {

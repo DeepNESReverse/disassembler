@@ -750,3 +750,21 @@ The user asked for the T-1000 killed at the first try (`src/experiments/t1000-tr
   $22, $21 have flags 7 or B — bit 0 no shot, bit 1 no fist — so the code does not touch them. With
   the code and the TAS's own pads, the hospital (14 000-18 500) and the mill (35 000-41 500) run as
   without it, every T-1000 state change on the same frame.
+
+## 33. The bike slower
+
+The user asked for the flood channel's speed slowed down.
+
+- **The speed** is `$074E` (0-255; `$8C13`, bank 2): with A held (`$82` bit 7) it grows by $12 a
+  frame, let go it falls by 6 (by $10 with `$81` bit 7), never below `$074F`. The bike moves
+  `$8D39[$074E / 8]` (1 1 1 1 1 1 1 1 1 2 … 2 3 … 3: 1 for 0-71, 2 for 72-175, 3 for 176-255) px a
+  frame down (`$0754`) and twice that across (`$0753`): the camera `$C4` += `$0753`, `$C6` -=
+  `$0754` (`$8B89` → `$9FB8`, `$9F8D`).
+- **The least speed** is set once at the level's start: `LDA #$91 / STA $074F` at `$82D8` (bank 2) —
+  145, 2 down and 4 across, the speed the whole run rides at (its pads never press A: 145/145 on
+  2 997 of the channel's frames). Nothing in the game goes below it.
+- **The code:** #$91 → #$00 (AESEPZOP): with A let go the bike falls to 1 down, 2 across — half
+  speed; A still takes it to 3 and 6. One compare, bank 2's own at `$8000`. Tried from 9 400 with no
+  pad and the no-clip: the channel ridden in 5 897 frames (to the hospital at 15 297) for 3 017
+  (12 417) at the game's speed. Without the no-clip and with no pad at all, the bike is lost at either
+  speed (the T-1000's truck, the road): it does not come of the slowness.

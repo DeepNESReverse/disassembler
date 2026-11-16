@@ -74,6 +74,10 @@ export const SETS: Record<string, Code[]> = {
   // `$BF7C` -> `LDA #$00`); the T-1000's truck catching up hurts not (`LDA #$01 / JSR $EADF` at
   // `$9707` -> `JMP $9711`).
   noclip: [P(0xbb88, 0x18, 0x38), P(0xbf7d, 0x00, 0x80), P(0x9707, 0x4c, 0xa9), P(0x9708, 0x11, 0x01), P(0x9709, 0x97, 0x20)],
+  noclipRoad: [P(0xbb88, 0x18, 0x38), P(0xbf7d, 0x00, 0x80)], // noclip without the truck's part, to try the truck
+  // STATUS §33. The bike slower: its least speed `$074F` (`LDA #$91` at `$82D8`, bank 2, the level's
+  // start; the speed `$074E` falls to it with A let go, 6 a frame) -> #$00: 2 px a frame for 4.
+  bikeSlow: [P(0x82d9, 0x00, 0x91)],
   // The hospital's elevator rides without a new card: `LDA $0736 / CMP $0737 / BNE` (cards held,
   // cards at the last ride) at `$A899` -> `BCS` (never fewer: always).
   elevator: [P(0xa899, 0xb0, 0xd0)],

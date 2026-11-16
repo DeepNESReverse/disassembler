@@ -80,6 +80,7 @@ const cheats = [
   { id: 'unlock', name: 'Level 1’s screen never locks', note: 'the truck stop and the bar are open to their ends from the start: walk straight to the bar (§31)', genie: genie('unlock') },
   { id: 'bar-boss', name: 'The bar starts at its boss', note: 'its two waves of bikers before him skipped (§31)', genie: genie('barBoss') },
   { id: 'noclip', name: 'The bike rides through everything', note: 'cars, the crate, the oil, the gates and the T-1000’s truck pass through (§30)', genie: genie('noclip') },
+  { id: 'bike-slow', name: 'The bike rides slower', note: 'half speed: 2 px a frame for 4 with A let go; A still speeds it up (§33)', genie: genie('bikeSlow') },
   { id: 'elevator', name: 'The elevator needs no card', note: 'it rides without a new key card each time (§30)', genie: genie('elevator') },
   { id: 't1000', name: 'The T-1000 dies of the first blow', note: 'in the hospital a shot or a punch and he is gone for good; in the game he splashes and comes back (§32)', genie: genie('t1000') },
   { id: 'deposit-all', name: 'One delivery counts as all ten bombs', note: 'the first bombs left at the deposit start the planting (§30)', genie: genie('depositAll') },
@@ -98,7 +99,7 @@ const file = {
   game: 'Terminator 2: Judgment Day',
   for: 'the USA cartridge',
   roms: [sha1],
-  source: 'terminator-2-judgment-day/STATUS.md §17-§32, fceux/GAME-GENIE.md',
+  source: 'terminator-2-judgment-day/STATUS.md §17-§33, fceux/GAME-GENIE.md',
   cheats,
 };
 writeFileSync('cheats.json', JSON.stringify(file, null, 2) + '\n');

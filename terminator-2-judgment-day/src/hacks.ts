@@ -207,6 +207,15 @@ const HACKS: Hack[] = [
     clip: { cheats: ['noclip'], from: 9460, pads: [[400, 0]], show: [9580, 9730], poster: 9604, band: [40, 176], compare: true },
   },
   {
+    id: 'bike-slow',
+    of: ['bike-slow'],
+    name: 'The bike rides slower',
+    gives: 'Half speed through the flood channel — more time to see a car, a crate or a gate coming. Hold A and it speeds up as before.',
+    game: 'The bike never goes below its starting speed: 4 pixels a frame, A only makes it faster.',
+    // Both with the no-clip, so neither crashes: the same road, at its two speeds.
+    clip: { cheats: ['noclip', 'bike-slow'], from: 9400, pads: [[460, 0]], show: [9580, 9730], poster: 9640, band: [40, 176], compare: true, caption: 'above: the game’s speed · below: with it (both with the no-clip)' },
+  },
+  {
     id: 'elevator',
     of: ['elevator'],
     name: 'The elevator needs no card',
@@ -255,7 +264,7 @@ const GROUP_OF: Record<string, string> = {
   'level-1': 'Level 1 — the truck stop and the bar', boss: 'Level 1 — the truck stop and the bar',
   biker: 'Level 1 — the truck stop and the bar', punch: 'Level 1 — the truck stop and the bar',
   unlock: 'Level 1 — the truck stop and the bar', 'bar-boss': 'Level 1 — the truck stop and the bar',
-  noclip: 'Level 2 — the flood channel', elevator: 'Level 3 — the hospital', t1000: 'Level 3 — the hospital',
+  noclip: 'Level 2 — the flood channel', 'bike-slow': 'Level 2 — the flood channel', elevator: 'Level 3 — the hospital', t1000: 'Level 3 — the hospital',
   'deposit-all': 'Level 4 — Cyberdyne', 'carry-all': 'Level 4 — Cyberdyne', timer: 'Level 4 — Cyberdyne',
 };
 

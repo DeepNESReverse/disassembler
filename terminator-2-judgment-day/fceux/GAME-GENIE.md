@@ -104,6 +104,7 @@ Cheats (address:value): 07E0:AD 07E1:17 07E2:07 07E3:10 07E4:0A 07E5:4E 07E6:17 
 | code | what it does |
 |---|---|
 | AOEUEUAU AANUSYEA GGEPYNOX PPEOAYPA NPEOPYAZ | the bike rides through everything: cars, the crate, the oil, the gates, the T-1000's truck |
+| AESEPZOP | the bike rides slower: half speed (2 pixels a frame for 4) while A is let go; A still speeds it up |
 
 ## Level 3: the hospital
 
