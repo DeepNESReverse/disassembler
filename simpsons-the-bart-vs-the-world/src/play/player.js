@@ -120,6 +120,14 @@ const run = {
     const bgTable = (ctrl & 0x10) << 8;
     for (let line = 0; line < H; line++) {
       const bank = runOf(line);
+      // From line 224 the game's IRQ gives the background the empty CHR bank $1C (all zeros): the
+      // bottom is backdrop, black, not the map. Those lines are left clear, the map showing through.
+      const slot = bank + (bgTable >> 10);
+      if (state[slot] === 0x1c && state[slot + 1] === 0x1c && state[slot + 2] === 0x1c && state[slot + 3] === 0x1c) {
+        px.fill(0, line * W, line * W + W);
+        bgOpaque.fill(0, line * W, line * W + W);
+        continue;
+      }
       const py = (planeY + line) % 480, row = (py % 240) >> 3, fy = py & 7, top = py >= 240 ? 2 : 0;
       for (let x = 0; x < W; x++) {
         const i = line * W + x;
