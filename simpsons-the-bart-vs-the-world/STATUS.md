@@ -245,3 +245,13 @@ at `/objects`.
   as it is (the world's); items are numbered in the run's order per glued level (the ship's take
   numbers go on through the rigging, the cave's after the lake's 1-5). Checked on the page: the
   game's frame sits on the Wall's seam at frame 2560, on the cave at 30 000, on the mast at 25 300.
+
+## 11. On xrom.dev (`src/public.ts`, `src/previews.ts`, `src/objects-preview.ts`)
+
+- `src/public.ts <dir>` writes the maps page without the ROM: the player bundled by esbuild, the
+  levels' pictures, the take, the path, the items and the objects, and `cart.bin.gz` — the CHR with
+  only the 82 of 128 1 KB banks the game's frame is drawn from on a shown frame, no PRG.
+- `src/previews.ts`: the Run card (the Great Wall, frames 1260-1560), the Maps card (the Wall's
+  battlements), the cover (frame 1300: the menu cannot be left without the run's presses, so the
+  cover is the run's). `src/objects-preview.ts`: the Objects card, 21 kinds.
+- The site's table (`kinds.json` `words.titles`) names the shots' group itself.

@@ -306,6 +306,8 @@ const words = {
     effect: 'The sparkle where a thing is hit or taken.',
     other: 'The rest: doors, lanterns, statues.',
   },
+  // The site's heading for shots speaks of Cliffhanger's knives.
+  titles: { shot: 'Shots and things thrown' },
 };
 writeFileSync('out/levels/kinds.json', JSON.stringify({ words, objects: rows }, null, 1) + '\n');
 console.log(`${rows.length} rows (${pictures.size} pictured of ${keys.size} object keys + Bart; ${itemPics.size} item pictures)`);

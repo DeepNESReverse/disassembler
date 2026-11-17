@@ -15,6 +15,9 @@
    "platform": "Planks, floes and ramps that move under Bart.",
    "effect": "The sparkle where a thing is hit or taken.",
    "other": "The rest: doors, lanterns, statues."
+  },
+  "titles": {
+   "shot": "Shots and things thrown"
   }
  },
  "objects": [
