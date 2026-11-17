@@ -12,6 +12,7 @@ One folder per game:
 | [`circus-charlie/`](circus-charlie) | The stages drawn from the cartridge with a TAS over them, and the explorer's findings. |
 | [`spelunker/`](spelunker) | The cave drawn whole from the cartridge with a TAS by yuigenron2 played over it. |
 | [`xevious/`](xevious) | The sixteen areas gathered from the game, checked frame by frame, and a sandbox to fit them into one map. |
+| [`simpsons-the-bart-vs-the-world/`](simpsons-the-bart-vs-the-world) | ktwo's "best ending" TAS converted from BizHawk and played in step with FCEUX; the levels next. |
 
 ## Getting it
 

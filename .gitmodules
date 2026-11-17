@@ -46,3 +46,9 @@
 [submodule "terminator-2-judgment-day/libs/maps-run"]
 	path = terminator-2-judgment-day/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "simpsons-the-bart-vs-the-world/libs/nes"]
+	path = simpsons-the-bart-vs-the-world/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "simpsons-the-bart-vs-the-world/libs/maps-run"]
+	path = simpsons-the-bart-vs-the-world/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run
