@@ -248,7 +248,15 @@ place, on which levels.
   the side areas. What each gives is the status bar's message when the run takes one (stills 20-80
   frames after): `$25` (a gold W) FIRE POWER UPGRADED, `$27` (a blue W) MISSILES UPGRADED, `$26`
   (P) EFFICIENCY INCREASED, `$21` (FUEL) MAXIMUM FUEL. `$22` and `$23` have the pictures of `$25`
-  and `$26`; the run takes none of them.
+  and `$26`; the run takes none of them. Taken by experiment (§11): `$22` SMART BOMB INITIATED,
+  `$23` REPAIR ITEM OBTAINED.
+- **The take** is `$EF94` (every other frame, `$17` bit 0 clear): the pad's Down (`$00` bit 2), slot
+  11 on, the hero's box over slot 11's (`$F242`, X = 0, Y = 11: the boxes of their pictures `$5D`
+  from `$BB00`/`$BC00`/`$BD00`, none if `$BE00` is 0). Then by the kind: `$26` adds 3 to
+  `$06A0-$06A3`, message 4 (`$F007`); `$27` raises `$1D` up to 2, message 7; `$25` raises `$1C` up
+  to 2, message 6; `$22` (`$F03C`) adds 1 to `$0646`, `$0648` = $FF, message $0D; `$21` (`$F052`)
+  `$0640` = 3, message $14; `$23` (`$F02B`) adds 1 to `$06A4`, message 8. The run holds Down a few
+  frames over each one it takes (frames 1 576-1 579: Right + Down).
 - **Taken**: the slot freed (`$50` = 0) on the screen, not by the drawer's off-screen check — 13 by
   the run, the hero over each (his x within 16 px, his `$91` 40 above the item's).
 - **Their place**: the kind's picture at the slot's x (as the run spawned it; the list's for the
@@ -260,3 +268,41 @@ place, on which levels.
   each, a glow and a ring with the order the run takes it in (dashed: passed by); while the run plays
   the ones taken by the frame shown leave the map. Checked in the browser: at frame 1 560 the first
   pickup's picture and the run's frame agree on 112 of 112 pixels.
+
+## 11. The side areas walked: the park and the refinery (`src/detours.ts`, `data/detours.json`)
+
+dragonxyk's run passes both doors by, so the side areas had no run on the page. A walk of ours goes
+through each, in the game, from a frame of the run.
+
+- **The doors** (`$EF09`, every frame): `$0664` = 1 while the hero's x is within 8 px right of the
+  header's `$804E,Y:$804B,Y` and his `$91` & $F0 is `$8051,Y`, Y the entry `$1B`. Level 1: entry 0
+  x 1310 / $50 (the street's door), entry 1 x 450 / $B0 (the park's way out); level 2: x 3332 / $90
+  and 460 / $B0; level 4 x 988, level 5 x 406 (both $B0). The run stands at level 1's door on frames
+  2 170-2 177 and passes level 2's in the air (`src/experiments/doors.ts`).
+- **In and out the game's way** (`src/experiments/door-try.ts`): Up held at the door, `$D48B` runs
+  after 30 frames and `$1B` goes 0 → 1 — the park (from run frame 2 172), the refinery (from 7 496,
+  after walking left to x 3 339). The area's own door takes the hero to entry 2: the street at x 748,
+  the factory at x 1 972.
+- **The walks** are found by a search over the game itself: from the area's start, short presses
+  (4 frames of Right, Left, either with jump or fire, jump, Down, nothing) best-first towards the next
+  goal, each 4 × 4 px place of the hero kept once — each pickup in turn, then the way out. The pads go
+  to `data/detours.json` (587 and 835 frames) and play as a movie (`detourRun`).
+  - The park: the blue W (`$27`) taken on frame 2 299, out on 2 759.
+  - The refinery: the P (`$26`) taken on frame 7 945, out on 8 331.
+  - The `$23` (repair) on the high ledge of each is not reached: the search ran out of places — 1 302
+    in the park, 1 186 in the refinery; the nearest were 42 and 61 px to the side, at the ledge's
+    height. In the park the ledge is 92 px above the ground and the hero's highest jump from it 65
+    (`$91` 176 → 111). The slot is there (it spawns once
+    the low pickup has freed slot 11; with the low one still there, `$23`'s entry is passed by,
+    §8). Put on the ledge by experiment (`src/experiments/pickup-try.ts`: `$77/$84`, `$91` = the
+    slot's − 40), the hero stands there and takes it with Down from x 14 left of the slot (the
+    park) and 24 (the refinery): REPAIR ITEM OBTAINED, `$06A4` + 1. The same on the run's frame
+    10 887 takes level 3's `$22`: SMART BOMB INITIATED.
+- **Against the maps** (`take-pack.ts`, the same tile check as §5): 0 of 355 488 tiles apart on the
+  park's 536 frames shown, 0 of 508 536 on the refinery's 771.
+- **On the page**: the walks are packed after the run's frames (take 18 590-20 371, each from 3 s
+  before its door for the sound; those lead-in frames are off the page). The page plays the levels
+  in its own order, so the park follows level 1 and the refinery level 2. The pickups the walks take
+  get a ring with no number ("taken by our walk"), the out-of-reach `$23`s a dashed one. Checked in
+  the browser: the spans (park 18 807-19 342, refinery 19 587-20 357), the W and the P leaving the
+  map after their frames, no console errors.

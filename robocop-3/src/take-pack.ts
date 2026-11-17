@@ -25,6 +25,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { Run } from './run.ts';
+import { loadState, saveState, type State } from './machine.ts';
+import { detourLayout } from './detours.ts';
 import { ROWS, TOP_ROW, hasEntry, ntX, tileAt, type MapData } from './level.ts';
 import { levelOf } from './maps.ts';
 import { mapOf } from './render.ts';
@@ -129,7 +131,10 @@ function misses(d: MapData, x: number): { n: number; all: number } {
 
 const maps = new Map<string, MapData>();
 const total = run.pads.length;
-const states = new Uint8Array((total + 1) * SIZE);
+// Our walks through the side areas (src/detours.ts) follow the run's frames.
+const detours = detourLayout(total);
+const count = detours.length ? detours[detours.length - 1].at + detours[detours.length - 1].end - detours[detours.length - 1].pre : total + 1;
+const states = new Uint8Array(count * SIZE);
 const sounds: number[][] = [];
 const shownCount = new Map<number, number>();
 const trails = new Map<number, [number, number, number][][]>();
@@ -137,17 +142,21 @@ let lastPt: [number, number, number] | null = null;
 let lastN = 0;
 let shownFrames = 0;
 const put16 = (b: number, i: number, v: number) => ((states[b + i] = v & 255), (states[b + i + 1] = (v >> 8) & 255));
-for (let f = 0; f <= total; f++) {
+const tasPads = run.pads.slice();
+const walkCheck = new Map<string, { frames: number; tiles: number; apart: number }>();
+const pres = new Map<number, State>();
+/** Run frame f of the machine packed as take frame t; on a walk (`only`: its side area), frames on other maps are off the page. */
+function packFrame(f: number, t: number, only = '') {
   writes.length = 0;
   if (f > 0) run.to(f);
   const id = frameCam.id;
-  const n = id && hasEntry(Number(id[1]), Number(id[3])) ? levelOf(id) : 0;
+  const n = id && hasEntry(Number(id[1]), Number(id[3])) && (!only || id === only) ? levelOf(id) : 0;
   state[0] = n;
   state[12] = runs;
   const planeX0 = m.lineX[120];
   const planeY0 = (((m.lineY[120] - 120) % 480) + 480) % 480;
   (state[8] = planeX0 & 255), (state[9] = planeX0 >> 8), (state[10] = planeY0 & 255), (state[11] = planeY0 >> 8);
-  const b = f * SIZE;
+  const b = t * SIZE;
   states.set(state, b);
   sounds.push(writes.slice());
   let shown = 0;
@@ -158,6 +167,12 @@ for (let f = 0; f <= total; f++) {
     if (dx === 0) {
       const { n: miss, all } = misses(d, frameCam.x);
       shown = all > 0 && miss * 2 < all ? 1 : 0;
+      // Our walks' frames against the side area's map, tile by tile (STATUS §11).
+      if (t > total && shown) {
+        const c = walkCheck.get(id) ?? { frames: 0, tiles: 0, apart: 0 };
+        (c.frames++, (c.tiles += all), (c.apart += miss));
+        walkCheck.set(id, c);
+      }
     }
   }
   states[b + 1] = shown;
@@ -169,7 +184,7 @@ for (let f = 0; f <= total; f++) {
     shownCount.set(n, (shownCount.get(n) ?? 0) + 1);
     const r = m.ram;
     // The hero's sprites span x + 0…32 and y $91 + 1…48 (src/experiments/hero-box.ts): his middle.
-    const pt: [number, number, number] = [((r[0x84] << 8) | r[0x77]) + 16, r[0x91] + 1 + 24 - FIELD_TOP, f];
+    const pt: [number, number, number] = [((r[0x84] << 8) | r[0x77]) + 16, r[0x91] + 1 + 24 - FIELD_TOP, t];
     if (!trails.has(n)) trails.set(n, []);
     const segs = trails.get(n)!;
     if (!lastPt || n !== lastN || f - lastPt[2] > 2 || Math.abs(pt[0] - lastPt[0]) > 24 || Math.abs(pt[1] - lastPt[1]) > 24) segs.push([]);
@@ -177,16 +192,30 @@ for (let f = 0; f <= total; f++) {
     lastPt = pt;
     lastN = n;
   }
-  if (f % 5000 === 0) console.log(`frame ${f}`);
+  if (t % 5000 === 0) console.log(`frame ${t}`);
 }
+for (let f = 0; f <= total; f++) {
+  packFrame(f, f);
+  // The machine after frame f: a walk goes on from its pre frame.
+  if (detours.some((d) => d.pre === f)) pres.set(f, saveState(m));
+}
+for (const d of detours) {
+  loadState(m, pres.get(d.pre)!);
+  run.frame = d.pre;
+  run.pads.splice(0, run.pads.length, ...tasPads.slice(0, d.from + 1), ...d.pads);
+  lastPt = null;
+  for (let f = d.pre + 1; f <= d.end; f++) packFrame(f, d.at + f - d.pre - 1, d.map);
+  console.log(`${d.map}: our walk, frames ${d.pre + 1}-${d.end} → take ${d.at}-${d.at + d.end - d.pre - 1}`);
+}
+for (const [id, c] of walkCheck) console.log(`${id}: ${c.frames} frames shown, ${c.apart} of ${c.tiles} tiles apart from the map`);
 
 const out: number[] = [];
 const u16 = (v: number) => out.push(v & 255, (v >> 8) & 255);
 for (const ch of 'RCTK') out.push(ch.charCodeAt(0));
-out.push(total & 255, (total >> 8) & 255, (total >> 16) & 255, 0);
+out.push((count - 1) & 255, ((count - 1) >> 8) & 255, ((count - 1) >> 16) & 255, 0);
 u16(SIZE);
 const prev = new Uint8Array(SIZE);
-for (let f = 0; f <= total; f++) {
+for (let f = 0; f < count; f++) {
   const cur = states.subarray(f * SIZE, (f + 1) * SIZE);
   const diff: number[] = [];
   for (let i = 0; i < SIZE; i++) if (cur[i] !== prev[i]) diff.push(i);

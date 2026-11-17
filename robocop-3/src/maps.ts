@@ -1,6 +1,7 @@
 /**
  * The maps the page shows (its levels) in the game's order (STATUS §4): each level's own map, and
- * after levels 1 and 2 the side area behind their door, which the run never enters. Levels 3 and 4
+ * after levels 1 and 2 the side area behind their door, which the run never enters: a walk of ours
+ * plays it (src/detours.ts). Levels 3 and 4
  * are the same map (STATUS §4); the page has it twice, each with its own part of the run.
  *   node --experimental-strip-types --no-warnings src/maps.ts   → out/levels/maps.json
  */
@@ -10,9 +11,9 @@ import { mapOf } from './render.ts';
 
 export const LEVELS: { id: string; label: string; run: boolean }[] = [
   { id: 'l1a0', label: 'Level 1 — the streets at night', run: true },
-  { id: 'l1a1', label: 'Level 1 — behind the door: the park (not on the run’s way)', run: false },
+  { id: 'l1a1', label: 'Level 1 — the park behind the door (our walk: the TAS skips it)', run: true },
   { id: 'l2a0', label: 'Level 2 — the factory', run: true },
-  { id: 'l2a1', label: 'Level 2 — behind the door: the refinery (not on the run’s way)', run: false },
+  { id: 'l2a1', label: 'Level 2 — the refinery behind the door (our walk: the TAS skips it)', run: true },
   { id: 'l3a0', label: 'Level 3 — the city by day, to the right', run: true },
   { id: 'l4a0', label: 'Level 4 — the same city, back to the left', run: true },
   { id: 'l5a0', label: 'Level 5 — the computer room', run: true },

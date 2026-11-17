@@ -200,7 +200,7 @@ export class Machine {
 }
 
 /** Everything a running machine holds, copied: numbers, booleans, strings, arrays and typed arrays. */
-type State = Map<object, Record<string, unknown>>;
+export type State = Map<object, Record<string, unknown>>;
 
 function copyValue(v: unknown): unknown {
   if (ArrayBuffer.isView(v)) return (v as Uint8Array).slice();

@@ -6,8 +6,9 @@
 // field — the map's 21 tile rows, frame lines 59-226, under the status bar — is drawn as the PPU
 // draws it and laid on the map.
 //
-// The page's levels are src/maps.ts's in the game's order; the side areas behind the doors come
-// without a run.
+// The page's levels are src/maps.ts's in the game's order. The side areas behind the doors, which
+// the TAS passes by, are played by a walk of ours (src/detours.ts), packed after the run's frames:
+// the levels are played in the page's order, so the park follows level 1 and the refinery level 2.
 //
 // The pickups (src/items.ts → items.json): the game's own picture of each where its map's list puts
 // it (src/objects-table.ts's kinds/<kind>.png, placed from the slot), and with the switch on a glow
@@ -26,7 +27,7 @@ const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
 /** The pickups on the maps (src/items.ts). */
 const ITEMS = (await (await fetch(LEVELS + 'items.json')).json()).items;
 /** What each pickup gives, by its kind (the status bar's message as the run takes one). */
-const GIVES = { 0x21: 'fuel', 0x22: 'gold W', 0x23: 'P', 0x25: 'fire power', 0x26: 'efficiency', 0x27: 'missiles' };
+const GIVES = { 0x21: 'fuel', 0x22: 'smart bomb', 0x23: 'repair', 0x25: 'fire power', 0x26: 'efficiency', 0x27: 'missiles' };
 
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
@@ -80,7 +81,7 @@ const run = {
       if (!first.has(level[f])) first.set(level[f], f);
       last.set(level[f], f);
     }
-    const spans = [...first].map(([n, a]) => [n, a, last.get(n)]).sort((p, q) => p[1] - q[1]);
+    const spans = [...first].map(([n, a]) => [n, a, last.get(n)]).sort((p, q) => p[0] - q[0]);
     return { frames, spans };
   },
   seek(f) {
@@ -224,8 +225,8 @@ function showItems() {
       const what = `${GIVES[it.kind]} ($${it.kind.toString(16).toUpperCase()})`;
       const pic = `<img class="isp${mark ? ' glow' : ''}" src="${LEVELS}${it.img}" alt="" style="left:${it.left * z}px;top:${it.top * z}px;width:${it.w * z}px;height:${it.h * z}px">`;
       if (!mark) return pic;
-      const title = `${what}: x ${it.left}, y ${it.top}${it.taken !== null ? `, taken on frame ${it.taken}` : ', not taken by the run'}`;
-      return pic + `<div class="item${it.n ? '' : ' off'}" style="left:${cx * z - ring / 2}px;top:${cy * z - ring / 2}px;width:${ring}px;height:${ring}px" title="${title}">${it.n ? `<b>${it.n}</b>` : ''}</div>`;
+      const title = `${what}: x ${it.left}, y ${it.top}${it.walk ? ', taken by our walk' : it.taken !== null ? `, taken on frame ${it.taken}` : it.map.endsWith('a1') ? ', on a ledge out of our walk’s reach' : ', not taken by the run'}`;
+      return pic + `<div class="item${it.n || it.walk ? '' : ' off'}" style="left:${cx * z - ring / 2}px;top:${cy * z - ring / 2}px;width:${ring}px;height:${ring}px" title="${title}">${it.n ? `<b>${it.n}</b>` : ''}</div>`;
     })
     .join('');
 }

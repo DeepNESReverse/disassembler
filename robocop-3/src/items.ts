@@ -17,6 +17,8 @@ import { LEVELS } from './maps.ts';
 import { objectsOf, type Placed } from './objects.ts';
 import { prg } from './level.ts';
 import { FIELD_TOP } from './take-pack-layout.ts';
+import { detourLayout } from './detours.ts';
+import { loadState, saveState, type State } from './machine.ts';
 
 export const PICKUPS = new Set([0x21, 0x22, 0x23, 0x25, 0x26, 0x27]);
 
@@ -30,8 +32,10 @@ export interface Item {
   /** The picture on the map: src/objects-table.ts's kinds/<kind>.png with its top-left here. */
   left: number;
   top: number;
+  /** The take's frame it is taken on (src/take-pack.ts: our walks' frames after the run's) and its order in the run; `walk` for one our walk through a side area takes (src/detours.ts). */
   taken: number | null;
   n: number | null;
+  walk?: boolean;
 }
 
 /** The slot's top on the map: `$91` + `$31` - 8 on the screen (`$F429`; `$31` the header's `$8039`), the field from line 59. */
@@ -71,25 +75,47 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   };
   let taken = 0;
   let prev = new Uint8Array(0x800);
-  for (let f = 790; f < run.pads.length; f++) {
+  const total = run.pads.length;
+  const detours = detourLayout(total);
+  const tasPads = run.pads.slice();
+  const pres = new Map<number, State>();
+  /**
+   * Run frame f as take frame t: a pickup's slot freed on the screen is a take — not one freed by
+   * a load of the level (leaving a side area: the level `$03` or the entry `$1B` changes).
+   */
+  const step = (f: number, t: number, walk: boolean) => {
     const before = m.ram[0x5b] ? from.get(11) : undefined;
     const kind = m.ram[0xc3];
+    const area = (m.ram[0x03] << 8) | m.ram[0x1b];
     freedOff = false;
     prev = m.ram.slice(0, 0x800);
     run.to(f);
     const r = m.ram;
-    if (!before || r[0x5b] || freedOff) continue;
+    if (!before || r[0x5b] || freedOff || ((r[0x03] << 8) | r[0x1b]) !== area) return;
     const it = byAt.get(before.at);
-    if (!it) continue;
-    it.taken = f;
-    it.n = ++taken;
+    if (!it) return;
+    it.taken = t;
+    if (walk) it.walk = true;
+    else it.n = ++taken;
     const hero = (r[0x84] << 8) | r[0x77];
     const changed: string[] = [];
     for (let a = 0; a < 0x800; a++) {
       if (a >= 0x100 && a < 0x300) continue;
       if (prev[a] !== r[a] && [0x5b, 0xc3].indexOf(a) < 0 && a >= 0x0300 && a < 0x0700) changed.push(`${a.toString(16)}:${prev[a].toString(16)}→${r[a].toString(16)}`);
     }
-    console.log(`${f} ${it.map} kind $${kind.toString(16)} #${it.n} at ${it.x},${it.y} (slot ${before.x},${before.y}); hero ${hero},${r[0x91]}; ${changed.slice(0, 14).join(' ')}`);
+    console.log(`${f}${walk ? ` (our walk, take ${t})` : ''} ${it.map} kind $${kind.toString(16)} #${it.n} at ${it.x},${it.y} (slot ${before.x},${before.y}); hero ${hero},${r[0x91]}; ${changed.slice(0, 14).join(' ')}`);
+  };
+  for (let f = 790; f < total; f++) {
+    step(f, f, false);
+    // The machine after frame f: a walk goes on from its pre frame.
+    if (detours.some((d) => d.pre === f)) pres.set(f, saveState(m));
+  }
+  for (const d of detours) {
+    loadState(m, pres.get(d.pre)!);
+    run.frame = d.pre;
+    run.pads.splice(0, run.pads.length, ...tasPads.slice(0, d.from + 1), ...d.pads);
+    from.clear();
+    for (let f = d.pre + 1; f <= d.end; f++) step(f, d.at + f - d.pre - 1, true);
   }
   const boxes = JSON.parse(readFileSync('out/levels/kind-boxes.json', 'utf8'));
   for (const it of items) {
@@ -99,5 +125,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   mkdirSync('out/levels', { recursive: true });
   writeFileSync('out/levels/items.json', JSON.stringify({ items: items.map((it) => ({ ...it, img: boxes[it.kind].img, w: boxes[it.kind].w, h: boxes[it.kind].h })) }, null, 1) + '\n');
-  console.log(`${items.length} pickups on the maps, ${taken} taken by the run`);
+  console.log(`${items.length} pickups on the maps, ${taken} taken by the run, ${items.filter((it) => it.walk).length} by our walks`);
 }

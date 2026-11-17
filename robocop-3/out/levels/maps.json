@@ -25,11 +25,11 @@
    "maps": [
     "l1a1"
    ],
-   "label": "Level 1 — behind the door: the park (not on the run’s way)",
+   "label": "Level 1 — the park behind the door (our walk: the TAS skips it)",
    "src": "l1a1.png",
    "w": 512,
    "h": 168,
-   "run": false,
+   "run": true,
    "pieces": [
     {
      "map": "l1a1",
@@ -65,11 +65,11 @@
    "maps": [
     "l2a1"
    ],
-   "label": "Level 2 — behind the door: the refinery (not on the run’s way)",
+   "label": "Level 2 — the refinery behind the door (our walk: the TAS skips it)",
    "src": "l2a1.png",
    "w": 512,
    "h": 168,
-   "run": false,
+   "run": true,
    "pieces": [
     {
      "map": "l2a1",
