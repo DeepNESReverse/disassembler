@@ -84,15 +84,19 @@ const KILL_ALL = [
  * The bar's boss for level 1's every enemy (STATUS §38): the bikers' handlers (`$0A`, `$0B`, `$0D` in
  * the table at `$DBEB`/`$DC25`) come here. While the slot's health `$04E7` is 0 or more, the boss's
  * own handler `$E17D`; once a blow has taken it below 0 (the boss's way into its death, state 6,
- * which ends level 1), the slot emptied as Sarah's is (`$F4C4`: `LDA #$02 / JMP $DF17`) — the real
- * boss ($24) keeps its handler and its death.
+ * which ends level 1), the biker's own end (`$9B46`, bank 0 at $8000 while level 1's enemies run):
+ * `DEC $0744` — the wave counted off, so the screen unlocks as in the game — its sound, and `$B92D`:
+ * `PLA / PLA` (this `JSR`'s return) and `$B92F`, the picture blinking out as kind `$08`, whose `RTS`
+ * goes back to the handlers' loop. The real boss ($24) keeps his handler and his death. (The first
+ * version emptied the slot as Sarah's goes, `$F4C4`, the wave never counted off: the screen stayed
+ * locked at the first trucks — the user found it.)
  */
 const BOSS_AT = 0x07f4;
 const BOSS_STUB = [
   0xbd, 0xe7, 0x04, // LDA $04E7,X
   0x30, 0x03, //       BMI +3
   0x4c, 0x7d, 0xe1, // JMP $E17D
-  0x4c, 0xc4, 0xf4, // JMP $F4C4
+  0x20, 0x46, 0x9b, // JSR $9B46        (the biker's fall: never returns here)
 ];
 
 /**
@@ -198,7 +202,7 @@ const cheats = [
   {
     id: 'boss-all',
     name: 'Every enemy of level 1 is the bar’s boss',
-    note: 'the truck stop’s and the bar’s bikers, on foot, in vests and on motorbikes; killed, they vanish — only the bar’s own boss ends the level; a routine kept in the console’s RAM (§38)',
+    note: 'the truck stop’s and the bar’s bikers, on foot, in vests and on motorbikes; killed, they blink out and count off their wave as the bikers do — only the bar’s own boss ends the level; a routine kept in the console’s RAM (§38)',
     genie: genie('bossAll'),
     ram: BOSS_STUB.map((value, i) => ({ address: hex4(BOSS_AT + i), value })),
   },

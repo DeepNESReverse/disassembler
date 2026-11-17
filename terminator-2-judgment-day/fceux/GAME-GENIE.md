@@ -104,14 +104,14 @@ Cheats (address:value): 0193:A2 0194:1E 0195:BD 0196:47 0197:05 0198:A0 0199:05 
 ## Every enemy of level 1 is the bar's boss (FCEUX cheats, not a Genie alone)
 
 The truck stop's and the bar's bikers — on foot, in vests, on motorbikes — come as the bar's boss,
-drawn and fighting as he does. Killed, one of them vanishes; only the bar's own boss, at its end, ends
-the level as in the game. It needs a small routine kept in the console's RAM: 6 Genie codes and 11
-plain cheats — or the Lua script from xrom.dev. Best with immortality: three of them at once hold the
-T-800 fast.
+drawn and fighting as he does. Killed, one blinks out and counts off its wave as a biker does (so
+the screen unlocks wave by wave); only the bar's own boss, at its end, ends the level as in the game. It needs a small routine kept in the console's RAM: 6 Genie codes and 11
+plain cheats — or the Lua script from xrom.dev. Best with immortality: three of them at once can keep
+the T-800 down.
 
 Genie: KNNISUTT · YAXSNKOL · KNNIVUET · YAUIEKEP · KNNSEUEZ · YAUIXGEL
 
-Cheats (address:value): 07F4:BD 07F5:E7 07F6:04 07F7:30 07F8:03 07F9:4C 07FA:7D 07FB:E1 07FC:4C 07FD:C4 07FE:F4
+Cheats (address:value): 07F4:BD 07F5:E7 07F6:04 07F7:30 07F8:03 07F9:4C 07FA:7D 07FB:E1 07FC:20 07FD:46 07FE:9B
 
 ## The hospital's guards are T-1000s (FCEUX cheats, not a Genie alone)
 

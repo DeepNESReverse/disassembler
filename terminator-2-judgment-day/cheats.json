@@ -825,7 +825,7 @@
     {
       "id": "boss-all",
       "name": "Every enemy of level 1 is the bar’s boss",
-      "note": "the truck stop’s and the bar’s bikers, on foot, in vests and on motorbikes; killed, they vanish — only the bar’s own boss ends the level; a routine kept in the console’s RAM (§38)",
+      "note": "the truck stop’s and the bar’s bikers, on foot, in vests and on motorbikes; killed, they blink out and count off their wave as the bikers do — only the bar’s own boss ends the level; a routine kept in the console’s RAM (§38)",
       "genie": [
         "KNNISUTT",
         "YAXSNKOL",
@@ -869,15 +869,15 @@
         },
         {
           "address": "$07FC",
-          "value": 76
+          "value": 32
         },
         {
           "address": "$07FD",
-          "value": 196
+          "value": 70
         },
         {
           "address": "$07FE",
-          "value": 244
+          "value": 155
         }
       ]
     },

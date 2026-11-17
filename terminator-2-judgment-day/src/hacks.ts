@@ -152,7 +152,7 @@ const HACKS: Hack[] = [
     id: 'boss-all',
     of: ['boss-all'],
     name: 'Every enemy of level 1 is the bar’s boss',
-    gives: 'The truck stop’s and the bar’s bikers — on foot, in vests, on motorbikes — come as the bar’s boss, fighting as he does, three and four at once. Killed, one vanishes; only the real boss at the bar’s end ends the level.',
+    gives: 'The truck stop’s and the bar’s bikers — on foot, in vests, on motorbikes — come as the bar’s boss, fighting as he does, three and four at once. Killed, one blinks out and counts off its wave as a biker does; only the real boss at the bar’s end ends the level.',
     game: 'Bikers with bats and chains; the boss waits alone at the end of the bar.',
     // The truck stop's first wave, the T-800 standing (immortal, so the bosses cannot end it).
     clip: { cheats: ['boss-all', 'immortal'], from: 1300, pads: [[420, 0]], show: [1520, 1700], poster: 1640, band: [88, 128], compare: true },

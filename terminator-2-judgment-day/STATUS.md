@@ -895,6 +895,17 @@ bar's boss; levels 3 and 4's enemies all the T-1000; Sarah and John killable. Th
   the spawn entry marked done), else `JMP $E17D`. Tried: a fake killed on 1 950 vanishes, the truck
   stop goes on (`$06F8` 0); in the bar (start code 5) the real boss `$24` keeps his handler and his
   death: level 2 from 2 040. Cheat `boss-all`.
+- **The screen stayed locked** (the user, playing it): a fake emptied as Sarah's goes never counted
+  off its wave (`$0744`), so wave 0 never ended and the camera stopped at the first trucks (448). The
+  stub's last instruction is now `JSR $9B46` (11 bytes still): the biker's own end in bank 0, there at
+  `$8000` while level 1's enemies run (`compare-banks.ts`: its bytes bank 0's alone) — `DEC $0744`, the
+  sound, `JMP $B92D` (`PLA / PLA`: this `JSR`'s return, then `$B92F`, kind `$08` blinking 48 frames,
+  whose `RTS` goes back to the handlers' loop). `src/experiments/boss-run.ts` (a simple player: turn to
+  the nearest, fire, else walk right; gun, level 1's and the boss's codes, immortal): waves 0 → 5,
+  the stop 448 → 1 072 → 1 520 → 1 856 → 2 192 → 2 288 by 5 280 (the game's red TARGET PROGRAM
+  screens after wave 0 included). The motorbike's fakes (`$0A`) count off too, which the game's
+  motorbike never does: a wave may end with one of them left. With fists alone three bosses keep the
+  T-800 knocked (`$E8` = $0C) and take nothing; a shot point-blank flies past one standing on him.
 - **The T-1000 for the guards.** With his kind `$85FF` for the guards' (`SWAP=3:07:85ff`) the hospital
   is full of policemen T-1000 that walk at the T-800, shoot (kind `$21`) and splash. In Cyberdyne
   (`5:07:85ff`) they walk and fight but are drawn from the wrong tiles: the sprite banks there are 6F
