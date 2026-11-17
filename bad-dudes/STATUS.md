@@ -252,3 +252,59 @@ The place is the camera (`$0203:$0202`; y the sections' drops + `$74`), searched
   hold, no song write to one it holds but `$88D8`'s. The run: 188 835 music writes, 40 407 effects'
   (pulse 1 3 919, pulse 2 1 042, noise 21 783, the samples 15 360; the triangle is the song's
   alone), 1 802 both's.
+
+## 8. What the levels send (`src/objects.ts`, `src/experiments/spawns.ts`)
+
+- **The slots**: 9 of 21 bytes from `$0326` (the loops `$8621`/`$8662`: X += $15, 9 times). `+0`
+  the item it carries | flags, `+1` the kind | $80 (on), `+2/+3` y (the screen's), `+4/+5` x (the
+  level's), `+$0D` the group. The hero has none (`$02A2`-`$02BF`: x `$02A6/$02A7`, feet `$02A4`).
+  The level's header table `$29` (§5) is not about objects: it is each block's floor type, read by
+  `$BBD8` (0 none, 1 and 2 floors).
+- **The spawner** `$867F` (PRG bank $10000 at $8000): the first free slot takes the 4 bytes at
+  `$77-$7A` — the kind | $80 (`$8704`), the item (`+0`), the side: x = camera - $38 or camera + 256 +
+  $38 (byte 2 bit 2, `$869E`-`$86C6`), y = `$02CC` or `$02CD` (bit 4), or a place of its own
+  (bit 5, `$886C`). src/objects.ts has the bytes field by field.
+- **The script**: `$8BF1` + 2 × level points at the hero's x each entry waits for, `$8D31` + 2 × level
+  at the entries. `$7B` is the next; when the hero passes its x (`$834B`; going left on the train
+  and from entry $20 of level 7, `$835E`) it is sent, again until byte 3 of them are out (`$7D`).
+  `$89DA` ends it at the boss. 153 entries in all (15, 7, 15, 26, 24, 28, 38).
+- **Two streams** run beside it on their timers `$80`/`$81`: the 8 entries at `$8FA3` and at
+  `$8FC3`, round and round (`$84B6`, `$8515`): blue and grey ninjas.
+- **Checked over the run** (`spawns.ts`: every call of `$867F` with its caller and the entry's
+  number): 303 objects — 112 of the script, 118 of the first stream, 73 of the second — and 298 are
+  the decoded entry byte for byte; the 5 others are level 7's with bit 4 of byte 2 (the lane) cleared
+  by the game before the call. The run takes 99 of the 153 entries: level 1's 3-10 never come
+  (`$8B08` puts `$7B` on 11 at frame 1 006; why, not read yet), and others are passed by.
+- **The game's own code makes the rest** (`src/experiments/kind-writers.ts`): stars `$16` (`$8439`),
+  caltrops `$17` four at a time (`$8521`), the cave's shards `$18` (`$88D9`), the items (§9), the
+  bosses' fire `$26`, chains `$2E` and the green ninja's leaps `$30`.
+
+## 9. The items (`src/items.ts` → `out/levels/items.json`, the page's layer)
+
+- **Who leaves them**: an enemy whose entry's byte 0 & 7 is n (1-4): when it falls `$8700` (bank
+  $12000) makes its slot item n where it lay, kind `$87BD` + 2 (n - 1) (`$873E`): 1 `$1B`, 2 `$1C`,
+  3 `$1A`, 4 `$19`. The carriers are red ninjas (`$08`, `$09`, `$0A`) and one of the corridor's
+  doors (`$1E`). 26 entries carry one; in the run 10 are dropped.
+- **What they give** (`$87A6`, bank $1A000, after the touch `$9136`-`$915B` puts n into `$02A3`
+  bits 1-3; `src/experiments/new-code.ts`, `ram-readers.ts`): n = 1 or 2 the weapon (`$02A2` = n),
+  3 energy + 5 up to 10 (`$02AB`: 6 → 10 at frame 3 462), 4 time + 5 (`$0204`). Named by the
+  pictures: 1 the nunchaku, 2 the knife, 3 a can, 4 a clock.
+- **The run** takes 6 of the 10 (the can at 3 452, the knife at 5 659, the nunchaku at 8 464 on the
+  trucks; the nunchaku, the can and the clock on the train) and leaves 4.
+- **Their place**: the field's top-left on the map at the drop (take.bin.gz) + the slot's x less the
+  camera, and its y, with the kind's picture's offset from the slot (src/objects-table.ts). On the
+  page: the switch "items", each from the frame it falls to the frame it is taken while the run
+  plays, numbered in the order taken (a dashed ring: left).
+
+## 10. The objects table (`src/objects-table.ts` → `out/levels/kinds.json`, `kinds/`)
+
+- **The pictures are the drawers' own**: the sprite loops `$FDB8`/`$FDEB`/`$FE1C` (forward or back:
+  the flicker) call `$A000` (bank $0C) with X the slot, the hero's is `$8003` (bank $0D, `$FD8F`);
+  a sprite of the page `$0700` (`$4014` = 7 at `$CA8A`) belongs to whoever last wrote its tile.
+- 45 kinds drawn over the run, named off the pictures: the hero; 13 bosses (`$20` the
+  fire-breathing strongman of level 1, `$21` the claw ninja, `$22` the green ninja, `$27` the
+  armoured giant, `$28` the chain fighter, `$29` level 6's, `$23` the giant in teal, and level 7's
+  line `$23`, `$2B`, `$24`, `$25`, `$2C`, `$2D`, ending with `$2A` the Dragon Ninja on the
+  helicopter); 20 enemies; 6 shots; the 4 items; the pillar of fire `$0B`; the corridor's steel
+  doors `$1D`-`$1F`. Not drawn: `$06` (level 1's entries 3-8, never sent in the run) and `$2D`
+  (never wholly on the field). Not checked by the user yet.

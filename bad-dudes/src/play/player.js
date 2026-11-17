@@ -9,7 +9,7 @@
 // The page's levels are src/maps.ts's in the game's order.
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
-import { mountRunPage } from '/src/maps-run/run-page.js';
+import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 
 const W = 256, TOP = 0, H = 207;
 const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88, SCROLL = 4480;
@@ -17,6 +17,8 @@ const PUBLIC = !!window.CART_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
 /** The page's levels (src/maps.ts → maps.json). */
 const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
+/** The items the run's red ninjas leave (src/items.ts): where each falls, what it gives, when it is taken. */
+const ITEMS = (await (await fetch(LEVELS + 'items.json')).json()).items;
 
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
@@ -167,7 +169,8 @@ const run = {
   },
 };
 
-mountRunPage({
+let page = null;
+page = mountRunPage({
   title: 'Bad Dudes',
   levelWord: 'level',
   levels: MAPS.map((l) => ({ n: l.n, label: l.label })),
@@ -183,7 +186,45 @@ mountRunPage({
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs: the driver&#39;s writes for the channels the song plays',
   effectsTitle: 'The sound effects and the voices: the channels an effect takes from the song while it lasts, and the voice samples',
+  css: '.isp{position:absolute;image-rendering:pixelated;pointer-events:none}.isp.glow{filter:drop-shadow(0 0 2px #ffcf3a) drop-shadow(0 0 4px #ffcf3a)}.item{position:absolute;border:3px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #0008,0 0 14px #ffcf3a;pointer-events:none;animation:ipulse 1.2s ease-in-out infinite}.item b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#ffcf3a;color:#000;font:bold 12px system-ui;padding:0 5px;border-radius:3px}.item.off{border-style:dashed;animation:none;opacity:.8}@keyframes ipulse{50%{opacity:.55}}',
+  layersBelow: '<div id="itemLayer"></div>',
+  headerHtml: iconToggle({ id: 'itemBox', icon: `<img src="${LEVELS}kinds/1a.png" alt="">`, label: 'items', colour: '#ffcf3a', count: 'itemN', checked: true, title: 'What the red ninjas leave where they fall — the nunchaku, the knife, a can (energy), a clock (time): the game&#39;s own picture where it fell in Kirkq&#39;s run, numbered in the order the run takes them (a dashed ring: one the run leaves); while the run plays an item shows from the frame it falls to the frame it is taken' }),
+  onPick: () => showItems(),
+  onZoom: () => showItems(),
   onMouse: (x, y) => {
     document.getElementById('pos').textContent = `x ${x} y ${y}`;
   },
 });
+
+/** Which items the frame last drawn shows (the layer is redrawn when it changes). */
+let itemsKey = '';
+const showing = (it, f) => f === undefined || (it.frame <= f && !(it.taken !== null && it.taken <= f));
+run.onFrame = () => {
+  const f = window.takeFrame;
+  const key = ITEMS.map((it) => +showing(it, f)).join('');
+  if (key !== itemsKey) (itemsKey = key), showItems();
+};
+
+/** The items on the page's map: the picture always, the switch adding a glow and a ring. */
+function showItems() {
+  const lay = document.getElementById('itemLayer');
+  if (!lay || !page) return;
+  const z = page.z;
+  const f = window.takeFrame;
+  const list = ITEMS.filter((it) => it.level === page.cur && showing(it, f));
+  document.getElementById('itemN').textContent = `(${list.length})`;
+  const mark = document.getElementById('itemBox').checked;
+  const ring = Math.max(36, 36 * z);
+  lay.innerHTML = list
+    .map((it) => {
+      const cx = it.x + it.w / 2;
+      const cy = it.y + it.h / 2;
+      const pic = `<img class="isp${mark ? ' glow' : ''}" src="${LEVELS}${it.img}" alt="" style="left:${it.x * z}px;top:${it.y * z}px;width:${it.w * z}px;height:${it.h * z}px">`;
+      if (!mark) return pic;
+      const title = `${it.gives} ($${it.kind.toString(16).toUpperCase()}): falls on frame ${it.frame} at x ${it.x}, y ${it.y}${it.taken !== null ? `, taken on frame ${it.taken}` : ', left by the run'}`;
+      return pic + `<div class="item${it.n ? '' : ' off'}" style="left:${cx * z - ring / 2}px;top:${cy * z - ring / 2}px;width:${ring}px;height:${ring}px" title="${title}">${it.n ? `<b>${it.n}</b>` : ''}</div>`;
+    })
+    .join('');
+}
+document.getElementById('itemBox').onchange = showItems;
+showItems();
