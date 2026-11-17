@@ -8,9 +8,14 @@
 //
 // The page's levels are src/maps.ts's in the game's order; the side areas behind the doors come
 // without a run.
+//
+// The pickups (src/items.ts → items.json): the game's own picture of each where its map's list puts
+// it (src/objects-table.ts's kinds/<kind>.png, placed from the slot), and with the switch on a glow
+// and a ring with the order dragonxyk's run takes it in; while the run plays, those it has taken by
+// the frame shown leave the map.
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
-import { mountRunPage } from '/src/maps-run/run-page.js';
+import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 
 const W = 256, TOP = 59, H = 168;
 const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88;
@@ -18,6 +23,10 @@ const PUBLIC = !!window.CART_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
 /** The page's levels (src/maps.ts → maps.json). */
 const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
+/** The pickups on the maps (src/items.ts). */
+const ITEMS = (await (await fetch(LEVELS + 'items.json')).json()).items;
+/** What each pickup gives, by its kind (the status bar's message as the run takes one). */
+const GIVES = { 0x21: 'fuel', 0x22: 'gold W', 0x23: 'P', 0x25: 'fire power', 0x26: 'efficiency', 0x27: 'missiles' };
 
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
@@ -161,7 +170,9 @@ const run = {
   },
 };
 
-mountRunPage({
+// Set once the page is up: its hooks (onPick, onZoom) may come while it is built.
+let page = null;
+page = mountRunPage({
   title: 'RoboCop 3',
   levelWord: 'map',
   levels: MAPS.map((l) => ({ n: l.n, label: l.label })),
@@ -177,7 +188,46 @@ mountRunPage({
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes (the same as FCEUX&#39;s), played through @xromdev/apu. At ×1 only',
   musicTitle: 'The music: the channels the level songs and the two tunes started (requests $1D, $1E, $22-$26)',
   effectsTitle: 'The sound effects: the channels every other request started',
+  css: '.isp{position:absolute;image-rendering:pixelated;pointer-events:none}.isp.glow{filter:drop-shadow(0 0 2px #ffcf3a) drop-shadow(0 0 4px #ffcf3a)}.item{position:absolute;border:3px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #0008,0 0 14px #ffcf3a;pointer-events:none;animation:ipulse 1.2s ease-in-out infinite}.item b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#ffcf3a;color:#000;font:bold 12px system-ui;padding:0 5px;border-radius:3px}.item.off{border-style:dashed;animation:none;opacity:.8}@keyframes ipulse{50%{opacity:.55}}',
+  layersBelow: '<div id="itemLayer"></div>',
+  headerHtml: iconToggle({ id: 'itemBox', icon: `<img src="${LEVELS}kinds/25.png" alt="">`, label: 'pickups', colour: '#ffcf3a', count: 'itemN', checked: true, title: 'What RoboCop picks up — fuel, fire power, missiles, efficiency: the game&#39;s own picture where the map&#39;s list puts it, numbered in the order dragonxyk&#39;s run takes them (a dashed ring: one the run passes by); taken ones leave the map while the run plays' }),
+  onPick: () => showItems(),
+  onZoom: () => showItems(),
   onMouse: (x, y) => {
     document.getElementById('pos').textContent = `x ${x} y ${y}`;
   },
 });
+
+/** How many pickups the run had taken on the frame last drawn (the layer is redrawn when it changes). */
+let itemsTaken = -1;
+run.onFrame = () => {
+  const f = window.takeFrame;
+  const taken = ITEMS.filter((it) => it.taken !== null && f !== undefined && it.taken <= f).length;
+  if (taken !== itemsTaken) (itemsTaken = taken), showItems();
+};
+
+/** The pickups on the page's map: the picture always, the switch adding a glow and a ring. */
+function showItems() {
+  const lay = document.getElementById('itemLayer');
+  if (!lay || !page) return;
+  const map = MAPS[page.cur - 1]?.maps[0];
+  const z = page.z;
+  const f = window.takeFrame;
+  const list = ITEMS.filter((it) => it.map === map && !(it.taken !== null && f !== undefined && it.taken <= f));
+  document.getElementById('itemN').textContent = `(${list.length})`;
+  const mark = document.getElementById('itemBox').checked;
+  const ring = Math.max(36, 36 * z);
+  lay.innerHTML = list
+    .map((it) => {
+      const cx = it.left + it.w / 2;
+      const cy = it.top + it.h / 2;
+      const what = `${GIVES[it.kind]} ($${it.kind.toString(16).toUpperCase()})`;
+      const pic = `<img class="isp${mark ? ' glow' : ''}" src="${LEVELS}${it.img}" alt="" style="left:${it.left * z}px;top:${it.top * z}px;width:${it.w * z}px;height:${it.h * z}px">`;
+      if (!mark) return pic;
+      const title = `${what}: x ${it.left}, y ${it.top}${it.taken !== null ? `, taken on frame ${it.taken}` : ', not taken by the run'}`;
+      return pic + `<div class="item${it.n ? '' : ' off'}" style="left:${cx * z - ring / 2}px;top:${cy * z - ring / 2}px;width:${ring}px;height:${ring}px" title="${title}">${it.n ? `<b>${it.n}</b>` : ''}</div>`;
+    })
+    .join('');
+}
+document.getElementById('itemBox').onchange = showItems;
+showItems();

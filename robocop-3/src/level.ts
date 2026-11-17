@@ -12,7 +12,7 @@
  *   $8012        the player's screen x (`$15`)
  *   $8015        the builder's first column (`$16`)
  *   $802A-$8030  → `$2C-$2E`
- *   $8039        → `$31` (never read again)
+ *   $8039        → `$31`: the sprites' y offset (`$F42D`: a slot's sprites at `$91` + `$31` - 9)
  *   $803C        → `$32`: the last camera page (the scroll stops when the player's page `$84`
  *                reaches it, `$D5C7`; going left, at page 0, `$D623`)
  *   $8054/$8057  the camera's x (`$12`) and nametable (`$14`)

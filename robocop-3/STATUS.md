@@ -88,7 +88,7 @@ as FCEUX had it after movie frame f. What it took:
   (`src/dis.ts 1c359:c359:90`; every `LDA $80xx,Y` of the fixed bank listed by a byte search):
   `$8006/$8009` → `$DA/$DB` (the column builder's screen), `$800C/$800F` → `$0C/$0D`, `$8012` → `$15`
   (the player's screen x), `$8015` → `$16` (the builder's column), `$802A-$8030` → `$2C-$2E`,
-  `$8039` → `$31` (never read again), `$803C` → `$32`, `$8054/$8057` → `$12/$14` (the camera's
+  `$8039` → `$31` (the sprites' y offset, `$F42D`: not "never read again" as first written — §8), `$803C` → `$32`, `$8054/$8057` → `$12/$14` (the camera's
   nametable x), `$8060/$8063` → `$29/$2A`; `$F2EF/$F2F4` read `$805A/$805D` → `$77/$84` (the player's
   x), `$F67E/$F685` read `$8000/$8003` → `$0E/$0F` (the screen fill's first screen).
 - **The column builder** (`$C811`): 21 tiles down a column, `($DA),Y` with Y = the column `$16`
@@ -186,3 +186,77 @@ the RAM's camera is the frame's end); the side areas from `area-poke.ts`'s way i
   stopped, at each load) — the music; the 22 others (one or two of pulse 1, triangle, noise:
   shots, hits, the keypad) — effects. A write's owner is its channel's last request: 72 118 music
   writes, 70 402 effects', 1 985 both's (`$4015` at a start).
+
+## 8. The objects' lists (`src/objects.ts`, `src/experiments/spawns.ts`)
+
+- **The spawner** is `$DF45`-`$E09A` (fixed bank), run once a frame from the main loop (`$D1B5`).
+  It reads the list at `$0C/$0D` (the header's `$800C/$800F`, `$C368`), one entry of 4 bytes a frame:
+  - byte 0: the hero's x / 8 it waits for. `$0649` is the hero's `$84:$77` >> 3 — `$DAEB` loops over
+    slots 3…0 and the hero is last (`src/who-writes.ts 988 990 649`). The entry is taken on the frame
+    they are equal (`$DF53`); $FF ends the list (`$DF4F`). The first entries' 0 are taken at the load.
+  - byte 1: the kind (→ `$B8,X`). Bit 7 set is not an object: $FF sets the background CHR `$2C-$2E`
+    to byte 2 (`$DF5D`), the rest copy the palette `$FC4D` + 16 × byte 2 to `$0665` (`$DF6A`). These
+    are the CHR changes of §6 on levels 3 and 4: CHR $11 at hero x $770 and $12 at $CD0 on level 3,
+    the reverse on level 4.
+  - byte 2: y - $40 (→ `$91,X`).
+  - byte 3: x from the hero's, signed, in 2 px: the slot's x = the hero's + $8E + 2 × byte 3
+    (level 4, going left: - $84, `$E02C`).
+- **The slots**: 13, `$50-$5C` (on), `$77/$84` x, `$91` y, `$B8` kind, `$5D` the picture…; slot 0 is
+  the hero. Kinds below $21 take the first free of slots 3, 2, 1 — none free, the entry is passed by;
+  $24 slot 10; $21-$27 slot 11; $28 and up slot 12, whose y the entry does not set (`$DFF5`).
+- **The hero's x / 8 is a byte**, so the waits wrap every 2 048 px; `objects.ts` unwraps them from the
+  hero's start x. A wait outside the map ends a list: the side areas' and level 5's lists have no
+  $FF (level 1's side area runs on into the map's screens at $0600).
+- **Checked over the run** (`spawns.ts`): the spawner takes 247 entries, all in the decoded lists —
+  204 fill a slot, 35 are passed by (no free slot), 8 are CHR/palette changes. Of the 204 the kind is
+  as decoded in 204, the x within 0-7 px of the decoded in 203 (the hero's x is anywhere in the 8 px
+  of the wait; the last one is a negative x of level 4), the y in every one but kind $28's. The 18
+  decoded entries the run never reaches are the side areas' (8 and 10).
+- **Kind $28 is sprite 0's place.** The flicker orders the drawer is called in (`$F398`, four of
+  them) all start with slot 12, so its one sprite (tile 1, attributes $20: behind the background) is
+  sprite 0, and the main loop waits for its hit (`$D1C4`, §3). The level's start puts it at the
+  header's `$803F/$8042` (x) and `$8045` (y) (`$F313`-`$F324`); the lists' $28 entries move it ahead
+  every two screens or so, to a place of opaque background. Nothing else reads the slot
+  (`src/experiments/ram-readers.ts 800 18589 c4 83 69`: only the drawer, and the off-screen check).
+- **The drawer** `$F3D8` (Y the slot, from `$F32D`'s loop) lays the slot's picture `$5D,Y` from the
+  table at `$A000/$A100` (the level's bank) at x - camera and y `$91` + `$31` - 9 (`$F429`; `$31` the
+  header's `$8039`: 9 on level 1, 4 on 2-4, 6 on 5). A slot more than $32 px right of the screen or
+  $33 left is freed there (`$F40C`-`$F421`), but kinds $0A and $15.
+
+## 9. The objects table (`src/objects-table.ts` → `out/levels/kinds.json`, `kinds/`)
+
+For xrom's Objects chapter, as T2's: every kind, one picture a kind, its group, how many the lists
+place, on which levels.
+
+- **The pictures are the drawer's own**: a sprite of the page belongs to the slot whose drawer
+  (`$F49E`/`$F518`, the tile write at `$F4A1`/`$F51B`) last wrote it; the page is taken as `$C494`
+  sends it and drawn with the next frame's CHR banks line by line and its sprite colours. Per kind
+  the commonest set, among the common ones the fullest, wholly on the field and not faded.
+- 34 kinds are drawn over the run. The names are read off the pictures in place
+  (`src/experiments/kind-frames.ts <kind>`: eight pieces of the picture round the slot):
+  RoboCop; 18 enemies; 2 bosses (`$0A` the ninja android, twice in the factory and twice in the
+  computer room; `$15` the giant robot of level 4); a thrown shot `$07`; the 6 pickups (§10); and
+  7 others — the floating platform `$24` over the factory's green pool, the jetpack's flame (`$FF` in
+  slot 10, set by the game's code), and five that stay where they are put and whose doing the run
+  does not show: `$02` (a trash-can lid), `$06`, `$0B`, `$16`/`$1A` (a small gold ball), `$19`.
+  Not checked by the user yet.
+- `$28` is left out (§8: sprite 0).
+
+## 10. The pickups on the maps (`src/items.ts` → `out/levels/items.json`, the page's layer)
+
+- **The pickups** are kinds $21-$27 but $24 (slot 11): 27 in the lists — 22 on the run's maps, 5 in
+  the side areas. What each gives is the status bar's message when the run takes one (stills 20-80
+  frames after): `$25` (a gold W) FIRE POWER UPGRADED, `$27` (a blue W) MISSILES UPGRADED, `$26`
+  (P) EFFICIENCY INCREASED, `$21` (FUEL) MAXIMUM FUEL. `$22` and `$23` have the pictures of `$25`
+  and `$26`; the run takes none of them.
+- **Taken**: the slot freed (`$50` = 0) on the screen, not by the drawer's off-screen check — 13 by
+  the run, the hero over each (his x within 16 px, his `$91` 40 above the item's).
+- **Their place**: the kind's picture at the slot's x (as the run spawned it; the list's for the
+  five it never does) and the slot's top on the map, `$91` + `$31` - 8 - 59.
+  `src/experiments/items-check.ts`: on every frame one is drawn wholly on the field, the game's
+  sprites lie on the item's picture to the pixel — 22 of 22, on 3 685 frames (and one frame apart:
+  a sprite wrapped at the screen's edge).
+- **On the page**: the switch "pickups" (on), a layer under the run's frame: the game's picture of
+  each, a glow and a ring with the order the run takes it in (dashed: passed by); while the run plays
+  the ones taken by the frame shown leave the map. Checked in the browser: at frame 1 560 the first
+  pickup's picture and the run's frame agree on 112 of 112 pixels.
