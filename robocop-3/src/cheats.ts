@@ -18,11 +18,16 @@ const body = rom.subarray(16, 16 + rom[4] * 0x4000 + rom[5] * 0x2000);
 const sha1 = createHash('sha1').update(body).digest('hex');
 
 const genie = (...sets: string[]) => sets.flatMap((s) => SETS[s].codes ?? []).map(encode);
-const cheats = [
+const hex4 = (a: number) => `$${a.toString(16).toUpperCase().padStart(4, '0')}`;
+/** A set's held RAM cells (FCEUX's own cheats): the routine its codes call. */
+const ram = (set: string) => (SETS[set].ram ?? []).map(([a, value]) => ({ address: hex4(a), value }));
+const cheats: { id: string; name: string; pick?: string; note: string; genie: string[]; ram?: { address: string; value: number }[] }[] = [
   { id: 'immortal', name: 'Immortal', note: 'no hit takes efficiency from any part of him: head, torso, arms, legs (§12)', genie: genie('immortal') },
   { id: 'fuel', name: 'The jetpack’s fuel never runs out', note: 'level 3’s flight: A burns no fuel (§12)', genie: genie('fuel') },
   { id: 'weapons', name: 'Both weapons at their best', note: 'every level starts with the gun at 3 WAY and the missiles at BANG, as after two gold and two blue W (§12)', genie: genie('weapons') },
   { id: 'ammo', name: 'The weapons never run down', note: 'firing never drops RAPID, 3 WAY, HOMING or BANG a step (§12)', genie: genie('ammo') },
+  { id: 'walk-fast', name: 'Walks faster', pick: 'walk', note: '×2: 2 px a frame, the camera keeping up, on every level he walks; a routine kept in the console’s RAM (§12)', genie: genie('walkFast'), ram: ram('walkFast') },
+  { id: 'walk-faster', name: 'Walks much faster', pick: 'walk', note: '×3: 3 px a frame; a routine kept in the console’s RAM (§12)', genie: genie('walkFaster'), ram: ram('walkFaster') },
   { id: 'jump-high', name: 'Jumps higher', pick: 'height', note: '×1.4: 90 px up for 65 (§12)', genie: genie('jumpHigh') },
   { id: 'jump-higher', name: 'Jumps much higher', pick: 'height', note: '×1.8: 119 px — up to the park’s ledge (§12)', genie: genie('jumpHigher') },
   { id: 'jump-highest', name: 'Jumps to the top of the screen', pick: 'height', note: '×2.3: 152 px (§12)', genie: genie('jumpHighest') },
@@ -34,6 +39,9 @@ const cheats = [
 
 const doc = readFileSync('fceux/GAME-GENIE.md', 'utf8');
 const missing = cheats.flatMap((c) => c.genie).filter((code) => !doc.includes(code));
+// Each held cell must be in GAME-GENIE.md too, as `07E0:A5`.
+const cells = cheats.flatMap((c) => (c.ram ?? []).map((r) => `${r.address.slice(1)}:${r.value.toString(16).toUpperCase().padStart(2, '0')}`));
+missing.push(...cells.filter((cell) => !doc.includes(cell)));
 if (missing.length) throw new Error(`not in fceux/GAME-GENIE.md: ${missing.join(' ')}`);
 
 const file = {

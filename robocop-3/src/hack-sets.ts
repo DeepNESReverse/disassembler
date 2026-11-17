@@ -27,6 +27,25 @@ export const SETS: Record<string, Set> = {
   // off — `DEC $1C` at `$DD3C`, `DEC $1D` at `$DD4A` and `$DD19` -> `BIT`.
   ammo: { codes: [P(0xdd19, 0x24, 0xc6), P(0xdd3c, 0x24, 0xc6), P(0xdd4a, 0x24, 0xc6)] },
 };
+
+/**
+ * Walking faster (every level he walks: 1, 2, 4, 5 and the rooms behind the doors; level 3 flies,
+ * `$D282`): the walk's step is `$D567`, by the level `$03` — 4 `JMP $D60D`, 3 `JMP $D97C`, else
+ * `$D577` (`LDA $00 / AND #$02 / BEQ $D5A5`: Left `$D57D`, else Right `$D5A5`) — each 1 px a frame,
+ * the camera's 1 px instead past screen x $74 (`$15`), and an `RTS`. The codes make `$D567`
+ * `JSR $07F3 / RTS`, and a routine held in the console's RAM (`$0770-$07FF` is never read or written
+ * after the title, src/experiments/free-ram.ts) takes that step 2 or 3 times: the game's own step each
+ * time, with its wall test (`$9E`), its screen's edges and its camera.
+ */
+export const WALK_STEP = 0x07e0;
+// LDA $03 / CMP #$04 / BNE +3 / JMP $D60D / CMP #$03 / BNE +3 / JMP $D97C / JMP $D577
+const STEP = [0xa5, 0x03, 0xc9, 0x04, 0xd0, 0x03, 0x4c, 0x0d, 0xd6, 0xc9, 0x03, 0xd0, 0x03, 0x4c, 0x7c, 0xd9, 0x4c, 0x77, 0xd5];
+const twice = [0x20, 0xe0, 0x07, 0x4c, 0xe0, 0x07]; // $07F3: JSR $07E0 / JMP $07E0
+const thrice = [0x20, 0xe0, 0x07, 0x20, 0xe0, 0x07, 0x4c, 0xe0, 0x07];
+const hook = [P(0xd567, 0x20, 0xa5), P(0xd568, 0xf3, 0x03), P(0xd569, 0x07, 0xc9), P(0xd56a, 0x60, 0x04)];
+const held = (bytes: number[]): [number, number][] => [...STEP, ...bytes].map((v, i) => [WALK_STEP + i, v]);
+SETS.walkFast = { codes: hook, ram: held(twice) };
+SETS.walkFaster = { codes: hook, ram: held(thrice) };
 // A higher jump: its first speed up, `LDA #$FB / STA $0368` at `$D4F3` (`$91` += `$0368` a frame,
 // `$0368` one nearer `$035B` every `$038F` = 4 frames): 65 px; #$FA 90, #$F9 119, #$F8 152.
 for (const [name, v] of [

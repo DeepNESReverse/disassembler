@@ -58,6 +58,8 @@ interface Hack {
   gives: string;
   game: string;
   clip?: Clip;
+  /** For one FCEUX's Game Genie cannot do alone (a routine held in the console's RAM). */
+  fceuxOnly?: string;
 }
 
 const HACKS: Hack[] = [
@@ -92,6 +94,25 @@ const HACKS: Hack[] = [
     gives: 'Firing never costs a weapon its level: RAPID, 3 WAY, HOMING and BANG stay for good once picked up.',
     game: 'Each step up comes with its rounds — RAPID 200 shots, 3 WAY 100, HOMING 5 missiles, BANG 2 — and the last one drops the weapon a step.',
     clip: { cheats: ['ammo'], from: 6700, pads: [[200, -1]], show: [6760, 6880], poster: 6860, band: [8, 216], compare: true, labelsBelow: true },
+  },
+  {
+    id: 'walk',
+    of: ['walk-fast', 'walk-faster'],
+    name: 'Walks faster',
+    gives: 'Twice or three times as fast, on every level he walks, the camera keeping up — the game’s own step taken two or three times a frame, so walls and edges stop him as before.',
+    game: 'RoboCop walks a slow 1 px a frame.',
+    // Level 1's start, Right held: the camera stands until he reaches the screen's middle.
+    clip: {
+      cheats: [],
+      from: 794,
+      pads: [[200, 128]],
+      show: [802, 880],
+      poster: 846,
+      band: [120, 112],
+      variants: [[], ['walk-fast'], ['walk-faster']],
+      labels: ['the game', '×2', '×3'],
+    },
+    fceuxOnly: 'Besides its four Genie codes it keeps a small routine in the console’s RAM, in cells the game never uses after the title: the Lua script does it; by hand, add its 25 or 28 address:value cheats too (Tools › Cheats). A Game Genie alone cannot do it.',
   },
   {
     id: 'jump',
@@ -131,8 +152,10 @@ const GROUP_OF: Record<string, string> = {
   ammo: 'RoboCop',
   jump: 'RoboCop',
   fuel: 'Level 3 — the flight',
+  // Keeps a routine in the console's RAM: FCEUX's Lua script (or its RAM cheats), not a Genie alone.
+  walk: 'Lua scripts',
 };
-const GROUPS = ['Levels', 'RoboCop', 'Level 3 — the flight', 'Other'];
+const GROUPS = ['Levels', 'RoboCop', 'Level 3 — the flight', 'Lua scripts', 'Other'];
 
 const byId = new Map(file.cheats.map((c) => [c.id, c]));
 const withNeeds = (ids: string[]) => {
@@ -186,7 +209,15 @@ for (const h of HACKS) {
     gives: h.gives,
     game: h.game,
     needs: [...new Set(cheats.flatMap((c) => c.needs ?? []))].filter((n) => !h.of.includes(n)),
-    codes: cheats.map((c) => ({ id: c.id, name: c.name, ...(c.pick ? { pick: c.pick } : {}), ...(c.needs?.length ? { needs: c.needs } : {}), genie: c.genie ?? [] })),
+    codes: cheats.map((c) => ({
+      id: c.id,
+      name: c.name,
+      ...(c.pick ? { pick: c.pick } : {}),
+      ...(c.needs?.length ? { needs: c.needs } : {}),
+      genie: c.genie ?? [],
+      ...(c.ram ? { ram: c.ram.map((r) => `${String(r.address).replace('$', '')}:${r.value.toString(16).toUpperCase().padStart(2, '0')}`) } : {}),
+    })),
+    ...(h.fceuxOnly ? { fceuxOnly: h.fceuxOnly } : {}),
   };
   const c = h.clip;
   const gap = 2;

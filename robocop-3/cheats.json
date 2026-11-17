@@ -42,6 +42,246 @@
       ]
     },
     {
+      "id": "walk-fast",
+      "name": "Walks faster",
+      "pick": "walk",
+      "note": "×2: 2 px a frame, the camera keeping up, on every level he walks; a routine kept in the console’s RAM (§12)",
+      "genie": [
+        "AZVIYISZ",
+        "UYVSAILA",
+        "YAVSPSOG",
+        "ATVSZIGA"
+      ],
+      "ram": [
+        {
+          "address": "$07E0",
+          "value": 165
+        },
+        {
+          "address": "$07E1",
+          "value": 3
+        },
+        {
+          "address": "$07E2",
+          "value": 201
+        },
+        {
+          "address": "$07E3",
+          "value": 4
+        },
+        {
+          "address": "$07E4",
+          "value": 208
+        },
+        {
+          "address": "$07E5",
+          "value": 3
+        },
+        {
+          "address": "$07E6",
+          "value": 76
+        },
+        {
+          "address": "$07E7",
+          "value": 13
+        },
+        {
+          "address": "$07E8",
+          "value": 214
+        },
+        {
+          "address": "$07E9",
+          "value": 201
+        },
+        {
+          "address": "$07EA",
+          "value": 3
+        },
+        {
+          "address": "$07EB",
+          "value": 208
+        },
+        {
+          "address": "$07EC",
+          "value": 3
+        },
+        {
+          "address": "$07ED",
+          "value": 76
+        },
+        {
+          "address": "$07EE",
+          "value": 124
+        },
+        {
+          "address": "$07EF",
+          "value": 217
+        },
+        {
+          "address": "$07F0",
+          "value": 76
+        },
+        {
+          "address": "$07F1",
+          "value": 119
+        },
+        {
+          "address": "$07F2",
+          "value": 213
+        },
+        {
+          "address": "$07F3",
+          "value": 32
+        },
+        {
+          "address": "$07F4",
+          "value": 224
+        },
+        {
+          "address": "$07F5",
+          "value": 7
+        },
+        {
+          "address": "$07F6",
+          "value": 76
+        },
+        {
+          "address": "$07F7",
+          "value": 224
+        },
+        {
+          "address": "$07F8",
+          "value": 7
+        }
+      ]
+    },
+    {
+      "id": "walk-faster",
+      "name": "Walks much faster",
+      "pick": "walk",
+      "note": "×3: 3 px a frame; a routine kept in the console’s RAM (§12)",
+      "genie": [
+        "AZVIYISZ",
+        "UYVSAILA",
+        "YAVSPSOG",
+        "ATVSZIGA"
+      ],
+      "ram": [
+        {
+          "address": "$07E0",
+          "value": 165
+        },
+        {
+          "address": "$07E1",
+          "value": 3
+        },
+        {
+          "address": "$07E2",
+          "value": 201
+        },
+        {
+          "address": "$07E3",
+          "value": 4
+        },
+        {
+          "address": "$07E4",
+          "value": 208
+        },
+        {
+          "address": "$07E5",
+          "value": 3
+        },
+        {
+          "address": "$07E6",
+          "value": 76
+        },
+        {
+          "address": "$07E7",
+          "value": 13
+        },
+        {
+          "address": "$07E8",
+          "value": 214
+        },
+        {
+          "address": "$07E9",
+          "value": 201
+        },
+        {
+          "address": "$07EA",
+          "value": 3
+        },
+        {
+          "address": "$07EB",
+          "value": 208
+        },
+        {
+          "address": "$07EC",
+          "value": 3
+        },
+        {
+          "address": "$07ED",
+          "value": 76
+        },
+        {
+          "address": "$07EE",
+          "value": 124
+        },
+        {
+          "address": "$07EF",
+          "value": 217
+        },
+        {
+          "address": "$07F0",
+          "value": 76
+        },
+        {
+          "address": "$07F1",
+          "value": 119
+        },
+        {
+          "address": "$07F2",
+          "value": 213
+        },
+        {
+          "address": "$07F3",
+          "value": 32
+        },
+        {
+          "address": "$07F4",
+          "value": 224
+        },
+        {
+          "address": "$07F5",
+          "value": 7
+        },
+        {
+          "address": "$07F6",
+          "value": 32
+        },
+        {
+          "address": "$07F7",
+          "value": 224
+        },
+        {
+          "address": "$07F8",
+          "value": 7
+        },
+        {
+          "address": "$07F9",
+          "value": 76
+        },
+        {
+          "address": "$07FA",
+          "value": 224
+        },
+        {
+          "address": "$07FB",
+          "value": 7
+        }
+      ]
+    },
+    {
       "id": "jump-high",
       "name": "Jumps higher",
       "pick": "height",

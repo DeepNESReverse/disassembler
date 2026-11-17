@@ -352,6 +352,27 @@ run ever has there, `src/experiments/compare-banks.ts`), and the title's two are
     runs to line 52, and the status bar's wait (`$D1C4`, §3) never reads `$2002` with the flag up.
     FCEUX leaves the wait; `run.ts`'s `leaveOnFlag` (for clips away from the run) gives the wait's
     reads on line 240 the flag, and the level plays.
+- **The walk** (the user asked: he walks too slowly) is one step a frame, 1 px: `$D567` by the level
+  `$03` — 4 (level 5) `JMP $D60D`, 3 (level 4) `JMP $D97C`, else `$D577`: `LDA $00 / AND #$02 / BEQ
+  $D5A5`, Left `$D57D` or Right `$D5A5`, each its wall bit of `$9E`, its screen edge (`$15` 0 / $E6)
+  and, past screen x $74, the camera's 1 px (`$D5FD`) instead of his; then `RTS`. Level 3 flies
+  (`$D282`). A bigger step in the code would part the hero's screen x `$15` from his x, so the step is
+  taken 2 or 3 times a frame instead: the codes make `$D567` `JSR $07F3 / RTS` (AZVIYISZ UYVSAILA
+  YAVSPSOG ATVSZIGA) and a routine held in the console's RAM does `$D567`'s dispatch (`$07E0`, 19
+  bytes) twice or thrice (`$07F3`). `$0770-$07FF` is never read or written after the title
+  (`FROM=700 src/experiments/free-ram.ts`; before it the power-on clears all of the RAM).
+  - `src/experiments/walk-try.ts`: Right from 1 700 for 120 frames 112 / 224 / 225 px (×3 stops at a
+    wall, at x 1 089 for ×1 and ×2's 1 088), the camera alike; level 4 Left from 12 400 120 / 240 / 360
+    px; level 5 72 / 144 / 216. A walk off a ledge goes on in the fall as before, so faster he may
+    land past a low wall instead of against it (level 2's start, Left).
+  - Against the maps (`src/experiments/walk-check.ts`, take-pack's tile check): ×3 Right from 1 700
+    and from 4 060, 600 frames each, and level 5, 0 tiles apart of 390 789, 390 831 and 201 600 — the
+    game draws its new columns in time. On level 4 the frames where the camera stops at x 3 351-3 386
+    are apart or off the camera's check with the plain walk too (176 tiles), so not the walk's.
+  - In FCEUX (`fceux/hack/try-all.sh walkFast walkFaster`, the RAM held by capture.sh's new
+    `CAPTURE_RAM`; `src/experiments/walk-fceux.ts`): to frame 3 600 the steps on the ground with Right
+    or Left held are 2 px (1 053 frames) or 3 px (630) for the run's 1 px; the run then parts, as it
+    must.
 - Not found yet: enemies dying of one shot — the shots' handler (`$DDA5`, slots 4-6) holds no hit
   test of its own, and the enemies' handlers are in the levels' banks.
 - **The hacks page** (`src/hacks.ts <dir>`): a clip of each from the run, the game above and the code
