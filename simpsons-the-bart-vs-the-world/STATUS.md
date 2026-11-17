@@ -174,3 +174,52 @@ fails). Every frame of the run, all 240 lines (one scroll; the lives and counter
   their owner: 34 738 of 36 286 frames lie on a map. `src/maps.ts` orders the page's levels as the
   run enters the maps, then the five it never enters. `src/play/server.ts` (port 4331, launch.json
   `maps-simpsons-the-bart-vs-the-world`) serves the shared page (`libs/maps-run`).
+
+## 8. The items (`src/items.ts` → `out/levels/items.json`, `out/levels/items/`)
+
+- **Not objects.** The objects of the game's 15 slots (`$83,X` the kind, x `$061D,X`/`$062C,X`, y
+  `$063B,X`/`$064A,X`; Bart is apart, `$057B`, `$057D`) are made by `$E76F`, which reads its arguments
+  inline after the caller's `JSR $E737` (src/experiments/object-census.ts: 392 spawns of 26 kinds in
+  the run). What Bart takes is not among them: on the pyramid's frame 17 904 the three blue Krusty
+  faces on screen are single sprites of tile `$8B` that no slot holds.
+- **A list per level.** The sprite master (`$E2F9`-`$E43F`) draws, besides the slots (entries ≥ $21),
+  up to 32 entries of a list (`$0694` of them) whose arrays are pointed at by `$0E`/`$10` (x), `$16`/
+  `$1A` (y), `$12` (the picture) and `$14` (the attributes); an entry is drawn while its bit in
+  `$05CB-$05CE` is set (mask `$E18C,Y`). A world's own code copies the list's 13 bytes to
+  `$0694-$06A0` as a level starts (Egypt's `$8257-$8270`: `$BDD0`'s 8 bytes, then the record
+  `$BDD8 + 19 × $051A`; China's, the North Pole's and Hollywood's elsewhere). The run loads 14 lists,
+  386 entries (`src/items.ts`).
+- **Places.** An entry's x, y is the top-left of its sprites in the world's coordinates: the drawer
+  takes off `$56/$57`, `$58/$59`, the map's camera plus where the map lies in its world
+  (`src/experiments/world-offsets.ts`): (0, 0), but map $F (4608, 480), map 4 (0, 1440), map 6
+  (3072, 480). So the Great Wall's two maps, the rigging and the ship, the lake and the cave are each
+  one world to the game. On frame 17 904 the three Krusty faces lie at the list's places to the pixel.
+- **Taken**: the entry's bit cleared with Bart within 40 px — 53 takes. (The North Pole's list clears
+  bits as screens go by, far from Bart: not takes.)
+- **What they are** (`src/experiments/item-effects.ts`, the cells every take of a picture changes):
+  the pictures 0-6 are the same things in every world — 0 a small Krusty face and 2 a Krusty cup
+  (points: the score's digits `$06B3-$06B7`, 91 000 at the run's end), 1 a Krusty head (`$04E7`
+  counts them: the number Krusty's card shows at a level's end), 3 Bartman (Bart flies), 4 an extra
+  life (`$06C1`, 3 → 5; the last card says LIVES 05), 5 a Krusty bust (none taken), 6 a rocket pack
+  (`$06BE` the shots' tens + 1). The others are a world's own: MAP signs, the studio's EXIT, Homer,
+  Krusty in a block of ice, a green bottle, a statue. The HUD's red count `$06BE/$06BF` is the shots
+  (10 a level, 60 at the igloos), not items.
+- **Pictures**: per picture number and list, the frame an entry is well inside the camera with Bart
+  away is played twice from the state before it, as it is and with the entry's bit cleared; the
+  sprites of the page `$0300` only the first has are the entry's. 58 of 85 pictured; the rest take the
+  same number's picture of the same world (8 entries of the lake's $63/$64 have none).
+- **The page** (`src/play/player.js`): each map's items drawn as the game draws them, a ring with the
+  take's number on the "items" switch (gold the Krusty heads, blue points, pink power, green the
+  rest); taken ones leave the map as the run plays. Checked in the browser on the junk (frame 655):
+  the next Krusty head of the sail's column is in the game's frame where its ring is.
+
+## 9. The objects table (`src/objects-table.ts` → `out/levels/kinds.json`, `out/levels/kinds/`)
+
+One row a picture: Bart; each slot kind with the picture it has in a world (the spawn's `$060E` byte),
+pictured the items' way with `$83,X` cleared (the drawer skips a free slot, `$E354`); and the items'
+pictures. Same pictures are one row. 84 rows: Bart, 2 bosses (the fakir, the abominable snowman), 21
+enemies, 14 hazards, 8 shots (Bart's cherry bombs and bottle rockets among them), 5 of the family
+(Homer, Lisa, Maggie), 8 items, 7 signs, 3 platforms, 4 sparkles, 11 others. 22 slot keys the run
+never shows well inside the camera are left out. The names are by the pictures, seen in place. Needs
+`runs/census.json` (`src/experiments/object-census.ts`) first. `src/play/server.ts` serves the table
+at `/objects`.

@@ -55,7 +55,8 @@ m.hooks.write = (a, v) => {
   if (a === 0x2005 && !scrolled && m.nes.line >= 241) {
     scrolled = true;
     const r = m.ram;
-    nmi = { x: (r[0x6d1] << 8) | r[0x6d0], y: (r[0x6cf] << 8) | r[0x6ce], map: r[0x6cd] };
+    // Signed: the junk's camera goes to x -1 ($FFFF) at its left end.
+    nmi = { x: (((r[0x6d1] << 8) | r[0x6d0]) << 16) >> 16, y: (((r[0x6cf] << 8) | r[0x6ce]) << 16) >> 16, map: r[0x6cd] };
   }
   if (a < 0x4000 || a > 0x4017 || a === 0x4014 || a === 0x4016) return;
   const owner = MUSIC.has(entry) ? 0x40 : EFFECT.has(entry) ? 0x80 : 0;

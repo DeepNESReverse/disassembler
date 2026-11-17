@@ -1,0 +1,1470 @@
+{
+ "words": {
+  "intro": "Everything the game puts in its maps, kind by kind, read from the cartridge and drawn as the game draws it. Two kinds of things: the objects of the game’s fifteen slots — the id is the handler the slot runs ($83 in the RAM), one handler being another picture in each world — and the items each level lays out in a list of its own for Bart to take (the id is the picture’s number in that list). Kinds the run never shows are left out.",
+  "place": "in the game",
+  "where": "level",
+  "groups": {
+   "hero": "Bart: not in a slot, he has cells of his own.",
+   "boss": "The fakir in Egypt and the abominable snowman at the North Pole.",
+   "enemy": "They come at Bart: soldiers, guards, the mummy, animals of every world.",
+   "hazard": "Things that fall, roll or burn.",
+   "shot": "Bart’s cherry bombs and bottle rockets, and what the others throw.",
+   "family": "The Simpsons who help Bart along: Homer, Lisa, Maggie.",
+   "item": "What Bart takes: Krusty heads (Krusty’s card counts them at a level’s end), Krusty faces, cups and busts for points, Bartman, extra lives and rocket packs.",
+   "sign": "The MAP signs and the studio’s EXIT.",
+   "platform": "Planks, floes and ramps that move under Bart.",
+   "effect": "The sparkle where a thing is hit or taken.",
+   "other": "The rest: doors, lanterns, statues."
+  }
+ },
+ "objects": [
+  {
+   "kind": -1,
+   "id": "Bart",
+   "name": "Bart",
+   "group": "hero",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "note": "the player — his own cells, not a slot",
+   "img": "kinds/bart.png",
+   "w": 18,
+   "h": 24
+  },
+  {
+   "kind": 7,
+   "id": "$07",
+   "name": "fakir on his carpet",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    10
+   ],
+   "note": "Egypt’s boss; Egypt; made by PRG $0f92d",
+   "img": "kinds/07-2a-Egypt.png",
+   "w": 40,
+   "h": 40
+  },
+  {
+   "kind": 11,
+   "id": "$0b",
+   "name": "abominable snowman",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    6
+   ],
+   "note": "the North Pole’s boss; North Pole; made by PRG $13320",
+   "img": "kinds/0b-2e-NorthPole.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 7,
+   "id": "$07",
+   "name": "rat",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 51,
+   "sections": [
+    11,
+    12,
+    14,
+    15
+   ],
+   "note": "Hollywood; made by PRG $06f94",
+   "img": "kinds/07-2b-Hollywood.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 8,
+   "id": "$08",
+   "name": "dragon head",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    2,
+    3
+   ],
+   "note": "China; made by PRG $0df73",
+   "img": "kinds/08-54-China.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 9,
+   "id": "$09",
+   "name": "Egyptian guard",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    7
+   ],
+   "note": "Egypt; made by PRG $025d1",
+   "img": "kinds/09-3c-Egypt.png",
+   "w": 16,
+   "h": 40
+  },
+  {
+   "kind": 10,
+   "id": "$0a",
+   "name": "Egyptian spearman",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    7
+   ],
+   "note": "Egypt; made by PRG $026a2",
+   "img": "kinds/0a-39-Egypt.png",
+   "w": 24,
+   "h": 40
+  },
+  {
+   "kind": 13,
+   "id": "$0d",
+   "name": "fish skeleton",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    7
+   ],
+   "note": "Egypt; made by PRG $026ce",
+   "img": "kinds/0d-53-Egypt.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 14,
+   "id": "$0e",
+   "name": "parrot",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 38,
+   "sections": [
+    11,
+    12,
+    13,
+    14
+   ],
+   "note": "Hollywood; made by PRG $07323",
+   "img": "kinds/0e-00-Hollywood.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 14,
+   "id": "$0e",
+   "name": "Chinese soldier",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    2,
+    3
+   ],
+   "note": "China; made by PRG $0e07f",
+   "img": "kinds/0e-5e-China.png",
+   "w": 16,
+   "h": 40
+  },
+  {
+   "kind": 15,
+   "id": "$0f",
+   "name": "cobra",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    7
+   ],
+   "note": "Egypt; made by PRG $029a4",
+   "img": "kinds/0f-10-Egypt.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 15,
+   "id": "$0f",
+   "name": "seagull",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 25,
+   "sections": [
+    6
+   ],
+   "note": "North Pole; made by PRG $0a06d",
+   "img": "kinds/0f-28-NorthPole.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 15,
+   "id": "$0f",
+   "name": "green gremlin",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 13,
+   "sections": [
+    16
+   ],
+   "note": "Hollywood; made by PRG $11804",
+   "img": "kinds/0f-3b-Hollywood.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 17,
+   "id": "$11",
+   "name": "green gremlin, jumping",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    16
+   ],
+   "note": "Hollywood; made by PRG $1189b",
+   "img": "kinds/11-3b-Hollywood.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 17,
+   "id": "$11",
+   "name": "running man",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "China; made by PRG $0d2ab",
+   "img": "kinds/11-3f-China.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 17,
+   "id": "$11",
+   "name": "blue monster",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    13
+   ],
+   "note": "Hollywood; made by PRG $07403",
+   "img": "kinds/11-68-Hollywood.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 19,
+   "id": "$13",
+   "name": "spider",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 73,
+   "sections": [
+    14,
+    15
+   ],
+   "note": "Hollywood; made by PRG $0695d",
+   "img": "kinds/13-02-Hollywood.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 19,
+   "id": "$13",
+   "name": "running man",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "China; made by PRG $0c34c",
+   "img": "kinds/13-3f-China.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 19,
+   "id": "$13",
+   "name": "mummy",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    7,
+    8
+   ],
+   "note": "Egypt; made by PRG $012d3",
+   "img": "kinds/13-4f-Egypt.png",
+   "w": 16,
+   "h": 48
+  },
+  {
+   "kind": 20,
+   "id": "$14",
+   "name": "bat",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    17
+   ],
+   "note": "Hollywood; made by PRG $11922",
+   "img": "kinds/14-00-Hollywood.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 21,
+   "id": "$15",
+   "name": "bat",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    1
+   ],
+   "note": "China; made by PRG $0cd3d",
+   "img": "kinds/15-33-China.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 21,
+   "id": "$15",
+   "name": "scarab",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    8
+   ],
+   "note": "Egypt; made by PRG $02ca7",
+   "img": "kinds/15-4c-Egypt.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 25,
+   "id": "$19",
+   "name": "scorpion",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    8
+   ],
+   "note": "Egypt; made by PRG $02e85",
+   "img": "kinds/19-36-Egypt.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 26,
+   "id": "$1a",
+   "name": "fish",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    6
+   ],
+   "note": "North Pole; made by PRG $0a02b",
+   "img": "kinds/1a-4b-NorthPole.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 0,
+   "id": "$00",
+   "name": "cannonball",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 19,
+   "sections": [
+    11,
+    15
+   ],
+   "note": "Hollywood; made by PRG $3f3e6",
+   "img": "kinds/00-00-Hollywood.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 1,
+   "id": "$01",
+   "name": "falling block",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    7
+   ],
+   "note": "Egypt; made by PRG $020e6",
+   "img": "kinds/01-00-Egypt.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 1,
+   "id": "$01",
+   "name": "boulder",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    7
+   ],
+   "note": "Egypt; made by PRG $02be5",
+   "img": "kinds/01-2a-Egypt.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 7,
+   "id": "$07",
+   "name": "film reel",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    17
+   ],
+   "note": "Hollywood; made by PRG $11c72",
+   "img": "kinds/07-00-Hollywood.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 7,
+   "id": "$07",
+   "name": "icicle",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    6
+   ],
+   "note": "North Pole; made by PRG $12cc1",
+   "img": "kinds/07-ff-NorthPole.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 8,
+   "id": "$08",
+   "name": "fireball",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    13
+   ],
+   "note": "Hollywood; made by PRG $07062",
+   "img": "kinds/08-00-Hollywood.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 8,
+   "id": "$08",
+   "name": "dripping icicle",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 28,
+   "sections": [
+    5,
+    6
+   ],
+   "note": "North Pole; made by PRG $09643",
+   "img": "kinds/08-2a-NorthPole.png",
+   "w": 8,
+   "h": 24
+  },
+  {
+   "kind": 8,
+   "id": "$08",
+   "name": "rolling stone",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    7,
+    10
+   ],
+   "note": "Egypt; made by PRG $00e50",
+   "img": "kinds/08-35-Egypt.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 12,
+   "id": "$0c",
+   "name": "drawing compass",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    16
+   ],
+   "note": "Hollywood; made by PRG $1166b",
+   "img": "kinds/0c-00-Hollywood.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 13,
+   "id": "$0d",
+   "name": "fountain pen",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    16
+   ],
+   "note": "Hollywood; made by PRG $11a74",
+   "img": "kinds/0d-00-Hollywood.png",
+   "w": 16,
+   "h": 40
+  },
+  {
+   "kind": 16,
+   "id": "$10",
+   "name": "whirlwind",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 18,
+   "sections": [
+    8
+   ],
+   "note": "Egypt; made by PRG $02b72",
+   "img": "kinds/10-4a-Egypt.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 18,
+   "id": "$12",
+   "name": "potted plant",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    13,
+    14
+   ],
+   "note": "Hollywood; made by PRG $0667e",
+   "img": "kinds/12-1f-Hollywood.png",
+   "w": 16,
+   "h": 12
+  },
+  {
+   "kind": 23,
+   "id": "$17",
+   "name": "anvil",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    17
+   ],
+   "note": "Hollywood; made by PRG $11759",
+   "img": "kinds/17-42-Hollywood.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 24,
+   "id": "$18",
+   "name": "falling rock",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    8
+   ],
+   "note": "Egypt; made by PRG $00428",
+   "img": "kinds/18-35-Egypt.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 9,
+   "id": "$09",
+   "name": "bottle rocket",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    4,
+    10,
+    17
+   ],
+   "note": "Bart’s; Hollywood; made by PRG $12f8f",
+   "img": "kinds/09-06-Hollywood.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 9,
+   "id": "$09",
+   "name": "bone",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": 7,
+   "sections": [
+    5
+   ],
+   "note": "North Pole; made by PRG $09789",
+   "img": "kinds/09-2f-NorthPole.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 10,
+   "id": "$0a",
+   "name": "fakir’s fire",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    10
+   ],
+   "note": "Egypt; made by PRG $0f407",
+   "img": "kinds/0a-ff-Egypt.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": 11,
+   "id": "$0b",
+   "name": "drop",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    16
+   ],
+   "note": "Hollywood; made by PRG $11b03",
+   "img": "kinds/0b-00-Hollywood.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "kind": 11,
+   "id": "$0b",
+   "name": "spear",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    7
+   ],
+   "note": "Egypt; made by PRG $00ed8",
+   "img": "kinds/0b-3a-Egypt.png",
+   "w": 24,
+   "h": 8
+  },
+  {
+   "kind": 19,
+   "id": "$13",
+   "name": "ring",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    6
+   ],
+   "note": "North Pole; made by PRG $09b75",
+   "img": "kinds/13-36-NorthPole.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "kind": 24,
+   "id": "$18",
+   "name": "snowball",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    5
+   ],
+   "note": "North Pole; made by PRG $0911e",
+   "img": "kinds/18-44-NorthPole.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "kind": 28,
+   "id": "$1c",
+   "name": "cherry bomb",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "Bart’s; China; made by PRG $0d432",
+   "img": "kinds/1c-3e-China.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "kind": 11,
+   "id": "$0b",
+   "name": "Lisa",
+   "group": "family",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "China; made by PRG $0dff7",
+   "img": "kinds/0b-62-China.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 22,
+   "id": "$16",
+   "name": "Homer",
+   "group": "family",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    15,
+    17
+   ],
+   "note": "Hollywood; made by PRG $07446",
+   "img": "kinds/16-00-Hollywood.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 22,
+   "id": "$16",
+   "name": "Homer, hanging on",
+   "group": "family",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    9
+   ],
+   "note": "Egypt; made by PRG $02d0b",
+   "img": "kinds/16-4b-Egypt.png",
+   "w": 16,
+   "h": 56
+  },
+  {
+   "kind": 23,
+   "id": "$17",
+   "name": "Maggie",
+   "group": "family",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "China; made by PRG $0d3a8",
+   "img": "kinds/17-39-China.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 331,
+   "id": "item $4b",
+   "name": "Homer",
+   "group": "family",
+   "item": true,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    9
+   ],
+   "note": "family; Egypt",
+   "img": "items/00605-4b.png",
+   "w": 16,
+   "h": 56
+  },
+  {
+   "kind": 256,
+   "id": "item $00",
+   "name": "Krusty face",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 120,
+   "sections": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17
+   ],
+   "note": "points; China",
+   "img": "items/0c600-00.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "kind": 257,
+   "id": "item $01",
+   "name": "Krusty head",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 138,
+   "sections": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17
+   ],
+   "note": "collectible; China",
+   "img": "items/0c600-01.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 258,
+   "id": "item $02",
+   "name": "Krusty cup",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 26,
+   "sections": [
+    1,
+    3,
+    5,
+    8,
+    9,
+    11,
+    12,
+    13,
+    15,
+    17
+   ],
+   "note": "points; China",
+   "img": "items/0c6bf-02.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 259,
+   "id": "item $03",
+   "name": "Bartman",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    1,
+    7,
+    8,
+    12
+   ],
+   "note": "power; China",
+   "img": "items/0c600-03.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 259,
+   "id": "item $03",
+   "name": "Bartman",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    9
+   ],
+   "note": "power; Egypt",
+   "img": "items/00605-03.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 260,
+   "id": "item $04",
+   "name": "extra life",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 20,
+   "sections": [
+    1,
+    2,
+    5,
+    6,
+    7,
+    8,
+    9,
+    15,
+    17
+   ],
+   "note": "power; China",
+   "img": "items/0c600-04.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 261,
+   "id": "item $05",
+   "name": "Krusty bust",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    1,
+    8,
+    14,
+    17
+   ],
+   "note": "points; China",
+   "img": "items/0c600-05.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 262,
+   "id": "item $06",
+   "name": "rocket pack",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 36,
+   "sections": [
+    1,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17
+   ],
+   "note": "power; China",
+   "img": "items/08665-06.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 326,
+   "id": "item $46",
+   "name": "MAP sign",
+   "group": "sign",
+   "item": true,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    7
+   ],
+   "note": "sign; Egypt",
+   "img": "items/004c4-46.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 326,
+   "id": "item $46",
+   "name": "MAP sign",
+   "group": "sign",
+   "item": true,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    8,
+    9
+   ],
+   "note": "sign; Egypt",
+   "img": "items/00564-46.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 339,
+   "id": "item $53",
+   "name": "MAP sign",
+   "group": "sign",
+   "item": true,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    6
+   ],
+   "note": "sign; North Pole",
+   "img": "items/08665-53.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 352,
+   "id": "item $60",
+   "name": "EXIT sign",
+   "group": "sign",
+   "item": true,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    17
+   ],
+   "note": "sign; Hollywood",
+   "img": "items/10589-60.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 356,
+   "id": "item $64",
+   "name": "MAP sign",
+   "group": "sign",
+   "item": true,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "sign; China",
+   "img": "items/0c6bf-64.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 380,
+   "id": "item $7c",
+   "name": "MAP sign",
+   "group": "sign",
+   "item": true,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    11
+   ],
+   "note": "sign; Hollywood",
+   "img": "items/04a24-7c.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 380,
+   "id": "item $7c",
+   "name": "MAP sign",
+   "group": "sign",
+   "item": true,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    15
+   ],
+   "note": "sign; Hollywood",
+   "img": "items/04cd9-7c.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 10,
+   "id": "$0a",
+   "name": "moving plank",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    16
+   ],
+   "note": "Hollywood; made by PRG $115f4",
+   "img": "kinds/0a-2e-Hollywood.png",
+   "w": 40,
+   "h": 8
+  },
+  {
+   "kind": 20,
+   "id": "$14",
+   "name": "ice floe",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    6
+   ],
+   "note": "North Pole; made by PRG $09d1e",
+   "img": "kinds/14-45-NorthPole.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 20,
+   "id": "$14",
+   "name": "ramp",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    13
+   ],
+   "note": "Hollywood; made by PRG $069bf",
+   "img": "kinds/14-6c-Hollywood.png",
+   "w": 32,
+   "h": 24
+  },
+  {
+   "kind": 0,
+   "id": "$00",
+   "name": "spark",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    11
+   ],
+   "note": "Hollywood; made by PRG $071f4",
+   "img": "kinds/00-2e-Hollywood.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "kind": 4,
+   "id": "$04",
+   "name": "sparkle",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": 14,
+   "sections": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "note": "where a thing is hit or taken; China; made by PRG $2fccc",
+   "img": "kinds/04-07-China.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 4,
+   "id": "$04",
+   "name": "sparkle",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": 22,
+   "sections": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "where a thing is hit or taken; Egypt; made by PRG $2fccc",
+   "img": "kinds/04-07-Egypt.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 4,
+   "id": "$04",
+   "name": "sparkle",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": 44,
+   "sections": [
+    11,
+    12,
+    15,
+    17
+   ],
+   "note": "where a thing is hit or taken; Hollywood; made by PRG $2fccc",
+   "img": "kinds/04-07-Hollywood.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 1,
+   "id": "$01",
+   "name": "hanging lantern",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "China; made by PRG $0c328",
+   "img": "kinds/01-4a-China.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 8,
+   "id": "$08",
+   "name": "open door",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    16,
+    17
+   ],
+   "note": "Hollywood; made by PRG $11b79",
+   "img": "kinds/08-2a-Hollywood.png",
+   "w": 24,
+   "h": 40
+  },
+  {
+   "kind": 9,
+   "id": "$09",
+   "name": "gong",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    2
+   ],
+   "note": "China; made by PRG $0ca5c",
+   "img": "kinds/09-55-China.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 13,
+   "id": "$0d",
+   "name": "golden idol",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "China; made by PRG $0e040",
+   "img": "kinds/0d-53-China.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 16,
+   "id": "$10",
+   "name": "gold bar",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    16
+   ],
+   "note": "Hollywood; made by PRG $117ad",
+   "img": "kinds/10-3a-Hollywood.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 18,
+   "id": "$12",
+   "name": "green bottle",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    6
+   ],
+   "note": "North Pole; made by PRG $099c8",
+   "img": "kinds/12-3f-NorthPole.png",
+   "w": 8,
+   "h": 40
+  },
+  {
+   "kind": 22,
+   "id": "$16",
+   "name": "snow statue",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    5
+   ],
+   "note": "North Pole; made by PRG $097fd",
+   "img": "kinds/16-43-NorthPole.png",
+   "w": 16,
+   "h": 48
+  },
+  {
+   "kind": 26,
+   "id": "$1a",
+   "name": "junk and dragon",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "China; made by PRG $0ce47",
+   "img": "kinds/1a-32-China.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 312,
+   "id": "item $38",
+   "name": "statue",
+   "group": "other",
+   "item": true,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    16
+   ],
+   "note": "other; Hollywood",
+   "img": "items/10522-38.png",
+   "w": 32,
+   "h": 56
+  },
+  {
+   "kind": 319,
+   "id": "item $3f",
+   "name": "green bottle",
+   "group": "other",
+   "item": true,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    5,
+    6
+   ],
+   "note": "other; North Pole",
+   "img": "items/08665-3f.png",
+   "w": 8,
+   "h": 40
+  },
+  {
+   "kind": 335,
+   "id": "item $4f",
+   "name": "Krusty in a block of ice",
+   "group": "other",
+   "item": true,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    6
+   ],
+   "note": "other; North Pole",
+   "img": "items/08665-4f.png",
+   "w": 24,
+   "h": 24
+  }
+ ]
+}

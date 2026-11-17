@@ -34,7 +34,8 @@ m.hooks.exec = (p) => {
 let nmi = { x: 0, y: 0, map: -1 };
 let cam = { x: 0, y: 0, map: -1 };
 let scrolled = false;
-const now = () => ({ x: (m.ram[0x6d1] << 8) | m.ram[0x6d0], y: (m.ram[0x6cf] << 8) | m.ram[0x6ce], map: m.ram[0x6cd] });
+// Signed: the junk's camera goes to x -1 ($FFFF) at its left end.
+const now = () => ({ x: (((m.ram[0x6d1] << 8) | m.ram[0x6d0]) << 16) >> 16, y: (((m.ram[0x6cf] << 8) | m.ram[0x6ce]) << 16) >> 16, map: m.ram[0x6cd] });
 m.hooks.write = (a) => {
   if (a === 0x2005 && !scrolled && m.nes.line >= 241) {
     scrolled = true;

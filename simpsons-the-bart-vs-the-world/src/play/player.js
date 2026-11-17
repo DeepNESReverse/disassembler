@@ -9,7 +9,7 @@
 // never enters come last, without a run.
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
-import { mountRunPage } from '/src/maps-run/run-page.js';
+import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 
 const W = 256, H = 240;
 const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88;
@@ -18,6 +18,22 @@ const LEVELS = PUBLIC ? '' : '/levels/';
 /** The page's maps (src/maps.ts → maps.json): per level the map, its picture and size. */
 const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
 const levelOf = new Map(MAPS.map((l) => [l.map, l.n]));
+/**
+ * The things the maps lay out for Bart to take (src/items.ts → items.json): per entry its map, its
+ * place there, its picture (items/<pic>.png at dx, dy from the place) and the frame the run takes it
+ * — numbered in that order per map. The group gives the ring's colour.
+ */
+const ITEMS = await (await fetch(LEVELS + 'items.json')).json();
+const GROUPS = {
+  collectible: ['#ffcc33', 'Krusty heads: what Krusty’s card counts at a level’s end'],
+  points: ['#5fd3ff', 'points: Krusty faces, cups and busts'],
+  power: ['#ff5cc8', 'Bartman, extra lives, rocket packs'],
+  sign: ['#9be37a', 'signs'],
+  family: ['#9be37a', 'family'],
+  other: ['#9be37a', 'other'],
+};
+/** How many items the run had taken on the frame last drawn (the layer is redrawn when it changes). */
+let itemsTaken = -1;
 
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
@@ -152,6 +168,11 @@ const run = {
     run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
     return run.last;
   },
+  onFrame() {
+    const lvl = MAPS[(page?.cur ?? 1) - 1];
+    const taken = ITEMS.items.filter((i) => i.map === lvl?.map && i.taken !== null && i.taken <= window.takeFrame).length;
+    if (taken !== itemsTaken) (itemsTaken = taken), showItems();
+  },
   writesOf(f, each) {
     let p = offsets[f];
     p += 2 + 3 * (data[p] | (data[p + 1] << 8));
@@ -161,7 +182,8 @@ const run = {
   },
 };
 
-mountRunPage({
+let page = null;
+page = mountRunPage({
   title: 'The Simpsons: Bart vs. the World',
   levelWord: 'map',
   levels: MAPS.map((l) => ({ n: l.n, label: l.label })),
@@ -177,7 +199,35 @@ mountRunPage({
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes (the same as FCEUX&#39;s), played through @xromdev/apu. At ×1 only',
   musicTitle: 'The music: what the driver writes when it steps its songs (its entry $80B0)',
   effectsTitle: 'The sound effects: what the driver writes when it steps its effects (its entries $863A, $8666)',
+  css: '.isp{position:absolute;image-rendering:pixelated;pointer-events:none}.ring{position:absolute;border:3px solid var(--c);border-radius:50%;box-shadow:0 0 0 3px #0008,0 0 12px var(--c);pointer-events:auto;animation:ipulse 1.2s ease-in-out infinite}.ring b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:var(--c);color:#000;font:bold 12px system-ui;padding:0 5px;border-radius:3px}.isp.glow{filter:drop-shadow(0 0 2px var(--c)) drop-shadow(0 0 3px var(--c))}@keyframes ipulse{50%{opacity:.55}}',
+  layersBelow: '<div id="itemLayer"></div>',
+  onZoom: () => showItems(),
+  onPick: () => ((itemsTaken = -1), showItems()),
+  headerHtml: iconToggle({ id: 'itemBox', icon: '<svg viewBox="0 0 24 24" fill="#ffcc33"><circle cx="12" cy="12" r="7"/></svg>', label: 'items', colour: '#ffcc33', count: 'itemN', checked: true, title: 'What the map lays out for Bart to take, each as the game draws it where the cartridge places it: gold the Krusty heads Krusty&#39;s card counts, blue points, pink Bartman, lives and rocket packs, green the rest; numbered in the order ktwo&#39;s run takes them; taken ones leave the map while the run plays' }),
   onMouse: (x, y) => {
     document.getElementById('pos').textContent = `x ${x} y ${y}`;
   },
 });
+
+/** The level's items on its map: the game's own picture always, a ring with the take's number on the switch. */
+function showItems() {
+  const lay = document.getElementById('itemLayer');
+  const box = document.getElementById('itemBox');
+  if (!lay || !page) return;
+  const lvl = MAPS[page.cur - 1];
+  const z = page.z, f = window.takeFrame;
+  const list = ITEMS.items.filter((i) => i.map === lvl.map && !(i.taken !== null && f !== undefined && i.taken <= f));
+  document.getElementById('itemN').textContent = `(${list.length})`;
+  const mark = box.checked;
+  lay.innerHTML = list.map((i) => {
+    const lk = i.pic ? ITEMS.looks[i.pic] : { w: 8, h: 8, dx: 0, dy: 0 };
+    const [c, what] = GROUPS[i.group] ?? GROUPS.other;
+    const cx = i.x + lk.dx + lk.w / 2, cy = i.y + lk.dy + lk.h / 2;
+    const ring = Math.max(34, (Math.max(lk.w, lk.h) + 14) * z);
+    const pic = i.pic ? `<img class="isp${mark ? ' glow' : ''}" src="${LEVELS}items/${i.pic}.png" alt="" style="--c:${c};left:${(i.x + lk.dx) * z}px;top:${(i.y + lk.dy) * z}px;width:${lk.w * z}px">` : '';
+    const title = `${i.name} (${what}): x ${i.x}, y ${i.y}${i.taken !== null ? `, taken on frame ${i.taken}` : ''}`;
+    return pic + (mark || !i.pic ? `<div class="ring" style="--c:${c};left:${cx * z - ring / 2}px;top:${cy * z - ring / 2}px;width:${ring}px;height:${ring}px" title="${title}">${i.num ? `<b>${i.num}</b>` : ''}</div>` : '');
+  }).join('');
+}
+document.getElementById('itemBox').onchange = showItems;
+showItems();

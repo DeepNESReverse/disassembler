@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bart vs. the World — objects</title>
+<style>
+  :root { color-scheme: dark; --bg: #121318; --line: #2a2c36; --dim: #8a8d9a; --text: #e8e9ee; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.sub { color: var(--dim); margin: 0 0 16px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .filters button { background: none; color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 4px 12px; cursor: pointer; }
+  .filters button.on { background: #e8e9ee; color: #121318; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 500; color: var(--dim); border-bottom: 1px solid var(--line); padding: 6px 8px; }
+  td { border-bottom: 1px solid var(--line); padding: 8px; vertical-align: middle; }
+  td.pic { width: 140px; text-align: center; background: #4a4d5a; }
+  td.pic img { image-rendering: pixelated; max-width: 132px; }
+  td.id { font-family: ui-monospace, monospace; color: var(--dim); white-space: nowrap; }
+  .group { font-size: 12px; padding: 2px 8px; border-radius: 10px; border: 1px solid var(--line); }
+  .note { color: var(--dim); font-size: 13px; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Simpsons: Bart vs. the World — objects</h1>
+  <p class="sub" id="intro"></p>
+  <div class="filters" id="filters"></div>
+  <table>
+    <thead><tr><th></th><th>id</th><th>object</th><th>group</th><th class="num">count</th><th>maps</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<script type="module">
+  const { objects, words } = await (await fetch('/levels/kinds.json')).json();
+  document.getElementById('intro').textContent = words.intro;
+  const groups = ['all', ...new Set(objects.map((o) => o.group))];
+  let on = 'all';
+  const filters = document.getElementById('filters');
+  const rows = document.getElementById('rows');
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  function draw() {
+    filters.innerHTML = groups.map((g) => `<button class="${g === on ? 'on' : ''}" data-g="${g}">${g} (${g === 'all' ? objects.length : objects.filter((o) => o.group === g).length})</button>`).join('');
+    rows.innerHTML = objects
+      .filter((o) => on === 'all' || o.group === on)
+      .map((o) => {
+        const k = Math.max(1, Math.min(3, Math.floor(120 / Math.max(o.w, o.h))));
+        return `<tr><td class="pic"><img src="/levels/${o.img}" width="${o.w * k}" height="${o.h * k}" alt=""></td>
+          <td class="id">${esc(o.id)}</td>
+          <td>${esc(o.name)}${o.note ? `<div class="note">${esc(o.note)}</div>` : ''}</td>
+          <td><span class="group">${esc(o.group)}</span></td>
+          <td class="num">${o.count ?? '—'}</td>
+          <td>${o.sections.join(', ')}</td></tr>`;
+      })
+      .join('');
+  }
+  filters.addEventListener('click', (e) => {
+    const g = e.target.dataset?.g;
+    if (g) (on = g), draw();
+  });
+  draw();
+</script>
+</body>
+</html>
