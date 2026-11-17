@@ -21,7 +21,7 @@ function pairs(body: string): [number, number][] {
   return out;
 }
 
-export function* readCapture(path = 'fceux/movie_capture.play.txt'): Generator<CaptureFrame> {
+export function* readCapture(path = process.env.CAPTURE ?? 'fceux/movie_capture.play.txt'): Generator<CaptureFrame> {
   const ram = new Uint8Array(0x800);
   let cur: CaptureFrame | null = null;
   for (const line of readFileSync(path, 'utf8').split('\n')) {

@@ -46,6 +46,11 @@ export class Machine {
   readonly lineCtrl = new Uint8Array(240);
   /** The PPU's I/O bus (FCEUX's PPUGenLatch), for the reads the NES lacks. */
   ppuLatch = 0;
+  /** The instruction running now. */
+  pc = 0;
+  /** See `POLL_WIN` below: cycles, 0 off; and the frames it made the poll win on. */
+  pollWin = Number(process.env.POLL_WIN ?? 0);
+  readonly pollWins: number[] = [];
 
   /** `file`: the iNES file's bytes (Node: `romFile()` from rom.ts; the browser: fetched). */
   constructor(file: Uint8Array) {
@@ -83,8 +88,19 @@ export class Machine {
       let v = pin ?? read(a);
       if (a >= 0x2000 && a < 0x4000) {
         const r = a & 7;
-        if (r === 2) v = (v & 0xe0) | (this.ppuLatch & 0x1f);
-        else if (r !== 7) v = this.ppuLatch;
+        if (r === 2) {
+          v = (v & 0xe0) | (this.ppuLatch & 0x1f);
+          // `POLL_WIN=n`: the loaders' vblank poll (`$E868`) sees the flag when it goes up within n
+          // cycles after the read — the race NesHawk won and this NES (FCEUX's timing) loses (STATUS §2).
+          if (this.pollWin && this.pc === 0xe868 && !(v & 0x80)) {
+            const nes = this.nes as unknown as { vblankAt: number; cpu: { cycles: number } };
+            const early = nes.vblankAt - (nes.cpu.cycles + 3);
+            if (early > 0 && early <= this.pollWin) {
+              v |= 0x80;
+              this.pollWins.push(this.nes.frame);
+            }
+          }
+        } else if (r !== 7) v = this.ppuLatch;
         this.ppuLatch = v;
       }
       this.hooks.read?.(a, v);
@@ -111,6 +127,7 @@ export class Machine {
     const step = cpu.step.bind(cpu);
     cpu.step = () => {
       const pc = cpu.pc;
+      this.pc = pc;
       if (pc === this.seedAt && this.seed && !this.seeded) {
         this.seeded = true;
         this.seedCells.forEach((a, i) => (this.ram[a] = this.seed![i]));

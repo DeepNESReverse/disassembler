@@ -62,5 +62,15 @@ its Start checks, so the headless NES now has a pad 2 (`nes.buttons2`, `run.ts`,
 - The random numbers (`$02E9-$02EB`, stepped by `$E84A`) move only on events, never on idle frames
   (`capture-rare-cells.ts`): a frame lost or won in a loader does not change them by itself.
 
-Open: which way to make the run play to its end (a NesHawk-exact headless NES, or a movie edited loader
-by loader for FCEUX).
+- **Pinning the race the TAS's way gets this NES through the title and stage 1.** `POLL_WIN=7` (with
+  `VBLANK_STRADDLE=1`, `src/machine.ts`) lets the loader poll `$E868` see the flag when it goes up within
+  one turn of its loop after the read — the race NesHawk won. Then LJN's Start check starts on frame 194
+  and takes the press there, the title takes Start on 317 (`$938A`), A on 370 and 421 shoots
+  (`press-readers.ts`); "STAGE 1 COMPLETED" shows at ~16 000, stage 2 starts on 16 259
+  (`src/experiments/run-shots.ts`; `$00CC` 0→1→2 on 7 259, 15 451). Then, near the end of stage 2,
+  GAME OVER on ~30 400 (`rare-cells.ts`). The new PPU's run ended its stage 1 on 16 272 (13 frames
+  later) and its stage 2 on 32 875; the two do not agree frame by frame from the title on, so neither is
+  NesHawk's run.
+
+Open: which way to make the run play to its end (a NesHawk-exact headless NES, the race pinned loader
+by loader until the TAS reaches its ending, or a movie edited for FCEUX).

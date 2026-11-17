@@ -15,7 +15,7 @@ const cutAt = (pads: number[], p: number, d: number) =>
   d >= 0 ? [...pads.slice(0, p), ...new Array(d).fill(0), ...pads.slice(p)] : [...pads.slice(0, p), ...pads.slice(p - d)];
 const pads = base.reduce((ps, [p, d]) => cutAt(ps, p, d), fm2Pads(FM2_PUBLISHED));
 const pads2 = base.reduce((ps, [p, d]) => cutAt(ps, p, d), fm2Pads(FM2_PUBLISHED, 2));
-const offsetAt = (h: number) => base.reduce((o, [p, d]) => (h > p ? o + d : o), 0);
+const offsetAt = (h: number) => base.reduce((o, [p, d]) => (h > p ? o + d : o), 0) - Number(process.env.SHIFT ?? 0);
 
 const theirs = new Map<number, Uint8Array>();
 for (const c of readCapture(ref)) {
