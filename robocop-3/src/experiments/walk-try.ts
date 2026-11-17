@@ -11,7 +11,7 @@ import { Run } from '../run.ts';
 
 const [from, n] = process.argv.slice(2, 4).map(Number);
 const pad = process.argv[4] === 'left' ? 64 : 128;
-for (const name of ['none', 'walkFast', 'walkFaster']) {
+for (const name of (process.env.SETS ?? 'none,walkFast,walkFaster').split(',')) {
   const run = new Run();
   run.to(from);
   const set = SETS[name] ?? {};

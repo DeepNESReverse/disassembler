@@ -8,7 +8,7 @@ import { existsSync } from 'node:fs';
 import { readCapture } from '../capture.ts';
 
 const to = Number(process.argv[2] ?? 3600);
-for (const name of ['run', 'walkFast', 'walkFaster']) {
+for (const name of ['run', ...(process.argv[3] ?? 'walkFast,walkFaster').split(',')]) {
   const path = name === 'run' ? 'fceux/movie_capture.play.txt' : `fceux/hack/${name}/movie_capture.play.txt`;
   if (!existsSync(path)) continue;
   const steps = new Map<number, number>();

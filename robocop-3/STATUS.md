@@ -355,8 +355,12 @@ run ever has there, `src/experiments/compare-banks.ts`), and the title's two are
 - **The walk** (the user asked: he walks too slowly) is one step a frame, 1 px: `$D567` by the level
   `$03` — 4 (level 5) `JMP $D60D`, 3 (level 4) `JMP $D97C`, else `$D577`: `LDA $00 / AND #$02 / BEQ
   $D5A5`, Left `$D57D` or Right `$D5A5`, each its wall bit of `$9E`, its screen edge (`$15` 0 / $E6)
-  and, past screen x $74, the camera's 1 px (`$D5FD`) instead of his; then `RTS`. Level 3 flies
-  (`$D282`). A bigger step in the code would part the hero's screen x `$15` from his x, so the step is
+  and, past screen x $74, the camera's 1 px (`$D5FD`) instead of his; then `RTS`. Level 3's own
+  handler (`$D282` → `$D739`: the jetpack's thrust and fall, `$0375` from $FD up to 8) ends `JMP $D560`
+  (`$D979`), so on the ground and in the air he goes across by the same step, 1 px (src/experiments/
+  walk-try.ts 8400 100: 92 px in 100 frames). There is no speed to set: the designers' 1 px is three
+  `+1`s kept in step — x, screen x `$15`, camera — and the camera starts on `$15` = $74 exactly
+  (`BEQ`), in each level's own copy of the step. A bigger step in the code would part the hero's screen x `$15` from his x, so the step is
   taken 2 or 3 times a frame instead: the codes make `$D567` `JSR $07F3 / RTS` (AZVIYISZ UYVSAILA
   YAVSPSOG ATVSZIGA) and a routine held in the console's RAM does `$D567`'s dispatch (`$07E0`, 19
   bytes) twice or thrice (`$07F3`). `$0770-$07FF` is never read or written after the title
@@ -373,6 +377,20 @@ run ever has there, `src/experiments/compare-banks.ts`), and the title's two are
     `CAPTURE_RAM`; `src/experiments/walk-fceux.ts`): to frame 3 600 the steps on the ground with Right
     or Left held are 2 px (1 053 frames) or 3 px (630) for the run's 1 px; the run then parts, as it
     must.
+  - **By Game Genie codes alone** (the user asked; `src/hack-sets.ts` walk2short, walk2): the steps
+    rewritten in place, ×2, in the bytes they had — the run comes into each only at its first byte
+    (`src/experiments/entries.ts`). x + 2 and `$15` + 2 below $74 (`BCS`, not `BEQ`, so an odd `$15`
+    cannot step over it), and past it the camera by its own code entered one byte late: past its
+    `CLC` (`$D5FE`, `$D6B5`) its `ADC #$01` adds 2 with the carry set, past its `SEC` (`$D9CD`) its
+    `SBC #$01` takes 2 with the carry clear — its other caller (`JSR $D5FD`, `$D2C0`) keeps 1. Level 5's
+    left step is put together anew (`asm()`, 54 of its 58 bytes). Levels 1-3 (with the flight):
+    `$D5E7`-`$D5FC` and `$D589`-`$D59B`, 33 codes; with level 4 (`$D9B6`, `$D9EE`) and 5 (`$D69E`,
+    `$D61F`) 136. `walk-try.ts`: the same px as walkFast on every level (224, 168, -240, 144, -224);
+    `walk-check.ts`: 0 tiles apart Right from 1 700 and 4 060 and Left on level 5, the rest only where
+    the plain walk is apart too (level 3's camera stop at x 695-720, level 5's room at camera x
+    112-181). In FCEUX: 2 px ×935 to frame 3 600. Left at 1 px: each area's last stretch, where he
+    walks the screen to its edge (`$D5D1`, `$D688`, `$D9A2`; ~60 codes more); a real Game Genie takes
+    3 codes, so either way it is for FCEUX.
 - Not found yet: enemies dying of one shot — the shots' handler (`$DDA5`, slots 4-6) holds no hit
   test of its own, and the enemies' handlers are in the levels' banks.
 - **The hacks page** (`src/hacks.ts <dir>`): a clip of each from the run, the game above and the code

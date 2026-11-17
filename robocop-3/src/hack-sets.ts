@@ -5,8 +5,15 @@
  * (src/experiments/compare-banks.ts, addr-reads.ts); `$C000-$FFFF` is the fixed bank (14/15).
  */
 import type { Code } from './game-genie.ts';
+import { prg } from './level.ts';
 
 const P = (address: number, value: number, compare: number): Code => ({ address, value, compare });
+/** The fixed bank's code at `address` rewritten as `bytes`: a code for each byte that differs, its compare the cartridge's. */
+const rewrite = (address: number, bytes: number[]): Code[] =>
+  bytes.flatMap((v, i) => {
+    const was = prg[0x1c000 + address + i - 0xc000];
+    return v === was ? [] : [P(address + i, v, was)];
+  });
 export interface Set {
   codes?: Code[];
   ram?: [number, number][];
@@ -46,6 +53,102 @@ const hook = [P(0xd567, 0x20, 0xa5), P(0xd568, 0xf3, 0x03), P(0xd569, 0x07, 0xc9
 const held = (bytes: number[]): [number, number][] => [...STEP, ...bytes].map((v, i) => [WALK_STEP + i, v]);
 SETS.walkFast = { codes: hook, ram: held(twice) };
 SETS.walkFaster = { codes: hook, ram: held(thrice) };
+
+/**
+ * Walking ×2 by Game Genie codes alone: `$D577`'s two steps rewritten in place (the run comes into
+ * each only at its first byte, src/experiments/entries.ts), in the bytes they had.
+ * Right, `$D5E7`-`$D5FC` (was: x + 1; `$15` = $74? camera + 1 at `$D5FD` : `INC $15`): x + 2; `$15` < $74?
+ * `$15` + 2 : `BCS $D5FE` — past the camera's `CLC`, so its own `ADC #$01` adds 2 with the carry set,
+ * its other caller (`JSR $D5FD` at `$D2C0`) keeping 1.
+ */
+const RIGHT2 = [
+  0xa5, 0x77, 0x18, 0x69, 0x02, 0x85, 0x77, // LDA $77 / CLC / ADC #$02 / STA $77
+  0x90, 0x02, 0xe6, 0x84, //                   BCC +2 / INC $84
+  0xa5, 0x15, 0xc9, 0x74, 0xb0, 0x06, //       LDA $15 / CMP #$74 / BCS $D5FE
+  0x69, 0x02, 0x85, 0x15, 0x60, //             ADC #$02 / STA $15 / RTS
+];
+/** Left, `$D589`-`$D59B` (was: `$15` 0? stop; `DEC $15`; x - 1): `$15` - 2 below 0? stop; x - 2. */
+const LEFT2 = [
+  0xa5, 0x15, 0x38, 0xe9, 0x02, 0x90, 0x14, // LDA $15 / SEC / SBC #$02 / BCC $D5A4 (RTS)
+  0x85, 0x15, 0xa5, 0x77, 0xe9, 0x02, //       STA $15 / LDA $77 / SBC #$02
+  0x85, 0x77, 0xb0, 0x02, 0xc6, 0x84, //       STA $77 / BCS $D59C / DEC $84
+];
+/**
+ * A few instructions put together at `origin`: bytes, `'name:'` labels, and `[opcode, target, 'rel' |
+ * 'abs']` for a branch or a JMP to a label or an address; padded with NOPs to `end` (the next byte the
+ * rewrite keeps) — it must not run past it.
+ */
+type Item = number | string | [number, string | number, 'rel' | 'abs'];
+function asm(origin: number, end: number, items: Item[]): number[] {
+  const at = new Map<string, number>();
+  let pc = origin;
+  for (const it of items) {
+    if (typeof it === 'string') at.set(it.slice(0, -1), pc);
+    else pc += typeof it === 'number' ? 1 : it[2] === 'rel' ? 2 : 3;
+  }
+  if (pc > end) throw new Error(`$${origin.toString(16)}: ${pc - end} bytes too many`);
+  const out: number[] = [];
+  pc = origin;
+  for (const it of items) {
+    if (typeof it === 'string') continue;
+    if (typeof it === 'number') {
+      out.push(it);
+      pc++;
+      continue;
+    }
+    const [op, t, kind] = it;
+    const to = typeof t === 'number' ? t : at.get(t.replace(/:$/, ''));
+    if (to === undefined) throw new Error(`no label ${t}`);
+    if (kind === 'abs') out.push(op, to & 255, to >> 8), (pc += 3);
+    else {
+      const d = to - (pc + 2);
+      if (d < -128 || d > 127) throw new Error(`branch to $${to.toString(16)} out of reach`);
+      out.push(op, d & 255), (pc += 2);
+    }
+  }
+  while (out.length < end - origin) out.push(0xea);
+  return out;
+}
+/**
+ * Level 4 (`$D97C`, the city walked back to the left: the camera goes left). Left, `$D9B6`-`$D9CB`
+ * (was: x - 1; `$15` ≥ $75? `DEC $15` : camera - 1 at `$D9CC`): x - 2; `$15` ≥ $75? `$15` - 2 :
+ * `BCC $D9CD` — past the camera's `SEC`, so its `SBC #$01` takes 2 with the carry clear. Right,
+ * `$D9EE`-`$DA02` (he walks on the screen only: `$15` ≠ $E6? `INC $15`, x + 1): `$15` < $E5? `$15` + 2,
+ * x + 2. (Its end, `$D996`-`$D9B5`, where he walks to the screen's left edge, stays 1 px.)
+ */
+const L4_LEFT = asm(0xd9b6, 0xd9cc, [
+  0xa5, 0x77, 0x38, 0xe9, 0x02, 0x85, 0x77, [0xb0, 'hi:', 'rel'], 0xc6, 0x84, 'hi:',
+  0xa5, 0x15, 0xc9, 0x75, [0x90, 0xd9cd, 'rel'], 0xe9, 0x02, 0x85, 0x15, 0x60,
+]);
+const L4_RIGHT = asm(0xd9ee, 0xda03, [
+  0xa5, 0x15, 0xc9, 0xe5, [0xb0, 0xda0b, 'rel'], 0x69, 0x02, 0x85, 0x15,
+  0xa5, 0x77, 0x69, 0x02, 0x8d, 0x77, 0x00, [0x90, 'hi:', 'rel'], 0xe6, 0x84, 'hi:',
+]);
+/**
+ * Level 5 (`$D60D`, the last building: the camera both ways). Right, `$D69E`-`$D6B3`, is level 1's
+ * (its camera `$D6B4` the same, so the same bytes). Left, `$D61F`-`$D658` (was: `$15` 0? stop; on the
+ * first page left of x $74, or `$15` ≥ $74, `DEC $15`, else camera - 1; x - 1): the same choice, by 2.
+ */
+const L5_LEFT = asm(0xd61f, 0xd659, [
+  0xa5, 0x15, 0xc9, 0x02, [0x90, 0xd661, 'rel'], // LDA $15 / CMP #2 / BCC (RTS)
+  0xa6, 0x84, [0xd0, 'far:', 'rel'], 0xa6, 0x77, 0xe0, 0x74, [0x90, 'screen:', 'rel'],
+  'far:', 0xc9, 0x74, [0xb0, 'screen:', 'rel'],
+  0xa5, 0x12, 0x38, 0xe9, 0x02, 0x85, 0x12, 0xa5, 0x14, 0xe9, 0x00, 0x29, 0x01, 0x85, 0x14, [0x4c, 'x:', 'abs'],
+  'screen:', 0x38, 0xe9, 0x02, 0x85, 0x15,
+  'x:', 0xa5, 0x77, 0x38, 0xe9, 0x02, 0x85, 0x77, [0xb0, 0xd659, 'rel'], 0xc6, 0x84,
+]);
+SETS.walk2 = {
+  codes: [
+    ...rewrite(0xd5e7, RIGHT2),
+    ...rewrite(0xd589, LEFT2),
+    ...rewrite(0xd9b6, L4_LEFT),
+    ...rewrite(0xd9ee, L4_RIGHT),
+    ...rewrite(0xd69e, RIGHT2),
+    ...rewrite(0xd61f, L5_LEFT),
+  ],
+};
+/** The same, on levels 1-3 only (the street, the factory, the flight): 33 codes. */
+SETS.walk2short = { codes: [...rewrite(0xd5e7, RIGHT2), ...rewrite(0xd589, LEFT2)] };
 // A higher jump: its first speed up, `LDA #$FB / STA $0368` at `$D4F3` (`$91` += `$0368` a frame,
 // `$0368` one nearer `$035B` every `$038F` = 4 frames): 65 px; #$FA 90, #$F9 119, #$F8 152.
 for (const [name, v] of [
