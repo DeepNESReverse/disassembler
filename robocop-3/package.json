@@ -1,0 +1,9 @@
+{
+  "name": "robocop-3",
+  "private": true,
+  "type": "module",
+  "description": "RoboCop 3 (USA): every level drawn whole from the cartridge, with a TAS over it.",
+  "scripts": {
+    "setup": "npm --prefix libs/nes ci && ln -sfn libs/nes/node_modules node_modules"
+  }
+}

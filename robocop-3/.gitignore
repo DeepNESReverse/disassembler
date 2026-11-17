@@ -1,0 +1,5 @@
+*.nes
+runs/
+node_modules
+fceux/*.play.txt
+fceux/timing/*.play.txt
