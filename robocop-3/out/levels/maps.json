@@ -1,0 +1,144 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "maps": [
+    "l1a0"
+   ],
+   "label": "Level 1 — the streets at night",
+   "src": "l1a0.png",
+   "w": 2560,
+   "h": 168,
+   "run": true,
+   "pieces": [
+    {
+     "map": "l1a0",
+     "x": 0,
+     "y": 0,
+     "w": 2560,
+     "h": 168
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "maps": [
+    "l1a1"
+   ],
+   "label": "Level 1 — behind the door: the park (not on the run’s way)",
+   "src": "l1a1.png",
+   "w": 512,
+   "h": 168,
+   "run": false,
+   "pieces": [
+    {
+     "map": "l1a1",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 168
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "maps": [
+    "l2a0"
+   ],
+   "label": "Level 2 — the factory",
+   "src": "l2a0.png",
+   "w": 3840,
+   "h": 168,
+   "run": true,
+   "pieces": [
+    {
+     "map": "l2a0",
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 168
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "maps": [
+    "l2a1"
+   ],
+   "label": "Level 2 — behind the door: the refinery (not on the run’s way)",
+   "src": "l2a1.png",
+   "w": 512,
+   "h": 168,
+   "run": false,
+   "pieces": [
+    {
+     "map": "l2a1",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 168
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "maps": [
+    "l3a0"
+   ],
+   "label": "Level 3 — the city by day, to the right",
+   "src": "l3a0.png",
+   "w": 4096,
+   "h": 168,
+   "run": true,
+   "pieces": [
+    {
+     "map": "l3a0",
+     "x": 0,
+     "y": 0,
+     "w": 4096,
+     "h": 168
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "maps": [
+    "l4a0"
+   ],
+   "label": "Level 4 — the same city, back to the left",
+   "src": "l4a0.png",
+   "w": 4096,
+   "h": 168,
+   "run": true,
+   "pieces": [
+    {
+     "map": "l4a0",
+     "x": 0,
+     "y": 0,
+     "w": 4096,
+     "h": 168
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "maps": [
+    "l5a0"
+   ],
+   "label": "Level 5 — the computer room",
+   "src": "l5a0.png",
+   "w": 512,
+   "h": 168,
+   "run": true,
+   "pieces": [
+    {
+     "map": "l5a0",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 168
+    }
+   ]
+  }
+ ]
+}

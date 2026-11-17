@@ -162,3 +162,27 @@ the RAM's camera is the frame's end); the side areas from `area-poke.ts`'s way i
   12-15, the palette's first colours from page 7 and again from page 14 (the desert).
 - `render.ts` draws each screen with its page's look, a page the run never showed with the nearest
   shown one's → `out/levels/<map>.png` (l1a0, l1a1, l2a0, l2a1, l3a0, l4a0, l5a0).
+
+## 7. The run on the maps (`src/take-pack.ts`, `src/maps.ts`, `src/play/`, port 4334)
+
+- **The page's levels** (`maps.ts`): levels 1-5 in order, with the side areas of levels 1 and 2
+  after their level, without a run. Levels 3 and 4 show the same map, each with its part of the run.
+- **The field** is the map's 21 rows, frame lines 59-226: the status bar above (lines 0-52) has its
+  own scroll, and the PPU switches to the field's x on line 53 (`machine.ts` lineX per line at frames
+  1 500 and 9 000). Its top-left lies on the map at (camera, 0). The page lays it there frame by
+  frame; it fits without a seam (checked in the browser on levels 1, 4 and 5).
+- **Shown** frames: the scroll is the map's camera and more than half the tiles agree — 17 213 of
+  18 589 (levels 1-5: 2 805, 4 224, 3 840, 4 512, 1 832).
+- **The hero's path** (`tas.json`): `$84:$77` + 16 and `$91` + 25 — his sprites span x + 0…32 from
+  his screen x `$15` and y + 1…48 from `$91` (`src/experiments/hero-box.ts`); `$91` is set from the
+  header's `$8048` (`$F2EA`).
+- **The sound** (`src/experiments/sound-requests.ts`, `src/experiments/apu-callers.ts`). The driver
+  is bank 6 (PRG $18000): `$8006` starts a stream on channel X (0-3: pulse 1, pulse 2, triangle,
+  noise), `$8050` steps channel X and writes its registers, called by `$F905-$F916` once per
+  channel a frame. A request `$47` names up to four (channel, stream) pairs at `$F7CD + 8 × $47`,
+  started by `$F790` (→ `$F7C0`). The run's requests: `$1D` (four channels, the title, frame 9),
+  `$1E` (four channels, the screen between levels: 3 615, 8 033, 12 056), `$22-$26` (pulse 2
+  alone: each level's song at its load, `$26` also on 5 320 and 7 865), `$00` (all four channels
+  stopped, at each load) — the music; the 22 others (one or two of pulse 1, triangle, noise:
+  shots, hits, the keypad) — effects. A write's owner is its channel's last request: 72 118 music
+  writes, 70 402 effects', 1 985 both's (`$4015` at a start).
