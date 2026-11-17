@@ -34,6 +34,7 @@ import { encodePng } from '../libs/nes/src/png.ts';
 import { NES_RGB } from '../libs/nes/src/palette.ts';
 import { Run } from './run.ts';
 import { loadState, saveState } from './machine.ts';
+import { placeOf } from './maps.ts';
 
 type Item = { n: number; x: number; y: number; look: number; attr: number; map: number; mx: number; my: number; taken: number | null; seen: boolean; shown: number; key: string };
 type List = { id: number; frame: number; record: number; count: number; arrays: number[]; items: Item[] };
@@ -241,9 +242,9 @@ const items = lists.flatMap((l) => l.items.map((it) => {
   const [name, group] = lookName(it.key, it.look);
   return { list: l.id, n: it.n, map: it.map, x: it.mx, y: it.my, wx: it.x, wy: it.y, look: it.look, key: it.key, pic: pictureOf(it.key, it.look, l.id), name, group, taken: it.taken, shown: it.shown, num: 0 };
 }));
-// Numbered in the order the run takes them, per map.
-for (const map of new Set(items.map((i) => i.map))) {
-  const taken = items.filter((i) => i.map === map && i.taken !== null).sort((p, q) => p.taken! - q.taken!);
+// Numbered in the order the run takes them, per page level (two glued maps count on).
+for (const n of new Set(items.map((i) => placeOf(i.map)?.n))) {
+  const taken = items.filter((i) => placeOf(i.map)?.n === n && i.taken !== null).sort((p, q) => p.taken! - q.taken!);
   taken.forEach((t, k) => (t.num = k + 1));
 }
 writeFileSync('out/levels/items.json', JSON.stringify({ lists: lists.map((l) => ({ id: l.id, frame: l.frame, record: l.record, count: l.count, arrays: l.arrays })), looks, items }) + '\n');

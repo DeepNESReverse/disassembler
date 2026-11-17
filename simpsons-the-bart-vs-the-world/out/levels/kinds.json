@@ -40,10 +40,7 @@
     11,
     12,
     13,
-    14,
-    15,
-    16,
-    17
+    14
    ],
    "note": "the player — his own cells, not a slot",
    "img": "kinds/bart.png",
@@ -59,7 +56,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    10
+    9
    ],
    "note": "Egypt’s boss; Egypt; made by PRG $0f92d",
    "img": "kinds/07-2a-Egypt.png",
@@ -75,7 +72,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    6
+    5
    ],
    "note": "the North Pole’s boss; North Pole; made by PRG $13320",
    "img": "kinds/0b-2e-NorthPole.png",
@@ -91,10 +88,9 @@
    "worth": null,
    "count": 51,
    "sections": [
+    10,
     11,
-    12,
-    14,
-    15
+    12
    ],
    "note": "Hollywood; made by PRG $06f94",
    "img": "kinds/07-2b-Hollywood.png",
@@ -110,8 +106,7 @@
    "worth": null,
    "count": 3,
    "sections": [
-    2,
-    3
+    2
    ],
    "note": "China; made by PRG $0df73",
    "img": "kinds/08-54-China.png",
@@ -127,7 +122,7 @@
    "worth": null,
    "count": 3,
    "sections": [
-    7
+    6
    ],
    "note": "Egypt; made by PRG $025d1",
    "img": "kinds/09-3c-Egypt.png",
@@ -143,7 +138,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    7
+    6
    ],
    "note": "Egypt; made by PRG $026a2",
    "img": "kinds/0a-39-Egypt.png",
@@ -159,7 +154,7 @@
    "worth": null,
    "count": 6,
    "sections": [
-    7
+    6
    ],
    "note": "Egypt; made by PRG $026ce",
    "img": "kinds/0d-53-Egypt.png",
@@ -175,10 +170,8 @@
    "worth": null,
    "count": 38,
    "sections": [
-    11,
-    12,
-    13,
-    14
+    10,
+    11
    ],
    "note": "Hollywood; made by PRG $07323",
    "img": "kinds/0e-00-Hollywood.png",
@@ -194,8 +187,7 @@
    "worth": null,
    "count": 6,
    "sections": [
-    2,
-    3
+    2
    ],
    "note": "China; made by PRG $0e07f",
    "img": "kinds/0e-5e-China.png",
@@ -211,7 +203,7 @@
    "worth": null,
    "count": 9,
    "sections": [
-    7
+    6
    ],
    "note": "Egypt; made by PRG $029a4",
    "img": "kinds/0f-10-Egypt.png",
@@ -227,7 +219,7 @@
    "worth": null,
    "count": 25,
    "sections": [
-    6
+    5
    ],
    "note": "North Pole; made by PRG $0a06d",
    "img": "kinds/0f-28-NorthPole.png",
@@ -243,7 +235,7 @@
    "worth": null,
    "count": 13,
    "sections": [
-    16
+    13
    ],
    "note": "Hollywood; made by PRG $11804",
    "img": "kinds/0f-3b-Hollywood.png",
@@ -259,7 +251,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    16
+    13
    ],
    "note": "Hollywood; made by PRG $1189b",
    "img": "kinds/11-3b-Hollywood.png",
@@ -291,7 +283,7 @@
    "worth": null,
    "count": 6,
    "sections": [
-    13
+    11
    ],
    "note": "Hollywood; made by PRG $07403",
    "img": "kinds/11-68-Hollywood.png",
@@ -307,8 +299,8 @@
    "worth": null,
    "count": 73,
    "sections": [
-    14,
-    15
+    11,
+    12
    ],
    "note": "Hollywood; made by PRG $0695d",
    "img": "kinds/13-02-Hollywood.png",
@@ -340,8 +332,8 @@
    "worth": null,
    "count": 2,
    "sections": [
-    7,
-    8
+    6,
+    7
    ],
    "note": "Egypt; made by PRG $012d3",
    "img": "kinds/13-4f-Egypt.png",
@@ -357,7 +349,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    17
+    14
    ],
    "note": "Hollywood; made by PRG $11922",
    "img": "kinds/14-00-Hollywood.png",
@@ -389,7 +381,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    8
+    7
    ],
    "note": "Egypt; made by PRG $02ca7",
    "img": "kinds/15-4c-Egypt.png",
@@ -405,7 +397,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    8
+    7
    ],
    "note": "Egypt; made by PRG $02e85",
    "img": "kinds/19-36-Egypt.png",
@@ -421,7 +413,7 @@
    "worth": null,
    "count": 2,
    "sections": [
-    6
+    5
    ],
    "note": "North Pole; made by PRG $0a02b",
    "img": "kinds/1a-4b-NorthPole.png",
@@ -437,8 +429,8 @@
    "worth": null,
    "count": 19,
    "sections": [
-    11,
-    15
+    10,
+    12
    ],
    "note": "Hollywood; made by PRG $3f3e6",
    "img": "kinds/00-00-Hollywood.png",
@@ -454,7 +446,7 @@
    "worth": null,
    "count": 9,
    "sections": [
-    7
+    6
    ],
    "note": "Egypt; made by PRG $020e6",
    "img": "kinds/01-00-Egypt.png",
@@ -470,7 +462,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    7
+    6
    ],
    "note": "Egypt; made by PRG $02be5",
    "img": "kinds/01-2a-Egypt.png",
@@ -486,7 +478,7 @@
    "worth": null,
    "count": 2,
    "sections": [
-    17
+    14
    ],
    "note": "Hollywood; made by PRG $11c72",
    "img": "kinds/07-00-Hollywood.png",
@@ -502,7 +494,7 @@
    "worth": null,
    "count": 2,
    "sections": [
-    6
+    5
    ],
    "note": "North Pole; made by PRG $12cc1",
    "img": "kinds/07-ff-NorthPole.png",
@@ -518,7 +510,7 @@
    "worth": null,
    "count": 6,
    "sections": [
-    13
+    11
    ],
    "note": "Hollywood; made by PRG $07062",
    "img": "kinds/08-00-Hollywood.png",
@@ -534,8 +526,8 @@
    "worth": null,
    "count": 28,
    "sections": [
-    5,
-    6
+    4,
+    5
    ],
    "note": "North Pole; made by PRG $09643",
    "img": "kinds/08-2a-NorthPole.png",
@@ -551,8 +543,8 @@
    "worth": null,
    "count": 4,
    "sections": [
-    7,
-    10
+    6,
+    9
    ],
    "note": "Egypt; made by PRG $00e50",
    "img": "kinds/08-35-Egypt.png",
@@ -568,7 +560,7 @@
    "worth": null,
    "count": 3,
    "sections": [
-    16
+    13
    ],
    "note": "Hollywood; made by PRG $1166b",
    "img": "kinds/0c-00-Hollywood.png",
@@ -584,7 +576,7 @@
    "worth": null,
    "count": 2,
    "sections": [
-    16
+    13
    ],
    "note": "Hollywood; made by PRG $11a74",
    "img": "kinds/0d-00-Hollywood.png",
@@ -600,7 +592,7 @@
    "worth": null,
    "count": 18,
    "sections": [
-    8
+    7
    ],
    "note": "Egypt; made by PRG $02b72",
    "img": "kinds/10-4a-Egypt.png",
@@ -616,8 +608,7 @@
    "worth": null,
    "count": 8,
    "sections": [
-    13,
-    14
+    11
    ],
    "note": "Hollywood; made by PRG $0667e",
    "img": "kinds/12-1f-Hollywood.png",
@@ -633,7 +624,7 @@
    "worth": null,
    "count": 3,
    "sections": [
-    17
+    14
    ],
    "note": "Hollywood; made by PRG $11759",
    "img": "kinds/17-42-Hollywood.png",
@@ -649,7 +640,7 @@
    "worth": null,
    "count": 4,
    "sections": [
-    8
+    7
    ],
    "note": "Egypt; made by PRG $00428",
    "img": "kinds/18-35-Egypt.png",
@@ -665,9 +656,9 @@
    "worth": null,
    "count": 4,
    "sections": [
-    4,
-    10,
-    17
+    3,
+    9,
+    14
    ],
    "note": "Bart’s; Hollywood; made by PRG $12f8f",
    "img": "kinds/09-06-Hollywood.png",
@@ -683,7 +674,7 @@
    "worth": null,
    "count": 7,
    "sections": [
-    5
+    4
    ],
    "note": "North Pole; made by PRG $09789",
    "img": "kinds/09-2f-NorthPole.png",
@@ -699,7 +690,7 @@
    "worth": null,
    "count": 5,
    "sections": [
-    10
+    9
    ],
    "note": "Egypt; made by PRG $0f407",
    "img": "kinds/0a-ff-Egypt.png",
@@ -715,7 +706,7 @@
    "worth": null,
    "count": 5,
    "sections": [
-    16
+    13
    ],
    "note": "Hollywood; made by PRG $11b03",
    "img": "kinds/0b-00-Hollywood.png",
@@ -731,7 +722,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    7
+    6
    ],
    "note": "Egypt; made by PRG $00ed8",
    "img": "kinds/0b-3a-Egypt.png",
@@ -747,7 +738,7 @@
    "worth": null,
    "count": 2,
    "sections": [
-    6
+    5
    ],
    "note": "North Pole; made by PRG $09b75",
    "img": "kinds/13-36-NorthPole.png",
@@ -763,7 +754,7 @@
    "worth": null,
    "count": 5,
    "sections": [
-    5
+    4
    ],
    "note": "North Pole; made by PRG $0911e",
    "img": "kinds/18-44-NorthPole.png",
@@ -811,8 +802,8 @@
    "worth": null,
    "count": 2,
    "sections": [
-    15,
-    17
+    12,
+    14
    ],
    "note": "Hollywood; made by PRG $07446",
    "img": "kinds/16-00-Hollywood.png",
@@ -828,7 +819,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    9
+    8
    ],
    "note": "Egypt; made by PRG $02d0b",
    "img": "kinds/16-4b-Egypt.png",
@@ -860,7 +851,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    9
+    8
    ],
    "note": "family; Egypt",
    "img": "items/00605-4b.png",
@@ -878,17 +869,14 @@
    "sections": [
     1,
     2,
-    3,
-    5,
+    4,
+    6,
     7,
     8,
-    9,
+    10,
     11,
     12,
-    13,
-    14,
-    15,
-    17
+    14
    ],
    "note": "points; China",
    "img": "items/0c600-00.png",
@@ -906,18 +894,15 @@
    "sections": [
     1,
     2,
-    3,
+    4,
     5,
     6,
     7,
     8,
-    9,
+    10,
     11,
     12,
-    13,
-    14,
-    15,
-    17
+    14
    ],
    "note": "collectible; China",
    "img": "items/0c600-01.png",
@@ -934,15 +919,14 @@
    "count": 26,
    "sections": [
     1,
-    3,
-    5,
+    2,
+    4,
+    7,
     8,
-    9,
+    10,
     11,
     12,
-    13,
-    15,
-    17
+    14
    ],
    "note": "points; China",
    "img": "items/0c6bf-02.png",
@@ -959,9 +943,9 @@
    "count": 9,
    "sections": [
     1,
+    6,
     7,
-    8,
-    12
+    10
    ],
    "note": "power; China",
    "img": "items/0c600-03.png",
@@ -977,7 +961,7 @@
    "worth": null,
    "count": 3,
    "sections": [
-    9
+    8
    ],
    "note": "power; Egypt",
    "img": "items/00605-03.png",
@@ -995,13 +979,13 @@
    "sections": [
     1,
     2,
+    4,
     5,
     6,
     7,
     8,
-    9,
-    15,
-    17
+    12,
+    14
    ],
    "note": "power; China",
    "img": "items/0c600-04.png",
@@ -1018,9 +1002,9 @@
    "count": 9,
    "sections": [
     1,
-    8,
-    14,
-    17
+    7,
+    11,
+    14
    ],
    "note": "points; China",
    "img": "items/0c600-05.png",
@@ -1037,17 +1021,15 @@
    "count": 36,
    "sections": [
     1,
+    4,
     5,
     6,
     7,
     8,
-    9,
+    10,
     11,
     12,
-    13,
-    14,
-    15,
-    17
+    14
    ],
    "note": "power; China",
    "img": "items/08665-06.png",
@@ -1063,7 +1045,7 @@
    "worth": null,
    "count": 2,
    "sections": [
-    7
+    6
    ],
    "note": "sign; Egypt",
    "img": "items/004c4-46.png",
@@ -1079,8 +1061,8 @@
    "worth": null,
    "count": 2,
    "sections": [
-    8,
-    9
+    7,
+    8
    ],
    "note": "sign; Egypt",
    "img": "items/00564-46.png",
@@ -1096,7 +1078,7 @@
    "worth": null,
    "count": 2,
    "sections": [
-    6
+    5
    ],
    "note": "sign; North Pole",
    "img": "items/08665-53.png",
@@ -1112,7 +1094,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    17
+    14
    ],
    "note": "sign; Hollywood",
    "img": "items/10589-60.png",
@@ -1128,7 +1110,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    3
+    2
    ],
    "note": "sign; China",
    "img": "items/0c6bf-64.png",
@@ -1144,7 +1126,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    11
+    10
    ],
    "note": "sign; Hollywood",
    "img": "items/04a24-7c.png",
@@ -1160,7 +1142,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    15
+    12
    ],
    "note": "sign; Hollywood",
    "img": "items/04cd9-7c.png",
@@ -1176,7 +1158,7 @@
    "worth": null,
    "count": 2,
    "sections": [
-    16
+    13
    ],
    "note": "Hollywood; made by PRG $115f4",
    "img": "kinds/0a-2e-Hollywood.png",
@@ -1192,7 +1174,7 @@
    "worth": null,
    "count": 9,
    "sections": [
-    6
+    5
    ],
    "note": "North Pole; made by PRG $09d1e",
    "img": "kinds/14-45-NorthPole.png",
@@ -1208,7 +1190,7 @@
    "worth": null,
    "count": 2,
    "sections": [
-    13
+    11
    ],
    "note": "Hollywood; made by PRG $069bf",
    "img": "kinds/14-6c-Hollywood.png",
@@ -1224,7 +1206,7 @@
    "worth": null,
    "count": 5,
    "sections": [
-    11
+    10
    ],
    "note": "Hollywood; made by PRG $071f4",
    "img": "kinds/00-2e-Hollywood.png",
@@ -1241,9 +1223,9 @@
    "count": 14,
    "sections": [
     1,
+    3,
     4,
-    5,
-    6
+    5
    ],
    "note": "where a thing is hit or taken; China; made by PRG $2fccc",
    "img": "kinds/04-07-China.png",
@@ -1259,10 +1241,10 @@
    "worth": null,
    "count": 22,
    "sections": [
+    6,
     7,
     8,
-    9,
-    10
+    9
    ],
    "note": "where a thing is hit or taken; Egypt; made by PRG $2fccc",
    "img": "kinds/04-07-Egypt.png",
@@ -1278,10 +1260,9 @@
    "worth": null,
    "count": 44,
    "sections": [
-    11,
+    10,
     12,
-    15,
-    17
+    14
    ],
    "note": "where a thing is hit or taken; Hollywood; made by PRG $2fccc",
    "img": "kinds/04-07-Hollywood.png",
@@ -1313,8 +1294,8 @@
    "worth": null,
    "count": 2,
    "sections": [
-    16,
-    17
+    13,
+    14
    ],
    "note": "Hollywood; made by PRG $11b79",
    "img": "kinds/08-2a-Hollywood.png",
@@ -1346,7 +1327,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    3
+    2
    ],
    "note": "China; made by PRG $0e040",
    "img": "kinds/0d-53-China.png",
@@ -1362,7 +1343,7 @@
    "worth": null,
    "count": 3,
    "sections": [
-    16
+    13
    ],
    "note": "Hollywood; made by PRG $117ad",
    "img": "kinds/10-3a-Hollywood.png",
@@ -1378,7 +1359,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    6
+    5
    ],
    "note": "North Pole; made by PRG $099c8",
    "img": "kinds/12-3f-NorthPole.png",
@@ -1394,7 +1375,7 @@
    "worth": null,
    "count": 2,
    "sections": [
-    5
+    4
    ],
    "note": "North Pole; made by PRG $097fd",
    "img": "kinds/16-43-NorthPole.png",
@@ -1426,7 +1407,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    16
+    13
    ],
    "note": "other; Hollywood",
    "img": "items/10522-38.png",
@@ -1442,8 +1423,8 @@
    "worth": null,
    "count": 2,
    "sections": [
-    5,
-    6
+    4,
+    5
    ],
    "note": "other; North Pole",
    "img": "items/08665-3f.png",
@@ -1459,7 +1440,7 @@
    "worth": null,
    "count": 1,
    "sections": [
-    6
+    5
    ],
    "note": "other; North Pole",
    "img": "items/08665-4f.png",

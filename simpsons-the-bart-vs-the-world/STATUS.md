@@ -171,8 +171,9 @@ fails). Every frame of the run, all 240 lines (one scroll; the lives and counter
   effects, `$801D` silences (`src/experiments/sound-owners.ts`: 225 999 writes under the music's
   entries, 57 000 under the effects', 187 under neither).
 - `src/take-pack.ts` packs, per frame, the PPU's state, the map, the camera and the sound writes with
-  their owner: 34 738 of 36 286 frames lie on a map. `src/maps.ts` orders the page's levels as the
-  run enters the maps, then the five it never enters. `src/play/server.ts` (port 4331, launch.json
+  their owner: 34 835 of 36 286 frames lie on a map (the camera read signed: the junk's goes to x −1).
+  `src/maps.ts` orders the page's levels as the run enters the maps, then the five it never enters
+  (three levels are two maps glued: §10). `src/play/server.ts` (port 4331, launch.json
   `maps-simpsons-the-bart-vs-the-world`) serves the shared page (`libs/maps-run`).
 
 ## 8. The items (`src/items.ts` → `out/levels/items.json`, `out/levels/items/`)
@@ -223,3 +224,24 @@ enemies, 14 hazards, 8 shots (Bart's cherry bombs and bottle rockets among them)
 never shows well inside the camera are left out. The names are by the pictures, seen in place. Needs
 `runs/census.json` (`src/experiments/object-census.ts`) first. `src/play/server.ts` serves the table
 at `/objects`.
+
+## 10. Three levels are two maps of one world, glued (`src/maps.ts`)
+
+- The sprite drawer's camera `$56-$59` less the map's camera `$06D0/$06CE` is where a map lies in
+  its world (`src/experiments/world-offsets.ts`, §8): (0, 0) for every map but $F (4608, 480), 4
+  (0, 1440) and 6 (3072, 480). Bart's `$057B-$057E` and the items' places are in the world's
+  coordinates: at the run's step from map $E to map $F Bart goes on from x 4609 to 4613, y 701 with no
+  jump (out/levels/tas.json, level 2), and every item of maps $F, 4, 6 lies at its map place plus that
+  offset (items.json: `wx - x`, `wy - y` one value per map).
+- So the page glues them as the game lays them: the Great Wall is maps $E + $F (12 800 × 1680), the
+  ship and its rigging maps 3 + 4 (3584 × 2640, the ship under the rigging), the lake and the cave
+  maps 5 + 6 (5120 × 1920, the cave under the lake's right part). 19 page levels.
+- **The overlaps agree** (`src/experiments/glue-overlap.ts`): $E and $F share 6 screens, 3 and 4
+  share 28, 5 and 6 none. A shared screen is the same picture to the pixel, or one of the two maps is
+  blank there (1 colour), or differs where the run never shows that map: at (4864, 480) and
+  (4864, 720) the run shows only $F, at (4608, 960) neither ($E has 5 colours, $F 3). The picture
+  takes each shared screen from the map the run showed it in, else from the one with more colours.
+- The take's camera on the page is the map's camera plus the map's offset; the path is Bart's place
+  as it is (the world's); items are numbered in the run's order per glued level (the ship's take
+  numbers go on through the rigging, the cave's after the lake's 1-5). Checked on the page: the
+  game's frame sits on the Wall's seam at frame 2560, on the cave at 30 000, on the mast at 25 300.

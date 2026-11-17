@@ -2,201 +2,407 @@
  "levels": [
   {
    "n": 1,
-   "map": 13,
+   "maps": [
+    13
+   ],
    "label": "China — the junk",
    "src": "0d.png",
    "w": 1536,
    "h": 1440,
-   "run": true
+   "run": true,
+   "pieces": [
+    {
+     "map": 13,
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 1440
+    }
+   ]
   },
   {
    "n": 2,
-   "map": 14,
+   "maps": [
+    14,
+    15
+   ],
    "label": "China — the Great Wall",
-   "src": "0e.png",
-   "w": 5120,
-   "h": 1200,
-   "run": true
+   "src": "0e-0f.png",
+   "w": 12800,
+   "h": 1680,
+   "run": true,
+   "pieces": [
+    {
+     "map": 14,
+     "x": 0,
+     "y": 0,
+     "w": 5120,
+     "h": 1200
+    },
+    {
+     "map": 15,
+     "x": 4608,
+     "y": 480,
+     "w": 8192,
+     "h": 1200
+    }
+   ]
   },
   {
    "n": 3,
-   "map": 15,
-   "label": "China — the Great Wall, further",
-   "src": "0f.png",
-   "w": 8192,
-   "h": 1200,
-   "run": true
-  },
-  {
-   "n": 4,
-   "map": 21,
+   "maps": [
+    21
+   ],
    "label": "China — the Wall’s end",
    "src": "15.png",
    "w": 512,
    "h": 480,
-   "run": true
+   "run": true,
+   "pieces": [
+    {
+     "map": 21,
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 480
+    }
+   ]
   },
   {
-   "n": 5,
-   "map": 12,
+   "n": 4,
+   "maps": [
+    12
+   ],
    "label": "North Pole — the ice caves",
    "src": "0c.png",
    "w": 3072,
    "h": 1920,
-   "run": true
+   "run": true,
+   "pieces": [
+    {
+     "map": 12,
+     "x": 0,
+     "y": 0,
+     "w": 3072,
+     "h": 1920
+    }
+   ]
   },
   {
-   "n": 6,
-   "map": 11,
+   "n": 5,
+   "maps": [
+    11
+   ],
    "label": "North Pole — the shaft and the igloos",
    "src": "0b.png",
    "w": 7680,
    "h": 480,
-   "run": true
+   "run": true,
+   "pieces": [
+    {
+     "map": 11,
+     "x": 0,
+     "y": 0,
+     "w": 7680,
+     "h": 480
+    }
+   ]
   },
   {
-   "n": 7,
-   "map": 0,
+   "n": 6,
+   "maps": [
+    0
+   ],
    "label": "Egypt — the pyramid",
    "src": "00.png",
    "w": 4608,
    "h": 960,
-   "run": true
+   "run": true,
+   "pieces": [
+    {
+     "map": 0,
+     "x": 0,
+     "y": 0,
+     "w": 4608,
+     "h": 960
+    }
+   ]
   },
   {
-   "n": 8,
-   "map": 1,
+   "n": 7,
+   "maps": [
+    1
+   ],
    "label": "Egypt — the desert",
    "src": "01.png",
    "w": 3072,
    "h": 2880,
-   "run": true
+   "run": true,
+   "pieces": [
+    {
+     "map": 1,
+     "x": 0,
+     "y": 0,
+     "w": 3072,
+     "h": 2880
+    }
+   ]
   },
   {
-   "n": 9,
-   "map": 2,
+   "n": 8,
+   "maps": [
+    2
+   ],
    "label": "Egypt — the Sphinx",
    "src": "02.png",
    "w": 2560,
    "h": 1440,
-   "run": true
+   "run": true,
+   "pieces": [
+    {
+     "map": 2,
+     "x": 0,
+     "y": 0,
+     "w": 2560,
+     "h": 1440
+    }
+   ]
   },
   {
-   "n": 10,
-   "map": 18,
+   "n": 9,
+   "maps": [
+    18
+   ],
    "label": "Egypt — the fakir",
    "src": "12.png",
    "w": 512,
    "h": 480,
-   "run": true
+   "run": true,
+   "pieces": [
+    {
+     "map": 18,
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 480
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "maps": [
+    3,
+    4
+   ],
+   "label": "Hollywood — the ship and its rigging",
+   "src": "03-04.png",
+   "w": 3584,
+   "h": 2640,
+   "run": true,
+   "pieces": [
+    {
+     "map": 3,
+     "x": 0,
+     "y": 0,
+     "w": 3584,
+     "h": 1920
+    },
+    {
+     "map": 4,
+     "x": 0,
+     "y": 1440,
+     "w": 3584,
+     "h": 1200
+    }
+   ]
   },
   {
    "n": 11,
-   "map": 4,
-   "label": "Hollywood — the ship",
-   "src": "04.png",
-   "w": 3584,
-   "h": 1200,
-   "run": true
+   "maps": [
+    5,
+    6
+   ],
+   "label": "Hollywood — the lake at night and the cave",
+   "src": "05-06.png",
+   "w": 5120,
+   "h": 1920,
+   "run": true,
+   "pieces": [
+    {
+     "map": 5,
+     "x": 0,
+     "y": 0,
+     "w": 5120,
+     "h": 480
+    },
+    {
+     "map": 6,
+     "x": 3072,
+     "y": 480,
+     "w": 2048,
+     "h": 1440
+    }
+   ]
   },
   {
    "n": 12,
-   "map": 3,
-   "label": "Hollywood — the rigging",
-   "src": "03.png",
-   "w": 3584,
-   "h": 1920,
-   "run": true
-  },
-  {
-   "n": 13,
-   "map": 5,
-   "label": "Hollywood — the lake at night",
-   "src": "05.png",
-   "w": 5120,
-   "h": 480,
-   "run": true
-  },
-  {
-   "n": 14,
-   "map": 6,
-   "label": "Hollywood — the cave",
-   "src": "06.png",
-   "w": 2048,
-   "h": 1440,
-   "run": true
-  },
-  {
-   "n": 15,
-   "map": 7,
+   "maps": [
+    7
+   ],
    "label": "Hollywood — the wall of tombstones",
    "src": "07.png",
    "w": 2048,
    "h": 1200,
-   "run": true
+   "run": true,
+   "pieces": [
+    {
+     "map": 7,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 1200
+    }
+   ]
   },
   {
-   "n": 16,
-   "map": 8,
+   "n": 13,
+   "maps": [
+    8
+   ],
    "label": "Hollywood — the room from above",
    "src": "08.png",
    "w": 2560,
    "h": 240,
-   "run": true
+   "run": true,
+   "pieces": [
+    {
+     "map": 8,
+     "x": 0,
+     "y": 0,
+     "w": 2560,
+     "h": 240
+    }
+   ]
   },
   {
-   "n": 17,
-   "map": 9,
+   "n": 14,
+   "maps": [
+    9
+   ],
    "label": "Hollywood — the studio",
    "src": "09.png",
    "w": 3584,
    "h": 1200,
-   "run": true
+   "run": true,
+   "pieces": [
+    {
+     "map": 9,
+     "x": 0,
+     "y": 0,
+     "w": 3584,
+     "h": 1200
+    }
+   ]
   },
   {
-   "n": 18,
-   "map": 16,
+   "n": 15,
+   "maps": [
+    16
+   ],
    "label": "Not on the run’s way — map $10",
    "src": "10.png",
    "w": 6656,
    "h": 720,
-   "run": false
+   "run": false,
+   "pieces": [
+    {
+     "map": 16,
+     "x": 0,
+     "y": 0,
+     "w": 6656,
+     "h": 720
+    }
+   ]
   },
   {
-   "n": 19,
-   "map": 17,
+   "n": 16,
+   "maps": [
+    17
+   ],
    "label": "Not on the run’s way — map $11",
    "src": "11.png",
    "w": 1536,
    "h": 2160,
-   "run": false
+   "run": false,
+   "pieces": [
+    {
+     "map": 17,
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 2160
+    }
+   ]
   },
   {
-   "n": 20,
-   "map": 19,
+   "n": 17,
+   "maps": [
+    19
+   ],
    "label": "Not on the run’s way — map $13",
    "src": "13.png",
    "w": 512,
    "h": 480,
-   "run": false
+   "run": false,
+   "pieces": [
+    {
+     "map": 19,
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 480
+    }
+   ]
   },
   {
-   "n": 21,
-   "map": 20,
+   "n": 18,
+   "maps": [
+    20
+   ],
    "label": "Not on the run’s way — map $14",
    "src": "14.png",
    "w": 512,
    "h": 480,
-   "run": false
+   "run": false,
+   "pieces": [
+    {
+     "map": 20,
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 480
+    }
+   ]
   },
   {
-   "n": 22,
-   "map": 22,
+   "n": 19,
+   "maps": [
+    22
+   ],
    "label": "Not on the run’s way — map $16",
    "src": "16.png",
    "w": 512,
    "h": 480,
-   "run": false
+   "run": false,
+   "pieces": [
+    {
+     "map": 22,
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 480
+    }
+   ]
   }
  ]
 }

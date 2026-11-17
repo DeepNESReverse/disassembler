@@ -20,7 +20,7 @@ import { encodePng } from '../libs/nes/src/png.ts';
 import { NES_RGB } from '../libs/nes/src/palette.ts';
 import { Run } from './run.ts';
 import { loadState, saveState } from './machine.ts';
-import { LEVELS } from './maps.ts';
+import { LEVELS, placeOf } from './maps.ts';
 
 type Spawn = { frame: number; slot: number; kind: number; site: number; args: number[]; map: number; x: number; y: number; end: number };
 const census: Spawn[] = JSON.parse(readFileSync('runs/census.json', 'utf8'));
@@ -32,7 +32,7 @@ const WORLD: Record<number, string> = {
   0x00: 'Egypt', 0x01: 'Egypt', 0x02: 'Egypt', 0x12: 'Egypt',
   0x04: 'Hollywood', 0x03: 'Hollywood', 0x05: 'Hollywood', 0x06: 'Hollywood', 0x07: 'Hollywood', 0x08: 'Hollywood', 0x09: 'Hollywood',
 };
-const levelOf = (map: number) => LEVELS.findIndex((l) => l.map === map) + 1;
+const levelOf = (map: number) => placeOf(map)?.n ?? 0;
 const keyOf = (s: Spawn) => `${hx(s.kind)}-${hx(s.args[4])}-${(WORLD[s.map] ?? 'x').replace(' ', '')}`;
 
 // Pass 1: a frame for each key (and Bart) where the thing is well inside the camera, nothing near.

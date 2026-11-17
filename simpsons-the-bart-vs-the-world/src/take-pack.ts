@@ -10,7 +10,8 @@
  *   6 PPUCTRL  7 PPUMASK (line 100)  8-9 the field's plane x (0-511), 10-11 plane y (0-479) at its
  *   top, from line 120's scroll   12 the number of CHR bank runs, 16-87 the runs: 9 bytes each, the
  *   first line and the 1 KB CHR bank in each slot $0000-$1FFF   88-91 x, y (int16) on the page's
- *   map: the same as 2-5 (each map is a level of its own)   96-351 the sprite memory
+ *   level: 2-5 plus where the map lies on it (src/maps.ts: placeOf, the glued maps)   96-351 the
+ *   sprite memory
  *   352-383 the palette   384-4479 the four nametables (mirroring applied)
  * and the frame's sound-chip writes with their owner by the driver entry that made them (STATUS §7):
  * $40 the music's (`$80B0` its step, `$8050` its start), $80 an effect's (`$863A`, `$8666`), 0 else.
@@ -22,7 +23,8 @@
  * Out: out/levels/take.bin.gz — "BWTK", u32 frames, u16 state size, then per frame: u16 count,
  * count × (u16 index, u8 value) changed since the frame before; u16 writes, writes × (u8 register
  * - $4000 | owner, u8 value). And out/levels/tas.json, Bart's path per page level: segments of
- * [x, y, frame] on the map (`$057B/$057C`, `$057D/$057E`), cut where it jumps.
+ * [x, y, frame] on the level (`$057B/$057C`, `$057D/$057E`: the world's coordinates, the level's), cut
+ * where it jumps.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
@@ -150,15 +152,17 @@ for (let f = 0; f <= total; f++) {
     shown = (all > 0 && n * 2 < all) || boss ? 1 : 0;
   }
   states[b + 1] = shown;
-  put16(b, 2, frameCam.x), put16(b, 4, frameCam.y), put16(b, MAP, frameCam.x), put16(b, MAP + 2, frameCam.y);
+  const at = map !== 255 ? placeOf(map) : null;
+  put16(b, 2, frameCam.x), put16(b, 4, frameCam.y), put16(b, MAP, frameCam.x + (at?.dx ?? 0)), put16(b, MAP + 2, frameCam.y + (at?.dy ?? 0));
   if (!shown) {
     lastPt = null;
   } else {
     shownFrames++;
     shownCount.set(map, (shownCount.get(map) ?? 0) + 1);
     const r = m.ram;
+    // Bart's place is in his world's coordinates (STATUS §8), which are the glued level's as they are.
+    const { n } = placeOf(map)!;
     const pt: [number, number, number] = [(r[0x57c] << 8) | r[0x57b], ((r[0x57e] << 8) | r[0x57d]) - 16, f];
-    const n = placeOf(map)!.n;
     if (!trails.has(n)) trails.set(n, []);
     const segs = trails.get(n)!;
     if (!lastPt || n !== lastN || f - lastPt[2] > 2 || Math.abs(pt[0] - lastPt[0]) > 24 || Math.abs(pt[1] - lastPt[1]) > 24) segs.push([]);

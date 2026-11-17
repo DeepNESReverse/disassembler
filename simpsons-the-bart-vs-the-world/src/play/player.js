@@ -5,8 +5,9 @@
 // line, the sprite memory, the palette and the four nametables, and the sound chip's writes with
 // their owner (STATUS §7). The field (all 240 lines) is drawn as the PPU draws it and laid on the map.
 //
-// The page's levels are the maps of src/maps.ts in the game's order, one map each; the maps the run
-// never enters come last, without a run.
+// The page's levels are the maps of src/maps.ts in the game's order: one map each, or two glued where
+// the game lays them in one world (the take's camera and path are already on the level); the maps the
+// run never enters come last, without a run.
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
@@ -15,13 +16,14 @@ const W = 256, H = 240;
 const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88;
 const PUBLIC = !!window.CART_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
-/** The page's maps (src/maps.ts → maps.json): per level the map, its picture and size. */
+/** The page's levels (src/maps.ts → maps.json): per level its maps and where each lies, its picture and size. */
 const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
-const levelOf = new Map(MAPS.map((l) => [l.map, l.n]));
+const levelOf = new Map(MAPS.flatMap((l) => l.pieces.map((p) => [p.map, l.n])));
+const placeOf = new Map(MAPS.flatMap((l) => l.pieces.map((p) => [p.map, p])));
 /**
  * The things the maps lay out for Bart to take (src/items.ts → items.json): per entry its map, its
- * place there, its picture (items/<pic>.png at dx, dy from the place) and the frame the run takes it
- * — numbered in that order per map. The group gives the ring's colour.
+ * place there (laid on the level at the map's place), its picture (items/<pic>.png at dx, dy from the
+ * place) and the frame the run takes it — numbered in that order per map. The group gives the ring's colour.
  */
 const ITEMS = await (await fetch(LEVELS + 'items.json')).json();
 const GROUPS = {
@@ -170,7 +172,7 @@ const run = {
   },
   onFrame() {
     const lvl = MAPS[(page?.cur ?? 1) - 1];
-    const taken = ITEMS.items.filter((i) => i.map === lvl?.map && i.taken !== null && i.taken <= window.takeFrame).length;
+    const taken = ITEMS.items.filter((i) => levelOf.get(i.map) === lvl?.n && i.taken !== null && i.taken <= window.takeFrame).length;
     if (taken !== itemsTaken) (itemsTaken = taken), showItems();
   },
   writesOf(f, each) {
@@ -216,7 +218,9 @@ function showItems() {
   if (!lay || !page) return;
   const lvl = MAPS[page.cur - 1];
   const z = page.z, f = window.takeFrame;
-  const list = ITEMS.items.filter((i) => i.map === lvl.map && !(i.taken !== null && f !== undefined && i.taken <= f));
+  const list = ITEMS.items
+    .filter((i) => levelOf.get(i.map) === lvl.n && !(i.taken !== null && f !== undefined && i.taken <= f))
+    .map((i) => ({ ...i, x: i.x + placeOf.get(i.map).x, y: i.y + placeOf.get(i.map).y }));
   document.getElementById('itemN').textContent = `(${list.length})`;
   const mark = box.checked;
   lay.innerHTML = list.map((i) => {
