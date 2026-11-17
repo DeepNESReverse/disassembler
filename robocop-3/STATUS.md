@@ -78,3 +78,87 @@ as FCEUX had it after movie frame f. What it took:
     one place it decides the run (FCEUX lags nowhere else in levels 3-5 but at the level changes,
     12 048-12 230 and 16 743-16 757, where this NES lags alike). Without it (`PIN_POLLS=0`) the run
     parts at 8 214; with it and the libs' hit (`SPRITE0=libs`) 7 frames differ, all coming back.
+
+## 4. Where a map lies in the cartridge (`src/level.ts`)
+
+- **Level n's data is the 16 KB PRG bank n - 1 at $8000** (`$03` = n - 1): the bank there in each
+  level (a pass over the run, the level cell and `bankAt($8000)` per frame).
+- **The level loader** (`$C359`, run once per level: frames 796, 3 795, 8 202, 12 225, 16 752) reads
+  a header of three-byte tables at the bank's start, `LDA $80xx,Y` with Y = the area cell `$1B`
+  (`src/dis.ts 1c359:c359:90`; every `LDA $80xx,Y` of the fixed bank listed by a byte search):
+  `$8006/$8009` → `$DA/$DB` (the column builder's screen), `$800C/$800F` → `$0C/$0D`, `$8012` → `$15`
+  (the player's screen x), `$8015` → `$16` (the builder's column), `$802A-$8030` → `$2C-$2E`,
+  `$8039` → `$31` (never read again), `$803C` → `$32`, `$8054/$8057` → `$12/$14` (the camera's
+  nametable x), `$8060/$8063` → `$29/$2A`; `$F2EF/$F2F4` read `$805A/$805D` → `$77/$84` (the player's
+  x), `$F67E/$F685` read `$8000/$8003` → `$0E/$0F` (the screen fill's first screen).
+- **The column builder** (`$C811`): 21 tiles down a column, `($DA),Y` with Y = the column `$16`
+  and $20 added per row, to `$0602`; then from `$DA + $2A0` every 8th byte, 6 attribute bytes, to
+  `$0617`. A new screen is `$DA + $2D0` (`$C801`, with `$0639` + 1; going left `$C888`, - 1). The
+  NMI writes the column at nametable row 8 down (`$C596`: `$2100 + x/8`, the +32 increment) and
+  the attribute bytes at rows 2-7 (`$C5E6`) (`src/vram-origins.ts 1000 1100`, `src/who-writes.ts
+  1000 1003 602 616`).
+- So **a screen is $2D0 bytes**: 21 rows of 32 tile numbers, then 6 rows of 8 attribute bytes;
+  the screens of an area lie one after another. The map is 21 tiles (168 px) high: nametable rows
+  8-28. The game draws it 5 lines up (its `$2005` y is 5, `$C515`): row 8 on line 59.
+- **The area's x** is the player's `$84:$77` less his screen x `$15`: the camera. The scroll moves
+  the camera while the player is at screen x `$74`; it stops when `$84` reaches the last page `$32`
+  (`$D5C7`, `$D998`, `$DA98`) and, going left, at x 0 (`$D623`). `$12/$14` is only the nametable x.
+- **The start screen goes to nametable 0** (`$F67C`), and the camera starts at nametable x
+  `$14:$12`, so the start screen is page (start camera - that x) >> 8: page 0 in levels 1 and 2
+  (`$8000` = the camera's own screen), page 1 in level 3 (the player starts at x $100, the header's
+  camera 0), page 14 in level 4 (camera $F00, nametable x $100: the screen left of the camera's).
+- **The entries** (`$1B`): `$D470` → `$D48B` adds 1 to `$1B` when the player holds the pad (`$00`
+  bit 3) at a door (`$0664` set) for `$41` = 30 frames, and loads the level again (`$C0D6`; level 4
+  `$C238`, which sets `$1B` = 1). The run never does: `$1B` is 0 on every frame, `$D48B` never runs.
+  `src/experiments/area-poke.ts` sets `$1B` at the run's level loads and plays on:
+  - level 1: 1 is a park at night (CHR $7000), 2 the street again at camera $278 — the door's place;
+  - level 2: 1 is a refinery (CHR $F000), 2 the factory again at camera $778;
+  - level 4: 1 is the level again at camera $300;
+  - levels 3 and 5 have entry 0 only (the header's other pointers are 0).
+
+  Entries 2 and level 4's 1 have the same page-0 screen as entry 0 (level 1 PRG $0600, level 2
+  $4A00, level 4 $C700): they start inside the level's own map. The maps are therefore seven:
+
+  | map | PRG bank | screens | base (PRG) | start camera | last page |
+  |---|---|---|---|---|---|
+  | level 1 | 0 | 10 | $0600 | 0 | 9 |
+  | level 1, side area | 0 | 2 | $2220 | 0 | 1 |
+  | level 2 | 1 | 15 | $4A00 | 0 | 14 |
+  | level 2, side area | 1 | 2 | $7430 | 0 | 1 |
+  | level 3 | 2 | 16 | $8800 | $100 | 15 |
+  | level 4 | 3 | 16 | $C700 | $F00 | 0 |
+  | level 5 | 4 | 2 | $10600 | 0 | 1 |
+
+- **Levels 3 and 4 are one map**: the 11 520 bytes of bank 2 from $8800 and of bank 3 from $C700
+  are the same. Level 3 crosses it left to right from page 1, level 4 right to left from page 15.
+
+## 5. The maps against the game, every frame of the run (`src/check.ts`)
+
+On every frame from 800, every tile of the map in view on lines drawn with the frame's x scroll —
+its nametable cell found through the line's scroll (`machine.ts` `lineX/lineY`) — is compared with
+the decoded one, tile number and palette, at two points near its corners. The camera is the RAM's
+`$84:$77 - $15` as the NMI writes the scroll; its nametable x (§4) must be the scroll line 120 was
+drawn with.
+
+- Levels 1-4: **0 of 10 078 975 tiles differ** (`check.ts 1`, 2 805 + 4 394 + 3 999 + 4 671
+  frames).
+- The frames where the camera is not the scroll's (170, 159, 159) are the screen between two
+  levels (3 611-3 792, 8 029-8 199, 12 052-12 222), where `$03` already names the next level.
+- Level 5: 20 819 of 1 225 980 tiles differ, all on the computer room's keypad (tiles (45-51,
+  9-15)), written by `$C633-$C6C3`: the digits the player keys in. The rest is the map's.
+
+## 6. How the maps look (`src/looks.ts` → `out/levels/looks.json`, `src/render.ts`)
+
+Per map and camera page, the background's CHR (pattern table `PPUCTRL` bit 4, through the MMC1)
+and palette as line 120 is drawn, on the frames whose scroll is the map's camera (8 px of slack:
+the RAM's camera is the frame's end); the side areas from `area-poke.ts`'s way in, 240 frames each.
+
+- The palette comes from the header (`$806F…`, `$F5F2` from `$0665`; `PAL=1 src/vram-origins.ts
+  790 830`).
+- Level 1: CHR $1000 on every page. Level 1's side area $7000, level 2's $F000, level 5 $E000.
+- Level 2's background CHR turns $4000, $5000, $6000 frame after frame on every page (`$2C-$2E` =
+  4, 5, 6): an animation. The map is drawn with `$2C`'s frame.
+- Levels 3 and 4 change CHR and palette by page: $10000 on pages 0-6, $11000 on 7-11, $12000 on
+  12-15, the palette's first colours from page 7 and again from page 14 (the desert).
+- `render.ts` draws each screen with its page's look, a page the run never showed with the nearest
+  shown one's → `out/levels/<map>.png` (l1a0, l1a1, l2a0, l2a1, l3a0, l4a0, l5a0).
