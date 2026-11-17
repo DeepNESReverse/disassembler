@@ -4,3 +4,5 @@ node_modules
 fceux/*.play.txt
 fceux/*.old
 fceux/*.log
+out/levels/take.bin.gz
+out/levels/tas.json

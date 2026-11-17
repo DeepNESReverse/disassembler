@@ -78,3 +78,99 @@ At the movie's end the camera crane of the last stage is on screen; 900 frames a
 Krusty's count of the level's collectibles (`runs/end-*.png`). The publication's "Extended Ending
 Input" (a separate download, not fetched) plays the ending itself. The names of the areas above are
 only what the pictures show; which header each loads is for the maps (next).
+
+## 4. Where a map lies in the cartridge (`src/level.ts`)
+
+Found by following the nametable writes of the junk (movie frames 100-1000, `src/vram-origins.ts`) to
+the NMI's column writer (`$CB65`: 30 tiles from `$CA-$E7` down a column; `$CC17`: 8 attribute bytes
+from `$06DF`), then to the column builders `$C900` (left tiles) / `$C960` (right tiles) and the
+attribute builder `$CA97`, and to the loader `$C021` that sets their pointers (`src/who-writes.ts 130
+145 b0 c1`). 23 maps, `$0692`/`$06CD` = 0-$16; per map, tables in the fixed bank:
+
+- `$C133,X & $1F` × 4: the background's four 1 KB CHR banks (`$C009` = `$D3F0` → `$042E-$0431`);
+- `$C14A,X`: the 16 KB PRG bank at $8000-$BFFF holding the data (`$CC4F` → `$C006` = `$D40D`: R6 = 2n,
+  R7 = 2n + 1);
+- `$C161,X` → `$06F6`, bit 7 "wide": a screen's column numbers are two bytes (`$C8B3`: a high byte
+  ≠ 0 adds 256 columns, `$0F00` = 256 × 15 to the pointer) — maps 1, 4 and $F;
+- `$C178,X` / `$C18F,X`: the data block's CPU address.
+
+The block: n - 1, then five tables of n bytes — top-left, top-right, bottom-left, bottom-right tiles
+of each 16 × 16 metatile (`$B0`, `$B2`, `$B4`, `$B6`) and its attribute (`$B8`, the palette in bits
+6-7: `$CA97` takes `(v >> 4) & $0C` and `v & $C0` for the two quadrants) — 16 bytes of palette (`$BA`,
+copied to `$0400`), a word to the columns, a word not read (`$0F10` in every map but $A), the screens
+(16 column numbers each, `$CE5A`/`$CF5A` = × 16), the columns (15 metatiles each, `$CC5A`/`$CD5A` =
+× 15) and last the width and height in screens (`$06D4`, `$06D5`) and the screen map. A screen is
+256 × 240: the camera's y is `$0508` screens and `$0507` lines (`$C900`: the first tile row is
+`$0507 >> 3`), the same as `$06CF:$06CE` in pixels.
+
+`src/render.ts` draws all 23 (`out/levels/<map>.png`). Map $A is noise: its unread word is `$A50D`
+(§6).
+
+## 5. The maps against the game, every frame of the run (`src/check.ts`)
+
+The camera: `$06D1:$06D0` (x) and `$06CF:$06CE` (y), as the NMI has them when it sets the scroll
+(`src/experiments/camera-cells.ts 400 1000 x`: `$06D0` minus line 120's scroll is 0 mod 256 with the
+scroll a frame later). With **no offset** the map fits the frame to the pixel (`PROBE=…`: 0 tiles
+apart on 13 of 15 probes across the run; a tile's two corner points must both agree, so 1 px off
+fails). Every frame of the run, all 240 lines (one scroll; the lives and counters are sprites):
+
+| Map | Frames | Tiles looked at | Apart | Of them inside the field |
+| :---: | ---: | ---: | ---: | --- |
+| `0D` junk | 973 | 796 506 | 10 963 | 27 palettes |
+| `0E` Great Wall | 1 406 | 1 295 836 | 11 609 | 102 palettes |
+| `0F` Great Wall | 2 358 | 2 109 870 | 38 404 | 0 |
+| `15` Wall's end | 346 | 258 240 | 0 | — |
+| `0C` ice caves | 3 826 | 3 475 465 | 100 | 0 |
+| `0B` shaft, igloos | 5 056 | 3 912 795 | 3 314 | 3 234 tiles by `$D26E` |
+| `00` pyramid | 4 068 | 3 630 604 | 53 909 | 17 890 tiles by `$D26E`, 29 palettes |
+| `01` desert | 2 808 | 2 473 833 | 17 599 | 218 palettes |
+| `02` Sphinx | 1 405 | 1 233 132 | 3 198 | 0 |
+| `12` fakir | 562 | 454 080 | 0 | — |
+| `04` ship | 2 132 | 1 926 409 | 6 828 | 0 |
+| `03` rigging | 2 820 | 2 554 773 | 8 642 | 33 palettes |
+| `05` lake | 1 612 | 1 491 685 | 15 276 | 0 |
+| `06` cave | 907 | 824 311 | 6 299 | 33 palettes |
+| `07` tombstones | 3 422 | 3 089 471 | 2 406 | 0 |
+| `08` room | 1 020 | 953 730 | 0 | — |
+| `09` studio | 1 262 | 1 032 255 | 64 614 | 51 683 tiles by RAM code `$026C/$02A1/$02C0` |
+
+- **At the edge** (the outer 8 px and the bottom 16 lines): the row or column the game has not
+  written yet as it scrolls, mostly attributes (`$CB57` the queue, `$CC3D` the attribute column).
+- **`$D26E`** is the NMI's general VRAM queue (`$D23A`: entries in the page `$0200`, ring `$26/$27`;
+  so the page `$0200` is not the sprite page here). The game puts tiles there over the map: in the
+  pyramid tile row 70 (x 310-319) shows tile 0 where the map has bricks; at the igloos `$AC` over
+  (652-657, 16-17). Not followed yet — game events, not the map.
+- **The studio's last boss** (frames 35 964 to the end): the crane is drawn in the background by
+  code in RAM, with its own CHR banks `$58-$5B` — not the map.
+- **"Exact only shifted"** by 1-3 px in x on 248 frames (maps 0, 1, 2, $B): the picture sits 1-3 px
+  right of the RAM's camera — a shake (not followed).
+
+## 6. The run's palettes, the maps it never enters
+
+- **A map's palette is not one** (`src/looks.ts` → `out/levels/looks.json`): the 16 bytes in its block
+  are where it starts. Map $B (the shaft, green) fades out at frame 9 968 and loads the igloos' blue
+  from PRG `$0B4A8` (`$0237`, frame 9 985), the map cell staying $B; water and skies cycle colours
+  (`$A10C`). Each screen is drawn with the palette the run showed it with most, on frames with the
+  map's own CHR banks (the end-of-level card, banks 0/`$1D-$1F`, and the last boss are left out); a
+  screen never shown takes the nearest shown screen's.
+- **The entries** (`src/experiments/enter-map.ts`): `$F1F2` copies 11 bytes of an entry — 6 to
+  `$54-$59`, then the map and the camera's y and x to `$06CD-$06D1`. The table at PRG `$2ED89` holds
+  37 entries (maps 0-$D, $12, $13, $15, $16; `$2EF2B` is a gap of `$FF`); others come from tables at
+  `$049B7`, `$098B5`, `$07E46`, `$12113`, `$02FD1` (`src/who-writes.ts 100 36286 6cd`). Moving the
+  junk's entry pointer (frame 138) to another entry: map $13 (a cave with webs and two crates) and
+  $16 (a jungle) are drawn by the game as decoded; map $A is noise in the game too.
+- Maps $10, $11 and $14 the run never enters, and no entry of the first table names them: drawn
+  from the cartridge with their own palette, not checked against the game yet.
+
+## 7. The run on the maps (`src/take-pack.ts`, `src/play/`)
+
+- **Bart**: x `$057C:$057B`, y `$057E:$057D` (`src/experiments/player-cells.ts`: on screen against
+  the camera on every frame; the camera is also copied to `$56/$57`, `$58/$59`).
+- **The sound driver** is PRG bank `$28000` at $8000, entered by its jump table: `$80B0` steps the
+  music (skipping the channels effects hold, `$047B`), `$8050` starts a song, `$863A`/`$8666` the
+  effects, `$801D` silences (`src/experiments/sound-owners.ts`: 225 999 writes under the music's
+  entries, 57 000 under the effects', 187 under neither).
+- `src/take-pack.ts` packs, per frame, the PPU's state, the map, the camera and the sound writes with
+  their owner: 34 738 of 36 286 frames lie on a map. `src/maps.ts` orders the page's levels as the
+  run enters the maps, then the five it never enters. `src/play/server.ts` (port 4331, launch.json
+  `maps-simpsons-the-bart-vs-the-world`) serves the shared page (`libs/maps-run`).

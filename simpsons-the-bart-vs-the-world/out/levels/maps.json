@@ -1,0 +1,202 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "map": 13,
+   "label": "China — the junk",
+   "src": "0d.png",
+   "w": 1536,
+   "h": 1440,
+   "run": true
+  },
+  {
+   "n": 2,
+   "map": 14,
+   "label": "China — the Great Wall",
+   "src": "0e.png",
+   "w": 5120,
+   "h": 1200,
+   "run": true
+  },
+  {
+   "n": 3,
+   "map": 15,
+   "label": "China — the Great Wall, further",
+   "src": "0f.png",
+   "w": 8192,
+   "h": 1200,
+   "run": true
+  },
+  {
+   "n": 4,
+   "map": 21,
+   "label": "China — the Wall’s end",
+   "src": "15.png",
+   "w": 512,
+   "h": 480,
+   "run": true
+  },
+  {
+   "n": 5,
+   "map": 12,
+   "label": "North Pole — the ice caves",
+   "src": "0c.png",
+   "w": 3072,
+   "h": 1920,
+   "run": true
+  },
+  {
+   "n": 6,
+   "map": 11,
+   "label": "North Pole — the shaft and the igloos",
+   "src": "0b.png",
+   "w": 7680,
+   "h": 480,
+   "run": true
+  },
+  {
+   "n": 7,
+   "map": 0,
+   "label": "Egypt — the pyramid",
+   "src": "00.png",
+   "w": 4608,
+   "h": 960,
+   "run": true
+  },
+  {
+   "n": 8,
+   "map": 1,
+   "label": "Egypt — the desert",
+   "src": "01.png",
+   "w": 3072,
+   "h": 2880,
+   "run": true
+  },
+  {
+   "n": 9,
+   "map": 2,
+   "label": "Egypt — the Sphinx",
+   "src": "02.png",
+   "w": 2560,
+   "h": 1440,
+   "run": true
+  },
+  {
+   "n": 10,
+   "map": 18,
+   "label": "Egypt — the fakir",
+   "src": "12.png",
+   "w": 512,
+   "h": 480,
+   "run": true
+  },
+  {
+   "n": 11,
+   "map": 4,
+   "label": "Hollywood — the ship",
+   "src": "04.png",
+   "w": 3584,
+   "h": 1200,
+   "run": true
+  },
+  {
+   "n": 12,
+   "map": 3,
+   "label": "Hollywood — the rigging",
+   "src": "03.png",
+   "w": 3584,
+   "h": 1920,
+   "run": true
+  },
+  {
+   "n": 13,
+   "map": 5,
+   "label": "Hollywood — the lake at night",
+   "src": "05.png",
+   "w": 5120,
+   "h": 480,
+   "run": true
+  },
+  {
+   "n": 14,
+   "map": 6,
+   "label": "Hollywood — the cave",
+   "src": "06.png",
+   "w": 2048,
+   "h": 1440,
+   "run": true
+  },
+  {
+   "n": 15,
+   "map": 7,
+   "label": "Hollywood — the wall of tombstones",
+   "src": "07.png",
+   "w": 2048,
+   "h": 1200,
+   "run": true
+  },
+  {
+   "n": 16,
+   "map": 8,
+   "label": "Hollywood — the room from above",
+   "src": "08.png",
+   "w": 2560,
+   "h": 240,
+   "run": true
+  },
+  {
+   "n": 17,
+   "map": 9,
+   "label": "Hollywood — the studio",
+   "src": "09.png",
+   "w": 3584,
+   "h": 1200,
+   "run": true
+  },
+  {
+   "n": 18,
+   "map": 16,
+   "label": "Not on the run’s way — map $10",
+   "src": "10.png",
+   "w": 6656,
+   "h": 720,
+   "run": false
+  },
+  {
+   "n": 19,
+   "map": 17,
+   "label": "Not on the run’s way — map $11",
+   "src": "11.png",
+   "w": 1536,
+   "h": 2160,
+   "run": false
+  },
+  {
+   "n": 20,
+   "map": 19,
+   "label": "Not on the run’s way — map $13",
+   "src": "13.png",
+   "w": 512,
+   "h": 480,
+   "run": false
+  },
+  {
+   "n": 21,
+   "map": 20,
+   "label": "Not on the run’s way — map $14",
+   "src": "14.png",
+   "w": 512,
+   "h": 480,
+   "run": false
+  },
+  {
+   "n": 22,
+   "map": 22,
+   "label": "Not on the run’s way — map $16",
+   "src": "16.png",
+   "w": 512,
+   "h": 480,
+   "run": false
+  }
+ ]
+}

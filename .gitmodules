@@ -52,3 +52,21 @@
 [submodule "simpsons-the-bart-vs-the-world/libs/maps-run"]
 	path = simpsons-the-bart-vs-the-world/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "bad-dudes/libs/nes"]
+	path = bad-dudes/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "bad-dudes/libs/maps-run"]
+	path = bad-dudes/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "punisher-the/libs/nes"]
+	path = punisher-the/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "punisher-the/libs/maps-run"]
+	path = punisher-the/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "robocop-3/libs/nes"]
+	path = robocop-3/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "robocop-3/libs/maps-run"]
+	path = robocop-3/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run
