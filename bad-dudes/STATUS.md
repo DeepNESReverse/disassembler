@@ -308,3 +308,44 @@ The place is the camera (`$0203:$0202`; y the sections' drops + `$74`), searched
   helicopter); 20 enemies; 6 shots; the 4 items; the pillar of fire `$0B`; the corridor's steel
   doors `$1D`-`$1F`. Not drawn: `$06` (level 1's entries 3-8, never sent in the run) and `$2D`
   (never wholly on the field). Not checked by the user yet.
+
+## 11. Hacks (`src/experiments/gg-try.ts` SETS → `src/cheats.ts` → `cheats.json`, `fceux/GAME-GENIE.md`, `src/hacks.ts`)
+
+- **The cells** (`src/experiments/counters.ts`, `cell-history.ts` over the capture): `$02AB` the
+  energy, 0-10; `$02AD` the blow being taken; `$02BE` the lives (3 at the start, one more with each
+  level: 3 → 9 in the run; the bar's P is one less); `$02BF` the continues (3); `$0204` the time
+  (`$FB22` by level: 40 60 50 70 70 70 80; `$FB61` takes one off every fifth tick of `$04CE`, 315
+  frames); `$02A2` the weapon (0 fists, 1 the nunchaku, 2 the knife); `$0109` the level a new game
+  starts on (`$C902 LDA $0109 / STA $02C0`).
+- **A blow on the Dude** (`$810B`, bank `$1A000` at `$8000` — `src/who-writes.ts` 1530 1545 02ab):
+  `LDA $02AB / BEQ $8118 / SEC / SBC $02AD / BPL / LDA #0` then `STA $02AB`. Immortal: the `BEQ` at
+  `$810E` a `BNE`, the energy stored back as it was. Left standing on level 1 from frame 1 500 (no
+  pads): the game's Dude loses 10 → 0 by 1 768 and his lives 3 → 0 by 3 600; with the code 10 all
+  the way (the blows still knock him back).
+- **Lives** (`$C578`): `DEC $02BE / BNE` (a life lost, more left: back with 10); at 0 a continue
+  (`DEC $02BF`, the lives `$010A` = 3 again) or, none left, the game's end. `DEC` → `LDA`: lives 3
+  all the way over the same 2 400 frames.
+- **Time** (`$FB61`): `DEC $0204` → `LDA`: 37 for 2 400 frames (the game's runs down to 29);
+  `$C5E5` kills the Dude when it goes below 0.
+- **An object's health** is its slot's +9 (`$032F,X`; `src/experiments/slot-fields.ts`: level 4's
+  armoured giant 30 → 0 in blows of 2-3, the Dragon Ninja 20 → 2). `$DCB8` (the fixed bank) takes a
+  blow's strength `$0330,X` off it and stores 0 when the rest is 0 or less (`BEQ $DCC3`), else the
+  rest (`BCS $DCC9`): that `BCS` to the next line (`$DCC2` 06 → 00) leaves 0 always. Level 4's boss
+  (`src/experiments/kill-try.ts` 18070): health 0 at the first blow (18 086), gone at 18 715, level 5
+  begun at 18 716 (the run's at 19 140).
+- **Start on a level**: `$C902 LDA $0109` → `LDA $FFxx`, a byte of the fixed last bank that is n
+  (`$FF4E` 1, `$FF65` 2, `$FF62` 3, `$FF92` 4, `$FF96` 5, `$FF84` 6): two codes, `$C903` and
+  `$C904`. `src/experiments/start-try.ts` n: from the power-on with the run's own title and Start,
+  `$02C0` = n at frame 284 and the level's own time; each level's first screen is right (stills in
+  `src/hacks.ts`).
+- **The weapon** is read in six places (`$8268`, `$82AC` in bank `$1A000`; `$F94F`, `$F99B`,
+  `$FAAE`, `$FADA`): held at `$02A2` (FCEUX's own cheat), not a Genie. Held at 1 or 2 from level 1's
+  first screen, A swings the nunchaku or stabs with the knife, as when picked up.
+- **The compares** (`src/experiments/compare-banks.ts`, every 64th instruction of the whole run):
+  `$810E:F0` bank 13 alone, `$C578:CE`, `$C903:09`, `$C904:01`, `$DCC2:06` bank 14 alone (`$C904`'s
+  01 is also in banks 3, 13, 15, never at `$C000`), `$FB61:CE` bank 15 alone.
+- **The buttons**: A strikes, B jumps (the TAS strikes with A; B taps make the Dude jump-kick).
+- **The clips** (`src/hacks.ts` → `out/hacks`, not kept in git): immortal and lives from 1 500
+  standing still, the time at the run's own 1 309 tick, the weapons at level 1's start (380) with A
+  every 16 frames, one blow on level 4's boss (18 070), and a still of each level's start. Not
+  checked by the user yet.

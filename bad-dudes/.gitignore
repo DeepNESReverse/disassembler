@@ -7,3 +7,4 @@ fceux/*.log
 fceux/timing/
 out/levels/take.bin.gz
 out/levels/tas.json
+out/hacks/

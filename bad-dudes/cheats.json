@@ -1,0 +1,126 @@
+{
+  "game": "Bad Dudes",
+  "for": "the USA cartridge",
+  "roms": [
+    "19707a3b2444bf8d6edf8213c81245d9a785e8e6"
+  ],
+  "source": "bad-dudes/STATUS.md §11, fceux/GAME-GENIE.md",
+  "cheats": [
+    {
+      "id": "immortal",
+      "name": "Immortal",
+      "note": "no blow takes any of his energy; time running out still kills (§11)",
+      "genie": [
+        "EIEETPEY"
+      ]
+    },
+    {
+      "id": "lives",
+      "name": "Lives never run out",
+      "note": "a life lost costs nothing (§11)",
+      "genie": [
+        "SZNKASVK"
+      ]
+    },
+    {
+      "id": "time",
+      "name": "The time stands still",
+      "note": "the level’s clock never runs down (§11)",
+      "genie": [
+        "SZVYOUVK"
+      ]
+    },
+    {
+      "id": "nunchaku",
+      "name": "The nunchaku from the start",
+      "pick": "weapon",
+      "note": "the weapon cell `$02A2` held at 1 (§11)",
+      "ram": [
+        {
+          "address": "$02A2",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "knife",
+      "name": "The knife from the start",
+      "pick": "weapon",
+      "note": "the weapon cell `$02A2` held at 2 (§11)",
+      "ram": [
+        {
+          "address": "$02A2",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "one-blow",
+      "name": "Every enemy falls to one blow",
+      "note": "the bosses too: a blow always leaves no health (§11)",
+      "genie": [
+        "AEKIXGTA"
+      ]
+    },
+    {
+      "id": "start-2",
+      "name": "Start on level 2 — the trucks",
+      "pick": "start",
+      "note": "a new game begins there; the levels after it follow as in the game (§11)",
+      "genie": [
+        "TGEGUOPE",
+        "NYEGKPPE"
+      ]
+    },
+    {
+      "id": "start-3",
+      "name": "Start on level 3 — the sewers",
+      "pick": "start",
+      "note": "a new game begins there; the levels after it follow as in the game (§11)",
+      "genie": [
+        "ITEGUOPA",
+        "NYEGKPPE"
+      ]
+    },
+    {
+      "id": "start-4",
+      "name": "Start on level 4 — the forest",
+      "pick": "start",
+      "note": "a new game begins there; the levels after it follow as in the game (§11)",
+      "genie": [
+        "ZTEGUOPA",
+        "NYEGKPPE"
+      ]
+    },
+    {
+      "id": "start-5",
+      "name": "Start on level 5 — the train",
+      "pick": "start",
+      "note": "a new game begins there; the levels after it follow as in the game (§11)",
+      "genie": [
+        "XPEGUOPA",
+        "NYEGKPPE"
+      ]
+    },
+    {
+      "id": "start-6",
+      "name": "Start on level 6 — the cave",
+      "pick": "start",
+      "note": "a new game begins there; the levels after it follow as in the game (§11)",
+      "genie": [
+        "VPEGUOPA",
+        "NYEGKPPE"
+      ]
+    },
+    {
+      "id": "start-7",
+      "name": "Start on level 7 — the base",
+      "pick": "start",
+      "note": "a new game begins there; the levels after it follow as in the game (§11)",
+      "genie": [
+        "KAEGUOPA",
+        "NYEGKPPE"
+      ]
+    }
+  ]
+}
