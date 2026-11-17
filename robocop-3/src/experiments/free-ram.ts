@@ -5,7 +5,7 @@
  */
 import { Run } from '../run.ts';
 
-const frames = Number(process.argv[2] ?? 42824);
+const frames = Number(process.argv[2] ?? 18589);
 const run = new Run();
 const m = run.m;
 const used = new Uint8Array(0x800);

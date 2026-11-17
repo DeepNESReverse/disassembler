@@ -23,6 +23,58 @@ const RAILS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const { levels: LEVEL_LIST, spaces: SPACES, prisoners: PRISONERS, sprites: SPRITES, public: PUBLIC } = window.A3;
 const $ = (id) => document.getElementById(id);
 
+// `?cut=<name>`: another take than Randil's, played the same way (the workshop's alone — its shorts).
+//   hidden-room: level 3, the boss, then no-clip through the room's right wall into the walled room
+//   no one can enter (src/noclip-take.ts, STATUS §8).
+const NOCLIP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3v6M13 15v6" /><path d="M13 9v6" stroke-dasharray="1.5 2.5"/><path d="M3 12h17M16 8l4 4-4 4"/></svg>';
+const CUTS = {
+  'hidden-room': {
+    take: 'noclip-03',
+    runName: 'No-clip in level 3',
+    // Below Y 400 level 3's layout is other tables of its bank read on (STATUS §7): left out here.
+    css: '#iLevel{clip-path:inset(0 0 66.6% 0)}',
+    trail: { url: 'noclip-03.json', shift: 1, label: 'path', title: 'The player flown by no-clip on this NES (src/noclip-take.ts)' },
+    headerHtml: iconToggle({ id: 'noclipBox', icon: NOCLIP, label: 'no-clip', colour: '#39e07a', title: 'Walk through walls: the take flies the player through the boss room&#39;s right wall' }),
+    // The take's frames (src/noclip-take.ts): the level shown from 263, no-clip from 961 (11.4 s
+    // here), the boss room's right wall passed at 1065 (13.1 s), the camera at the shaft X 768 at
+    // 1276, down in the room at 1377, across it at 1563, let go at 1564 (21.4 s): he stands on a ledge.
+    // First the fight alone, as a player knows it; then the whole map, the room on the right; back
+    // into the game and through the wall (the user's order, 2026-11-16).
+    short: {
+      game: 'Alien 3', folder: 'alien-3', level: 3, start: 15, music: 27,
+      buttons: [{ id: 'noclipBox', label: 'no-clip' }, { id: 'trailBox', label: 'path' }],
+      initial: { noclipBox: false, trailBox: false },
+      cams: [
+        { t: 0, cam: { z: 'frame', clamp: false } },
+        { t: 6.4, dur: 1.8, cam: { z: 0.39, cx: 680, cy: 200 } },
+        { t: 9.8, dur: 1.4, cam: { z: 'frame', clamp: false } },
+        { t: 18.4, dur: 1.6, cam: { z: 1, cx: 1085, cy: 215 } },
+        { t: 23.6, dur: 2.0, cam: { z: 0.39, cx: 680, cy: 200 } },
+      ],
+      mask: [{ t: 0, dur: 0.01, to: 1 }, { t: 6.4, dur: 1.0, to: 0 }, { t: 9.9, dur: 1.0, to: 1 }, { t: 18.4, dur: 1.4, to: 0 }],
+      events: [
+        { t: 11.2, click: 'noclipBox' },
+        { t: 23.6, whole: true },
+        { t: 24.0, click: 'trailBox' },
+      ],
+      captions: [
+        { from: 0, to: 3.4, text: 'Just a boss fight', sub: 'Alien 3 (NES) · level 3', big: true },
+        { from: 3.6, to: 6.3, text: 'How many times have you played it?' },
+        { from: 6.6, to: 9.6, text: '…never knowing there&#39;s a secret room to your right' },
+        { from: 11.4, to: 13.8, text: 'Turn on no-clip', sub: 'and go through the wall' },
+        { from: 14.0, to: 17.8, text: 'Past the edge of the level…' },
+        { from: 18.6, to: 21.4, text: 'A whole room', sub: 'built by the game, with no way in' },
+        { from: 21.6, to: 23.4, text: 'And its floor is solid' },
+        { from: 24.2, to: 26.8, text: 'Every level of Alien 3', sub: 'mapped straight from the cartridge' },
+      ],
+      end: { path: '/games/alien-3/maps', line: 'Every level, mapped from the cartridge —<br>even the parts no player sees' },
+      cover: { t: 25.5, z: 0.6, cx: 900, cy: 210, eye: 480, text: 'A hidden room', sub: 'behind the boss · Alien 3 (NES)' },
+    },
+  },
+};
+const CUT = CUTS[new URLSearchParams(location.search).get('cut')] ?? null;
+const TAKE = CUT?.take ?? 'randil';
+
 // ---------------------------------------------------------------------------- the run
 
 let rom, prg, chr, levels, data, cells, frames, offsets, keys;
@@ -76,7 +128,7 @@ const run = {
       chr = rom.subarray(16 + rom[4] * 0x4000);
       levels = Array.from({ length: 12 }, (_, n) => new Level(prg, n));
     }
-    data = await gunzip('take/randil.bin.gz');
+    data = await gunzip(`take/${TAKE}.bin.gz`);
     frames = data[4] | (data[5] << 8) | (data[6] << 16) | (data[7] << 24);
     const nCells = data[8] | (data[9] << 8);
     cells = [];
@@ -129,7 +181,7 @@ const run = {
       while (s < e && dark[s]) s++;
       return [l + 1, s, e];
     });
-    sdata = await gunzip('take/randil-sound.bin.gz');
+    sdata = await gunzip(`take/${TAKE}-sound.bin.gz`);
     const n = sdata[4] | (sdata[5] << 8) | (sdata[6] << 16) | (sdata[7] << 24);
     soffs = new Uint32Array(n);
     for (let f = 0, q = 8; f < n; f++) { soffs[f] = q; q += 2 + 2 * (sdata[q] | (sdata[q + 1] << 8)); }
@@ -233,13 +285,13 @@ page = mountRunPage({
   run,
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: new URL('maps-run/sound.js', import.meta.url).href,
-  runName: 'Randil’s TAS',
-  trail: { url: 'tas-randil.json', shift: 1, label: 'route', title: 'TAS by Randil (tasvideos 2713M, 20:24.52), played in FCEUX; no wall clips; every prisoner rescued' },
+  runName: CUT?.runName ?? 'Randil’s TAS',
+  trail: CUT?.trail ?? { url: 'tas-randil.json', shift: 1, label: 'route', title: 'TAS by Randil (tasvideos 2713M, 20:24.52), played in FCEUX; no wall clips; every prisoner rescued' },
   runTitle: 'Randil&#39;s TAS as FCEUX played it: the camera window shows the game&#39;s frame (background from the level data, sprites and palette from the take)',
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes taken in FCEUX (movie_sound.lua), played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs: writes from the driver&#39;s slots playing a song&#39;s stream (1-$2F)',
   effectsTitle: 'The sound effects: writes from the driver&#39;s slots playing an effect&#39;s stream ($30 and up) — the shots and the rest',
-  headerHtml:
+  headerHtml: (CUT?.headerHtml ?? '') +
     // The parts no player ever sees: covered, in a colour and opacity of one's own (shown while on).
     iconToggle({ id: 'runSeenBox', icon: EYE_OFF, label: 'parts you never see', colour: '#f5b301', count: 'runSeenN', title: 'Covered: whatever never came on screen, neither in Randil&#39;s run nor in a search of the level in the game (no wall clips; untouchable, health, timer held). Where no search was made yet, the run alone' }) +
     // Its colour and opacity in a pop-up (maps-run's .pop), and how much of the level is never seen
@@ -252,7 +304,7 @@ page = mountRunPage({
     (PUBLIC ? '' : label('<input type="checkbox" id="space"> whole address space (64 KB, 128 pages)') + '<span class="legend" id="spaceLegend">address space: dimmed — not ROM (what the game read, or a RAM snapshot)</span>'),
   layersBelow: '<svg id="view"></svg><div id="priLayer"></div>',
   afterStage: '<div id="space-stage"></div>',
-  css: `.unseenOpts{margin-left:-2px}#runSeenN{display:inline-block;min-width:3.4em}label.tg:has(#runSeenBox:not(:checked))+.unseenOpts .popBtn{opacity:.35}
+  css: (CUT?.css ?? '') + `.unseenOpts{margin-left:-2px}#runSeenN{display:inline-block;min-width:3.4em}label.tg:has(#runSeenBox:not(:checked))+.unseenOpts .popBtn{opacity:.35}
 #space-stage{position:relative;display:none}#space-stage img{position:absolute;left:0;image-rendering:pixelated}
 #view{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 #view .unseen{fill:var(--unseen,#000);fill-opacity:var(--unseen-op,1)}
@@ -266,7 +318,7 @@ page = mountRunPage({
 .reg span{position:sticky;left:4px;background:#000c;color:#f0c050;padding:1px 6px;font-size:12px;white-space:nowrap}`,
   // `?short`: the vertical promo (maps-run/short.js) — the whole level first, then the game as a
   // player sees it, the level opening round it, the route drawn, the prisoners, the whole level again.
-  short: {
+  short: CUT?.short ?? {
     game: 'Alien 3', folder: 'alien-3', level: 8, start: 60, music: 23.5,
     buttons: [{ id: 'trailBox', label: 'route' }, { id: 'pris', label: 'prisoners' }],
     initial: { trailBox: true, pris: true },

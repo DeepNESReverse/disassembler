@@ -504,3 +504,20 @@ The public build (`src/public.ts`) bundles it; its worklet now sits at `maps-run
 Checked in the browser: the workshop page (:4326) and the public build served statically — the
 run, the sound (RMS 0.051), the path, prisoners, rails, hidden, address space (workshop only), prev
 / next.
+
+## 31. A take of our own: no-clip into level 3's walled room (`src/noclip-take.ts`, `?cut=hidden-room`)
+
+For the xrom dev short about the room right of the first boss (§8: X ≈ 830-1340, Y ≈ 30-390).
+Level 3 from its card on this NES: the player stands, walks and shoots at the boss (health held),
+then no-clip (`noclip.ts`: the exit cancelled) leads the camera right along Y 0 to the shaft at
+X 768, down to Y 240 and right to X 1084 (across only on a page top, Y = 240·k: a goal at Y 200
+left the camera at 240 and it never got there), and lets him go at (1220, 300): he falls onto a
+ledge and stands. Written in Randil's formats (`out/levels/take/noclip-03.bin.gz`,
+`noclip-03-sound.bin.gz`, the path `out/levels/noclip-03.json`); `src/take-player.js` plays it
+with `?cut=hidden-room` (its own short script, a "no-clip" switch, the map cut at Y 400 — below is
+noise, §7). maps-run's short.js gained a camera on a place of the map (`{ z, cx, cy }`) and
+`{ whole: true }` (the path behind the player too, `page.trailAll` in run-page.js).
+Frames: the level shown from 263, no-clip from 961 (the fight made 300 frames longer for the
+short's opening: the fight, the whole map, back into the game), the boss room's wall passed at
+1065, in the room at 1377, let go at 1564, 2 474 in all. Let go at X 930 instead, he fell through
+the room's bottom: there is no floor there.
