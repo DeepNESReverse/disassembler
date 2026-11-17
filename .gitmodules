@@ -70,3 +70,9 @@
 [submodule "robocop-3/libs/maps-run"]
 	path = robocop-3/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "punisher-the/libs/nes"]
+	path = punisher-the/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "punisher-the/libs/maps-run"]
+	path = punisher-the/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run

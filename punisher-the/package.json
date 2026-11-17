@@ -1,0 +1,9 @@
+{
+  "name": "punisher-the",
+  "private": true,
+  "type": "module",
+  "description": "The Punisher (USA): the TAS in step with FCEUX, every level drawn whole from the cartridge.",
+  "scripts": {
+    "setup": "npm --prefix libs/nes ci && ln -sfn libs/nes/node_modules node_modules"
+  }
+}
