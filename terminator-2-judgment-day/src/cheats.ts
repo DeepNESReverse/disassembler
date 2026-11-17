@@ -19,24 +19,24 @@ const body = rom.subarray(16 + (rom[6] & 4 ? 512 : 0), 16 + (rom[6] & 4 ? 512 : 
 const sha1 = createHash('sha1').update(body).digest('hex');
 
 /**
- * The jump's shot (STATUS §26, §27): a routine at $07E0, in the console's own RAM where the game never
- * reads or writes ($07C6-$07FF over the whole run) — held cells, as FCEUX's cheats hold them —
- * called instead of the jump's animation step (`$9CE4` → `JMP $07E0`): B pressed
+ * The jump's shot (STATUS §26, §27): a routine at $07DD (§38: it was at $07E0), in the console's own
+ * RAM where the game never reads or writes ($07C6-$07FF over the whole run) — held cells, as FCEUX's
+ * cheats hold them — called instead of the jump's animation step (`$9CE4` → `JMP $07DD`): B pressed
  * (`$0717`) → the attack `$9DBA` (with the gun codes, a shot), the jump's mode put back (`$E8` = 2;
  * the shot sets $0E), then the animation step it replaced (`LDA $F6 / BMI / JSR $9EB7`).
  */
-const JUMP_AT = 0x07e0;
+const JUMP_AT = 0x07dd;
 const JUMP_SHOT = [
   0xad, 0x17, 0x07, // LDA $0717
-  0x10, 0x0a, //       BPL $07EF
+  0x10, 0x0a, //       BPL $07EC
   0x4e, 0x17, 0x07, // LSR $0717
   0x20, 0xba, 0x9d, // JSR $9DBA
   0xa9, 0x02, //       LDA #$02
   0x85, 0xe8, //       STA $E8
-  0xa5, 0xf6, //       LDA $F6      ($07EF)
-  0x30, 0x03, //       BMI $07F6
+  0xa5, 0xf6, //       LDA $F6      ($07EC)
+  0x30, 0x03, //       BMI $07F3
   0x20, 0xb7, 0x9e, // JSR $9EB7
-  0x60, //             RTS          ($07F6)
+  0x60, //             RTS          ($07F3)
 ];
 
 /** Walking right at 5 px a frame (STATUS §29): `JSR $9AAB` at `$9A3B` comes here (`LDA #$05 / JMP $9AAB`). */
@@ -50,10 +50,11 @@ const WALK_FAST = [0xa9, 0x05, 0x4c, 0xab, 0x9a];
  * picture kept, kind `$08`, which blinks it out — in 24 frames, half the game's for its fallen, as these still stand) and a biker on foot or in a vest counts
  * off the wave (`DEC $0744`, as their own fall does); then the attack. The T-1000 and the bosses are
  * left to their own ends. The routine lies in the stack page's bottom ($0193-$01C7), which no frame
- * of the run touches (the stack reaches $01D0 at most), its kinds at $07AD.
+ * of the run touches (the stack reaches $01D0 at most), its kinds right after it at $01C8 (§38: they
+ * were at $07AD).
  */
 const KILL_AT = 0x0193;
-const KINDS_AT = 0x07ad;
+const KINDS_AT = 0x01c8;
 const KILL_KINDS = [0x07, 0x0a, 0x1d, 0x22, 0x0b, 0x0d]; // the last two count off the wave
 const KILL_ALL = [
   0xa2, 0x1e, //       LDX #$1E
@@ -79,6 +80,40 @@ const KILL_ALL = [
   0xd0, 0xd0, //       BNE -48          (to +2)
   0x4c, 0xba, 0x9d, // JMP $9DBA        (the attack)
 ];
+/**
+ * The bar's boss for level 1's every enemy (STATUS §38): the bikers' handlers (`$0A`, `$0B`, `$0D` in
+ * the table at `$DBEB`/`$DC25`) come here. While the slot's health `$04E7` is 0 or more, the boss's
+ * own handler `$E17D`; once a blow has taken it below 0 (the boss's way into its death, state 6,
+ * which ends level 1), the slot emptied as Sarah's is (`$F4C4`: `LDA #$02 / JMP $DF17`) — the real
+ * boss ($24) keeps its handler and its death.
+ */
+const BOSS_AT = 0x07f4;
+const BOSS_STUB = [
+  0xbd, 0xe7, 0x04, // LDA $04E7,X
+  0x30, 0x03, //       BMI +3
+  0x4c, 0x7d, 0xe1, // JMP $E17D
+  0x4c, 0xc4, 0xf4, // JMP $F4C4
+];
+
+/**
+ * The T-1000 for the hospital's guards (STATUS §38): area 3's spawn handler comes here with the
+ * entry's kind address in `$8B`/`$8C` and Y = 6 (`$9216`-`$9221`). A kind of health 4 (byte 5: the
+ * guards'; doors $FF, the T-1000 0) is made `$8606`, the hospital's own T-1000 (encounter 6); then
+ * the game's `$9243`.
+ */
+const T1000_AT = 0x07ad;
+const T1000_STUB = [
+  0x88, //             DEY              (5: the kind's health)
+  0xb1, 0x8b, //       LDA ($8B),Y
+  0xc9, 0x04, //       CMP #$04
+  0xd0, 0x07, //       BNE +7           (to the JMP)
+  0xc8, //             INY              (6)
+  0x84, 0x8b, //       STY $8B
+  0xa9, 0x86, //       LDA #$86
+  0x85, 0x8c, //       STA $8C          ($8606)
+  0x4c, 0x43, 0x92, // JMP $9243
+];
+
 const hex4 = (a: number) => `$${a.toString(16).toUpperCase().padStart(4, '0')}`;
 
 /**
@@ -160,6 +195,22 @@ const cheats = [
   { id: 'noclip', name: 'The bike rides through everything', note: 'cars, the crate, the oil, the gates and the T-1000’s truck pass through (§30)', genie: genie('noclip') },
   { id: 'bike-slow', name: 'The bike rides slower', note: 'half speed: 2 px a frame for 4 with A let go; A still speeds it up (§33)', genie: genie('bikeSlow') },
   { id: 'elevator', name: 'The elevator needs no card', note: 'it rides without a new key card each time (§30)', genie: genie('elevator') },
+  {
+    id: 'boss-all',
+    name: 'Every enemy of level 1 is the bar’s boss',
+    note: 'the truck stop’s and the bar’s bikers, on foot, in vests and on motorbikes; killed, they vanish — only the bar’s own boss ends the level; a routine kept in the console’s RAM (§38)',
+    genie: genie('bossAll'),
+    ram: BOSS_STUB.map((value, i) => ({ address: hex4(BOSS_AT + i), value })),
+  },
+  {
+    id: 't1000-guards',
+    name: 'The hospital’s guards are T-1000s',
+    note: 'every guard of level 3 is the policeman T-1000; a routine kept in the console’s RAM (§38)',
+    genie: genie('t1000Guards'),
+    ram: T1000_STUB.map((value, i) => ({ address: hex4(T1000_AT + i), value })),
+  },
+  { id: 't1000-fast', name: 'The T-1000 walks faster', pick: 't1000-speed', note: '×2.4: 3 px a frame for 1¼, faster than the T-800 walks (§38)', genie: genie('t1000Fast') },
+  { id: 't1000-faster', name: 'The T-1000 walks much faster', pick: 't1000-speed', note: '×3.2: 4 px a frame (§38)', genie: genie('t1000Faster') },
   { id: 't1000', name: 'The T-1000 dies of the first blow', note: 'in the hospital a shot or a punch and he is gone for good; in the game he splashes and comes back (§32)', genie: genie('t1000') },
   { id: 'deposit-all', name: 'One delivery counts as all ten bombs', note: 'the first bombs left at the deposit start the planting (§30)', genie: genie('depositAll') },
   { id: 'carry-all', name: 'Carry all the bombs at once', note: 'not two at a time (§30)', genie: genie('carryAll') },
@@ -177,7 +228,7 @@ const file = {
   game: 'Terminator 2: Judgment Day',
   for: 'the USA cartridge',
   roms: [sha1],
-  source: 'terminator-2-judgment-day/STATUS.md §17-§37, fceux/GAME-GENIE.md',
+  source: 'terminator-2-judgment-day/STATUS.md §17-§38, fceux/GAME-GENIE.md',
   cheats,
 };
 writeFileSync('cheats.json', JSON.stringify(file, null, 2) + '\n');

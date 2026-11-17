@@ -862,3 +862,60 @@ The user asked for the levels to be picked (`src/experiments/start-try.ts`).
   walks (x 324 by 2 040), the mill plays (lives lost to it, right held). The hospital waits on the
   T-800's portrait for Start (the run presses it there, 12 464-12 698); with Start pressed it begins
   with the bar's shotgun (`$E9` 2).
+
+## 38. Other enemies, a faster T-1000, and room in the console's RAM
+
+The user asked whether four things could be made: the T-1000's speed; level 1's enemies all the
+bar's boss; levels 3 and 4's enemies all the T-1000; Sarah and John killable. Three are cheats now;
+`src/experiments/swap-try.ts` tries them (an area's spawn entries swapped, raw codes `GG=`, held cells
+`RAM=`, or cheats.json's own `CHEATS=` through the player's Cheats; a picture every N frames).
+
+- **The T-1000's speed.** His walk at the T-800 (state 2, `$A41D`, bank 1 at `$A000`) steps `LDA
+  #$03 / JSR $DEB8 / JSR $DF51` at `$A45E` (the other floor's, `$F7` = $50, `LDA #$03` at `$A45A`
+  without the `JSR`). `$DEB8` is `AND $66`: 1 px on three frames of four, 2 on the fourth — 1.25 px a
+  frame, measured 10 px each 8 frames in Cyberdyne. `JSR $DEB8` → `JSR $DEBE` (its `RTS`, the 3
+  kept): 3 px a frame (237, 261, 285, 309 each 8 frames); with `$A45F` and `$A45B` 3 → 4: 4 px a
+  frame (359, 375, 391, 407 each 4 frames in the hospital, cheats.json's own). The T-800 walks 2.
+  `$A460`'s `JSR` byte was the first try, but bank 11 has its 20 too and is at `$A000` in the run
+  (`src/experiments/compare-banks.ts`: the banks with a code's compare at its window, and of those the
+  ones the run ever has there); `$A461`'s B8 is bank 1's alone. Cheats `t1000-fast`, `t1000-faster`.
+- **Level 1's enemies as the bar's boss.** Swapping the spawn entries' kind (`SWAP=6:0b,0d,0a:8037`)
+  works and draws right — the boss's sprites are in the truck stop's banks — but the codes are fewer
+  through the handlers' table: `$0A`, `$0B`, `$0D` (`$DBF5/6/8`, `$DC2F/30/32`, the fixed bank) →
+  the boss's `$E17D`. Six codes, the bikers' own health (1-5) and places kept; three bosses at once on
+  the truck stop's first screen. **Their death:** the boss's state 6 (`$E312`) ends level 1 (`JSR
+  $D042` #1, `$A1` = 6, `$06F8` = 1, the shotgun `$E9` = 2): the first fake killed (the gun codes, B
+  tapped standing from 1 250) took the run to the bike on 2 130. So the table sends them to a routine held at
+  `$07F4` (`BOSS_STUB`): health `$04E7` below 0 — set by the blow that sends the boss to state 6, the
+  next frame before his handler — empties the slot as Sarah's goes (`$F4C4`: `LDA #$02 / JMP $DF17`,
+  the spawn entry marked done), else `JMP $E17D`. Tried: a fake killed on 1 950 vanishes, the truck
+  stop goes on (`$06F8` 0); in the bar (start code 5) the real boss `$24` keeps his handler and his
+  death: level 2 from 2 040. Cheat `boss-all`.
+- **The T-1000 for the guards.** With his kind `$85FF` for the guards' (`SWAP=3:07:85ff`) the hospital
+  is full of policemen T-1000 that walk at the T-800, shoot (kind `$21`) and splash. In Cyberdyne
+  (`5:07:85ff`) they walk and fight but are drawn from the wrong tiles: the sprite banks there are 6F
+  37 38 49 (the hospital's 70/71 37 38 39) — the T-1000 is in 39, and 49 holds Cyberdyne's own (SWAT,
+  arms, bombs), so not made. The guards' kinds are shared by both areas (`$8E45`, `$8E4B`, `$92CE`,
+  `$92E0`, `$85BC`), so the hospital's alone goes through area 3's spawn handler (`$801E`/`$8027`,
+  bank 6, `$9243`) → a routine held at `$07AD` (`T1000_STUB`): it comes with the kind's address in
+  `$8B`/`$8C` and Y = 6 (`$9216`-`$9221`); a kind of health 4 (byte 5: the guards'; the doors and
+  the elevator's door $FF — the elevator's door has the guards' 40 in byte 6, so that byte cannot
+  tell them — the T-1000 0) becomes `$8606`, the hospital's own T-1000 of encounter 6 (Y = 6 stored
+  as its low byte). Tried with the start code 2: T-1000s where the guards were, the doors and the
+  elevator's door kept; Cyberdyne's guards untouched. The orderlies (`$22`) are put by the hospital's
+  own code and stay. Cheat `t1000-guards`.
+- **Sarah and John** (`$2A`, handler `$F480`, by `$05A7`: `$F494` the hospital's Sarah, `$F4E5` and
+  `$F4D3` the mill's) never ask for a hit; the hospital's Sarah ends level 3 when the T-800 reaches
+  her (`JSR $D042`, `$A1` = 6, `INC $06F8` at `$F4C0`). Not made: a routine of its own is needed, and
+  what follows her death (the level never ending, or the game over) is the user's to choose.
+- **Room in the console's RAM** (`src/experiments/free-ram.ts`: every CPU access of the whole run): only
+  `$0193-$01CF`, `$07AD-$07BE`, `$07C6-$07FF` are never read or written (the cartridge's RAM at
+  `$6000` is not sure in FCEUX, §27; the fixed banks have no free bytes). The two new routines (17 and
+  11 bytes) fit after two moves: kill-all's kinds `$07AD` → `$01C8`, right after its routine (its
+  Genie codes the same), and the jump's shot `$07E0` → `$07DD` (one Genie code new: EVVPSGVY →
+  SSVPSGVN). Both tried again as before: shots in the jump on 1 709 and 1 721, the three bikers of
+  1 720 killed. The layout: kill-all `$0193-$01C7` and its kinds `$01C8-$01CD`; the T-1000's routine
+  `$07AD-$07BD`; the fast walk `$07C6-$07CA`; the fast punches `$07CB-$07DC`; the jump's shot
+  `$07DD-$07F3`; the boss's `$07F4-$07FE`.
+- cheats.json (41 cheats), fceux/GAME-GENIE.md and the local xrom's hacks.json (its codes) follow;
+  the xrom Hacks page has no rows or clips for the four new cheats yet.

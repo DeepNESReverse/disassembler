@@ -4,7 +4,7 @@
   "roms": [
     "dbf35d2f94d0f5f6b39621e8a29e864eeaede173"
   ],
-  "source": "terminator-2-judgment-day/STATUS.md §17-§37, fceux/GAME-GENIE.md",
+  "source": "terminator-2-judgment-day/STATUS.md §17-§38, fceux/GAME-GENIE.md",
   "cheats": [
     {
       "id": "gun",
@@ -115,100 +115,100 @@
       ],
       "genie": [
         "GKVPKGSX",
-        "EVVPSGVY",
+        "SSVPSGVN",
         "YEVPVGAL"
       ],
       "ram": [
         {
-          "address": "$07E0",
+          "address": "$07DD",
           "value": 173
         },
         {
-          "address": "$07E1",
+          "address": "$07DE",
           "value": 23
         },
         {
-          "address": "$07E2",
+          "address": "$07DF",
           "value": 7
         },
         {
-          "address": "$07E3",
+          "address": "$07E0",
           "value": 16
         },
         {
-          "address": "$07E4",
+          "address": "$07E1",
           "value": 10
         },
         {
-          "address": "$07E5",
+          "address": "$07E2",
           "value": 78
         },
         {
-          "address": "$07E6",
+          "address": "$07E3",
           "value": 23
         },
         {
-          "address": "$07E7",
+          "address": "$07E4",
           "value": 7
         },
         {
-          "address": "$07E8",
+          "address": "$07E5",
           "value": 32
         },
         {
-          "address": "$07E9",
+          "address": "$07E6",
           "value": 186
         },
         {
-          "address": "$07EA",
+          "address": "$07E7",
           "value": 157
         },
         {
-          "address": "$07EB",
+          "address": "$07E8",
           "value": 169
         },
         {
-          "address": "$07EC",
+          "address": "$07E9",
           "value": 2
         },
         {
-          "address": "$07ED",
+          "address": "$07EA",
           "value": 133
         },
         {
-          "address": "$07EE",
+          "address": "$07EB",
           "value": 232
         },
         {
-          "address": "$07EF",
+          "address": "$07EC",
           "value": 165
         },
         {
-          "address": "$07F0",
+          "address": "$07ED",
           "value": 246
         },
         {
-          "address": "$07F1",
+          "address": "$07EE",
           "value": 48
         },
         {
-          "address": "$07F2",
+          "address": "$07EF",
           "value": 3
         },
         {
-          "address": "$07F3",
+          "address": "$07F0",
           "value": 32
         },
         {
-          "address": "$07F4",
+          "address": "$07F1",
           "value": 183
         },
         {
-          "address": "$07F5",
+          "address": "$07F2",
           "value": 158
         },
         {
-          "address": "$07F6",
+          "address": "$07F3",
           "value": 96
         }
       ]
@@ -525,11 +525,11 @@
         },
         {
           "address": "$019B",
-          "value": 173
+          "value": 200
         },
         {
           "address": "$019C",
-          "value": 7
+          "value": 1
         },
         {
           "address": "$019D",
@@ -704,27 +704,27 @@
           "value": 157
         },
         {
-          "address": "$07AD",
+          "address": "$01C8",
           "value": 7
         },
         {
-          "address": "$07AE",
+          "address": "$01C9",
           "value": 10
         },
         {
-          "address": "$07AF",
+          "address": "$01CA",
           "value": 29
         },
         {
-          "address": "$07B0",
+          "address": "$01CB",
           "value": 34
         },
         {
-          "address": "$07B1",
+          "address": "$01CC",
           "value": 11
         },
         {
-          "address": "$07B2",
+          "address": "$01CD",
           "value": 13
         }
       ]
@@ -820,6 +820,164 @@
       "note": "it rides without a new key card each time (§30)",
       "genie": [
         "EUOXOAEI"
+      ]
+    },
+    {
+      "id": "boss-all",
+      "name": "Every enemy of level 1 is the bar’s boss",
+      "note": "the truck stop’s and the bar’s bikers, on foot, in vests and on motorbikes; killed, they vanish — only the bar’s own boss ends the level; a routine kept in the console’s RAM (§38)",
+      "genie": [
+        "KNNISUTT",
+        "YAXSNKOL",
+        "KNNIVUET",
+        "YAUIEKEP",
+        "KNNSEUEZ",
+        "YAUIXGEL"
+      ],
+      "ram": [
+        {
+          "address": "$07F4",
+          "value": 189
+        },
+        {
+          "address": "$07F5",
+          "value": 231
+        },
+        {
+          "address": "$07F6",
+          "value": 4
+        },
+        {
+          "address": "$07F7",
+          "value": 48
+        },
+        {
+          "address": "$07F8",
+          "value": 3
+        },
+        {
+          "address": "$07F9",
+          "value": 76
+        },
+        {
+          "address": "$07FA",
+          "value": 125
+        },
+        {
+          "address": "$07FB",
+          "value": 225
+        },
+        {
+          "address": "$07FC",
+          "value": 76
+        },
+        {
+          "address": "$07FD",
+          "value": 196
+        },
+        {
+          "address": "$07FE",
+          "value": 244
+        }
+      ]
+    },
+    {
+      "id": "t1000-guards",
+      "name": "The hospital’s guards are T-1000s",
+      "note": "every guard of level 3 is the policeman T-1000; a routine kept in the console’s RAM (§38)",
+      "genie": [
+        "SZOETALK",
+        "YAXAYAXP"
+      ],
+      "ram": [
+        {
+          "address": "$07AD",
+          "value": 136
+        },
+        {
+          "address": "$07AE",
+          "value": 177
+        },
+        {
+          "address": "$07AF",
+          "value": 139
+        },
+        {
+          "address": "$07B0",
+          "value": 201
+        },
+        {
+          "address": "$07B1",
+          "value": 4
+        },
+        {
+          "address": "$07B2",
+          "value": 208
+        },
+        {
+          "address": "$07B3",
+          "value": 7
+        },
+        {
+          "address": "$07B4",
+          "value": 200
+        },
+        {
+          "address": "$07B5",
+          "value": 132
+        },
+        {
+          "address": "$07B6",
+          "value": 139
+        },
+        {
+          "address": "$07B7",
+          "value": 169
+        },
+        {
+          "address": "$07B8",
+          "value": 134
+        },
+        {
+          "address": "$07B9",
+          "value": 133
+        },
+        {
+          "address": "$07BA",
+          "value": 140
+        },
+        {
+          "address": "$07BB",
+          "value": 76
+        },
+        {
+          "address": "$07BC",
+          "value": 67
+        },
+        {
+          "address": "$07BD",
+          "value": 146
+        }
+      ]
+    },
+    {
+      "id": "t1000-fast",
+      "name": "The T-1000 walks faster",
+      "pick": "t1000-speed",
+      "note": "×2.4: 3 px a frame for 1¼, faster than the T-800 walks (§38)",
+      "genie": [
+        "VLVZPKEU"
+      ]
+    },
+    {
+      "id": "t1000-faster",
+      "name": "The T-1000 walks much faster",
+      "pick": "t1000-speed",
+      "note": "×3.2: 4 px a frame (§38)",
+      "genie": [
+        "VLVZPKEU",
+        "GASXYGLA",
+        "GASXLGLA"
       ]
     },
     {

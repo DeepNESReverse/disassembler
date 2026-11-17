@@ -127,10 +127,26 @@ export const SETS: Record<string, Code[]> = {
   // `SEC / BCS $A2F2`, and there `$A4A9,Y` < $1E (all but one encounter: he splashes and comes back,
   // state 9) `BCC $A304` -> the next line, state $1F: he is gone (kind 0) and the level's music back.
   t1000: [P(0xa2dc, 0x38, 0xbc), P(0xa2dd, 0xb0, 0x87), P(0xa2de, 0x13, 0x05), P(0xa2fe, 0x00, 0x05)],
-  // The jump's shot (STATUS §26, §27): the jump's animation step `LDA $F6` at `$9CE4` -> `JMP $07E0`,
-  // a routine held in the console's RAM there, which the game never touches (src/cheats.ts
+  // The jump's shot (STATUS §26, §27, §38): the jump's animation step `LDA $F6` at `$9CE4` -> `JMP
+  // $07DD`, a routine held in the console's RAM there, which the game never touches (src/cheats.ts
   // JUMP_SHOT; no use without it).
-  jumpShot: [P(0x9ce4, 0x4c, 0xa5), P(0x9ce5, 0xe0, 0xf6), P(0x9ce6, 0x07, 0x30)],
+  jumpShot: [P(0x9ce4, 0x4c, 0xa5), P(0x9ce5, 0xdd, 0xf6), P(0x9ce6, 0x07, 0x30)],
+  // The T-1000 faster (STATUS §38): his walk at the T-800 (state 2, `$A41D`) steps `LDA #$03 / JSR
+  // $DEB8` at `$A45E` — `$DEB8` makes it 1 px on three frames of four and 2 on the fourth (1.25 a
+  // frame). `JSR $DEB8` -> `JSR $DEBE` (its `RTS`): the 3 kept, 3 px a frame; and the 3s at `$A45F`
+  // and `$A45B` (the other floor's) -> 4. All compares bank 1's own at $A000.
+  t1000Fast: [P(0xa461, 0xbe, 0xb8)],
+  t1000Faster: [P(0xa461, 0xbe, 0xb8), P(0xa45f, 0x04, 0x03), P(0xa45b, 0x04, 0x03)],
+  // The bar's boss for level 1's every enemy (STATUS §38): the handlers' table (`$DBEB`/`$DC25` by
+  // `$0547`, the fixed bank) sends the bikers on foot ($0B), in vests ($0D) and on motorbikes ($0A)
+  // to a routine held at `$07F4` (src/cheats.ts BOSS_STUB) which runs the boss's `$E17D` — or, its
+  // health gone below 0, empties the slot as Sarah's goes (`$F4C4`) instead of the boss's death, which
+  // would end the level.
+  bossAll: [P(0xdbf5, 0xf4, 0x6e), P(0xdc2f, 0x07, 0xb9), P(0xdbf6, 0xf4, 0xe8), P(0xdc30, 0x07, 0x98), P(0xdbf8, 0xf4, 0xa8), P(0xdc32, 0x07, 0xb0)],
+  // The T-1000 for the hospital's guards (STATUS §38): area 3's spawn handler (`$801E`/`$8027`, bank
+  // 6) -> a routine held at `$07AD` (src/cheats.ts T1000_STUB) that gives a guard's entry the
+  // T-1000's kind `$8606` before the game's `$9243`.
+  t1000Guards: [P(0x801e, 0xad, 0x43), P(0x8027, 0x07, 0x92)],
 };
 
 if (import.meta.url === `file://${process.argv[1]}`) {
