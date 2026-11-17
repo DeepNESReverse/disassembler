@@ -1,7 +1,7 @@
 /**
  * Pictures of the run on this NES at the frames given, in runs/shots/<frame>.png and one sheet of
  * them all at half size (runs/shots/sheet.png).
- *   node --experimental-strip-types --no-warnings src/experiments/run-shots.ts <frame> …
+ *   HOLD=312:28 node --experimental-strip-types --no-warnings src/experiments/run-shots.ts <frame> …
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../../libs/nes/src/png.ts';

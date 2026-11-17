@@ -72,5 +72,53 @@ its Start checks, so the headless NES now has a pad 2 (`nes.buttons2`, `run.ts`,
   later) and its stage 2 on 32 875; the two do not agree frame by frame from the title on, so neither is
   NesHawk's run.
 
-Open: which way to make the run play to its end (a NesHawk-exact headless NES, the race pinned loader
-by loader until the TAS reaches its ending, or a movie edited for FCEUX).
+The TAS is left there (2026-11-18, the user's call): the run is played by a bot instead (§4).
+
+## 3. The player's cells, immortality, the objects
+
+- **The HUD** (`src/experiments/run-shots.ts`): gun and its ammo, the special weapon (rockets or grenades)
+  and its count, a skull and the lives, the energy bar, the score. The bar is five tiles kept at
+  `$0244-$0248` ($34 a full tile, $2D-$33 one to seven eighths, $00 empty).
+- **The health is `$0312`**: it equals the bar's level on 963 of 1 101 frames, lagging the drawing on the
+  rest (`src/experiments/health-cell.ts 18600 19700`); a new life starts it at $30 (`$E2A6`).
+- **Damage** comes by three routines, all in bank 12 (`who-feeds.ts <from> <to> 312` over the bot's
+  runs): `$A941` (`LDX $0312 / BEQ / DEX / STX`, a shot: −1), `$A964` (`SBC #$02`, a blow: −2) and `$A625`
+  (health − `$71`, the amount the caller gives; the death at 0, `$A639`). **Immortality** is three Game
+  Genie codes, one per routine: `XTKZVOXK` (`$A946` DEX `CA`→NOP `EA`), `AAVXNPZA` (`$A96F` the 2 → 0) and
+  `SZUZPVSE` (`$A631` STA `8D`→LDA `AD`: the new value is not kept). Each compare byte is at its offset
+  in bank 12 only of the 16 8 KB banks, so none can match elsewhere. With only the first, the bot's
+  health still fell (`$A964` on 31 199, `$A625` from 47 452) and it lost every life by 73 397. Holding the cell (`HOLD=312:30`) does the same for the TAS: with it the
+  pinned run of §2 clears stage 2 ("STAGE 2 COMPLETED" ~32 000).
+- **The crosshair** is `$032B` (x) and `$032C` (y), the Punisher's x `$032F` (`src/experiments/pad-cells.ts`);
+  the d-pad moves the crosshair and the Punisher follows it. A shot (`$F0AA`) spawns an object at world
+  x = scroll (`$C9/$CA`) + crosshair x − 3, y = crosshair y + 11.
+- **The objects** are 30 slots, arrays at stride 30, as the spawner `$80CA` fills them
+  (`src/experiments/objects-now.ts`): `$037B,X` the kind ($FF empty), `$0579,X` the type, `$053D,X` the
+  script and `$0501,X` its position, `$04E3,X` flags, `$03B7/$03D5,X` the world x, `$044D/$046B,X` the y.
+  Slot 0 is the Punisher, slot 1 the crosshair, 2-13 enemies and things, 14-29 shots and sparks. The loop
+  at `$81AB` runs slots 13…0 through their scripts (`$8269`; the script opcode's handler from `$F3ED/$F431`).
+- **A shot hits** what `$A821` finds overlapping: a box per object from its pose's table (`$83/$84` left,
+  `$85/$86` right, `$87/$88` top, `$89/$8A` bottom, world coordinates) against the shot's (`$7B-$82`).
+  A gunman hidden behind the parapet has an empty box until he rises.
+- **The special weapon** (B) spends `$0320` and kills one enemy at the crosshair — not the screen.
+
+## 4. The bot (`src/bot.ts`, `src/play.ts`)
+
+From power-on, with `XTKZVOXK` on, no TAS: on the menus it presses Start or A every 20 frames; in play
+it moves the crosshair to the centre of the nearest enemy's hit box as the game last tested it
+(`$A821`), fires every other frame, leaves a target it cannot hurt for a while, and holds right when
+nothing can be hit. `play.ts` writes what it pressed as `fceux/bot.fm2`, so FCEUX plays the same game
+(its old PPU = this NES).
+
+- Stage 1 to its end on its own (the last rooftop gunman stands at the screen's left edge, x = 0; the
+  bot leaves nothing at the edges alone): `src/experiments/bot-try.ts`.
+
+## 5. The saxophonist's melody
+
+The collection's "Unused ($1D)" is the saxophonist's: an object script at PRG `$E197` (bank 7) asks for
+music `$1D` with script opcode `$B6` (handler `$F61E`: the next byte | $80 into the music request
+`$0141`), and a saxophone player appears in the background of stage 1 as it does (frame 11 162 of the
+immortal TAS run; `src/experiments/sound-requests.ts`, `script-music.ts`). The NSF pass found only the
+calls in code, so it was named unused. The same script asks for `$08` ("Unused ($08)", 2.3 s) after a
+conditional jump (`$8C $09`) — a guess: the tune cut off. `$0A` and `$09` have no caller in code or in
+the scripts (byte search for `$B6 $8A` / `$B6 $89`).

@@ -8,6 +8,9 @@
 
 import { Nes, parseRom, BUTTON, type Cartridge } from '../libs/nes/src/nes.ts';
 import { Ppu } from '../libs/nes/src/ppu.ts';
+import { decode, gameGenie } from './game-genie.ts';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { deserialize, serialize } from 'node:v8';
 
 export { BUTTON };
 
@@ -74,6 +77,15 @@ export class Machine {
     if (process.env.DMC_STALL) this.nes.dmcStall = Number(process.env.DMC_STALL);
     if (process.env.OAM_PARITY) this.nes.oamDmaParity = true;
     if (process.env.VBLANK_STRADDLE) this.nes.vblankStraddle = true;
+    // `HOLD=312:28,…`: RAM cells answered with a value, as FCEUX's cheats (`$0312` the health: 40 is
+    // a full bar — immortality, STATUS §4).
+    // `GENIE=XTKZVOXK,…`: Game Genie codes on (game-genie.ts), as FCEUX's CAPTURE_GENIE.
+    const genie = (process.env.GENIE ?? '').split(',').filter(Boolean);
+    if (genie.length) gameGenie(this, genie.map(decode));
+    for (const h of (process.env.HOLD ?? '').split(',').filter(Boolean)) {
+      const [a, v] = h.split(':').map((x) => parseInt(x, 16));
+      this.pins.set(a, v);
+    }
     const read = n.read.bind(n);
     const write = n.write.bind(n);
     // The PPU's open bus as FCEUX (its old PPU, the default) has it — its PPUGenLatch: every write to
@@ -226,4 +238,18 @@ export function loadState(m: Machine, s: State) {
     }
   }
   (m.nes as unknown as { writes: unknown[] }).writes.length = 0;
+}
+
+/**
+ * A save state on disk (v8's serializer): the same records as `saveState`, in `objectsOf`'s order,
+ * plus the RAM. For the long runs, so an experiment can start at frame 89 000 at once (run.ts `at`).
+ */
+export function saveStateFile(m: Machine, path: string) {
+  const recs = [...saveState(m, true).values()];
+  writeFileSync(path, serialize(recs));
+}
+
+export function loadStateFile(m: Machine, path: string) {
+  const recs = deserialize(readFileSync(path)) as Record<string, unknown>[];
+  loadState(m, new Map(objectsOf(m).map((o, i) => [o, recs[i]])));
 }

@@ -7,8 +7,9 @@
  * After `to(f)` the RAM is FCEUX's after frame f (as the capture logs it) and the PPU's picture is
  * the frame FCEUX showed then.
  */
-import { readFileSync } from 'node:fs';
-import { Machine } from './machine.ts';
+import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { basename } from 'node:path';
+import { Machine, loadStateFile, saveStateFile } from './machine.ts';
 import { romFile } from './rom.ts';
 
 /** The TAS as published (converted from the bk2 by bk2-to-fm2.ts). */
@@ -59,6 +60,27 @@ export class Run {
     this.overlay = new Map();
     for (const c of capture) if (c.frame >= from) this.overlay.set(c.frame, c.ram.slice());
     this.overlayFrom = from;
+  }
+
+  /**
+   * A run at movie frame `f`, from a state cached in runs/states/ (made the first time; the key is
+   * the movie's name and size and the switches that change the game: GENIE, HOLD, POLL_WIN,
+   * VBLANK_STRADDLE). The picture comes with the next frame.
+   */
+  static at(f: number): Run {
+    const run = new Run();
+    const env = ['GENIE', 'HOLD', 'POLL_WIN', 'VBLANK_STRADDLE'].map((k) => process.env[k] ?? '').join('_').replace(/[^A-Za-z0-9_]/g, '');
+    const dir = 'runs/states';
+    const path = `${dir}/${basename(FM2)}-${statSync(FM2).size}-${env}-${f}.bin`;
+    if (existsSync(path)) {
+      loadStateFile(run.m, path);
+      run.frame = f;
+    } else {
+      run.to(f);
+      mkdirSync(dir, { recursive: true });
+      saveStateFile(run.m, path);
+    }
+    return run;
   }
 
   /** Run until movie frame `f` has ended and its picture is drawn. */
