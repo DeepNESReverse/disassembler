@@ -5,3 +5,5 @@ fceux/*.play.txt
 fceux/*.old
 fceux/*.log
 fceux/timing/
+out/levels/take.bin.gz
+out/levels/tas.json

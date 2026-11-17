@@ -1,0 +1,89 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "level": 0,
+   "label": "Level 1 — the city streets",
+   "src": "0.png",
+   "w": 1536,
+   "h": 208,
+   "pieces": [
+    {
+     "level": 0,
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "level": 2,
+   "label": "Level 3 — the sewers",
+   "src": "2.png",
+   "w": 2048,
+   "h": 208,
+   "pieces": [
+    {
+     "level": 2,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "level": 3,
+   "label": "Level 4 — the forest",
+   "src": "3.png",
+   "w": 2304,
+   "h": 368,
+   "pieces": [
+    {
+     "level": 3,
+     "x": 0,
+     "y": 0,
+     "w": 2304,
+     "h": 368
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "level": 5,
+   "label": "Level 6 — the cave",
+   "src": "5.png",
+   "w": 3072,
+   "h": 480,
+   "pieces": [
+    {
+     "level": 5,
+     "x": 0,
+     "y": 0,
+     "w": 3072,
+     "h": 480
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "level": 6,
+   "label": "Level 7 — the Dragon Ninja’s base",
+   "src": "6.png",
+   "w": 2560,
+   "h": 400,
+   "pieces": [
+    {
+     "level": 6,
+     "x": 0,
+     "y": 0,
+     "w": 2560,
+     "h": 400
+    }
+   ]
+  }
+ ]
+}

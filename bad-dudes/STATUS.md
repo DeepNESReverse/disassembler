@@ -113,7 +113,90 @@ whatever the RAM says.
 | Cell / address | What |
 | --- | --- |
 | `$02C0` | the level, 0-6 (7 levels); the title uses `07`, `09`, `0A`, `0D` |
+| `$0203:$0202` | the camera x (screen : pixel); `$74` the vertical scroll in a section; `$0241` the section |
+| `$02A7:$02A6`, `$02A4` | the hero's x on the level and his feet's y on the field (`src/experiments/find-hero.ts`, beside his sprites) |
 | `$04CD` | set by the status bar's IRQs (`$D0D0`, `$D081`), cleared by the NMI (`$CB29`); the main loop switches banks only while it is 0 (`$F758`) |
 | `$04DF` | the NMI's frame counter (`$CB2C`); `$F6B3` waits for it to change |
 | `$0220` | the sprite DMA's handshake: the NMI DMAs page 7 while it is non-zero and positive, `$C89F` waits for 0 |
 | `$CA73` / `$FF30` / `$D015` | NMI / reset / IRQ vectors (the last 8 KB bank); the IRQ jumps by `$02C0` through `$D02A` |
+
+## 5. Where a level lies in the cartridge (`src/level.ts`)
+
+Found by following the nametable writes back (`src/vram-origins.ts 400 700`, `src/who-writes.ts`,
+`src/who-reads.ts`, `src/dis.ts`, level 1):
+
+- **The column builder.** The NMI copies a buffer `$0421` to the nametable (`$CEE2`, vertical
+  increment, two tile columns of 26). `$AE42` (bank at `$A000` = PRG `$0E000`) fills it: for each of
+  the 13 block rows (`$0257`) of the screen `($15)`, 16 blocks a row (`$1E` += `$10`), the block's 4
+  tiles at `$25` + 4 × block (`$AC9E`): +0/+2 for the left tile column, +1/+3 for the right.
+  `$ADCB`/`$AEC5` merge `($13),block` (0-3) into the attribute bytes.
+- **The screen.** `$AD78` takes screen `$05` of the list `($2B)`: one word a screen, the CPU address
+  of its layout in the 8 KB bank at `$8000`.
+- **The header.** `$ACF0` takes the 8-byte entry `$AD38` + 8 × `$02C0` (entry 7 when `$02C1` & $C0
+  and `$02C1` & $3F = $0D, the last level's end): the tiles `$25`, the palettes `$13`, a third table
+  `$29` (not read yet) and the screen list `$2B`.
+- **The banks** (`src/experiments/level-banks.ts`, every level of the run): `$8000` = PRG `$4000` for
+  levels 1-2, `$6000` for 3-4, `$8000` for 5-6, `$A000` for 7; `$A000` = PRG `$0E000` throughout.
+- **The camera** is `$0203:$0202` (screen : pixel, `$AB31`). `src/experiments/nt-columns.ts 1700 0 7`:
+  every nametable column equals a column of the decoded screens 0-6; screen 6's first column is in
+  the nametable but the camera stops at 1 280 (`src/experiments/camera-ranges.ts`): level 1 is
+  screens 0-5. A level that only scrolls sideways lies screen n at x = 256 n.
+- **Sections.** Levels 4, 6 and 7 go down in steps (camera-ranges: the vertical scroll `$74` 0-80,
+  0-96, 0-112). At the end of a section the camera stops (its right limit `$89`), goes down while the
+  row builder `$B153` draws the rows below (`$B225`: `$74` up to `$04D8`), then `$74` goes back to 0
+  and the next section's screens are drawn (`src/experiments/builder-log.ts 15200 16100`). Two
+  tables:
+  - `$B308` + 2 × level: a list of the level's sections after the first (levels 4, 6, 7: `$B316`,
+    `$B322`, `$B334`), each 4 bytes: its first screen (`$025A`), the screen after next (`$025B`), the
+    camera's right and left limits in screens (`$89`, `$8A`), read by `$B2CE` with `$0241` the
+    section;
+  - `$B384`: the section changes, 5 bytes each: the new section's first screen (`$04D9`), the screen
+    of rows drawn below while going down (`$04DA`), how far it goes down (`$04D8`: 80, 80 / 80, 96,
+    96 / 80, 112), `$02C2`, the first screen of rows (`$05`), read by `$B340`. Their order is the
+    levels' (4, 6, 7): the values agree with `$04D8`/`$04D9` in the capture
+    (`src/experiments/capture-camera.ts`) on each change.
+  A section's screens lie side by side from x = 256 × its left limit, as far down as the changes
+  before it went: level 4's second section's first screen (`$8E18`) is the first section's screen 3
+  from its row 5 down, then the rows drawn on the way (byte for byte). `level(n).screens` has them
+  placed; where two overlap, the later section's wins.
+- **Levels 2 and 5** (the trucks and the train) are drawn in three bands of their own scroll (lines
+  0-95, 96-192, 193-206: `src/experiments/line-scroll.ts`): the sky and the road scroll fast, the
+  middle band with the camera. Their lists hold 6-row screens (`$60` apart): on the train the cars,
+  laid from the right end leftwards as the camera goes left (`src/experiments/stream-screens.ts 4`:
+  screen 9 at x 1 280, then 8, 7…); on the trucks the skyline, screens 0-3 again and again over a
+  middle band that holds still (448 px, the camera 0-192). The two full screens of the start
+  (`$B87C`: `$A7F8`) are the bands' backdrop. Not on the page yet.
+
+`src/render.ts` → `out/levels/<level>.png`, with the background banks on line 100 and the palette of
+a frame of the TAS inside the level (`LOOK`).
+
+| level (`$02C0`) | screens | px |
+| --- | --- | --- |
+| 1 (0) city streets | 0-5 | 1 536 × 208 |
+| 3 (2) sewers | 0-7 | 2 048 × 208 |
+| 4 (3) forest | 0-3, 6-9, 12-14 in 3 sections | 2 304 × 368 |
+| 6 (5) cave | 0-4, 7-9, 12-14, 17-20 in 4 sections | 3 072 × 480 |
+| 7 (6) the Dragon Ninja's base | 0-3, 6-9, 12-15 in 3 sections | 2 560 × 400 |
+
+## 6. The maps against the game, every 10th frame of the TAS (`src/check.ts 10`)
+
+On every 10th frame, every world tile wholly inside the field (the lines drawn with line 120's
+scroll) is looked up in the PPU's nametable and compared with the decoded one, tile and palette.
+The place is the camera (`$0203:$0202`; y the sections' drops + `$74`), searched ±8 px and ± a drop
+(the frame is drawn with the scroll the NMI set from the frame before).
+
+| level | frames | something else | only shifted | differ | tiles apart |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 1 city streets | 224 | 8 | 0 | 20 | 732 of 171 623 |
+| 3 sewers | 389 | 0 | 0 | 0 | 0 |
+| 4 forest | 466 | 1 | 44 | 0 | 0 |
+| 6 cave | 612 | 0 | 11 | 76 | 5 651 of 478 085 |
+| 7 the base | 920 | 301 | 107 | 88 | 1 733 of 363 081 |
+
+- Level 1: the tiles apart are two columns of 6 tiles set to 0 by `$CC8D` (it runs on `$02C0` = 0
+  only): a door the enemies come out of.
+- Level 6: row 24 (the floor's last row) by `$D9F3` and the column builder over it; not explained yet.
+- Level 7: tiles by `$CCE3` (like level 1's doors), palettes of the bottom row (the attribute byte
+  is shared with the status bar's rows); the 301 frames are the end after the last section (the
+  camera back to the left and up: header 7), not on the map yet.
+- "Only shifted" by -3, -3: frames of a shaking screen.
