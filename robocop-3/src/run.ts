@@ -48,6 +48,21 @@ export function pinPolls(m: Machine, completed: () => number) {
   };
 }
 
+/**
+ * Off the run (a hack's clip, a level started by a code), where nothing pins the race: the status
+ * bar's wait at `$D1C4` sees the vblank flag whenever it reads `$2002` in vblank (lines 241-260) —
+ * the way FCEUX can leave the loop when no sprite-0 hit comes (STATUS §3). Here the NMI's own read
+ * clears the flag before the loop's, and the game would stay in the loop for good (level 2 started
+ * from the title, STATUS §12; FCEUX runs it, `fceux/hack/`).
+ */
+export function leaveOnFlag(m: Machine) {
+  const before = m.answer;
+  m.answer = (a, v, pc) => {
+    v = before ? before(a, v, pc) : v;
+    return pc === 0xd1c4 && (a & 0xe007) === 0x2002 && m.nes.line === 240 ? v | 0x80 : v;
+  };
+}
+
 /** The capture frame this NES's first line 241 ends (sync.ts --off 2). */
 export const FIRST = 2;
 

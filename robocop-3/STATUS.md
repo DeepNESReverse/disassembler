@@ -306,3 +306,54 @@ through each, in the game, from a frame of the run.
   get a ring with no number ("taken by our walk"), the out-of-reach `$23`s a dashed one. Checked in
   the browser: the spans (park 18 807-19 342, refinery 19 587-20 357), the W and the P leaving the
   map after their frames, no console errors.
+
+## 12. Hacks: Game Genie codes (`src/hack-sets.ts`, `cheats.json`, `fceux/GAME-GENIE.md`, `src/hacks.ts`)
+
+Each code is tried on the run here (`src/experiments/hack-try.ts <from> <to> <sets>`: the cells asked,
+with and without, and where the two runs part) and in FCEUX itself (`fceux/hack/try-all.sh`: the game
+skill's `capture.sh` with `CAPTURE_GENIE`, FCEUX's own `emu.addgamegenie`; `src/experiments/hack-fceux.ts`
+reads the captures). Every code is eight letters; `$C000-$FFFF` is the fixed bank (14/15, the only ones the
+run ever has there, `src/experiments/compare-banks.ts`), and the title's two are bank 10's alone.
+
+- **The body** is four parts, `$06A0-$06A3` (25 each at the start; the status bar's Efficiency % is
+  their sum less one, the robot's picture shows each). A hit is `$F15B` (A the harm into `$E2`):
+  `$0699` the part hit, `$06A0,X` less it, never below 0; all four at 0 and `$3D` = 2, the end
+  (`$F1A1`-`$F1BE`). **Immortal**: `STA $06A0,X` at `$F1A1` → `LDA` (SUXYPOSO). On the whole run here
+  the run stays the same (level and x on every frame) and ends with the parts at 34/54/44/54 for
+  0/0/16/0; in FCEUX the parts never go below 25.
+- **Fuel** (`$0640`, 3 at a level's start, `$C356`; FUEL sets 3): A in the flight counts `$0641` down
+  and at 0 `DEC $0640` (`$D7A8`) — 256 frames a unit. **Never runs out**: `DEC` → `LDA` (SXXSANVK).
+  A held from 8 300: without, 3 → 2 → 1 → 0 on 8 558, 8 814, 9 070 and RoboCop falls (9 083); with,
+  3 throughout. In FCEUX with immortal, 3 throughout (the TAS then parts on level 3: it flew with less).
+- **The weapons** are two levels, `$1C` the gun (FIRE, RAPID, 3 WAY on the status bar) and `$1D` the
+  missiles (MISSILE, HOMING, BANG), `$0659` the one in hand (Select). A gold W raises `$1C` to at most 2
+  and sets its rounds `$065E,X` from `$F065` (RAPID 200, 3 WAY 100); a blue W `$1D` and `$0661,X` from
+  `$F068` (HOMING 5, BANG 2) (`$EFC1`, `$EFD9`). A shot (`$DD2C`) takes a round of the level in hand and
+  at 0 drops it a step (`DEC $1C` `$DD3C`, `DEC $1D` `$DD4A`; BANG's own path `$DCFA` `DEC $0663` /
+  `DEC $1D` `$DD19`). A level's start sets both to 0 (`LDA #$00 / STA $1C / STA $1D / STA $0659`,
+  `$C098`).
+  - **At their best from each level's start**: `#$00` → `#$02` and `STA $0659` → `BIT` (ZEOKPAAA
+    GXOKTESE). From 700: `$1C` and `$1D` 2 from 795 on. In FCEUX 2 throughout the run (which parts at
+    once: it was played with less).
+  - **Never run down**: the three `DEC`s → `BIT` (GZOSOIVG GZUSKIVG GZKSXIVG). Level 2, 3 700-8 100:
+    HOMING's last missile drops `$1D` 1 → 0 on 6 804 without; with, it stays 1.
+- **The jump** starts `$0368` (the hero's y speed, `$91` += it a frame, one nearer `$035B` every
+  `$038F` = 4 frames) at `LDA #$FB` (`$D4F3`). `src/experiments/jump-try.ts 1120`: #$FB 65 px up,
+  #$FA 90 (XNNIGKUN), #$F9 119 (ONNIGKUN: the park's ledge, §11, is 92 above the ground), #$F8 152
+  (ENNIGKUN), #$F7 174.
+- **Start on any level**: the title's new game is `LDA #$00 / STA $06A5 / STA $03 / STA $06CA / JMP
+  $80F4` (`$8592`, bank 10); a level's start takes `$03` from `$06CA,X` (X = `$06A9`, 0; `$C0A1`) and
+  a level's end writes the next there (`$C1D3`). The `#$00` at `$8593` is read in banks 0, 2 and 6
+  too (`src/experiments/addr-reads.ts`: 1, 8 and 1 reads of 00 over the run), so the codes turn
+  `STA $03` at `$8597` into `LDA #n` (`$8597`/`$8598` are bank 10's alone) and `STA $06CA` stores it:
+  OXOAYISE alone is level 4, with PEOEAILA / ZEOEAILA / GEOEAILA levels 2 / 3 / 5. In FCEUX (the run's
+  title presses, then nothing) each starts its level on frame 796 and none lags after 801.
+  - Here level 2 begun so stays black: its first frames give sprite 0 no background to hit, the NMI
+    runs to line 52, and the status bar's wait (`$D1C4`, §3) never reads `$2002` with the flag up.
+    FCEUX leaves the wait; `run.ts`'s `leaveOnFlag` (for clips away from the run) gives the wait's
+    reads on line 240 the flag, and the level plays.
+- Not found yet: enemies dying of one shot — the shots' handler (`$DDA5`, slots 4-6) holds no hit
+  test of its own, and the enemies' handlers are in the levels' banks.
+- **The hacks page** (`src/hacks.ts <dir>`): a clip of each from the run, the game above and the code
+  below (the jumps four across), and the level starts as stills begun by their codes (here with
+  `leaveOnFlag`).
