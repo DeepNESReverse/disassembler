@@ -12,7 +12,7 @@ import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/
 import { mountRunPage } from '/src/maps-run/run-page.js';
 
 const W = 256, TOP = 0, H = 207;
-const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88;
+const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88, SCROLL = 4480;
 const PUBLIC = !!window.CART_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
 /** The page's levels (src/maps.ts → maps.json). */
@@ -35,6 +35,13 @@ const runOf = (line) => {
   let r = 0;
   for (let k = 1; k < state[12]; k++) if (state[BANKS + 9 * k] <= line) r = k;
   return BANKS + 9 * r + 1;
+};
+/** The field's scroll on a frame line, from the runs of src/take-pack.ts: [x, y at line 0]. The
+ *  trucks and the train have three bands; every other level one. */
+const scrollOf = (line) => {
+  let b = SCROLL + 1;
+  for (let k = 1; k < state[SCROLL]; k++) if (state[SCROLL + 1 + 5 * k] <= line) b = SCROLL + 1 + 5 * k;
+  return [state[b + 1] | (state[b + 2] << 8), state[b + 3] | (state[b + 4] << 8)];
 };
 /** A CHR byte at PPU address `a` through the banks of the run at `bank`. */
 const chrAt = (bank, a) => chr[state[bank + (a >> 10)] * 0x400 + (a & 0x3ff)];
@@ -94,12 +101,12 @@ const run = {
       return run.last;
     }
     const ctrl = state[6], mask = state[7];
-    const planeX = state[8] | (state[9] << 8), planeY = state[10] | (state[11] << 8);
     const backdrop = rgb(pal(0));
     const bgTable = (ctrl & 0x10) << 8;
     for (let y = 0; y < H; y++) {
       const line = TOP + y;
       const bank = runOf(line);
+      const [planeX, planeY] = scrollOf(line);
       const py = (planeY + line) % 480, row = (py % 240) >> 3, fy = py & 7, top = py >= 240 ? 2 : 0;
       for (let x = 0; x < W; x++) {
         const i = y * W + x;

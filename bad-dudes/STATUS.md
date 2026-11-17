@@ -159,13 +159,35 @@ Found by following the nametable writes back (`src/vram-origins.ts 400 700`, `sr
   before it went: level 4's second section's first screen (`$8E18`) is the first section's screen 3
   from its row 5 down, then the rows drawn on the way (byte for byte). `level(n).screens` has them
   placed; where two overlap, the later section's wins.
+- **Every level starts with two whole screens.** `$A81B` → `$AC40` draws 14 block rows of a layout
+  straight to the PPU, row by row (`src/experiments/screen-draws.ts 0 33100`): level 1 the screens
+  at `$8A64`/`$8B54`, the trucks 7 and 8, the sewers 0 and 1, the forest `$8978`/`$8A68`, the train
+  13 and 14, the cave `$8BFA`/`$8CEA`, the base 0 and 1, into nametables 0 and 1.
 - **Levels 2 and 5** (the trucks and the train) are drawn in three bands of their own scroll (lines
-  0-95, 96-192, 193-206: `src/experiments/line-scroll.ts`): the sky and the road scroll fast, the
-  middle band with the camera. Their lists hold 6-row screens (`$60` apart): on the train the cars,
-  laid from the right end leftwards as the camera goes left (`src/experiments/stream-screens.ts 4`:
-  screen 9 at x 1 280, then 8, 7…); on the trucks the skyline, screens 0-3 again and again over a
-  middle band that holds still (448 px, the camera 0-192). The two full screens of the start
-  (`$B87C`: `$A7F8`) are the bands' backdrop. Not on the page yet.
+  0-95, 96-191, 192-207; block rows 0-5, 6-11, 12: `src/experiments/line-scroll.ts`), their lists
+  hold 6-row screens (`$60` apart). `src/experiments/nt-dump.ts 2500 33100 20` keeps the nametables
+  every 20th frame; `src/experiments/band-match-dump.ts` matches their columns against the screens.
+  - **The train**: the middle band scrolls with the camera (x = camera mod 512) from 1 600 down
+    to 0; its cars are screens 4-11 streamed in from the right end leftwards, screen k at x = 256
+    (k - 4) (`stream-screens.ts 4`: screen 9's last column at x 1 520 when the camera is at 1 584).
+    The sky and the track are rows 0-5 and 12 of the start's screens 13 and 14, never written
+    again (the same columns at frames 19 300, 26 000 and 32 000): the map repeats them every 512 px.
+  - **The trucks**: the middle band and the road scroll with the camera from 0 to 192 (frames
+    2 540-9 300); the sky streams screens 0-3 (6 rows) on its own scroll. At the end the stream
+    brings screen 5 into block columns 8-15 of nametable 1 and screen 6 (12 rows, columns 0-8) into
+    nametable 0 (`stream-screens.ts 1`, FROM=8000: frames 8 609 and 9 319); then every band
+    scrolls with the camera from 192 to 384, one picture (frame 9 600: the sky over x 256-383 is
+    screen 3's, over 384-511 screen 5's, 512-655 screen 6's; the trucks screens 7 and 8's rows
+    6-11). The map is that last picture, 640 px.
+- **Level 7's corridor and the helicopter** (map 7 in `level.ts`). After the last section
+  (`$0241` = 3, frame 44 762) `$ACE5` → `$AC40` draws screens 19 and 20 of level 7's list whole,
+  and the camera goes left from 1 024 to 0 while the column builder brings in 18, 17, 16
+  (`stream-screens.ts 6`, FROM=44700: screen 18's last column at x 748 with the camera at 862):
+  screen k at x = 256 (k - 16). The bosses come again along it. From frame 47 761 `$02C1` = `$CD`
+  puts the header's entry 7 in force: its tiles `$9450` and palettes `$9644` (read by the column
+  copy `$CEE2`, `src/vram-origins.ts 47700 47960`) make screen 16 the helicopter on the roof,
+  drawn with the scene's own CHR banks (frame 47 950). Entry 7's screen-list word (`$8D30`) is
+  not used as a list there.
 
 `src/render.ts` → `out/levels/<level>.png`, with the background banks on line 100 and the palette of
 a frame of the TAS inside the level (`LOOK`).
@@ -174,29 +196,40 @@ a frame of the TAS inside the level (`LOOK`).
 | --- | --- | --- |
 | 1 (0) city streets | 0-5 | 1 536 × 208 |
 | 3 (2) sewers | 0-7 | 2 048 × 208 |
+| 2 (1) the trucks | 7, 8, 3, 5, 6 in bands | 640 × 208 |
 | 4 (3) forest | 0-3, 6-9, 12-14 in 3 sections | 2 304 × 368 |
+| 5 (4) the train | 4-11 over 13, 14 | 1 856 × 208 |
 | 6 (5) cave | 0-4, 7-9, 12-14, 17-20 in 4 sections | 3 072 × 480 |
 | 7 (6) the Dragon Ninja's base | 0-3, 6-9, 12-15 in 3 sections | 2 560 × 400 |
+| 7, the corridor (map 7) | 16 (the helicopter, entry 7's tiles)-20 | 1 280 × 208 |
 
 ## 6. The maps against the game, every 10th frame of the TAS (`src/check.ts 10`)
 
 On every 10th frame, every world tile wholly inside the field (the lines drawn with line 120's
-scroll) is looked up in the PPU's nametable and compared with the decoded one, tile and palette.
+scroll; on the trucks and the train the band that goes with the camera) is looked up in the PPU's
+nametable and compared with the decoded one, tile and palette.
 The place is the camera (`$0203:$0202`; y the sections' drops + `$74`), searched ±8 px and ± a drop
 (the frame is drawn with the scroll the NMI set from the frame before).
 
 | level | frames | something else | only shifted | differ | tiles apart |
 | --- | ---: | ---: | ---: | ---: | --- |
 | 1 city streets | 224 | 8 | 0 | 20 | 732 of 171 623 |
+| 2 the trucks | 806 | 1 | 0 | 1 | 181 of 356 889 |
 | 3 sewers | 389 | 0 | 0 | 0 | 0 |
 | 4 forest | 466 | 1 | 44 | 0 | 0 |
+| 5 the train | 1 391 | 0 | 0 | 0 | 0 |
 | 6 cave | 612 | 0 | 11 | 76 | 5 651 of 478 085 |
-| 7 the base | 920 | 301 | 107 | 88 | 1 733 of 363 081 |
+| 7 the base | 572 | 16 | 105 | 88 | 1 733 of 363 081 |
+| 7, the corridor | 348 | 20 | 1 | 42 | 1 209 of 247 328 |
 
 - Level 1: the tiles apart are two columns of 6 tiles set to 0 by `$CC8D` (it runs on `$02C0` = 0
   only): a door the enemies come out of.
 - Level 6: row 24 (the floor's last row) by `$D9F3` and the column builder over it; not explained yet.
+- Level 2: frame 3 664, where the sky's scroll happened to equal the camera's and the streamed
+  skyline was taken into the field.
 - Level 7: tiles by `$CCE3` (like level 1's doors), palettes of the bottom row (the attribute byte
-  is shared with the status bar's rows); the 301 frames are the end after the last section (the
-  camera back to the left and up: header 7), not on the map yet.
+  is shared with the status bar's rows).
+- The corridor: 28 tiles of screen 20 blanked by `$CCE3` while the camera waits at 1 024 (frames
+  44 924-45 174, back when the columns are built again); the helicopter's scene by `$D9F3`; the
+  20 frames are the helicopter going up out of the field.
 - "Only shifted" by -3, -3: frames of a shaking screen.

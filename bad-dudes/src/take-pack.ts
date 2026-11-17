@@ -10,7 +10,9 @@
  *   (0-479) at line 0, from line 120's scroll   12 the number of CHR bank runs, 16-87 the runs:
  *   9 bytes each, the first line and the 1 KB CHR bank in each slot $0000-$1FFF   88-91 x, y (int16)
  *   on the page's level (the same: a level is one map)   96-351 the sprite memory   352-383 the
- *   palette   384-4479 the four nametables (mirroring applied)
+ *   palette   384-4479 the four nametables (mirroring applied)   4480-4500 the field's scroll by
+ *   lines: a count and up to 4 runs (first line, x u16, y at line 0 u16); the trucks and the train
+ *   have three bands of their own scroll (STATUS §5)
  * and the frame's sound-chip writes (owner 0: music and effects are not told apart yet).
  *
  * The place: x is the camera ($0203:$0202) moved to agree with the scroll the field was drawn with
@@ -29,9 +31,9 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { Run } from './run.ts';
-import { changesOf, level, tileAt, type Level } from './level.ts';
+import { changesOf, level, mapOf, tileAt, type Level } from './level.ts';
 import { LEVELS, pageOf } from './maps.ts';
-import { BANKS, FIELD, FIELD_TOP, MAP, NT, OAM, PAL, SIZE } from './take-pack-layout.ts';
+import { BANKS, FIELD, FIELD_TOP, MAP, NT, OAM, PAL, SCROLL, SIZE } from './take-pack-layout.ts';
 
 const run = new Run();
 const m = run.m;
@@ -87,6 +89,25 @@ function shownAt(sx: number, sy: number) {
   return { tile: state[base + row * 32 + col], palette: (attr >> ((((row >> 1) & 1) << 2) | (((col >> 1) & 1) << 1))) & 3 };
 }
 
+/** Lines drawn with line 120's scroll: the band that goes with the camera. */
+const withCamera = new Uint8Array(240);
+function bands() {
+  const fy = (y: number, l: number) => (((y - l) % 480) + 480) % 480;
+  let runs = 0;
+  for (let l = 0; l < FIELD; l++) {
+    const x = m.lineX[l] & 511;
+    const y = fy(m.lineY[l], l);
+    const b = SCROLL + 1 + 5 * (runs - 1);
+    if (runs === 0 || state[b + 1] !== (x & 255) || state[b + 2] !== x >> 8 || state[b + 3] !== (y & 255) || state[b + 4] !== y >> 8) {
+      if (runs === 4) break;
+      const c = SCROLL + 1 + 5 * runs++;
+      state.set([l, x & 255, x >> 8, y & 255, y >> 8], c);
+    }
+  }
+  state[SCROLL] = runs;
+  for (let l = 0; l < 240; l++) withCamera[l] = +(m.lineX[l] === m.lineX[120] && fy(m.lineY[l], l) === fy(m.lineY[120], 120));
+}
+
 /** Tiles of the map apart with the field's top-left at (x, y), and how many were looked at. */
 function misses(l: Level, x: number, y: number): { n: number; all: number } {
   let n = 0;
@@ -95,8 +116,9 @@ function misses(l: Level, x: number, y: number): { n: number; all: number } {
     for (let tx = Math.max(0, Math.ceil(x / 8)); tx < l.width / 8 && tx * 8 - x + 8 <= 256; tx++) {
       const want = tileAt(l, tx, ty);
       if (!want) continue;
-      all++;
       const line = FIELD_TOP + ty * 8 - y;
+      if (!withCamera[line] || !withCamera[line + 7]) continue;
+      all++;
       const p = shownAt(tx * 8 - x, line);
       const q = shownAt(tx * 8 - x + 7, line + 7);
       if (p.tile !== want.tile || p.palette !== want.palette || q.tile !== want.tile || q.palette !== want.palette) n++;
@@ -119,13 +141,14 @@ for (let f = 0; f <= total; f++) {
   writes.length = 0;
   if (f > 0) run.to(f);
   const r = m.ram;
-  const lv = r[0x2c0];
+  const lv = mapOf(r);
   const n = f > 280 ? pageOf(lv) : 0;
   state[0] = n;
   state[12] = runs;
   const planeX = m.lineX[120];
   const planeY = (((m.lineY[120] - 120) % 480) + 480) % 480;
   (state[8] = planeX & 255), (state[9] = planeX >> 8), (state[10] = planeY & 255), (state[11] = planeY >> 8);
+  bands();
   const b = f * SIZE;
   states.set(state, b);
   sounds.push(writes.slice());

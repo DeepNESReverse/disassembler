@@ -3,8 +3,8 @@
  *   node --experimental-strip-types --no-warnings src/check.ts [step] [level …]
  *   EXAMPLES=1 : a few differing tiles per level;  DUMP=1 : all of them
  *
- * The field is the screen lines drawn with the scroll of line 120 (above the status bar; the trucks'
- * and the train's levels have three bands of their own scroll and are left out here). For every
+ * The field is the screen lines drawn with the scroll of line 120 (above the status bar; on the
+ * trucks and the train, the band that scrolls with the camera, the whole field when they all do). For every
  * world tile wholly inside the field, the tile the PPU shows there — its nametable cell, found
  * through that line's scroll (machine.ts lineX/lineY) — is compared with the decoded one: tile
  * number and palette. Each frame is drawn from the camera of the frame before (the NMI writes
@@ -14,11 +14,11 @@
  * than half the tiles differ shows something else (a text screen, a fade) and is counted apart.
  */
 import { Run } from './run.ts';
-import { changesOf, level, tileAt, type Level } from './level.ts';
+import { changesOf, level, mapOf, tileAt, type Level } from './level.ts';
 
 const args = process.argv.slice(2).map(Number);
 const step = args[0] || 1;
-const wanted = new Set(args.length > 1 ? args.slice(1) : [0, 2, 3, 5, 6]);
+const wanted = new Set(args.length > 1 ? args.slice(1) : [0, 1, 2, 3, 4, 5, 6, 7]);
 
 const run = new Run();
 const m = run.m;
@@ -98,7 +98,7 @@ type Stats = { frames: number; tiles: number; bad: number; badFrames: number; sh
 const stats = new Map<number, Stats>();
 for (let f = 284; f < run.pads.length; f += step) {
   run.to(f);
-  const n = m.ram[0x2c0];
+  const n = mapOf(m.ram);
   if (!wanted.has(n)) continue;
   if ((m.lineMask[120] & 0x08) === 0) continue;
   const fl = field();
@@ -108,7 +108,7 @@ for (let f = 284; f < run.pads.length; f += step) {
   let s = stats.get(n);
   if (!s) stats.set(n, (s = { frames: 0, tiles: 0, bad: 0, badFrames: 0, shifted: 0, other: 0, kinds: new Map(), shifts: new Map(), spots: new Map(), examples: [] }));
   s.frames++;
-  const changes = changesOf(n);
+  const changes = changesOf(n); // none on map 7: the corridor lies at y 0
   const section = Math.min(m.ram[0x241], changes.length);
   const drop = changes.slice(0, section).reduce((t, c) => t + c.down, 0);
   const base = { x: (m.ram[0x203] << 8) | m.ram[0x202], y: drop + m.ram[0x74] };
