@@ -13,7 +13,7 @@ One folder per game:
 | [`spelunker/`](spelunker) | The cave drawn whole from the cartridge with a TAS by yuigenron2 played over it. |
 | [`xevious/`](xevious) | The sixteen areas gathered from the game, checked frame by frame, and a sandbox to fit them into one map. |
 | [`simpsons-the-bart-vs-the-world/`](simpsons-the-bart-vs-the-world) | ktwo's "best ending" TAS converted from BizHawk and played in step with FCEUX; the levels next. |
-| [`punisher-the/`](punisher-the) | XTREMAL93's maximum-kills TAS converted from BizHawk and played in step with FCEUX; the levels next. |
+| [`punisher-the/`](punisher-the) | XTREMAL93's maximum-kills TAS converted from BizHawk; FCEUX does not play it yet (the title's loaders race the vblank). |
 | [`robocop-3/`](robocop-3) | dragonxyk's TAS converted from FCEU's old `.fcm` and played in step with FCEUX; the levels next. |
 
 ## Getting it
