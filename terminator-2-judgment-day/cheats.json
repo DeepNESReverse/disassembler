@@ -964,7 +964,7 @@
       "id": "t1000-fast",
       "name": "The T-1000 walks faster",
       "pick": "t1000-speed",
-      "note": "×2.4: 3 px a frame for 1¼, faster than the T-800 walks (§38)",
+      "note": "×2.4: 3 px a frame for 1¼, faster than the T-800 walks; on the hospital’s floor where he already walks 3 it changes nothing (§38)",
       "genie": [
         "VLVZPKEU"
       ]
@@ -973,7 +973,7 @@
       "id": "t1000-faster",
       "name": "The T-1000 walks much faster",
       "pick": "t1000-speed",
-      "note": "×3.2: 4 px a frame (§38)",
+      "note": "×3.2: 4 px a frame, on every floor (§38)",
       "genie": [
         "VLVZPKEU",
         "GASXYGLA",

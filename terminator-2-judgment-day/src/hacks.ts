@@ -149,6 +149,16 @@ const HACKS: Hack[] = [
     fceuxOnly: 'Besides its two Genie codes it keeps a small routine in the console’s RAM, in cells the game never uses: the Lua script does it; by hand, add its 11 or 18 address:value cheats too (Tools › Cheats).',
   },
   {
+    id: 'boss-all',
+    of: ['boss-all'],
+    name: 'Every enemy of level 1 is the bar’s boss',
+    gives: 'The truck stop’s and the bar’s bikers — on foot, in vests, on motorbikes — come as the bar’s boss, fighting as he does, three and four at once. Killed, one vanishes; only the real boss at the bar’s end ends the level.',
+    game: 'Bikers with bats and chains; the boss waits alone at the end of the bar.',
+    // The truck stop's first wave, the T-800 standing (immortal, so the bosses cannot end it).
+    clip: { cheats: ['boss-all', 'immortal'], from: 1300, pads: [[420, 0]], show: [1520, 1700], poster: 1640, band: [88, 128], compare: true },
+    fceuxOnly: 'Besides its six Genie codes it keeps a small routine in the console’s RAM, in cells the game never uses: the Lua script does it; by hand, add the 11 address:value cheats too (Tools › Cheats). A Game Genie alone cannot do it.',
+  },
+  {
     id: 'jump-shot',
     of: ['jump-shot'],
     name: 'Shoot in the jump',
@@ -273,6 +283,25 @@ const HACKS: Hack[] = [
     clip: { cheats: ['t1000'], from: 16810, pads: [[2, R], ...taps(100)], show: [16826, 16905], poster: 16846, band: [16, 80], compare: true },
   },
   {
+    id: 't1000-speed',
+    of: ['t1000-fast', 't1000-faster'],
+    name: 'The T-1000 walks faster',
+    gives: 'He comes at the T-800 at 3 or 4 pixels a frame — faster than the T-800 walks (2): no walking away from him.',
+    game: '1¼ pixels a frame — a step of 1, and of 2 every fourth frame — but for one floor of the hospital, where he already walks 3 (there the faster code changes nothing, the much faster one makes it 4).',
+    // A guard made a T-1000 (the hospital's first floor, where the game's T-1000 walks 1¼), the T-800 standing: the three from the same frame.
+    clip: { cheats: ['t1000-guards', 'immortal'], from: 12970, pads: [[200, 0]], show: [13020, 13110], poster: 13060, band: [120, 104], variants: [['t1000-guards', 'immortal'], ['t1000-guards', 'immortal', 't1000-fast'], ['t1000-guards', 'immortal', 't1000-faster']], labels: ['the game', 'faster', 'much faster'], caption: 'with the guards as T-1000s, so that one walks in at the start' },
+  },
+  {
+    id: 't1000-guards',
+    of: ['t1000-guards'],
+    name: 'The hospital’s guards are T-1000s',
+    gives: 'Every guard of the hospital comes as the policeman T-1000: he walks at the T-800, shoots, and splashes apart and pulls himself together when beaten. Doors, the elevator and the hospital’s own T-1000s stay as they are.',
+    game: 'Guards with pistols; the T-1000 comes only a few times. (Cyberdyne’s guards stay guards: its sprites have no T-1000.)',
+    // The first guard of the hospital walks in from the right (12 988); the run's own pads.
+    clip: { cheats: ['t1000-guards', 'immortal'], from: 12970, pads: [[160, -1]], show: [12990, 13140], poster: 13060, band: [120, 104], compare: true },
+    fceuxOnly: 'Besides its two Genie codes it keeps a small routine in the console’s RAM, in cells the game never uses: the Lua script does it; by hand, add the 17 address:value cheats too (Tools › Cheats). A Game Genie alone cannot do it.',
+  },
+  {
     id: 'deposit-all',
     of: ['deposit-all'],
     name: 'One delivery counts as all ten bombs',
@@ -303,12 +332,12 @@ const GROUP_OF: Record<string, string> = {
   start: 'Levels',
   gun: 'The T-800', ammo: 'The T-800', pose: 'The T-800', power: 'The T-800',
   // Those that keep a routine in the console's RAM: FCEUX's Lua script (or its RAM cheats), not a Genie alone.
-  'jump-shot': 'Lua scripts', 'kill-all': 'Lua scripts', 'punch-speed': 'Lua scripts',
+  'jump-shot': 'Lua scripts', 'kill-all': 'Lua scripts', 'punch-speed': 'Lua scripts', 'boss-all': 'Lua scripts', 't1000-guards': 'Lua scripts',
   immortal: 'The T-800', lives: 'The T-800', walk: 'The T-800', 'jump-high': 'The T-800', 'jump-far': 'The T-800',
   'level-1': 'Level 1 — the truck stop and the bar', boss: 'Level 1 — the truck stop and the bar',
   biker: 'Level 1 — the truck stop and the bar', punch: 'Level 1 — the truck stop and the bar',
   unlock: 'Level 1 — the truck stop and the bar', 'reel-short': 'Level 1 — the truck stop and the bar', 'bar-boss': 'Level 1 — the truck stop and the bar',
-  noclip: 'Level 2 — the flood channel', 'bike-slow': 'Level 2 — the flood channel', elevator: 'Level 3 — the hospital', t1000: 'Level 3 — the hospital',
+  noclip: 'Level 2 — the flood channel', 'bike-slow': 'Level 2 — the flood channel', elevator: 'Level 3 — the hospital', t1000: 'Level 3 — the hospital', 't1000-speed': 'Level 3 — the hospital',
   'deposit-all': 'Level 4 — Cyberdyne', 'carry-all': 'Level 4 — Cyberdyne', timer: 'Level 4 — Cyberdyne',
 };
 

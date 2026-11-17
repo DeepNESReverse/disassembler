@@ -876,6 +876,10 @@ bar's boss; levels 3 and 4's enemies all the T-1000; Sarah and John killable. Th
   frame, measured 10 px each 8 frames in Cyberdyne. `JSR $DEB8` → `JSR $DEBE` (its `RTS`, the 3
   kept): 3 px a frame (237, 261, 285, 309 each 8 frames); with `$A45F` and `$A45B` 3 → 4: 4 px a
   frame (359, 375, 391, 407 each 4 frames in the hospital, cheats.json's own). The T-800 walks 2.
+  On the floor where `$F7` = $50 — the hospital's top, the T-1000 of 16 800 — the game's own step is
+  already 3 (the T-800 walking left from 16 840, the T-1000 closing 1 px a frame on screen with the
+  camera's 2): `t1000-fast` changes nothing there, `t1000-faster` makes it 4 (`$A45B`). The
+  Hacks clip is on the first floor, a guard made a T-1000 (from 12 970: 1.25, 3, 4 px a frame).
   `$A460`'s `JSR` byte was the first try, but bank 11 has its 20 too and is at `$A000` in the run
   (`src/experiments/compare-banks.ts`: the banks with a code's compare at its window, and of those the
   ones the run ever has there); `$A461`'s B8 is bank 1's alone. Cheats `t1000-fast`, `t1000-faster`.
