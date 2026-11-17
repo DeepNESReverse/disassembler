@@ -169,6 +169,24 @@ const run = {
   },
 };
 
+/**
+ * The path starts hidden on the trucks (2) and the train (5): there the Dude rides bands that scroll
+ * under him, so his way on the map is a scribble. The switch keeps two choices, one for those two
+ * maps and one for the rest, each as the viewer last set it.
+ */
+const PATH_OFF = new Set([2, 5]);
+const pathOn = { band: false, rest: true };
+const pathGroup = (n) => (PATH_OFF.has(n) ? 'band' : 'rest');
+function pathFor(n) {
+  const box = document.getElementById('trailBox');
+  if (!box) return;
+  box.onclick ??= () => {
+    pathOn[pathGroup(page.cur)] = box.checked;
+  };
+  const want = pathOn[pathGroup(n)];
+  if (box.checked !== want) (box.checked = want), box.dispatchEvent(new Event('change'));
+}
+
 let page = null;
 page = mountRunPage({
   title: 'Bad Dudes',
@@ -189,7 +207,7 @@ page = mountRunPage({
   css: '.isp{position:absolute;image-rendering:pixelated;pointer-events:none}.isp.glow{filter:drop-shadow(0 0 2px #ffcf3a) drop-shadow(0 0 4px #ffcf3a)}.item{position:absolute;border:3px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #0008,0 0 14px #ffcf3a;pointer-events:none;animation:ipulse 1.2s ease-in-out infinite}.item b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#ffcf3a;color:#000;font:bold 12px system-ui;padding:0 5px;border-radius:3px}.item.off{border-style:dashed;animation:none;opacity:.8}@keyframes ipulse{50%{opacity:.55}}',
   layersBelow: '<div id="itemLayer"></div>',
   headerHtml: iconToggle({ id: 'itemBox', icon: `<img src="${LEVELS}kinds/1a.png" alt="">`, label: 'items', colour: '#ffcf3a', count: 'itemN', checked: true, title: 'What the red ninjas leave where they fall — the nunchaku, the knife, a can (energy), a clock (time): the game&#39;s own picture where it fell in Kirkq&#39;s run, numbered in the order the run takes them (a dashed ring: one the run leaves); while the run plays an item shows from the frame it falls to the frame it is taken' }),
-  onPick: () => showItems(),
+  onPick: (n) => (pathFor(n), showItems()),
   onZoom: () => showItems(),
   onMouse: (x, y) => {
     document.getElementById('pos').textContent = `x ${x} y ${y}`;
