@@ -13,7 +13,7 @@
  *   palette   384-4479 the four nametables (mirroring applied)   4480-4500 the field's scroll by
  *   lines: a count and up to 4 runs (first line, x u16, y at line 0 u16); the trucks and the train
  *   have three bands of their own scroll (STATUS §5)
- * and the frame's sound-chip writes (owner 0: music and effects are not told apart yet).
+ * and the frame's sound-chip writes with their owner: $40 the music's, $80 an effect's (STATUS §7).
  *
  * The place: x is the camera ($0203:$0202) moved to agree with the scroll the field was drawn with
  * (the NMI sets it before the game moves the camera), modulo 256: after a section change the
@@ -43,11 +43,29 @@ const mapper = m.nes.mapper as unknown as { chrAt(a: number): number };
 
 const state = new Uint8Array(SIZE);
 const writes: number[] = [];
+// The sound's owners (STATUS §7): the driver (PRG bank 0 at $8000) steps the four channels
+// (`$81BD`-`$824E`); a channel an effect holds (`$060A`) is stepped by `$84B7` (`$8215`), the
+// others by the song (`$8273`, `$85D0`). `$833A` starts an effect, `$88D8` gives a channel back to
+// the song's sound; `$89D6` plays a voice sample through `$4011`. $40 the music's, $80 an effect's;
+// 0 both's: the sweep reset of both pulses at an effect's start (`$837C`-`$8381`).
+const OWNER_AT = new Map([
+  [0x8014, 0], [0x811f, 0], [0x81b7, 0x40], [0x81bd, 0x40], [0x8246, 0x40], [0x8215, 0x80],
+  [0x833a, 0x80], [0x837c, 0], [0x8384, 0x80], [0x8357, 0x80], [0x88d8, 0x40], [0x89d6, 0x80],
+]);
+let owner = 0;
+const ownerCount = new Map<number, number>();
+const exec = m.hooks.exec;
+m.hooks.exec = (p) => {
+  exec?.(p);
+  const o = OWNER_AT.get(p);
+  if (o !== undefined && m.prgOffset(p) === p - 0x8000) owner = o;
+};
 const write = m.hooks.write;
 m.hooks.write = (a, v) => {
   write?.(a, v);
   if (a < 0x4000 || a > 0x4017 || a === 0x4014 || a === 0x4016) return;
-  writes.push(a - 0x4000, v);
+  writes.push((a - 0x4000) | owner, v);
+  ownerCount.set(owner, (ownerCount.get(owner) ?? 0) + 1);
 };
 let runs = 0;
 let lastBanks = '';
@@ -216,5 +234,6 @@ writeFileSync(
   'out/levels/tas.json',
   JSON.stringify({ source: "Kirkq's TAS (TASVideos 1244M, fceux/kirkq-bad-dudes.fm2), replayed on the headless NES in step with FCEUX", levels: paths }) + '\n',
 );
+console.log(`sound writes: ${[...ownerCount].map(([o, n]) => `${o === 0x40 ? 'music' : o === 0x80 ? 'effects' : 'both'} ${n}`).join(', ')}`);
 console.log(`${total} frames, ${shownFrames} with the field shown; ${(raw.length / 1e6).toFixed(1)} MB raw → out/levels/take.bin.gz`);
 for (const [n, k] of [...shownCount].sort((p, q) => p[0] - q[0])) console.log(`   page level ${n} (${LEVELS[n - 1].label}): ${k} frames shown`);

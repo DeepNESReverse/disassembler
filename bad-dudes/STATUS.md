@@ -233,3 +233,22 @@ The place is the camera (`$0203:$0202`; y the sections' drops + `$74`), searched
   44 924-45 174, back when the columns are built again); the helicopter's scene by `$D9F3`; the
   20 frames are the helicopter going up out of the field.
 - "Only shifted" by -3, -3: frames of a shaking screen.
+
+## 7. The sound: music and effects apart (`src/take-pack.ts`, `src/experiments/sound-owners.ts`)
+
+- **The driver** is PRG bank 0, put at `$8000` by `$D2F9`-`$D30A` and called at `$8006` (→ `$81B7`)
+  once a frame (`src/experiments/apu-callers.ts 0 48400`: every `$4000-$4013` write comes from it).
+  `$0601` asks for a song, `$0602` for an effect (`$82A0`). `$060B` is the song's channels and
+  `$060A` the effect's, a bit a channel (`$81B3`, X: $08 >> channel).
+- **The loop** `$81BD`-`$824E` steps channels 3…0 (`$060C`): a channel the effect holds is stepped
+  by `$84B7` (from `$8215`), the others by the song (`$8273`, `$85D0`). `$833A` starts an effect
+  (its channels from `$8AFE` + 2 × the effect), first giving the old effect's channels back to the
+  song (`$83C4` → `$88D8`); `$88D8` puts a channel back to the song's sound. `$89D6` (entry `$8009`,
+  called by the main code at `$D38C`) plays a voice sample by writing `$4011` itself.
+- **A write's owner** is the code that writes it: the effect's for `$8215`'s step, `$833A`'s start and
+  the samples; the song's for the rest, and for `$88D8`; both's for the sweep reset of the two pulses
+  at an effect's start (`$837C`-`$8381`) and the driver's start (`$8014`). Checked against the
+  masks over the whole run (`sound-owners.ts`): no effect write goes to a channel `$060A` does not
+  hold, no song write to one it holds but `$88D8`'s. The run: 188 835 music writes, 40 407 effects'
+  (pulse 1 3 919, pulse 2 1 042, noise 21 783, the samples 15 360; the triangle is the song's
+  alone), 1 802 both's.
