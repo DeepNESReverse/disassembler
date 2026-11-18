@@ -54,7 +54,7 @@
   {
    "n": 4,
    "scene": 3,
-   "label": "Scene 3 — the sewers",
+   "label": "Scene 2 — the sewers",
    "src": "3.png",
    "w": 1536,
    "h": 192,
@@ -71,7 +71,7 @@
   {
    "n": 5,
    "scene": 4,
-   "label": "Scene 4 — the snowy streets",
+   "label": "Scene 3 — the snowy streets",
    "src": "4.png",
    "w": 2560,
    "h": 192,
@@ -88,7 +88,7 @@
   {
    "n": 6,
    "scene": 5,
-   "label": "Scene 5 — the car park",
+   "label": "Scene 3 — the car park",
    "src": "5.png",
    "w": 2816,
    "h": 192,
@@ -105,7 +105,7 @@
   {
    "n": 7,
    "scene": 6,
-   "label": "Scene 6 — the road",
+   "label": "Scene 4 — the road",
    "src": "6.png",
    "w": 2048,
    "h": 192,
@@ -122,7 +122,7 @@
   {
    "n": 8,
    "scene": 7,
-   "label": "Scene 7 — the highway on a skateboard",
+   "label": "Scene 4 — the highway on a skateboard",
    "src": "7.png",
    "w": 8960,
    "h": 192,
@@ -139,7 +139,7 @@
   {
    "n": 9,
    "scene": 8,
-   "label": "Scene 8 — the docks",
+   "label": "Scene 5 — the secret factory",
    "src": "8.png",
    "w": 2304,
    "h": 192,
@@ -156,7 +156,7 @@
   {
    "n": 10,
    "scene": 9,
-   "label": "Scene 9 — the dojo",
+   "label": "Scene 6 — the dojo",
    "src": "9.png",
    "w": 3072,
    "h": 192,
@@ -173,7 +173,7 @@
   {
    "n": 11,
    "scene": 10,
-   "label": "Scene 10 — the Technodrome",
+   "label": "Scene 7 — the Technodrome",
    "src": "10.png",
    "w": 3072,
    "h": 192,
@@ -190,7 +190,7 @@
   {
    "n": 12,
    "scene": 11,
-   "label": "Scene 10 — Shredder’s room",
+   "label": "Scene 7 — Shredder’s room",
    "src": "11.png",
    "w": 256,
    "h": 192,

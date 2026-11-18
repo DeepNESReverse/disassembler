@@ -46,7 +46,7 @@ captured in about five minutes, the last `f` line is 97 405, 23 frames lagged. T
   15 490, 23 949, 32 786, 41 425, 48 610, 52 573, 64 535, 77 795 and 91 517 — twelve values, the last
   5 888 frames before the movie's end. Stills 300 frames after each (`src/experiments/run-stills.ts`,
   `runs/stills/`): the burning building, April's room, the street, the sewer, the snowy street, the
-  car park, the highway, the bridge, the docks' gate, the dojo, the Technodrome's halls, Shredder.
+  car park, the highway, the bridge, the factory's gate, the dojo, the Technodrome's halls, Shredder.
   What each value is (a stage, a part of one) is for the maps.
 - Pad 2's Start (§1) is read: `$0039` and `$003B` hold `$10` on frame 60 211 only. No second turtle
   comes in (the still at 60 300 has Donatello's panel alone).
@@ -114,7 +114,7 @@ Found by following the nametable writes back (`src/vram-origins.ts 900 1300`, `s
 - **The camera events** (`$80EA`-`$815E`, PRG `$0C0EA`; `src/experiments/scene-events.ts`):
   `$836F` + 2 × scene → 4-byte entries [screen, pixel, kind, argument], taken once the camera passes
   them. Kind 0 sets the background's banks from `$8357` (the street at 768: `$14`/`$16`, at 2049
-  `$18`/`$1A`; the car park, the docks, the dojo, the Technodrome likewise), kind 1 loads a palette
+  `$18`/`$1A`; the car park, the factory, the dojo, the Technodrome likewise), kind 1 loads a palette
   (`$D413`), 2 and 4 a block set, 3 others. They agree with the banks measured on every frame
   (`src/experiments/bg-banks.ts`).
 - **Background animations** (`$F005`-`$F0BB`): four channels play scripts of background pieces, each
@@ -140,13 +140,18 @@ four screens the camera never reaches.
 | 6 | 5 the car park | 11 of 13 | 2 816 × 192 |
 | 7 | 6 the road | 8 of 11 | 2 048 × 192 |
 | 8 | 7 the highway (skateboard) | 35 of 39 | 8 960 × 192 |
-| 9 | 8 the docks | 9 | 2 304 × 192 |
+| 9 | 8 the secret factory | 9 | 2 304 × 192 |
 | 10 | 9 the dojo | 12 | 3 072 × 192 |
 | 11 | 10 the Technodrome | 12 | 3 072 × 192 |
 | 12 | 11 Shredder's room | 1 | 256 × 192 |
 
-The names are from the pictures: the cartridge's text has none (its letters are code − 54, `EPILOGUE`
-at PRG `$25EDB`; no scene names).
+The scene numbers are the game's own: before a scene it shows a card (PRG `$25D52`-`$25EC0`, letters
+= code − 54), "SCENE 1 / FIRE! WE GOTTA GET APRIL OUT !!" to "SCENE 7 / WE GOTTA FIND THE
+TECHNODROME!!". The TAS presses through them; with the pads let go 30 frames before each change of
+`$0042` (`src/experiments/scene-cards.ts`), cards 2-7 come before maps 2, 4, 6, 8, 9 and 10: Scene 1 is
+maps 0-1, Scene 2 maps 2-3, Scene 3 maps 4-5, Scene 4 maps 6-7, Scene 5 map 8 ("C'MON LET'S BUST
+THIS JOINT", the secret factory of card 4), Scene 6 map 9, Scene 7 maps 10-11. The words for each
+map are from its pictures.
 
 ## 5. The maps against the game, every 10th frame of the run (`src/check.ts 10`)
 
@@ -167,7 +172,7 @@ nametable write that came through the NMI's buffer is tagged with the code that 
 | 5 the car park | 859 | 57 | 507 | 39 993 of 574 931 |
 | 6 the road | 713 | 0 | 144 | 11 058 of 440 832 |
 | 7 the highway | 392 | 49 | 11 | 1 466 of 198 316 |
-| 8 the docks | 1 191 | 17 | 808 | 18 767 of 864 478 |
+| 8 the secret factory | 1 191 | 17 | 808 | 18 767 of 864 478 |
 | 9 the dojo | 1 320 | 53 | 799 | 30 529 of 927 769 |
 | 10 the Technodrome | 1 367 | 0 | 587 | 39 312 of 992 036 |
 | 11 Shredder's room | 584 | 0 | 273 | 66 033 of 448 512 |
@@ -238,7 +243,7 @@ nametable write that came through the NMI's buffer is tagged with the code that 
   `$0200` (`$4014` = 2 in the NMI) belongs to whoever's drawer last wrote its tile.
 - 96 kinds drawn over the run, named off the pictures: Donatello; the bosses (`$51` Rocksteady,
   `$53` Bebop, `$55` the sewers' man in a walking machine, `$75` the snowy streets' man in blue
-  armour, `$57` the car park's mutant with a net, `$5E` the docks' soldier in green armour, `$3B` the
+  armour, `$57` the car park's mutant with a net, `$5E` the factory's soldier in green armour, `$3B` the
   dojo's white tiger, `$62` the Technodrome's red mutant, `$67` the muscle man and `$6D` Shredder
   with his "I'm invincible!" `$6B`); the Foot soldiers in their colours and with their loads (a
   hammer, a manhole cover, a tyre, a motorbike); the snowman `$49`; the shots; the pizza `$8B`; the
@@ -249,7 +254,7 @@ nametable write that came through the NMI's buffer is tagged with the code that 
 
 ## 10. The pizzas on the maps (`src/items.ts` → `out/levels/items.json`, the page's layer)
 
-- The scripts place five (kind `$8B`): the streets at x 1 008, the car park at 2 520, the docks at
+- The scripts place five (kind `$8B`): the streets at x 1 008, the car park at 2 520, the factory at
   1 832, the dojo at 2 664 and the Technodrome at 2 328. The run takes all five (frames 10 680,
   39 055, 63 023, 75 191, 86 256: the slot's kind leaves `$8B`).
 - Taking one starts the effect `$92` (`$010E`, the driver's slot 4: §7). No cell of the RAM rises on

@@ -180,7 +180,7 @@ export const NAMES: Record<number, [string, string, string?]> = {
   0x11: ['Foot soldier with a tyre', 'enemy', 'the road'],
   0x12: ['light blue Foot soldier', 'enemy', 'the snowy streets'],
   0x15: ['thrown knife', 'shot'],
-  0x18: ['boomerang', 'shot', 'the docks'],
+  0x18: ['boomerang', 'shot', 'the factory'],
   0x1b: ['thrown stick', 'shot', 'the streets'],
   0x1c: ['manhole cover', 'shot', 'thrown by $0C'],
   0x1d: ['explosion', 'other'],
@@ -196,7 +196,7 @@ export const NAMES: Record<number, [string, string, string?]> = {
   0x3c: ['beam', 'shot'],
   0x3d: ['flame', 'shot'],
   0x3e: ['blades', 'shot', 'the dojo'],
-  0x40: ['brown armoured machine', 'enemy', 'the docks'],
+  0x40: ['brown armoured machine', 'enemy', 'the factory'],
   0x49: ['snowman', 'hazard', 'the snowy streets'],
   0x4a: ['shadow', 'other'],
   0x4d: ['green ninja', 'enemy', 'the dojo'],
@@ -212,7 +212,7 @@ export const NAMES: Record<number, [string, string, string?]> = {
   0x5a: ['explosion', 'other'],
   0x5b: ['shadow', 'other'],
   0x5c: ['laser shot', 'shot'],
-  0x5e: ['the docks’ boss', 'boss', 'a soldier in green armour with a gun'],
+  0x5e: ['the factory’s boss', 'boss', 'a soldier in green armour with a gun'],
   0x60: ['fireball', 'shot'],
   0x61: ['explosion', 'other'],
   0x62: ['the Technodrome’s boss', 'boss', 'a red armoured mutant'],
@@ -302,9 +302,11 @@ const WORDS = {
   },
 };
 const KEEP = ['kind', 'id', 'name', 'group', 'item', 'worth', 'count', 'sections', 'note', 'img', 'w', 'h'];
+/** The game's own scene (its cards, maps.ts) of each page level: maps 1-2 Scene 1, … 11-12 Scene 7. */
+const GAME_SCENE = [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 6, 7, 7];
 const rows = raw.map((r) => {
   const [name, group, note] = r.kind === HERO ? ['Donatello', 'hero', 'slot 0, his shadow in slot 1; not in the scripts'] : NAMES[r.kind as number] ?? [`object ${r.id}`, 'other'];
-  return { ...r, name, group, item: group === 'gear', worth: null, ...(note ? { note } : {}), sections: r.levels };
+  return { ...r, name, group, item: group === 'gear', worth: null, ...(note ? { note } : {}), sections: [...new Set((r.levels as number[]).map((l) => GAME_SCENE[l]))] };
 });
 const order = ['hero', 'boss', 'enemy', 'shot', 'gear', 'hazard', 'other'];
 rows.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) || (a.kind as number) - (b.kind as number));
