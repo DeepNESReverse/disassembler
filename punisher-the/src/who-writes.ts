@@ -8,8 +8,8 @@ import { Taint, originOffset, isDerived } from './taint.ts';
 const [from, to] = process.argv.slice(2, 4).map(Number);
 const lo = parseInt(process.argv[4], 16);
 const hi = parseInt(process.argv[5] ?? process.argv[4], 16);
-const run = new Run();
-run.to(from);
+const run = Run.at(from);
+
 const m = run.m;
 const t = new Taint(m);
 t.logWrites = false;

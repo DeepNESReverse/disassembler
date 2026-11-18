@@ -69,6 +69,9 @@ export class Run {
    */
   static at(f: number): Run {
     const run = new Run();
+    // Before the first line 241 the run is at power-on: nothing to cache, and a state loaded with
+    // `frame = f` would shift the pads by a frame.
+    if (f <= FIRST - 1) return run;
     const env = ['GENIE', 'HOLD', 'POLL_WIN', 'VBLANK_STRADDLE'].map((k) => process.env[k] ?? '').join('_').replace(/[^A-Za-z0-9_]/g, '');
     const dir = 'runs/states';
     const path = `${dir}/${basename(FM2)}-${statSync(FM2).size}-${env}-${f}.bin`;

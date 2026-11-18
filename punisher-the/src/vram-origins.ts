@@ -9,8 +9,8 @@ import { Taint, originOffset, isDerived } from './taint.ts';
 
 const from = Number(process.argv[2]);
 const to = Number(process.argv[3]);
-const run = new Run();
-run.to(from);
+const run = Run.at(from);
+
 const t = new Taint(run.m);
 if (process.env.PAL) t.filter = (a) => a >= 0x3f00;
 run.to(to);

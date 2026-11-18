@@ -123,7 +123,7 @@ What each fix was for (`src/experiments/bot-try.ts <at> <N>`, from a cached stat
 - the crosshair's type changes with the gun (7 with one, 8-9 with others) and the Punisher's is 5 in
   the subway's fist fight: the in-play test looks at the kinds only — else the bot took the fight for
   a menu and pressed Start (pause);
-- the tank (mission 3's boss) shrugs off bullets: the special weapon, made endless.
+- the tank (Kliegg's boss, the run's second mission, STATUS §6) shrugs off bullets: the special weapon, made endless.
 
 `Run.at(f)` (run.ts) keeps save states of a movie in `runs/states/` (v8-serialized, keyed by the
 movie's name and size and the switches), so an experiment at frame 89 000 starts in seconds.
@@ -153,3 +153,111 @@ FCEUX's old PPU this time, by a few cycles (with the TAS it was lost by both). `
 such races from the capture one by one (`POLL_WIN_AT=`): it pins 192, 272, 326/325 and then stops at
 frame 671 on a difference that is no `$E868` poll. The maps and objects are drawn from this NES's run,
 which plays the cartridge's own code; FCEUX would be needed only to watch the movie there.
+
+## 6. Where a stage lies in the cartridge (`src/level.ts`)
+
+`Run.at(0)` from a cached state shifted the pads by a frame (the run's first frame is 1); fixed, and
+every tool below plays from power-on or from states of frames ≥ 1 (`src/experiments/frames.ts`: a
+state loaded from the cache gives the same RAM as the run straight through, frame 30 000).
+
+**The missions** are named on the card before each stage by their boss (`$8D8F`: the string at
+`$8DC8 + room` lo, `$8DCE + room` hi in bank 14, the room `$0309`; "STAGE : " and `$030A` + 1 after
+it): room 0 KINGPIN, 1 KLIEGG, 2 ASSASSIN, 3 HITMAN, 4 JIGSAW, 5 SIJO. The mission select's choice is
+`$0308`, the missions done are bits of `$0307` (`src/experiments/ram-trace.ts`: the cells constant
+through each mission and different between them; the bot took 1, 2, 3, 4, 0, then 5). Below,
+"mission n" is the n-th the bot played: Jigsaw, Kliegg, Sijo, Assassin, Hitman, Kingpin.
+
+**The order of the game** (`src/experiments/ram-trace.ts` → `runs/ram-trace.bin`, all RAM every 30
+frames and the camera every frame; `src/experiments/stages.ts`; `src/stages.ts`). The stage is
+`$0120` (the stage setup `$EDB1` takes it in A, `$E3FE`); the camera `$C9/$CA` starts at
+`$0121/$0122`. A stage is 4 096 px: the camera stops at $F00. Mission by mission (frames of the run):
+1. stage 2 (690), stage 3 (16 633), the boss room (32 633);
+2. stage 4 (40 440), stage 7 (56 354) with a side room, stage 19 (59 758-61 917: in at camera $32F,
+   out at $3C0), the boss room (74 073, the tank);
+3. stage 9 (84 240), stage 6 (100 154) with side room 25 (110 998-113 157: in at $A76, out at $B80),
+   the boss room (117 313);
+4. stage 13 (148 500), stage 16 (164 514), the boss room (180 753);
+5. stage 0 (190 020) with side room 23 (197 977-200 255: in at $7A8, out at $900), stage 8
+   (207 273), the boss room (223 652);
+6. stage 10 (243 000), stage 11 (259 273), stage 12 (275 293), the boss room (291 192), the ending
+   (317 070).
+
+A side room is a stage of its own (`$011E` = $80 while in it) whose camera stops at $200 (768 px);
+going back, the stage's camera jumps on past the door.
+
+**The column builder.** The NMI copies a column buffer down a nametable column (`$EC7B`: `$060A`-
+`$0621`, 24 tiles, at `$C2/$C3` with the PPU's +32 step; `$ED24`: six attribute bytes `$0622`-`$0627`
+at `$C4/$C5`, `$23C0 + column/4` +8 a row). The buffer is filled by `$8B83`-`$8C4E` (bank 14 at
+$8000; `src/experiments/dis-at.ts 3000 8B83:110`) for the tile column `$CB/$CC` (only while `$CC` < 2,
+512 columns), which the first fill starts at camera / 8 − 16 (`$EC0B`). `src/who-writes.ts 3000 3100
+60A`: the tiles come from the block bank.
+
+**The stage header** (`$EDB1`): bank 1 at $A000 (`$EAE7` sets MMC3 register 7: bank n = PRG n × $2000),
+its address lo at `$B995 + stage`, hi at `$B9B1 + stage` (28 stages); 20 bytes: eight words into
+`$D8`-`$E7`, the map's address (`$CE`), a bank (`$0115`, `$010E`), the map's bank (`$0114`). At the
+map's address: the blocks' tile lists lo/hi (`$D0`, `$D2`), the super-blocks lo/hi (`$D4`, `$D6`), the
+blocks' bank (`$0113`), then the map (`$CE` + 9). `src/who-writes.ts 16550 16700 CE DD` names each
+read (stage 3: header PRG `$03A09`, map in bank 1, blocks in bank 3).
+
+**The map.** Three super-blocks a 128-px column (`$8BCD`: Y = 3 × (column / 16) + `$8C6B`[row]);
+a super-block (map's bank) is eight blocks, 128 × 64, index = 2 × block column + block row
+(`$8BE7`-`$8BF5`); a block (blocks' bank) is 32 × 32: 16 tiles, four a tile column top to bottom
+(`$8C1B`-`$8C39`), and its attribute byte at +16 (`$8C16`). `($DC)` gives each block a second byte
+(into `$0628`/`$0688`, not drawn).
+
+**The boss rooms are no stage map**: the camera stays at 0 and `$CC` = 2, so the builder draws
+nothing; the room is a whole screen in RLE (`$E98F`: A the nametable, X/Y the data; a byte n < $80:
+n bytes as they are, n ≥ $80: the next byte n & $7F times, 0 ends) and then blocks over its top
+(`$8621`: bank 13, `$0309` the room, `$86E5 + room` the count, `$86EB + 2 × room` the block list; block
+k at column k & 7, row k >> 3). `src/vram-origins.ts 32560 32660`.
+
+## 7. The maps against the game, every 10th frame of the run (`src/check.ts 10`)
+
+For every world tile wholly inside the field (the lines drawn with line 100's scroll: 0-192 on a
+stage), the tile the PPU shows (its nametable cell through that line's scroll) against the decoded
+one, tile and palette, with the camera `$C9/$CA` (± 8 px searched when it is off; it is exact on all
+but a few frames a stage, ± 1-4 px: the NMI shows the camera of the frame before).
+
+| stage | frames | something else (fades, text) | exact only shifted | tiles apart |
+|---|---|---|---|---|
+| 0 | 1 494 | 61 | 6 | 39 094 of 1 065 144 (3.7 %) |
+| 2 | 1 593 | 53 | 7 | 67 936 of 1 143 264 (5.9 %) |
+| 3 | 1 599 | 43 | 9 | 26 849 of 1 154 856 (2.3 %) |
+| 4 | 1 590 | 47 | 2 | 47 568 of 1 149 432 (4.1 %) |
+| 6 | 1 496 | 56 | 16 | 23 063 of 1 063 368 (2.2 %) |
+| 7 | 1 552 | 57 | 0 | 92 764 of 1 114 080 (8.3 %) |
+| 8 | 1 636 | 55 | 3 | 44 598 of 1 177 992 (3.8 %) |
+| 9 | 1 589 | 49 | 6 | 28 680 of 1 144 752 (2.5 %) |
+| 10 | 1 626 | 58 | 10 | 27 401 of 1 163 040 (2.4 %) |
+| 11 | 1 600 | 53 | 7 | 32 512 of 1 149 144 (2.8 %) |
+| 12 | 1 588 | 47 | 5 | 35 616 of 1 145 400 (3.1 %) |
+| 13 | 1 601 | 46 | 0 | 105 140 of 1 158 960 (9.1 %) |
+| 16 | 1 621 | 53 | 13 | 11 228 of 1 161 864 (1.0 %) |
+| 19 | 214 | 5 | 0 | 4 748 of 155 976 (3.0 %) |
+| 23 | 226 | 10 | 3 | 992 of 159 288 (0.6 %) |
+| 25 | 214 | 5 | 1 | 2 548 of 155 448 (1.6 %) |
+
+**Every tile apart was written by one instruction, `$D4F9`** (PRG `$174F9`): the NMI's VRAM queue at
+`$0200` (`$D4CF`: control, address, count, bytes), which the objects fill — the crates the shots
+break, the doors and windows enemies come out of (`src/experiments/frames.ts runs/cmp 800 5700`
+beside `out/levels/2.png` at the same camera: the stage's crates whole on the map, shot up in the
+game). The maps are the stages as the cartridge lays them, before anything is broken.
+
+The palette of a stage changes as it goes (stage 2's sky turns from night to sunset between frames
+800 and 5 700): each map is drawn with the palette of its `LOOK` frame (`src/stages.ts`), the run's
+own frame shows its own.
+
+A boss room (`src/check.ts 10 32640 34000`, room 4): its top 64 px (the blocks) agree; from line 66
+the game shows nametable 2 with a scroll of its own (`src/experiments/line-scroll.ts 33000`: line 66, x 176, y 280),
+where the boss is drawn in background tiles (writes from bank 9, `$13648`/`$1364E`) over tile 0.
+
+## 8. The sound: music and effects apart (`src/take-pack.ts`, `src/experiments/apu-writers.ts`)
+
+The stages play no music: the driver is asked for `$00` as a stage starts (`src/experiments/sound-requests.ts`,
+frame 576), and the stages' sound is the guns and the effects. The driver runs in PRG bank 9 at $A000
+and steps six slots (`src/experiments/dis-prg.ts 9 AB53:30`): 0-3 the song's (`$AB53`, X = 3…0), 4-5
+the effects' (`$AB6A`, X = 5, 4); it writes the chip with the slot in X (`$AD59`-`$AF15`: the note's
+registers, `$ADF4`/`$ADFB`/`$AE02` the pitch). Outside it, the guns' samples (`$8AD7`-`$8AF3`: `$4010`,
+`$4013`, `$4012`) and the noise bursts (`$8B43`-`$8B4D`) are written directly
+(`src/experiments/apu-writers.ts 3000 3600`, `362 436`). The page's owner of a write: the music's when
+the driver writes it with X < 4, an effect's otherwise.

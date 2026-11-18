@@ -6,8 +6,8 @@ import { disassemble } from '@xromdev/cpu6502';
 import { Run } from '../run.ts';
 
 const [frame, ...ranges] = process.argv.slice(2);
-const run = new Run();
-run.to(Number(frame));
+const run = Run.at(Number(frame));
+
 for (const r of ranges) {
   const [a, n] = r.split(':').map((x) => parseInt(x, 16));
   const bytes = Uint8Array.from({ length: n }, (_, i) => run.m.peek(a + i));
