@@ -56,7 +56,7 @@ each FCEUX frame ends (line 240 here), all 97 135 frames:
 
 Stills of the run (`src/experiments/run-stills.ts`, `runs/stills/`) show the two turtles
 (Donatello and Raphael, Michelangelo later) through every change of `$0058` and, at the movie's end,
-the last fight with Super Shredder in the Technodrome.
+the last fight with Super Shredder in the Technodrome; 300 frames past the movie's end (no input) he lies beaten (`runs/stills/f-97430.png`).
 
 `Run` (`src/run.ts`, `FIRST = 0`): `new Run(); run.to(f)` is the game as FCEUX had it after movie
 frame f, both pads from the movie.
