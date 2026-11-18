@@ -150,6 +150,8 @@ const shownCount = new Map<number, number>();
 const trails = new Map<number, [number, number, number][][]>();
 const lastPt: ([number, number, number] | null)[] = [null, null];
 const lastN = [0, 0];
+/** Each turtle's segment being drawn. */
+const current: ([number, number, number][] | null)[] = [null, null];
 let shownFrames = 0;
 const put16 = (b: number, i: number, v: number) => ((states[b + i] = v & 255), (states[b + i + 1] = (v >> 8) & 255));
 const wrap = (d: number, m: number) => ((((d % m) + m + m / 2) % m) - m / 2);
@@ -211,12 +213,14 @@ for (let f = 0; f <= total; f++) {
       // The turtle's feet: x on the screen, the ground y (STATUS §4); the field starts at `at`.
       const pt: [number, number, number] = [at.x + r[0x478 + p], at.y + r[0x496 + p], f];
       const lp = lastPt[p];
-      if (!lp || n !== lastN[p] || f - lp[2] > 2 || Math.abs(pt[0] - lp[0]) > 24 || Math.abs(pt[1] - lp[1]) > 24) segs.push([]);
-      segs[segs.length - 1].push(pt);
-      // Two turtles share the level's list: the next point of the other starts its own segment.
+      // Two turtles share the level's list of segments, each adding to its own current one.
+      if (!lp || n !== lastN[p] || f - lp[2] > 2 || Math.abs(pt[0] - lp[0]) > 24 || Math.abs(pt[1] - lp[1]) > 24) {
+        current[p] = [];
+        segs.push(current[p]!);
+      }
+      current[p]!.push(pt);
       lastPt[p] = pt;
       lastN[p] = n;
-      lastPt[1 - p] = null;
     }
   } else {
     lastPt[0] = lastPt[1] = null;
