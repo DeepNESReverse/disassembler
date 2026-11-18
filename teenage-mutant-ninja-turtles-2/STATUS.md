@@ -207,3 +207,54 @@ nametable write that came through the NMI's buffer is tagged with the code that 
 - A write is its slot's sound's (`src/experiments/apu-slots.ts 20000`, frames 900-20 000: every slot-0-3 write while
   the slot's sound is ≥ `$60`, slot 4 and 5's while it is below): over the run 168 381 the music's,
   167 756 the effects', 7 370 a slot's whose sound had ended (both's).
+
+## 8. What the scenes place (`src/objects.ts`, `src/experiments/spawns.ts`)
+
+- **The slots**: 18, one byte each in arrays of `$12` from `$0400` (`src/experiments/slot-dump.ts`):
+  `$0424` the kind (0 free), `$0412` its step, `$047E` x on the screen, `$04A2` the y of its feet,
+  `$046C` the y it is drawn at, `$0400` its picture (the sprite drawer `$CED6`). Slot 0 is Donatello
+  (his "kind" his state: `$39`-`$3D`, `$04`), slot 1 his shadow (`$0F`); the objects are slots 4-17:
+  the loop `$F0CB` runs each kind's handler, `$F129` + 2 × kind (`$F229` for $80 and up), in the
+  bank `$F0D4`-`$F108` picks by the kind's range.
+- **The script** (`$A8D1`-`$A9D3`, PRG bank $12000 at $A000): `$A9D4` + 2 × scene → a list of words,
+  each the address of a 7-byte entry, `$7E` the next. An entry is taken once the camera `$B4:$B1` is
+  on its screen at or past its pixel: [screen | flags, pixel, flags, …, kind, x, y] (src/objects.ts
+  has the bytes field by field). Bits 4-5 of byte 2 make it a **generator** (kind `$23`, handler
+  `$803A`, bank $14000) that sends byte 4's kind, byte 3's high nibble of them, into free slots
+  (`$812C`: `$0424` ← `$05D4`).
+- **The skateboard** (scene 7) has a list of its own (`$A89D`): `$AFCE` + 2 × `$7E`, 5-byte entries
+  (no screen or pixel), taken on a timer (`$F355`), `$A8C8` the ride's parts.
+- **Checked over the run** (`spawns.ts`: every entry the runner places, at `$A9D1`, set beside the
+  decoded one: kind, x, y and a generator's kind): **328 of 328** as decoded; every scene's every
+  entry is taken (328 entries in all: 26, 4, 31, 26, 28, 38, 38, 6, 39, 35, 55, 2). The generators
+  send 531 objects, the commonest the blue Foot soldier `$02` (230).
+- **The game's own code makes the rest**: the hits' explosions (`$3A`, `$35`, `$5A`, `$61`), the
+  shadows, the bosses' shots, the rubble — 96 kinds are drawn over the run (§9).
+
+## 9. The objects table (`src/objects-table.ts` → `out/levels/kinds.json`, `kinds/`)
+
+- **The pictures are the drawer's own**: the sprite loop `$CE07`-`$CE95` takes the slots in the order
+  `$C6` and calls the drawer `$CED6` for each (at `$CE87`, the slot in `$0B`); a sprite of the page
+  `$0200` (`$4014` = 2 in the NMI) belongs to whoever's drawer last wrote its tile.
+- 96 kinds drawn over the run, named off the pictures: Donatello; the bosses (`$51` Rocksteady,
+  `$53` Bebop, `$55` the sewers' man in a walking machine, `$75` the snowy streets' man in blue
+  armour, `$57` the car park's mutant with a net, `$5E` the docks' soldier in green armour, `$3B` the
+  dojo's white tiger, `$62` the Technodrome's red mutant, `$67` the muscle man and `$6D` Shredder
+  with his "I'm invincible!" `$6B`); the Foot soldiers in their colours and with their loads (a
+  hammer, a manhole cover, a tyre, a motorbike); the snowman `$49`; the shots; the pizza `$8B`; the
+  hazards (the falling door, the Pizza Hut signs, the traffic cone, the steam); the explosions and
+  the shadows. Not drawn: the generator `$23` and 31 others the scripts place (triggers, the
+  background animations' starters `$B1`/`$B2`, …). `src/objects-preview.ts` → `out/art/objects.webp`,
+  the chapter's card. Names not checked by the user yet.
+
+## 10. The pizzas on the maps (`src/items.ts` → `out/levels/items.json`, the page's layer)
+
+- The scripts place five (kind `$8B`): the streets at x 1 008, the car park at 2 520, the docks at
+  1 832, the dojo at 2 664 and the Technodrome at 2 328. The run takes all five (frames 10 680,
+  39 055, 63 023, 75 191, 86 256: the slot's kind leaves `$8B`).
+- Taking one starts the effect `$92` (`$010E`, the driver's slot 4: §7). No cell of the RAM rises on
+  all five frames but the sound driver's: the run's Donatello takes them with nothing to fill
+  (the life cell not found yet).
+- Their place: the camera at the placing + the slot's x and y, with the picture's offset from its
+  slot (kind-boxes.json). The page shows each from the frame it is placed to the frame it is taken,
+  numbered in the order taken (the switch "pizzas").

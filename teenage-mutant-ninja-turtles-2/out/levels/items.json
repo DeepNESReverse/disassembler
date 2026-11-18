@@ -1,0 +1,74 @@
+{
+ "items": [
+  {
+   "level": 3,
+   "scene": 2,
+   "x": 1008,
+   "y": 153,
+   "w": 16,
+   "h": 16,
+   "img": "kinds/8b.png",
+   "frame": 10591,
+   "taken": 10680,
+   "gives": "pizza",
+   "n": 1,
+   "kind": 139
+  },
+  {
+   "level": 6,
+   "scene": 5,
+   "x": 2520,
+   "y": 105,
+   "w": 16,
+   "h": 16,
+   "img": "kinds/8b.png",
+   "frame": 38942,
+   "taken": 39055,
+   "gives": "pizza",
+   "n": 2,
+   "kind": 139
+  },
+  {
+   "level": 9,
+   "scene": 8,
+   "x": 1832,
+   "y": 105,
+   "w": 16,
+   "h": 16,
+   "img": "kinds/8b.png",
+   "frame": 61873,
+   "taken": 63023,
+   "gives": "pizza",
+   "n": 3,
+   "kind": 139
+  },
+  {
+   "level": 10,
+   "scene": 9,
+   "x": 2664,
+   "y": 113,
+   "w": 16,
+   "h": 16,
+   "img": "kinds/8b.png",
+   "frame": 74782,
+   "taken": 75191,
+   "gives": "pizza",
+   "n": 4,
+   "kind": 139
+  },
+  {
+   "level": 11,
+   "scene": 10,
+   "x": 2328,
+   "y": 109,
+   "w": 16,
+   "h": 16,
+   "img": "kinds/8b.png",
+   "frame": 86228,
+   "taken": 86256,
+   "gives": "pizza",
+   "n": 5,
+   "kind": 139
+  }
+ ]
+}
