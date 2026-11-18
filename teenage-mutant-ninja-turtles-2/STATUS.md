@@ -74,3 +74,136 @@ FCEUX's DMC stalls, the second pad. Nothing had to change.
   of 97 403 differs, by one cell — `$075F` (`11` here, `00` in FCEUX) on 32 786, the frame `$0042`
   becomes 5. Every other cell of every other frame is FCEUX's.
 - `new Run(); run.to(f)` is therefore the game as FCEUX had it after movie frame f (`Run.FIRST = 0`).
+
+## 4. Where a scene lies in the cartridge (`src/level.ts`)
+
+Found by following the nametable writes back (`src/vram-origins.ts 900 1300`, `src/who-reads.ts`,
+`src/who-writes.ts`, `src/dis.ts`, scene 0):
+
+| Cell / address | What |
+| --- | --- |
+| `$0042` | the scene, 0-11 (§2) |
+| `$B4:$B1` | the camera x (screen : pixel); `$82`, `$81` the street's vertical camera (192 × `$82` + `$81`) |
+| `$047E`, `$04A2` | the hero's x on the screen and the y of his feet on the ground (his shadow); `$047F`, `$04A3` the second player's |
+| `$2A`, `$2B` | the background's two 2 KB CHR banks (`$2D`, `$2E` the copies the IRQs load) |
+| `$0300` | the NMI's VRAM buffer (`$CCCB`-`$CD32`); `$0640` its attribute buffer (`$CD34`) |
+| `$0200` | the sprite page (`$FE1F`: `$4014` ← 2) |
+| `$FE0C` / `$FDA1` / `$0050` | NMI / reset / IRQ (a `JMP` in RAM, `$0051:$0052` the handler) |
+
+- **The block builder** `$DE9D` (fixed bank) writes one 32 × 32 px block to the buffer: four rows of
+  four tiles from the block's 16 at `$9A` + 16 × block (`$DF1D`), the block from the layout `($74)`
+  at Y = 8 × `$9D` + `$9C` (8 blocks a row, 6 rows). The PPU address comes from `$E02A` + 4 ×
+  (`$9D` + 6 × the nametable): nametable rows 6-29 — the field is y 48-239, under the status bar.
+  `src/experiments/builder-log.ts`.
+- **The attributes.** `($76)` + block is one byte a block (`$DF5A`-`$DF73`): its low nibble the block's
+  top half's two palettes, its high nibble the bottom half's. The field starts half an attribute
+  byte down (y 48), so the NMI (`$CD34`) merges them into the two attribute bytes the block straddles.
+- **The scene's tables**, all in the fixed bank (`$DDBB`-`$DE4F`, `src/experiments/scene-tables.ts`):
+  - `$ECE8` + 2 × scene → the header: three bytes (`$9E`, `$9F`, `$99` — the third the screens a row),
+    then the screens, a byte each, row after row;
+  - `$EDD6` + 2 × screen → the screen's layout (48 bytes); screen 0 is none;
+  - `$EEB0` + scene → the block set k, `$EEBC` + 4 × k → the blocks' tiles (`$9A`) and attributes (`$76`).
+  The layouts, tiles and attributes are in the 16 KB at `$8000`: PRG `$0C000` for scenes 0-3 and 5-7,
+  `$1C000` for 4 and 8-11 (`builder-log.ts`, the PRG offsets of the pointers on every call).
+- **The screen picked** (`$8484`-`$84A6`, PRG `$0C484`): Y = `$B4` + `$97` + 3 + row × `$99`, the row
+  `$82` plus the carry of the block row (`$843B`-`$846C`). The list is a grid, `$99` screens a row;
+  only the street (scene 2) uses more than its first row: it goes down 385 px in all
+  (`src/experiments/capture-camera.ts` and the capture: 192 × `$82` + `$81`, 0-385), along a 45°
+  street. Its field wraps: the IRQ `$FBAF` sets the PPU address `$49:$48` at the field's top, `$C300`
+  steps it a tile row each 8 px and back from `$23C0` to `$20C0`.
+- **The camera events** (`$80EA`-`$815E`, PRG `$0C0EA`; `src/experiments/scene-events.ts`):
+  `$836F` + 2 × scene → 4-byte entries [screen, pixel, kind, argument], taken once the camera passes
+  them. Kind 0 sets the background's banks from `$8357` (the street at 768: `$14`/`$16`, at 2049
+  `$18`/`$1A`; the car park, the docks, the dojo, the Technodrome likewise), kind 1 loads a palette
+  (`$D413`), 2 and 4 a block set, 3 others. They agree with the banks measured on every frame
+  (`src/experiments/bg-banks.ts`).
+- **Background animations** (`$F005`-`$F0BB`): four channels play scripts of background pieces, each
+  piece a strip of tiles at a fixed nametable address (`$8846`/`$88B2`, PRG `$08846`, tables at
+  `$8F02`-`$953A`): the doors, the burning floor's flames, the lights. They are not the map's: the
+  map is the layout.
+
+`src/render.ts` → `out/levels/<scene>.png`: each screen column with its palette and each tile row
+with the CHR banks as the game shows them there (`src/looks.ts` → `out/levels/looks.json`, the one
+seen most on the frames whose field is drawn with the camera's own scroll and whose tiles are the
+map's; the burning floor's banks turn — an IRQ animation — and the map takes its first picture),
+only the screens the field ever showed (`out/levels/seen.json`): the lists run on past the camera's
+end on the snowy streets, the car park, the road and the highway, and the street's first row has
+four screens the camera never reaches.
+
+| page | scene (`$0042`) | screens | px |
+| --- | --- | --- | --- |
+| 1 | 0 the burning building | 7 | 1 792 × 192 |
+| 2 | 1 April's apartment | 2 | 512 × 192 |
+| 3 | 2 the streets | 11 × 3 (15 seen) | 2 816 × 576 |
+| 4 | 3 the sewers | 6 | 1 536 × 192 |
+| 5 | 4 the snowy streets | 10 of 14 | 2 560 × 192 |
+| 6 | 5 the car park | 11 of 13 | 2 816 × 192 |
+| 7 | 6 the road | 8 of 11 | 2 048 × 192 |
+| 8 | 7 the highway (skateboard) | 35 of 39 | 8 960 × 192 |
+| 9 | 8 the docks | 9 | 2 304 × 192 |
+| 10 | 9 the dojo | 12 | 3 072 × 192 |
+| 11 | 10 the Technodrome | 12 | 3 072 × 192 |
+| 12 | 11 Shredder's room | 1 | 256 × 192 |
+
+The names are from the pictures: the cartridge's text has none (its letters are code − 54, `EPILOGUE`
+at PRG `$25EDB`; no scene names).
+
+## 5. The maps against the game, every 10th frame of the run (`src/check.ts 10`)
+
+On every 10th frame, every map tile wholly inside the field (the lines drawn with line 140's scroll;
+the street's rows counted on mod 192 across its wrap) is looked up in the PPU's nametable and
+compared with the decoded one, tile and palette. The place: x the camera `$B4:$B1` made to agree
+with line 140's scroll (the frame is drawn with the scroll of the frame before: 1 px behind on a
+moving camera), y the street's 192 × `$82` + `$81` made to agree with line 140's field row. A
+nametable write that came through the NMI's buffer is tagged with the code that filled the buffer.
+
+| scene | frames | something else | differ | tiles apart |
+| --- | ---: | ---: | ---: | --- |
+| 0 the burning building | 561 | 0 | 358 | 13 360 of 408 819 |
+| 1 April's apartment | 189 | 20 | 143 | 9 746 of 123 664 |
+| 2 the streets | 755 | 0 | 478 | 11 504 of 502 575 |
+| 3 the sewers | 834 | 49 | 553 | 8 184 of 574 678 |
+| 4 the snowy streets | 877 | 88 | 93 | 1 346 of 473 677 |
+| 5 the car park | 859 | 57 | 507 | 39 993 of 574 931 |
+| 6 the road | 713 | 0 | 144 | 11 058 of 440 832 |
+| 7 the highway | 392 | 49 | 11 | 1 466 of 198 316 |
+| 8 the docks | 1 191 | 17 | 808 | 18 767 of 864 478 |
+| 9 the dojo | 1 320 | 53 | 799 | 30 529 of 927 769 |
+| 10 the Technodrome | 1 367 | 0 | 587 | 39 312 of 992 036 |
+| 11 Shredder's room | 584 | 0 | 273 | 66 033 of 448 512 |
+
+- Nearly every tile apart is written by the background animations' piece copy (`$8902`, §4): doors,
+  flames, lights at fixed places (scene 0's at x 1 568-1 592, the sewers' at 1 344, …).
+- The street's few palettes apart are the block builder's attributes for the next rows (`$DF8E`,
+  `$E18E`) while they are being drawn; the road's and the highway's tiles by `$DF1F` the same.
+- The Technodrome and Shredder's room: tiles by PRG `$206FB` (a routine of its own, not read yet).
+- "Something else": the screens after a scene's boss (another picture in the same nametables).
+
+## 6. The run on the maps (`src/take-pack.ts`, `src/maps.ts`, `src/play/`, port 4339)
+
+- `src/take-pack.ts` packs, per movie frame, the page level, the field's place on the map, the PPU's
+  state at line 140, the field's scroll by lines (up to 6 runs: the street's wrap is two), the CHR
+  banks line by line, the sprite page, the palette, the nametables, the field's first line, and the
+  sound chip's writes with their owner (§7) → `out/levels/take.bin.gz` (17.2 MB raw). 92 885 of
+  97 405 frames show the field on the map.
+- The field's first line: the lines above it are drawn before the field's IRQ. On the street lines
+  48-58 have the status bar's scroll and blank banks (`$7E`, `$FB9E`) — black under the status bar in
+  the game; the page leaves them clear so the map shows through.
+- `out/levels/tas.json`: Donatello's way, his screen x `$047E` (the sprites' middle) and the y of his
+  feet on the ground `$04A2` (his shadow), on the map: frame 1 000 gives (358, 160) where his
+  sprites are (359, 160); frame 1 400, in a jump, (404, 88) at his shadow.
+- `src/play/server.ts` (port 4339, `.claude/launch.json` "maps-teenage-mutant-ninja-turtles-2"): the
+  shared maps page (`libs/maps-run`) with `src/play/player.js`; the route starts off on every scene.
+
+## 7. The sound: music and effects apart
+
+- The driver (`$8000`-, the same code in PRG banks `$30000` and `$34000`, each with its own data)
+  steps six slots, the one at work in `$EE`, the registers' offset in `$EF`. A request `$803B`: a
+  number `$60` and up is a song (`$8074` → `$8001` clears every slot first), below `$60` an effect;
+  `$010A` + slot holds the sound a slot plays.
+- Slots 0-3 are the song's: pulse 1, pulse 2, the triangle, the noise and the samples (`$4010-$4013`).
+  Slot 4 is an effect's on pulse 1, slot 5 an effect's on the noise; an effect can take slot 1 too.
+  `$89D9` drops slot 0's writes while slot 4 plays (`$010E` ≠ 0).
+- A write is its slot's sound's (`src/experiments/apu-slots.ts 20000`, frames 900-20 000: every slot-0-3 write while
+  the slot's sound is ≥ `$60`, slot 4 and 5's while it is below): over the run 168 381 the music's,
+  167 756 the effects', 7 370 a slot's whose sound had ended (both's).

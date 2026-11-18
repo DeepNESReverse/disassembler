@@ -1,0 +1,208 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "scene": 0,
+   "label": "Scene 1 — the burning building",
+   "src": "0.png",
+   "w": 1792,
+   "h": 192,
+   "pieces": [
+    {
+     "scene": 0,
+     "x": 0,
+     "y": 0,
+     "w": 1792,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "scene": 1,
+   "label": "Scene 1 — April’s apartment",
+   "src": "1.png",
+   "w": 512,
+   "h": 192,
+   "pieces": [
+    {
+     "scene": 1,
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "scene": 2,
+   "label": "Scene 2 — the streets",
+   "src": "2.png",
+   "w": 2816,
+   "h": 576,
+   "pieces": [
+    {
+     "scene": 2,
+     "x": 0,
+     "y": 0,
+     "w": 2816,
+     "h": 576
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "scene": 3,
+   "label": "Scene 3 — the sewers",
+   "src": "3.png",
+   "w": 1536,
+   "h": 192,
+   "pieces": [
+    {
+     "scene": 3,
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "scene": 4,
+   "label": "Scene 4 — the snowy streets",
+   "src": "4.png",
+   "w": 2560,
+   "h": 192,
+   "pieces": [
+    {
+     "scene": 4,
+     "x": 0,
+     "y": 0,
+     "w": 2560,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "scene": 5,
+   "label": "Scene 5 — the car park",
+   "src": "5.png",
+   "w": 2816,
+   "h": 192,
+   "pieces": [
+    {
+     "scene": 5,
+     "x": 0,
+     "y": 0,
+     "w": 2816,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "scene": 6,
+   "label": "Scene 6 — the road",
+   "src": "6.png",
+   "w": 2048,
+   "h": 192,
+   "pieces": [
+    {
+     "scene": 6,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "scene": 7,
+   "label": "Scene 7 — the highway on a skateboard",
+   "src": "7.png",
+   "w": 8960,
+   "h": 192,
+   "pieces": [
+    {
+     "scene": 7,
+     "x": 0,
+     "y": 0,
+     "w": 8960,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "scene": 8,
+   "label": "Scene 8 — the docks",
+   "src": "8.png",
+   "w": 2304,
+   "h": 192,
+   "pieces": [
+    {
+     "scene": 8,
+     "x": 0,
+     "y": 0,
+     "w": 2304,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "scene": 9,
+   "label": "Scene 9 — the dojo",
+   "src": "9.png",
+   "w": 3072,
+   "h": 192,
+   "pieces": [
+    {
+     "scene": 9,
+     "x": 0,
+     "y": 0,
+     "w": 3072,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "scene": 10,
+   "label": "Scene 10 — the Technodrome",
+   "src": "10.png",
+   "w": 3072,
+   "h": 192,
+   "pieces": [
+    {
+     "scene": 10,
+     "x": 0,
+     "y": 0,
+     "w": 3072,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "scene": 11,
+   "label": "Scene 10 — Shredder’s room",
+   "src": "11.png",
+   "w": 256,
+   "h": 192,
+   "pieces": [
+    {
+     "scene": 11,
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192
+    }
+   ]
+  }
+ ]
+}
