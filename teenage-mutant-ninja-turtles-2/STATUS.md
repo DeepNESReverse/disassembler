@@ -258,3 +258,37 @@ nametable write that came through the NMI's buffer is tagged with the code that 
 - Their place: the camera at the placing + the slot's x and y, with the picture's offset from its
   slot (kind-boxes.json). The page shows each from the frame it is placed to the frame it is taken,
   numbered in the order taken (the switch "pizzas").
+
+## 11. The Technodrome's escalator, laid out (`src/escalator.ts`, the page's switch)
+
+- **Nothing scrolls.** From movie frame 85 100 to 86 250 the camera stands at x 2 304 and every line
+  of the field keeps its scroll (`src/experiments/line-bands.ts`), while the turtles ride down a
+  diagonal shaft: the game redraws its walls (`src/experiments/escalator-cycle.ts`: 117 pictures of
+  the field's nametable, 370 cells that change).
+- **The switch** is the invisible object `$9D` (scene 10's entry 36, at camera 2 304; handler
+  `$9020`, PRG bank $00000 — `$DB11` with `$20`, the MMC3 keeping the bank's low five bits): once a
+  turtle's x passes `$60` it sets `$DD` and calls the background effect `$C8` (`$EED4`) every frame
+  until `$87` is 0. `$9B` (`$8EC0`) sends the eight black balls `$9C` down the ramp.
+- **The ride** is the effect's script (`$882C`, PRG `$2082C`; the script at `$890A`): pairs of a wait
+  and a piece of the walls, one piece a frame (`$8675`), `$87` the place, `$88` the wait; `$FE`
+  repeats a stretch (`$0617` the count), `$FF` ends it. It speeds up (waits 32, 30, 26, 20, 12, 8,
+  6, …), runs a stretch of 8 groups 11 times (waits 4 4 4 3 3 3 3 2), and slows down.
+- **The way** (`escalator.ts`): after each group (pieces up to a wait) the walls stand slid up-left;
+  over the cells the group changed, the shift that carries the picture before onto the one after:
+  1 tile on the first 12 groups and the last 6, 2 tiles on the 101 between (fits 0.72-1.00); the
+  shaft's top and bottom pieces carry nothing. In all 1 752 px (219 tiles) down and right, over 120
+  groups, movie frames 85 067-86 177 → `out/levels/escalator.json` (the way per frame).
+- **The map** `out/levels/10-unrolled.png` (4 824 × 1 944): the Technodrome to x 2 304 as it is; the
+  shaft from there 1 752 px down and right; the rest of the scene 1 752 px on in both. The walls
+  are layers that slide at speeds of their own and the shaft's shading stands with the turtles, so
+  a point of the shaft takes the colour the 118 pictures between showed there most often; the
+  ride's first and last pictures lie whole over its ends. Against the run (every 25th frame of the
+  ride, the field's moving cells at the field's place on the laid-out map): 15 348 of 16 650 pixels
+  agree. The shaft's edges are ragged where the field's border cut each picture.
+- **The page**: the switch "escalator laid out" (on the Technodrome's scene only) swaps the map,
+  and the field goes down the shaft with the walls, 1 752 px on after the ride (the pizza placed
+  after it too).
+- `src/state-cache.ts`: the run at a frame from a state kept on disk (`runs/states/`), checked
+  against the FCEUX capture: from movie frame 84 900, 0 cells apart over 300 frames (taken at line
+  240, as `sync.ts --at240`). `machine.ts` keeps the NMI's moved time and the flags before the last
+  instruction as fields (they were closure variables a save state missed).

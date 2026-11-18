@@ -163,6 +163,11 @@ const run = {
     ctx.putImageData(image, 0, 0);
     // Where the field lies on the scene's map: the camera (src/take-pack.ts).
     run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
+    // The Technodrome's escalator laid out (src/escalator.ts): while the walls slide the field goes
+    // down the shaft with them, and after it the rest of the Technodrome lies the shaft's way on.
+    const o = escalatorWay(state[0], f);
+    run.last.x += o;
+    run.last.y += o;
     return run.last;
   },
   writesOf(f, each) {
@@ -173,6 +178,15 @@ const run = {
     for (let i = 0; i < count; i++, p += 2) each(0x4000 + (data[p] & 0x3f), data[p + 1], data[p] & 0xc0);
   },
 };
+
+/** The Technodrome's escalator (src/escalator.ts): the scene's map with the shaft laid out. */
+const ESC = await (await fetch(LEVELS + 'escalator.json')).json();
+let unrolled = false;
+/** How far down and right the field lies on the laid-out map on frame f of page level n. */
+function escalatorWay(n, f) {
+  if (!unrolled || n !== ESC.page || f === undefined || f < ESC.from) return 0;
+  return f <= ESC.to ? ESC.t[f - ESC.from] : ESC.d;
+}
 
 /** The route is off on every scene when the page opens (the user's choice for this game); the
  *  switch then keeps what the viewer sets. */
@@ -191,7 +205,7 @@ page = mountRunPage({
   title: 'Teenage Mutant Ninja Turtles II',
   levelWord: 'scene',
   levels: MAPS.map((l) => ({ n: l.n, label: l.label })),
-  image: (n) => LEVELS + MAPS[n - 1].src,
+  image: (n) => LEVELS + (unrolled && n === ESC.page ? `${ESC.scene}-unrolled.png` : MAPS[n - 1].src),
   field: { w: W, h: H },
   zoom: 'fith',
   run,
@@ -205,8 +219,21 @@ page = mountRunPage({
   effectsTitle: 'The sound effects: the writes of the slots that play an effect (pulse 1 and the noise, now and then pulse 2)',
   css: '.isp{position:absolute;image-rendering:pixelated;pointer-events:none}.isp.glow{filter:drop-shadow(0 0 2px #ffcf3a) drop-shadow(0 0 4px #ffcf3a)}.item{position:absolute;border:3px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #0008,0 0 14px #ffcf3a;pointer-events:none;animation:ipulse 1.2s ease-in-out infinite}.item b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#ffcf3a;color:#000;font:bold 12px system-ui;padding:0 5px;border-radius:3px}.item.off{border-style:dashed;animation:none;opacity:.8}@keyframes ipulse{50%{opacity:.55}}',
   layersBelow: '<div id="itemLayer"></div>',
-  headerHtml: iconToggle({ id: 'itemBox', icon: `<img src="${LEVELS}kinds/8b.png" alt="">`, label: 'pizzas', colour: '#ffcf3a', count: 'itemN', checked: true, title: 'The pizzas the scenes&#39; scripts place: the game&#39;s own picture where it lies in Baxter&#39;s run, numbered in the order the run takes them (a dashed ring: one the run leaves); while the run plays a pizza shows from the frame it is placed to the frame it is taken' }),
-  onPick: () => (pathFor(), showItems()),
+  headerHtml:
+    iconToggle({
+      id: 'escBox',
+      icon: '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l12 12M14 8v6H8"/></svg>',
+      label: 'escalator laid out',
+      colour: '#4fc3f7',
+      title: `The Technodrome&#39;s escalator laid out: while the camera stands at x ${ESC.x0} (movie frames ${ESC.from}-${ESC.to}) the game redraws the shaft&#39;s walls sliding up and left, ${ESC.d} px in all. On: the map shows the shaft that long, down and to the right, the walls in the colour the ride showed most at each point, and the run goes down it`,
+    }) +
+    iconToggle({ id: 'itemBox', icon: `<img src="${LEVELS}kinds/8b.png" alt="">`, label: 'pizzas', colour: '#ffcf3a', count: 'itemN', checked: true, title: 'The pizzas the scenes&#39; scripts place: the game&#39;s own picture where it lies in Baxter&#39;s run, numbered in the order the run takes them (a dashed ring: one the run leaves); while the run plays a pizza shows from the frame it is placed to the frame it is taken' }),
+  onPick: (n) => {
+    pathFor();
+    showItems();
+    const label = document.getElementById('escBox')?.closest('label');
+    if (label) label.style.display = n === ESC.page ? '' : 'none';
+  },
   onZoom: () => showItems(),
   onMouse: (x, y) => {
     document.getElementById('pos').textContent = `x ${x} y ${y}`;
@@ -234,9 +261,13 @@ function showItems() {
   const ring = Math.max(36, 36 * z);
   lay.innerHTML = list
     .map((it) => {
-      const cx = it.x + it.w / 2;
-      const cy = it.y + it.h / 2;
-      const pic = `<img class="isp${mark ? ' glow' : ''}" src="${LEVELS}${it.img}" alt="" style="left:${it.x * z}px;top:${it.y * z}px;width:${it.w * z}px;height:${it.h * z}px">`;
+      // On the laid-out shaft a pizza placed after the ride lies the shaft's way on.
+      const o = escalatorWay(it.level, it.frame);
+      const x = it.x + o;
+      const y = it.y + o;
+      const cx = x + it.w / 2;
+      const cy = y + it.h / 2;
+      const pic = `<img class="isp${mark ? ' glow' : ''}" src="${LEVELS}${it.img}" alt="" style="left:${x * z}px;top:${y * z}px;width:${it.w * z}px;height:${it.h * z}px">`;
       if (!mark) return pic;
       const title = `pizza ($8B): placed on frame ${it.frame} at x ${it.x}, y ${it.y}${it.taken !== null ? `, taken on frame ${it.taken}` : ', left by the run'}`;
       return pic + `<div class="item${it.n ? '' : ' off'}" style="left:${cx * z - ring / 2}px;top:${cy * z - ring / 2}px;width:${ring}px;height:${ring}px" title="${title}">${it.n ? `<b>${it.n}</b>` : ''}</div>`;
@@ -245,3 +276,12 @@ function showItems() {
 }
 document.getElementById('itemBox').onchange = showItems;
 showItems();
+
+// The escalator switch: the Technodrome's map swaps for the laid-out one, the run's place with it.
+document.getElementById('escBox').checked = false;
+document.getElementById('escBox').onchange = (e) => {
+  unrolled = e.target.checked;
+  page.pick(page.cur);
+};
+const escLabel = document.getElementById('escBox').closest('label');
+if (escLabel) escLabel.style.display = page.cur === ESC.page ? '' : 'none';

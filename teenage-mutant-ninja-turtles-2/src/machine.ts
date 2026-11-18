@@ -39,6 +39,10 @@ export class Machine {
   seedAt = -1;
   seedCells: number[] = [];
   private seeded = false;
+  /** The NMI moved by `nmiDelay` (`vblankEdge`), kept for `readStatus`; a field so a save state keeps it. */
+  edgeNmi = Infinity;
+  /** The P flags before the last instruction (FCEUX's `_PI`, `runTo`); a field so a save state keeps it. */
+  lastP = 0x04;
   /** Per visible line of the last frame: the nametable-plane x (0-511) and y (0-479) it starts at. */
   readonly lineX = new Int16Array(240);
   readonly lineY = new Int16Array(240);
@@ -125,7 +129,6 @@ export class Machine {
     };
     const vblankEdge = nes.vblankEdge.bind(nes);
     const readStatus = nes.readStatus.bind(nes);
-    let edgeNmi = Infinity;
     nes.vblankEdge = (now) => {
       if (this.quiet) {
         if (now >= nes.vblankAt) nes.vblankAt = Infinity;
@@ -133,7 +136,7 @@ export class Machine {
       }
       const at = nes.vblankAt;
       vblankEdge(now);
-      if (this.nmiDelay && at !== Infinity && nes.nmiAt === at) edgeNmi = nes.nmiAt = at + this.nmiDelay;
+      if (this.nmiDelay && at !== Infinity && nes.nmiAt === at) this.edgeNmi = nes.nmiAt = at + this.nmiDelay;
     };
     nes.readStatus = () => {
       if (this.fceuxStatus) {
@@ -148,9 +151,9 @@ export class Machine {
         if (nes.vblankAt !== Infinity && start >= nes.vblankAt - this.flagLead) nes.vblankEdge(Math.max(start, nes.vblankAt));
         return;
       }
-      edgeNmi = Infinity;
+      this.edgeNmi = Infinity;
       readStatus();
-      if (this.nmiDelay && edgeNmi !== Infinity) nes.nmiAt = edgeNmi;
+      if (this.nmiDelay && this.edgeNmi !== Infinity) nes.nmiAt = this.edgeNmi;
     };
     // The frame of xrom-libs' NES (`Nes.runFrame`) with one change: the MMC3's scanline clock comes
     // where FCEUX's old PPU calls `GameHBIRQHook` — after 266 dots of a visible line and 256 of the
@@ -184,7 +187,6 @@ export class Machine {
     // (FCEUX's `_PI`, as the 6502 does): an IRQ that waited through `SEI … CLI` comes after the
     // instruction that follows the CLI. Bad Dudes switches banks inside such a pair (`$F75D`), and
     // on movie frame 513 the IRQ of line 205 waited there: FCEUX took it 6 cycles later, after the RTS.
-    let pi = 0x04;
     f.runTo = (target, onStep) => {
       const c = f.cpu;
       while (c.cycles < target && !c.jammed) {
@@ -193,7 +195,7 @@ export class Machine {
         else if (c.cycles >= f.nmiAt + 1) {
           f.nmiAt = Infinity;
           c.nmi();
-        } else if (!(pi & 0x04) && ((f.mapper as { irq?: boolean }).irq || f.soundIrq(c.cycles))) {
+        } else if (!(this.lastP & 0x04) && ((f.mapper as { irq?: boolean }).irq || f.soundIrq(c.cycles))) {
           // Right after a SEI the flag is already set, and the CPU's `irq()` would ignore the
           // line: take it with I cleared, then put the real P (I set) where it was pushed, so the
           // RTI brings the SEI's flag back.
@@ -205,7 +207,7 @@ export class Machine {
         }
         const pc = c.pc;
         const before = c.cycles;
-        pi = c.p;
+        this.lastP = c.p;
         // FCEUX's sound hook, before the instruction runs and with its base cycles counted
         // (`X6502_Run`: `ADDCYC(CycTable[b1])`, then `FCEU_SoundCPUHook(temp)`): a DMC fetch there
         // stops the CPU for 4 cycles (four `X6502_DMR`). xrom-libs' NES fetches without stopping it.
