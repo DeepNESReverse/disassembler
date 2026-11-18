@@ -113,3 +113,70 @@ How it was found (2026-11-18), for the next game:
 - A drift of 4 on a single frame that comes back the next (about one frame in 40 with the voices
   playing) is the `c` line's moment, not the run: FCEUX ends the frame inside a DMC stall. The trace
   of frames 2 917-2 918, one of them, matches instruction for instruction.
+
+## 4. Where an area lies in the cartridge (`src/level.ts`)
+
+- **The area** is `$0058`: 0 through `$0E` in the run, fifteen areas in eight scenes (the run's
+  "SCENE n CLEAR" screens: scene 1 is area 0; 2 is 1-2; 3 is 3; 4 is 4-6; 5 is 7; 6 is 8-9; 7 is
+  10-11; 8 is 12-14). `src/maps.ts` names them.
+- **The camera** is `$0762:$0761` across (the RAM of the frame before equals the x the PPU draws
+  the field with on every frame of 600-5 000, `src/experiments/camera-cells.ts` with `LAG=1`) and
+  `$0764`, `$0763` down: screen row and pixel, the world's y = `$0764` × 240 + `$0763` (area 0's pier:
+  `$0764` = 1 puts the field at the nametable's line 240, `src/experiments/cam-path.ts`).
+- **The area's header** (`$89E7`): `$8F99` + 2 × area in the fixed bank (PRG `$3CF99`) points at
+  12 bytes:
+  - +0 `$86` the screen list, a word a screen (the CPU address of its layout), row by row;
+  - +2 `$88` the blocks, 16 bytes each: 4 rows of 4 tiles (`$8E17`: `$88` + 16 × block);
+  - +4 `$8A` the blocks' attribute bytes, one a block (`$89D4`);
+  - +6 `$8C` a fourth table (an event of type 4 replaces it, below);
+  - +8 `$8E` the width in screens − 1 (`$8DA9`: screen = row × (`$8E` + 1) + column), +9 `$8F` the
+    height − 1;
+  - +10 `$59` the data's bank: `$A000` is 8 KB bank `$59`, `$C000` bank `$59` + 1 (`$8705` sets
+    MMC3 R7 and R6 with the PRG-mode bit; banks count modulo 32);
+  - +11 `$95`.
+  Entry `$0F` repeats area 0; entry `$10` (1 × 16 screens, bank `$2C`) is not in the run.
+- **A screen** is 64 bytes, 8 rows of 8 blocks of 32 × 32 px (`$8DC5`); the last row is drawn half
+  (`$8CD7`: from block `$38` on, tile rows 0-1 only), so a screen is 256 × 240. The column builder
+  (`$8CAC` → `$8CC5`) queues 28 tiles a column in the VRAM queue at `$0300` (`$81AB` sends it), and
+  the attribute bytes through `$89C0`.
+- **The area's events** (`$FB4E`-`$FC01`): `$FC02` + 2 × area points at 4-byte entries: the
+  camera's x (hi, lo), a type and an argument. An entry runs when the camera's x (`$7C:$7B`) passes
+  the x of the entry before it (the first at the area's start, `$8A5B`). Type 0 sets `$78`; 1 the
+  background's CHR banks (`$FD44` + 2 × argument into `$30`, `$32`: MMC3 R0, R1, `$F5A6`); 2 four
+  bytes from `$FD51`; 3 `$65`; 4 the fourth table (`$FD88`); 5 `$62`; 6 and up `$A8`-`$AB` from
+  `$FD94`. Area 0's beach has R0, R1 = `$B8`, `$B4` and its pier `$B4`, `$B6` from x 1 028 (movie
+  frame 3 771, `src/experiments/chr-writes.ts`, `bg-banks.ts`).
+
+## 5. The maps against the game (`src/check.ts`, `src/render.ts`, `src/looks.ts`)
+
+- `src/render.ts` → `out/levels/<area>.png`: every screen of the area's grid. A tile column is
+  drawn with the CHR banks and palette the run had while that column was mid-screen
+  (`src/looks.ts` → `out/levels/looks.json`: per area and 8 px of camera x, the look seen on the
+  most frames, fades left out), since the events change the banks along the way. Columns the
+  camera passes under both of area 0's bank pairs (the fence at x 1 024-1 280) are drawn with tiles
+  that are the same in both.
+- `src/check.ts 20`: on every 20th frame of the run, every tile of the field (lines 0-191, above
+  the status bar) is compared, number and palette, with the decoded area at the camera (searched
+  ±8 px: the frame shows the camera of the frame before):
+
+  | Area | Frames | Tiles | Differ |
+  | ---: | ---: | ---: | ---: |
+  | 0 | 259 | 184 767 | 5 280 (2.9 %) |
+  | 1 | 7 | 3 136 | 457 (258 frames apart: the sea is drawn line by line) |
+  | 2 | 247 | 151 097 | 8 022 |
+  | 3 | 381 | 253 479 | 3 229 |
+  | 4 | 493 | 348 120 | 11 863 |
+  | 5 | 150 | 78 205 | 217 |
+  | 6 | 490 | 349 623 | 6 772 |
+  | 7 | 115 | 47 468 | 31 |
+  | 8 | 568 | 359 155 | 2 542 |
+  | 9 | 79 | 56 513 | 5 998 |
+  | 10 | 2 | 1 426 | 0 |
+  | 11 | 305 | 185 775 | 1 918 |
+  | 12 | 325 | 232 093 | 381 |
+  | 13 | 466 | 332 396 | 9 579 |
+  | 14 | 88 | 62 744 | 336 |
+
+  The differing tiles are small patches the game redraws over its map (`EXAMPLES=1`): a 4 × 2 tile
+  patch of area 0's first house at tile (76, 4), a blinking sign in area 4 (`$E2` → `$EA`), the
+  room of area 9 drawn over as its boss fights, area 13's doors. Who writes them is still to tag.

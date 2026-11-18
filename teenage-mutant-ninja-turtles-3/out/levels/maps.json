@@ -1,0 +1,259 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "level": 0,
+   "label": "Scene 1 — the beach and the pier",
+   "src": "00.png",
+   "w": 3072,
+   "h": 720,
+   "pieces": [
+    {
+     "level": 0,
+     "x": 0,
+     "y": 0,
+     "w": 3072,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "level": 1,
+   "label": "Scene 2 — surfing the sea",
+   "src": "01.png",
+   "w": 512,
+   "h": 480,
+   "pieces": [
+    {
+     "level": 1,
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 480
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "level": 2,
+   "label": "Scene 2 — the boat",
+   "src": "02.png",
+   "w": 1536,
+   "h": 240,
+   "pieces": [
+    {
+     "level": 2,
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 240
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "level": 3,
+   "label": "Scene 3 — the bridge",
+   "src": "03.png",
+   "w": 3840,
+   "h": 240,
+   "pieces": [
+    {
+     "level": 3,
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 240
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "level": 4,
+   "label": "Scene 4 — the streets",
+   "src": "04.png",
+   "w": 3328,
+   "h": 960,
+   "pieces": [
+    {
+     "level": 4,
+     "x": 0,
+     "y": 0,
+     "w": 3328,
+     "h": 960
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "level": 5,
+   "label": "Scene 4 — the train",
+   "src": "05.png",
+   "w": 768,
+   "h": 240,
+   "pieces": [
+    {
+     "level": 5,
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 240
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "level": 6,
+   "label": "Scene 4 — the sewers",
+   "src": "06.png",
+   "w": 2560,
+   "h": 720,
+   "pieces": [
+    {
+     "level": 6,
+     "x": 0,
+     "y": 0,
+     "w": 2560,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "level": 7,
+   "label": "Scene 5 — the sewers’ end",
+   "src": "07.png",
+   "w": 512,
+   "h": 240,
+   "pieces": [
+    {
+     "level": 7,
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 240
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "level": 8,
+   "label": "Scene 6 — the hall",
+   "src": "08.png",
+   "w": 3840,
+   "h": 240,
+   "pieces": [
+    {
+     "level": 8,
+     "x": 0,
+     "y": 0,
+     "w": 3840,
+     "h": 240
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "level": 9,
+   "label": "Scene 6 — the boss room",
+   "src": "09.png",
+   "w": 256,
+   "h": 240,
+   "pieces": [
+    {
+     "level": 9,
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 240
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "level": 10,
+   "label": "Scene 7 — the lift",
+   "src": "10.png",
+   "w": 256,
+   "h": 240,
+   "pieces": [
+    {
+     "level": 10,
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 240
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "level": 11,
+   "label": "Scene 7 — the roofs",
+   "src": "11.png",
+   "w": 2560,
+   "h": 720,
+   "pieces": [
+    {
+     "level": 11,
+     "x": 0,
+     "y": 0,
+     "w": 2560,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "level": 12,
+   "label": "Scene 8 — the Technodrome",
+   "src": "12.png",
+   "w": 1792,
+   "h": 480,
+   "pieces": [
+    {
+     "level": 12,
+     "x": 0,
+     "y": 0,
+     "w": 1792,
+     "h": 480
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "level": 13,
+   "label": "Scene 8 — the Technodrome, further",
+   "src": "13.png",
+   "w": 1792,
+   "h": 480,
+   "pieces": [
+    {
+     "level": 13,
+     "x": 0,
+     "y": 0,
+     "w": 1792,
+     "h": 480
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "level": 14,
+   "label": "Scene 8 — Shredder",
+   "src": "14.png",
+   "w": 256,
+   "h": 240,
+   "pieces": [
+    {
+     "level": 14,
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 240
+    }
+   ]
+  }
+ ]
+}
