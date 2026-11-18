@@ -16,7 +16,7 @@ import { readMovie } from './movie.ts';
 const args = process.argv.slice(2);
 const opt = (k: string, d: number) => (args.includes(k) ? Number(args[args.indexOf(k) + 1]) : d);
 // The capture frame the first line 241 of this NES ends (FCEUX's power-on frame count).
-const off = opt('--off', 1);
+const off = opt('--off', 0);
 const until = opt('--until', Infinity);
 const quiet = args.includes('--quiet');
 const IGNORE = new Set((process.env.IGNORE ?? '').split(',').filter(Boolean).map((h) => parseInt(h, 16)));
@@ -44,11 +44,13 @@ ppu.scanline = (line) => {
 };
 m.nes.beforeVblank = () => {
   const c = byFrame.get(at);
-  if (!c || at > until) {
+  // `--off 0`: this NES's first line 241 comes before FCEUX's first frame ends (machine.ts'
+  // FCEUX power-on), so there is no capture frame to compare there yet.
+  if ((!c && at > 0) || at > until) {
     done = true;
     return;
   }
-  if (at >= 3) {
+  if (c && at >= 3) {
     const diff: string[] = [];
     const ram = at240 ? ram240 : m.ram;
     for (let a = 0x10; a < 0x800; a++) {

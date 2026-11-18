@@ -80,6 +80,9 @@ export class Machine {
     n.read = (a) => {
       const pin = a < 0x2000 ? this.pins.get(a & 0x7ff) : undefined;
       let v = pin ?? read(a);
+      // `$4015` bit 4 (DMC bytes left) as FCEUX's DMC has it (`FceuxDmc.size`), not xrom-libs' own
+      // count, which ends a sample at another time.
+      if (a === 0x4015 && this.dmcStall) v = (v & ~0x10) | (this.dmc.size ? 0x10 : 0);
       if (a === 0x4017) {
         v = 0x40 | (this.strobe2 ? this.buttons2 & 1 : this.pad2 & 1);
         if (!this.strobe2) this.pad2 = (this.pad2 >> 1) | 0x80;
@@ -133,6 +136,18 @@ export class Machine {
       if (this.nmiDelay && at !== Infinity && nes.nmiAt === at) edgeNmi = nes.nmiAt = at + this.nmiDelay;
     };
     nes.readStatus = () => {
+      if (this.fceuxStatus) {
+        // FCEUX's old PPU sets the vblank flag between two `X6502_Run` slices: an instruction that
+        // starts before that time runs whole inside the earlier slice and reads the flag clear,
+        // one that starts at it or later reads it set; and no read cancels the flag or the NMI.
+        // xrom-libs' NES reads on the instruction's last cycle and has the console's race (a read
+        // a dot early loses the flag for the frame). TMNT III's reset waits for vblank polling
+        // `$2002` (`$F7B7`): the loop left a pass earlier here than in FCEUX, and the CPU stayed
+        // 3 cycles off FCEUX's against the PPU for the whole run (STATUS §3).
+        const start = this.nes.cpu.cycles;
+        if (nes.vblankAt !== Infinity && start >= nes.vblankAt - this.flagLead) nes.vblankEdge(Math.max(start, nes.vblankAt));
+        return;
+      }
       edgeNmi = Infinity;
       readStatus();
       if (this.nmiDelay && edgeNmi !== Infinity) nes.nmiAt = edgeNmi;
@@ -207,6 +222,7 @@ export class Machine {
       const start = f.frame * FRAME_CYCLES;
       const rendering = () => (f.ppuMask & 0x18) !== 0;
       const hit = f.ppu?.sprite0Line?.() ?? 30;
+      if (this.fceuxClock) this.clockFrame(f.frame);
       for (let line = 0; line < 262; line++) {
         f.line = line;
         f.ppu?.scanline?.(line);
@@ -223,14 +239,17 @@ export class Machine {
         }
         if (line === hit && line < 240 && rendering()) f.sprite0 = true;
         if (line < 240 && rendering() && !f.overflow) f.evaluate(line);
-        const clocks = (line < 240 || line === 261) && rendering();
+        // Whether rendering is on is FCEUX's question at the hook's dot, not at the line's start
+        // (`if (ScreenON || SpriteON) GameHBIRQHook()`): TMNT III turns it off inside line 261 on
+        // movie frame 79 166, before dot 256, and FCEUX's MMC3 then is not clocked (STATUS §3).
+        const clocks = line < 240 || line === 261;
         // FCEUX's `DoLine`: `X6502_Run(256)`, `X6502_Run(6)`, `Fixit2()`, `X6502_Run(4)`, the hook;
         // its pre-render line calls the hook right after the 256. `irqDot` is that 266 on this NES's
         // grid.
-        const dot = (f.ppuCtrl & 0x38) === 0x18 ? 325 : line === 261 ? 256 : this.irqDot;
+        const dot = (f.ppuCtrl & 0x38) === 0x18 ? 325 + this.irqDot - 266 : line === 261 ? this.preDot : this.irqDot;
         if (clocks) {
           f.runTo(start + line * LINE + dot / 3, onStep);
-          f.mapper.scanline?.(line);
+          if (rendering()) f.mapper.scanline?.(line);
         }
         f.runTo(start + (line + 1) * LINE, onStep);
       }
@@ -264,20 +283,59 @@ export class Machine {
       this.hooks.step?.(pc, op);
       return c;
     };
+    if (this.fceuxClock) {
+      // FCEUX's power-on (`PowerNES`): its first frame starts at line 240, the CPU at cycle 0 with
+      // no reset sequence, and the PPU is dead for two frames (`ppudead`: no vblank flag, no NMI).
+      // Here the CPU waits until line 240 of the first frame, and the next two lines 241 stay down.
+      this.nes.cpu.cycles = FCEUX_ORIGIN;
+      this.dmc.last = FCEUX_ORIGIN;
+      this.dead = 2;
+    }
+  }
+
+  /**
+   * FCEUX's dot clock (`FCEUPPU_Loop`) laid on this NES's frame `frame`: FCEUX's frame j runs from
+   * its line 240, 89 342 dots when dead (the first two), else 89 342 - kook, kook 0, 1, 0, …
+   * (`X6502_Run(16 - kook)` on the pre-render line). Its frame j's line 240 is this NES's frame j's
+   * (cycle `FCEUX_ORIGIN` = line 240 of frame 0 is FCEUX's 0), and this NES's frames are 29 780.5
+   * cycles each, so FCEUX's events land a sixth of a cycle apart from frame to frame here:
+   * the vblank flag at line 241 + 0 dots (the NMI 12 dots later, `X6502_Run(12)`), the pre-render
+   * line's MMC3 clock after 256 dots, a visible line's after 266 (`DoLine`).
+   */
+  private clockFrame(frame: number) {
+    const odd = frame & 1;
+    // This frame's line 241 against FCEUX's: FCEUX's flag comes odd / 6 cycles after `vblankAt`.
+    this.flagLead = -odd / 6;
+    this.nmiDelay = 3 + odd / 6;
+    this.preDot = 257 + odd / 2;
+    // Lines 0-239 here are FCEUX's frame - 1's (after its pre-render line).
+    this.irqDot = 267.5 - ((frame + 1) & 1) / 2;
   }
 
   /*
-   * FCEUX's timing, each number measured against its own cycle count (`fceux/timing/`, STATUS §3).
+   * Bad Dudes' numbers (its STATUS §3), used only with `fceuxClock` off; with it on, `clockFrame`
+   * sets them per frame from FCEUX's dot count. As Bad Dudes measured them against FCEUX's cycle count:
    * This NES's frame grid sits about a dot after FCEUX's (here a frame alternates 29 780 and
    * 29 781 cycles; FCEUX skips a dot of every other pre-render line), so FCEUX's 353 dots to the
    * NMI and 266 to the MMC3's clock come out as 2.5 cycles past `vblankAt` (+ 1 to take it) and
    * dot 265 here: dot 264-265.4 and a delay of 2.17-2.5 put every write of the movie on FCEUX's cycle,
    * 266 or 3 do not.
    */
+  /** `$2002` read as FCEUX's old PPU answers it (`readStatus` above), not with the console's race. */
+  fceuxStatus = process.env.FCEUX_STATUS !== '0';
+  /** FCEUX's vblank flag comes this many cycles before `vblankAt` on this NES's grid. */
+  flagLead = Number(process.env.FLAG_LEAD ?? 0.5);
   /** CPU cycles from `vblankAt` to the NMI being pulled (0: xrom-libs' own timing). */
   nmiDelay = 2.5;
-  /** The dot of a visible line the MMC3 is clocked at. */
+  /** The dot of a visible line the MMC3 is clocked at, and of the pre-render line. */
   irqDot = 265;
+  preDot = 256;
+  /**
+   * FCEUX's own clock from its power-on (`clockFrame`, the constructor) instead of the numbers
+   * measured on Bad Dudes (which pressed reset on frame 5): the NMI, the MMC3's clocks and the
+   * vblank flag where FCEUX's dot count puts them on each frame.
+   */
+  fceuxClock = process.env.FCEUX_CLOCK !== '0';
   /** The frame (and `runTo`) as FCEUX's old PPU runs it (true), or xrom-libs' NES's own. */
   fceuxFrame = true;
   /** A DMC byte fetch stops the CPU for 4 cycles, as in FCEUX (false: xrom-libs' NES, no stall). */
@@ -377,6 +435,9 @@ export class Machine {
   }
 }
 
+/** This NES's cycle at FCEUX's power-on: line 240 of frame 0 (`Machine.clockFrame`). */
+const FCEUX_ORIGIN = 240 * 341 / 3;
+
 /** FCEUX's DMC periods (NTSC, `NTSCDMCTable`), by the low four bits of `$4010`. */
 const DMC_PERIODS = [428, 380, 340, 320, 286, 254, 226, 214, 190, 160, 142, 128, 106, 84, 72, 54];
 
@@ -397,16 +458,8 @@ export class FceuxDmc {
   haveDma = false;
   size = 0;
   sizeLatch = 0;
-  /** The CPU cycle of the last hook (FCEUX's power-on counts from 0, this NES's from `start`). */
+  /** The CPU cycle of the last hook: FCEUX's power-on (`DMCacc = 1`) is `FCEUX_ORIGIN` here. */
   last = 0;
-  /** Cycles FCEUX had run before this NES's cycle 0 (cycle-compare.ts: −32 282), for the timer's phase. */
-  constructor(start = Number(process.env.DMC_PHASE ?? 32282)) {
-    this.acc -= start;
-    while (this.acc <= 0) {
-      this.acc += this.period;
-      this.bit = (this.bit + 1) & 7;
-    }
-  }
 
   write(a: number, v: number) {
     if (a === 0x4010) this.period = DMC_PERIODS[v & 15];

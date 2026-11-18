@@ -23,8 +23,8 @@ export function fm2Pads(path = FM2): number[] {
     .map((l) => [...(l.split('|')[2] ?? '')].reduce((b, c, i) => (c !== '.' && c !== ' ' ? b | bits[i] : b), 0));
 }
 
-/** The capture frame this NES's first line 241 ends (sync.ts --off 2). */
-export const FIRST = 2;
+/** The capture frame this NES's first line 241 ends (sync.ts --off 0: FCEUX's power-on, machine.ts). */
+export const FIRST = 0;
 
 export class Run {
   readonly m: Machine;

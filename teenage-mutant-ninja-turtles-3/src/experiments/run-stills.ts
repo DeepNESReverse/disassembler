@@ -1,6 +1,6 @@
 /**
  * Pictures of the run in step with FCEUX (run.ts): the frames given, and every frame the level
- * cell `$0003` changes + 120, to `runs/stills/`.
+ * cell `$0058` changes + 120, to `runs/stills/`.
  *   node --experimental-strip-types --no-warnings src/experiments/run-stills.ts [frame …]
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -17,7 +17,7 @@ let level = -1;
 const after = new Set<number>();
 for (let f = run.frame + 1; f <= end + 300; f++) {
   run.to(f);
-  const l = run.m.ram[0x03];
+  const l = run.m.ram[0x58];
   if (l !== level) {
     if (level >= 0) after.add(f + 120);
     level = l;

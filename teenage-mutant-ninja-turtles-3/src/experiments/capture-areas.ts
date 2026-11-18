@@ -1,5 +1,5 @@
 /**
- * The frames the level cell `$0003` changes on in the FCEUX capture (STATUS §2: 0-4, the five levels), to set beside
+ * The frames the level cell `$0058` changes on in the FCEUX capture (STATUS §2: 0-$0E), to set beside
  * `src/replay.ts`'s on this NES.
  *   node --experimental-strip-types --no-warnings src/experiments/capture-areas.ts
  */
@@ -11,9 +11,9 @@ let lagged = 0;
 for (const c of readCapture()) {
   frames = c.frame;
   if (c.lagged) lagged++;
-  const v = c.ram[0x3];
+  const v = c.ram[0x58];
   if (v !== last) {
-    if (last >= 0) console.log(`frame ${c.frame}: $0003 ${last.toString(16).padStart(2, '0')} -> ${v.toString(16).padStart(2, '0')}`);
+    if (last >= 0) console.log(`frame ${c.frame}: $0058 ${last.toString(16).padStart(2, '0')} -> ${v.toString(16).padStart(2, '0')}`);
     last = v;
   }
 }
