@@ -156,6 +156,9 @@ const run = {
     // The map is the part of the area the run shows (src/seen.ts): its top-left at (ox, oy).
     const m = MAPS[state[0] - 1];
     run.last = { x: i16(state[MAP], state[MAP + 1]) - m.ox, y: i16(state[MAP + 2], state[MAP + 3]) - m.oy };
+    // The hall's treadmill laid out (src/treadmill.ts): while the walls run the field goes along
+    // the stretch with them, and after it the rest of the hall lies the stretch's length on.
+    if (unrolled && state[0] === TREAD.page && f >= TREAD.from) run.last.x += f <= TREAD.to ? TREAD.t[f - TREAD.from] : TREAD.d;
     return run.last;
   },
   writesOf(f, each) {
@@ -167,12 +170,16 @@ const run = {
   },
 };
 
+/** The hall's treadmill (src/treadmill.ts): the map with the stretch the walls run laid out. */
+const TREAD = await (await fetch(LEVELS + 'treadmill.json')).json();
+let unrolled = false;
+
 let page = null;
 page = mountRunPage({
   title: 'Teenage Mutant Ninja Turtles III',
   levelWord: 'map',
   levels: MAPS.map((l) => ({ n: l.n, label: l.label })),
-  image: (n) => LEVELS + MAPS[n - 1].src,
+  image: (n) => LEVELS + (unrolled && n === TREAD.page ? `${String(TREAD.area).padStart(2, '0')}-unrolled.png` : MAPS[n - 1].src),
   field: { w: W, h: H },
   zoom: 'fith',
   run,
@@ -188,6 +195,17 @@ page = mountRunPage({
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs',
   effectsTitle: 'The sound effects and the voices',
+  headerHtml: iconToggle({
+    id: 'treadBox',
+    icon: '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h14M11 4l4 4-4 4M5 4L1 8l4 4"/></svg>',
+    label: 'treadmill laid out',
+    colour: '#4fc3f7',
+    title: `The hall&#39;s treadmill laid out: while the camera stands at x ${TREAD.x0}, the walls run past the turtles for ${TREAD.d} px (movie frames ${TREAD.from}-${TREAD.to}), the same 256 px of the hall over and over. On: the map shows that stretch as the walls show it, and the run goes along it`,
+  }),
+  onPick: (n) => {
+    const label = document.getElementById('treadBox')?.closest('label');
+    if (label) label.style.display = n === TREAD.page ? '' : 'none';
+  },
   onMouse: (x, y) => {
     document.getElementById('pos').textContent = `x ${x} y ${y}`;
   },
@@ -200,3 +218,11 @@ if (trailBox) {
   trailBox.checked = false;
   trailBox.dispatchEvent(new Event('change'));
 }
+
+// The treadmill switch: the hall's map swaps for the laid-out one, the run's place with it.
+document.getElementById('treadBox').onchange = (e) => {
+  unrolled = e.target.checked;
+  page.pick(page.cur);
+};
+const treadLabel = document.getElementById('treadBox').closest('label');
+if (treadLabel) treadLabel.style.display = page.cur === TREAD.page ? '' : 'none';

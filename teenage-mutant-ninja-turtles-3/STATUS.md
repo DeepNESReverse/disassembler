@@ -154,6 +154,20 @@ How it was found (2026-11-18), for the next game:
   6-89 are drawn from another place of the nametables (`src/experiments/line-bands.ts`: frame 76 000, line 6 y 268)
   over the roofs, which keep the camera's scroll below. The map is the roofs'; the page lays the
   field by the lines that scroll with line 100.
+- **The hall's treadmill (area 8).** From movie frame 59 898 to 62 377 the camera stands at
+  x 3 040 while the walls (frame lines 2-95) run past the turtles; the floor (lines 96-191) keeps
+  the camera's scroll, shaking a pixel (`src/experiments/line-bands.ts`: frame 60 200, lines 2-95
+  x 187, lines 96-191 x 223). The object at `$A93F`-`$A9B8` drives it: its place `$0393:$0392`
+  (8.8) gains its speed `$0395:$0394` each frame, up to 2 px (`src/experiments/step-cells.ts`:
+  `$0393` and its copy `$0390` step by 2 on 98 % of frames), and it sends foes as the place passes
+  marks (`$A961`). Nothing is drawn for the walls: the nametables get only the doors' patches,
+  tile rows 5-6 and 25-26 (`src/experiments/nt-writes.ts`). The walls' band loops 256 px of the
+  map: on four of its frames every sampled tile of the band but the doors agrees with the map's
+  tile at x0 + ((the scroll's x − x0) mod 256) for x0 from 2 944 to 3 040
+  (`src/experiments/treadmill-loop.ts`: 868 of 868). In all the walls run 4 608 px, 18 × 256
+  (`src/treadmill.ts`, `src/experiments/treadmill.ts`). `src/treadmill.ts` lays the stretch out
+  (`out/levels/08-unrolled.png`, `treadmill.json`): the page's "treadmill laid out" switch shows it
+  on the hall's map, the run's field going along it with the walls.
 - **A screen** is 64 bytes, 8 rows of 8 blocks of 32 × 32 px (`$8DC5`); the last row is drawn half
   (`$8CD7`: from block `$38` on, tile rows 0-1 only), so a screen is 256 × 240. The column builder
   (`$8CAC` → `$8CC5`) queues 28 tiles a column in the VRAM queue at `$0300` (`$81AB` sends it), and

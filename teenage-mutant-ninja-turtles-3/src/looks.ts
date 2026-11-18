@@ -16,7 +16,12 @@ import { area, cameraOf } from './level.ts';
 export interface Look {
   slots: number[];
   palette: number[];
+  /** Frames the camera spent at this spot (all looks). */
+  frames?: number;
 }
+
+/** How many spots (8 px of camera x each) either side lookFor weighs. */
+const NEAR = 4;
 
 const FILE = new URL('../out/levels/looks.json', import.meta.url).pathname;
 type Looks = Record<number, Record<number, Look>>;
@@ -27,19 +32,34 @@ export function looks(): Looks {
   return cache;
 }
 
-/** The look for world column x of area n (the camera's x was x - 128 then), nearest recorded. */
+/**
+ * The look for world column x of area n (the camera's x was x - 128 then): of the spots within
+ * `NEAR` (8 px each) of that, the look the camera saw on the most frames (a spot it only passes
+ * can carry a flash or the next part's banks: the hall's x 3 200, seen from camera 3 072); with no
+ * spot that near, the nearest spot's.
+ */
 export function lookFor(n: number, x: number): Look {
   const byX = looks()[n];
   const want = Math.max(0, x - 128) >> 3;
-  let best: Look | null = null;
-  let bestD = Infinity;
-  for (const k in byX) {
-    const d = Math.abs(Number(k) - want);
-    if (d < bestD) {
-      bestD = d;
-      best = byX[k];
-    }
+  const votes = new Map<string, { look: Look; frames: number }>();
+  for (let k = want - NEAR; k <= want + NEAR; k++) {
+    const l = byX[k];
+    if (!l) continue;
+    const key = l.slots.join(',') + '|' + l.palette.join(',');
+    const v = votes.get(key) ?? { look: l, frames: 0 };
+    v.frames += l.frames ?? 1;
+    votes.set(key, v);
   }
+  let best: Look | null = [...votes.values()].sort((p, q) => q.frames - p.frames)[0]?.look ?? null;
+  let bestD = Infinity;
+  if (!best)
+    for (const k in byX) {
+      const d = Math.abs(Number(k) - want);
+      if (d < bestD) {
+        bestD = d;
+        best = byX[k];
+      }
+    }
   if (!best) throw new Error(`no look recorded for area ${n}`);
   return best;
 }
@@ -79,7 +99,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   for (const n in counts) {
     out[n] = {};
-    for (const x in counts[n]) out[n][x] = JSON.parse([...counts[n][x]].sort((p, q) => q[1] - p[1])[0][0]) as Look;
+    for (const x in counts[n]) {
+      const all = [...counts[n][x]];
+      out[n][x] = { ...(JSON.parse(all.sort((p, q) => q[1] - p[1])[0][0]) as Look), frames: all.reduce((t, [, c]) => t + c, 0) };
+    }
   }
   if (!existsSync('out/levels')) mkdirSync('out/levels', { recursive: true });
   writeFileSync(FILE, JSON.stringify(out));
