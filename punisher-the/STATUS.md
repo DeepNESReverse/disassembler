@@ -307,3 +307,49 @@ the driver writes it with X < 4, an effect's otherwise.
 - **On the page** (`out/levels/objects.json`, the switch "objects"): every entry of the stage's list
   where it puts its object, as the game draws it (`kind-boxes.json`: the picture against the slot),
   dashed when hidden, a red box for a generator (its first object), with the frame the run sent it.
+
+## 11. The boss fights (`src/experiments/boss-try.ts`, `aim-grid.ts`, `melee-try.ts`; bot.ts `BOSS_WAYS`)
+
+The bot's first run fought each boss the way it fought a stage, and the fights were long: Jigsaw 7 340
+frames, Kliegg 9 665, Sijo 30 680, Assassin 7 757, Hitman 18 636, Kingpin 23 181.
+
+- **The boss's bar** is `$06E5` (the damage, 16-bit with `$06E4`): `$A65A` adds each hit's
+  `$71/$72` and the fight ends at `$87A1 + room` (127 in every room); the bar on screen is that minus
+  `$06E5` (`$A486`). A bullet gives $0080-$0100, a punch or a grenade $0200 (`$A4B7`-`$A5CD`, by who
+  was hit). `src/experiments/ram-trace.ts`: `$06E5` goes 0 → 127 through every fight of the run.
+- **The close fight**: when a boss comes close the Punisher's type becomes 3-5 (fists up, kicking,
+  ducking); there only A (a punch) takes the bar down, the crosshair does nothing
+  (`melee-try.ts 33300 600`: A every 2-8 frames +14-16 in 600 frames, B +10, nothing +0). The bot
+  had been steering the crosshair across the screen there.
+- **The weak spots** (`aim-grid.ts <room's first frame> 600 2`): the crosshair held at an offset from
+  slot 2 (the boss), firing; the bar grows only in a small region, and it is not where the bot aimed
+  (slot + (12, -18)): Jigsaw dx 40-48, dy -32-0 (49 in 600 frames); Assassin dx 40-48, dy -80 to -16
+  (43); Kingpin dx 40-56, dy -32 to -8 (18); Kliegg's tank dx 8-48, dy -16 (14); Sijo 10-14
+  anywhere (his bar goes in the close fights). The bosses' own hit test is not `$A821`, so the bot
+  never saw a box for them.
+- **Hitman** is three parts that fly with the helicopter: the guns (slots 4 and 5, `$AC03`, $0200 a
+  hit, 16 hits each: their `$05D3` against `$A5F2 + $037B`) and the rotor (slot 3, `$AC1F`), which
+  takes hits only while its pose `$9A` (slot 3's `$97`) is 2 or more. The guns are hit by a fixed
+  offset from slot 2 (their boxes lag a fast helicopter), the hovering rotor by its fresh box, and
+  mostly by grenades.
+- **The bot now** (`BOSS_WAYS`, by slot 2's type): punches in the close fight; otherwise the weak
+  spot (trying the next offset of `SPOTS` while the bar does not grow for 90 frames), Hitman's parts
+  in order, or (Kliegg) the stages' way with the bar as the progress; the special weapon every 10
+  frames (Assassin none, Hitman 30). From each room's first frame (`boss-try.ts`): Jigsaw 2 158,
+  Kliegg 2 578, Sijo 3 589, Assassin 2 516, Hitman 13 168, Kingpin 9 763.
+
+### The bosses drained (`BOSS_DRAIN=8`, run.ts `drainBoss`; `fceux/bot-drain.fm2`)
+
+At the user's word the bosses are not fought out: in a boss room (`$030F`) the boss's damage `$06E5`
+goes up by 1 every 8 frames to 127, while the bot fights as above; in Hitman's room (`$0309` = 3), where
+the parts end the fight and not the bar (`src/experiments/ram-trace.ts`: his bar was 127 at 172 590 of
+the first drained run, the fight went on to 184 080), each part's hits `$05D3 + slot` go up the same
+way to one short of its threshold (`$A5F2 + $037B`: guns 16, rotor 32), the guns first, and the bot's
+next hit brings it down. `src/play.ts` with `RESUME=32632` (then `RESUME=171380` for Hitman's) on the
+first movie wrote `fceux/bot-drain.fm2`: 226 400 frames, the fights 1 043 (Jigsaw), 2 092 (Kliegg),
+1 672 (Sijo), 2 512 (Assassin), 1 640 (Hitman), 5 157 (Kingpin, with the ending) frames on the page,
+against 7 340-30 680 before. It replays only with `BOSS_DRAIN=8` (run.ts counts the frame as play.ts
+did). Everything after §6 was redone on it: `src/stages.ts`, maps.ts `BOSSES`, the looks (render.ts,
+the rooms at +200), take.bin.gz (213 186 frames shown), runs/spawns-lists.txt (`check-spawns.ts`: 814
+of 814 list objects, 869 of 869 generator objects), objects.json. This run passes Kliegg's door by:
+stage 19 is on the page with no run.

@@ -4,7 +4,7 @@
  * run inside the stage (`LOOK`, from src/experiments/stages.ts).
  *   MOVIE=… GENIE=… node --experimental-strip-types --no-warnings src/render.ts [stage …]
  *   LOOK_AT=<frame> … src/render.ts <stage>   — one stage with the look of another frame
- *   … src/render.ts rooms   — the boss rooms (out/levels/room-<n>.png), the look 600 frames in, line 30
+ *   … src/render.ts rooms   — the boss rooms (out/levels/room-<n>.png), the look 200 frames in, line 30
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
@@ -67,11 +67,11 @@ if (import.meta.url === `file://${process.argv[1]}` && process.argv[2] === 'room
   mkdirSync('out/levels', { recursive: true });
   const run = new Run();
   for (const b of BOSSES) {
-    const look = lookAt(run, b.from + 600, 30); // the blocks' banks: from line 66 the boss's layer has its own
+    const look = lookAt(run, b.from + 200, 30); // the blocks' banks: from line 66 the boss's layer has its own
     const r = room(b.room);
     const { pixels, width, height } = drawMap(256, (tx, ty) => roomTileAt(r, tx, ty), look, run.m.cart.chr);
     writeFileSync(`out/levels/room-${b.room}.png`, encodePng(pixels, width, height, 1));
-    console.log(`room ${b.room} (mission ${b.mission}): look at ${b.from + 600}, slots ${look.slots.map((x) => x.toString(16)).join(' ')}`);
+    console.log(`room ${b.room} (mission ${b.mission}): look at ${b.from + 200}, slots ${look.slots.map((x) => x.toString(16)).join(' ')}`);
   }
 } else if (import.meta.url === `file://${process.argv[1]}`) {
   const wanted = process.argv.slice(2).map(Number);

@@ -11,6 +11,7 @@ import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import { basename } from 'node:path';
 import { Machine, loadStateFile, saveStateFile } from './machine.ts';
 import { romFile } from './rom.ts';
+import { prg } from './level.ts';
 
 /** The TAS as published (converted from the bk2 by bk2-to-fm2.ts). */
 export const FM2_PUBLISHED = new URL('../fceux/xtremal93-punisher-the.fm2', import.meta.url).pathname;
@@ -28,6 +29,28 @@ export function fm2Pads(path = FM2, port = 1): number[] {
 
 /** The capture frame this NES's first line 241 ends (sync.ts --off 2). */
 export const FIRST = 2;
+
+/**
+ * `BOSS_DRAIN=n`: in a boss room (`$030F`) the boss's damage `$06E5` goes up by 1 every n frames until
+ * the room's full bar (127, STATUS §11) — the bar drains as if he were hit. The bot's movie
+ * `fceux/bot-v2.fm2` was played with BOSS_DRAIN=8, and plays the same only with it.
+ */
+export const BOSS_DRAIN = Number(process.env.BOSS_DRAIN ?? 0);
+export function drainBoss(ram: Uint8Array, frame: number) {
+  if (!BOSS_DRAIN || ram[0x30f] === 0 || frame % BOSS_DRAIN !== 0) return;
+  if (ram[0x6e5] < 127) ram[0x6e5]++;
+  // Hitman's room (`$0309` = 3): the fight ends with his helicopter's parts, not the bar. Each part's
+  // hits `$05D3 + slot` go up to one short of its kind's threshold (`$A5F2 + $037B`: the guns 16,
+  // the rotor 32), the guns first; the bot's next hit on it brings it down (`$ABEB`, `$AC37`).
+  if (ram[0x309] !== 3) return;
+  for (const slot of [4, 5, 3]) {
+    const kind = ram[0x37b + slot];
+    if (kind >= 0x80) continue;
+    const need = prg[12 * 0x2000 + 0x5f2 + kind] - 1;
+    if (ram[0x5d3 + slot] < need) ram[0x5d3 + slot]++;
+    return;
+  }
+}
 
 export class Run {
   readonly m: Machine;
@@ -48,6 +71,8 @@ export class Run {
     this.m = m;
     m.nes.beforeVblank = () => {
       this.frame++;
+      // play.ts counts this frame one more (its `frame` is the pad's index + 1): the movie was made so.
+      drainBoss(m.ram, this.frame + 1);
       const theirs = this.frame >= this.overlayFrom ? this.overlay?.get(this.frame) : undefined;
       if (theirs) m.ram.set(theirs);
       m.nes.buttons = this.pads[this.frame] ?? 0; // movie frame frame + 1 is line `frame`
@@ -72,7 +97,7 @@ export class Run {
     // Before the first line 241 the run is at power-on: nothing to cache, and a state loaded with
     // `frame = f` would shift the pads by a frame.
     if (f <= FIRST - 1) return run;
-    const env = ['GENIE', 'HOLD', 'POLL_WIN', 'VBLANK_STRADDLE'].map((k) => process.env[k] ?? '').join('_').replace(/[^A-Za-z0-9_]/g, '');
+    const env = ['GENIE', 'HOLD', 'POLL_WIN', 'VBLANK_STRADDLE', 'BOSS_DRAIN'].map((k) => process.env[k] ?? '').join('_').replace(/[^A-Za-z0-9_]/g, '');
     const dir = 'runs/states';
     const path = `${dir}/${basename(FM2)}-${statSync(FM2).size}-${env}-${f}.bin`;
     if (existsSync(path)) {

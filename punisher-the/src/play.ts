@@ -12,7 +12,7 @@ import { HEIGHT, WIDTH } from '../libs/nes/src/ppu.ts';
 import { Bot } from './bot.ts';
 import { Machine } from './machine.ts';
 import { romFile } from './rom.ts';
-import { FM2, FM2_PUBLISHED, Run, fm2Pads } from './run.ts';
+import { FM2, FM2_PUBLISHED, Run, drainBoss, fm2Pads } from './run.ts';
 
 process.env.GENIE ??= 'XTKZVOXK,AAVXNPZA,SZUZPVSE,XTSVSNXK';
 const [n = 20000] = process.argv.slice(2, 3).map(Number);
@@ -32,6 +32,7 @@ let frame = resume >= 0 ? resume + 1 : 2;
 let next = 0;
 m.nes.beforeVblank = () => {
   frame++;
+  drainBoss(m.ram, frame);
   next = bot.pad(m.ram);
   pads.push(next);
   m.nes.buttons = next;

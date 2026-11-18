@@ -1,5 +1,5 @@
 /**
- * The bot's run packed for the maps' page, from this NES's play of `fceux/bot-whole-game.fm2`.
+ * The bot's run packed for the maps' page, from this NES's play of `fceux/bot-drain.fm2` (with BOSS_DRAIN=8, run.ts).
  *   MOVIE=… GENIE=… node --experimental-strip-types --no-warnings src/take-pack.ts [to]
  *
  * Per movie frame f, the state the page draws the game's frame from (layout: take-pack-layout.ts):
@@ -212,7 +212,7 @@ const paths: Record<number, { segments: [number, number, number][][]; frames: nu
 for (const [n, segs] of trails) paths[n] = { segments: segs.filter((g) => g.length > 1), frames: shownCount.get(n) ?? 0 };
 writeFileSync(
   'out/levels/tas.json',
-  JSON.stringify({ source: 'The bot (src/bot.ts) with four Game Genie codes, fceux/bot-whole-game.fm2, played on the headless NES', levels: paths }) + '\n',
+  JSON.stringify({ source: 'The bot (src/bot.ts) with four Game Genie codes, fceux/bot-drain.fm2 (BOSS_DRAIN=8), played on the headless NES', levels: paths }) + '\n',
 );
 console.log(`sound writes: ${[...ownerCount].map(([o, k]) => `${o === 0x40 ? 'music' : 'effects'} ${k}`).join(', ')}`);
 console.log(`${total} frames, ${shownFrames} with the field shown`);

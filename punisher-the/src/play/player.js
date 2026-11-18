@@ -1,6 +1,6 @@
 // The Punisher's run for the shared maps page (src/maps-run → libs/maps-run): the bot's play of the
 // whole game (src/bot.ts, four Game Genie codes) over the maps. The run is packed by src/take-pack.ts
-// from this NES's play of fceux/bot-whole-game.fm2: per frame the page level, the field's place on
+// from this NES's play of fceux/bot-drain.fm2 (BOSS_DRAIN=8): per frame the page level, the field's place on
 // the map, the PPU's control and mask, the field's scroll, the MMC3's CHR banks line by line, the
 // sprite memory, the palette and the four nametables, and the sound chip's writes. The field — the
 // nametable's top 24 rows, frame lines 0-191, over the status bar — is drawn as the PPU draws it and
