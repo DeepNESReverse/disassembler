@@ -341,6 +341,36 @@ run ever has there, `src/experiments/compare-banks.ts`), and the title's two are
   `$038F` = 4 frames) at `LDA #$FB` (`$D4F3`). `src/experiments/jump-try.ts 1120`: #$FB 65 px up,
   #$FA 90 (XNNIGKUN), #$F9 119 (ONNIGKUN: the park's ledge, §11, is 92 above the ground), #$F8 152
   (ENNIGKUN), #$F7 174.
+- **A jump in the air** (the user asked, after codes for the game seen on Almar's Guides). On the
+  ground A held is `$D4E8` → the jump `$D4EE`; in the air (`$17` bit 0, `$D32D`) the hero's code goes
+  only to `$D514` (fire, Start, Select). The pad is `$00` now and `$02` the frame before (`$D24B`);
+  Start's pause test at `$D52C` (`$00` with it, `$02` without → `$33` = 1) is the game's one new press.
+  - **Unbounded** (`airJump`, 12 codes): `$D52C`-`$D538` → `LDA $02 / BMI / LDA $00 / BPL / STA $02 /
+    JMP $D4EE` (A's new press; the `STA $02` so the pass through `$D514` after the jump finds A held).
+    `src/experiments/air-jump-try.ts 1120` (A tapped every 16 frames): up 175 px, and from `$91` 14
+    he comes round to 255 (`$91` has no high byte) and stays lost at 230. FCEUX the same
+    (`fceux/hack/jump-taps.fm2`, `src/experiments/jump-fceux.ts`: over the top on 878). Not kept.
+    The known Moon Jump (EAXSYIAP ELUIIIGE OZUIZIIX EYOIZISA TZOILIAG, `src/experiments/genie-decode.ts`)
+    turns the same test into A held → `$D4EE`, and ends the jump `BEQ $D53A` for `STA $40` at `$D512`:
+    `$40` (the drift of a fall from a ledge, `$D440`) is cleared nowhere else in the hero's code.
+  - **Double jump** (`doubleJump`, 57 codes): `$D52C` → `JMP $FCE0`, into the fixed bank's empty
+    bytes (550 zeros from `$FCDA`; over the run only `$FCDA`-`$FCDC` are read, once each, a table's
+    end, `addr-reads.ts`; `entries.ts d52c d539`: the run comes in only at `$D52C`). There: Start's
+    test as it was; then in the air with bit 7 of `$17` clear (`$17` is only 0, 1, 2 over the FCEUX
+    run, `src/experiments/cell-values.ts`; the landings store it whole), `$0368` not the jump's first
+    speed (the byte at `$D4F4`: not the jump's own frames), `$91` ≥ 72, A new → bit 7 on, `JMP $D4EE`;
+    else `JMP $D53A`. `air-jump-try.ts`: 1120 up 124 px (65 without), back on the ground; 5244 145,
+    12 890 124, 17 473 145; A held, 65 (no second jump); `START=1` pauses. FCEUX: 124 up.
+- **Shots** (`$F06B`, each frame): the hero's shots, slots X 4-6 (`$B8,X` < 7), against slots Y 3-1;
+  `JSR $F242` meets the two boxes, `BEQ $F074` (`$F087`) to the next when they don't. A hit takes
+  `$FC22,X` from `$03C3,Y`; below 0 (`BCC $F0C6`, `$F0C0`) the slot is killed; then `JMP $F10F`, the
+  next shot. `src/experiments/hit-try.ts`, B tapped, Right held, immortal, 830-2 400:
+  - **Hit anywhere** AEENAEUT (`$F088` → 0: the `BEQ` to its next byte) — the known code's bytes.
+  - **One shot hits all** + PAEYYOYE (`$F107`: `JMP $F109`, the next slot).
+  - **One hit kills** AOKYAAEP (`$F0C0` `BCC` → `BPL`: X is 4-6) — the known code's bytes.
+  - Without: 35 shots, 4 hits, 2 killed, the farthest hit 19 px from the shot; all three: 10 hits, 10
+    killed, 197 px. Standing (TAP, 1 000-1 600) hit anywhere alone: 107 px for 19. FCEUX
+    (`fceux/hack/walkfire-taps.fm2`): 3 killed without, 8 with.
 - **Start on any level**: the title's new game is `LDA #$00 / STA $06A5 / STA $03 / STA $06CA / JMP
   $80F4` (`$8592`, bank 10); a level's start takes `$03` from `$06CA,X` (X = `$06A9`, 0; `$C0A1`) and
   a level's end writes the next there (`$C1D3`). The `#$00` at `$8593` is read in banks 0, 2 and 6

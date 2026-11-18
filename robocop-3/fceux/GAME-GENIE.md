@@ -20,6 +20,17 @@ The codes are for the USA cartridge.
 | GZUSKIVG | …RAPID and 3 WAY never drop… |
 | GZKSXIVG | …HOMING never drops to MISSILE (use all three) |
 
+## His shots
+
+| code | what it does |
+|---|---|
+| AEENAEUT | Hit anywhere: every shot of his hits an enemy wherever it is on the screen, behind him too |
+| AEENAEUT PAEYYOYE | …and one shot hits every enemy on the screen (use both) |
+| AOKYAAEP | One hit kills |
+
+`AEENAEUT` and `AOKYAAEP` are the same bytes as the codes known for the game (Almar's Guides: Hit
+Anywhere, One Hit Kills); found here again in the code, tried, and `PAEYYOYE` added.
+
 ## Walks faster (one of these)
 
 RoboCop walks 1 px a frame. These take the game's own walking step two or three times a frame — on
@@ -41,6 +52,20 @@ does it all.
 | XNNIGKUN | ×1.4: 90 px up for 65 |
 | ONNIGKUN | ×1.8: 119 px — up to the park's ledge |
 | ENNIGKUN | ×2.3: 152 px, near the top of the screen |
+
+## Double jump
+
+One more jump in the air: press A again while he is up (once a jump; not while 65 px more would
+take him over the screen's top). Start still pauses. 57 codes — FCEUX only (a Game Genie takes
+three): they write a small routine into the cartridge's empty bytes at `$FCE0`. Not with the higher
+jumps above: two of those leave the screen.
+
+GGXSGISX ETXSIIAA KYXSTSPX SXVYEGAA PXVYXGAE AOVYUGAA ENVYKGAA AEVYSGAE IXVYVGAA ZEVYNGAA ESVNEGAA
+GEVNOGAA OXVNXGAE PEVNUGAA SEVNKGAA LUVNSGAA SXVNVGAA YOVNNGAA PXNYEGAE OENYOGAA OKNYXGAE PENYUGAA
+ESNYKGAA YONYSGAE SXNYVGAE AVNYNGAE LENNEGAA SKNNOGAE KNNNXGAA KSNNUGAA ENNNKGAA YONNSGAA SXNNVGAA
+OONNNGAA OGEYEIAE AGEYOIAE EPEYXIAA PPEYUIAA SZEYKIAA ZAEYSIAA ALEYVIAA IAEYNIAE SZENEIAA APENXIAA
+PAENUIAE SZENKIAA YPENSIAA PAENVIAE EAENNIAA SAOYEIAA YPOYOIAA GGOYXIAE VTOYUIAE KIOYKIAA GGOYSIAE
+ZLOYVIAE SIOYNIAA
 
 ## Start on any level (one row)
 

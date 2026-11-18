@@ -309,6 +309,98 @@
       ]
     },
     {
+      "id": "double-jump",
+      "name": "Double jump",
+      "pick": "height",
+      "note": "A again in the air jumps once more, 65 px; Start still pauses; a routine in the cartridge’s empty bytes, 57 codes (§12)",
+      "genie": [
+        "GGXSGISX",
+        "ETXSIIAA",
+        "KYXSTSPX",
+        "SXVYEGAA",
+        "PXVYXGAE",
+        "AOVYUGAA",
+        "ENVYKGAA",
+        "AEVYSGAE",
+        "IXVYVGAA",
+        "ZEVYNGAA",
+        "ESVNEGAA",
+        "GEVNOGAA",
+        "OXVNXGAE",
+        "PEVNUGAA",
+        "SEVNKGAA",
+        "LUVNSGAA",
+        "SXVNVGAA",
+        "YOVNNGAA",
+        "PXNYEGAE",
+        "OENYOGAA",
+        "OKNYXGAE",
+        "PENYUGAA",
+        "ESNYKGAA",
+        "YONYSGAE",
+        "SXNYVGAE",
+        "AVNYNGAE",
+        "LENNEGAA",
+        "SKNNOGAE",
+        "KNNNXGAA",
+        "KSNNUGAA",
+        "ENNNKGAA",
+        "YONNSGAA",
+        "SXNNVGAA",
+        "OONNNGAA",
+        "OGEYEIAE",
+        "AGEYOIAE",
+        "EPEYXIAA",
+        "PPEYUIAA",
+        "SZEYKIAA",
+        "ZAEYSIAA",
+        "ALEYVIAA",
+        "IAEYNIAE",
+        "SZENEIAA",
+        "APENXIAA",
+        "PAENUIAE",
+        "SZENKIAA",
+        "YPENSIAA",
+        "PAENVIAE",
+        "EAENNIAA",
+        "SAOYEIAA",
+        "YPOYOIAA",
+        "GGOYXIAE",
+        "VTOYUIAE",
+        "KIOYKIAA",
+        "GGOYSIAE",
+        "ZLOYVIAE",
+        "SIOYNIAA"
+      ]
+    },
+    {
+      "id": "hit-anywhere",
+      "name": "Hit anywhere",
+      "pick": "hit",
+      "note": "every shot hits an enemy wherever it is on the screen (§12)",
+      "genie": [
+        "AEENAEUT"
+      ]
+    },
+    {
+      "id": "hit-all",
+      "name": "One shot hits every enemy",
+      "pick": "hit",
+      "note": "every shot hits all the enemies on the screen at once (§12)",
+      "genie": [
+        "AEENAEUT",
+        "PAEYYOYE"
+      ]
+    },
+    {
+      "id": "one-hit",
+      "name": "One hit kills",
+      "note": "any hit of his kills (§12)",
+      "genie": [
+        "AOKYAAEP"
+      ]
+    },
+    {
       "id": "start-2",
       "name": "Start on level 2",
       "pick": "start",

@@ -33,6 +33,15 @@ export const SETS: Record<string, Set> = {
   // (`DEC $065E,X` for the gun, X = `$1C`; `DEC $0661,X` for missiles, X = `$1D`) and at 0 a level
   // off — `DEC $1C` at `$DD3C`, `DEC $1D` at `$DD4A` and `$DD19` -> `BIT`.
   ammo: { codes: [P(0xdd19, 0x24, 0xc6), P(0xdd3c, 0x24, 0xc6), P(0xdd4a, 0x24, 0xc6)] },
+  // The hits (`$F06B`, each frame): every live shot of the hero, slots X 4-6, against slots Y 3-1;
+  // `JSR $F242` the two boxes, `BEQ $F074` (`$F087`) to the next when they don't meet. A hit takes
+  // `$FC22,X` from the slot's energy `$03C3,Y`; below 0 (`BCC $F0C6`, `$F0C0`) it is killed; then
+  // `JMP $F10F`, the next shot. Hit anywhere: the `BEQ` goes to the next byte — every shot meets.
+  hitAnywhere: { codes: [P(0xf088, 0x00, 0xeb)] },
+  // ...and one shot hits every slot: after a hit `JMP $F109` (the next slot) for `JMP $F10F`.
+  hitAll: { codes: [P(0xf088, 0x00, 0xeb), P(0xf107, 0x09, 0x0f)] },
+  // A hit always kills: `BCC $F0C6` -> `BPL` (after `LDX $E2`, the shot's slot 4-6: plus).
+  oneHit: { codes: [P(0xf0c0, 0x10, 0x90)] },
 };
 
 /**
@@ -157,6 +166,49 @@ for (const [name, v] of [
   ['jumpHighest', 0xf8],
 ] as const)
   SETS[name] = { codes: [P(0xd4f4, v, 0xfb)] };
+/**
+ * A jump in the air: each new press of A jumps again, on the ground or off it. The jump is `$D4EE`
+ * (on the ground, A held: `$D4E8`); in the air the hero's code goes to `$D514` (fire, Start, Select)
+ * and never there. Start's own test at `$D52C` is the game's only new press (`$00` the pad now, `$02`
+ * the last frame's, `$D24B`): it becomes A's — `$02` already has A? on; `$00` has it? `$02` = `$00`
+ * (so the pass through `$D514` after the jump finds it held) and `JMP $D4EE`. Start no longer pauses.
+ */
+SETS.airJump = {
+  codes: rewrite(
+    0xd52c,
+    asm(0xd52c, 0xd539, [
+      0xa5, 0x02, [0x30, 0xd53a, 'rel'], // LDA $02 / BMI $D53A
+      0xa5, 0x00, [0x10, 0xd53a, 'rel'], // LDA $00 / BPL $D53A
+      0x85, 0x02, [0x4c, 0xd4ee, 'abs'], // STA $02 / JMP $D4EE
+    ]),
+  ),
+};
+/**
+ * A double jump: one more jump in the air, on a new press of A, Start still pausing. Unbounded jumps
+ * (airJump) take him over the screen's top, where `$91` (no high byte) comes round to 255 and he is
+ * lost (`$3D` 1), so this one is once a jump: bit 7 of `$17` (bit 0 in the air, bit 1 down; over the
+ * FCEUX run `$17` is only 0, 1, 2, src/experiments/cell-values.ts) marks it, and the landings, which
+ * store `$17` whole (`$D383`, `$D3B6`, `$D445`), clear it. `$D52C` becomes `JMP $FCE0`, into the fixed
+ * bank's empty bytes (550 zeros from `$FCDA`, never read over the run: addr-reads.ts): Start's test
+ * as before, then: in the air and no second jump yet; not the jump's own first frames (`$0368` still
+ * its first speed — the byte at `$D4F4`, so with the higher jumps too); `$91` ≥ 72, so its 65 px stay
+ * on the screen (from the park's ledge, 92 px up, two jumps would not); `$02` without A and `$00`
+ * with it → bit 7 on, `JMP $D4EE`; else `JMP $D53A`. Not with the higher jumps: two of them leave
+ * the screen from the ground.
+ */
+export const DOUBLE_JUMP = 0xfce0;
+const DJ = asm(DOUBLE_JUMP, DOUBLE_JUMP + 56, [
+  0xa5, 0x00, 0x29, 0x10, [0xf0, 'air', 'rel'], 0x25, 0x02, [0xd0, 'air', 'rel'], 0xa9, 0x01, 0x85, 0x33,
+  'air:', 0xa5, 0x17, 0x29, 0x81, 0xc9, 0x01, [0xd0, 'done', 'rel'],
+  0xad, 0x68, 0x03, [0xcd, 0xd4f4, 'abs'], [0xf0, 'done', 'rel'],
+  0xa5, 0x91, 0xc9, 0x48, [0x90, 'done', 'rel'], // LDA $91 / CMP #72 / BCC: 65 px up must stay on the screen
+
+  0xa5, 0x02, [0x30, 'done', 'rel'], 0xa5, 0x00, [0x10, 'done', 'rel'],
+  0xa5, 0x17, 0x09, 0x80, 0x85, 0x17, [0x4c, 0xd4ee, 'abs'],
+  'done:', [0x4c, 0xd53a, 'abs'],
+]);
+if (DJ.includes(0xea)) throw new Error('the double jump is shorter than its room');
+SETS.doubleJump = { codes: [...rewrite(0xd52c, [0x4c, DOUBLE_JUMP & 255, DOUBLE_JUMP >> 8]), ...rewrite(DOUBLE_JUMP, DJ)] };
 // Start on level n: the title's new game `LDA #$00 / STA $06A5 / STA $03 / STA $06CA` at `$8592`
 // (bank 5); the level's start takes `$03` from `$06CA` (`$C0A4`). The #$00 at `$8593` is read in
 // banks 0, 2 and 6 as well (addr-reads.ts), so `STA $03` at `$8597` -> `LDA #n-1` (`$8597`/`$8598`
