@@ -23,7 +23,11 @@ for (const aimUp of ups)
   for (const aimRight of rights) {
     loadState(m, start);
     const bot = new Bot({ aimUp, aimRight });
+    m.hooks.exec = undefined;
     bot.attach(m);
+    m.hooks.write = (a, v) => {
+      if (a === 0x141 && v & 0x80) console.log(`  music $${(v & 0x7f).toString(16)} after ${bot.frame} frames`);
+    };
     let damage = 0;
     let emptied = 0;
     let prev = m.ram.slice();

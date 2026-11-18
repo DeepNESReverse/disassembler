@@ -100,18 +100,33 @@ The TAS is left there (2026-11-18, the user's call): the run is played by a bot 
 - **A shot hits** what `$A821` finds overlapping: a box per object from its pose's table (`$83/$84` left,
   `$85/$86` right, `$87/$88` top, `$89/$8A` bottom, world coordinates) against the shot's (`$7B-$82`).
   A gunman hidden behind the parapet has an empty box until he rises.
-- **The special weapon** (B) spends `$0320` and kills one enemy at the crosshair — not the screen.
+- **The special weapon** (B) spends `$0320` (`$EF58`: `LDX $0320 / BEQ / DEX / STX`) and hits at the
+  crosshair — one enemy, not the screen (`src/experiments/press-try.ts`). It is what hurts the tank.
+  **Endless: Game Genie `XTSVSNXK`** (`$EF5D` DEX `CA`→NOP; the fixed bank, so the compare cannot meet
+  another bank's byte).
 
 ## 4. The bot (`src/bot.ts`, `src/play.ts`)
 
-From power-on, with `XTKZVOXK` on, no TAS: on the menus it presses Start or A every 20 frames; in play
-it moves the crosshair to the centre of the nearest enemy's hit box as the game last tested it
-(`$A821`), fires every other frame, leaves a target it cannot hurt for a while, and holds right when
-nothing can be hit. `play.ts` writes what it pressed as `fceux/bot.fm2`, so FCEUX plays the same game
-(its old PPU = this NES).
+From power-on, no TAS, with the codes `XTKZVOXK`, `AAVXNPZA`, `SZUZPVSE` (never dies) and `XTSVSNXK`
+(endless special weapon). On the menus it presses Start or A every 20 frames. In play — slots 0 and 1
+both kind $80 (the Punisher's type 0-1 with a gun, 5 in a fist fight; the crosshair's 7-9) — it moves
+the crosshair to the centre of the nearest enemy's hit box as the game last tested it (`$A821`) and
+fires every other frame. It leaves alone an object whose box is empty (a gunman behind the parapet)
+and, after 400 frames on one target, that target for 200; it uses the special weapon every 30 frames on
+a target it has fired at for 120; with nothing to fire at it holds right, and after 240 frames of that
+it sweeps the screen and tries the objects it left. `play.ts` writes what it pressed as
+`fceux/bot.fm2`, so FCEUX plays the same game (its old PPU = this NES).
 
-- Stage 1 to its end on its own (the last rooftop gunman stands at the screen's left edge, x = 0; the
-  bot leaves nothing at the edges alone): `src/experiments/bot-try.ts`.
+What each fix was for (`src/experiments/bot-try.ts <at> <N>`, from a cached state of the bot's movie):
+- the last rooftop gunman of stage 1 stands at the screen's left edge, x = 0: no edge margin;
+- stage 3's window gunman shows for ~150 frames and hides for $50: 400 frames of patience, not 90;
+- the crosshair's type changes with the gun (7 with one, 8-9 with others) and the Punisher's is 5 in
+  the subway's fist fight: the in-play test looks at the kinds only — else the bot took the fight for
+  a menu and pressed Start (pause);
+- the tank (mission 3's boss) shrugs off bullets: the special weapon, made endless.
+
+`Run.at(f)` (run.ts) keeps save states of a movie in `runs/states/` (v8-serialized, keyed by the
+movie's name and size and the switches), so an experiment at frame 89 000 starts in seconds.
 
 ## 5. The saxophonist's melody
 
@@ -122,3 +137,19 @@ immortal TAS run; `src/experiments/sound-requests.ts`, `script-music.ts`). The N
 calls in code, so it was named unused. The same script asks for `$08` ("Unused ($08)", 2.3 s) after a
 conditional jump (`$8C $09`) — a guess: the tune cut off. `$0A` and `$09` have no caller in code or in
 the scripts (byte search for `$B6 $8A` / `$B6 $89`).
+
+### The whole game by the bot (`fceux/bot-whole-game.fm2`, 318 500 frames)
+
+Played on this NES with the four codes (`src/play.ts`, resumed twice from a cached state with `RESUME=`,
+the menus' left press added on the way): six missions, each to its boss — "Boss Defeated" (`$14`) on
+39 973, 83 738, 147 993, 188 510, 242 288 and, after the final boss (`$13` on 291 194), 314 373. Then
+music `$0B` over a hole in a brick wall (315 212), the Punisher's closing words (`$03`), and the title
+(318 401). `$0B` is not in the workshop's collection (its NSF list has 11 of the 37 ids): the ending.
+The saxophonist plays (`$1D`, then `$08`) in several stages.
+
+**FCEUX does not play this movie the same.** Its capture (2026-11-18, `CAPTURE_GENIE` with the four
+codes, all 318 500 frames) parts from this NES on frame 195: the LJN loader's `$2002` race again, won by
+FCEUX's old PPU this time, by a few cycles (with the TAS it was lost by both). `src/pin-races.ts` takes
+such races from the capture one by one (`POLL_WIN_AT=`): it pins 192, 272, 326/325 and then stops at
+frame 671 on a difference that is no `$E868` poll. The maps and objects are drawn from this NES's run,
+which plays the cartridge's own code; FCEUX would be needed only to watch the movie there.

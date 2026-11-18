@@ -6,7 +6,7 @@
  * `step` are wrapped here (the CPU's bus calls `this.read`, so an instance property takes over).
  */
 
-import { Nes, parseRom, BUTTON, type Cartridge } from '../libs/nes/src/nes.ts';
+import { Nes, parseRom, BUTTON, FRAME_CYCLES, type Cartridge } from '../libs/nes/src/nes.ts';
 import { Ppu } from '../libs/nes/src/ppu.ts';
 import { decode, gameGenie } from './game-genie.ts';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -54,6 +54,18 @@ export class Machine {
   /** See `POLL_WIN` below: cycles, 0 off; and the frames it made the poll win on. */
   pollWin = Number(process.env.POLL_WIN ?? 0);
   readonly pollWins: number[] = [];
+  /**
+   * `POLL_WIN_AT=a-b,c-d`: only on those frames of this NES (`nes.frame`) — the races FCEUX won where
+   * this NES loses, taken from a capture one by one (the bot's movie: the LJN loader, STATUS §4).
+   */
+  readonly pollWinAt = (process.env.POLL_WIN_AT ?? '')
+    .split(',')
+    .filter(Boolean)
+    .map((r) => r.split('-').map(Number));
+  pollWinHere() {
+    const f = this.nes.frame;
+    return !this.pollWinAt.length || this.pollWinAt.some(([a, b = a]) => f >= a && f <= b);
+  }
 
   /** `file`: the iNES file's bytes (Node: `romFile()` from rom.ts; the browser: fetched). */
   constructor(file: Uint8Array) {
@@ -104,9 +116,10 @@ export class Machine {
           v = (v & 0xe0) | (this.ppuLatch & 0x1f);
           // `POLL_WIN=n`: the loaders' vblank poll (`$E868`) sees the flag when it goes up within n
           // cycles after the read — the race NesHawk won and this NES (FCEUX's timing) loses (STATUS §2).
-          if (this.pollWin && this.pc === 0xe868 && !(v & 0x80)) {
-            const nes = this.nes as unknown as { vblankAt: number; cpu: { cycles: number } };
-            const early = nes.vblankAt - (nes.cpu.cycles + 3);
+          if (this.pollWin && this.pc === 0xe868 && !(v & 0x80) && this.pollWinHere()) {
+            // The flag's cycle this frame (dot 1 of line 241), whether or not the NES knows it yet.
+            const flagAt = this.nes.frame * FRAME_CYCLES + (241 * 341 + 1) / 3;
+            const early = flagAt - (this.nes.cpu.cycles + 3);
             if (early > 0 && early <= this.pollWin) {
               v |= 0x80;
               this.pollWins.push(this.nes.frame);

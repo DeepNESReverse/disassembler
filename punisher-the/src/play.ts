@@ -12,20 +12,23 @@ import { HEIGHT, WIDTH } from '../libs/nes/src/ppu.ts';
 import { Bot } from './bot.ts';
 import { Machine } from './machine.ts';
 import { romFile } from './rom.ts';
-import { FM2_PUBLISHED } from './run.ts';
+import { FM2, FM2_PUBLISHED, Run, fm2Pads } from './run.ts';
 
-process.env.GENIE ??= 'XTKZVOXK,AAVXNPZA,SZUZPVSE';
+process.env.GENIE ??= 'XTKZVOXK,AAVXNPZA,SZUZPVSE,XTSVSNXK';
 const [n = 20000] = process.argv.slice(2, 3).map(Number);
 const outPath = process.argv[3] ?? 'fceux/bot.fm2';
 const shotEvery = Number(process.env.SHOT ?? 600);
 mkdirSync('runs/play', { recursive: true });
 
-const m = new Machine(romFile());
+// `MOVIE=<fm2> RESUME=<f>`: go on from that movie's frame f (a cached state, run.ts `at`), keeping its
+// rows up to there.
+const resume = process.env.RESUME ? Number(process.env.RESUME) : -1;
+const m = resume >= 0 ? Run.at(resume).m : new Machine(romFile());
 const bot = new Bot();
 bot.attach(m);
 // Movie frames 1 and 2 end before this NES's first line 241 (run.ts FIRST): nothing reads them.
-const pads: number[] = [0, 0];
-let frame = 2;
+const pads: number[] = resume >= 0 ? fm2Pads(FM2).slice(0, resume + 1) : [0, 0];
+let frame = resume >= 0 ? resume + 1 : 2;
 let next = 0;
 m.nes.beforeVblank = () => {
   frame++;
@@ -52,6 +55,6 @@ const row = (p: number) => [...'RLDUTSBA'].map((c, i) => (p & (1 << (7 - i)) ? c
 const head = readFileSync(FM2_PUBLISHED, 'utf8')
   .split('\n')
   .filter((l) => l && !l.startsWith('|') && !l.startsWith('length') && !l.startsWith('comment'));
-head.push('comment author src/play.ts (a bot, with Game Genie XTKZVOXK, AAVXNPZA, SZUZPVSE on)', `length ${pads.length}`);
+head.push('comment author src/play.ts (a bot, with Game Genie XTKZVOXK, AAVXNPZA, SZUZPVSE, XTSVSNXK on)', `length ${pads.length}`);
 writeFileSync(outPath, head.join('\n') + '\n' + pads.map((p) => `|0|${row(p)}|........||`).join('\n') + '\n');
 console.log(`${pads.length} frames -> ${outPath}`);

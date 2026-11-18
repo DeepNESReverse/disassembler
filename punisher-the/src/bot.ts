@@ -72,14 +72,20 @@ export class Bot {
     };
   }
 
-  /** Whether the game is in play: the Punisher in slot 0 and the crosshair in slot 1. */
+  /** Whether the game is in play: the Punisher in slot 0 and the crosshair in slot 1, both kind $80. */
   static inPlay(ram: Uint8Array) {
-    return ram[0x37b] === 0x80 && ram[0x37c] === 0x80 && ram[0x579] <= 0x01;
+    // (The Punisher's type is 0 or 1 with a gun, 5 in a fist fight; the crosshair's 7-9 by the gun.)
+    return ram[0x37b] === 0x80 && ram[0x37c] === 0x80 && ram[0x579] < 0x10;
   }
 
   pad(ram: Uint8Array): number {
     this.frame++;
-    if (!Bot.inPlay(ram)) return this.frame % 40 === 0 ? BUTTON.start : this.frame % 40 === 20 ? BUTTON.A : 0;
+    // Menus: Start, A, and left now and then — the mission select keeps its cursor on a mission done
+    // ("POST NO BILLS"), and the one left to play is to its left.
+    if (!Bot.inPlay(ram)) {
+      const k = this.frame % 60;
+      return k === 0 ? BUTTON.start : k === 20 ? BUTTON.A : k === 40 ? BUTTON.left : 0;
+    }
     const cx = ram[0x32b];
     const cy = ram[0x32c] + this.opt.shotDown;
     const fire = this.frame & 1 ? BUTTON.A : 0;
@@ -119,6 +125,9 @@ export class Bot {
     if (process.env.BOT_DEBUG && this.frame % 30 === 0)
       console.log(`bot ${this.frame}: slot ${t.slot} at ${t.x},${t.y}${box ? ` box ${box.x - scroll},${box.y} (${this.frame - box.frame} ago)` : ''} -> aim ${tx},${ty}; crosshair ${cx},${cy}; ${ts.length} targets`);
     let b = fire;
+    // A target the gun has not got rid of in a while (a boss: the tank shrugs off bullets): the
+    // special weapon too, every 30 frames, while there is any (`$0320`).
+    if (this.frame - this.aim.since > 120 && this.frame % 30 === 15 && ram[0x320] > 0) b = BUTTON.B;
     if (tx > cx + 3) b |= BUTTON.right;
     else if (tx < cx - 3) b |= BUTTON.left;
     if (ty > cy + 3) b |= BUTTON.down;
