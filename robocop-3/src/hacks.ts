@@ -134,6 +134,57 @@ const HACKS: Hack[] = [
     },
   },
   {
+    id: 'double-jump',
+    of: ['double-jump'],
+    name: 'Double jump',
+    gives: 'Press A again in the air and he jumps once more, another 65 px up — once a jump, and not where it would take him over the top of the screen. Start still pauses.',
+    game: 'One jump, 65 px, and no other till he is back on the ground.',
+    // He stands at 1 120; A, then A again 20 frames on, near the top of the first jump.
+    clip: {
+      cheats: [],
+      from: 1120,
+      pads: [[2, A], [18, 0], [2, A], [120, 0]],
+      show: [1121, 1250],
+      poster: 1170,
+      band: [8, 224],
+      cols: [96, 80],
+      variants: [[], ['double-jump']],
+      side: true,
+      labels: ['the game', 'double jump'],
+    },
+    fceuxOnly: 'Its 57 Game Genie codes write a small routine into empty bytes of the cartridge: FCEUX takes them all (Tools › Cheats), a Game Genie only three.',
+  },
+  {
+    id: 'hit',
+    of: ['hit-anywhere', 'hit-all'],
+    name: 'Hit anywhere',
+    gives: 'Every shot hits an enemy wherever it is on the screen — in a window, behind him, at the far edge; with the second code one shot hits them all.',
+    game: 'A shot hits only what it flies into.',
+    // Walking on from level 1's start, firing, immortal in both: with one shot hitting all, the
+    // gunmen fall as they appear, 90-160 px off, one behind him (src/experiments/hit-try.ts: by
+    // 1 110, 1 killed without, 5 with).
+    clip: {
+      cheats: ['immortal', 'hit-all'],
+      from: 829,
+      pads: [[2, 128], ...Array.from({ length: 80 }, (_, i): [number, number] => [4, i % 2 ? 128 : 130])],
+      show: [830, 1110],
+      poster: 953,
+      band: [8, 216],
+      compare: true,
+      labelsBelow: true,
+    },
+  },
+  {
+    id: 'one-hit',
+    of: ['one-hit'],
+    name: 'One hit kills',
+    gives: 'Any enemy his shot hits falls at once.',
+    game: 'Most enemies take several hits.',
+    // The run's own shots at level 1's first gunmen: each falls at its first hit, 28-32 frames
+    // before the game's (848 for 876, 1 144 for 1 176; hit-try.ts).
+    clip: { cheats: ['one-hit'], from: 800, pads: [[400, -1]], show: [835, 1190], poster: 860, band: [8, 216], compare: true, labelsBelow: true },
+  },
+  {
     id: 'fuel',
     of: ['fuel'],
     name: 'The jetpack’s fuel never runs out',
@@ -151,6 +202,9 @@ const GROUP_OF: Record<string, string> = {
   weapons: 'RoboCop',
   ammo: 'RoboCop',
   jump: 'RoboCop',
+  'double-jump': 'RoboCop',
+  hit: 'RoboCop',
+  'one-hit': 'RoboCop',
   fuel: 'Level 3 — the flight',
   // Keeps a routine in the console's RAM: FCEUX's Lua script (or its RAM cheats), not a Genie alone.
   walk: 'Lua scripts',
