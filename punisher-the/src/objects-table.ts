@@ -232,6 +232,9 @@ export const NAMES: Record<string, [string, string, string?]> = {
   '08-38': ['100 points', 'gear', HIDDEN],
   '08-39': ['200 points', 'gear', HIDDEN],
   '08-3A': ['500 points', 'gear', HIDDEN],
+  '08-3B': ['1000 points', 'gear', HIDDEN],
+  '11-03': ['“Until next time…”', 'other', 'the ending: the Punisher’s words in a balloon'],
+  '21-00': ['the LJN logo', 'other', 'the ending'],
   '07-2B': ['pink pack', 'gear', 'in the lists, not hidden'],
   '07-2C': ['pink pack', 'gear', 'in the lists, not hidden; the picture of 07-2B'],
   '07-0B': ['the GO sign', 'other', 'a door: shot down, it takes the Punisher through to the room behind (`$AAF1`: `$011E` = $80, the stage from `$FEB0`, STATUS §6)'],
@@ -289,7 +292,7 @@ const WORDS = {
   place: 'in the lists',
   where: 'map',
   groups: {
-    hero: 'The Punisher and his crosshair.',
+    hero: 'The Punisher in his poses (slot 0: its type is the pose).',
     boss: 'The six bosses, built of many objects at once.',
     enemy: 'Who shoots at the Punisher.',
     people: 'Who must not be shot.',

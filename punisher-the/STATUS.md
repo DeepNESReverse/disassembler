@@ -374,3 +374,12 @@ at the cell (600 frames at most) until the sign is out, then shoots the sign as 
 same room). Not opened: Sijo's stage 1 second sign (x 3 344) and Hitman's stage 2 (x 2 144, y 156).
 All redone on it: stages.ts, maps.ts `BOSSES`, the maps (21, 27, 18, 26 new), take.bin.gz, the lists
 (`check-spawns.ts`: 832 of 832, 847 of 847), objects.json — 27 page levels.
+
+## 12. The local xrom (`src/public.ts`, `src/previews.ts`, `src/objects-preview.ts`)
+
+`public.ts ~/xrom/public/maps/punisher-the` (16 MB, no PRG: 119 of the 128 CHR banks the run draws
+with), `previews.ts` and `objects-preview.ts` into `~/xrom/public/art/punisher-the` (run.mp4 from Jigsaw's
+docks, maps.webp, objects.webp); the art by `scripts/game-art.mjs punisher-the` (the font: the mission
+card's letters, colour 1 in CHR bank $30). On xrom: the game (Beam Software, 1990), chapters Run, Maps,
+Objects; Beam Software's bio. The objects table redone on `fceux/bot-doors.fm2`: 72 kinds (08-3B, 1000
+points, found this time; the ending's balloon and LJN logo).
