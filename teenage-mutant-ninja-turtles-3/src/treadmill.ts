@@ -78,9 +78,18 @@ for (let f = 59001; f <= 63100; f++) {
       }
   }
 }
-const d = offsets[to - 59001];
-const t = offsets.slice(from - 59001, to - 59001 + 1);
-console.log(`the walls run on movie frames ${from}-${to}: ${d} px (${(d / 256).toFixed(2)} × 256), the field at x ${x0}`);
+// The field follows the walls' way frame by frame. As the treadmill stops (movie frame 62 377) the
+// game puts the walls back on the floor's scroll in one jump (line 40 from x 91 to 226,
+// src/experiments/treadmill-seam.ts), a jump of the walls inside its own frame; on the map the
+// hall after the stretch lies `d` on, the first multiple of 256 at or past the walls' farthest
+// point, so the loop meets the hall in phase and the field jumps there with the walls.
+const raw = offsets.slice(from - 59001, to - 59001 + 1);
+const far = Math.max(...raw);
+const d = Math.ceil(far / 256) * 256;
+const t = raw.slice(0, -1).concat([d]);
+console.log(
+  `the walls run on movie frames ${from}-${to}: ${far} px at the farthest, ${raw[raw.length - 1]} px after the jump back; the hall after lies ${d} px on (${d / 256} × 256); the field at x ${x0}`,
+);
 console.log(`the walls shown against the loop: ${agree} of ${checked} tiles agree; against the map around the camera (x mod 512): ${agreeHeld}`);
 writeFileSync('out/levels/treadmill.json', JSON.stringify({ page: pageOf(AREA), area: AREA, x0, d, from, to, t }) + '\n');
 

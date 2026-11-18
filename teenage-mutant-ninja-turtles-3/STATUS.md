@@ -164,10 +164,16 @@ How it was found (2026-11-18), for the next game:
   tile rows 5-6 and 25-26 (`src/experiments/nt-writes.ts`). The walls' band loops 256 px of the
   map: on four of its frames every sampled tile of the band but the doors agrees with the map's
   tile at x0 + ((the scroll's x − x0) mod 256) for x0 from 2 944 to 3 040
-  (`src/experiments/treadmill-loop.ts`: 868 of 868). In all the walls run 4 608 px, 18 × 256
-  (`src/treadmill.ts`, `src/experiments/treadmill.ts`). `src/treadmill.ts` lays the stretch out
-  (`out/levels/08-unrolled.png`, `treadmill.json`): the page's "treadmill laid out" switch shows it
-  on the hall's map, the run's field going along it with the walls.
+  (`src/experiments/treadmill-loop.ts`: 868 of 868). The walls run 4 736 px at the farthest, roll
+  back a little as the treadmill slows, and on movie frame 62 377 the game puts them back on the
+  floor's scroll in one jump (line 40 from x 91 to 226), 4 608 px on the unwrapped way.
+  `src/treadmill.ts` lays the stretch out (`out/levels/08-unrolled.png`, `treadmill.json`): the
+  loop from x 3 041, the hall after it 4 864 px on (19 × 256, the first multiple of 256 past the
+  farthest point, so the loop meets the hall in phase); the field follows the walls frame by frame
+  and jumps with them at the end. Against the run every sampled wall tile agrees on the laid-out
+  map, before, through and after the jump (`src/experiments/treadmill-seam.ts`: 248 of 248 on
+  59 880-60 000 and 62 280-62 440); the floor, which stands in the game, does not under the moving
+  field. The page's "treadmill laid out" switch shows it on the hall's map.
 - **A screen** is 64 bytes, 8 rows of 8 blocks of 32 × 32 px (`$8DC5`); the last row is drawn half
   (`$8CD7`: from block `$38` on, tile rows 0-1 only), so a screen is 256 × 240. The column builder
   (`$8CAC` → `$8CC5`) queues 28 tiles a column in the VRAM queue at `$0300` (`$81AB` sends it), and
