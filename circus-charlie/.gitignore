@@ -2,3 +2,6 @@ node_modules
 *.nes
 runs/
 fceux/*.play.txt
+fceux/*.log
+fceux/genie-*/
+out/hacks/

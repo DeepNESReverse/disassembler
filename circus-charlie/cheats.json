@@ -1,0 +1,86 @@
+{
+  "game": "Circus Charlie",
+  "for": "the Japanese cartridge",
+  "roms": [
+    "bee7c0c772fa05d1d0fbbf5feffa27cd1dda05a3"
+  ],
+  "source": "circus-charlie/STATUS.md §8, fceux/GAME-GENIE.md, fceux/KNOWN-CODES.md",
+  "cheats": [
+    {
+      "id": "lives",
+      "name": "Lives never run out",
+      "note": "a life lost leaves the lives as they were — a known code, checked (§8)",
+      "genie": [
+        "SXOKYZVG"
+      ]
+    },
+    {
+      "id": "immortal",
+      "name": "No hit kills",
+      "note": "the fire rings and pots, the monkeys, the balls and the obstacles pass through Charlie; a fall still kills — a known code, checked (§8)",
+      "genie": [
+        "SZETEPSA",
+        "AEETSVZA",
+        "AAUNLPPA"
+      ]
+    },
+    {
+      "id": "time",
+      "name": "The bonus never counts down",
+      "note": "the bonus stays where it is, so time never runs out — a known code, checked (§8)",
+      "genie": [
+        "AOXKEPAI"
+      ]
+    },
+    {
+      "id": "jump-high",
+      "name": "Jumps higher",
+      "note": "×1.7 on stages 1, 3 and 4: 86-92 px up for 51-54 (§8)",
+      "genie": [
+        "IEXSXLGA",
+        "IEXSVLGA",
+        "IEUIELGA"
+      ]
+    },
+    {
+      "id": "stage-2",
+      "name": "Start on stage 2",
+      "pick": "start",
+      "note": "a new game begins with the tightrope (§8)",
+      "genie": [
+        "ZENYNYPA",
+        "ZENNOYPA"
+      ]
+    },
+    {
+      "id": "stage-3",
+      "name": "Start on stage 3",
+      "pick": "start",
+      "note": "a new game begins with the balls (§8)",
+      "genie": [
+        "LENYNYPA",
+        "LENNOYPA"
+      ]
+    },
+    {
+      "id": "stage-4",
+      "name": "Start on stage 4",
+      "pick": "start",
+      "note": "a new game begins with the horse (§8)",
+      "genie": [
+        "GENYNYPA",
+        "GENNOYPA"
+      ]
+    },
+    {
+      "id": "stage-5",
+      "name": "Start on stage 5",
+      "pick": "start",
+      "note": "a new game begins with the trapeze (§8)",
+      "genie": [
+        "IENYNYPA",
+        "IENNOYPA"
+      ]
+    }
+  ]
+}

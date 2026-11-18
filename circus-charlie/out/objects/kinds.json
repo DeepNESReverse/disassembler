@@ -1,0 +1,184 @@
+{
+ "words": {
+  "intro": "Everything that moves in the five stages, kind by kind, read from the cartridge and drawn as the game draws it. The id is the kind in the object’s record ($0071 + 16·n in the RAM; seven records, Charlie in the first); the same id can be two things on two stages — $04 is the money bag on stage 1 and a monkey on stage 2. The count is how many came on in the speedrun. Much of the circus is not an object at all but tiles of the background the game rewrites as it goes: the fire pots, the balls ahead on stage 3, the springboards and obstacles on stage 4, the distance boards and the podiums. Three kinds the game keeps in a record but never draws are left out: $10 and $20, the pressed springboard under Charlie for three frames, and $00, held in a record on stages 4 and 5 with no picture.",
+  "place": "in the run",
+  "where": "stage",
+  "groups": {
+   "hero": "The player: record 0.",
+   "platform": "What Charlie rides or swings from.",
+   "hazard": "What costs Charlie a life when he touches it.",
+   "money": "What Charlie takes on the way.",
+   "other": "The rest."
+  },
+  "titles": {
+   "platform": "Rides",
+   "money": "Bonus"
+  }
+ },
+ "objects": [
+  {
+   "kind": 6,
+   "id": "$06",
+   "name": "Charlie",
+   "group": "hero",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "the clown — record 0 on every stage",
+   "img": "kinds/6-all.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 8,
+   "id": "$08",
+   "name": "the lion",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "record 1: Charlie rides it through the fire rings",
+   "img": "kinds/8-1.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 9,
+   "id": "$09",
+   "name": "the ball",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 38,
+   "sections": [
+    3
+   ],
+   "note": "the ball under Charlie, a new record each time he hops to the next one; the balls ahead are drawn into the background",
+   "img": "kinds/9-3.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 19,
+   "id": "$13",
+   "name": "the horse",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "record 1",
+   "img": "kinds/19-4.png",
+   "w": 48,
+   "h": 32
+  },
+  {
+   "kind": 254,
+   "id": "$FE",
+   "name": "trapeze",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    5
+   ],
+   "note": "two records: the rope and its bar, swinging",
+   "img": "kinds/254-5.png",
+   "w": 24,
+   "h": 58
+  },
+  {
+   "kind": 4,
+   "id": "$04",
+   "name": "monkey",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 22,
+   "sections": [
+    2
+   ],
+   "note": "walking along the rope towards Charlie",
+   "img": "kinds/4-2.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 254,
+   "id": "$FE",
+   "name": "small fire ring",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    1
+   ],
+   "note": "two records a ring; a money bag hangs in it",
+   "img": "kinds/254-1.png",
+   "w": 24,
+   "h": 64
+  },
+  {
+   "kind": 255,
+   "id": "$FF",
+   "name": "fire ring",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 20,
+   "sections": [
+    1
+   ],
+   "note": "two records a ring, its left and right halves",
+   "img": "kinds/255-1.png",
+   "w": 24,
+   "h": 80
+  },
+  {
+   "kind": 4,
+   "id": "$04",
+   "name": "money bag",
+   "group": "money",
+   "item": true,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    1
+   ],
+   "note": "hangs in a small fire ring: Charlie takes it as he jumps through — worth 500, 1000, 1500 in the run, counted 500 at a time",
+   "img": "kinds/4-1.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 18,
+   "id": "$12",
+   "name": "the tower",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "the rope’s far end: the goal",
+   "img": "kinds/18-2.png",
+   "w": 16,
+   "h": 72
+  }
+ ]
+}
