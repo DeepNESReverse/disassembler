@@ -15,12 +15,12 @@ export const NAMES = ['Kingpin', 'Kliegg', 'Assassin', 'Hitman', 'Jigsaw', 'Sijo
 
 /** The boss rooms the run plays: the room `$0309`, the mission (in the run's order), the frames. */
 export const BOSSES = [
-  { mission: 1, room: 4, from: 32633, to: 33689 },
-  { mission: 2, room: 1, from: 65664, to: 67769 },
-  { mission: 3, room: 5, from: 100944, to: 102629 },
-  { mission: 4, room: 2, from: 135204, to: 137729 },
-  { mission: 5, room: 3, from: 171384, to: 173039 },
-  { mission: 6, room: 0, from: 221091, to: 226399 },
+  { mission: 1, room: 4, from: 33404, to: 34919 },
+  { mission: 2, room: 1, from: 68352, to: 70469 },
+  { mission: 3, room: 5, from: 104772, to: 106469 },
+  { mission: 4, room: 2, from: 141490, to: 144029 },
+  { mission: 5, room: 3, from: 177852, to: 179549 },
+  { mission: 6, room: 0, from: 228671, to: 233989 },
 ];
 
 export interface Page {

@@ -6,6 +6,25 @@
  * The health is kept by the Game Genie codes XTKZVOXK, AAVXNPZA and SZUZPVSE (STATUS §3), so it never dies.
  */
 import { BUTTON, type Machine } from './machine.ts';
+import { listOf, template } from './objects.ts';
+
+/**
+ * The doors' GO signs by stage (`$0120`): every one is a hidden entry of the stage's list (STATUS §9),
+ * made only when a shot lands on its 32-px cell; then it is shot down like any target and takes the
+ * Punisher into the room behind (STATUS §6 "The doors"). [x, y] of the cell's middle.
+ */
+const DOORS = new Map<number, [number, number][]>();
+function doorsOf(stage: number): [number, number][] {
+  if (!DOORS.has(stage)) {
+    DOORS.set(
+      stage,
+      listOf(stage)
+        .filter((e) => e.t >= 0x80 && template(e.t).type === 0x07 && template(e.t).script === 0x0b)
+        .map((e) => [(e.column >> 1) * 32 + 16, (e.y & 0xe0) + 16]),
+    );
+  }
+  return DOORS.get(stage)!;
+}
 
 export interface Target {
   slot: number;
@@ -20,7 +39,10 @@ export function targets(ram: Uint8Array): Target[] {
   const out: Target[] = [];
   for (let s = 2; s < 14; s++) {
     const kind = ram[0x37b + s];
-    if (kind === 0xff || kind === 0 || kind >= 0x80) continue;
+    // A door's GO sign (type $07, script $0B: STATUS §6 "The doors") is shot too, though its
+    // `$037B` is $80: shot down, it takes the Punisher into the room behind.
+    const door = kind === 0x80 && ram[0x579 + s] === 0x07 && ram[0x53d + s] === 0x0b;
+    if (!door && (kind === 0xff || kind === 0 || kind >= 0x80)) continue;
     const x = (ram[0x3b7 + s] | (ram[0x3d5 + s] << 8)) - scroll;
     const y = ram[0x44d + s] | (ram[0x46b + s] << 8);
     if (x < -8 || x > 263 || y > 240) continue;
@@ -119,6 +141,9 @@ export class Bot {
   private lastTarget = 0;
   /** The boss's bar `$06E5` the frame before. */
   private bar = 0;
+  /** The doors' cells tried: the frame each was first aimed at. */
+  private readonly doorTried = new Map<string, number>();
+  private readonly doorStart = new Map<string, number>();
   /**
    * Each object's hit box as the game last tested it against a shot (`$A821`, X the slot: `$83/$84`
    * left, `$85/$86` right, `$87/$88` top, `$89/$8A` bottom, world coordinates), its centre kept.
@@ -239,6 +264,34 @@ export class Bot {
     // A boss's close fight (the Punisher's type 3-5: fists up, kicking, ducking): A punches, the
     // crosshair does nothing (src/experiments/melee-try.ts: only A takes the boss's bar down).
     if (boss && ram[0x579] >= 3 && ram[0x579] <= 5) return this.frame % this.opt.punchEvery === 0 ? BUTTON.A : 0;
+    // A door's hidden GO sign on screen, not out yet: its cell first, firing.
+    if (!boss) {
+      const scroll = ram[0xc9] | (ram[0xca] << 8);
+      const stage = ram[0x120];
+      for (const [i, [dx, dy]] of doorsOf(stage).entries()) {
+        const sx = dx - scroll;
+        const key = `${stage}:${i}`;
+        // Tried while the cell is on screen, until its sign is out (then it is a target like any).
+        if (sx < 16 || sx > 240 || this.doorTried.has(key)) continue;
+        // (Not for ever: 600 frames a door at most, should the sign not come.)
+        const start = this.doorStart.get(key) ?? this.frame;
+        this.doorStart.set(key, start);
+        if (this.frame - start > 600) {
+          this.doorTried.set(key, this.frame);
+          continue;
+        }
+        if (targets(ram).some((t) => ram[0x579 + t.slot] === 0x07 && ram[0x53d + t.slot] === 0x0b)) {
+          this.doorTried.set(key, this.frame);
+          continue;
+        }
+        let b = fire;
+        if (sx + 3 > cx + 2) b |= BUTTON.right;
+        else if (sx + 3 < cx - 2) b |= BUTTON.left;
+        if (dy > cy + 2) b |= BUTTON.down;
+        else if (dy < cy - 2) b |= BUTTON.up;
+        return b;
+      }
+    }
     const way = boss ? BOSS_WAYS[ram[0x57b]] : undefined;
     if (boss && this.opt.weakSpots && way?.how !== 'targets') return this.bossPad(ram, cx, cy, fire);
     const every = (boss && this.opt.bossSpecial) || (way?.special ?? this.opt.specialEvery);

@@ -32,6 +32,21 @@
   },
   {
    "n": 3,
+   "label": "Jigsaw — through the door",
+   "src": "21.png",
+   "w": 768,
+   "h": 192,
+   "pieces": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 4,
    "label": "Jigsaw — the boss",
    "src": "room-4.png",
    "w": 256,
@@ -46,7 +61,7 @@
    ]
   },
   {
-   "n": 4,
+   "n": 5,
    "label": "Kliegg — stage 1",
    "src": "4.png",
    "w": 4096,
@@ -61,7 +76,7 @@
    ]
   },
   {
-   "n": 5,
+   "n": 6,
    "label": "Kliegg — stage 2",
    "src": "7.png",
    "w": 4096,
@@ -76,7 +91,7 @@
    ]
   },
   {
-   "n": 6,
+   "n": 7,
    "label": "Kliegg — through the door",
    "src": "19.png",
    "w": 768,
@@ -91,7 +106,7 @@
    ]
   },
   {
-   "n": 7,
+   "n": 8,
    "label": "Kliegg — the boss",
    "src": "room-1.png",
    "w": 256,
@@ -106,7 +121,7 @@
    ]
   },
   {
-   "n": 8,
+   "n": 9,
    "label": "Sijo — stage 1",
    "src": "9.png",
    "w": 4096,
@@ -121,7 +136,22 @@
    ]
   },
   {
-   "n": 9,
+   "n": 10,
+   "label": "Sijo — through the door",
+   "src": "27.png",
+   "w": 768,
+   "h": 192,
+   "pieces": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 11,
    "label": "Sijo — stage 2",
    "src": "6.png",
    "w": 4096,
@@ -136,7 +166,7 @@
    ]
   },
   {
-   "n": 10,
+   "n": 12,
    "label": "Sijo — through the door",
    "src": "25.png",
    "w": 768,
@@ -151,7 +181,7 @@
    ]
   },
   {
-   "n": 11,
+   "n": 13,
    "label": "Sijo — the boss",
    "src": "room-5.png",
    "w": 256,
@@ -166,7 +196,7 @@
    ]
   },
   {
-   "n": 12,
+   "n": 14,
    "label": "Assassin — stage 1",
    "src": "13.png",
    "w": 4096,
@@ -181,7 +211,22 @@
    ]
   },
   {
-   "n": 13,
+   "n": 15,
+   "label": "Assassin — through the door",
+   "src": "18.png",
+   "w": 768,
+   "h": 192,
+   "pieces": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 16,
    "label": "Assassin — stage 2",
    "src": "16.png",
    "w": 4096,
@@ -196,7 +241,22 @@
    ]
   },
   {
-   "n": 14,
+   "n": 17,
+   "label": "Assassin — through the door",
+   "src": "26.png",
+   "w": 768,
+   "h": 192,
+   "pieces": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 18,
    "label": "Assassin — the boss",
    "src": "room-2.png",
    "w": 256,
@@ -211,7 +271,7 @@
    ]
   },
   {
-   "n": 15,
+   "n": 19,
    "label": "Hitman — stage 1",
    "src": "0.png",
    "w": 4096,
@@ -226,7 +286,7 @@
    ]
   },
   {
-   "n": 16,
+   "n": 20,
    "label": "Hitman — through the door",
    "src": "23.png",
    "w": 768,
@@ -241,7 +301,7 @@
    ]
   },
   {
-   "n": 17,
+   "n": 21,
    "label": "Hitman — stage 2",
    "src": "8.png",
    "w": 4096,
@@ -256,7 +316,7 @@
    ]
   },
   {
-   "n": 18,
+   "n": 22,
    "label": "Hitman — the boss",
    "src": "room-3.png",
    "w": 256,
@@ -271,7 +331,7 @@
    ]
   },
   {
-   "n": 19,
+   "n": 23,
    "label": "Kingpin — stage 1",
    "src": "10.png",
    "w": 4096,
@@ -286,7 +346,22 @@
    ]
   },
   {
-   "n": 20,
+   "n": 24,
+   "label": "Kingpin — through the door",
+   "src": "27.png",
+   "w": 768,
+   "h": 192,
+   "pieces": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 25,
    "label": "Kingpin — stage 2",
    "src": "11.png",
    "w": 4096,
@@ -301,7 +376,7 @@
    ]
   },
   {
-   "n": 21,
+   "n": 26,
    "label": "Kingpin — stage 3",
    "src": "12.png",
    "w": 4096,
@@ -316,7 +391,7 @@
    ]
   },
   {
-   "n": 22,
+   "n": 27,
    "label": "Kingpin — the boss",
    "src": "room-0.png",
    "w": 256,

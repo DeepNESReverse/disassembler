@@ -363,3 +363,14 @@ which the bot never aims at: the first run shot three signs by chance, `fceux/bo
 (Sijo's, Hitman's), so Kliegg's room 19 has no run. The page (src/play/player.js) cuts the run where the
 level shown changes, so a stage is two spans around its door's room (the rooms' frames lie inside the
 stage's, and the shared page wants spans that do not overlap).
+
+**Every GO sign is hidden** (`runs/go-signs.ts`: the ten in the run's stages, all hidden entries of
+their lists, template $8E/$8F): a shot on its 32-px cell makes it (`$C180`, §9), and shot down it opens
+the door. The bot now knows them from the lists (bot.ts `DOORS`): with a sign's cell on screen it fires
+at the cell (600 frames at most) until the sign is out, then shoots the sign as a target.
+`src/play.ts RESUME=16632` (then `RESUME=50860`) on `fceux/bot-drain.fm2` → **`fceux/bot-doors.fm2`**
+(233 990 frames, `BOSS_DRAIN=8`): eight doors — Jigsaw's stage 2 → stage 21, Kliegg's 2 → 19, Sijo's
+1 → 27, Sijo's 2 → 25, Assassin's 1 → 18, Assassin's 2 → 26, Hitman's 1 → 23, Kingpin's 1 → 27 (the
+same room). Not opened: Sijo's stage 1 second sign (x 3 344) and Hitman's stage 2 (x 2 144, y 156).
+All redone on it: stages.ts, maps.ts `BOSSES`, the maps (21, 27, 18, 26 new), take.bin.gz, the lists
+(`check-spawns.ts`: 832 of 832, 847 of 847), objects.json — 27 page levels.
