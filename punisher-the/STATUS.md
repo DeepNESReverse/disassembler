@@ -353,3 +353,13 @@ did). Everything after §6 was redone on it: `src/stages.ts`, maps.ts `BOSSES`, 
 the rooms at +200), take.bin.gz (213 186 frames shown), runs/spawns-lists.txt (`check-spawns.ts`: 814
 of 814 list objects, 869 of 869 generator objects), objects.json. This run passes Kliegg's door by:
 stage 19 is on the page with no run.
+
+### The doors
+
+A room through a door is entered by shooting its GO sign down (type $07, script $0B; `runs/door-slots.ts`
+on the first run: its handler `$AAF1` ran for slot 3 at x 911, camera 815, frame 59 635, set `$011E` =
+$80, and `$E33B` took the next stage from `$FEB0 + 2 × $011F + $011E`: 19). The sign's `$037B` is $80,
+which the bot never aims at: the first run shot three signs by chance, `fceux/bot-drain.fm2` two
+(Sijo's, Hitman's), so Kliegg's room 19 has no run. The page (src/play/player.js) cuts the run where the
+level shown changes, so a stage is two spans around its door's room (the rooms' frames lie inside the
+stage's, and the shared page wants spans that do not overlap).

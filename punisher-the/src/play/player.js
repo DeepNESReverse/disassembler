@@ -71,15 +71,17 @@ const run = {
       level[f] = s[0];
       shown[f] = s[1];
     }
-    // A level is played from the first frame its field is on the map to the last: the screen
-    // between levels is left out, the run jumping from level to level; dark frames inside stay.
-    const first = new Map(), last = new Map();
+    // The run cut where the level shown changes: a room through a door lies inside its stage's
+    // frames, so the stage is two spans, before the door and after it, with the room's between (the
+    // shared page wants spans that do not overlap). Dark frames inside a span stay; the screens
+    // between levels are left out, the run jumping from span to span.
+    const spans = [];
     for (let f = 1; f < frames; f++) {
       if (!shown[f] || !level[f]) continue;
-      if (!first.has(level[f])) first.set(level[f], f);
-      last.set(level[f], f);
+      const cur = spans[spans.length - 1];
+      if (cur && cur[0] === level[f]) cur[2] = f;
+      else spans.push([level[f], f, f]);
     }
-    const spans = [...first].map(([n, a]) => [n, a, last.get(n)]).sort((p, q) => p[1] - q[1]);
     return { frames, spans };
   },
   seek(f) {

@@ -234,7 +234,7 @@ export const NAMES: Record<string, [string, string, string?]> = {
   '08-3A': ['500 points', 'gear', HIDDEN],
   '07-2B': ['pink pack', 'gear', 'in the lists, not hidden'],
   '07-2C': ['pink pack', 'gear', 'in the lists, not hidden; the picture of 07-2B'],
-  '07-0B': ['the GO sign', 'other', 'in the lists: points the way on'],
+  '07-0B': ['the GO sign', 'other', 'a door: shot down, it takes the Punisher through to the room behind (`$AAF1`: `$011E` = $80, the stage from `$FEB0`, STATUS §6)'],
   '07-0A': ['thrown grenade', 'shot', THROWN('`$F14A`, script $0A')],
   '08-0A': ['thrown grenade', 'shot', THROWN('`$F14A`, script $0A')],
   '09-0A': ['thrown grenade', 'shot', THROWN('`$F14A`, script $0A; the boss rooms’')],
