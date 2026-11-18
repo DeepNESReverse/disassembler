@@ -53,6 +53,7 @@ const EFFECT_SLOTS = new Set([0, 3]);
 const write = m.hooks.write;
 m.hooks.write = (a, v) => {
   write?.(a, v);
+  if (a === 0x2007 && m.vramAddress >= 0x2000 && (m.vramAddress & 0x3ff) < 0x3c0) ntWrites++;
   if (a < 0x4000 || a > 0x4017 || a === 0x4014 || a === 0x4016) return;
   writes.push((a - 0x4000) | (EFFECT_SLOTS.has(m.ram[0x11b]) ? 0x80 : 0x40), v);
 };
@@ -153,6 +154,12 @@ let shownFrames = 0;
 const put16 = (b: number, i: number, v: number) => ((states[b + i] = v & 255), (states[b + i + 1] = (v >> 8) & 255));
 const wrap = (d: number, m: number) => ((((d % m) + m + m / 2) % m) - m / 2);
 let prev = m.ram.slice();
+/** The area of the frame before, and the frame the area last changed on. */
+let lastLv = -1;
+let areaFrom = 0;
+/** Nametable tiles written since the area changed, and the field's scroll then. */
+let ntWrites = 0;
+let areaPlane = [0, 0];
 for (let f = 0; f <= total; f++) {
   writes.length = 0;
   if (f > 0) {
@@ -161,6 +168,7 @@ for (let f = 0; f <= total; f++) {
   }
   const r = m.ram;
   const lv = prev[0x58];
+  if (lv !== lastLv) (areaFrom = f), (lastLv = lv), (ntWrites = 0), (areaPlane = [m.lineX[100], (((m.lineY[100] - 100) % 480) + 480) % 480]);
   const n = f > 500 && lv === r[0x58] ? pageOf(lv) : 0;
   state[0] = n;
   state[12] = runs;
@@ -181,7 +189,13 @@ for (let f = 0; f <= total; f++) {
     const x = camX + wrap(planeX - camX, 256);
     const y = camY + wrap(planeY - camY, 240);
     const t = misses(a, x, y);
-    if (t.all > 0 && t.n * 2 < t.all) {
+    // Not the area's own picture: the first frames after an area change still show the last one
+    // (areas 12 and 13 share their screens: frames 85 941-85 970 matched area 13's row 0 at the
+    // old camera's x, src/experiments/placed-frames.ts 14, where.ts). An area's picture is there
+    // once the game has drawn 256 tiles of it or the scroll has moved since the change. (The
+    // scroll may sit off the camera for good: area 7's is 64 px right of it, camera-lag.ts.)
+    const settled = f - areaFrom >= 2 && (ntWrites >= 256 || planeX !== areaPlane[0] || planeY !== areaPlane[1]);
+    if (settled && t.all > 0 && t.n * 2 < t.all) {
       shown = 1;
       at = { x, y };
     }

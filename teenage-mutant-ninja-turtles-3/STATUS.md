@@ -201,3 +201,13 @@ How it was found (2026-11-18), for the next game:
   The differing tiles are small patches the game redraws over its map (`EXAMPLES=1`): a 4 × 2 tile
   patch of area 0's first house at tile (76, 4), a blinking sign in area 4 (`$E2` → `$EA`), the
   room of area 9 drawn over as its boss fights, area 13's doors. Who writes them is still to tag.
+
+- **The first frames of an area show the last one's picture.** Areas 12 and 13 share their screen
+  list and blocks; for 30 frames after the change (85 941-85 970) the screen still holds area 12's
+  end, which matches area 13's row 0 at x 1 241 (`src/experiments/where.ts`), while the camera is
+  already area 13's (0, row 0, then row 1 from 85 971). The page took them for area 13 and grew its
+  map by a strip at the top. `src/take-pack.ts` now lays a frame of a new area on the map only
+  once the game has written 256 tiles of it into the nametables or the field's scroll has moved
+  since the change; area 13 is row 1 alone (`src/experiments/placed-frames.ts 14`: from frame
+  85 979). (Not by the field's distance from the camera: area 7's scroll sits 64 px right of its
+  camera for good, `src/experiments/camera-lag.ts`.)

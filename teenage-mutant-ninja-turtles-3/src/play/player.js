@@ -192,3 +192,11 @@ page = mountRunPage({
     document.getElementById('pos').textContent = `x ${x} y ${y}`;
   },
 });
+
+// The route starts hidden on every map (the user's choice for this game: two turtles' paths over
+// a beat-'em-up's floors are a scribble); the switch then keeps what the viewer sets.
+const trailBox = document.getElementById('trailBox');
+if (trailBox) {
+  trailBox.checked = false;
+  trailBox.dispatchEvent(new Event('change'));
+}

@@ -253,16 +253,16 @@
    "label": "Scene 8 — the Technodrome, further",
    "src": "13.png",
    "w": 1792,
-   "h": 432,
+   "h": 192,
    "ox": 0,
-   "oy": 0,
+   "oy": 240,
    "pieces": [
     {
      "level": 13,
      "x": 0,
      "y": 0,
      "w": 1792,
-     "h": 432
+     "h": 192
     }
    ]
   },
