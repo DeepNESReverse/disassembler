@@ -76,3 +76,9 @@
 [submodule "punisher-the/libs/maps-run"]
 	path = punisher-the/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "teenage-mutant-ninja-turtles-3/libs/nes"]
+	path = teenage-mutant-ninja-turtles-3/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "teenage-mutant-ninja-turtles-3/libs/maps-run"]
+	path = teenage-mutant-ninja-turtles-3/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run

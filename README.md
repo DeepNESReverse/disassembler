@@ -16,6 +16,7 @@ One folder per game:
 | [`bad-dudes/`](bad-dudes) | Kirkq's TAS played on the headless NES in step with FCEUX cycle for cycle (its soft reset, FCEUX's NMI, IRQ and DMA timing); the levels next. |
 | [`punisher-the/`](punisher-the) | XTREMAL93's maximum-kills TAS converted from BizHawk; FCEUX does not play it yet (the title's loaders race the vblank). |
 | [`robocop-3/`](robocop-3) | dragonxyk's TAS converted from FCEU's old `.fcm` and played in step with FCEUX; the levels next. |
+| [`teenage-mutant-ninja-turtles-3/`](teenage-mutant-ninja-turtles-3) | Geesk, GJJJGJJJ and aiqiyou's two-player TAS captured in FCEUX and played on the headless NES in step with it; the levels next. |
 
 ## Getting it
 

@@ -1,0 +1,9 @@
+{
+  "name": "teenage-mutant-ninja-turtles-3-levels",
+  "private": true,
+  "type": "module",
+  "description": "Teenage Mutant Ninja Turtles III: The Manhattan Project (USA): every level drawn whole from the cartridge, with a TAS over it.",
+  "scripts": {
+    "setup": "npm --prefix libs/nes ci && ln -sfn libs/nes/node_modules node_modules"
+  }
+}
