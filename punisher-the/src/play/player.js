@@ -9,7 +9,7 @@
 // The page's levels are src/maps.ts's in the game's order.
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
-import { mountRunPage } from '/src/maps-run/run-page.js';
+import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 
 const W = 256, TOP = 0, H = 192;
 const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88, SCROLL = 4480;
@@ -17,6 +17,8 @@ const PUBLIC = !!window.CART_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
 /** The page's levels (src/maps.ts → maps.json). */
 const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
+/** The stages' lists (src/objects-layer.ts): each entry's object where it is put, its picture, and the frame the run sent it. */
+const OBJECTS = (await (await fetch(LEVELS + 'objects.json')).json()).pages;
 
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
@@ -184,7 +186,31 @@ page = mountRunPage({
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs: the driver&#39;s writes for its four song slots',
   effectsTitle: 'The sound effects: the driver&#39;s two effect slots, the guns&#39; samples and the noise bursts',
+  css: '.osp{position:absolute;image-rendering:pixelated;pointer-events:auto}.osp.hid{outline:2px dashed #ffcf3a;outline-offset:1px}.osp.gen{outline:2px solid #ff6b6b;outline-offset:1px}',
+  layersBelow: '<div id="objLayer"></div>',
+  headerHtml: iconToggle({ id: 'objBox', icon: `<img src="${LEVELS}kinds/0f-00.png" alt="">`, label: 'objects', colour: '#ffcf3a', count: 'objN', checked: true, title: 'The stage&#39;s list: every object it sends, where it puts it, as the game draws it (a dashed box: hidden, found by a shot at its place; a red box: a generator that sends several, its first one shown)' }),
+  onPick: () => showObjects(),
+  onZoom: () => showObjects(),
   onMouse: (x, y) => {
     document.getElementById('pos').textContent = `x ${x} y ${y}`;
   },
 });
+
+/** The page level's list on its map, each object as the game draws it. */
+function showObjects() {
+  const lay = document.getElementById('objLayer');
+  if (!lay || !page) return;
+  const list = (OBJECTS[page.cur] ?? []).filter((o) => o.img);
+  document.getElementById('objN').textContent = `(${list.length})`;
+  if (!document.getElementById('objBox').checked) return void (lay.innerHTML = '');
+  const z = page.z;
+  lay.innerHTML = list
+    .map((o) => {
+      const what = `${o.id}${o.generator !== undefined ? ` — generator $${o.generator.toString(16).toUpperCase()}, ${o.makes} objects` : ''}${o.hidden ? ' — hidden: a shot at its place finds it' : ''}`;
+      const title = `${what}: x ${o.x}, y ${o.y}${o.frame !== null ? `, sent on frame ${o.frame}` : ', not sent in the run'}`;
+      return `<img class="osp${o.hidden ? ' hid' : ''}${o.generator !== undefined ? ' gen' : ''}" src="${LEVELS}${o.img}" alt="" title="${title}" style="left:${o.left * z}px;top:${o.top * z}px;width:${o.w * z}px;height:${o.h * z}px">`;
+    })
+    .join('');
+}
+document.getElementById('objBox').onchange = showObjects;
+showObjects();

@@ -261,3 +261,49 @@ registers, `$ADF4`/`$ADFB`/`$AE02` the pitch). Outside it, the guns' samples (`$
 `$4013`, `$4012`) and the noise bursts (`$8B43`-`$8B4D`) are written directly
 (`src/experiments/apu-writers.ts 3000 3600`, `362 436`). The page's owner of a write: the music's when
 the driver writes it with X < 4, an effect's otherwise.
+
+## 9. What a stage sends (`src/objects.ts`, `src/experiments/spawns.ts`, `src/experiments/check-spawns.ts`)
+
+- **One spawner**: `$80CA` (bank 14) takes `$05F2`-`$05FA` (script, `$055B`, flags, x, y, `$037B`,
+  type) into a free slot (`$037B` = $FF; `$037B` itself is "on", not the kind). The kind is the type
+  `$0579` and the script `$053D`: types $07-$09 are classes whose look the script picks.
+- **The stage's list** (`$C250`-`$C2FD`, bank 11 at $C000): bank `$8038 + stage`, address
+  `$8000`/`$801C + stage` (bank 14). Entries of 3 bytes — the 16-px column, y, the template — sent
+  when the screen's right edge column (`$C300`: camera / 16 + 19; − 4 going left) reaches them
+  (`$C360` → `$C3BF` → `$C45D`). A template (`$C524`/`$C5BE + t`, bank 11, 154 of them) is 6 bytes:
+  the type, x added to column × 16, the script, `$055B`, `$037B`, the flags; y is the entry's.
+- **Generators**: a template whose type has bit 7 starts one of 8 (`$0342`), running the script at
+  `$C973`/`$C996 + (type & $7F)`: two timer bytes, then (template, two timer bytes) until both are $FF
+  (`$C875`-`$C966`), each made at the entry's column and y.
+- **Hidden things**: an entry whose template has bit 7 is passed by on the way and sent only by
+  `$C180`, when the crosshair's 32-px cell (`$EE69`: `$033C` = (slot 1's x + 7) / 8, `$0336` = that / 4;
+  `$0338` = `$032E` / 32) is the entry's (column / 2, y / 32): the ammo, first-aid kits, grenades,
+  points. All 180 the run found came the frame a shot was made (`$F10A`, runs/spawns-all-births.txt).
+- **Checked over the run** (`ONLY=C460,C966 src/experiments/spawns.ts 1 318499` →
+  `runs/spawns-lists.txt`; `check-spawns.ts`): all 827 objects made from a list are their entry byte
+  for byte (the entry the game read, its template, x and y); all 856 a generator made are one of that
+  generator's templates. The run sent 823 of the 2 690 entries of its 16 stages directly (643 of the
+  770 plain ones, 180 of the 783 hidden), and the 1 137 generators run as they come. (The spawner
+  switches bank 7 in at $A000 before it writes, so an entry is known by the stage and its offset in
+  its bank.)
+- **The rest** are made by the objects' own code: the enemies' grenades, shots and bullets (`$F14A`,
+  `$F175`, `$F265`: types $07-$09 with scripts $0A, $0E, $10), the player's shots (`$F10A`, `$F31F`),
+  the bosses' parts, made again every frame (`$1885`, `$ED89`, `$0CF0`: types $14-$1C).
+
+## 10. The objects table (`src/objects-table.ts` → `out/levels/kinds.json`, `kinds/`; `src/objects-layer.ts`)
+
+- **The pictures are the drawer's own**: `$A04C` (bank 13) draws the slots in the order of `$A436`, each
+  in X at `$A051`; a sprite of the page `$0700` (`$4014` = 7) belongs to the slot whose turn it was
+  when its tile was written (`$A1DD`, `$A0F8`); `$A52B` draws single-sprite shots apart
+  (`src/experiments/oam-writers.ts 3000 3010`). Per kind the commonest set of sprites among the
+  common ones, the fullest, wholly on the screen.
+- 70 kinds drawn over the run: the Punisher in six poses (slot 0, types $00-$05); 26 enemies; 18
+  things to pick up (the hidden ones, the ammo clips the game drops); 13 shots; Kliegg's tank's gunner
+  (`$12-0B`); the R.I.P. card over a beaten boss, the GO sign, the pink bracket of the boss rooms and
+  a head in a blue helmet. Named off the pictures (src/experiments/frames.ts at the kind's frame);
+  what each item gives is not read yet. Not drawn: `$08-3B` (13 hidden entries, none found in the
+  run), and the bosses themselves — background tiles (§7) and parts made every frame. Not checked by
+  the user yet.
+- **On the page** (`out/levels/objects.json`, the switch "objects"): every entry of the stage's list
+  where it puts its object, as the game draws it (`kind-boxes.json`: the picture against the slot),
+  dashed when hidden, a red box for a generator (its first object), with the frame the run sent it.
