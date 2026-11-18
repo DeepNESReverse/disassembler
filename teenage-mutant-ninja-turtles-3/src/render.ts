@@ -10,6 +10,7 @@ import { NES_RGB } from '../libs/nes/src/palette.ts';
 import { Run } from './run.ts';
 import { area, tileAt } from './level.ts';
 import { lookFor } from './looks.ts';
+import { seen } from './seen.ts';
 
 /** A movie frame inside each area (`$0058`), in play. */
 export const LOOK: Record<number, number> = {
@@ -41,18 +42,23 @@ export function lookAt(run: Run, f: number, line = 100): Look {
   return { slots, palette: m.ppu.palette.slice() };
 }
 
-/** Area n drawn whole; each tile column with the look the run had with it mid-screen (looks.ts),
- *  or with one `look` for all. */
-export function drawArea(n: number, chr: Uint8Array, look?: Look) {
+/**
+ * Area n drawn; each tile column with the look the run had with it mid-screen (looks.ts), or with
+ * one `look` for all. `whole`: every screen of the grid; else only the tiles the run shows
+ * (seen.ts), in their box, the rest clear.
+ */
+export function drawArea(n: number, chr: Uint8Array, look?: Look, whole = false) {
   const a = area(n);
-  const width = a.columns * 256;
-  const height = a.rows * 240;
-  const pixels = new Uint32Array(width * height);
+  const box = whole ? { x: 0, y: 0, w: a.columns * 256, h: a.rows * 240, rows: null } : seen()[n];
+  const width = box.w;
+  const height = box.h;
+  const pixels = new Uint32Array(width * height).fill(0x1000000);
   for (let ty = 0; ty < height / 8; ty++) {
     for (let tx = 0; tx < width / 8; tx++) {
-      const t = tileAt(a, tx, ty);
+      if (box.rows && box.rows[ty][tx] !== '#') continue;
+      const t = tileAt(a, tx + box.x / 8, ty + box.y / 8);
       if (!t) continue;
-      const lk = look ?? lookFor(n, tx * 8);
+      const lk = look ?? lookFor(n, box.x + tx * 8);
       const at = lk.slots[t.tile >> 6] + (t.tile & 63) * 16;
       for (let y = 0; y < 8; y++) {
         const lo = chr[at + y];
@@ -69,13 +75,16 @@ export function drawArea(n: number, chr: Uint8Array, look?: Look) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
+  // WHOLE=1: every screen of each area's grid -> out/levels/whole/<area>.png.
+  const whole = !!process.env.WHOLE;
   const wanted = process.argv.slice(2).map(Number);
   const list = wanted.length ? wanted : Object.keys(LOOK).map(Number);
-  mkdirSync('out/levels', { recursive: true });
+  const dir = whole ? 'out/levels/whole' : 'out/levels';
+  mkdirSync(dir, { recursive: true });
   const chr = new Run().m.cart.chr;
   for (const n of list) {
-    const { pixels, width, height } = drawArea(n, chr);
-    writeFileSync(`out/levels/${String(n).padStart(2, '0')}.png`, encodePng(pixels, width, height, 1));
+    const { pixels, width, height } = drawArea(n, chr, undefined, whole);
+    writeFileSync(`${dir}/${String(n).padStart(2, '0')}.png`, encodePng(pixels, width, height, 1));
     console.log(`area ${n}: ${width}x${height}`);
   }
 }

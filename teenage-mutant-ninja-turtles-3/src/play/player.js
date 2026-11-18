@@ -153,7 +153,9 @@ const run = {
     }
     ctx.putImageData(image, 0, 0);
     // Where the field lies on the level's map: the camera (src/take-pack.ts).
-    run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
+    // The map is the part of the area the run shows (src/seen.ts): its top-left at (ox, oy).
+    const m = MAPS[state[0] - 1];
+    run.last = { x: i16(state[MAP], state[MAP + 1]) - m.ox, y: i16(state[MAP + 2], state[MAP + 3]) - m.oy };
     return run.last;
   },
   writesOf(f, each) {
@@ -178,7 +180,7 @@ page = mountRunPage({
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
   runName: 'Geesk, GJJJGJJJ & aiqiyou’s TAS',
   trail: {
-    url: LEVELS + 'tas.json',
+    url: LEVELS + 'route.json',
     label: 'route',
     title: 'TAS by Geesk, GJJJGJJJ and aiqiyou (TASVideos 4420M), two players, played in FCEUX and replayed here frame for frame: where Donatello and Raphael walk',
   },

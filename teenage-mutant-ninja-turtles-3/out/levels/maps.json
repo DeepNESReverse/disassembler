@@ -5,15 +5,17 @@
    "level": 0,
    "label": "Scene 1 — the beach and the pier",
    "src": "00.png",
-   "w": 3072,
-   "h": 720,
+   "w": 2944,
+   "h": 440,
+   "ox": 0,
+   "oy": 240,
    "pieces": [
     {
      "level": 0,
      "x": 0,
      "y": 0,
-     "w": 3072,
-     "h": 720
+     "w": 2944,
+     "h": 440
     }
    ]
   },
@@ -23,14 +25,16 @@
    "label": "Scene 2 — surfing the sea",
    "src": "01.png",
    "w": 512,
-   "h": 480,
+   "h": 192,
+   "ox": 0,
+   "oy": 0,
    "pieces": [
     {
      "level": 1,
      "x": 0,
      "y": 0,
      "w": 512,
-     "h": 480
+     "h": 192
     }
    ]
   },
@@ -39,15 +43,17 @@
    "level": 2,
    "label": "Scene 2 — the boat",
    "src": "02.png",
-   "w": 1536,
-   "h": 240,
+   "w": 1488,
+   "h": 192,
+   "ox": 0,
+   "oy": 0,
    "pieces": [
     {
      "level": 2,
      "x": 0,
      "y": 0,
-     "w": 1536,
-     "h": 240
+     "w": 1488,
+     "h": 192
     }
    ]
   },
@@ -56,15 +62,17 @@
    "level": 3,
    "label": "Scene 3 — the bridge",
    "src": "03.png",
-   "w": 3840,
-   "h": 240,
+   "w": 3584,
+   "h": 192,
+   "ox": 0,
+   "oy": 0,
    "pieces": [
     {
      "level": 3,
      "x": 0,
      "y": 0,
-     "w": 3840,
-     "h": 240
+     "w": 3584,
+     "h": 192
     }
    ]
   },
@@ -73,32 +81,36 @@
    "level": 4,
    "label": "Scene 4 — the streets",
    "src": "04.png",
-   "w": 3328,
-   "h": 960,
+   "w": 3320,
+   "h": 672,
+   "ox": 0,
+   "oy": 0,
    "pieces": [
     {
      "level": 4,
      "x": 0,
      "y": 0,
-     "w": 3328,
-     "h": 960
+     "w": 3320,
+     "h": 672
     }
    ]
   },
   {
    "n": 6,
    "level": 5,
-   "label": "Scene 4 — the train",
+   "label": "Scene 4 — the subway",
    "src": "05.png",
-   "w": 768,
-   "h": 240,
+   "w": 512,
+   "h": 192,
+   "ox": 0,
+   "oy": 0,
    "pieces": [
     {
      "level": 5,
      "x": 0,
      "y": 0,
-     "w": 768,
-     "h": 240
+     "w": 512,
+     "h": 192
     }
    ]
   },
@@ -108,14 +120,16 @@
    "label": "Scene 4 — the sewers",
    "src": "06.png",
    "w": 2560,
-   "h": 720,
+   "h": 672,
+   "ox": 0,
+   "oy": 0,
    "pieces": [
     {
      "level": 6,
      "x": 0,
      "y": 0,
      "w": 2560,
-     "h": 720
+     "h": 672
     }
    ]
   },
@@ -125,14 +139,16 @@
    "label": "Scene 5 — the sewers’ end",
    "src": "07.png",
    "w": 512,
-   "h": 240,
+   "h": 192,
+   "ox": 0,
+   "oy": 0,
    "pieces": [
     {
      "level": 7,
      "x": 0,
      "y": 0,
      "w": 512,
-     "h": 240
+     "h": 192
     }
    ]
   },
@@ -142,14 +158,16 @@
    "label": "Scene 6 — the hall",
    "src": "08.png",
    "w": 3840,
-   "h": 240,
+   "h": 192,
+   "ox": 0,
+   "oy": 0,
    "pieces": [
     {
      "level": 8,
      "x": 0,
      "y": 0,
      "w": 3840,
-     "h": 240
+     "h": 192
     }
    ]
   },
@@ -159,14 +177,16 @@
    "label": "Scene 6 — the boss room",
    "src": "09.png",
    "w": 256,
-   "h": 240,
+   "h": 192,
+   "ox": 0,
+   "oy": 0,
    "pieces": [
     {
      "level": 9,
      "x": 0,
      "y": 0,
      "w": 256,
-     "h": 240
+     "h": 192
     }
    ]
   },
@@ -176,31 +196,35 @@
    "label": "Scene 7 — the lift",
    "src": "10.png",
    "w": 256,
-   "h": 240,
+   "h": 200,
+   "ox": 0,
+   "oy": 0,
    "pieces": [
     {
      "level": 10,
      "x": 0,
      "y": 0,
      "w": 256,
-     "h": 240
+     "h": 200
     }
    ]
   },
   {
    "n": 12,
    "level": 11,
-   "label": "Scene 7 — the roofs",
+   "label": "Scene 7 — the roofs and the blimp",
    "src": "11.png",
-   "w": 2560,
-   "h": 720,
+   "w": 2136,
+   "h": 200,
+   "ox": 0,
+   "oy": 480,
    "pieces": [
     {
      "level": 11,
      "x": 0,
      "y": 0,
-     "w": 2560,
-     "h": 720
+     "w": 2136,
+     "h": 200
     }
    ]
   },
@@ -209,15 +233,17 @@
    "level": 12,
    "label": "Scene 8 — the Technodrome",
    "src": "12.png",
-   "w": 1792,
-   "h": 480,
+   "w": 1504,
+   "h": 192,
+   "ox": 0,
+   "oy": 0,
    "pieces": [
     {
      "level": 12,
      "x": 0,
      "y": 0,
-     "w": 1792,
-     "h": 480
+     "w": 1504,
+     "h": 192
     }
    ]
   },
@@ -227,14 +253,16 @@
    "label": "Scene 8 — the Technodrome, further",
    "src": "13.png",
    "w": 1792,
-   "h": 480,
+   "h": 432,
+   "ox": 0,
+   "oy": 0,
    "pieces": [
     {
      "level": 13,
      "x": 0,
      "y": 0,
      "w": 1792,
-     "h": 480
+     "h": 432
     }
    ]
   },
@@ -244,14 +272,16 @@
    "label": "Scene 8 — Shredder",
    "src": "14.png",
    "w": 256,
-   "h": 240,
+   "h": 192,
+   "ox": 0,
+   "oy": 0,
    "pieces": [
     {
      "level": 14,
      "x": 0,
      "y": 0,
      "w": 256,
-     "h": 240
+     "h": 192
     }
    ]
   }

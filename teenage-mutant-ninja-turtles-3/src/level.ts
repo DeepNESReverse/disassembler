@@ -60,6 +60,32 @@ export function area(n: number): Area {
   return { n, header, screens, blocks: w(2), attrs: w(4), fourth: w(6), columns, rows, bank, b95: b(11), layouts, at };
 }
 
+/**
+ * The world place of the game's camera: the camera counts screens from the screen list's start the
+ * game uses now, `$86:$87`, and the game moves that start on (area 0's pier: `$A182` sets it a row
+ * of 12 screens on, movie frame 4 861, src/experiments/where.ts), so the camera's (x, y) on the
+ * area's map is (`$7C:$7B` + 256 × column, (`$7E` + row) × 240 + `$7D`) with the start's screen at
+ * (column, row). `ram` is the frame's RAM (the frame before the one drawn).
+ */
+export function cameraOf(a: Area, ram: Uint8Array): { x: number; y: number } {
+  let start = ((ram[0x86] | (ram[0x87] << 8)) - a.screens) >> 1;
+  // Area 0 is the one the run moves (src/experiments/screen-starts.ts): its rows 0 and 1 list the
+  // same screens but screen 7 (the beach's end at row 0, the way down to the pier at row 1), and
+  // the game takes row 1 once the fight at x 1 744 is over. The map is row 1's: the frames before
+  // lie there too.
+  if (a.n === 0 && start === 0) start = 12;
+  // Area 10, the lift, is one screen that never scrolls: the building's walls pass by CHR banks
+  // (R1 $C8, $CA, $CC, $CE in turn, one step every 4 frames, no nametable writes; movie frames
+  // 68 000-68 040, src/experiments/bg-banks.ts), and `$0764:$0763` counts the ride, up to 1 244.
+  if (a.n === 10) return { x: 0, y: 0 };
+  const row = Math.floor(start / a.columns);
+  const column = start - row * a.columns;
+  return {
+    x: column * 256 + (ram[0x761] | (ram[0x762] << 8)),
+    y: (row + ram[0x764]) * 240 + ram[0x763],
+  };
+}
+
 export interface Tile {
   tile: number;
   palette: number;

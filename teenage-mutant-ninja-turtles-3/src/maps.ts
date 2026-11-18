@@ -4,7 +4,7 @@
  *   node --experimental-strip-types --no-warnings src/maps.ts   → out/levels/maps.json
  */
 import { writeFileSync } from 'node:fs';
-import { area } from './level.ts';
+import { seen } from './seen.ts';
 
 /** The page's levels: the area and its name. */
 export const LEVELS: { area: number; label: string }[] = [
@@ -29,12 +29,12 @@ export const LEVELS: { area: number; label: string }[] = [
 export const pageOf = (n: number) => LEVELS.findIndex((l) => l.area === n) + 1;
 
 if (import.meta.url === `file://${process.argv[1]}`) {
+  // A map is the part of its area the run shows (seen.ts): `ox`, `oy` its top-left on the area.
+  const box = seen();
   const levels = LEVELS.map((l, i) => {
-    const a = area(l.area);
-    const w = a.columns * 256;
-    const h = a.rows * 240;
+    const { x: ox, y: oy, w, h } = box[l.area];
     const src = `${String(l.area).padStart(2, '0')}.png`;
-    return { n: i + 1, level: l.area, label: l.label, src, w, h, pieces: [{ level: l.area, x: 0, y: 0, w, h }] };
+    return { n: i + 1, level: l.area, label: l.label, src, w, h, ox, oy, pieces: [{ level: l.area, x: 0, y: 0, w, h }] };
   });
   writeFileSync('out/levels/maps.json', JSON.stringify({ levels }, null, 1) + '\n');
   for (const l of levels) console.log(`${l.n} ${l.src} ${l.label}: ${l.w} × ${l.h}`);

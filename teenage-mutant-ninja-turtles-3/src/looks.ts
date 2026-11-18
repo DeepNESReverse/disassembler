@@ -11,6 +11,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { Run } from './run.ts';
+import { area, cameraOf } from './level.ts';
 
 export interface Look {
   slots: number[];
@@ -67,7 +68,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     // A fade (the background palette nearly all $0F, black) is not the area's look.
     const dark = [...m.ppu.palette.subarray(0, 16)].filter((c) => c === 0x0f).length >= 13;
     if (n === m.ram[0x58] && m.lineMask[100] & 0x08 && slots.length && !dark) {
-      const x = (prev[0x761] | (prev[0x762] << 8)) >> 3;
+      const x = cameraOf(area(n), prev).x >> 3;
       const k = JSON.stringify({ slots, palette: [...m.ppu.palette] });
       counts[n] ??= {};
       counts[n][x] ??= new Map();

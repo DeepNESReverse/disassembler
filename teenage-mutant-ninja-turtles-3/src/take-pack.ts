@@ -14,7 +14,8 @@
  *   lines: a count and up to 4 runs (first line, x u16, y at line 0 u16)
  * and the frame's sound-chip writes with their owner (`EFFECT_SLOTS`).
  *
- * The place: the camera ($0762:$0761, $0764 × 240 + $0763, STATUS §4) moved to agree with the
+ * The place: the camera (level.ts `cameraOf`: `$0762:$0761`, `$0764`, `$0763` from the screen
+ * list's start the game uses now, STATUS §4) moved to agree with the
  * scroll the field was drawn with (the NMI sets it before the game moves the camera), modulo 256
  * across and 240 down. Shown: the frame's tiles agree with the map there on more than half of the
  * field.
@@ -29,7 +30,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { Run } from './run.ts';
-import { area, tileAt, type Area } from './level.ts';
+import { area, cameraOf, tileAt, type Area } from './level.ts';
 import { LEVELS, pageOf } from './maps.ts';
 import { BANKS, FIELD, MAP, NT, OAM, PAL, SCROLL, SIZE } from './take-pack-layout.ts';
 
@@ -111,6 +112,16 @@ function bands() {
   state[SCROLL] = n;
 }
 
+/**
+ * Lines drawn with line 100's scroll: the band laid on the map. Area 11's blimp is a band of its
+ * own above the roofs (lines 6-89 on movie frame 76 000, from another place of the nametables).
+ */
+const withMap = new Uint8Array(240);
+function bandOf100() {
+  const fy = (y: number, l: number) => (((y - l) % 480) + 480) % 480;
+  for (let l = 0; l < 240; l++) withMap[l] = +(m.lineX[l] === m.lineX[100] && fy(m.lineY[l], l) === fy(m.lineY[100], 100));
+}
+
 /** Tiles of the map apart with the field's top-left at (x, y), and how many were looked at. */
 function misses(a: Area, x: number, y: number): { n: number; all: number } {
   let n = 0;
@@ -119,8 +130,9 @@ function misses(a: Area, x: number, y: number): { n: number; all: number } {
     for (let tx = Math.max(0, Math.ceil(x / 8)); tx * 8 - x + 8 <= 256; tx++) {
       const want = tileAt(a, tx, ty);
       if (!want) continue;
-      all++;
       const line = ty * 8 - y;
+      if (!withMap[line] || !withMap[line + 7]) continue;
+      all++;
       const p = shownAt(tx * 8 - x, line);
       const q = shownAt(tx * 8 - x + 7, line + 7);
       if (p.tile !== want.tile || p.palette !== want.palette || q.tile !== want.tile || q.palette !== want.palette) n++;
@@ -156,6 +168,7 @@ for (let f = 0; f <= total; f++) {
   const planeY = (((m.lineY[100] - 100) % 480) + 480) % 480;
   (state[8] = planeX & 255), (state[9] = planeX >> 8), (state[10] = planeY & 255), (state[11] = planeY >> 8);
   bands();
+  bandOf100();
   const b = f * SIZE;
   states.set(state, b);
   sounds.push(writes.slice());
@@ -164,8 +177,7 @@ for (let f = 0; f <= total; f++) {
   if (n && state[7] & 0x08) {
     if (!areas.has(lv)) areas.set(lv, area(lv));
     const a = areas.get(lv)!;
-    const camX = prev[0x761] | (prev[0x762] << 8);
-    const camY = prev[0x764] * 240 + prev[0x763];
+    const { x: camX, y: camY } = cameraOf(a, prev);
     const x = camX + wrap(planeX - camX, 256);
     const y = camY + wrap(planeY - camY, 240);
     const t = misses(a, x, y);

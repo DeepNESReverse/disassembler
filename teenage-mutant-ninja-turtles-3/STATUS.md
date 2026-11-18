@@ -135,6 +135,25 @@ How it was found (2026-11-18), for the next game:
     MMC3 R7 and R6 with the PRG-mode bit; banks count modulo 32);
   - +11 `$95`.
   Entry `$0F` repeats area 0; entry `$10` (1 × 16 screens, bank `$2C`) is not in the run.
+- **The screen list's start moves.** The camera counts screens from `$86:$87`, not from the
+  header's list: on movie frame 4 861 `$A182` sets it to `$A019`, a row of 12 screens on
+  (`src/experiments/screen-starts.ts` over the capture; no other area's moves in the run). Area 0's
+  rows 0 and 1 list the same screens but screen 7 (`$A261`: the beach's end; `$A061`: the way down
+  to the pier), so the beach's last fight opens the way by changing rows. `level.ts cameraOf` puts
+  the camera on the map from it (`src/experiments/where.ts`: the field's best place over the whole
+  area agrees: (2 040, 392) for camera x 2 040, `$0764` 0, `$0763` 152, start at row 1), and the
+  frames before the move on row 1 too, the map being row 1's.
+- **The lift (area 10) is one screen.** Its grid is 1 × 1 and the screen list holds `$C22F` four
+  times; the field never scrolls (one band, y 8 or 240 in the nametables) and nothing is written to
+  the nametables while it rides: the building's walls pass by the background's CHR banks, R1 `$C8`,
+  `$CA`, `$CC`, `$CE` in turn, a step every 4 frames (movie frames 68 000-68 040,
+  `src/experiments/bg-banks.ts`, `src/vram-origins.ts 68000 68060`: 0 writes). `$0764:$0763` counts
+  the ride, 0 to 1 244 (`src/experiments/cam-path.ts`); the roof at its end is drawn into the
+  nametables from movie frame 71 300. `cameraOf` puts the lift's field on its one screen.
+- **The blimp (area 11)** is a band of its own: while it fights (movie frames 75 000-77 000) lines
+  6-89 are drawn from another place of the nametables (`src/experiments/line-bands.ts`: frame 76 000, line 6 y 268)
+  over the roofs, which keep the camera's scroll below. The map is the roofs'; the page lays the
+  field by the lines that scroll with line 100.
 - **A screen** is 64 bytes, 8 rows of 8 blocks of 32 × 32 px (`$8DC5`); the last row is drawn half
   (`$8CD7`: from block `$38` on, tile rows 0-1 only), so a screen is 256 × 240. The column builder
   (`$8CAC` → `$8CC5`) queues 28 tiles a column in the VRAM queue at `$0300` (`$81AB` sends it), and
@@ -149,7 +168,9 @@ How it was found (2026-11-18), for the next game:
 
 ## 5. The maps against the game (`src/check.ts`, `src/render.ts`, `src/looks.ts`)
 
-- `src/render.ts` → `out/levels/<area>.png`: every screen of the area's grid. A tile column is
+- `src/render.ts` → `out/levels/<area>.png`: the tiles of the area the run shows (`src/seen.ts`:
+  every tile inside the field on a frame laid on the map, from the packed run), in their box, the
+  rest clear; `WHOLE=1` → `out/levels/whole/`: every screen of the grid. A tile column is
   drawn with the CHR banks and palette the run had while that column was mid-screen
   (`src/looks.ts` → `out/levels/looks.json`: per area and 8 px of camera x, the look seen on the
   most frames, fades left out), since the events change the banks along the way. Columns the

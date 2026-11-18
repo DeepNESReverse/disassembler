@@ -12,7 +12,7 @@
  * text screen, a fade) and is counted apart.
  */
 import { Run } from './run.ts';
-import { area, tileAt, type Area } from './level.ts';
+import { area, cameraOf, tileAt, type Area } from './level.ts';
 
 const args = process.argv.slice(2).map(Number);
 const step = args[0] || 10;
@@ -81,8 +81,7 @@ for (let f = from; f <= to; f += step) {
   const n = prev[0x58];
   if (n !== m.ram[0x58]) continue;
   const a = area(n);
-  const cx = prev[0x761] | (prev[0x762] << 8);
-  const cy = prev[0x764] * 240 + prev[0x763];
+  const { x: cx, y: cy } = cameraOf(a, prev);
   const fl = field();
   let best = { n: Infinity, all: 0, x: 0, y: 0 };
   for (let dy = -8; dy <= 8; dy++)
