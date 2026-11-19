@@ -205,7 +205,7 @@ page = mountRunPage({
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
   runName: 'ktwo’s TAS',
-  trail: { url: LEVELS + 'tas.json', label: 'route', title: 'TAS by ktwo (TASVideos 6760M, best ending), played in FCEUX and replayed here frame for frame: Bart&#39;s way' },
+  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by ktwo (TASVideos 6760M, best ending), played in FCEUX and replayed here frame for frame: Bart&#39;s way' },
   runTitle: 'ktwo&#39;s TAS as the game plays it: the camera window shows the game&#39;s frame (the field as the PPU draws it, from our replay of the movie)',
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes (the same as FCEUX&#39;s), played through @xromdev/apu. At ×1 only',
   musicTitle: 'The music: what the driver writes when it steps its songs (its entry $80B0)',

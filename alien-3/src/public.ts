@@ -84,7 +84,12 @@ console.log(`cart.bin.gz: ${levels.length} levels, sprite banks ${[...banks].sor
 // The maps, the prisoners, the run, what is seen.
 for (let n = 1; n <= LEVELS; n++) copyFileSync(resolve(levelsDir, `${String(n).padStart(2, '0')}.png`), resolve(out, `${String(n).padStart(2, '0')}.png`));
 cpSync(resolve(levelsDir, 'prisoners'), resolve(out, 'prisoners'), { recursive: true });
-for (const f of ['tas-randil.json', 'run-seen.json', 'visible.json']) copyFileSync(resolve(levelsDir, f), resolve(out, f));
+for (const f of ['run-seen.json', 'visible.json']) copyFileSync(resolve(levelsDir, f), resolve(out, f));
+// The run's path packed (maps-run's trail-codec.js): the same points, ~1 % of the JSON once gzipped.
+const { packTrail } = await import(resolve(repo, 'src/maps-run/trail-codec.js'));
+const trailPacked = gzipSync(packTrail(JSON.parse(readFileSync(resolve(levelsDir, 'tas-randil.json'), 'utf8'))), { level: 9 });
+writeFileSync(resolve(out, 'tas-randil.trail.gz'), trailPacked);
+console.log(`tas-randil.trail.gz: ${(trailPacked.length / 1024) | 0} KB`);
 // The run and its sound as one take, packed the way a cartridge keeps its data (maps-run's
 // take-codec.js): 2.3 MB of gzip down to ~340 KB, every frame the same (sprites below the field
 // aside, which the page never draws); the page splits it back into the two (take-player.js).

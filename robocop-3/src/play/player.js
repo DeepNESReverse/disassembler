@@ -185,7 +185,7 @@ page = mountRunPage({
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
   runName: 'dragonxyk’s TAS',
-  trail: { url: LEVELS + 'tas.json', label: 'route', title: 'TAS by dragonxyk (TASVideos 1178M), played in FCEUX and replayed here frame for frame: RoboCop&#39;s way' },
+  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by dragonxyk (TASVideos 1178M), played in FCEUX and replayed here frame for frame: RoboCop&#39;s way' },
   runTitle: 'dragonxyk&#39;s TAS as the game plays it: the camera window shows the game&#39;s frame (the field under the status bar as the PPU draws it, from our replay of the movie)',
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes (the same as FCEUX&#39;s), played through @xromdev/apu. At ×1 only',
   musicTitle: 'The music: the channels the level songs and the two tunes started (requests $1D, $1E, $22-$26)',

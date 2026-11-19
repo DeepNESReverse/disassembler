@@ -169,7 +169,7 @@ mountRunPage({
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
   runName: 'yuigenron2’s TAS',
-  trail: { url: DIR + 'tas.json', label: 'route', title: 'TAS by yuigenron2 (TASVideos), played from power-on in FCEUX and replayed here frame for frame; the spelunker&#39;s way down the cave' },
+  trail: { url: PUBLIC ? 'tas.trail.gz' : DIR + 'tas.json', label: 'route', title: 'TAS by yuigenron2 (TASVideos), played from power-on in FCEUX and replayed here frame for frame; the spelunker&#39;s way down the cave' },
   runTitle: 'The TAS as the game plays it: the camera window shows the game&#39;s frame (as the PPU draws it, from our replay of the movie)',
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes (the same as FCEUX&#39;s), played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs: sounds the game starts on two or more channels at once (the ten tunes)',

@@ -184,7 +184,7 @@ page = mountRunPage({
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
   runName: 'the bot’s run',
-  trail: { url: LEVELS + 'tas.json', label: 'route', title: 'The bot&#39;s play of the whole game (immortal, endless special weapon), on the headless NES: where the Punisher walks' },
+  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'The bot&#39;s play of the whole game (immortal, endless special weapon), on the headless NES: where the Punisher walks' },
   runTitle: 'The bot&#39;s run as the game plays it: the camera window shows the game&#39;s frame (the field above the status bar as the PPU draws it)',
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs: the driver&#39;s writes for its four song slots',

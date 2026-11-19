@@ -59,7 +59,12 @@ writeFileSync(resolve(out, 'cart.bin.gz'), gzipSync(chrOut, { level: 9 }));
 const kept = keep.reduce((a, b) => a + b, 0);
 console.log(`cart.bin.gz: ${kept} of ${keep.length} tiles kept (${((100 * kept) / keep.length).toFixed(0)} % of the pattern tables), no PRG`);
 
-for (const f of ['cave.png', 'cave-items.png', 'tas.json', 'items.json']) copyFileSync(resolve(cave, f), resolve(out, f));
+for (const f of ['cave.png', 'cave-items.png', 'items.json']) copyFileSync(resolve(cave, f), resolve(out, f));
+// The run's path packed (maps-run's trail-codec.js): the same points, ~1 % of the JSON once gzipped.
+const { packTrail } = await import(resolve(import.meta.dirname, 'maps-run/trail-codec.js'));
+const trailPacked = gzipSync(packTrail(JSON.parse(readFileSync(resolve(cave, 'tas.json'), 'utf8'))), { level: 9 });
+writeFileSync(resolve(out, 'tas.trail.gz'), trailPacked);
+console.log(`tas.trail.gz: ${(trailPacked.length / 1024) | 0} KB`);
 // The run packed the way a cartridge keeps its data (maps-run's take-codec.js), unpacked by the
 // page back into the take, every frame the same (hidden sprites aside, which the page never draws).
 const { packTake } = await import(resolve(import.meta.dirname, 'maps-run/take-codec.js'));

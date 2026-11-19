@@ -188,7 +188,7 @@ page = mountRunPage({
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
   runName: 'Geesk, GJJJGJJJ & aiqiyou’s TAS',
   trail: {
-    url: LEVELS + 'route.json',
+    url: PUBLIC ? 'route.trail.gz' : LEVELS + 'route.json',
     label: 'route',
     title: 'TAS by Geesk, GJJJGJJJ and aiqiyou (TASVideos 4420M), two players, played in FCEUX and replayed here frame for frame: where Donatello and Raphael walk',
   },

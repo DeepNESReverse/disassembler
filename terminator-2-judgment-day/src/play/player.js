@@ -286,7 +286,7 @@ page = mountRunPage({
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
   runName: 'goofydylan8’s TAS',
-  trail: { url: LEVELS + 'tas.json', label: 'route', title: 'TAS by goofydylan8 (TASVideos 2123M), played in FCEUX and replayed here frame for frame: the T-800&#39;s way' },
+  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by goofydylan8 (TASVideos 2123M), played in FCEUX and replayed here frame for frame: the T-800&#39;s way' },
   runTitle: 'goofydylan8&#39;s TAS as the game plays it: the camera window shows the game&#39;s frame (the field as the PPU draws it, from our replay of the movie)',
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes (the same as FCEUX&#39;s), played through @xromdev/apu. At ×1 only',
   musicTitle: 'The music: the driver&#39;s four music streams (PRG $10113-$10333, $10545-$1097D)',

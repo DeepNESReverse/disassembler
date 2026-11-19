@@ -319,7 +319,7 @@ page = mountRunPage({
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: new URL('maps-run/sound.js', import.meta.url).href,
   runName: CUT?.runName ?? 'Randil’s TAS',
-  trail: CUT?.trail ?? { url: 'tas-randil.json', shift: 1, label: 'route', title: 'TAS by Randil (tasvideos 2713M, 20:24.52), played in FCEUX; no wall clips; every prisoner rescued' },
+  trail: CUT?.trail ?? { url: window.CART_PACK ? 'tas-randil.trail.gz' : 'tas-randil.json', shift: 1, label: 'route', title: 'TAS by Randil (tasvideos 2713M, 20:24.52), played in FCEUX; no wall clips; every prisoner rescued' },
   runTitle: 'Randil&#39;s TAS as FCEUX played it: the camera window shows the game&#39;s frame (background from the level data, sprites and palette from the take)',
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes taken in FCEUX (movie_sound.lua), played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs: writes from the driver&#39;s slots playing a song&#39;s stream (1-$2F)',

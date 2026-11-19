@@ -66,7 +66,12 @@ console.log(`cart.bin.gz: ${kept} of ${keep.length} CHR banks kept (${((100 * ke
 // The maps the levels use, the run, its path, the bombs, the objects.
 const maps = JSON.parse(readFileSync(resolve(levels, 'maps.json'), 'utf8')).levels as { n: number; label: string; w: number; h: number; pieces: { src: string }[] }[];
 for (const f of new Set(maps.flatMap((l) => l.pieces.map((p) => p.src)))) copyFileSync(resolve(levels, f), resolve(out, f));
-for (const f of ['maps.json', 'tas.json', 'bombs.json', 'bomb.png', 'kinds.json']) copyFileSync(resolve(levels, f), resolve(out, f));
+for (const f of ['maps.json', 'bombs.json', 'bomb.png', 'kinds.json']) copyFileSync(resolve(levels, f), resolve(out, f));
+// The run's path packed (maps-run's trail-codec.js): the same points, ~1 % of the JSON once gzipped.
+const { packTrail } = await import(resolve(import.meta.dirname, 'maps-run/trail-codec.js'));
+const trailPacked = gzipSync(packTrail(JSON.parse(readFileSync(resolve(levels, 'tas.json'), 'utf8'))), { level: 9 });
+writeFileSync(resolve(out, 'tas.trail.gz'), trailPacked);
+console.log(`tas.trail.gz: ${(trailPacked.length / 1024) | 0} KB`);
 // The run packed the way a cartridge keeps its data (maps-run's take-codec.js): 3.3 MB of gzip down
 // to ~450 KB, unpacked by the page back into the take above, every frame the same (hidden sprites
 // aside, which the page never draws).
