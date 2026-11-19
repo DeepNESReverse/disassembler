@@ -65,7 +65,13 @@ const kept = keep.reduce((a, b) => a + b, 0);
 console.log(`cart.bin.gz: ${kept} of ${keep.length} tiles kept (${((100 * kept) / keep.length).toFixed(0)} % of the CHR), no PRG`);
 
 for (let n = 0; n < SECTIONS; n++) copyFileSync(resolve(levels, `${String(n).padStart(2, '0')}.png`), resolve(out, `${String(n).padStart(2, '0')}.png`));
-for (const f of ['take.bin.gz', 'tas-world.json', 'world.json', 'starts.json', 'items.json']) copyFileSync(resolve(levels, f), resolve(out, f));
+for (const f of ['tas-world.json', 'world.json', 'starts.json', 'items.json']) copyFileSync(resolve(levels, f), resolve(out, f));
+// The run packed the way a cartridge keeps its data (maps-run's take-codec.js), unpacked by the
+// page back into the take, every frame the same (hidden sprites aside, which the page never draws).
+const { packTake } = await import(resolve(import.meta.dirname, 'maps-run/take-codec.js'));
+const packed = gzipSync(packTake(take, { oam: 32, pal: 288, nt: 320 }).bytes, { level: 9 });
+writeFileSync(resolve(out, 'take.pack.gz'), packed);
+console.log(`take.pack.gz: ${(packed.length / 1024) | 0} KB`);
 // The items (the switch's) and every kind of object (xrom.dev's Objects table: kinds.json).
 for (const dir of ['items', 'kinds']) {
   mkdirSync(resolve(out, dir), { recursive: true });

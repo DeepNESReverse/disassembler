@@ -48,7 +48,13 @@ console.log(`cart.bin.gz: ${kept} of ${keep.length} CHR banks kept (${((100 * ke
 // The levels' pictures, the run, its path, the items, the objects.
 const maps = JSON.parse(readFileSync(resolve(levels, 'maps.json'), 'utf8')).levels as { n: number; label: string; src: string; w: number; h: number; run: boolean }[];
 for (const l of maps) copyFileSync(resolve(levels, l.src), resolve(out, l.src));
-for (const f of ['maps.json', 'take.bin.gz', 'tas.json', 'items.json', 'kinds.json']) copyFileSync(resolve(levels, f), resolve(out, f));
+for (const f of ['maps.json', 'tas.json', 'items.json', 'kinds.json']) copyFileSync(resolve(levels, f), resolve(out, f));
+// The run packed the way a cartridge keeps its data (maps-run's take-codec.js), unpacked by the
+// page back into the take, every frame the same (hidden sprites aside, which the page never draws).
+const { packTake } = await import(resolve(import.meta.dirname, 'maps-run/take-codec.js'));
+const packed = gzipSync(packTake(take, { oam: 96, pal: 352, nt: 384 }).bytes, { level: 9 });
+writeFileSync(resolve(out, 'take.pack.gz'), packed);
+console.log(`take.pack.gz: ${(packed.length / 1024) | 0} KB`);
 for (const dir of ['items', 'kinds']) {
   mkdirSync(resolve(out, dir), { recursive: true });
   for (const f of readdirSync(resolve(levels, dir))) copyFileSync(resolve(levels, dir, f), resolve(out, dir, f));

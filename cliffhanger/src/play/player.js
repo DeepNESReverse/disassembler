@@ -14,6 +14,7 @@
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
+import { unpackTake } from '/src/maps-run/take-codec.js';
 
 const W = 256, H = 176;
 const OAM = 32, PAL = 288, NT = 320;
@@ -45,8 +46,6 @@ const HOUSE = WORLD.house.inside.section;
 // A section shown apart from the whole mountain (none now: section 14 is glued, by the user's word).
 const APART = WORLD.apart[0] ?? -1;
 const LAST = SECTIONS - 1;
-/** `?short`: the page as a vertical promo (maps-run's short.js; the script is `SHORT` below). */
-const IN_SHORT = new URLSearchParams(location.search).has('short');
 // The page's levels: 0 the whole mountain, n section n as the user counts them (from 1) — the
 // site's links open a section's map on `#level=n`, its number in levels.json.
 const WHOLE = 0;
@@ -90,7 +89,7 @@ const chrAt = (a) => chr[state[16 + (a >> 10)] * 0x400 + (a & 0x3ff)];
 const run = {
   async load() {
     chr = PUBLIC ? await gunzip(window.CART_PACK) : new Uint8Array(await (await fetch('/chr')).arrayBuffer());
-    data = await gunzip(LEVELS + 'take.bin.gz');
+    data = PUBLIC ? unpackTake(await gunzip('take.pack.gz')) : await gunzip(LEVELS + 'take.bin.gz');
     frames = data[4] | (data[5] << 8) | (data[6] << 16) | (data[7] * 0x1000000);
     frames += 1;
     size = data[8] | (data[9] << 8);
@@ -286,8 +285,7 @@ const run = {
     document.getElementById('house').classList.toggle('on', inside);
     // After the page's frame: onFrame runs inside it, before it scrolls by the zoom and follow it
     // read at its start, which would undo these.
-    // (Not in the short: its own camera moves the view.)
-    if (page && !IN_SHORT) setTimeout(() => run.houseView(inside));
+    if (page) setTimeout(() => run.houseView(inside));
   },
   houseView(inside) {
     const follow = document.getElementById('tkFollow');
@@ -320,155 +318,11 @@ const run = {
   },
 };
 
-// ---------------------------------------------------------------- the short: the mountain glued
-// The user's pick (2026-11-16): "the glued mountain". One screen of the game first, alone; it turns
-// out to be a window on a map; then the view draws back and flies over the whole mountain, from its
-// foot to its top, gathering speed and slowing to the end. The run plays at ×1 all the while
-// (section 1, its tune); the route ahead of it is the whole climb.
-// Not the run sped up (its sound a squeal), and not along the hero's route (its ladders and jumps
-// shook the camera, the user's word): along the mountain's own spine — the middle of each wide
-// section, straight up or down each tall one —, its corners rounded, at a constant zoom.
-/** Where the game's frame lies on the whole mountain at frame f: its state rebuilt apart, the run's own left as it is. */
-function frameOnWorld(f) {
-  const s = keys[Math.floor(f / 600)].slice();
-  for (let g = Math.floor(f / 600) * 600 + 1; g <= f; g++) {
-    let p = offsets[g];
-    const count = data[p] | (data[p + 1] << 8);
-    p += 2;
-    for (let k = 0; k < count; k++, p += 3) s[data[p] | (data[p + 1] << 8)] = data[p + 2];
-  }
-  const o = originOf(s[0]) ?? { x: 0, y: 0 };
-  return { x: o.x + i16(s[2], s[3]), y: o.y + i16(s[4], s[5]) };
-}
-const SHORT = (() => {
-  const T_FLY = 6.5, T_TOP = 21.5, END = 25.5;
-  const Z_NEAR = 0.8, Z_FLY = 0.28, Z_TOP = 0.45;
-  let spine = null;
-  const spineOf = () => {
-    if (spine) return spine;
-    const ps = WORLD.pieces.filter((p) => p.section !== HOUSE).sort((a, b) => a.section - b.section);
-    const mid = (p) => p.y + p.h / 2;
-    let pts = [];
-    ps.forEach((p, i) => {
-      if (p.w >= p.h) pts.push([p.x, mid(p)], [p.x + p.w, mid(p)]);
-      else {
-        // A tall one: from the band before it to the band after it (the top, for the last).
-        const from = i > 0 ? mid(ps[i - 1]) : p.y + p.h, to = i < ps.length - 1 ? mid(ps[i + 1]) : p.y + 120;
-        pts.push([p.x + p.w / 2, from], [p.x + p.w / 2, to]);
-      }
-    });
-    // Corners rounded: Chaikin's cutting, six times.
-    for (let n = 0; n < 6; n++) {
-      const out = [pts[0]];
-      for (let i = 0; i < pts.length - 1; i++) {
-        const [a, b] = [pts[i], pts[i + 1]];
-        out.push([0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]], [0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1]]);
-      }
-      out.push(pts[pts.length - 1]);
-      pts = out;
-    }
-    const sp = pts.map(([x, y]) => ({ x, y, d: 0 }));
-    for (let i = 1; i < sp.length; i++) sp[i].d = sp[i - 1].d + Math.hypot(sp[i].x - sp[i - 1].x, sp[i].y - sp[i - 1].y);
-    return (spine = sp);
-  };
-  /** The point at distance d along the spine. */
-  const along = (d) => {
-    const p = spineOf();
-    let lo = 0, hi = p.length - 1;
-    while (lo < hi) { const m = (lo + hi) >> 1; if (p[m].d < d) lo = m + 1; else hi = m; }
-    const b = p[lo], a = p[Math.max(0, lo - 1)];
-    const k = b.d > a.d ? (d - a.d) / (b.d - a.d) : 0;
-    return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
-  };
-  const smooth = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
-  /** Smoother still at the ends (the derivative's too): for the flight's speed. */
-  const smoother = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * u * (u * (6 * u - 15) + 10); };
-  // Where the flight starts: the game's frame, its middle, and the spine's point nearest it.
-  let from = null;
-  // The flight, worked out once for every 1/120 s and smoothed in time (a Gaussian of 0.45 s): the
-  // spine's corners where a tall section meets a wide one are rounded as much as the speed needs,
-  // and the step off the game's frame onto the spine is soft. The renderer asks for any t, so it is
-  // a table, not a filter run as the clock goes.
-  const RATE = 120, SIGMA = 0.45;
-  let flight = null;
-  const flightOf = () => {
-    if (flight) return flight;
-    const sp = spineOf(), total = sp[sp.length - 1].d;
-    const n = Math.ceil((T_TOP - T_FLY) * RATE) + 1;
-    const raw = [];
-    for (let i = 0; i < n; i++) {
-      const t = T_FLY + i / RATE, u = (t - T_FLY) / (T_TOP - T_FLY);
-      const pt = along(from.d + (total - from.d) * smoother(u));
-      const b = smooth((t - T_FLY) / 2);
-      raw.push([from.cx + (pt.x - from.cx) * b, from.cy + (pt.y - from.cy) * b]);
-    }
-    const r = Math.ceil(3 * SIGMA * RATE), w = [];
-    for (let k = -r; k <= r; k++) w.push(Math.exp(-((k / RATE) ** 2) / (2 * SIGMA * SIGMA)));
-    flight = raw.map((_, i) => {
-      let x = 0, y = 0, sw = 0;
-      for (let k = -r; k <= r; k++) {
-        const q = raw[Math.max(0, Math.min(n - 1, i + k))];
-        x += q[0] * w[k + r], y += q[1] * w[k + r], sw += w[k + r];
-      }
-      return [x / sw, y / sw];
-    });
-    // The ends stay where they were (the frame's middle; the top).
-    return flight;
-  };
-  return {
-    game: 'Cliffhanger', folder: 'cliffhanger', level: WHOLE, start: 0, music: END,
-    // The route only: the items are too small to read in the flight (the user: useless here).
-    buttons: [{ id: 'trailBox', label: 'route' }],
-    initial: { trailBox: false, itemsBox: false },
-    cams: [
-      { t: 0, cam: { z: 'frame', clamp: false } },
-      { t: 3.4, dur: 2.2, cam: { z: Z_NEAR, clamp: false } },
-    ],
-    camAt(t) {
-      if (t < T_FLY) return null;
-      const sp = spineOf();
-      if (!from) {
-        // The game's frame at T_FLY, from the packed run (the renderer may ask for any t first).
-        const a = frameOnWorld(spans.find((s) => s[0] === WHOLE)[1] + Math.floor(T_FLY * 60.0988));
-        const cx = a.x + W / 2, cy = a.y + H / 2;
-        let best = sp[0];
-        for (const q of sp) if (Math.hypot(q.x - cx, q.y - cy) < Math.hypot(best.x - cx, best.y - cy)) best = q;
-        from = { cx, cy, d: best.d };
-      }
-      const fl = flightOf(), q = Math.min(fl.length - 1, Math.max(0, (t - T_FLY) * RATE));
-      const i = Math.floor(q), k = q - i, a = fl[i], c = fl[Math.min(fl.length - 1, i + 1)];
-      const cx = a[0] + (c[0] - a[0]) * k, cy = a[1] + (c[1] - a[1]) * k;
-      const L = Math.log;
-      const z = t < T_TOP
-        ? Math.exp(L(Z_NEAR) + (L(Z_FLY) - L(Z_NEAR)) * smooth((t - T_FLY) / 2))
-        : Math.exp(L(Z_FLY) + (L(Z_TOP) - L(Z_FLY)) * smooth((t - T_TOP) / 2.5));
-      return { z, cx, cy };
-    },
-    mask: [{ t: 0, dur: 0.01, to: 1 }, { t: 3.4, dur: 1.4, to: 0 }],
-    events: [
-      { t: 7, click: 'trailBox' },
-    ],
-    captions: [
-      { from: 0, to: 3.3, text: 'An ordinary NES screen…', sub: 'Cliffhanger (1993)', big: true },
-      { from: 3.6, to: 6.4, text: '…is a window on a map' },
-      { from: 6.7, to: 10.9, text: 'The game splits it into 15 sections', sub: 'and never shows them together' },
-      { from: 11.2, to: 15.6, text: 'We glued them back', sub: 'straight from the cartridge' },
-      { from: 15.9, to: 21.2, text: 'One mountain, one climb', sub: 'the route of klmz&#39;s speedrun' },
-      { from: 21.6, to: 25.3, text: 'The whole mountain', sub: 'all 15 sections in one piece' },
-    ],
-    end: { path: '/games/cliffhanger/maps', line: 'The whole mountain, the speedrun,<br>every object — open it there' },
-    // The cover: the mountain's first step — sections 2 and 3 meeting the climb up section 3 (the
-    // pieces at x 4944 / 5264), the route on it, the hook big.
-    cover: { t: 12, z: 0.42, cx: 5100, cy: 1720, eye: 600, text: 'The whole mountain', sub: 'Cliffhanger (NES) · glued from 15 sections' },
-  };
-})();
-
 // Set by mountRunPage's return; its hooks may run before (the first level is picked in it).
 let page = null;
 page = mountRunPage({
   title: 'Cliffhanger',
   levelWord: 'map',
-  short: SHORT,
   levels: [
     { n: WHOLE, label: `The whole mountain (1-${APART >= 0 ? APART : SECTIONS})` },
     ...Array.from({ length: SECTIONS }, (_, s) => ({ n: levelOfSection(s), label: `Section ${s + 1}${s === HOUSE ? ' — the house' : s === LAST ? ' — the last fight' : ''}` })),

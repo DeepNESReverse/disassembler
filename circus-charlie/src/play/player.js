@@ -8,6 +8,7 @@
 import { NES_RGB } from '/xrom-libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/xrom-libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
+import { unpackTake } from '/src/maps-run/take-codec.js';
 
 const FIELD_TOP = 44, H = 240 - FIELD_TOP;
 const OAM = 16, PAL = 272, CIRAM = 304;
@@ -30,7 +31,7 @@ const pal = (i) => state[PAL + ((i & 0x13) === 0x10 ? i & 0x0f : i)];
 const run = {
   async load() {
     chr = PUBLIC ? await gunzip(window.CART_PACK) : new Uint8Array(await (await fetch('/chr')).arrayBuffer());
-    data = await gunzip(STAGES + 'take.bin.gz');
+    data = PUBLIC ? unpackTake(await gunzip('take.pack.gz')) : await gunzip(STAGES + 'take.bin.gz');
     frames = data[4] | (data[5] << 8) | (data[6] << 16) | (data[7] * 0x1000000);
     size = data[8] | (data[9] << 8);
     state = new Uint8Array(size);

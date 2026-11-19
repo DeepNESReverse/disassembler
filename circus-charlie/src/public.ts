@@ -58,7 +58,13 @@ const kept = keep.reduce((a, b) => a + b, 0);
 console.log(`cart.bin.gz: ${kept} of ${keep.length} tiles kept (${((100 * kept) / keep.length).toFixed(0)} % of the pattern tables), no PRG`);
 
 for (let n = 1; n <= 5; n++) for (const kind of ['', '-marks']) copyFileSync(resolve(stages, `stage${n}${kind}.png`), resolve(out, `stage${n}${kind}.png`));
-for (const f of ['take.bin.gz', 'tas.json']) copyFileSync(resolve(stages, f), resolve(out, f));
+for (const f of ['tas.json']) copyFileSync(resolve(stages, f), resolve(out, f));
+// The run packed the way a cartridge keeps its data (maps-run's take-codec.js), unpacked by the
+// page back into the take, every frame the same (hidden sprites aside, which the page never draws).
+const { packTake } = await import(resolve(import.meta.dirname, 'maps-run/take-codec.js'));
+const packed = gzipSync(packTake(take, { oam: 16, pal: 272, nt: 304, ntSize: 2048 }).bytes, { level: 9 });
+writeFileSync(resolve(out, 'take.pack.gz'), packed);
+console.log(`take.pack.gz: ${(packed.length / 1024) | 0} KB`);
 copyFileSync(resolve(repo, 'src/maps-run/sound.js'), resolve(out, 'maps-run/sound.js'));
 
 // levels.json: what the site's page says of each stage, as text and for search engines — its map

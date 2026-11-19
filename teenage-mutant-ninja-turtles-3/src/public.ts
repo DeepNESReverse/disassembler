@@ -48,7 +48,13 @@ console.log(`cart.bin.gz: ${kept} of ${keep.length} CHR banks kept (${((100 * ke
 // The maps' pictures, the hall laid out, the run, the route, the treadmill.
 const maps = JSON.parse(readFileSync(resolve(levels, 'maps.json'), 'utf8')).levels as { n: number; label: string; src: string; w: number; h: number }[];
 for (const l of maps) copyFileSync(resolve(levels, l.src), resolve(out, l.src));
-for (const f of ['maps.json', 'take.bin.gz', 'route.json', 'treadmill.json', '08-unrolled.png']) copyFileSync(resolve(levels, f), resolve(out, f));
+for (const f of ['maps.json', 'route.json', 'treadmill.json', '08-unrolled.png']) copyFileSync(resolve(levels, f), resolve(out, f));
+// The run packed the way a cartridge keeps its data (maps-run's take-codec.js), unpacked by the
+// page back into the take, every frame the same (hidden sprites aside, which the page never draws).
+const { packTake } = await import(resolve(import.meta.dirname, 'maps-run/take-codec.js'));
+const packed = gzipSync(packTake(take, { oam: 96, pal: 352, nt: 384 }).bytes, { level: 9 });
+writeFileSync(resolve(out, 'take.pack.gz'), packed);
+console.log(`take.pack.gz: ${(packed.length / 1024) | 0} KB`);
 copyFileSync(resolve(repo, 'src/maps-run/sound.js'), resolve(out, 'maps-run/sound.js'));
 
 // levels.json: each map's picture, its size, its name, the run's time on it.

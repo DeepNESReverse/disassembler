@@ -59,7 +59,13 @@ writeFileSync(resolve(out, 'cart.bin.gz'), gzipSync(chrOut, { level: 9 }));
 const kept = keep.reduce((a, b) => a + b, 0);
 console.log(`cart.bin.gz: ${kept} of ${keep.length} tiles kept (${((100 * kept) / keep.length).toFixed(0)} % of the pattern tables), no PRG`);
 
-for (const f of ['cave.png', 'cave-items.png', 'take.bin.gz', 'tas.json', 'items.json']) copyFileSync(resolve(cave, f), resolve(out, f));
+for (const f of ['cave.png', 'cave-items.png', 'tas.json', 'items.json']) copyFileSync(resolve(cave, f), resolve(out, f));
+// The run packed the way a cartridge keeps its data (maps-run's take-codec.js), unpacked by the
+// page back into the take, every frame the same (hidden sprites aside, which the page never draws).
+const { packTake } = await import(resolve(import.meta.dirname, 'maps-run/take-codec.js'));
+const packed = gzipSync(packTake(take, { oam: 16, pal: 272, nt: 304, ntSize: 2048 }).bytes, { level: 9 });
+writeFileSync(resolve(out, 'take.pack.gz'), packed);
+console.log(`take.pack.gz: ${(packed.length / 1024) | 0} KB`);
 copyFileSync(resolve(repo, 'src/maps-run/sound.js'), resolve(out, 'maps-run/sound.js'));
 
 // levels.json: what the site's page says of the cave, as text and for search engines.
