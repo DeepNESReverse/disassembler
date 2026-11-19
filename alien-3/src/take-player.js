@@ -13,6 +13,7 @@ import { Level } from '/src/level.ts';
 import { NES_RGB } from '/xrom-libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/xrom-libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
+import { unpackTake } from '/src/maps-run/take-codec.js';
 
 // The icons of this game's own switches: an eye struck through (the parts never seen), and the
 // camera's frame between two rails (where it may go).
@@ -83,6 +84,36 @@ let image, px;
 const bgIndex = new Uint8Array(256 * 176);
 let lastRescued = '';
 
+/**
+ * take/randil.pack.gz (src/public.ts): u16 cells and their addresses, then the run and its sound as
+ * one take packed by maps-run's take-codec.js — split back into the two this page reads, the take
+ * ("A3TK", src/take-pack.ts) and the sound ("A3SN", src/sound-pack.ts).
+ */
+function splitPack(b) {
+  const n = b[0] | (b[1] << 8), cells = b.subarray(0, 2 + 2 * n);
+  const t = unpackTake(b.subarray(2 + 2 * n));
+  const frames = t[4] | (t[5] << 8) | (t[6] << 16) | (t[7] * 0x1000000);
+  let o = 10, tl = 0, sl = 0;
+  for (let f = 0; f < frames; f++) {
+    const c = 2 + 3 * (t[o] | (t[o + 1] << 8));
+    tl += c; o += c;
+    const a = 2 + 2 * (t[o] | (t[o + 1] << 8));
+    sl += a; o += a;
+  }
+  const take = new Uint8Array(8 + cells.length + tl), sound = new Uint8Array(8 + sl);
+  take.set(t.subarray(0, 8)); take.set(cells, 8);
+  sound.set([0x41, 0x33, 0x53, 0x4e]); sound.set(t.subarray(4, 8), 4);
+  let ti = 8 + cells.length, si = 8;
+  o = 10;
+  for (let f = 0; f < frames; f++) {
+    const c = 2 + 3 * (t[o] | (t[o + 1] << 8));
+    take.set(t.subarray(o, o + c), ti); ti += c; o += c;
+    const a = 2 + 2 * (t[o] | (t[o + 1] << 8));
+    sound.set(t.subarray(o, o + a), si); si += a; o += a;
+  }
+  return { take, sound };
+}
+
 async function gunzip(url) {
   const gz = await fetch(url);
   return new Uint8Array(await new Response(gz.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
@@ -128,7 +159,9 @@ const run = {
       chr = rom.subarray(16 + rom[4] * 0x4000);
       levels = Array.from({ length: 12 }, (_, n) => new Level(prg, n));
     }
-    data = await gunzip(`take/${TAKE}.bin.gz`);
+    // On the site Randil's run comes packed (another take, `?cut`, only in the workshop).
+    const packed = window.CART_PACK && !CUT ? splitPack(await gunzip('take/randil.pack.gz')) : null;
+    data = packed ? packed.take : await gunzip(`take/${TAKE}.bin.gz`);
     frames = data[4] | (data[5] << 8) | (data[6] << 16) | (data[7] << 24);
     const nCells = data[8] | (data[9] << 8);
     cells = [];
@@ -181,7 +214,7 @@ const run = {
       while (s < e && dark[s]) s++;
       return [l + 1, s, e];
     });
-    sdata = await gunzip(`take/${TAKE}-sound.bin.gz`);
+    sdata = packed ? packed.sound : await gunzip(`take/${TAKE}-sound.bin.gz`);
     const n = sdata[4] | (sdata[5] << 8) | (sdata[6] << 16) | (sdata[7] << 24);
     soffs = new Uint32Array(n);
     for (let f = 0, q = 8; f < n; f++) { soffs[f] = q; q += 2 + 2 * (sdata[q] | (sdata[q + 1] << 8)); }

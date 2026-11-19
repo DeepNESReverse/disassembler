@@ -84,7 +84,25 @@ console.log(`cart.bin.gz: ${levels.length} levels, sprite banks ${[...banks].sor
 // The maps, the prisoners, the run, what is seen.
 for (let n = 1; n <= LEVELS; n++) copyFileSync(resolve(levelsDir, `${String(n).padStart(2, '0')}.png`), resolve(out, `${String(n).padStart(2, '0')}.png`));
 cpSync(resolve(levelsDir, 'prisoners'), resolve(out, 'prisoners'), { recursive: true });
-for (const f of ['tas-randil.json', 'run-seen.json', 'visible.json', 'take/randil.bin.gz', 'take/randil-sound.bin.gz']) copyFileSync(resolve(levelsDir, f), resolve(out, f));
+for (const f of ['tas-randil.json', 'run-seen.json', 'visible.json']) copyFileSync(resolve(levelsDir, f), resolve(out, f));
+// The run and its sound as one take, packed the way a cartridge keeps its data (maps-run's
+// take-codec.js): 2.3 MB of gzip down to ~340 KB, every frame the same (sprites below the field
+// aside, which the page never draws); the page splits it back into the two (take-player.js).
+// This take has no nametables (the background comes from the level data): the codec's are put
+// past its end, where nothing ever changes.
+if (sound.readUInt32LE(4) !== frames) throw new Error('the take and its sound differ in frames');
+const plain: Uint8Array[] = [take.subarray(0, 10)];
+for (let f = 0, o = 10 + 2 * nCells, q = 8; f < frames; f++) {
+  const c = 2 + 3 * take.readUInt16LE(o), a = 2 + 2 * sound.readUInt16LE(q);
+  plain.push(take.subarray(o, o + c), sound.subarray(q, q + a));
+  o += c; q += a;
+}
+const { packTake } = await import(resolve(repo, 'src/maps-run/take-codec.js'));
+const layout = { oam: cells.indexOf(0x200), pal: cells.indexOf(0x785), nt: nCells, ntSize: 2048, field: 176 };
+if (cells.indexOf(0x2ff) !== layout.oam + 255) throw new Error('the sprite page is not 256 cells in a row');
+const packed = gzipSync(Buffer.concat([take.subarray(8, 10 + 2 * nCells), packTake(Buffer.concat(plain), layout).bytes]), { level: 9 });
+writeFileSync(resolve(out, 'take/randil.pack.gz'), packed);
+console.log(`take/randil.pack.gz: ${(packed.length / 1024) | 0} KB`);
 // The sound's worklet, beside the bundled player as in the workshop (src/maps-run/sound.js).
 copyFileSync(resolve(repo, 'src/maps-run/sound.js'), resolve(out, 'maps-run/sound.js'));
 
