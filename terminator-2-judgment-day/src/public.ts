@@ -19,7 +19,7 @@ import { HEADERS, area, tileAt } from './level.ts';
 import { LOOK, lookAt } from './render.ts';
 import { tileBanks } from './tile-banks.ts';
 import { Run } from './run.ts';
-import { BANKS, SIZE } from './take-pack-layout.ts';
+import { BANKS, PACK_LAYOUT, SIZE } from './take-pack-layout.ts';
 
 const repo = resolve(import.meta.dirname, '..');
 const out = resolve(process.argv[2] ?? resolve(repo, 'out/public/terminator-2-judgment-day'));
@@ -66,7 +66,14 @@ console.log(`cart.bin.gz: ${kept} of ${keep.length} CHR banks kept (${((100 * ke
 // The maps the levels use, the run, its path, the bombs, the objects.
 const maps = JSON.parse(readFileSync(resolve(levels, 'maps.json'), 'utf8')).levels as { n: number; label: string; w: number; h: number; pieces: { src: string }[] }[];
 for (const f of new Set(maps.flatMap((l) => l.pieces.map((p) => p.src)))) copyFileSync(resolve(levels, f), resolve(out, f));
-for (const f of ['maps.json', 'take.bin.gz', 'tas.json', 'bombs.json', 'bomb.png', 'kinds.json']) copyFileSync(resolve(levels, f), resolve(out, f));
+for (const f of ['maps.json', 'tas.json', 'bombs.json', 'bomb.png', 'kinds.json']) copyFileSync(resolve(levels, f), resolve(out, f));
+// The run packed the way a cartridge keeps its data (maps-run's take-codec.js): 3.3 MB of gzip down
+// to ~450 KB, unpacked by the page back into the take above, every frame the same (hidden sprites
+// aside, which the page never draws).
+const { packTake } = await import(resolve(repo, 'src/maps-run/take-codec.js'));
+const packed = gzipSync(packTake(take, PACK_LAYOUT).bytes, { level: 9 });
+writeFileSync(resolve(out, 'take.pack.gz'), packed);
+console.log(`take.pack.gz: ${(packed.length / 1024) | 0} KB`);
 mkdirSync(resolve(out, 'kinds'), { recursive: true });
 for (const f of readdirSync(resolve(levels, 'kinds'))) copyFileSync(resolve(levels, 'kinds', f), resolve(out, 'kinds', f));
 copyFileSync(resolve(repo, 'src/maps-run/sound.js'), resolve(out, 'maps-run/sound.js'));

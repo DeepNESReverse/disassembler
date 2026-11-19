@@ -13,6 +13,7 @@
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
+import { unpackTake } from '/src/maps-run/take-codec.js';
 
 const W = 256, H = 220;
 const BANKS = 16, OAM = 96, PAL = 352, NT = 384;
@@ -75,7 +76,9 @@ const chrAt = (bank, a) => chr[state[bank + (a >> 10)] * 0x400 + (a & 0x3ff)];
 const run = {
   async load() {
     chr = PUBLIC ? await gunzip(window.CART_PACK) : new Uint8Array(await (await fetch('/chr')).arrayBuffer());
-    data = await gunzip(LEVELS + 'take.bin.gz');
+    // The public page gets the take packed (src/public.ts, take-codec.js: a tenth of the size), the
+    // workshop the plain one; both are read as the plain one below.
+    data = PUBLIC ? unpackTake(await gunzip('take.pack.gz')) : await gunzip(LEVELS + 'take.bin.gz');
     frames = (data[4] | (data[5] << 8) | (data[6] << 16) | (data[7] * 0x1000000)) + 1;
     size = data[8] | (data[9] << 8);
     state = new Uint8Array(size);
