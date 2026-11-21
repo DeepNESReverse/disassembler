@@ -1,0 +1,446 @@
+# Terminator 2 (USA) — the game's text: 107 script lines, 96 first lines (cursor set another way), 239 loose runs (src/text/dump.ts)
+# The scripts, in ROM order. file offset | bank:cpu | col,row ("first": after other commands) | length | text
+01146 | 00:9136 | first |  8 | ®VUQSTPR   [after a9 00 85 a2]
+04249 | 02:8239 |  3, 4 |  9 | "CONTINUE
+04255 | 02:8245 |  4, 6 | 14 | CHALLENGE ?"   (waits 6)
+04266 | 02:8256 |  4,10 |  9 | TIME :   
+045F6 | 02:85E6 | first | 17 | T-1000 DESTROYED.   [after 89 01 82 01]
+04ABD | 02:8AAD | first | 32 | ®ORA AND EOR ADC STA LDA SBC ASL   [after ca ca ca ca]
+053EC | 02:93DC | first |  7 | 'BC©DEF   [after 81 02 80 63]
+05413 | 02:9403 | first |  6 | PAUSED   [after 68 5a 81 00]
+05421 | 02:9411 | first |  9 | GET READY   [after 82 80 81 01]
+0542F | 02:941F | first | 10 | .GET READY   [after 80 5c 5a 81]
+05447 | 02:9437 | first |  6 | LEADER   [after 3c 80 38 a0]
+05457 | 02:9447 | first |  7 | XBARREL   [after ba 94 80 68]
+05460 | 02:9450 | first |  6 | -STORE   [after 3d 44 80 6c]
+0546B | 02:945B | first |  7 | BARRELS   [after 5c 78 8e 00]
+05475 | 02:9465 | first |  6 | STORED   [after 4b 80 68 82]
+05480 | 02:9470 | first |  7 | BARRELS   [after 5c 96 8f 00]
+0548A | 02:947A | first |  8 | REQUIRED   [after 4b 80 60 a0]
+05495 | 02:9485 | first |  5 | BONUS   [after 3c 80 6c b4]
+054B0 | 02:94A0 | first |  8 | CAPACITY   [after 94 80 60 a0]
+054BB | 02:94AB | first |  9 | 3 BARRELS   [after 51 80 5c aa]
+054E0 | 02:94D0 | first |  6 | LOCATE   [after 4a 39 45 87]
+05510 | 02:9500 | first |  7 | XSEARCH   [after 85 32 80 68]
+05544 | 02:9534 | first |  8 | ELEVATOR   [after 00 80 60 aa]
+0554F | 02:953F | first |  6 | ACCESS   [after 4a 80 60 b4]
+05578 | 02:9568 | first |  7 | XDO NOT   [after 85 32 80 a0]
+05581 | 02:9571 | first |  5 | -KILL   [after 47 4c 80 a8]
+05589 | 02:9579 | first |  5 | SHOOT   [after 44 80 40 8c]
+05591 | 02:9581 | first |  7 | TARGETS   [after 4c 80 38 96]
+0559B | 02:958B | first |  7 | IN LEGS   [after 4b 80 38 a0]
+055BC | 02:95AC | first | 10 | ®XREQUIRED   [after 4a 39 45 80]
+055E8 | 02:95D8 | first |  8 | POSITION   [after 4f 80 60 a0]
+055F3 | 02:95E3 | first |  7 | CHARGES   [after 46 80 64 aa]
+05603 | 02:95F3 | first |  7 | 3WEAPON   [after 81 01 80 10]
+0560C | 02:95FC | first |  7 | DSELECT   [after 47 46 80 10]
+05638 | 02:9628 | first |  7 | -ARROWS   [after 4b 3d 80 b4]
+06810 | 03:8800 |  7, 9 | 20 | LIST OF EXCELLENCE   (waits 20)
+06859 | 03:8849 |  6,26 | 21 | PRESS START TO PLAY   (waits 40)
+06BC9 | 03:8BB9 | first | 21 | ®GNIDLOHTISOPEDREMITI   [after ca ca ca ca]
+06DEA | 03:8DDA | first | 28 | CYBERDYNE SYSTEMS TERMINATOR   [after 82 01 8d 1e]
+06E0B | 03:8DFB |  2,18 | 24 | SERIES 800 : MODEL 101   (waits 15)
+06E26 | 03:8E16 |  2,22 | 21 | ALL SYSTEMS ONLINE.   (waits 90)
+0714D | 03:913D | first | 14 | MISSION STATUS   [after 8d 0f 85 80]
+07160 | 03:9150 |  3,13 |  9 |  SCORE : 
+0716D | 03:915D |  3,14 |  9 | ENERGY : 
+0719F | 03:918F | first |  8 | UNITS :    [after 01 85 80 00]
+071D0 | 03:91C0 | first | 11 | DO NOT KILL   [after 46 ca 85 80]
+071E4 | 03:91D4 | first | 21 | CANNOT SELF TERMINATE   [after 46 ca 85 80]
+0720C | 03:91FC | first | 16 | FIND JOHN CONNOR   [after b2 b1 85 80]
+07222 | 03:9212 | first | 15 | GET JOHN CONNOR   [after 01 83 85 80]
+07237 | 03:9227 | first | 27 | DESTROY TERMINATOR EVIDENCE   [after 01 83 85 80]
+07258 | 03:9248 | first | 25 | DESTROY CYBERDYNE SYSTEMS   [after 01 83 85 80]
+07277 | 03:9267 | first | 17 | FIND SARAH CONNOR   [after 01 83 85 80]
+07353 | 03:9343 |  8,22 | 19 | T1000 IDENTIFIED.   (waits 30)
+07369 | 03:9359 |  3,24 | 29 | T1000 IN PURSUIT OF TARGET.   (waits 30)
+07389 | 03:9379 |  4,26 | 23 | PRIORITY ORDER R40C0231
+073A3 | 03:9393 |  8,27 | 18 | GET JOHN CONNOR.   (waits 192)
+073D3 | 03:93C3 | first | 14 | "COME WITH ME,   [after 86 24 8d 06]
+073E6 | 03:93D6 |  6,23 | 22 | IF YOU WANT TO LIVE"   (waits 120)
+074BE | 03:94AE | first | 14 | "EXCELLENT !!"   [after 09 16 86 24]
+0753F | 03:952F |  8,22 | 18 | TARGET ACQUIRED.   (waits 192)
+075A7 | 03:9597 | first | 14 | LEVEL COMPLETE   [after 89 02 82 01]
+075BA | 03:95AA |  4,12 | 14 | ACQUIRED BOOTS
+075CB | 03:95BB |  4,13 | 16 | ACQUIRED CLOTHES
+075DE | 03:95CE |  4,14 | 19 | ACQUIRED MOTORCYCLE
+075F4 | 03:95E4 |  4,15 | 17 | ACQUIRED WEAPON   (waits 192)
+0760A | 03:95FA | first | 14 | LEVEL COMPLETE   [after 89 02 82 01]
+0761D | 03:960D |  4,12 | 21 | RESCUED JOHN CONNOR   (waits 192)
+07637 | 03:9627 | first | 14 | LEVEL COMPLETE   [after 89 02 82 01]
+0764A | 03:963A |  4,12 | 22 | RESCUED SARAH CONNOR   (waits 192)
+07665 | 03:9655 | first | 14 | LEVEL COMPLETE   [after 89 02 82 01]
+07678 | 03:9668 |  4,12 | 19 | CYBERDYNE DESTROYED
+0768E | 03:967E |  4,13 | 29 | TERMINATOR RELICS RECOVERED   (waits 192)
+07789 | 03:9779 |  4,20 | 22 | WEAPON SYSTEMS ONLINE.
+077A2 | 03:9792 |  2,22 | 26 | SELECTING WEAPON ACCORDING
+077BF | 03:97AF |  3,23 | 25 | TO TERMINATORS POTENTIAL.
+077F9 | 03:97E9 | first |  8 | DCURRENT   [after 81 01 80 10]
+07803 | 03:97F3 | first |  7 | NWEAPON   [after 46 4c 80 10]
+07911 | 03:9901 | first | 13 | MISSION BONUS   [after 89 01 82 01]
+07923 | 03:9913 |  2,12 | 21 | VALID TARGETS     -  
+0793F | 03:992F |  2,14 | 21 | PARAM. VIOLATIONS -  
+0795B | 03:994B |  2,20 | 21 | MISSION SCORE     -  
+1278B | 09:877B | first | 31 | ACBBCAD9C8B7A695867768596A7B8C9   [after 85 93 3c 91]
+1313B | 09:912B | first |  9 | DCA954310   [after 81 88 94 b0]
+17989 | 0B:9979 | first |  9 | 7DHLODSTD   [after 2e 32 36 80]
+179A4 | 0B:9994 | first | 201 | 8EIMPERVY                                                                                                                                                                                                   [after 2f 33 37 80]
+18610 | 0C:8600 | first | 36 | GGFFEEDDCCBBAA9988776665544332221100   [after fc fd fe ff]
+19FEC | 0C:9FDC | first |  5 | 9ABAC   [after 41 83 00 82]
+1A000 | 0C:9FF0 | first |  5 | D9ABA   [after 3a 39 83 00]
+1A0F7 | 0D:80E7 | first |  5 | OPQRS   [after 83 00 83 00]
+1A415 | 0D:8405 | first | 11 | VXZ:?XY !X    [after d8 d9 db dd]
+1A436 | 0D:8426 | first | 10 | VXZ:?XY !X   [after d8 d9 db dd]
+1B7EB | 0D:97DB | first | 24 | $ DEFGHIJKLMNOPQRSTHUVWX   [after 3a 3b 00 87]
+1B82C | 0D:981C |  3, 3 | 18 | MISSION PARAMETERS
+1BA71 | 0D:9A61 | first | 19 | T-1000 NEUTRALIZED.   [after 80 8c 09 0a]
+1BA87 | 0D:9A77 |  3, 6 | 21 | THREAT TO JOHN CONNOR
+1BA9F | 0D:9A8F |  3, 7 | 11 | NEGLIGABLE.
+1BAAD | 0D:9A9D |  3, 8 | 28 | TERMINATOR RELICS DESTROYED.
+1BACC | 0D:9ABC |  3,10 | 22 | CURRENT SYSTEM IS ONLY
+1BAE5 | 0D:9AD5 |  3,11 | 20 | REMAINING TERMINATOR
+1BAFC | 0D:9AEC |  3,12 | 11 | TECHNOLOGY.
+1BB20 | 0D:9B10 | first | 16 | MISSION COMPLETE   [after 85 80 8d 78]
+1BB54 | 0D:9B44 |  6,22 | 22 | "IT'S FINALLY OVER."   (waits 120)
+1BB6F | 0D:9B5F |  2,22 | 30 | "NO. THERE IS ANOTHER CHIP."   (waits 70)
+1BB9E | 0D:9B8E |  2,22 | 27 | "I HAVE TO GO AWAY JOHN. IT
+1BBBC | 0D:9BAC |  3,23 | 26 | MUST END HERE....  OR I AM
+1BBD9 | 0D:9BC9 | 10,24 | 14 | THE FUTURE."   (waits 120)
+1BBEC | 0D:9BDC |  4,22 | 23 | "DON'T DO IT, PLEASE...
+1BC06 | 0D:9BF6 | 10,23 | 15 | DON'T GO...."   (waits 80)
+1BC1A | 0D:9C0A |  4,22 | 24 | "I KNOW NOW WHY YOU CRY.
+1BC35 | 0D:9C25 |  3,23 | 25 | BUT IT IS SOMETHING I CAN
+1BC51 | 0D:9C41 | 11,24 | 12 | NEVER DO."   (waits 70)
+1BC60 | 0D:9C50 |  2,26 | 27 | "YOU MUST LOWER ME INTO THE
+1BC7E | 0D:9C6E |  5,27 | 22 | STEEL,  I CANNOT SELF-
+1BC97 | 0D:9C87 | 11,28 | 13 | TERMINATE."   (waits 100)
+1BCDA | 0D:9CCA | 12,25 | 12 | "GOODBYE."   (waits 20)
+1BE4A | 0D:9E3A |  4, 6 | 23 | "THE FUTURE IS NOT SET.
+1BE64 | 0D:9E54 |  5, 8 | 20 | THERE IS NO FATE BUT
+1BE7B | 0D:9E6B |  5,10 | 24 | WHAT WE MAKE OURSELVES."
+1BE96 | 0D:9E86 | 12,18 |  8 | THE  END
+1DFB6 | 0E:DFA6 | 15, 7 |  1 | ®
+1DFBA | 0E:DFAA | 12, 8 |  8 | LJN  LTD
+1DFC5 | 0E:DFB5 |  8,16 | 16 | PROUDLY PRESENTS
+1E036 | 0F:E026 | 10,17 | 12 | LICENSED  BY
+1E045 | 0F:E035 |  9,21 | 14 | COPYRIGHT 1991
+1E058 | 0F:E048 |  4,18 | 24 | NINTENDO OF AMERICA INC.
+1E073 | 0F:E063 | 12,22 |  8 | LJN LTD.
+1E07E | 0F:E06E |  2, 7 | 29 | © 1991  CAROLCO PICTURES INC.
+1E09E | 0F:E08E |  7, 8 | 18 | (U.S. AND CANADA);
+1E0B3 | 0F:E0A3 |  3, 9 | 26 | CAROLCO INTERNATIONAL N.V.
+1E0D0 | 0F:E0C0 |  5,10 | 22 | (ALL OTHER COUNTRIES).
+1E0E9 | 0F:E0D9 |  6,13 | 20 | ALL RIGHTS RESERVED.
+1E507 | 0F:E4F7 | first | 14 | DTEN YEARS AGO   [after 01 82 01 8d]
+1E51A | 0F:E50A |  4, 6 | 21 | THEY SENT A MACHINE   (waits 40)
+1E532 | 0F:E522 |  4, 8 | 17 | FROM THE FUTURE   (waits 40)
+1E546 | 0F:E536 |  4,10 | 21 | TO GET SARAH CONNOR   (waits 192)
+1E562 | 0F:E552 | first | 12 | IT FAILED...   [after 82 01 8d 14]
+1E577 | 0F:E567 | first | 13 | NOW THEY HAVE   [after 82 01 8d 14]
+1E589 | 0F:E579 |  4, 6 | 14 | A NEW TARGET   (waits 40)
+1E59A | 0F:E58A |  4, 8 | 19 | THE FUTURE LEADER   (waits 40)
+1E5B0 | 0F:E5A0 |  4,10 | 19 | OF THE RESISTANCE   (waits 192)
+1E5CA | 0F:E5BA | first | 15 | HER SON JOHN...   [after 82 01 8d 14]
+1E5E4 | 0F:E5D4 | first | 14 | THE BATTLE FOR   [after 8d 14 85 80]
+1E5F7 | 0F:E5E7 |  4, 6 | 17 | TOMORROW BEGINS   (waits 40)
+1E60B | 0F:E5FB |  4, 8 |  7 | TODAY   (waits 192)
+1E68C | 0F:E67C | 11,11 | 10 | THE  STORY
+1E69C | 0F:E68C | 11,11 | 10 | TERMINATED
+1E6AC | 0F:E69C | 11,11 | 10 | GAME  OVER
+1E6BC | 0F:E6AC | 12,11 |  8 | TIME OUT
+1EE03 | 0F:EDF3 | first |  8 | CEGI  KM   [after 39 80 38 87]
+1EE0E | 0F:EDFE | first |  7 | OQSU WY   [after 45 80 38 97]
+1EFFD | 0F:EFED |  1,23 | 10 | "I SWEAR   (waits 40)
+1F00A | 0F:EFFA |  2,24 | 27 | I WILL NOT KILL ANYBODY."   (waits 40)
+1F11F | 0F:F10F | first | 15 | WEAPONS SYSTEMS   [after 86 24 82 01]
+1F26F | 0F:F25F | first | 12 | OPQRSTUVWXY    [after 85 80 86 24]
+1F7D0 | 0F:F7C0 | first | 30 | "NOW DON'T TAKE THIS THE WRONG   [after 89 06 82 01]
+1F7F1 | 0F:F7E1 |  2,23 | 30 | WAY, BUT YOU ARE A TERMINATOR,
+1F812 | 0F:F802 |  2,24 |  9 | RIGHT?"   (waits 120)
+1F81D | 0F:F80D | first | 28 | "YES. CYBERDYNE SYSTEMS 800-   [after 8d 78 8f 91]
+1F83C | 0F:F82C |  2,23 | 10 | SERIES-"   (waits 10)
+1F848 | 0F:F838 | first | 23 | "...MODEL 101, NO WAY."   [after 8d 0a 90 91]
+1F864 | 0F:F854 |  1,24 | 28 | "YOU'RE, UH...LIKE A MACHINE
+1F883 | 0F:F873 |  2,25 | 28 | UNDERNEATH BUT SORT OF ALIVE
+1F8A2 | 0F:F892 |  2,26 | 18 | OUTSIDE, RIGHT?"   (waits 120)
+1F8B6 | 0F:F8A6 | first | 32 | "A CYBORG. CYBERNETIC ORGANISM."   [after 8d 78 8f 91]
+1F8DB | 0F:F8CB | first | 30 | MY MISSION IS TO PROTECT YOU."   [after 02 18 8d 14]
+1F8FD | 0F:F8ED | first | 27 | "SO THIS OTHER GUY? IS HE A   [after 8d 28 90 91]
+1F91B | 0F:F90B |  2,23 | 28 | TERMINATOR TOO, LIKE YOU?"   (waits 40)
+1F939 | 0F:F929 | first | 14 | "NOT LIKE ME."   [after 8d 28 8f 91]
+1F94C | 0F:F93C |  1,23 | 28 | "A T-1000 ADVANCED PROTOTYPE
+1F96B | 0F:F95B |  2,24 | 29 | A SYNTHETIC POLYMORPH. LIQUID
+1F98B | 0F:F97B |  2,25 |  9 | METAL."   (waits 20)
+1F997 | 0F:F987 |  1,27 | 22 | "IT'S TARGETED YOU."   (waits 40)
+1F9AF | 0F:F99F | first | 27 | "IT CAN IMITATE ANYTHING IT   [after 8d 28 90 91]
+1F9CD | 0F:F9BD |  2,23 | 11 | TOUCHES?"   (waits 40)
+1F9DA | 0F:F9CA | first | 26 | "ANYTHING IT CAN SAMPLE BY   [after 8d 28 8f 91]
+1F9F7 | 0F:F9E7 |  2,23 | 26 | PHYSICAL CONTACT, BUT ONLY
+1FA14 | 0F:FA04 |  2,24 | 29 | AN OBJECT OF EQUAL VOLUME."   (waits 60)
+1FA32 | 0F:FA22 | first | 21 | "THE T-1000'S HIGHEST   [after 5d 8d 3c 91]
+1FA4A | 0F:FA3A |  2,23 | 27 | PROBABILITY FOR SUCCESS NOW
+1FA68 | 0F:FA58 |  2,24 | 29 | WOULD BE TO COPY SARAH CONNOR
+1FA88 | 0F:FA78 |  2,25 | 20 | AND WAIT FOR YOU."   (waits 40)
+1FA9E | 0F:FA8E | first | 28 | "THEN WE GOTTA GO RIGHT NOW.   [after 8d 28 90 91]
+1FABD | 0F:FAAD |  2,23 | 29 | BEFORE HE HAS A CHANCE TO GET
+1FADD | 0F:FACD |  2,24 |  7 | HER."   (waits 40)
+1FAE6 | 0F:FAD6 | first | 21 | "SHE IS NOT A MISSION   [after 8d 28 8f 91]
+1FAFE | 0F:FAEE |  2,23 | 12 | PRIORITY."   (waits 40)
+1FB0C | 0F:FAFC | first | 31 | "LOOK, I'M GONNA GO GET MY MOM.   [after 8d 28 90 91]
+1FB2E | 0F:FB1E |  2,23 | 27 | YOU WANNA COME ALONG THAT'S
+1FB4C | 0F:FB3C |  2,24 | 16 | FINE WITH ME."   (waits 40)
+1FB5D | 0F:FB4D | first | 22 | "NOW LISTEN TO ME VERY   [after 5d 8d 28 91]
+1FB76 | 0F:FB66 |  2,23 | 27 | CAREFULLY, OKAY? YOU'RE NOT
+1FB94 | 0F:FB84 |  2,24 | 29 | A TERMINATOR ANYMORE. YOU GOT
+1FBB4 | 0F:FBA4 |  2,25 | 31 | THAT? YOU CAN'T KILL PEOPLE!"   (waits 40)
+1FBD6 | 0F:FBC6 |  1,27 | 10 | "SWEAR."   (waits 40)
+1FBE2 | 0F:FBD2 | first |  7 | "WHAT?"   [after 8d 28 8f 91]
+1FBED | 0F:FBDD | first | 29 | "JUST SAY, I SWEAR I WILL NOT   [after 8d 28 90 91]
+1FC0D | 0F:FBFD |  2,23 | 16 | KILL ANYBODY."   (waits 40)
+1FEA1 | 0F:FE91 | first |  8 | 3PROGRAM   [after 3b 40 80 20]
+1FEAA | 0F:FE9A | first |  9 | ®XFLOOR #   [after 4a 39 45 80]
+1FEB7 | 0F:FEA7 | first |  7 | BARRELS   [after 8a 80 64 a0]
+1FEC1 | 0F:FEB1 | first | 11 | HOLDING       [after 4b 80 50 aa]
+1FED0 | 0F:FEC0 | first | 11 | DEPOSIT       [after 8b 80 50 b4]
+1FF20 | 0F:FF10 | first | 10 | DOWN : F #   [after 00 5b 88 83]
+
+# loose (no command right before them — other routines, tables, HUD words; a leading odd character is often a length or place byte)
+00CFC | 00:8CEC |   -   |  6 | 89AQRS
+00D5C | 00:8D4C |   -   |  5 | CDE©$
+00D65 | 00:8D55 |   -   |  7 | BBCDE©$
+00EAB | 00:8E9B |   -   | 22 | 269A6BDFHKORSXZ)?-    
+00EFF | 00:8EEF |   -   |  5 | 37CEG
+00F08 | 00:8EF8 |   -   |  5 | UYC;!
+04AE6 | 02:8AD6 |   -   |  7 | STX DEC
+04AF2 | 02:8AE2 |   -   | 11 | STY CPY JSR
+053F6 | 02:93E6 |   -   |  7 | GHIJKLM
+054CF | 02:94BF |   -   |  6 | SEARCH
+054D8 | 02:94C8 |   -   |  7 | PROGRAM
+054EF | 02:94DF |   -   |  7 | DEPOSIT
+054FE | 02:94EE |   -   |  7 | BARRELS
+05520 | 02:9510 |   -   |  8 | COMPLETE
+05564 | 02:9554 |   -   |  6 | PARAM.
+0556D | 02:955D |   -   |  7 | MONITOR
+055AA | 02:959A |   -   |  7 | WEAPONS
+055B4 | 02:95A4 |   -   |  7 | PROGRAM
+055CE | 02:95BE |   -   |  7 | BARRELS
+055D8 | 02:95C8 |   -   |  7 | CHARGED
+0561E | 02:960E |   -   |  6 | TARGET
+05627 | 02:9617 |   -   |  7 | PROGRAM
+0564E | 02:963E |   -   |  9 | TO LOCATE
+0565A | 02:964A |   -   |  7 | TARGETS
+06F99 | 03:8F89 |   -   | 11 | RST U  V WX
+0718A | 03:917A |   -   |  7 | AMMO : 
+07B29 | 03:9B19 |   -   |  5 | 'QOIV
+07B35 | 03:9B25 |   -   |  6 | TMIO;M
+07B3C | 03:9B2C |   -   |  8 | NWW)JITT
+07C4D | 03:9C3D |   -   | 10 | )MZUQVI)WZ
+07C5D | 03:9C4D |   -   |  9 | KWX!ZQOP)
+07C6C | 03:9C5C |   -   |  8 | (WN)'IZM
+07C75 | 03:9C65 |   -   |  9 | KZMI)QWV(
+07C85 | 03:9C75 |   -   | 10 | XZWOZIUUMZ
+07C92 | 03:9C82 |   -   |  7 | ()MXPMV
+07CA3 | 03:9C93 |   -   |  8 | (WN)'IZM
+07CAC | 03:9C9C |   -   |  9 | KZMI)QWV(
+07CBC | 03:9CAC |   -   |  5 | NQZ()
+07CC2 | 03:9CB2 |   -   |  5 | NTWWZ
+07CCE | 03:9CBE |   -   |  6 | W?NWZL
+07CDC | 03:9CCC |   -   | 10 | UIVKPM()MZ
+07CF2 | 03:9CE2 |   -   |  5 | OZMI)
+07CF8 | 03:9CE8 |   -   |  7 | JZQ)IQV
+07D2B | 03:9D1B |   -   |  5 | 'QOIV
+07D37 | 03:9D27 |   -   |  6 | TMIO;M
+07D3E | 03:9D2E |   -   |  8 | NWW)JITT
+07E4F | 03:9E3F |   -   | 10 | )MZUQVI)WZ
+07E5F | 03:9E4F |   -   |  9 | KWX!ZQOP)
+07E6E | 03:9E5E |   -   |  8 | (WN)'IZM
+07E77 | 03:9E67 |   -   |  9 | KZMI)QWV(
+07E87 | 03:9E77 |   -   | 10 | XZWOZIUUMZ
+07E94 | 03:9E84 |   -   |  7 | ()MXPMV
+07EA5 | 03:9E95 |   -   |  8 | (WN)'IZM
+07EAE | 03:9E9E |   -   |  9 | KZMI)QWV(
+07EBE | 03:9EAE |   -   |  5 | NQZ()
+07EC4 | 03:9EB4 |   -   |  5 | NTWWZ
+07ED0 | 03:9EC0 |   -   |  6 | W?NWZL
+07EDE | 03:9ECE |   -   | 10 | UIVKPM()MZ
+07EF4 | 03:9EE4 |   -   |  5 | OZMI)
+07EFA | 03:9EEA |   -   |  7 | JZQ)IQV
+07F2D | 03:9F1D |   -   |  5 | 'QOIV
+07F39 | 03:9F29 |   -   |  6 | TMIO;M
+07F40 | 03:9F30 |   -   |  8 | NWW)JITT
+0B234 | 05:9224 |   -   | 23 | HIJKLMNOPQRSTUVWXYZ();:
+0B71E | 05:970E |   -   |  9 | EFGHIJ KL
+0B733 | 05:9723 |   -   | 12 | MNOPQ  RSTUV
+0B8B5 | 05:98A5 |   -   | 15 | 56789ABCDE FGHI
+0B8C7 | 05:98B7 |   -   | 15 | JKLMNOPQRSTUVWI
+0BE4F | 05:9E3F |   -   | 10 | )MZUQVI)WZ
+0BE5F | 05:9E4F |   -   |  9 | KWX!ZQOP)
+0BE6E | 05:9E5E |   -   |  8 | (WN)'IZM
+0BE77 | 05:9E67 |   -   |  9 | KZMI)QWV(
+0BE87 | 05:9E77 |   -   | 10 | XZWOZIUUMZ
+0BE94 | 05:9E84 |   -   |  7 | ()MXPMV
+0BEA5 | 05:9E95 |   -   |  8 | (WN)'IZM
+0BEAE | 05:9E9E |   -   |  9 | KZMI)QWV(
+0BEBE | 05:9EAE |   -   |  5 | NQZ()
+0BEC4 | 05:9EB4 |   -   |  5 | NTWWZ
+0BED0 | 05:9EC0 |   -   |  6 | W?NWZL
+0BEDE | 05:9ECE |   -   | 10 | UIVKPM()MZ
+0BEF4 | 05:9EE4 |   -   |  5 | OZMI)
+0BEFA | 05:9EEA |   -   |  7 | JZQ)IQV
+0BF2D | 05:9F1D |   -   |  5 | 'QOIV
+0BF39 | 05:9F29 |   -   |  6 | TMIO;M
+0BF40 | 05:9F30 |   -   |  8 | NWW)JITT
+0C092 | 06:8082 |   -   |  6 | W?NWZL
+0C0A0 | 06:8090 |   -   | 10 | UIVKPM()MZ
+0C0B6 | 06:80A6 |   -   |  5 | OZMI)
+0C0BC | 06:80AC |   -   |  7 | JZQ)IQV
+0C0EF | 06:80DF |   -   |  5 | 'QOIV
+0C0FB | 06:80EB |   -   |  6 | TMIO;M
+0C102 | 06:80F2 |   -   |  8 | NWW)JITT
+0DAC1 | 06:9AB1 |   -   |  8 | GHIJKLM4
+0DAEE | 06:9ADE |   -   |  9 | QRSTUVWX4
+0E369 | 07:8359 |   -   |  9 | 8AJFNRT8W
+11631 | 08:9621 |   -   | 58 | SVRUQTPSORNQMPLOKNJMILHKGJFIEHDGCFBMAL9K8J7J6J584837261504
+12964 | 09:8954 |   -   | 10 | 47BGJGBA62
+12BDE | 09:8BCE |   -   | 10 | 47BGJGBA62
+12C27 | 09:8C17 |   -   |  7 | 26ABEIM
+14042 | 0A:8032 |   -   |  6 | DCFCCE
+1411B | 0A:810B |   -   | 21 | DFCCGCFCCGFCCFCGCCFCC
+143CA | 0A:83BA |   -   |  6 | DCGCFG
+14619 | 0A:8609 |   -   |  7 | KKL99KK
+14623 | 0A:8613 |   -   |  9 | KKLK999LL
+1466C | 0A:865C |   -   |  5 | KLKKL
+146CB | 0A:86BB |   -   |  5 | KLKLL
+14744 | 0A:8734 |   -   |  5 | LKLLL
+148C1 | 0A:88B1 |   -   |  7 | L99BLLL
+148F8 | 0A:88E8 |   -   | 16 | DCCFCCFCEL99BLLL
+14FEF | 0A:8FDF |   -   |  6 | 9DFGGE
+15695 | 0A:9685 |   -   |  6 | CFCCEK
+16029 | 0B:8019 |   -   |  9 | 26AEHKOSW
+16129 | 0B:8119 |   -   |  9 | 37BF LPTX
+1665C | 0B:864C |   -   |  8 | JOPILJ2J
+166A9 | 0B:8699 |   -   |  6 | ILHBEJ
+166BC | 0B:86AC |   -   |  7 | JQRILJJ
+166D9 | 0B:86C9 |   -   |  8 | JJQRILQR
+166EB | 0B:86DB |   -   |  8 | 34JJI8QR
+16709 | 0B:86F9 |   -   |  6 | NLNCF8
+1673A | 0B:872A |   -   |  7 | 8QRNLQR
+16C23 | 0B:8C13 |   -   | 13 | LQR888V8WXYZN
+16F99 | 0B:8F89 |   -   | 11 | JADLJJOPJJJ
+16FA5 | 0B:8F95 |   -   | 12 | JJGADILJJOPJ
+16FBB | 0B:8FAB |   -   |  8 | ILJJOPJJ
+16FD4 | 0B:8FC4 |   -   | 10 | LJOPJJ()JJ
+16FF9 | 0B:8FE9 |   -   |  9 | JBELJJQRJ
+17007 | 0B:8FF7 |   -   |  5 | HBEIL
+1700D | 0B:8FFD |   -   |  7 | JQRJHBE
+1705A | 0B:904A |   -   |  8 | CFL98QR8
+17067 | 0B:9057 |   -   |  5 | NCFNL
+1706D | 0B:905D |   -   |  7 | 8QR8NCF
+17094 | 0B:9084 |   -   | 11 | LVQR8WXYZ67
+171D8 | 0B:91C8 |   -   |  9 | JJILJJOPJ
+171E3 | 0B:91D3 |   -   |  6 | JADJ2J
+171FB | 0B:91EB |   -   |  9 | ILJJOPADJ
+1720A | 0B:91FA |   -   |  9 | IL2OPJJAD
+17214 | 0B:9204 |   -   |  6 | JJ2JJJ
+1721B | 0B:920B |   -   |  9 | ILJOPJ2JJ
+17227 | 0B:9217 |   -   | 15 | ILJOPJJ2IJQRJBE
+1725B | 0B:924B |   -   |  8 | IL34QRBE
+1726A | 0B:925A |   -   | 14 | ILJQRJ3BE3401J
+1727A | 0B:926A |   -   |  9 | JIL3QR34J
+17285 | 0B:9275 |   -   |  7 | JJILJQR
+1736C | 0B:935C |   -   |  6 | QIOSWX
+173D1 | 0B:93C1 |   -   |  7 | RJPTXYZ
+1742D | 0B:941D |   -   | 13 | 3BD9GKGKOGKQU
+1748F | 0B:947F |   -   | 16 | 0404CEAHLHLPHLRV
+1796B | 0B:995B |   -   | 12 | 26A6CGKNCRUX
+17B68 | 0B:9B58 |   -   | 11 | HIJKLMHIJKN
+17B7F | 0B:9B6F |   -   | 14 | OHIJKLMHIJKNG 
+17B98 | 0B:9B88 |   -   | 13 | PQRSTUPQRST©$
+17BB0 | 0B:9BA0 |   -   | 11 | PQRSTUPQRST
+17C64 | 0B:9C54 |   -   | 14 | 59D HMAEPTVZ:-
+17D2E | 0B:9D1E |   -   | 15 | 7BFIJNCGR X)?, 
+17D93 | 0B:9D83 |   -   | 14 | 8CGJLBFOS Y;!"
+189FB | 0C:89EB |   -   |  6 | 56GHIJ
+18A0D | 0C:89FD |   -   |  6 | 56GHIJ
+18A14 | 0C:8A04 |   -   |  6 | 56GHIJ
+18A28 | 0C:8A18 |   -   |  6 | 56GHIJ
+18A32 | 0C:8A22 |   -   |  6 | 56GHIJ
+18A46 | 0C:8A36 |   -   |  6 | 56GHIJ
+18CE8 | 0C:8CD8 |   -   |  6 | 56GHIJ
+18EF4 | 0C:8EE4 |   -   |  6 | 56GHIJ
+18F03 | 0C:8EF3 |   -   |  6 | 56GHIJ
+19135 | 0C:9125 |   -   |  6 | 56GHIJ
+19144 | 0C:9134 |   -   |  6 | 56GHIJ
+19355 | 0C:9345 |   -   |  6 | 56GHIJ
+1939A | 0C:938A |   -   |  6 | 56GHIJ
+193A8 | 0C:9398 |   -   |  6 | 56GHIJ
+19662 | 0C:9652 |   -   |  5 | 46ACA
+197AD | 0C:979D |   -   |  9 | 9BFH  KM 
+197B8 | 0C:97A8 |   -   |  8 | QSUWY;!"
+19FB7 | 0C:9FA7 |   -   | 12 | 9ABAC D9ABAC
+1A0FE | 0D:80EE |   -   |  5 | OPQRS
+1A12C | 0D:811C |   -   |  5 | OPQRS
+1A140 | 0D:8130 |   -   |  5 | DOPQR
+1A2D0 | 0D:82C0 |   -   | 23 | HKNPRTTON WY;'!XZ Z-#®#
+1A33E | 0D:832E |   -   |  5 | HKNPR
+1A35F | 0D:834F |   -   |  5 | HKNPR
+1A39F | 0D:838F |   -   | 19 | LOQSTKPRVXZ:?XY !X#
+1A835 | 0D:8825 |   -   |  7 | HIJKLGA
+1A841 | 0D:8831 |   -   |  7 | HIJKLGA
+1A849 | 0D:8839 |   -   | 20 | G CDEA CDEA CDEACDE 
+1A85E | 0D:884E |   -   | 38 | AHIJKLG GGGCDEA CDEA CDEA CDEAFMNOPRGA
+1A895 | 0D:8885 |   -   |  5 | MNOPR
+1A8A1 | 0D:8891 |   -   |  7 | MNOPRGA
+1A8BE | 0D:88AE |   -   |  7 | AMNOPRG
+1A8DB | 0D:88CB |   -   |  9 | AFSTUVWGA
+1A8F5 | 0D:88E5 |   -   |  5 | STUVW
+1A901 | 0D:88F1 |   -   |  9 | STUVWGAGG
+1A91E | 0D:890E |   -   |  7 | ASTUVWG
+1AA6E | 0D:8A5E |   -   | 11 | GHIJKLGACDE
+1AA81 | 0D:8A71 |   -   |  7 | HIJKLGA
+1AA8A | 0D:8A7A |   -   |  5 | DECDE
+1AA90 | 0D:8A80 |   -   |  5 | A CDE
+1AACE | 0D:8ABE |   -   |  6 | GMNOPR
+1AAE1 | 0D:8AD1 |   -   |  7 | MNOPRGA
+1AAFE | 0D:8AEE |   -   |  8 | AMNOPRGA
+1AB2E | 0D:8B1E |   -   |  6 | GSTUVW
+1AB41 | 0D:8B31 |   -   |  7 | STUVWGA
+1AB5D | 0D:8B4D |   -   |  9 | GASTUVWGA
+1ACAF | 0D:8C9F |   -   |  5 | HIJKL
+1ACBA | 0D:8CAA |   -   |  8 | CDEG, CD
+1ACD2 | 0D:8CC2 |   -   | 38 | , GCDECDEAHIJKLGACDEGA CDEA CDEA CDEA 
+1ACF9 | 0D:8CE9 |   -   |  5 | DEAFG
+1AD0F | 0D:8CFF |   -   |  5 | MNOPR
+1AD3B | 0D:8D2B |   -   |  9 | AMNOPRLAG
+1AD6F | 0D:8D5F |   -   |  5 | STUVW
+1AD9B | 0D:8D8B |   -   |  8 | ASTUVWLA
+1AEE2 | 0D:8ED2 |   -   | 17 | AHIJKLGACDECDECDE
+1AF1F | 0D:8F0F |   -   |  8 | CDEA CDE
+1AF29 | 0D:8F19 |   -   | 20 | EA CDEA CDEA CDEA CF
+1AF42 | 0D:8F32 |   -   |  9 | AMNOPRGAG
+1AF65 | 0D:8F55 |   -   |  9 | AGMNOPRGA
+1AFA1 | 0D:8F91 |   -   |  9 | 0ASTUVW0A
+1AFC5 | 0D:8FB5 |   -   |  9 | 0GSTUVWGA
+1B142 | 0D:9132 |   -   | 41 | DE CDEA CDE CDEACD CDEACDECDECDEAHIJKLGAG
+1B16D | 0D:915D |   -   | 13 | CDEA CDEA CDE
+1B18E | 0D:917E |   -   |  8 | AMNOPRGA
+1B1C2 | 0D:91B2 |   -   |  8 | AMNOPRGA
+1B1EE | 0D:91DE |   -   |  6 | ASTUVW
+1B221 | 0D:9211 |   -   |  9 | 0ASTUVWGA
+1B36B | 0D:935B |   -   |  8 | CDEAGCDE
+1B389 | 0D:9379 |   -   | 31 | DEGGCDEGGCDEGGCDEGCDEGHIJKLGGG 
+1B3A9 | 0D:9399 |   -   | 11 | GGCDE GCDE 
+1B3B8 | 0D:93A8 |   -   | 14 | CDEGFGGMNOPRGG
+1B41B | 0D:940B |   -   | 10 | GFGGSTUVWG
+1B4BE | 0D:94AE |   -   |  9 | GXYZ()LLG
+1B8AE | 0D:989E |   -   |  8 | F  GHIJK
+1B8B9 | 0D:98A9 |   -   |  8 | U  VWXYZ
+1C0C0 | 0E:C0B0 |   -   |  5 | NQZ()
+1C0C6 | 0E:C0B6 |   -   |  5 | NTWWZ
+1DFF8 | 0E:DFE8 |   -   |  9 | UNCLE BOB
+1EFB5 | 0F:EFA5 |   -   |  6 | BCDE F
+1EFBE | 0F:EFAE |   -   |  6 | GHI  J
+1EFD0 | 0F:EFC0 |   -   |  6 | OP QRS
+1F131 | 0F:F121 |   -   |  8 | RATING: 
+1F253 | 0F:F243 |   -   | 10 | CDEEEFGHIJ
+1FE99 | 0F:FE89 |   -   |  6 | SEARCH

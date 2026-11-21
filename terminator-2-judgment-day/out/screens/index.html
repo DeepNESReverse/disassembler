@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen swap — before / after</title>
+<style>
+  :root { --bg: #121212; --card: #1c1c1c; --ink: #e8e8e8; --dim: #9a9a9a; --line: #2c2c2c; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+  main { max-width: 1400px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 20px; margin: 0 0 4px; } .sub { color: var(--dim); margin: 0 0 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 24px; }
+  .card h2 { font-size: 17px; margin: 0 0 4px; } .card header p { color: var(--dim); margin: 0 0 14px; }
+  .pair { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  figure { margin: 0; } figcaption { color: var(--dim); font-size: 13px; margin-top: 6px; }
+  img.nes { width: 512px; max-width: 100%; height: auto; image-rendering: pixelated; display: block; background: #000; }
+  .flip img { cursor: pointer; }
+  .photo img { width: 220px; max-width: 100%; display: block; border-radius: 4px; }
+  .zoom { margin-bottom: 18px; color: var(--dim); } .zoom button { background: #2a2a2a; color: var(--ink); border: 1px solid #3a3a3a; border-radius: 6px; padding: 4px 10px; margin-left: 4px; cursor: pointer; }
+</style></head>
+<body><main>
+  <h1>Screen swap — Terminator 2, boss mode</h1>
+  <p class="sub">Drawn by the headless NES from the game's ROM and from <code>out/t2-boss-screens.nes</code>. Hold (or tap) the "after" picture to see the game's.</p>
+  <div class="zoom">Size: <button data-w="256">×1</button><button data-w="512">×2</button><button data-w="768">×3</button></div>
+  
+  <section class="card" data-key="title">
+    <header><h2>Title screen</h2><p>The head and the robot half → the bar's boss; the logo kept.</p></header>
+    <div class="pair">
+      <figure><img class="nes" src="title-before.png?v=1795164531199" alt="before"><figcaption>before — the game</figcaption></figure>
+      <figure class="flip"><img class="nes" src="title-after.png?v=1795164531199" data-other="title-before.png" alt="after"><figcaption>after — hold to see before</figcaption></figure>
+      <figure class="photo"><img src="title-photo.png" alt=""><figcaption>the photo</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" data-key="hand">
+    <header><h2>After level 2 — the stop-hand</h2><p>Only the head swapped; the hand, jacket and shirt are the game's. Shown three times (after level 2, before both parts of Cyberdyne).</p></header>
+    <div class="pair">
+      <figure><img class="nes" src="hand-before.png?v=1795164585776" alt="before"><figcaption>before — the game</figcaption></figure>
+      <figure class="flip"><img class="nes" src="hand-after.png?v=1795164585776" data-other="hand-before.png" alt="after"><figcaption>after — hold to see before</figcaption></figure>
+      <figure class="photo"><img src="hand-photo.png" alt=""><figcaption>the photo</figcaption></figure>
+    </div>
+  </section>
+</main>
+<script>
+  for (const img of document.querySelectorAll('.flip img')) {
+    const after = img.src, before = img.dataset.other;
+    const show = (b) => { img.src = b ? before : after; };
+    img.addEventListener('pointerdown', () => show(true));
+    for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) img.addEventListener(ev, () => show(false));
+  }
+  for (const b of document.querySelectorAll('.zoom button')) b.addEventListener('click', () => {
+    for (const img of document.querySelectorAll('img.nes')) img.style.width = b.dataset.w + 'px';
+  });
+</script>
+</body></html>

@@ -934,3 +934,952 @@ bar's boss; levels 3 and 4's enemies all the T-1000; Sarah and John killable. Th
   `$07DD-$07F3`; the boss's `$07F4-$07FE`.
 - cheats.json (41 cheats), fceux/GAME-GENIE.md and the local xrom's hacks.json (its codes) follow;
   the xrom Hacks page has no rows or clips for the four new cheats yet.
+
+## 39. Playing level 1 as the bar's boss (in progress, 2026-11-19)
+
+The user asked for level 1 played as the bar's boss (`$24`) instead of the T-800. Started on 11 % of the
+usage limit, so each finding is written here as it comes; continue from the last line.
+- **The drawer's frame.** `$80AE` (bank 4, `src/experiments/dis-bank.ts 4 80AE:60` — bank 4 is not
+  mapped on most frames, so `runs/dis-live.ts` shows the wrong bytes) takes a slot's 16-bit frame number
+  from `$04A7,X`/`$04A8,X` (X = slot × 2, the T-800 is X = 0) and reads a 4-byte entry at
+  `$8807 + 4 × frame` (bank 4): the sprite list's pointer (`$93`/`$94`), a byte into `$0548,X`, and the
+  1 KB sprite CHR bank for R7 (`$7C` caches it). So each frame brings its own tiles: drawing the boss's
+  frame numbers in slot 0 should draw the boss, with no CHR work (his tiles are in the truck stop's
+  banks anyway, §38).
+- Plan: (1) list the frame numbers slot 0 uses in level 1 and the boss's (`src/experiments/boss-frames.ts`);
+  (2) map each T-800 pose to a boss frame; (3) a hook where slot 0's frame is set (or in the drawer for
+  X = 0) through that map, in free RAM; (4) try on the headless NES, then Genie codes and a clip.
+- **Frames found** (`runs/boss-frames.txt`, run frames 2-9000): the T-800 uses `$001-$01B` (entries
+  carry PRG bank 7 for the list at `$A5CD…$AAD3`, byte 2 `$69-$6D`) and `$0FF` (off screen); the boss
+  `$08D` (133 frames, from 8 475), `$095` (102), `$096` (74), `$097` (107, from 8 814), `$099-$09E`
+  (5 frames each, 8 505-8 530: one move), `$000` (81, not drawn). Byte 3 of an entry is the PRG bank
+  for `$A000` (R7 — PRG, not CHR: hero 7, boss 5), byte 2 goes to `$0548,X`.
+- **The poses** (`src/experiments/frames-sheet.ts` → `runs/boss-frames.png`): T-800 `$001` stands,
+  `$002-$00A` walk, `$00B-$010` punch, `$011-$013` crouch / hit, `$014-$018` jump, `$019`/`$01A` hurt,
+  `$01B` (not drawn at its first frame); the boss `$097` stands, `$099-$09E` walk (5 frames each),
+  `$095` punches, `$096` is hit, `$08D` stands close. He is ~8 px taller. First map to try:
+  001→097, 002-006→099-09D, 008→09E, 009→099, 00A→09B, 007→095, 00B/00C→08D, 00D-010→095,
+  011-013→096, 014-018→097, 019/01A→096, 01B→097.
+- **First try** (`src/experiments/skin-try.ts`, whole 4-byte entries copied, `runs/skin-try.png`): the
+  boss IS drawn in slot 0 (1 607, on the tanker), in the T-800's colours; at 1 530 / 1 545 / 1 725 his
+  tiles come out broken in part, and the run goes off the TAS (energy drains, PAUSED by 2 640) — byte 2
+  (`$0548,X`) is likely read by the game's logic. Next: copy bytes 0, 1, 3 only.
+- **Byte 2 is the slot's sprite CHR bank** (KEEP=0,1,3 drew the boss from the T-800's tiles: garbage), so
+  all 4 bytes are copied. `src/experiments/skin-diff.ts`: the skin changes the game from frame 1 267 —
+  `$0507`/`$0508` 0C/20 → 14/28: the drawer writes the slot's box (width/height) from the sprite list,
+  so the boss is hit as a bigger body; the TAS goes off from there (expected — a played game, not the
+  run). Still open: his tiles break in part at some places (1 530 by the truck, 1 545 on the cab,
+  1 725's legs) — see who reads `$0548,X` (a 1 KB bank may hold only part of the boss's tiles).
+- **Why his tiles break** (`src/experiments/skin-banks.ts`): `$B1-$B6` are R0-R5 (`$D000`); sprites
+  use `$1000-$1FFF`, so R2 (`$B3`, tiles 00-3F) R3 (`$B4`, 40-7F) R4 (`$B5`, 80-BF) R5 (`$B6`, C0-FF).
+  Slot 0's bank (`$0548` → `$B3` at `$803A`) is R2. Truck stop: B3-B6 = 69 79 7A 7B; the bar with
+  its boss: 69 7B 7C 7D. Drawn in slot 0 the boss's `$08D` uses tiles 00-0E only (R2 — drawn right,
+  1 607), but his walk (`$099-$09E`) also uses 92-99 (R4: 7C in the bar, 7A at the truck stop —
+  the broken legs of 1 725), and 1 530's frame 83-89. So frames that reach past the slot's own 1 KB
+  need the bar's R4/R5 (7C/7D). Next: either keep to boss frames whose tiles are all in R2, or set
+  `$B5`/`$B6` to 7C/7D in level 1 (and see what the truck stop's enemies lose — bikers are in 79/7A?).
+- **The boss's tiles span three 1 KB banks** (`src/experiments/skin-tiles.ts`, every T-800 frame drawn as
+  one boss frame, tiles round slot 0 at 1 607; 56 59 5C 75 are a biker's): `$08D` and `$099` (the same
+  stand) 00-0E; `$095` 19-1A 55-62; `$096` 63-72; `$097` 73-79; `$09A` 7B-82; `$09B` 83-89; `$09C`
+  8A-91; `$09D` 92-99; `$09E` 9A-9F — counted from the slot's base, so his art is 7B 7C 7D (the bar's
+  R3-R5). Slot 0's base is R2, so he needs R2-R4 = 7B 7C 7D; the truck stop has 69 79 7A 7B (enemies in
+  79/7A): only the stand fits there. Holding `$B5`/`$B6` from outside breaks every slot (the drawer
+  hands out banks itself) — `HOLD=` in skin-try.ts, tried, no.
+- Ideas left: (a) in the bar (R3-R5 = 7B 7C 7D, as the real boss) give slot 0 the base R3 instead of R2
+  — read how the drawer picks a slot's base past `$80FD`; (b) a CHR patch (IPS, not Genie) packing the
+  frames we use into one 1 KB bank; (c) stand frame only (`$08D`) everywhere — a statue boss, cheap.
+- **A slot's tile base is `$04C7,X`** (`$80EA` → `$8C`, added to every tile at `$81C0`, `$81FE`, …): the
+  T-800's is 0 (R2). Idea for the truck stop (R5 = 7B): base `$C0` sends list tiles 00-3F to R5 (7B)
+  and 40-7F (wrapping) to R2 = `$B3` = the entry's byte 2, so byte 2 set to 7C gives 7B+7C: `$08D`
+  `$095` `$096` `$097` `$099` fit, the walk `$09B-$09E` (83-9F, 7D) does not — walk drawn as stands.
+  The bar (R3-R5 = 7B 7C 7D) would take base `$40` with every frame. Trying: `skin2-try.ts`.
+- **It works at the truck stop** (`SKIN=2 HOLD=4c7:c0 … skin-try.ts`, runs/skin-try.png): the boss drawn
+  clean standing (1 607, 2 000) and punching (1 803). Some frames show a white lying figure: T-800
+  frames outside `$001-$01B` (knocked down — the TAS never is, the bigger box gets him hit). Next: list
+  them (boss-frames.ts with SKIN/HOLD) and map them (to `$096`).
+- The white lying figure IS the boss: the T-800 knocked down is `$019` → `$096`, the boss falling (the
+  diverged run gets knocked down often — 3 473 frames of `$019` to 6 000). All 27 T-800 frames are
+  `$001-$01B`, so the map covers them.
+- **Patch for FCEUX** (`src/experiments/make-boss-skin.ts`): `out/boss-skin.ips` (applies to the USA ROM)
+  and `out/boss-skin.nes`, plus a FCEUX RAM cheat `04C7` = `C0`. Truck stop only: the bar has R3-R5
+  = 7B 7C 7D and R5 is not 7B there, so the base `$C0` is wrong in the bar — there it wants `$40`
+  (and the walk frames can come back). NOT YET played by the user in FCEUX. Not Game Genie: 108 bytes
+  differ (27 entries × 4), too many codes. Colours are the T-800's palette (dark boss).
+- Next: (1) the user tries out/boss-skin.nes + cheat 04C7=C0 in FCEUX; (2) the bar: a small routine or
+  a cheat 04C7=40 while in the bar (`$06F8` = 5?); (3) his palette; (4) a clip for Hacks.
+- **The user tried the patch + cheat in FCEUX: "no boss, some garbage".** Not found why (the cheat's
+  timing? the ~/roms NES 2.0 header with submapper 3 in FCEUX?). So the same thing done as hooks, no
+  patch, no cheat: `src/experiments/skin-hook.ts` (headless, `m.hooks.exec`; `runs/skin-hook.png` is the
+  same picture as the patch's) and **`fceux/boss-skin.lua`** (memory.registerexec at `$80C6`/`$80D7`/
+  `$80EF`, X = 0, bank 4 checked by its bytes; picks truck stop / bar by `$B4-$B6`; the bar gets the
+  walk frames and base `$40`; a status line at the bottom: mode, T-800 frame → boss frame, or the banks
+  when off). Lua is not verified here — only the user can run it in FCEUX.
+- **User in FCEUX (Lua): "something works"** — the punch drawn as the boss, but at rest he lay down
+  (`$019` is the T-800 standing at rest, not knocked down: now → `$08D`) and his colours were wrong.
+- **Colours** (`src/experiments/skin-pal.ts`, `skin-pal2.ts`): the drawer EORs `$8B` = `$0527>>1 | $0528`
+  into each attribute; the boss's own sprites are palettes 0/1 (attr 40/41), the T-800's 2/3. The game's
+  palette copy is RAM `$0100-$011F` (sprites `$0110-`). Bar: sprite palette 0 = 0F 11 00, 1 = 0F 11 36;
+  truck stop: 0 = 0F 11 20, 1 = 0F 00 20, 2 = 0F 00 0C (the T-800's), 3 = 0F 26 20 (T-800 AND the
+  bikers — writing 3 turned them blue, tried). Done: at each `STA $0202,X` of the lay routines (81B9 81F7
+  8259 82A7 831F 835D 83BF 840E 8470 84DA 855D 85AC) while slot 0 is the boss at the truck stop, palette
+  1 → 2, and `$0119-$011B` = 0F 11 36 every frame: blue boss, skin face, white trousers (palette 0 kept);
+  bikers stay red. In skin-hook.ts and boss-skin.lua.
+- **Profiler for the user's FCEUX run** (in `fceux/boss-skin.lua`, 2026-11-19): turns on Genie `immortal`
+  (OXNVKXPK) and `unlock` (5 codes) via emu.addgamegenie; logs the real boss (`$24`) to
+  `runs/boss-log.txt`: `B` lines on each change of a boss slot's frame (frame, slot, x/y, `$0527`/`$0528`,
+  base `$04C7`, bank `$0548`, `$B1-$B6`, the T-800's frame, pad), `O` lines (OAM round him, first time
+  each frame is seen), `P` lines (sprite palettes on change). Next: read the log → his walk / punch
+  sequences and timings, the bar's banks and palettes → fix BAR map and the bar mode.
+- **The user's logged run (runs/boss-log.txt, 112 frame changes, bar 11 188-12 000)**: the boss stands
+  `$08D`; walks `$099-$0A0` (8 frames × 5); punches `$08E` (7) → `$08F` (11) → `$08D`; grabs `$08E` (3)
+  → `$090` (4) → `$091` (5) → `$092` (10) → `$091` → `$090`; turns `$0A1` (8, then `$0527` bit 7
+  flips); hit `$095` (21), knocked `$096` (9); **`$097` is him lying beaten** (the "lying at rest" the
+  user saw: the T-800's rest is `$01B`, not `$019`; `$019` ends a jump). T-800: walk `$002-$00A`, punches
+  `$00B-$010`, crouch `$011-$013` (pad down), jump `$014-$019`. In the bar the banks are 3A 3C 7B | 7B
+  7C 7D with him, base `$40`, palettes 0 = 0F 11 00, 1 = 0F 11 36 (before he comes: truck-like banks
+  … 79 7A 7B). Maps rewritten in boss-skin.lua: BAR uses all of it; TRUCK only `$08D/$095/$096`
+  (his walk and punch reach 7D). skin-try.ts MAP/MAP2 are the old guesses — the Lua is the reference.
+- **All the boss's frames seen** (`src/experiments/boss-all-frames.ts` → `runs/boss-all-frames.png/.txt`, each
+  frame forced into slot 0 in the bar, slot 0 moved away from the real boss; the picture lags the drawer by one
+  frame): `$08D` stands, `$08E` side stance, `$08F` lunge, **`$090-$092` kick** (knee up, leg out), **`$093-$095`
+  punch** (fist up, higher, arm out — the user's "this is the punch"), `$096` knocked flying, `$097` lying,
+  `$098` one tile, `$099-$0A0` walk, `$0A1` turn. The log's labels above ("hit `$095`", "grabs `$090-$092`")
+  were guesses from his timings — wrong. Banks (list tile from the base): 08D-090 7B; 091-095 7B+7C; 096-098 7C;
+  099 7B; **09A 7B+7C+7D**; 09B-0A0 7B+7D; 0A1 7D.
+- **Done (2026-11-19), fceux/boss-skin.lua and skin-hook.ts alike:** the T-800's punch `$00B` 2 → `$00C` 4 →
+  `$00D` 6 → `$00C` 2 → `$00B` 2 (also `$00E-$010`) drawn ~~`$093/$094/$095`~~ (the user: "waves his palm" —
+  see the correction below); **kick on the keyboard's L**
+  (`input.get`; J/K stay the pad's A/B): L holds pad B for the game, a punch starting within 4 frames of L is
+  drawn `$090/$091/$092` to its end (the game's punch: same reach and damage); hurt `$01A` → ~~`$096`~~ `$095`. **The
+  truck stop walks**: frames `$09B-$0A0` take R2 = 7D (`$0548` at `$80D7`) and each tile at the lay routines'
+  `STA $0201,X` (= the `STA $0202,X` sites + 9) in `$40-$7F` loses `$40`; `$09A` (three banks) is drawn as
+  `$09B`. Headless (`skin-hook.ts`, `KICK=1`, `FROM=8500` for the bar — the skinned run never reaches it):
+  walk, punch and kick clean at the truck stop and in the bar, no one-frame glitch at the 7C↔7D switches.
+  Not yet seen in the user's FCEUX: whether `input.get` sees L there (the status line shows `[L]` and `KICK`).
+  Left: crouch and jump still draw the stand `$08D` (no such boss frames; `$08F`/`$091` could stand in).
+- **Correction (the user: "the punch looks like waving a palm — the boss doesn't punch like that; see the
+  profiler")**: runs/boss-log.txt, his own moves with their lengths: **punch `$08D` 3 → `$08E` 7 (turns side-on)
+  → `$08F` 11 (the lunge, the blow) → `$08D`**, fast `$08E` 2 → `$08F` 10; kick `$08E` 3 → `$090` 3 → `$091` 5 →
+  `$092` 10 → `$091` 5 → `$090` 4; **`$095` 14 → `$096` 9 is him being hit and knocked away** (not a punch);
+  `$093/$094` never appear. Now: the T-800's punch is `$08E` until his arm is out (`$00D`/`$010`), then `$08F` to
+  its end (`BLOW` in the Lua); a punch starts at `$00B`/`$00E` reached from outside its own series, so the
+  chained `$00B..` → `$00E..` starts again with `$08E`; `$01A` (hurt) → `$095`. `$08E`/`$08F` are all 7B, so
+  the truck stop draws them too. Headless: runs/skin-hook.png (truck stop, 1 606-1 621), runs/skin-hook-bar.png
+  (`FROM=8500`, 8 523-8 545 with the chain). Kick unchanged (it was his own already).
+- **Two bugs from the user's FCEUX run (2026-11-19): "this is me when a motorbike rides by" (the boss's tiles
+  in pieces) and "when the men in white T-shirts come" (the T-800 drawn in the boss's blue).** Found:
+  - **Raster bank splits.** The game switches sprite CHR mid-screen with MMC3 IRQs (handler `$C1FB` →
+    `$C24D`, events by line in `$03D7`, type in `$03E7`, order `$0417`; `src/experiments/dis-live-at.ts`
+    disassembles them live): `$C461` R2 = 0 near the top and `$C47A` R2 = `$07A7` (= `$B3`, the T-800's
+    bank) from his top line — every frame; **`$C417`: R5 = 5 from a passing motorbike's top line (under
+    `$CF` bit 4)**. The skin drew his 7B tiles from R5 at the truck stop, so below the bike's top line (his
+    legs) they came from the bike's bank 5. Also, while a bike passes, the game blanks R3-R5 to `2 2 2` in 7
+    frames of 8 (`$B0A1`), so the skin (which wanted `$B6` = 7B) was off in those and the T-800 flickered in.
+  - **Who uses which register** (`src/experiments/skin-regs.ts`, the TAS): at the truck stop (79 7A 7B) and
+    in the `2 2 2` frames R5 is used by the motorbike `$0A` alone (through `$C417`); in the bar before the
+    boss and its car park (21 22 23) the men in white T-shirts `$0D` use R3 R4 R5; R2 is the T-800's
+    everywhere; kind `$23` uses R2 only where the skin leaves it alone.
+  - **The blue T-800**: in the 21 22 23 scene the skin was off, but palette 2 kept the boss's colours.
+  - **Fix (Lua and skin-hook.ts alike):** base `$00` always outside the bar; each tile at `STA $0201,X` goes
+    to R2 (`00-3F`) or R5 (`C0-FF`) by its bank. `LAYOUT`: one-bank frames (`$08D-$090`, `$099`; `$096-$098`
+    7C; `$0A1` 7D) from R2 alone; two-bank frames put their lowest rows' bank in R2 (`$0548` → `$B3` →
+    `$07A7`) and the upper rows' in R5 (the script writes `$B6`): walk `$09B-$0A0` R2 = 7D / R5 = 7B,
+    kick `$091`/`$092` R2 = 7B / R5 = 7C, hit `$095` R2 = 7C / R5 = 7B (`boss-all-frames.ts` now prints each
+    bank's rows). R5 is taken only at the truck stop and in the `2 2 2` frames; in 21 22 23 R2 only, so
+    `R2_ONLY`: walk → `$099` (he slides there), kick → `$090` (a knee), hit → `$08D`. Palette 2 gets his
+    colours while he is drawn outside the bar and the game's own back otherwise. Headless: the bike pass
+    (`FROM=4700`, 4 920-4 930) whole in every frame; 21 22 23 (`FROM=2800`) the boss, no blue T-800; the truck
+    stop's walk / punch / kick and the bar unchanged. Not seen in the user's FCEUX yet.
+  - Left: the walk and the full kick in 21 22 23 would need a second raster split of R2 inside him (an extra
+    IRQ event at his waist line in the game's list) — not tried.
+- **Second round from the user's FCEUX (2026-11-19): still broken by the motorcyclists (now his upper body),
+  he slides in the bar before the boss, a kick there only lifts a knee, run down by the bike the T-800 falls;
+  asked also: the blows as strong as the boss's, a jump with the knee up and higher.** Done, Lua and
+  skin-hook.ts alike (the TS one checks every sprite line of his against the bank R2 had on it — `chrLines`,
+  "broken frames" — 0 at the truck stop 1 529-2 540, the bar before the boss 2 800-3 300, the bike pass
+  4 700-4 950, the car park 6 300-6 720 and 7 045-8 000):
+  - **The raster list** (`src/experiments/skin-irq-timing.ts`, `skin-irq-alloc.ts`, `skin-w413.ts`): line
+    `$03D7`, type `$03E7`, flags `$03F7` (≥ $80 kept; the allocator `$C639` takes a 0 from index $0F down and
+    puts $7F), next line `$0407` (the type-$0B handler copies it in after firing), order `$0417`; sorted by
+    line at `$C5DD` (scanline ~221), the chain started from the NMI at `$C20F`, each handler setting the
+    counter to the next. Types by `$C26F`/`$C28B`: $0A `$C45B` R2 = 0 and `$B3` → `$07A7` (line 17, index
+    `$071F`); $0B `$C474` R2 = `$07A7` (index `$071E`, line = his y − `$BE` − 48, clamped $1C-$A0, written by
+    bank-4 code at `$8740`); $0D `$C417` R5 = 5 under `$CF` bit 4 (the motorbike, a fixed line 163).
+  - **No more R5.** All of him through R2: one-bank frames from it; two-bank frames (walk `$09B-$0A0`, the kick
+    `$092`) take the upper rows' bank from his top line and the lower rows' from **an event of ours** (type
+    $0B, allocated like the game's, freed when not needed) whose bank is swapped in at `$C47F`; its line = the
+    first lower row's OAM y − 5, read from OAM once slot 0 is laid (`$8037`). The handler runs 4 or 5 lines
+    after its line (about 2:1), so the upper rows are moved up a line and the switch lands in the empty line.
+    The motorbike's event one line before ours made ours a line late: while it sleeps it is moved below ours
+    and home again. The game's own top event is pulled up to his top row − 7 (the boss is 8 taller than the
+    T-800 and outran it jumping). `$09A`, `$09E`, `$091`, `$095` have a row in two banks: `$09B`, `$09D`,
+    `$090`, `$096` instead. Lines are written at the sort, after this frame's events fired.
+  - **Run down by the motorbike** (`src/experiments/skin-runover.ts`, IDLE=2478 in skin-hook.ts): the T-800's
+    `$0E0` 6 (thrown), `$0E1` 12 (flying), `$0E2` 21 (lying) → the boss's `$096`, `$096`, `$097`.
+  - **Blows like the boss's**: the boss hits the T-800 for 5 (`LDA #$05 / JSR $EADF` at `$E1EE`, for his
+    `$08F` and `$092`; `src/experiments/eadf-callers.ts` lists every blow's size). Health goes at `DEC
+    $04E7,X` (`src/experiments/blow-sites.ts`): thug `$0B` `$9B37` (dies at 0), vest `$0D` `$B0FF` and the
+    boss `$24` `$E1C1` (die below 0); with fists (`$E9` = 0) 4 more go first, kept at 1 / 0: a thug falls to
+    one blow, a vest and the boss to two (seen: 1 630, 1 822, 1 897 thugs; 2 919 → 2 934 a vest).
+  - **Jump**: `$014-$018` → `$090` (the knee up, the user's pick); `$99EC`'s first speed #$FC → #$FB at
+    `$99EE`: 48 px up for 26-32 (`src/experiments/jump-height.ts`, SPEED=251).
+  - Not seen in the user's FCEUX yet: the raster timing there may differ from this NES's by a line
+    (`SPLIT_ADJUST`), and `input.get`'s L.
+- **Third round (2026-11-19/20): "almost perfect", but walking before the bar the body is torn across** — the
+  one-line gap of the split. The Lua now has no gap (`GAP_LINE = false`): by the handler's cycles (~131 from the
+  IRQ at dot 260) a dot-exact PPU such as FCEUX's takes the switch after the line's sprite fetches, always 6
+  lines on; this NES lands it 5 or 6 (headless with `GAP=0`: a line wrong in 126 of 158 split frames — this
+  NES's timing, not FCEUX's; with `GAP=1`: 0). Keys while playing: N / M move the split line, G the gap back
+  (the status line shows `split -5`). Not yet confirmed in FCEUX.
+- **Jumps higher, by headroom**: the highest of #$FA (77 px) / #$FB (48) / #$FC (26) whose top keeps his head at
+  line 34 or below (above it R2 is the energy bar's bank 0 — §39's `$071F` event at line 17): 77 from the
+  ground, 48 from a truck's roof (`JUMP_SPEEDS`; a #$FA jump off a roof put his head into lines 27-31, broken).
+- **Other levels** (the user asked whether he can be played elsewhere but level 2): `src/experiments/level-spans.ts`
+  — `$D1` spans of the TAS and the T-800's frames per area: the gun levels use `$0DC-$0DF` (standing /
+  crouching with the big gun and the rifle), `$0E3-$0EC` / `$0ED-$0F6` (walking), `$0F8-$0FE` / `$100-$105`
+  (jumping) — `hero-frames-sheet.ts` draws them; level 2's bike is `$01C-$020` (left alone). Mapped to the
+  boss's stand / walk / knee (MAP, Lua and TS). The raster events are there too (hospital 15 800, Cyberdyne
+  21 000, the steel mill 36 000 have `$071E`'s; Cyberdyne at 18 000 none, R2 whole-screen). Headless with the
+  skin (`GAP=1`): hospital 15 750-16 160 252 split frames, 0 broken; Cyberdyne 19 000-19 500 337, 0; the steel
+  mill 34 248-35 200 one frame at 34 885 (120 lines — a scene change, not looked into). Left: colours — his
+  legs take each level's palette 0 (the hospital's guards: khaki and pink), and palette 2 (his) is shared
+  with kinds `$1E`/`$1F` in Cyberdyne (`src/experiments/skin-pals.ts` now keys by `$D1`); with a gun he
+  shoots standing as the boss (no gun drawn), and L fires instead of kicking.
+- **Level 2's no-clip in the script** (the user asked): fceux/boss-skin.lua turns on §30's five `noclip` codes
+  (AOEUEUAU AANUSYEA GGEPYNOX PPEOAYPA NPEOPYAZ) with the others; 8-letter codes, so each acts only where its
+  bank is in. Tried in §30 on this NES (no pad from 9 460: no blow, no death, through to the hospital); not in
+  the user's FCEUX with the script yet.
+- **Level 4's bombs in the script** (the user asked to carry as many as wanted): §30's `carry-all` (ZENLKTZE,
+  `CMP #$02` at `$BEF3` → #$0A: all at once, not two at a time) added to the script's codes. Tried in §30 (at
+  the deposit 30 337: 8 held by 30 344); not with the script in FCEUX yet.
+- **Shots from level 3 on** (the user: "you should shoot there, and the bullets are a broken square"): the
+  T-800's bullet (kind `$01`, frame `$0F7`) and the guards' (kind `$21`, frame `$15F`) are tile 1 of R2 — a slug
+  in the T-800's own banks (`src/experiments/shot-tiles.ts`, KIND=; `tile-look.ts`), drawn on his lines, where
+  R2 now holds the boss's bank; no register is free on levels 3-5 (`skin-regs.ts` BY_LEVEL=1: the guards `$07`
+  use R3-R5). So each bullet takes a fist of the boss's bank on its line (`tile-like.ts` → 7B:`20`, 7C:`1A`,
+  7D:`0B`), set at `$809E` once every slot is laid; and for 8 frames after a shot (`$E8` = $0E, 2 frames —
+  `shot-life.ts`) he stands as his blow `$08F`, so he throws them. Headless in the hospital (15 750-15 860):
+  the lunge, then a fist flying, 0 broken lines. Lua and TS alike; not in FCEUX yet.
+- **The lean back flickered; jumps farther** (the user liked the lean back in the jump, but between trucks it
+  shows a frame): the T-800's stagger on landing is `$01A` 1 frame → `$007` 1 → `$01B` (rest); its boss frame
+  (`$095` → `$096`) is held 8 frames (`RECOIL`) while the T-800's frame stays `$01A`/`$007`/`$01B`/`$001`/`$019`;
+  any other ends it (headless 1 607-1 614 `$096`, 0 broken lines). Farther: the script turns on `jump-far`
+  (§28: LESPKGZA LEVPEGZA, 3 px a frame across for 2, and IAVOVAZA, the camera) — with the higher jumps' longer
+  air time it goes much farther still. Not in FCEUX yet.
+- **The boss in the T-800's greys while a level loads** (the user's screenshot, every level): the script wrote his
+  colours into the palette copy `$0119-$011B` after each frame he was drawn, so a level's first frames (drawn
+  before) showed the T-800's 0F 00 0C, and the fades between levels (`$C89A` darkens the copy, `$C8C6` brings it
+  back from `$0120-`; `src/experiments/pal-flow.ts`) rewrote it. Now the RAM is left to the game and his
+  colours go in at the NMI's upload (`$C164-$C1A9`: `LDA $01xx / STA $2007`; at `$C185 $C18B $C191`, palette 2)
+  while the last slot 0 laid was the boss outside the bar; where the game's colour is black ($0F, faded) his is
+  too. Headless: level 1 from 1 529 and the hospital's fade-in 15 600-15 625 in his colours; the hospital's
+  first frames 15 563 / 15 605-15 606 have lines in bank 2 (R3-R5 2 2 2, slot 0 not laid every frame, the
+  screen still black). Lua and TS alike; not in FCEUX yet.
+- **Restarting the script took effect only after a soft reset** (the user): the script leaves its raster event
+  (type $0B, flags $80) in the game's list, and the motorbike's event moved; a new run did not know them and
+  allocated another, the old one firing beside it until a reset cleared the list (older versions also left
+  `$B6` = 7C/7D and palette 2 = 0F 11 36). Now `clean_up()` runs at the script's start and in `registerexit`:
+  frees every type-$0B event that is not `$071E`'s / `$071F`'s, puts the bike's event home (this run's record,
+  or 163 on level 1, `$D1` 6/8), and undoes the old versions' `$B6` and palette. Not tried in FCEUX (it is the
+  only place the script restarts).
+- **Rounds never run out in the script** (the user asked): §17 / §27's `ammo` (AENOVSUY GGOPOTVK PPOPXVUV
+  VPOPUTES) with the others. The script's codes are now a list `CODES`, each taken off (`emu.delgamegenie`) before
+  it is put on and when the script stops — as xrom's Hacks script does — so they no longer stay on after it or
+  pile up over restarts. Not in FCEUX yet.
+- **Level 4: more than three bombs carried** (the user: three taken, the fourth refused, with `carry-all` on):
+  `carry-all` (§30) is the deposit's take in the second part; picking a bomb up is `$F56F` (fixed bank, live by
+  `src/experiments/who-writes-live.ts 073E`): `LDA $073E / CMP #$03 / BCS / INC $073E` — three at most.
+  `CMP #$0A` (ZANYLILE: `$F573` 03 → 0A) lets all ten be carried: `src/experiments/bombs-carry.ts` with
+  HELD=3 at 20 270 — with the code the pickup at 20 285 makes 4, without it stays 3. In the script's codes.
+  (Ten held shows the count as the tile after '9'.) Not in FCEUX yet.
+- **The new cheat on the Hacks page** (the user: a new cheat, publish it with a preview): cheats.json
+  `carry-more` (ZANYLILE, after `carry-all`), src/hacks.ts a row in "Level 4 — Cyberdyne" with a compare clip —
+  the TAS from 25 770 with `$073E` = 3 in both runs (Clip `ram`, new: cells set at `from` in every run; said in
+  the caption), the bomb he takes at 25 806: above (the game) it stays on the floor, below (with it) he takes it.
+  `node … src/hacks.ts ~/xrom/public/hacks/terminator-2-judgment-day carry-more` → carry-more.mp4/.png and
+  hacks.json's row (34 lines added, nothing else changed); seen on the local xrom (:4100 /hacks). Queued with
+  /deploy-queue (3 files), not pushed. The Lua script builder on the page takes it from hacks.json.
+- **Level 5, the lava** (found by a side session, checked here again): the T-800's routine (bank 2, `$9900`) ORs
+  the flags of the three tiles under his feet (`$017E`-`$0180`, from the area's flag table `LDA ($AF),Y` at
+  `$DB4E`/`$DB7E`/`$DB90`) into `$EE`. Bit 7 is a floor; bit 6, the steel mill's molten metal, is `LDA #$80 /
+  JMP $D042` at `$990C`, an instant death with the health untouched (the immortal code does not stop it). The
+  pit's death (screen y `$0487` ≥ `$DE`, `BCS` at `$98FB`) shares `$990C` on every level, so the death itself
+  stays. Instead the mill's flag table (`$A300`, bank 11) makes its molten tiles `$F6`-`$F9` `$80` instead of
+  `$40`: a floor (EENZTLAG EENZYLAG EENXALAG EENXPLAG; cheats.json `lava`). From 35 248 with right held:
+  without, dead on 35 531 (lives 4 → 3, the same with OXNVKXPK); with, he lands on the lava on 35 532 and jumps
+  out with A (rechecked: PADS=128*286,129*20,128*30, no death). A bot (right, A at a pit's bottom) over 1 500
+  frames: two lava deaths without, none with. The TAS's own pads 34 248-42 823 with the codes: the same RAM at
+  the end. `$A3F8`'s `$40` is in bank 8 too, but bank 8 is never at `$A000`. Walking sideways off a bottom
+  pit's lava is still the pit's fall (rechecked: right held only, the fall's death on 35 544) — jump out.
+  Dropped: AAEOOPAG (`$9909` `AND #$40` → `#$00`) sinks him through the lava into the pit's death a frame later
+  (`src/experiments/lava-try.ts`, `lava-states.ts`, `lava-cells.ts`, `lava-tiles.ts`, `lava-map.ts`; states in
+  `runs/lava-states/`). In fceux/boss-skin.lua's codes; not on the Hacks page yet.
+
+## 40. Screen swap: a photo into a still screen (the title's head, for the boss mode)
+
+The user asked for a tool that swaps a game's static screens for a picture of their own — first the title's
+head (Schwarzenegger, half robot) for the bar's boss in the boss mode — usable on other games later.
+
+- **The title** is passed by the TAS while still black (frames 1 013-1 037; the fade never runs): drawn here from
+  the PPU with the fade's target palette in RAM `$0120-$013F` (`src/screen/t2-title.ts` → runs/title-original.png;
+  `src/experiments/screen-gray.ts` drew it in greys first). BG palettes: 0 `0F 06 16 26` (the human half, reds),
+  1 `0F 0F 36 20`, 2 `0F 01 11 21` (the robot, blues), 3 `0F 00 10 20` (the logo); sprites the same, 8x16
+  (`$2000` = $A8). CHR: background 1 KB banks `16 17 18 19`, sprites `7E 7F` — over the whole TAS on this screen
+  only (`src/experiments/chr-bank-use.ts`). The nametable is the game's own format (`$C98D` reads 480 bytes from
+  `$BAF7-$BCD6`, `$CAEA` 56 from `$B886-`, `$CBFA` 190 from a table; `src/experiments/ppu-feed.ts`), so it is kept.
+- **The canvas**: 245 of the 248 tiles are used by one cell only (tile 0, blank, by 700): the human half is 113
+  cells of palette 0 with tiles of their own, and 29 sprites of palette 1 (`0F 36 20`: skin and white
+  highlights) over them, those over the robot's cells left out (`src/screen/canvas.ts`). Repainting those tiles
+  changes nothing else; the face keeps the original's outline.
+- **The tool**: `src/screen/screen.ts` (capture a screen from the headless NES, render it back), `canvas.ts`,
+  `export-canvas.ts` (canvas.json + screen.png), `tools/screen-swap.py` (the photo cropped / mirrored / contrast,
+  fitted to the canvas's box, every pixel the nearest colour it may have — its cell's 4, a sprite's 3 over it —
+  with Floyd-Steinberg; result.json + preview / compare PNGs; run with plain `python3`, PIL), `apply.ts` (the
+  tiles into CHR ROM by each 1 KB slot's place, out/<name>.nes + .ips, and the title drawn again by the headless
+  NES from the patched ROM → after.png).
+- **Self-test** (the original face as the photo): the portrait comes back nearly the same; the cartridge's
+  after.png equals the converter's preview pixel for pixel; 527 ROM bytes, an 846-byte IPS. Waiting for the
+  user's photo of the boss's actor (as a file) to make the real one.
+- **The whole head** (the user: "take the robot away too — only the man I sent"): the canvas is both halves —
+  background palettes 0 and 2, sprite palettes 1 and 2: 195 cells, 61 sprites (the logo, palette 3, stays).
+  The title's colours are one table entry, `$D1E9` (13 bytes: the shared colour, 3 a palette; `$D109` loads it
+  for the background `$0120` and the sprites `$0130`), loaded by the title alone in the whole run
+  (`src/experiments/palette-loads.ts`, runs/palette-loads.txt): so palettes 0-3 are the background's and the
+  sprites' at once; `export-canvas.ts --pal "0:…;1:…;2:…"` gives them new colours (warm skin tones: 0 and 2
+  `07 17 27`, 1 `0F 37 30`), `apply.ts` writes them into the entry.
+- **Found on the way and fixed:** (1) CHR is 128 KB, so bank `$FF` is `$7F`: slots 5-7 are one bank and tile
+  numbers alias — uniqueness and writing now go by the tile's place in CHR ROM (`chrAt`, `spriteTiles`,
+  `bgTile`); (2) the TAS presses Start at once and leaves the title before its sprites are all laid — the title
+  is now taken as a player sees it, the pads off from 1 012 (it stands 1 013-1 490, every sprite in place, the
+  palette faded in; `src/experiments/title-anim.ts`); (3) the converter's base was the screen with the canvas's
+  own old sprites — now without them (screen.png; original.png for the "before"). With those, the cartridge's
+  title equals the converter's preview pixel for pixel on the whole head too (a stand-in picture). Still
+  waiting for the photo as a file: the one in the chat was sent mid-turn and is not on disk.
+- **The two screens done** (the user's photos `art/title.png` and `art/swear.png`; out/t2-boss-screens.nes / .ips
+  — both on one ROM, the IPS against the game's own; out/t2-boss-screens.png: before / after from the cartridge):
+  - *The title*: the head's 24 x 20 rectangle in ROM is raw (`$C950`'s format: `$BAF5` = 18 14, then the tiles;
+    PRG bank 5) — laid out anew (`src/screen/layout.ts` relayout): the picture's cells cleared, a 14 x 14 block at
+    column 3, row 11 given the 205 tile numbers nothing else on the screen uses (196), the head's 61 sprites blanked
+    (`--no-sprites`; their tiles are the title's alone), the palettes 0 and 2 → `0F 00 17 37` (greys, brown, pale)
+    in the `$D1E9` entry. The old outline (half head, half robot, a shared filled tile) could not hold a face.
+  - *The hand* ("сразу после второго уровня": the T-800's stop-hand between "Target acquired" and the hospital,
+    12 633 — the run passes it in 50 frames; shown again before Cyberdyne's two parts, 17 464 and 18 552, the same
+    picture): its 25 x 20 rectangle at `$AE82` (bank 5, after 19 14). By the user's word only the head is
+    swapped (`--area 128,8,200,112`), the hand, jacket and shirt kept. Its banks `50-53` are the hospital's and
+    Cyberdyne's too: `src/experiments/chr-tile-use.ts` (what is on screen, by each line's scroll) over the whole run
+    — the picture's own tiles show nowhere but its three showings; 10 tile numbers of those banks nothing shows,
+    given to the sunglasses' blank cells and shared cells nearest the face (`fillHoles`); the face's 28 highlight
+    sprites (the picture's own) blanked; the cursor sprite 0 (the intro's too) kept.
+  - The converter grew: `--parts` (pieces of the photo to places), `--match luma` and `--fit-ramp PCT
+    --fit-palettes 3` (a one-hue ramp — the red face — stretched over the brightness of the photo's pixels on those
+    cells only; that is what made the face read), `--equalize`, `--autolevels`; the canvas respects sprites that
+    stay (`fixed.png`) and shared tiles (`--shared`, one pattern); the preview is drawn from the tiles written.
+    Both screens: the cartridge equals the preview pixel for pixel. Not seen in FCEUX yet.
+- **The hand's head cleaned** (the user: "what are these stripes and dots"): the head's area held some grey (palette 0)
+  cells — the collar and the T-800's ear edge — where the photo's dark background became sparse grey dither (the
+  stripe on the right, the dots below), and the dark background round the hair dithered dark red over whole cells.
+  Now: `--black 35` (the photo's pixels darker than that are plain black, no error passed on), the head's grey cells
+  painted black (`--blank-palettes 0`), the free tiles for the red zones only (`--fill-palettes 3`), the area to
+  y 112 (the chin row). Then zoomed out (the user's idea): the photo crop ×1.15 (`394,98,702,805`) so the whole head — hair and beard — fits the old outline instead of being cut by it (×1.3 and more bring his own raised fingers in). Cartridge = preview, 0 pixels; out/t2-boss-hand.png.
+- **The new title photo** (the user's red cut-out, `art/title.png`, with a white caption left at the bottom):
+  `tools/photo-prep.py --text 0,850,830,935 --text-min 80 --text-grey 75 --grow 5 --fill below --cutout` →
+  `art/title-clean.png` — the caption's band replaced by the beard just below it (faded in at the band's edges,
+  black kept black), the white round the cut-out made black. Laid out by the photo's silhouette, not a block:
+  `screen-swap.py --plan` writes the cells the photo covers at `--parts "0,0,1285,1238>16,64,152,146"` (290 cells,
+  205 tiles), `export-canvas.ts --cells` takes them (`relayoutCells`); palettes 0 and 2 → `0F 06 16 36` (the
+  photo's reds), `--match luma --fit-ramp 4 --black 30`. Rebuilt `out/t2-boss-screens.nes/.ips` (title + hand);
+  both = preview, 0 pixels.
+- **Before / after page**: `src/screen/page.ts [patched .nes]` → `out/screens/index.html` (each screen from the
+  game's ROM and the patched one, ×1/×2/×3, hold the "after" to see "before", the photo beside); served by the
+  workshop's launch entry `t2-screens` (http://localhost:4340).
+- **The editor** (the user: "make the page an editor, I'll do it and you carry it over"): `src/screen/editor.ts`
+  (server, launch entry `t2-screens`, http://localhost:4340) + `editor.html`. Per screen: the photo moved (drag,
+  arrows), scaled (wheel round the cursor), turned (slider, Alt + wheel), cropped, its edges faded to black,
+  brightness/contrast, the black threshold, the repainted area (8-pixel cells); the view ×2-×5; views: overlay /
+  the game / as the cartridge draws it. Save → `art/edits/<screen>.json` + `<screen>-layer.png` (the page's own
+  drawing, 1024 x 960 — WYSIWYG, the converter only shrinks it); "build" → `src/screen/build-edits.ts` (~1 min):
+  - the title's colours: its attribute script is in bank 13 (`$B83E`: `82 02` palette 2, then runs `81 col row
+    88 n 00`, one 16 x 16 row pair each); the robot's runs inside the area are cut (moved to the black corner), so
+    the head goes over both halves red while the robot's body stays blue (`cutAttrRuns`);
+  - `areaLayout`: the area's cells cleared, their own tiles freed (+ the hand's 10 free ones / what the title's
+    screen does not draw), given to the cells the layer covers, most first (the title has ~170 for its head; the
+    least covered cells beyond that stay black); only sprites wholly inside the area are blanked (the shoulder's
+    highlights stay); sprites blanked before the cells are written (a freed tile may be both);
+  - the hand: the stray specks left of the head gone (`--erase` boxes in its edit; shared cells without a tile of
+    their own blank instead of keeping the T-800's bits). Converter options added: `--erase`; export: `--clear`.
+- **Several areas per screen** (the user: the hand screen's head *and* hand from swear.png): an edit is now
+  `{ pieces: [...], black, erase }`, each piece its own photo (any of `art/`), crop, place, scale, turn, fade and
+  area; the page draws each piece only inside its own area into the one layer (a later piece over an earlier);
+  the build takes all the areas (colour runs, cells, sprites wholly inside any). An edit saved before pieces reads
+  as one piece. Editor: areas listed (+ new / delete), a click on an area selects it, "the whole photo" (crop off,
+  the shown part kept in place), the selected piece's photo faintly outside its area (its own slider). The hand
+  screen seeded with two pieces, "голова" and "рука" (palm at 24,40-72,112; the old one-piece edit kept in
+  `art/edits/hand.before-pieces.json`): built from the page, 119 of 130 covered cells given tiles.
+- **"⚡ На NES" — the result without saving or building**: `build-edits.ts` split — `layoutScreen` (colours cut,
+  screen captured, areas laid out, converter → preview.png) apart from writing the ROM; the converter's
+  preview.png = the built ROM's own drawing (checked: 0 pixels apart, both screens). The editor's server
+  (`POST /api/preview/<screen>` with the page's unsaved layer) keeps each captured screen per ROM hash, so only
+  the first look at a screen runs the emulator (~28 s); then ~1 s. In that view the photo can be moved too: a new
+  look a moment after the last change. Unsaved edits are kept as a draft in the browser (restored on reload).
+- **Colours chosen in the editor**: each still screen's palettes come from one 13-byte entry in the fixed bank
+  (black, then 3 colours for each of palettes 0-3, loaded for background and sprites alike): the title `$D1E9`,
+  the hand `$D314` (`0F | 00 10 20 | 21 21 21 | 36 36 36 | 06 16 26` — loaded at 12 631, 17 460, 18 549: its three
+  showings only; the head and hand are palette 3). An edit's `palettes: { "3": [c1, c2, c3] }` goes into the ROM
+  (`patchPalette`) and into the captured screen (no new emulator run: the quick look stays ~1 s). Editor: the four
+  palettes as swatches, a click opens the 64 NES colours; "Цвета как в игре". Checked: hand with palette 3 →
+  `07 17 37`, the cartridge = the preview, 0 pixels apart.
+- **Colours out of the editor again** (the user: the game's own are fine) — the build still reads an edit's
+  `palettes` if one has them; none do.
+- **The title with head and shoulders** (`art/title.png` replaced by the user: a cut-out on white →
+  `art/title-shoulders.png`, `photo-prep.py --cutout`): one piece over the whole picture (area 16,56-208,216,
+  crop top 380, scale 0.14, x 7, y 96) — the robot's colours cut to red (a run whose second row lies below the
+  picture's rectangle now counts as inside), the robot's body sprites blanked too (title `sp: [1, 2]`) — but only
+  sprites over the photo or over the old picture's cells (the logo has sprites of that palette over empty black:
+  kept). 205 of 205 covered cells given tiles. Tiles coming out alike are shared (all black → tile 0, same pattern
+  → one tile) and the freed ones handed on, pass by pass — little to gain on a dithered photo, but free when it is.
+  Built from the page: cartridge = preview, 0 pixels, both screens.
+- **The title from ChatGPT's pixel art** (`art/title.png`, 1234 x 1275: a portrait drawn in the title's reds at
+  8 real pixels per NES pixel, smoothed — 52k shades; two bright bars at eye height left and right, junk): cropped
+  152 left / 216 right (the bars), scale 0.108 (a little under 1/8, so the head is ~202 cells — the title has ~205
+  tiles for its picture), at 40,72. New edit option `pixelArt` (editor: "картинка уже в цветах NES"): the
+  converter takes each pixel to the nearest colour, no dithering, no ramp fitting (`--match rgb --dither none`).
+  The sprite rule back to "wholly inside an area" (the logo "damage" that made it narrower was a scaled-down
+  screenshot's artefact; the robot's body sprites showed through again under it).
+- **The screens in the boss script, not a ROM** (the user: it must be the same Lua script that plays the boss):
+  `src/screen/lua-screens.ts` writes the bytes out/t2-boss-screens.nes changes (102 runs, 6 890 bytes: 22 in PRG
+  — the rectangles, the title's colour runs — 80 in CHR) between `-- SCREENS BEGIN / END` in
+  `fceux/boss-skin.lua` as `{offset in the .nes, ours, the game's}`; the script checks every byte is the game's or
+  ours (another ROM → "not this ROM", nothing written), puts ours with `rom.writebyte` (FCEUX 2.6.6 has it: PRG
+  and CHR, file offsets, not the header) at its start and the game's back in its exit hook; the status line shows
+  `screens: on`. build-edits.ts runs it after each build (the editor's button). Checked: the runs turn the game's
+  ROM into the built one byte for byte. Not yet run in FCEUX.
+- **Twice the tiles for the title (a bank switch halfway down)**: the title's background is R0 = $16, R1 = $18
+  (2 KB each, tiles 00-7F / 80-FF), the same all frame; its raster list runs (events at lines 10 and 223). The
+  game has the handler: raster type 8 ($C49A: $2000 = $78, R0 = A = $16 at $C4A3, R1 = A + 2 at $C4AA), unused on
+  the title. `src/screen/title-split.ts`: an event of ours, type 8 at line 128, put in at the list's sort ($C5DD)
+  while the title shows ($B1 = $16, $B2 = $18 — banks 16-19 are on screen only at the title, frames 1014-1036);
+  at $C4A1 its A becomes the borrowed bank; the handler's X tells ours ($C49A), and should ours fire once the
+  title has gone it puts the game's $B1/$B2. It lands 4 lines below its line, every time (title-split-land.ts).
+  Borrowed: banks $5C-$5F — never on screen in the whole TAS (`src/experiments/bank-first-use.ts` →
+  runs/bank-first-use.txt; $5A-$5F all unseen). Screens learned a second bank set (`Screen.low`: tile numbers
+  256-511 for rows from `fromRow`, `bgTile` / `render` / `lowBanks`); the title's StillScreen has `split:
+  { line 128, bank $5C, fromRow 17 }`, stillScreen hooks it and numbers rows 17 on +256. `areaLayout` has two
+  pools: rows above 16 top numbers, rows 17+ low ones, row 16 (where the switch lands) top numbers whose low twin
+  is free — its tiles, and every cell from there down the photo does not paint, are copied into the low banks
+  (`twins`), so either bank draws them the same. Slack checked on the PPU's own frame (title-split-slack.ts):
+  landing anywhere on lines 128-136 gives the preview exactly. ChatGPT's head now at 1:1 (scale 1/8, 263 cells,
+  446 tile numbers free). The boss script: the screens block moved up beside the raster code, TITLE_SPLIT and
+  TITLE_LOW (the borrowed banks' 2 424 bytes) written by lua-screens.ts, lent each frame the title shows and given
+  back when it goes (and on stop), our event put in from the boss's $C5DD hook (one callback per address), the
+  $C49A / $C4A1 / $C4AA hooks; the status line shows "(title split)". Built: cartridge = preview, 0 pixels; the
+  script's data turns the game's ROM into the built one. Not yet run in FCEUX.
+- **The title the user picked**: ChatGPT's second picture (head, shoulders, jacket, the bar's lamps; ~240 x 225
+  NES pixels at ~5.4 real each) went in whole at 0.13 — but the user liked better the frame the editor first showed
+  by mistake (the browser's cached copy of the FIRST picture, same file name, at that scale: a bigger head, the
+  lamps at its sides). That file was overwritten; the frame was recovered from the saved preview (already NES
+  colours, 1:1) as `art/title-head.png` and put in at scale 1 (333 cells, all with tiles; 17 pixels off the liked
+  frame). Editor: photos now load fresh (no cached copy of a replaced file), and pixel art blown up is drawn
+  without smoothing. Built: cartridge = preview, the script's data = the built ROM.
+- **"JUDGMENT DAY" → "BAR BOSS DAY"** (`src/screen/title-text.ts`): the subtitle is the logo's row 9, cells 19-28,
+  tiles $71-$7A — each on its own cell, in the title's banks (R0 $16 / R1 $18 at $0000), palette 3 — so only those
+  ten tiles are redrawn (the logo's script, bank 13 at $B8D1, untouched). The font: 5 wide (A 6), 6 tall, 1-pixel
+  strokes shaded 1-2-3; "DAY" kept as the game's, its A reused (its 6th column shares Y's), B R O S drawn after its
+  D (left stroke 1 2 3 2 1 1, top bar 1 1 2 3, bottom 1 1 2 2). "BAR BOSS" sits where "JUDGMENT" was, 5 px between
+  words. The title recipe's `extra` runs it on the ROM before the capture, so preview, build and script carry it.
+- **The title's smoke (animation)** — the film's shot: he blows a white cloud into the T-800's face. Frames:
+  `tools/smoke-frames.py` (from art/title-head.png: a density blob out of the mouth at 108,157, growing up and
+  right with a ragged edge, held, thinning away — 15 frames, timeline 2.5 s still / 8 x 5 frames out / 70 held /
+  6 x 8 away; blocks thick with it in palette 1 = the cloud's whites `0F 26 36 30`, the face showing through in
+  light tones, Bayer-dithered; red blocks at its edge lightened; the logo left alone) → art/smoke/. The edit's
+  `animation` points at frames.json; the build takes coverage over all frames (398 cells, all with tiles),
+  converts each frame on the one layout with its blocks' palettes (`src/screen/animate.ts` → runs/edit-title/
+  anim.json: 341 tiles that change, 12 attribute tables) and puts the cloud's colours into the title's palette
+  entry, slot 1 (unused there: its sprites are blanked). Playing (`src/screen/title-anim.ts`, the script alike):
+  tiles that differ written into CHR on a frame change; the attribute table sent by the NMI in place of its
+  palette upload — at $C0E4/$C0E9 the address $3F00 → $23C0 + 32 x half, its 32 STA $2007 ($C0EF + 6k) the bytes,
+  two halves on two NMIs (the PPU keeps the palette). The script's 32 STA hooks are shared with the boss's colour
+  hooks ($C185/$C18B/$C191 — one callback per address). Checked headless (title-anim-check.ts): the PPU's frames
+  = the converter's previews (frame 0: 1 pixel). Editor: "▶ Анимация" plays the last build's frames by the
+  timeline. Not yet run in FCEUX.
+- **The smoke's path, by the user's word**: first it bursts out of the mouth into the screen (in place, 8 x 5
+  frames), holds (60), then flies off to the left thinning as it goes (8 x 7 frames) — 17 frames, 363 tiles change,
+  14 attribute tables; the cycle ~4.6 s with 2.5 s still. Headless: the PPU's frames = the previews (0-1 pixel).
+- **The smoke cued to THE STORY** (the user: when the smoke covers the screen, the story is to begin). The title
+  has no countdown in RAM: it is a run of steps, $E0 = 88, 90 … 98, 100 (most 140 frames), then — not on the first
+  showing after power-on — 66 … 82 (src/experiments/title-e0.ts, title-spans.ts: 490 frames the first time, 1 411
+  the next). It fades out as 98 turns 100 (first showing) or 4 frames into 78 (the others; there the NMI's
+  palette upload stops, $67 = $FF, the screen black ~80 frames, then THE STORY; title-exit-ram.ts). The player
+  waits on frame 0 and starts the exhale `lead` (35) + 2 frames before a cue — CUES {98, 132}, {76, 136}: the
+  cloud full 8 frames before the fade; on the later showings it also bursts at 98 → 100, flies off left, and comes
+  again for the fade. Headless (title-anim-cue.ts, the built ROM, split + player hooked): frame 8 (full) on screen
+  at 1480 / 1481 (first fade) and 6817 (second). The script: anim_tick tracks $E0 and the frames into it, the
+  generator writes TITLE_ANIM.lead and .cues. Not yet run in FCEUX.
+- **The stop-hand from ChatGPT** (`art/swear.png`, 1402 x 1122 = 200 x 160 at 7: the boss giving the finger, the
+  jacket in greys) — 1:1 at scale 1/7 over the whole rectangle, pixel-art mode. It keeps to neither the game's
+  colour zones (red only where the T-800's palm and head were) nor its tiles (254 cells, ~199 tiles), so:
+  - **Colour zones from the picture** (edit `zones`): `pictureZones` gives each 16 x 16 block of the areas (above
+    the text rows, y 176) the palette more of its pixels are nearest to; the captured screen takes that table
+    (layout and converter go by it), runs/edit-<name>/attr.json keeps it, and the script sends it through the NMI
+    (as the smoke's tables) on the screen's 3rd and 20th frame (`hookAttrOnce` headless; SCREEN_ATTRS +
+    attrs_tick in the script — the smoke's player no longer clears that queue off the title).
+  - **The split for any screen** (`hookSplit`, StillScreen `banks` = its $B1/$B2 = how it is told): the hand ($50 /
+    $52; the game's own event at line 172 switches to the text's banks at 176) splits at line 88 (lands 92, row
+    11), rows 12-21 (`toRow` 22) with R0 from $5A-$5B — the last 2 KB never shown — and R1 the game's (`keepR1`:
+    the handler's R1 = A + 2 replaced by $B2): +128 tiles. Layout: the old picture's lower tiles are freed too
+    (they had low numbers: the title had lost ~100 that way), low rows and the seam may take a top number whose
+    low twin is the same tile (R1 shared).
+  - 255 of 257 cells with tiles; cartridge = preview, 0 pixels. The script: SPLITS (title $5C-$5F, hand $5A-$5B,
+    each lent while its screen shows), split_sort / lend_tick / the $C4A1 / $C4AA hooks per screen, SCREEN_ATTRS.
+    Not yet run in FCEUX.
+- **Queue (§40, the user's, 2026-11-20)**:
+  1. The stop-hand's text, typed below the picture (blue, the text's own banks after the game's split at line
+     172-176): `" I SWEAR …` → `YOU FORGOT TO SAY "PLEASE"`. Not started: find where the text comes from (the
+     typed-out lines' data) and whether the font has the letters (F G Y P L … and the quotes).
+  2. The finger: fist → middle finger up, 4 frames from ChatGPT (only the hand's box, x 16-72, y 8-88 of the
+     picture, taken from each), played once as the screen comes (the animation machinery of the title's smoke).
+  3. "My character doesn't move" with the script (the user, after the hand's build): the log's last run shows Start
+     on the title, ~3 s of flashing, another screen 3.5 s, back to the title. Not reproduced headless (Start
+     mid-smoke with the split + player hooked goes into level 1). Waiting for where it happens.
+
+## 41. The game's text (to change it through the script)
+
+`src/text/dump.ts` → `src/text/texts.txt` (to read) and `texts.json` (each: file offset, 8 KB bank and CPU address,
+column/row, length in bytes, text, kind). The text is in the screen scripts (the interpreter that draws the title
+and the stop-hand; commands from $80: `81 col row` the cursor, `8D n` a wait while typing, `82 p` a palette, `89 n`
+a line set another way, `83` the end; some scripts follow a `JSR $CA46` inline) and the characters are tiles of the
+font in CHR banks 0/1: `00` space, `2F-38` 0-9, `39-52` A-Z, `03` . , `53` ( , `54` ) , `55` ; , `56` : , `57` ' ,
+`58` ? , `59` ! , `5A` - , `5B` # , `5C` , , `5D` " , `04` ©, `05` $, `60` ® (src/text/dump.ts CHARS / CODE). Found
+by the stop-hand's lines (`"I SWEAR` / `I WILL NOT KILL ANYBODY."`, fixed bank $EFED, typed by $CAEA).
+- 107 lines after a cursor command, 50 first lines (cursor set another way — after `89 n 82 p`, `8D n 8F 91` …;
+  a few of those are font tables, not text), 277 loose runs (no command before them: HUD words of the missions —
+  SEARCH / PROGRAM / LOCATE / DEPOSIT BARRELS, PAUSED, GET READY … — often with a length or place byte first, and
+  some tables). All of the story: the intro (THEY SENT A MACHINE …), the briefings (T1000 IDENTIFIED …), the
+  results (ACQUIRED BOOTS …, MISSION BONUS), the dialogues with John, the ending (THE FUTURE IS NOT SET …), the
+  copyrights.
+- Changing text: same length in place (pad with spaces), bytes by CODE, into the boss script as permanent runs
+  like the screens' (PRG data). Not built yet. The stop-hand's lines are queued for `YOU FORGOT TO SAY "PLEASE"`.
+- The queue's item 3 ("the character doesn't move") is closed: the user says it moves.
+- **The stop-hand's finger, animated** (ChatGPT's sheet art/swear-animation.png: 2 x 2 frames of 700 x 560 = 200 x
+  160 at 3.5, grey lines between, a number in each corner). `tools/swear-frames.py` → art/swear-anim/: each frame
+  sampled at its own grid phase (3.5 does not land alike in the four; found by the fewest pixels apart), the number
+  blacked out — and since ChatGPT redrew the whole picture in each (hair, jacket ~1000 pixels apart), only the
+  hand's box (x 14-72, y 2-104 of the picture) is taken from each, the rest from the first: nothing but the hand
+  moves. The screen's picture is now the fist (fist.png), the timeline 45 frames, then the finger up in 3 steps of
+  7, the last kept (`once`). Animation made general: animate() per screen (out/screens/<screen>-anim-NN.png),
+  zones over all frames (the finger's tip red from the start), the player for any screen told by its banks —
+  `hookAnim` headless, the script's ANIMS (mode cue: the title's smoke; once: the finger) with anim_cur following
+  the screen shown.
+- **A split screen's top banks were read from the wrong line** (found playing the finger on the PPU): the hand's
+  pictures's banks were captured at line 100, but its split lands on 92, so line 100 shows the borrowed bank — the
+  layout took that for the top, and the real top rows (from $50/$51) drew other tiles. The build's check passed it:
+  it compared the preview with a capture redrawn under the same idea of the banks. Now the hand's line is 40 (above
+  the split; the title's 100 is above its 132), and the build checks the PPU's own frame (`stillFrame`), not a
+  redrawn capture. The previous hand build in the script (before this one) had that fault. Zones: pure white
+  pixels no longer decide a block (a white highlight on the forehead made it grey). Hand rebuilt: 246 cells, 364
+  tile numbers free; PPU frame = preview, 0 pixels, both screens; the finger played headless (all hooks): fist,
+  then the finger up at +50…+58, kept (41-43 pixels apart from the frames' own previews: the base was converted
+  from the editor's layer, the frames from their PNGs — a nearest colour or two apart).
+- **Seen in FCEUX by the user (2026-11-20)**: the stop-hand with the finger up, colours right, nothing garbled; the
+  text below still the game's (`" I SWEAR` / `I WILL NOT KILL ANYBODY."`) — its change stays queued (§41).
+- **Correction: banks $5A-$5F are shown after all** — not in the TAS, but in the attract sequence left alone from
+  the title (banks $5A/$5C as R0/R1 from ~4 592 to ~5 304, src/experiments/… scan in the session). The lending
+  design covers it: the script puts our tiles into them only while the title (or the hand) shows and the game's
+  back once it goes, so that screen draws its own. Never write them permanently. (The user's cyan T-800
+  endoskeleton screen — THE STORY's start, after Sarah Connor's — is left alone at the user's word.)
+- **Queue: the attract's motorbike screen** ("THE BATTLE FOR TOMORROW BEGINS TODAY", ~4 590-5 300 left alone from
+  the title): its picture is a 21 x 22 rectangle at col 9, row 8 (x 72-240, y 64-240; header at file $B4A1, bank
+  5, drawn by $C98D), 232 tiles, background palette 0 greys (00 10 20); the face and hands are 40 sprites of
+  palette 3 (06 16 26). Its banks are R0 $5A, R1 $5C — the very banks the title ($5C-$5F) and the hand ($5A-$5B)
+  borrow; lines 32-96 take R1 from the text's banks 0/1 (so its rows 8-11 can use tiles 00-7F only). To swap it,
+  the lending must give back *its* new bytes, not the game's. Source for ChatGPT: out/screens/bike-source.png
+  (168 x 176 at 7). Waiting for the user's picture.
+- **The bike screen swapped** (ChatGPT's art/bike.png, 1143 x 1376 at ~6.8: the boss on the bike with the
+  shotgun): `SCREENS.bike` (idle from 1 012, seen at 4 800, banks $5A/$5C, line 150), recipe first in build order;
+  the editor has it ("Заставка — мотоцикл": width-fit, top black cropped, pixel art, zones from the picture).
+  - **Shared banks**: the bike's picture is permanent in $5A-$5D; the title ($5C-$5F) and the hand ($5A-$5B) lend
+    themselves those banks and now give back the *base* — the bike's bytes — not the game's:
+    buildAll keeps each split screen's lent bytes apart (runs/edit-<name>/lent.json: ours + base) and gives the
+    ROM the base back for the next screens; the checks draw each split screen from its own lent ROM; the
+    script's SPLITS runs are { offset, ours, base }, its fit check looks at the permanent runs only, and on stop
+    the lent bytes go back before the permanent ones.
+  - **Rows 8-12 take tiles 00-7F only** (`halfRows`): the game's text split gives R1 to the text's banks 0/1 on
+    lines 32-96 — and line 96 is row 12's first (a red dash by the ear until row 12 was in).
+  - **The old face sprites hidden, not blanked** (`hideOwn`: their banks may be others'): before the NMI's OAM DMA
+    ($C0DD) the palette-3 sprites inside the area go off the screen (`hookHideSprites`, SCREEN_HIDES).
+  - PPU frame = preview (picture rows), 0 pixels; title and hand unchanged, 0 pixels. 239 of 257 cells with tiles.
+  - **Skin the game's way** (the user: the hands' red spills over the bars — 16 x 16 zones): `skinSprites` — a
+    block red only if ≥ 85 % skin; the skin left in grey blocks becomes 8 x 8 sprites of palette 3, the old face
+    sprites' slots moved there with their tiles repainted (≤ 8 a row of cells, ≤ the slots); the script writes
+    them into those slots in OAM order before the DMA. Waiting on src/experiments/bike-sprite-tiles.ts: are those
+    39 tiles shown anywhere else (the TAS, the attract)?
+  - The sprites' 39 tiles are the bike's alone (bike-sprite-tiles.ts: none seen in the TAS nor the attract
+    outside it), so they are repainted. The user's new art/bike.png (1176 x 1232 = 168 x 176 at 7: the game's
+    bike with the boss's head pasted in) at scale 1/7, no crop: 25 skin sprites over the grey blocks (the hands),
+    the head's blocks red, 214 of 218 cells with tiles. On the PPU's frame the tile sharing passes had handed
+    numbers 80-FF to rows 8-12 (a white block and an ® by the barrel, a red dash) — the passes are off now on
+    screens with half rows (as on split ones). PPU frame = preview on all three screens, 0 pixels. Not yet seen in
+    FCEUX.
+  - **Seen in FCEUX (the user, 2026-11-20)**: "almost perfect" — but the hair's top-left (x ~162-173, y ~87-108)
+    came out black, and a few red dots sat on the headlight. FCEUX gives R1 back from the text's banks some
+    lines later than the headless NES does (line 97 here), so rows 11-13 drew tiles 80-FF from the font there:
+    `halfRows` now 8-14 (a row to spare). The dots were skin sprites on cells of 3-7 reddish pixels: a skin
+    sprite now wants 8. Rebuilt: 19 skin sprites, 210 of 218 cells with tiles, PPU frame = preview on all three.
+  - **Worse in FCEUX after that** (the user): rows 8-13 to tiles 00-7F left the head's cells without tiles — the
+    bike below, more covered, took the 00-7F numbers first (210 of 218 cells). Now on a screen with half rows the
+    other rows take 80-FF first, 00-7F kept for the half rows: 218 of 218 cells with tiles, the head whole, PPU
+    frame = preview on all three. Lesson: a cell without a tile is black on the cartridge — read the count
+    ("N of M cells … given tiles") as well as the pixel check.
+
+## 42. The dialogue after level 2: the head alone, John left alone (2026-11-20)
+
+The user: after level 2 the head-only screen showed garbage, John Connor came out broken after it, and the colours
+broke when Start skipped the dialogue. Left alone from 12 440 the dialogue is John (NT0, rectangle $B9B0, banks
+$66/$68) and the T-800's head (NT1, rectangle $BCD7 drawn to $242A, banks **$50/$52 — the hand's**) by turns, then the
+stop-hand (NT0, $AE80) at 18 211 (src/experiments/dialogue-scenes.ts). The script told screens by their banks alone,
+so the head was taken for the hand: its finger animation, its split at line 88 and — on the head's 3rd and 20th
+frame — the hand's colour zones into $23C0, John's nametable (src/experiments/attr-writes.ts: the game writes each
+table only when the picture is set up).
+- **A picture is told by its banks, the nametable shown ($78 & 3) and the rectangle drawn into it last** ($C967:
+  $89/$8A, $8C's high byte → the nametable; none seen yet — a savestate — counts). src/screen/picture.ts and the
+  script's `picture()` / PICTURES (keep the two alike); every per-screen table goes by the picture's name.
+- **The head is the hand cut down — the game's own**: rectangle $BCD7 (15 x 19, header at file $BCE7) is the hand's
+  columns 10-24, rows 1-19, the same tiles. So ours is too (t2-screens.ts `head.from`, build-edits.ts
+  `deriveScreen`): our hand's rectangle cut the same way, and the script's `8B D7 BC 2A 24` (file $1B79D) drawn at
+  $244C — column 12, row 2, where it lies in the hand, so the colour blocks (16 x 16) and the split fall the same:
+  the hand's zones go to $27C0, the hand's split and lent banks (SPLITS `same = "hand"`). One row lower its last row
+  met the game's switch to the text (type $13 at line 160, lands 164): moved to 168 while the head shows
+  (EVENT_MOVES, picture.ts `hookMoveEvent`). Its sprites are the hand's 16 left / 8 up — blanked with them.
+- **Zones**: sent 5 and 20 frames after the picture comes on or after its rectangle is drawn into its nametable (the
+  head's go in while John is still shown: no flash of the game's colours), into that nametable ($23C0 + $400 nt);
+  a table waiting is dropped once its picture has gone (another rectangle there; or, told by banks only, not on),
+  so it never lands on the next screen.
+- **Checked** (src/screen/scene-check.ts — the script's hooks per picture, the lent bytes between frames, beside the
+  game frame for frame): left alone 12 440-18 400, 3 213 frames of John — all the game's to the pixel; with Start
+  every 60 frames, 185 — all the game's. The head (our boss, no hand) whole in each showing, the text under it
+  uncut; the hand after it with its zones. Sheets: out/screens/scene-idle.png, scene-start60.png. Not yet seen
+  in FCEUX.
+- **The sleeve without the hand's red** (the user, every step of the finger): the wrist's 16 x 16 blocks were red
+  (more skin than sleeve), so the cuff's greys came out red. Now in a box over the wrist (x 32-80, y 64-96: the
+  recipe's `skinSprites.box`) a block with 12+ pixels of sleeve is grey, and the fist's skin in it is red sprites
+  (sprite palette 3 = 06 16 26) — 5 of the hand's 28 old sprites moved there, their tiles repainted (`hideOwn`, the
+  rest hidden in OAM and still blanked in CHR: `blankOwn`); the converter splits each cell pixel by pixel between
+  the grey tile and the red sprite over it. The wrist is the same in all four frames, so one set serves the whole
+  animation. The head's own sprites are the same tiles elsewhere: hidden on it (runs/edit-head/hide.json). Checked
+  (scene-check.ts, frames 18 216-18 290 for each step): the cuff grey, the fist red as the art; John still the
+  game's to the pixel (3 213 frames left alone, 185 with Start); no stray sprites on the head.
+- **The jacket under the hair** (the user: the lapels took the hair's red): the same both ways — `skinSprites.mix`
+  (build-edits.ts `mixSprites`): in a box (the wrist; x 80-224, y 96-168 for the jacket) a cell whose block is one
+  of the two palettes and has 8 / 3+ pixels nearer the other's gets a sprite of the other (grey over the hair's
+  blocks, red over the jacket's; sprite palettes 0 and 3 are the background's). 21 of the 28 slots; on the head
+  the 15 over its rectangle go in its slots too (the wrist's do not), the rest hidden. Art, hand and head alike at
+  the lapels; John still the game's to the pixel (3 213 / 185 frames).
+
+## 43. Cheats for levels 3-5 in the boss script (2026-11-20)
+
+The user: level 3 all the elevator's cards ("ride straight to the top and finish"), level 4 all the bombs at once,
+level 5 higher jumps. The level is `$06F8` (§37: 2 the hospital, 3 Cyberdyne, 4 the steel mill).
+- **Level 3**: §30's `elevator` (EUOXOAEI) into the script's CODES. With it, Up held in the car rides floor after
+  floor to the top (src/experiments/elevator-top.ts from 13 560: y 496 → 96 by 14 413; without it the car stays).
+  A bot (Up through the shaft, right — A when stuck — Up at the office door x 1258, right) ends the level on
+  15 067 with one card (the TAS: 17 444 with five). With the script's immortal on.
+- **Level 4**: §30's `deposit-all` (PESLOVZA EUSLXTEY) into CODES, and the script gives nine bombs in hand while
+  none is taken, held or left (`$0736`, `$073E`, `$073F` all 0 on `$06F8` = 3; again after a reset of them).
+  Headless with the TAS's pads: 9 held from 18 579, its first touch of the deposit (21 331) starts the planting —
+  8 left, 2 held, the timer going.
+- **Level 5**: the boss's jump was held by the head room rule (his head under the energy bar, line 34): in the mill
+  the feet stand at screen ~143 (median), so 48 px at most. But the mill's camera rises with a jump (36 500: 113
+  px up, the camera 28, the feet never above line 120; 38 000: the feet at 120 already, the camera 26), so the head
+  stays below line 72. On `$06F8` = 4 the jump's first speed is #$F9 (113 px) always (Lua `MILL_JUMP`, skin-hook.ts
+  alike). Not in FCEUX yet — none of the three.
+
+## 44. The bar's boss is the T-800 (2026-11-20)
+
+The user: in the bar he plays the boss, so the boss should be the T-800. The boss (kind `$24`) is drawn in its own
+slot with tile base `$40` (`$04C7,X`: R3-R5 = 7B 7C 7D); a frame entry ($8807 + 4 f) is the sprite list, its CHR bank
+(→ `$0548,X`) and its PRG bank; `$B3` = slot 0's bank after slot 0 is laid (`$803A`), copied to `$07A7` by the
+type-$0B handler (`$C468`) and put in R2 from `$071E`'s line down. The T-800's frames are one bank each (69-6D:
+src/experiments t800-banks probe). In the bar the player's boss is drawn from R3-R5 (`mode` BAR), so R2 is free:
+- the drawer's hooks for the boss's slot (Lua and src/experiments/skin-hook.ts alike): `$80C6` its frame pointer
+  to the T-800 frame (FOE: stand → rest `$01B`, walk `$099-$0A0` → `$002-$009`, punch `$08E`/`$08F` → `$00B`/`$00D`,
+  kick → the punch, hit `$095` → stagger `$01A`, knocked `$096` → thrown `$0E0`, lying `$097` → `$0E2`); `$80D7`
+  `$B3` = that frame's bank; `$80EF` tile base `$00` (R2); its sprites' top row (at `$809E`) lifts `$071E`'s event
+  to it - 7 as the player's own does. Unmapped frames are left as the game's.
+- Its colours are the T-800's own (palettes 2/3 in the bar: 0F 00 0C, 0F 26 20) — as dark as the T-800 is there.
+- Headless (skin-hook.ts FROM=8500, the R2 check per line extended to the foe's sprites): the TAS's fight (walk in,
+  stagger, thrown, lying: 8 520-8 700) and left alone from 8 515 (his punches and kicks on the player) — 0 broken
+  frames. Its moves, health and blows are the boss's (5 a blow, BLOW_SITES). Not in FCEUX yet.
+
+## 45. Bikers knocked down by walking into them, not killed (2026-11-20)
+
+The user: walk into the plain enemies and they fall, not die. Level 1's bikers have the game's own fall-and-get-up,
+given when the T-800 lands on one from a jump (`LDA #$05 / JSR $B8FA`: $04E8 bit 7 — the body over it — while $E8 =
+2; then health off and the state): on foot (`$0B`, handler `$98E8`, bank 0) at `$9960` state `$0C` (handler
+`$99E4`: the animation `$BAD5`, then it walks again; no blow lands while down, `$99D5[$0C]` = 1); in a vest (`$0D`,
+handler `$B0A8`, bank 1) at `$B0CD` state `$11` (handler `$B236`). The script (and
+src/experiments/knock-down.ts) gives that state at those sites every frame one is touched (bit 7) in a state that
+takes blows (`$99D5` / `$B16A` = 0; a thug's swing too), as the kind's setter does (`$9BEC` / `$B3D1`), its health
+kept. Headless, right held: a thug in its swing at 1 605 thrown back, lying, up and walking at 1 646, health 4
+throughout; a vest at 2 956 thrown, lying, up at 2 978, health 5. Level 1 only (the later levels' guards are other
+kinds). Not in FCEUX yet.
+
+## 46. The bar's boss hard to hit: the reach as the boss's picture (2026-11-20)
+
+The user: the first boss (the T-800 now) is hard to hit, only sometimes with the kick. The hit test is the game's,
+by half-widths in RAM, not by pictures: the fist out (`$A665[$E3]` < 0) reaches the player's `$0507` (12, -2) + 8 in
+front (bank 3, `LDA #$08` at `$A5E1`), and the bar's boss takes a blow only within 22 px across (`$E19F LDA #$16 / JSR
+$DE66`); the first blow stuns it (state 7, its picture `$095` ~15 frames), a blow while stunned takes health. The
+TAS strikes from 14 px. The boss's blow `$08F` is drawn 27 px in front of him (`$092` 24; a reach probe), so struck
+where the pictures meet (~26 px) nothing landed. Both tests made 9 px longer (Lua `REACH`;
+src/experiments/boss-reach.ts EXTRA): a bot keeping 26 px from the boss with B every 8 frames — without, 0 stuns in
+600 frames; with, 6 stuns and a blow on its health. At 18 px both alike (7 stuns). The fist's reach is longer on the
+bikers too. Not in FCEUX yet.
+
+## 47. Level 5: a ceiling for the high jump (2026-11-20)
+
+The user: from the mill's top platform a jump up comes out at the bottom, in the lava. The mill climbs to world y
+~56 (feet, TAS 41 602; the camera's top 14); §43's jump (#$F9, 113 px) from there takes y past 0 (`$0447/8` →
+65 533) and the player is lost. Now in the air (`$E8` = 2) on `$06F8` = 4 the feet are kept at world y 24 or lower
+(Lua `ceiling_tick`, between frames: y put at 24, `$F1/$F2` 0 — he falls from there, the jump across going on).
+src/experiments/mill-ceiling.ts: without, y 1 → 65 533 on 41 615 and stuck; with CEIL=24, held at 24 for 4 frames,
+falling, landed on the next ledge (y 88) ~96 px across on 41 636, then on again. Not in FCEUX yet.
+
+## 48. Pose sheets for redrawing (2026-11-20)
+
+src/experiments/pose-sheets.ts (a character's frames as the game draws them: slot 0's sprites cut from the PPU's
+sprite layer under its OAM entries; the TAS's own frames, or forced ones — FORCE / BASE / AWAY to keep the others
+out) + tools/pose-sheet.py (a sheet at 6x, transparent and with frame numbers, and each frame apart) →
+art/sprites/t800-bike* (level 2: $01C-$020) and art/sprites/boss* (the bar's boss: $08D-$0A1). The boss's sheet is on
+xrom (the Sprites chapter, commit 2109a70 in ~/xrom, queued, not pushed).
+
+## 49. Level 2: the boss on the bike (2026-11-20)
+
+The user's art/bike_level2.png (ChatGPT over the sheet: five poses in the order $01C-$020, the boss in blue on the
+bike) drawn in the T-800's place.
+- **The game's bike** (src/experiments/bike-frames.ts, level2-banks.ts): the frames never flip on level 2; their
+  sprites are palettes 0 (the bike: 0F 10 00) and 1 (the rider's yellow), tiles from R2 = bank $3E and R3. On level 2
+  R2 is `$B3` for the whole road (the NMI's `$D016`; above line 32 the energy bar's bank 0, below 220 the game's 2),
+  `$B3` slot 0's `$0548` every frame (bank 2: `LDA $0548 / STA $B3` at `$831E`); slot 0 is drawn there without `$8034`-
+  `$803A`. Other objects draw R2 tiles 00-04 (the sparks, kind 9) and 2B (kinds 27, 34). Sprite palette 3 (0F 36 20) is
+  the energy bar's (y 21) and the sparks'. 98 of the 128 banks are never shown on level 2.
+- **tools/bike-skin.py**: each pose cut out, scaled to its game frame's width (ChatGPT drew them at 6.3-7.8 px a
+  pixel), placed where its dark pixels best cover the game's, colours to black, the greys (palette 0) and skin / blue
+  (palette 3 as 0F 36 11); 8 x 8 cells (the grid's origin of 64 with no row over 8 sprites, the fewest sprites), two
+  sprites on a cell with both palettes, specks of one pixel left out: 16-27 sprites a pose (the game's 14-18), tiles in
+  its own bank (60 61 62 63 66) round 00-04 and 2B, which keep bank $3E's. → runs/bike-skin.json, out/bike-skin.png and
+  the script's BIKE block.
+- **fceux/boss-skin.lua** (src/experiments/bike-skin-check.ts alike): while `$06F8` = 1 the five banks are ours (the
+  game's back after, and when the script stops); slot 0 laid with a bike frame gets its pose's bank in `$0548`
+  (`$80D7`); before the next OAM DMA (`$C0DD`) our sprites go into its OAM entries and free ones at its place
+  (`$0467/$0487`), the game's left over hidden, and ours from the last time hidden unless rewritten (the game leaves
+  unused entries as they were); palette 3's white (`$011F`, at `$C1A9`) goes up as blue `$11` — the energy bar's white
+  and the sparks are blue on level 2.
+- **Checked** over the TAS's level 2 (9 300-12 400): the bike shown on 2 895 frames, R2 the pose's bank on every
+  line of ours but those below line 220 (89 frames, the game's own bottom band — its bike is cut there too); frames
+  sent with a line over 8 sprites 606 against the game's 316 (beside cars and crates a sprite more drops or flickers).
+  Not in FCEUX yet.
+- **Pieces gone by a truck or a gate** (the user, in FCEUX: the bike's lower half missing): the OAM ran out — the gates
+  and the trucks take most of its 64 entries, and ours were placed top row first, so the bottom rows found none (579
+  placements short, up to 9 sprites). Now a cell with under 6 pixels of the other palette draws them in its own (skin
+  and blue as greys of their brightness on a bike cell, greys as black on a rider's: one sprite, not two), and the
+  sprites go in most drawn pixels first: 15-24 a pose; short 90 times, at most 4 sprites — the sparsest (a gun's tip,
+  an edge), seen at the gates 9 639, 10 123, 10 531, 11 017; frames sent with a line over 8 sprites 332 (the game's 316).
+
+## 50. A piece of the wrist on the head after level 3 (2026-11-20)
+
+The user: after level 3 ("COME WITH ME, IF YOU WANT TO LIVE", the head on nametable 1 with banks $50/$52 from 17 461)
+red pieces left of the head. They were §49's wrist sprites of the hand (palette 3, tiles C5-CE at x 40-88): on the
+frame or two the head's screen is set up the banks are $50/$52 already, $78 still nametable 0, whose last rectangle
+is the hand's $AE80 from long before — taken for the hand, its sprites were put into the game's slots; the head's
+screen lays fewer sprites, and the game leaves unused OAM entries as they were, so they stayed. Now every OAM entry the
+script writes (the screens' moved sprites as the bike's) is hidden at the next DMA unless the game or the script wrote
+it again (Lua `bike_wrote`, title-anim.ts `hookHideSprites`). src/screen/scene-check.ts (FROM / TAS / DUMP added):
+after level 3 left alone from 17 455, at 17 600 no sprite left of x 96, the head clean; the dialogue after level 2
+still 3 213 frames of John the game's to the pixel, head and hand as before. Not in FCEUX yet.
+
+## 51. Level 3: no punch at the elevator's door (2026-11-20)
+
+The user: Up at the elevator opens it, but the boss punches. At a door the game holds `$E8` = $0E (the TAS: 13 382-
+13 419, 13 938-13 975, the T-800's frame $0DE) — the value §31 took for a shot ($0E for 2 frames), so for the ~40
+frames there the boss stood as his blow `$08F`. Now the shot's pose wants B down in the last 3 frames as well (Lua
+`joypad.get(1).B` → `last_b`, `SHOT_B`; skin-hook.ts by the run's pads). Headless (skin-hook.ts FROM=13300): at the
+door 13 382-13 424 he stands (`$08D`); shooting in the hospital (15 750-15 860) the blow pose still comes (3 frames).
+Not in FCEUX yet.
+- **The T-800's sheet** (the user, for a naked T-800 from ChatGPT — the film's arrival at the bar): the 16 frames the
+  bar's boss is drawn with (§44's FOE: walk $002-$009, punch $00B-$00D, stagger $01A, rest $01B, thrown / flying /
+  lying $0E0-$0E2), forced in slot 0 in the bar (pose-sheets.ts FORCE takes a list now) → art/sprites/t800.png,
+  -labelled.png and art/sprites/t800/. Its colours there: palette 2 0F 00 0C (black, #545454, #00323C), palette 3
+  0F 26 20 (black, #FF7561, #FFFFFF).
+
+## 52. The text page: the game's text edited into the script (2026-11-20)
+
+The user: a page with all the game's text on the left and an editable copy on the right, Save → into the script.
+- **src/text/editor.ts** (http://localhost:4341, launch entry `t2-texts`) + editor.html: §41's lines (texts.json) —
+  the scripts', the first lines, and (a switch) the loose runs; each with its place (file offset, col,row), the
+  game's text, an input upper-casing as typed, its room (the line's characters; a wait's `8D n` inside stays), the
+  count, a red note for a character not in the font or a line too long, ↺ back to the game's; search, "only changed".
+- **Save** → src/text/edits.json and fceux/boss-skin.lua's `-- TEXTS BEGIN/END` block (src/text/apply.ts: `encode`
+  by the font, `{hh}` any tile; shorter lines padded with spaces; runs { offset, ours, the game's }); the script puts
+  them into the ROM when it starts (only if every byte is the game's or ours) and back when it stops.
+- Tried: "TARGET ACQUIRED." → "TARGET ACQUIRED!" saved from the page, the block written (03 → 59, the wait 8D C0
+  kept), the dialogue after level 2 on the headless NES shows "TARGET ACQUIRED !"; then put back (edits {}, block empty).
+- The stop-hand's lines (§41's queue): `"I SWEAR` (10) and `I WILL NOT KILL ANYBODY."` (27) — `YOU FORGOT TO SAY
+  "PLEASE"` (26) fits the second whole; there is also the earlier `"SWEAR."` / `"JUST SAY, I SWEAR I WILL NOT` /
+  `KILL ANYBODY."` of the dialogue before it.
+
+## 53. The bar's boss: the naked T-800 (2026-11-20)
+
+The user's art/naked.png (ChatGPT over art/sprites/t800.png, the same canvas: the 16 frames where they were, the
+T-800 bare, non-explicit) drawn for the bar's boss (§44's FOE frames).
+- **tools/foe-skin.py**: each frame read on its own 6-pixel grid (pose-sheet.py's geometry over runs/poses/t800, a
+  margin of 4 round it), colours to black / $26 / $20 (sprite palette 3 in the bar: 0F 26 20; the hair black), 8 x 8
+  cells (origin of 64, fewest sprites), most pixels first: 5-11 sprites a frame (the game's 9-14), placed against the
+  game picture's top-left (runs/poses/t800/layout.json — pose-sheets.ts writes it now). Tiles in banks 64 65 67 (never
+  shown in the bar: level2-banks.ts 8400 9004), tile 0 kept as bank $69's (the player lays it). → runs/foe-skin.json,
+  out/foe-skin.png, the script's NAKED block.
+- **The script** (skin-hook.ts alike, NAKED=0 to leave out): while the bar is on (R3-R5 = 7B 7C 7D) the banks are ours;
+  the foe's T-800 frame takes its naked frame; before the OAM DMA ($C0DD) ours go where the game laid the foe's —
+  against their top-left, mirrored with H-flip when the game's are flipped (it faces left) — into its entries and
+  free ones, the rest hidden, and ours not rewritten hidden at the next DMA. R2 takes `$B3` mid-frame (`$C46A` copies it
+  to `$07A7` on line ~19, the `$071E` event at ~128 puts it in R2) while the game may have laid again (`$803A` STA `$B3`
+  ~line 80): so the pose's bank is latched at the DMA into `$B3` and `$803A`'s store keeps it (`naked_bank`).
+- **Checked** (skin-hook.ts FROM=8500; the DMA's NMI comes at the end of a step here — what it places is drawn on the
+  next, so the check pairs them so): the TAS's fight 165 frames and left alone from 8 515 242 frames, every line of
+  ours in the pose's bank; frame $008 placed flipped drawn alone from CHR (NAKED_AT) = the art mirrored. On the bar's
+  dark the art's black outline and shades vanish: it reads thinner than on the sheet. Not in FCEUX yet.
+
+## 55. No knock-down on touch; every blow on the bar's boss hurts (2026-11-20)
+
+- The user: with §45 the bikers went down before a blow could reach them (state $0C / $11 takes no blows) — taken out
+  of the script (src/experiments/knock-down.ts stays as the record).
+- The bar's boss still hard to hit. In the game a blow that reaches it only stuns it (`$E1B7`: state 7, its picture
+  `$095` ~15 frames); a blow while stunned hurts (`$E1BD`: `DEC $04E7,X`, knocked back) — two punches chained fast
+  (the TAS's combos, `$E3` $16-$1E). One punch at a time never lands in that window: src/experiments/boss-reach.ts
+  (EVERY / BLOW added), a bot 14 or 22 px off, B every 8 frames: 95 presses, 6-7 stuns, one point off in 780 frames.
+  Now (Lua `BOSS_ANY_BLOW`, skin-hook.ts alike) at `$E1A6` a state other than 5 / 6 / 7 reads as 7: every blow that
+  reaches it hurts, and on it a blow is worth 2 (`BOSS_BLOW`; health 6: four blows, the bot ~100 frames; BLOW_POWER 5
+  stays for the bikers). The TAS's fight (skin-hook.ts FROM=8500): 6 → 4 → 2 → 0 → dead on 8 587, as the game's.
+  The reach (§46, +9 px) stays. Not in FCEUX yet.
+
+## 54. The text page by scene; lines the dump had missed (2026-11-20)
+
+- **src/text/scenes.ts** → src/text/scenes.json: when each line is first read by the CPU (a read hook, `prgOffset`):
+  the attract left alone from power-on, then the TAS — and wherever it meets new text a branch with no pad from there
+  (saveState / loadState; the TAS skips dialogues with Start) until no new line comes for 900 frames — then the TAS's
+  end played out 8 000 frames more (the ending's text). Scenes: a script line more than 240 frames after the last
+  starts one (loose runs join the one they come in), named by `$06F8`'s level (between levels the next one already —
+  the dialogues are filed under the level they lead to) and its first line. ~4.5 minutes. The page (editor.ts serves
+  it) shows them in order with their titles; "по сценам" off: by place in the ROM as before.
+- **The user could not find `"...MODEL 101, NO WAY."`** (the dialogue after level 2): it starts right after commands
+  `8D 0A 90 91`, not `81 col row`, and is mostly dots, digits and a comma — dump.ts's loose scan wanted 60 % letters, and
+  its "first line" wanted a command 2 bytes before. Now a run right after a command byte is a first line, three letters
+  in a row enough: 7 new lines (`"...MODEL 101, NO WAY."`, `"THE T-1000'S HIGHEST`, `"WHAT?"` and four tables) and 37
+  loose runs now first lines (shown by default) — dialogue among them (`"SO THIS OTHER GUY? IS HE A`, `"IT CAN IMITATE
+  ANYTHING IT`, `"LOOK, I'M GONNA GO GET MY MOM.`, `TEN YEARS AGO` …) and the missions' words. The offsets of all the
+  old lines are the same (the user's edits.json keeps).
+- **The biker's voice** (the user: the rest in his venomous-sarcastic style, as the alcoholic biker): 95 lines written
+  (src/text/biker.json — the intro, the boot screen, the missions, the results, the dialogue after level 2, the ending,
+  game over / continue), each within its room and the font, merged into edits.json under the user's own (his 15 win),
+  written into the script (110 runs). The HUD words, the missions' on-screen words and the copyrights left as the game's.
+  The dialogue after level 2 on the headless NES with them: every line shown whole. scenes.json made anew with the new
+  dump (the new lines placed; the ending's text from the TAS's end played out).
+
+## 56. The ending's red picture, for a new face (2026-11-21)
+
+The user: the ending (the T-800 lowered on the chain into the steel — with the biker's lines it means a lot) needs the
+boss's face; the picture for ChatGPT. It shows from 45 799 (the TAS to its end, then no pad): background only (no
+sprites but the text's cursor), banks R0 $5E-$5F / R1 $60-$61 (R0's are the title's lent ones — lent only while the
+title shows, so the game's here), nametable 0 (nametable 2 its mirror), one palette: 0F 06 17 38 (black, dark red,
+brown, cream); the sinking is the vertical scroll (lines 0-196; the cream below from line 197 its own), and rows 28-29
+hold the chain's upper links (02-08), shown at the top as it scrolls — no thumbs-up in the game: he sinks to the head, the fist on the chain, and the screen cuts (46 880). The picture: columns 6-26, rows 0-22 (x 48-215, y 0-183) → art/sprites/ending-1x.png
+(168 x 184) and ending.png (6x). To put back: a still screen of the screen swap (its banks, nametable 0), the face's
+area only.
+
+## §57 Финальная заставка: лицо босса (art/final.png)
+
+- Экран `ending` (t2-screens.ts, кадр 45 840, прямоугольник $B661 21×23, банки R0 $5E, R1 $60) и рецепт в build-edits.ts (собирается до титула: $5E/$5F титул одалживает). Область лица 96–176 × 16–104, art/edits/ending.json + ending-layer.png из art/final.png.
+- Свободные номера — src/experiments/ending-free.ts → runs/ending-free.json (27). Смотреть все ЧЕТЫРЕ экранные таблицы: расплавленная сталь лежит в NT1 ($DC–$E7, показывается после сплита), подсчёт по NT0/NT2 однажды отдал её номера лицу — сталь стала мусором.
+- Все 101 клетка лица получили тайлы (81 сразу, остальные после слияния одинаковых тайлов). Вне лица кадр 45 840 совпадает с игрой пиксель в пиксель; кадр 46 700 («GOODBYE.», тонет) — отличается только лицо.
+- Большого пальца в игре НЕТ (проверено 46 000–46 880): он уходит в сталь по голову, кулак на цепи, потом экран сменяется. Строки 28–29 NT0 — верх цепи, видный при прокрутке. Средний палец — только как новый кадр, которого в игре не было.
+
+## §58 Three screens fixed, cheat switches, the script for players (2026-11-21)
+
+- **John's eyes and mouth after level 2.** The ending's new face had taken tile numbers in bank $61 (counted free on
+  its own screen); $61 is also John's sprite bank. The ending now lends $61 only while it shows (t2-screens.ts
+  `lend`, the Lua's SPLITS entry with no line), the game's bytes back otherwise. The script also gives every lent
+  bank back as it starts: a script reloaded without its stop having run left another version's bytes there.
+- **The bike screen's hands grey.** Its skin sprites were put in, then hidden on the next frame as "ours, stale":
+  the game lays a still picture's sprites once, so they were never written over (the §50 rule for the wrist). Now
+  ours stay while their picture is on (Lua bike_wrote entries carry the screen and the sprite's index; TS
+  hookHideSprites alike). And a screen's blanking of its old sprites never blanks a tile a screen built before it drew.
+- **The finger's grey patches.** The wrist's skin sprites were made from the fist only; the finger's frames put skin
+  in other grey blocks. mixSprites now takes every frame of the animation, and animate() draws the skin sprites'
+  tiles per frame (they go in the frames' changing tiles).
+- **For players:** the two debug lines at the bottom and the N/M/G keys are gone; `CHEATS` at the top switches each
+  cheat (immortal, unlock, noclip, jump_far, high_jump, hard_fists, ammo, elevator, bombs, lava); with hard_fists
+  off a blow is the game's own (the hook left the health alone only with it on — off, it still changed a thug's 0 to
+  1). The log file opens only where its folder is.
+- **Text:** "T-1000 NEUTRALIZED." (`80 8C 09 0A` before it, a cursor put by two arguments) is a first line now on
+  the text page; edited to "COP MELTED. CHEERS.".
+- **Checked headless:** scene-check (idle and Start every 60) — John the game's in every frame, the head, the fist
+  and the finger; the bike screen through the script's hooks — the hands red.
+- **Clips for Reddit/TikTok:** scratchpad cap/capture-boss.lua runs FCEUX unattended (its own home, no sound) with
+  boss-skin.lua loaded shortly before each clip: with it on from the start the TAS parts at 2548 (a Start that
+  pauses the game). Pads go in by the game's reads; stopping a movie printed "Movie playback stopped." on the
+  frames.
+
+## §59 Level 5's jumps, BOOZER DAY, NOT TODAY (2026-11-21)
+
+- **The steel mill's field jumped for a frame** (the user, in play; also in our clips: 9 in 1201 frames, none in the
+  game as it is). Cause: our raster event for his lower half (type $0B at his lower rows' line, ~124). Its IRQ took
+  ~1.5 lines from the main loop while it was still at work (at line 200 or 230: no jumps); in a heavy frame the loop
+  then missed the NMI, the next NMI did two frames of VRAM and set the scroll at line 3 of the next frame (headless
+  PPU-write log, src/experiments/skin-jumps.ts `PPUREG`). Fix: the NMI puts R2-R5 from $B3-$B6 ($D01D/$D028/$D033/
+  $D03E); when one of R3-R5 draws no other sprite that frame (decided at $809E, every slot laid), his lower rows'
+  tiles go to its range and the NMI puts his lower bank there — no event. All three busy: the event as before.
+  Headless (`ALT=1`) and FCEUX: 0 jumps on the same stretch; level 1 drawn the same.
+- **The MMC3 select race** the profiler found on the way (FIXED lines): the IRQ exit ($C244) puts back $8000 from $7A,
+  wrong when interrupted code wrote $8000 but not yet $7A. The script puts back the select the interrupted code last
+  wrote — on a stack: the line-17 handler ($C461) does CLI and long work and the next IRQ comes inside it (one kept
+  value gave the rings of level 5 the wrong colours until it was a stack). Not the jumps' cause, kept as a fix.
+- **The level 5 profiler** (PROFILE_JUMPS, off): one line a frame on level 5 into fceux/jumps-profile.txt.
+- **Title:** "BOOZER DAY" (src/screen/title-text.ts; Z drawn to match, the rest JUDGMENT's own or §40's letters).
+- **The bike intro:** "THE BATTLE FOR / TOMORROW BEGINS / NOT TODAY" — the three lines and the commands between them
+  rewritten as one block (src/text/blocks.json), the two 40-frame waits between the lines given up for 4 letters.
+  The hand's "YOU FORGOT TO SAY / "PLEASE"" the same way.
+- **The script for players** (2026-11-21, later): a header (what it is, how to run, the parts in order), CHEATS right
+  under it, PART 1-8 banners (the hero, the bar, the bike, drawing, text and screens, raster, gameplay, start/stop);
+  DEV_LOG off (the boss profiler wrote runs/boss-log.txt on the user's machine only). Level 5's jump: the first speed
+  is two bytes ($F2 the whole pixels, $F1 the fraction: `LDA #$FC / STA $F1 / STA $F2`); #$F9.$F9 (113 px) took him
+  over the lower platforms — now $FA.$80 (5.5 px a frame, ~94 px). On xrom as `boozer-day.lua` (queued, not pushed).
+
+## §60 Hangover Day: the Corral screens, every CHR lent, the kick, the steel mill's last words (2026-11-21)
+
+- **Name:** HANGOVER DAY on the title (src/screen/title-text.ts) and in the script's header, which now opens with
+  "Made by xrom - https://xrom.dev" and the link to xrom.dev/mods; on start the script prints the same line to
+  FCEUX's Lua console (never on the game's screen). The dev log's path no longer names the user's home folder.
+- **The robot screens between the levels** (the blue story screen and the orange mission screens) show the bar's
+  sign "THE CORRAL open" (art/corral.png → art/edits/story.json). The mission screen is derived from the story one
+  (t2-screens.ts `from`); `halfRows` keeps rows 12-23 on tiles 00-7F, and tile sharing is allowed with it (a freed
+  tile goes only to a cell that may take it).
+- **Every screen's CHR is lent, none changed for good** (Sarah missing at the hospital's end: the hand screen's tiles
+  had gone into bank $53, hers, and 45/46/51/52 are drawn elsewhere too). build-edits.ts `lentRanges` writes, per
+  screen, its split banks plus every CHR bank it changed (lent.json `ranges`); the Lua puts them in while the
+  picture shows and back after. Build check: "CHR changed for good: []". FCEUX: Sarah at 17330-17430 as in the
+  game, John's eyes and teeth after level 2.
+- **The kick:** Down + B (fists only, $E9 = 0), made in the game's pad bytes at $D471 (the RTS of $D45D): B with
+  Down held gives a frame of neither, then B as a new press — a standing punch drawn with the KICK frames — and
+  Down kept off. $F6 (the pose timer) is held KICK_HOLD = 10 frames more at the leg out, the reach KICK_REACH = 10
+  px longer. With B let go and Down still held the game crouched at the kick's second frame ($011) and cut it (the
+  user: "only with B held"); Down now stays off until the kick is over. FCEUX: 26 frames of kick from a 3-frame tap.
+- **Level 5's jump:** $FB.$80 (4.5 px a frame, ~63 px up; the user could not land by the boss with ~94).
+- **"T-1000 DESTROYED."** ($45F6, after the last mill fight): the text dump dropped it — its first line comes after
+  `89 01 82 01` and has 10 letters in 17 — now a first line passes the wordy test on its own (src/text/dump.ts; it
+  added only this one). Scene 32 "Уровень 5 · литейка". Edited to "PIG'S IN THE POT." (FCEUX: typed under the
+  T-1000's portrait).
+- **Not ours:** the steel mill T-1000's dark sparse silhouette with a few white sparks for a head is the game's own
+  look after he is shot — the same frames with the script off (38660-38900).
+- **FCEUX captures from saves** (scratchpad cap: CAP_SAVE=n / CAP_LOAD=n with CAP_HOME): runs from frame 0 kept
+  dying in FCEUX's Qt window (SIGILL) at random; a save chained from an earlier save gets there in one short pass.
+- **xrom:** the mod is `hangover-day.lua` in a Mods section (xrom.dev/mods, the chapter /games/terminator-2-judgment-day/
+  hangover-day); the Text chapter got the line, and "T-1000 NEUTRALIZED." moved from after level 4 to the ending,
+  where the game shows it. Queued, not pushed.

@@ -1009,6 +1009,25 @@
       ]
     },
     {
+      "id": "carry-more",
+      "name": "Pick up more than three bombs",
+      "note": "all ten in hand, not three at most (§39)",
+      "genie": [
+        "ZANYLILE"
+      ]
+    },
+    {
+      "id": "lava",
+      "name": "The steel mill's molten metal is a floor",
+      "note": "level 5: stand on the lava and jump out of it (§39)",
+      "genie": [
+        "EENZTLAG",
+        "EENZYLAG",
+        "EENXALAG",
+        "EENXPLAG"
+      ]
+    },
+    {
       "id": "timer",
       "name": "The bomb timer stops",
       "note": "the 80 seconds never run down (§30)",

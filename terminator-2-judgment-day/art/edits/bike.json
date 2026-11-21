@@ -1,0 +1,34 @@
+{
+ "pieces": [
+  {
+   "photo": "art/bike.png",
+   "crop": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0
+   },
+   "x": 72,
+   "y": 64,
+   "scale": 0.14285714285714285,
+   "rotate": 0,
+   "feather": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0
+   },
+   "brightness": 0,
+   "contrast": 0,
+   "area": {
+    "x0": 72,
+    "y0": 64,
+    "x1": 240,
+    "y1": 240
+   }
+  }
+ ],
+ "black": 12,
+ "pixelArt": true,
+ "zones": true
+}

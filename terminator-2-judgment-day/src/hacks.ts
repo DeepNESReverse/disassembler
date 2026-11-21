@@ -58,6 +58,8 @@ interface Clip {
   labelsBelow?: boolean;
   /** What is said under the clip besides. */
   caption?: string;
+  /** RAM cells set at `from`, in every run alike (a scene the run never has, said so in the caption). */
+  ram?: Record<number, number>;
 }
 
 interface Hack {
@@ -318,6 +320,14 @@ const HACKS: Hack[] = [
     clip: { cheats: ['carry-all'], from: 30336, pads: [[60, 0]], show: [30350, 30385], poster: 30360, band: [120, 96], cols: [0, 208], compare: true },
   },
   {
+    id: 'carry-more',
+    of: ['carry-more'],
+    name: 'Pick up more than three bombs',
+    gives: 'The T-800 picks up every bomb he passes — all ten can be carried to the deposit in one trip.',
+    game: 'Three bombs at most in his hands: the fourth stays where it lies until he has left some at the deposit.',
+    clip: { cheats: ['carry-more'], from: 25770, pads: [[80, -1]], show: [25771, 25850], poster: 25820, band: [72, 96], compare: true, ram: { 0x73e: 3 }, caption: 'both start with three bombs in hand, just before the bomb he takes here' },
+  },
+  {
     id: 'timer',
     of: ['timer'],
     name: 'The bomb timer stops',
@@ -338,7 +348,7 @@ const GROUP_OF: Record<string, string> = {
   biker: 'Level 1 — the truck stop and the bar', punch: 'Level 1 — the truck stop and the bar',
   unlock: 'Level 1 — the truck stop and the bar', 'reel-short': 'Level 1 — the truck stop and the bar', 'bar-boss': 'Level 1 — the truck stop and the bar',
   noclip: 'Level 2 — the flood channel', 'bike-slow': 'Level 2 — the flood channel', elevator: 'Level 3 — the hospital', t1000: 'Level 3 — the hospital', 't1000-speed': 'Level 3 — the hospital',
-  'deposit-all': 'Level 4 — Cyberdyne', 'carry-all': 'Level 4 — Cyberdyne', timer: 'Level 4 — Cyberdyne',
+  'deposit-all': 'Level 4 — Cyberdyne', 'carry-all': 'Level 4 — Cyberdyne', 'carry-more': 'Level 4 — Cyberdyne', timer: 'Level 4 — Cyberdyne',
 };
 
 const GROUPS = ['Levels', 'The T-800', 'Level 1 — the truck stop and the bar', 'Level 2 — the flood channel', 'Level 3 — the hospital', 'Level 4 — Cyberdyne', 'Lua scripts', 'Other'];
@@ -358,6 +368,7 @@ function frames(c: Clip, each: (f: number, px: Uint32Array) => void) {
   // A press of -1 keeps the run's own pads for its frames.
   for (const [n, b] of c.pads) for (let i = 0; i < n; i++, f++) if (b >= 0) run.pads[f] = b;
   run.to(c.from);
+  for (const [a, v] of Object.entries(c.ram ?? {})) run.m.ram[Number(a)] = v;
   new Cheats(run.m as never).set(withNeeds(c.cheats).map((id) => byId.get(id)!));
   // CAMERA=1: the frames of the clip the camera moves on (`$C4`-`$C7`), to keep a clip's start still.
   const cam = () => `${run.m.ram[0xc4] | (run.m.ram[0xc5] << 8)},${run.m.ram[0xc6] | (run.m.ram[0xc7] << 8)}`;

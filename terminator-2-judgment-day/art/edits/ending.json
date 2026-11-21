@@ -1,0 +1,62 @@
+{
+ "pieces": [
+  {
+   "name": "голова босса (final.png)",
+   "photo": "art/final.png",
+   "crop": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0
+   },
+   "x": 48,
+   "y": 0,
+   "scale": 0.14011676396997497,
+   "rotate": 0,
+   "feather": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0
+   },
+   "brightness": 0,
+   "contrast": 0,
+   "area": {
+    "x0": 96,
+    "y0": 16,
+    "x1": 176,
+    "y1": 104
+   }
+  },
+  {
+   "name": "рука со средним пальцем (final.png)",
+   "photo": "art/final.png",
+   "crop": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0
+   },
+   "x": 48,
+   "y": 0,
+   "scale": 0.14011676396997497,
+   "rotate": 0,
+   "feather": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0
+   },
+   "brightness": 0,
+   "contrast": 0,
+   "area": {
+    "x0": 160,
+    "y0": 40,
+    "x1": 216,
+    "y1": 168
+   }
+  }
+ ],
+ "black": 12,
+ "pixelArt": true
+}

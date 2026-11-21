@@ -1,0 +1,36 @@
+{
+ "pieces": [
+  {
+   "name": "весь экран (кулак → палец)",
+   "photo": "art/swear-anim/fist.png",
+   "crop": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0
+   },
+   "x": 16,
+   "y": 8,
+   "scale": 1,
+   "rotate": 0,
+   "feather": {
+    "l": 0,
+    "t": 0,
+    "r": 0,
+    "b": 0
+   },
+   "brightness": 0,
+   "contrast": 0,
+   "area": {
+    "x0": 16,
+    "y0": 8,
+    "x1": 216,
+    "y1": 168
+   }
+  }
+ ],
+ "black": 12,
+ "pixelArt": true,
+ "zones": true,
+ "animation": "art/swear-anim/frames.json"
+}

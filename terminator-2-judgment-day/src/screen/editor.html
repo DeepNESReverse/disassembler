@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen swap editor</title>
+<style>
+  :root { --bg: #121212; --panel: #1c1c1c; --ink: #e8e8e8; --dim: #9a9a9a; --line: #2e2e2e; --acc: #ffcc33; --btn: #2a2a2a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+  header { display: flex; gap: 8px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0 12px 0 0; }
+  button, select { background: var(--btn); color: var(--ink); border: 1px solid #3c3c3c; border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; }
+  button:hover { border-color: #5a5a5a; } button.on { border-color: var(--acc); color: var(--acc); }
+  button.primary { background: #3a3110; border-color: var(--acc); color: var(--acc); }
+  button:disabled { opacity: .5; cursor: default; }
+  main { display: flex; gap: 16px; padding: 16px; align-items: flex-start; flex-wrap: wrap; }
+  .stagewrap { flex: 0 1 auto; max-width: 100%; overflow: auto; }
+  canvas#stage { display: block; width: 768px; background: #000; image-rendering: pixelated; touch-action: none; cursor: grab; }
+  canvas#stage.area { cursor: crosshair; }
+  .views { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
+  .hint { color: var(--dim); font-size: 12px; margin-top: 6px; max-width: 768px; }
+  aside { flex: 1 1 300px; max-width: 420px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  fieldset { border: 0; border-top: 1px solid var(--line); margin: 0 0 6px; padding: 10px 0 4px; }
+  fieldset:first-child { border-top: 0; padding-top: 0; }
+  legend { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; padding: 0 6px 0 0; }
+  label.row { display: grid; grid-template-columns: 92px 1fr 52px; gap: 8px; align-items: center; margin: 4px 0; }
+  label.row span.v { text-align: right; color: var(--dim); font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: var(--acc); }
+  .actions, .pieces { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .pieces button { padding: 4px 10px; }
+  pre#log { white-space: pre-wrap; font-size: 12px; color: var(--dim); max-height: 220px; overflow: auto; margin: 10px 0 0; }
+  .status { color: var(--dim); font-size: 12px; margin-left: auto; }
+  .chk { display: flex; gap: 8px; align-items: center; margin: 4px 0; }
+  select { width: 100%; padding: 4px 8px; }
+</style></head>
+<body>
+<header>
+  <h1>Замена экранов — Terminator 2</h1>
+  <div id="tabs"></div>
+  <span class="status" id="status"></span>
+</header>
+<main>
+  <div class="stagewrap">
+    <div class="views">
+      <button data-view="edit" class="on">Наложение</button>
+      <button data-view="nes" title="Без сохранения и без сборки ROM: то же, что нарисует картридж (первый раз ~30 с, потом пара секунд)">⚡ На NES</button>
+      <button data-view="before">Оригинал игры</button>
+      <button data-view="after">Собранный ROM</button>
+      <button data-view="anim" title="Анимация последней сборки, кадр за кадром, как её нарисует NES">▶ Анимация</button>
+      <span style="width:12px"></span>
+      <button data-tool="move" class="on">✥ Двигать фото</button>
+      <button data-tool="area">▭ Область замены</button>
+      <span style="width:12px"></span>
+      <span style="color:var(--dim)">Вид:</span>
+      <button data-zoom="512">×2</button><button data-zoom="768" class="on">×3</button><button data-zoom="1024">×4</button><button data-zoom="1280">×5</button>
+    </div>
+    <canvas id="stage" width="768" height="720"></canvas>
+    <div class="hint">Каждая область (голова, рука…) — свой кусок фото: своё положение, масштаб, поворот, обрезка, растушёвка.
+      Выбранная область — жёлтая, остальные — серые; клик по области выбирает её.
+      Фото: тащи мышью, колесо — масштаб (вокруг курсора), Alt + колесо — поворот (с Shift — по 5°), стрелки — сдвиг на 1 пиксель (Shift — на 8).
+      «Область замены»: тащи углы/края выбранной, Shift + тащить внутри — сдвинуть, тащить по пустому — нарисовать заново.
+      Перерисовываются только клетки внутри областей. Пробел (держать) — оригинал.
+      «⚡ На NES» — как это будет на картридже, без сохранения и сборки; в этом виде тоже можно двигать фото — картинка обновится сама через секунду-две после остановки.
+      «Собранный ROM» — то, что рисует эмулятор из последнего собранного ROM.</div>
+  </div>
+  <aside>
+    <fieldset><legend>Области</legend>
+      <div class="pieces" id="pieces"></div>
+      <div class="actions">
+        <button id="add">+ Новая область</button>
+        <button id="remove">Удалить выбранную</button>
+      </div>
+    </fieldset>
+    <fieldset><legend>Фото этой области</legend>
+      <select id="photo"></select>
+      <div class="actions"><button id="whole">Показать всё фото (без обрезки)</button></div>
+    </fieldset>
+    <fieldset><legend>Положение</legend>
+      <label class="row">Масштаб <input type="range" id="scale" min="0.02" max="0.4" step="0.0005"><span class="v" id="scale-v"></span></label>
+      <label class="row">X <input type="range" id="x" min="-300" max="256" step="1"><span class="v" id="x-v"></span></label>
+      <label class="row">Y <input type="range" id="y" min="-300" max="240" step="1"><span class="v" id="y-v"></span></label>
+      <label class="row">Поворот° <input type="range" id="rotate" min="-180" max="180" step="0.5"><span class="v" id="rotate-v"></span></label>
+    </fieldset>
+    <fieldset><legend>Обрезка фото (пиксели фото)</legend>
+      <label class="row">Слева <input type="range" id="crop-l" min="0" step="1"><span class="v" id="crop-l-v"></span></label>
+      <label class="row">Сверху <input type="range" id="crop-t" min="0" step="1"><span class="v" id="crop-t-v"></span></label>
+      <label class="row">Справа <input type="range" id="crop-r" min="0" step="1"><span class="v" id="crop-r-v"></span></label>
+      <label class="row">Снизу <input type="range" id="crop-b" min="0" step="1"><span class="v" id="crop-b-v"></span></label>
+    </fieldset>
+    <fieldset><legend>Растушёвка краёв (пиксели NES)</legend>
+      <label class="chk"><input type="checkbox" id="feather-link"> все края вместе</label>
+      <label class="row">Слева <input type="range" id="feather-l" min="0" max="48" step="1"><span class="v" id="feather-l-v"></span></label>
+      <label class="row">Сверху <input type="range" id="feather-t" min="0" max="48" step="1"><span class="v" id="feather-t-v"></span></label>
+      <label class="row">Справа <input type="range" id="feather-r" min="0" max="48" step="1"><span class="v" id="feather-r-v"></span></label>
+      <label class="row">Снизу <input type="range" id="feather-b" min="0" max="48" step="1"><span class="v" id="feather-b-v"></span></label>
+    </fieldset>
+    <fieldset><legend>Тон</legend>
+      <label class="row">Яркость <input type="range" id="brightness" min="-100" max="100" step="1"><span class="v" id="brightness-v"></span></label>
+      <label class="row">Контраст <input type="range" id="contrast" min="-100" max="100" step="1"><span class="v" id="contrast-v"></span></label>
+      <label class="chk"><input type="checkbox" id="pixel-art"> картинка уже в цветах NES (пиксель-арт): без дизеринга, ближайший цвет</label>
+      <label class="row">Порог чёрного <input type="range" id="black" min="0" max="90" step="1"><span class="v" id="black-v"></span></label>
+    </fieldset>
+    <fieldset><legend>Вид</legend>
+      <label class="row">Фото в области <input type="range" id="opacity" min="0" max="1" step="0.05" value="1"><span class="v" id="opacity-v"></span></label>
+      <label class="row">Фото вне области <input type="range" id="ghost" min="0" max="1" step="0.05" value="0.45"><span class="v" id="ghost-v"></span></label>
+      <label class="chk"><input type="checkbox" id="show-area" checked> показывать рамки областей</label>
+    </fieldset>
+    <div class="actions">
+      <button id="save">Сохранить</button>
+      <button id="build" class="primary">Сохранить и собрать ROM</button>
+      <button id="reset">Сбросить к началу</button>
+    </div>
+    <pre id="log"></pre>
+  </aside>
+</main>
+<script>
+let S = 3;              // stage pixels per NES pixel (the view's zoom)
+const L = 4;            // layer pixels per NES pixel (the layer the converter reads: 1024 x 960)
+const $ = (id) => document.getElementById(id);
+const stage = $('stage'), ctx = stage.getContext('2d');
+let screens = [], photos = [], cur = null, sel = 0, view = 'edit', tool = 'move', peek = false, dirty = false;
+let looking = false, lookAgain = false, lookTimer = 0, lookStamp = 0;
+const imgs = {};
+const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+// (a fresh copy each page load and each pick from the list: a photo replaced under the same name shows anew)
+const photoImg = async (p, fresh = false) => { if (fresh) delete imgs[p]; return (imgs[p] ??= await load('/' + p + '?v=' + Date.now())); };
+const P = () => cur.edit.pieces[sel];
+
+async function init() {
+  const r = await fetch('/api/edits').then((r) => r.json());
+  screens = r.screens; photos = r.photos || [];
+  $('tabs').innerHTML = screens.map((s) => `<button data-screen="${s.name}">${s.title}</button>`).join(' ');
+  for (const b of document.querySelectorAll('[data-screen]')) b.onclick = () => select(b.dataset.screen);
+  $('photo').innerHTML = photos.map((p) => `<option value="${p}">${p.replace(/^art\//, '')}</option>`).join('');
+  let want = 'title'; try { want = localStorage.getItem('swap-screen') || want; } catch {}
+  await select(screens.find((s) => s.name === want) ? want : screens[0].name);
+}
+
+async function select(name) {
+  if (cur && dirty) keepDraft();
+  cur = screens.find((s) => s.name === name); sel = 0;
+  try { localStorage.setItem('swap-screen', name); } catch {}
+  for (const b of document.querySelectorAll('[data-screen]')) b.classList.toggle('on', b.dataset.screen === name);
+  let draft = null; try { draft = JSON.parse(localStorage.getItem(draftKey(name)) || 'null'); } catch {}
+  const restored = draft && JSON.stringify(draft) !== JSON.stringify(cur.edit);
+  if (restored) cur.edit = draft;
+  for (const p of cur.edit.pieces) await photoImg(p.photo);
+  cur.beforeImg = await load(cur.before + '?v=' + Date.now());
+  cur.afterImg = cur.after ? await load(cur.after) : null;
+  dirty = !!restored;
+  selectPiece(0);
+  status(restored ? 'восстановлен несохранённый черновик' : cur.saved ? 'сохранено ранее' : 'ещё не сохранено (начальное положение)');
+  lookStamp++;
+  if (view === 'nes') look();
+}
+
+function selectPiece(i) {
+  sel = Math.max(0, Math.min(cur.edit.pieces.length - 1, i));
+  $('pieces').innerHTML = cur.edit.pieces.map((p, k) => `<button data-piece="${k}" class="${k === sel ? 'on' : ''}">${k + 1}${p.name ? ' · ' + p.name : ''}</button>`).join('');
+  for (const b of document.querySelectorAll('[data-piece]')) b.onclick = () => selectPiece(Number(b.dataset.piece));
+  $('remove').disabled = cur.edit.pieces.length < 2;
+  const im = imgs[P().photo];
+  if (![...$('photo').options].some((o) => o.value === P().photo)) $('photo').insertAdjacentHTML('beforeend', `<option value="${P().photo}">${P().photo}</option>`);
+  $('photo').value = P().photo;
+  for (const k of ['l', 'r']) $('crop-' + k).max = Math.floor(im.naturalWidth * 0.95);
+  for (const k of ['t', 'b']) $('crop-' + k).max = Math.floor(im.naturalHeight * 0.95);
+  syncInputs(); draw();
+}
+
+// ---- the selected piece <-> the controls (the black threshold is the screen's)
+const FIELDS = ['scale', 'x', 'y', 'rotate', 'brightness', 'contrast'];
+function syncInputs() {
+  const p = P();
+  for (const f of FIELDS) $(f).value = p[f] ?? 0;
+  $('black').value = cur.edit.black ?? 30;
+  $('pixel-art').checked = !!cur.edit.pixelArt;
+  for (const k of 'ltrb') { $('crop-' + k).value = p.crop[k]; $('feather-' + k).value = p.feather[k]; }
+  showValues();
+}
+function showValues() {
+  for (const id of [...FIELDS, 'black', 'opacity', 'ghost', ...'ltrb'.split('').flatMap((k) => ['crop-' + k, 'feather-' + k])]) {
+    const v = Number($(id).value);
+    $(id + '-v').textContent = id === 'scale' ? v.toFixed(4) : (id === 'opacity' || id === 'ghost') ? v.toFixed(2) : id === 'rotate' ? v.toFixed(1) : Math.round(v);
+  }
+}
+for (const f of FIELDS) $(f).addEventListener('input', () => { P()[f] = Number($(f).value); changed(); });
+$('black').addEventListener('input', () => { cur.edit.black = Number($('black').value); changed(); });
+$('pixel-art').addEventListener('change', () => { cur.edit.pixelArt = $('pixel-art').checked; changed(); });
+for (const k of 'ltrb') {
+  $('crop-' + k).addEventListener('input', () => { P().crop[k] = Number($('crop-' + k).value); changed(); });
+  $('feather-' + k).addEventListener('input', () => {
+    const v = Number($('feather-' + k).value);
+    if ($('feather-link').checked) for (const j of 'ltrb') P().feather[j] = v; else P().feather[k] = v;
+    syncInputs(); changed();
+  });
+}
+for (const id of ['opacity', 'ghost']) $(id).addEventListener('input', () => { showValues(); draw(); });
+$('show-area').addEventListener('change', draw);
+$('photo').addEventListener('change', async () => { P().photo = $('photo').value; await photoImg(P().photo, true); P().crop = { l: 0, t: 0, r: 0, b: 0 }; selectPiece(sel); changed(); });
+// The whole photo, the part that showed staying where it was.
+$('whole').onclick = () => {
+  const p = P(), c = p.crop;
+  if (p.rotate) { const a = p.rotate * Math.PI / 180, im = imgs[p.photo];
+    // centre of the cropped piece vs the whole photo's centre, turned
+    const cw = im.naturalWidth - c.l - c.r, ch = im.naturalHeight - c.t - c.b;
+    const dx = (im.naturalWidth / 2 - (c.l + cw / 2)) * p.scale, dy = (im.naturalHeight / 2 - (c.t + ch / 2)) * p.scale;
+    const cx = p.x + cw * p.scale / 2 + dx * Math.cos(a) - dy * Math.sin(a), cy = p.y + ch * p.scale / 2 + dx * Math.sin(a) + dy * Math.cos(a);
+    p.x = cx - im.naturalWidth * p.scale / 2; p.y = cy - im.naturalHeight * p.scale / 2;
+  } else { p.x -= c.l * p.scale; p.y -= c.t * p.scale; }
+  p.x = Math.round(p.x * 4) / 4; p.y = Math.round(p.y * 4) / 4;
+  p.crop = { l: 0, t: 0, r: 0, b: 0 };
+  syncInputs(); changed();
+};
+$('add').onclick = () => {
+  const p = structuredClone(P());
+  p.crop = { l: 0, t: 0, r: 0, b: 0 }; p.feather = { l: 0, t: 0, r: 0, b: 0 }; delete p.name;
+  p.area = { x0: 104, y0: 96, x1: 152, y1: 144 };
+  cur.edit.pieces.push(p);
+  selectPiece(cur.edit.pieces.length - 1); changed();
+  status('новая область — нарисуй её рамку («Область замены») и подвинь фото');
+};
+$('remove').onclick = () => {
+  if (cur.edit.pieces.length < 2) return;
+  twice($('remove'), `Точно удалить ${sel + 1}? Нажми ещё раз`, () => { cur.edit.pieces.splice(sel, 1); selectPiece(sel - 1); changed(); });
+};
+// The unsaved edit kept in this browser (a reload or a restarted server does not lose it); cleared on save.
+const draftKey = (name) => 'swap-draft-' + name;
+function keepDraft() { try { localStorage.setItem(draftKey(cur.name), JSON.stringify(cur.edit)); } catch {} }
+function dropDraft() { try { localStorage.removeItem(draftKey(cur.name)); } catch {} }
+// "Are you sure": the button asks on its first press and acts on a second one within 3 s.
+function twice(btn, ask, act) {
+  if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = btn.dataset.label; clearTimeout(btn._t); act(); return; }
+  btn.dataset.label = btn.textContent; btn.dataset.armed = '1'; btn.textContent = ask;
+  btn._t = setTimeout(() => { delete btn.dataset.armed; btn.textContent = btn.dataset.label; }, 3000);
+}
+function changed() {
+  dirty = true; showValues(); draw(); status('не сохранено'); lookStamp++; keepDraft();
+  // In the NES view, a fresh look a moment after the last change.
+  if (view === 'nes') { clearTimeout(lookTimer); lookTimer = setTimeout(look, 900); }
+}
+// The quick look: the current (unsaved) layer laid out and converted by the server; no ROM is written.
+async function look() {
+  if (looking) { lookAgain = true; return; }
+  looking = true; lookAgain = false;
+  const stamp = lookStamp, screen = cur;
+  const t0 = performance.now();
+  status('считаю, как будет на NES…');
+  try {
+    const r = await fetch('/api/preview/' + screen.name, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ edit: screen.edit, layer: layer().toDataURL('image/png') }) });
+    const j = await r.json();
+    if (r.status === 409) { lookAgain = true; return; }
+    if (!r.ok) throw new Error(j.error);
+    screen.nesImg = await load(j.url); screen.nesStamp = stamp;
+    $('log').textContent = j.log;
+    status(`на NES: ${((performance.now() - t0) / 1000).toFixed(1)} с · клеток с фото ${j.given} из ${j.wanted}${j.given < j.wanted ? ' (тайлов не хватило — остальные чёрные)' : ''}${dirty ? ' · не сохранено' : ''}`);
+    if (screen === cur) draw();
+  } catch (e) { status('ошибка: ' + e.message); }
+  finally {
+    looking = false;
+    if (lookAgain || (cur === screen && view === 'nes' && lookStamp !== stamp)) setTimeout(look, lookAgain ? 1500 : 0);
+  }
+}
+
+// ---- a piece's layer: the cropped photo scaled and turned to its place, its edges faded to black
+function pieceLayer(p) {
+  const im = imgs[p.photo], W = im.naturalWidth, H = im.naturalHeight;
+  const c = document.createElement('canvas'); c.width = 256 * L; c.height = 240 * L;
+  const g = c.getContext('2d');
+  const cw = Math.max(1, W - p.crop.l - p.crop.r), ch = Math.max(1, H - p.crop.t - p.crop.b);
+  const dw = Math.max(1, Math.round(cw * p.scale * L)), dh = Math.max(1, Math.round(ch * p.scale * L));
+  const q = document.createElement('canvas'); q.width = dw; q.height = dh;
+  const qg = q.getContext('2d'); qg.imageSmoothingQuality = 'high';
+  // Pixel art blown up: its pixels kept square (no smoothing), so the converter gets them back exactly.
+  const sharp = cur.edit.pixelArt && p.scale * L >= 1;
+  qg.imageSmoothingEnabled = !sharp;
+  qg.filter = `brightness(${1 + p.brightness / 100}) contrast(${1 + p.contrast / 100})`;
+  qg.drawImage(im, p.crop.l, p.crop.t, cw, ch, 0, 0, dw, dh);
+  qg.filter = 'none';
+  // Each edge's fade: alpha multiplied by a ramp from 0 at the edge to 1 at `feather` pixels in.
+  qg.globalCompositeOperation = 'destination-in';
+  const ramp = (x0, y0, x1, y1) => { const gr = qg.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)'); qg.fillStyle = gr; qg.fillRect(0, 0, dw, dh); };
+  const f = p.feather;
+  if (f.l) ramp(0, 0, f.l * L, 0);
+  if (f.r) ramp(dw, 0, dw - f.r * L, 0);
+  if (f.t) ramp(0, 0, 0, f.t * L);
+  if (f.b) ramp(0, dh, 0, dh - f.b * L);
+  // Turned round the piece's centre (x, y stay its unturned top-left corner).
+  g.translate(p.x * L + dw / 2, p.y * L + dh / 2);
+  g.rotate((p.rotate || 0) * Math.PI / 180);
+  g.imageSmoothingQuality = 'high';
+  g.imageSmoothingEnabled = !(sharp && !p.rotate);
+  g.drawImage(q, -dw / 2, -dh / 2);
+  return c;
+}
+// The layer the converter reads: black, each piece only inside its own area (a later one over an earlier one).
+function layer(layers) {
+  const c = document.createElement('canvas'); c.width = 256 * L; c.height = 240 * L;
+  const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height);
+  cur.edit.pieces.forEach((p, i) => {
+    const a = p.area; g.save(); g.beginPath(); g.rect(a.x0 * L, a.y0 * L, (a.x1 - a.x0) * L, (a.y1 - a.y0) * L); g.clip();
+    g.fillRect(a.x0 * L, a.y0 * L, (a.x1 - a.x0) * L, (a.y1 - a.y0) * L);
+    g.drawImage(layers ? layers[i] : pieceLayer(p), 0, 0); g.restore();
+  });
+  return c;
+}
+
+// ---- drawing the stage
+const layerCache = new Map();
+const cached = (p) => { const k = JSON.stringify(p); let c = layerCache.get(k); if (!c) { c = pieceLayer(p); if (layerCache.size > 24) layerCache.clear(); layerCache.set(k, c); } return c; };
+function draw() {
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, stage.width, stage.height);
+  const v = peek ? 'before' : view;
+  if (v === 'anim') {
+    const im = animFrames[animFrame];
+    if (im) ctx.drawImage(im, 0, 0, 256 * S, 240 * S);
+    else { ctx.fillStyle = '#9a9a9a'; ctx.font = '16px system-ui'; ctx.fillText('Анимации нет — у экрана её нет или она ещё не собрана', 24, 40); }
+    return;
+  }
+  if (v === 'nes') {
+    ctx.drawImage(cur.nesImg ?? cur.beforeImg, 0, 0, 256 * S, 240 * S);
+    if (!cur.nesImg) { ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(0, 0, stage.width, 40); ctx.fillStyle = '#ffcc33'; ctx.font = '16px system-ui'; ctx.fillText('Считаю, как это будет на NES… (первый раз для экрана ~30 с)', 16, 26); }
+    if ($('show-area').checked) frames();
+    return;
+  }
+  if (v === 'after') {
+    if (cur.afterImg) ctx.drawImage(cur.afterImg, 0, 0, 256 * S, 240 * S);
+    else { ctx.fillStyle = '#9a9a9a'; ctx.font = '16px system-ui'; ctx.fillText('Ещё не собрано — нажми «Сохранить и собрать ROM»', 24, 40); }
+    return;
+  }
+  ctx.drawImage(cur.beforeImg, 0, 0, 256 * S, 240 * S);
+  if (v === 'before') return;
+  const layers = cur.edit.pieces.map(cached);
+  ctx.save(); ctx.imageSmoothingEnabled = true;
+  // The selected piece's whole photo, faintly, to place it; then every piece inside its area.
+  ctx.globalAlpha = Number($('ghost').value);
+  ctx.drawImage(layers[sel], 0, 0, 256 * S, 240 * S);
+  ctx.globalAlpha = Number($('opacity').value);
+  ctx.drawImage(layer(layers), 0, 0, 256 * S, 240 * S);
+  ctx.restore();
+  // …but outside the areas the game shows through again (the composite is black there).
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, stage.width, stage.height);
+  for (const p of cur.edit.pieces) { const a = p.area; ctx.rect(a.x0 * S, a.y0 * S, (a.x1 - a.x0) * S, (a.y1 - a.y0) * S); }
+  ctx.clip('evenodd');
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(cur.beforeImg, 0, 0, 256 * S, 240 * S);
+  ctx.imageSmoothingEnabled = true; ctx.globalAlpha = Number($('ghost').value); ctx.drawImage(layers[sel], 0, 0, 256 * S, 240 * S);
+  ctx.restore();
+  if ($('show-area').checked) frames();
+}
+function frames() {
+  {
+    cur.edit.pieces.forEach((p, i) => {
+      const a = p.area, on = i === sel;
+      ctx.save(); ctx.strokeStyle = on ? '#ffcc33' : '#8a8a8a'; ctx.lineWidth = 2; ctx.setLineDash([8, 6]);
+      ctx.strokeRect(a.x0 * S + 1, a.y0 * S + 1, (a.x1 - a.x0) * S - 2, (a.y1 - a.y0) * S - 2);
+      ctx.setLineDash([]); ctx.fillStyle = on ? '#ffcc33' : '#8a8a8a';
+      if (on) for (const [hx, hy] of [[a.x0, a.y0], [a.x1, a.y0], [a.x0, a.y1], [a.x1, a.y1]]) ctx.fillRect(hx * S - 5, hy * S - 5, 10, 10);
+      ctx.font = 'bold 14px system-ui'; ctx.fillText(String(i + 1), a.x0 * S + 6, a.y0 * S + 18);
+      ctx.restore();
+    });
+  }
+}
+
+// ---- mouse: move / zoom / turn the selected piece's photo, or set its area (snapped to 8-pixel cells)
+const nesAt = (ev) => { const r = stage.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width * 256, (ev.clientY - r.top) / r.height * 240]; };
+const snap = (v, max) => Math.max(0, Math.min(max, Math.round(v / 8) * 8));
+const inside = (a, x, y) => x > a.x0 && x < a.x1 && y > a.y0 && y < a.y1;
+let drag = null;
+const editable = () => view === 'edit' || view === 'nes';
+stage.addEventListener('pointerdown', (ev) => {
+  if (!editable()) return;
+  stage.setPointerCapture(ev.pointerId);
+  const [x, y] = nesAt(ev);
+  // A click inside another area (not the selected one) selects it.
+  if (!inside(P().area, x, y)) { const k = cur.edit.pieces.findIndex((p) => inside(p.area, x, y)); if (k >= 0 && k !== sel) selectPiece(k); }
+  const a = P().area, near = (p, q) => Math.abs(p - q) < 4;
+  if (tool === 'area') {
+    const ex = near(x, a.x0) ? 'x0' : near(x, a.x1) ? 'x1' : null, ey = near(y, a.y0) ? 'y0' : near(y, a.y1) ? 'y1' : null;
+    if (ex || ey) drag = { kind: 'edge', ex, ey };
+    else if (inside(a, x, y) && ev.shiftKey) drag = { kind: 'area-move', x, y, a0: { ...a } };
+    else if (inside(a, x, y)) drag = null;
+    else drag = { kind: 'area-new', x, y };
+  } else drag = { kind: 'photo', x, y, px: P().x, py: P().y };
+});
+stage.addEventListener('pointermove', (ev) => {
+  if (!drag) return;
+  const [x, y] = nesAt(ev), a = P().area;
+  if (drag.kind === 'photo') { P().x = Math.round(drag.px + x - drag.x); P().y = Math.round(drag.py + y - drag.y); syncInputs(); }
+  else if (drag.kind === 'edge') { if (drag.ex) a[drag.ex] = snap(x, 256); if (drag.ey) a[drag.ey] = snap(y, 240); }
+  else if (drag.kind === 'area-new') { a.x0 = snap(Math.min(x, drag.x), 256); a.x1 = snap(Math.max(x, drag.x), 256); a.y0 = snap(Math.min(y, drag.y), 240); a.y1 = snap(Math.max(y, drag.y), 240); }
+  else if (drag.kind === 'area-move') { const dx = Math.round((x - drag.x) / 8) * 8, dy = Math.round((y - drag.y) / 8) * 8; Object.assign(a, { x0: drag.a0.x0 + dx, x1: drag.a0.x1 + dx, y0: drag.a0.y0 + dy, y1: drag.a0.y1 + dy }); }
+  if (a.x0 > a.x1) [a.x0, a.x1] = [a.x1, a.x0];
+  if (a.y0 > a.y1) [a.y0, a.y1] = [a.y1, a.y0];
+  changed();
+});
+stage.addEventListener('pointerup', () => { drag = null; });
+stage.addEventListener('wheel', (ev) => {
+  if (!editable()) return;
+  ev.preventDefault();
+  const p = P();
+  if (ev.altKey) { p.rotate = Math.round(((p.rotate || 0) + Math.sign(ev.deltaY) * (ev.shiftKey ? 5 : 0.5)) * 2) / 2; syncInputs(); changed(); return; }
+  const [x, y] = nesAt(ev), k = Math.pow(1.0015, -ev.deltaY);
+  // Zoom round the cursor: the photo point under it stays under it.
+  p.x = Math.round((x - (x - p.x) * k) * 4) / 4; p.y = Math.round((y - (y - p.y) * k) * 4) / 4; p.scale = Math.max(0.005, p.scale * k);
+  syncInputs(); changed();
+}, { passive: false });
+addEventListener('keydown', (ev) => {
+  if (ev.target.tagName === 'SELECT') return;
+  if (ev.code === 'Space') { ev.preventDefault(); if (!peek) { peek = true; draw(); } return; }
+  const d = ev.shiftKey ? 8 : 1, m = { ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, -d], ArrowDown: [0, d] }[ev.key];
+  if (m && editable() && ev.target.type !== 'range') { ev.preventDefault(); P().x += m[0]; P().y += m[1]; syncInputs(); changed(); }
+});
+addEventListener('keyup', (ev) => { if (ev.code === 'Space') { peek = false; draw(); } });
+// ▶: the last build's frames played by their timeline (holds in NES frames, 60 a second).
+let animFrames = [], animTimeline = [], animFrame = 0, animTimer = 0;
+async function playAnim() {
+  clearTimeout(animTimer);
+  const r = await fetch('/api/anim/' + cur.name).then((r) => r.json());
+  animFrames = await Promise.all(r.frames.map(load)); animTimeline = r.timeline || [];
+  let step = 0;
+  const next = () => {
+    if (view !== 'anim' || !animTimeline.length) return;
+    const [n, hold] = animTimeline[step];
+    animFrame = n; draw();
+    step = (step + 1) % animTimeline.length;
+    // (a hold of 0 is "stays" — the finger kept up: shown 2 s here before the loop starts again)
+    animTimer = setTimeout(next, (hold || 120) * 1000 / 60);
+  };
+  next(); draw();
+}
+function setView(v) { view = v; if (v === 'anim') playAnim(); for (const o of document.querySelectorAll('[data-view]')) o.classList.toggle('on', o.dataset.view === v); draw(); if (v === 'nes' && (!cur.nesImg || cur.nesStamp !== lookStamp)) look(); }
+for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => setView(b.dataset.view);
+function setZoom(w) {
+  // The stage drawn at that many pixels per NES pixel (sharper than stretching), the photo layer with it.
+  S = w / 256; stage.width = 256 * S; stage.height = 240 * S; stage.style.width = w + 'px';
+  for (const o of document.querySelectorAll('[data-zoom]')) o.classList.toggle('on', Number(o.dataset.zoom) === w);
+  try { localStorage.setItem('swap-zoom', String(w)); } catch {}
+  if (cur) draw();
+}
+for (const b of document.querySelectorAll('[data-zoom]')) b.onclick = () => setZoom(Number(b.dataset.zoom));
+try { const z = Number(localStorage.getItem('swap-zoom')); if (z) setZoom(z); } catch {}
+for (const b of document.querySelectorAll('[data-tool]')) b.onclick = () => { tool = b.dataset.tool; for (const o of document.querySelectorAll('[data-tool]')) o.classList.toggle('on', o === b); stage.classList.toggle('area', tool === 'area'); };
+
+// ---- save / build
+function status(s) { $('status').textContent = s; }
+async function save() {
+  const r = await fetch('/api/edits/' + cur.name, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ edit: cur.edit, layer: layer().toDataURL('image/png') }) });
+  if (!r.ok) throw new Error((await r.json()).error);
+  dirty = false; cur.saved = true; dropDraft(); status('сохранено');
+}
+$('save').onclick = () => save().catch((e) => status('ошибка: ' + e.message));
+$('build').onclick = async () => {
+  const b = $('build'); b.disabled = true;
+  try {
+    await save();
+    status('собираю ROM… (около минуты: эмулятор доходит до каждого экрана)');
+    $('log').textContent = '';
+    const r = await fetch('/api/build', { method: 'POST' }).then((r) => r.json());
+    $('log').textContent = (r.log || r.error || '').trim();
+    if (!r.ok) { status('сборка не удалась — смотри лог'); return; }
+    for (const s of screens) if (r.after?.[s.name]) s.after = r.after[s.name];
+    cur.afterImg = await load(cur.after);
+    status(`собрано за ${r.seconds} с → out/t2-boss-screens.nes`);
+    setView('after');
+  } catch (e) { status('ошибка: ' + e.message); }
+  finally { b.disabled = false; }
+};
+$('reset').onclick = () => twice($('reset'), 'Все области к началу? Нажми ещё раз', async () => {
+  cur.edit = structuredClone(cur.seed);
+  for (const p of cur.edit.pieces) await photoImg(p.photo);
+  selectPiece(0); changed();
+});
+// No 'leave the page?' question: an unsaved edit is kept as the screen's draft (keepDraft) and comes back.
+init();
+</script>
+</body></html>

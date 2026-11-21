@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T2 — текст игры</title>
+<style>
+  :root { --bg: #16181c; --panel: #1f2228; --line: #2c3038; --text: #e6e6e6; --dim: #8a8f99; --accent: #5ab0ff; --ok: #57c27a; --bad: #ff6b6b; --warn: #f2b84b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 16px; margin: 0 8px 0 0; }
+  input[type=search] { flex: 1 1 220px; min-width: 160px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+  button { background: var(--accent); color: #08121e; border: 0; border-radius: 6px; padding: 7px 16px; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.ghost { background: transparent; color: var(--dim); border: 1px solid var(--line); padding: 2px 8px; font-weight: 400; }
+  label { color: var(--dim); display: flex; gap: 6px; align-items: center; }
+  #status { color: var(--dim); min-height: 1.4em; flex-basis: 100%; }
+  #status.ok { color: var(--ok); } #status.bad { color: var(--bad); }
+  main { padding: 8px 16px 40px; }
+  h2 { font-size: 13px; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; margin: 20px 0 6px; }
+  .row { display: grid; grid-template-columns: 120px 1fr 1fr 64px 28px; gap: 10px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .row.group { border-top: 2px solid var(--line); }
+  .where { color: var(--dim); font: 11px ui-monospace, monospace; }
+  .orig, .edit { font: 15px/1.3 ui-monospace, Menlo, monospace; letter-spacing: .04em; white-space: pre; }
+  .orig { color: #cfd6e0; overflow-x: auto; }
+  .edit { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; }
+  .edit.changed { border-color: var(--warn); }
+  .edit.wrong { border-color: var(--bad); }
+  .count { color: var(--dim); font: 12px ui-monospace, monospace; text-align: right; }
+  .count.over { color: var(--bad); }
+  .note { grid-column: 3 / 6; color: var(--bad); font-size: 12px; }
+  h2.scene { text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--accent); margin-top: 26px; }
+  h2.scene small { color: var(--dim); font-weight: 400; margin-left: 8px; }
+  .hidden { display: none; }
+  @media (max-width: 760px) { .row { grid-template-columns: 1fr 52px 28px; } .where { grid-column: 1 / 4; } .orig { grid-column: 1 / 4; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Текст игры</h1>
+  <input type="search" id="find" placeholder="Найти…">
+  <label id="sceneSwitch"><input type="checkbox" id="byScene" checked> по сценам</label>
+  <label><input type="checkbox" id="loose"> обрывки и таблицы</label>
+  <label><input type="checkbox" id="onlyChanged"> только изменённые</label>
+  <button id="save" disabled>Сохранить</button>
+  <div id="status">Слева — как в игре, справа — правка. Строка не длиннее исходной (короче — добьётся пробелами). Буквы A–Z, цифры и . ( ) ; : ' ? ! - # , " © $ ®.</div>
+</header>
+<main id="list"></main>
+<script>
+const FONT = new Set([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .();:\'?!-#,"©$®']);
+let lines = [], saved = {}, dirty = false, scenes = null;
+const $ = (s) => document.querySelector(s);
+const status = (t, cls = '') => { const s = $('#status'); s.textContent = t; s.className = cls; };
+
+function check(text, room) {
+  const t = text.toUpperCase().replace(/[“”]/g, '"').replace(/’/g, "'");
+  let n = 0; const bad = [];
+  for (let i = 0; i < t.length; i++) {
+    if (/^\{[0-9A-F]{2}\}/.test(t.slice(i))) { n++; i += 3; continue; }
+    n++; if (!FONT.has(t[i])) bad.push(t[i]);
+  }
+  return { n, bad, over: n > room };
+}
+
+// (what is typed, kept across re-renders: the order switch draws the rows anew)
+const typed = {};
+
+function makeRow(l, group) {
+  const row = document.createElement('div');
+  row.className = 'row' + (group ? ' group' : '');
+  row.dataset.kind = l.kind; row.dataset.offset = l.offset;
+  const where = document.createElement('div'); where.className = 'where';
+  where.textContent = `${l.offset.toString(16).toUpperCase().padStart(5, '0')}${l.col >= 0 ? ` · ${l.col},${l.row}` : ''}`;
+  where.title = `файл $${l.offset.toString(16)} · банк ${l.bank} $${l.cpu.toString(16)}${l.wait ? ` · пауза ${l.wait}` : ''}`;
+  const orig = document.createElement('div'); orig.className = 'orig'; orig.textContent = l.text;
+  const edit = document.createElement('input'); edit.className = 'edit'; edit.spellcheck = false;
+  edit.value = typed[l.offset] ?? saved[l.offset] ?? l.text;
+  const count = document.createElement('div'); count.className = 'count';
+  const reset = document.createElement('button'); reset.className = 'ghost'; reset.textContent = '↺'; reset.title = 'вернуть как в игре';
+  const note = document.createElement('div'); note.className = 'note hidden';
+  if (l.block) {
+    // (a block's line: the block's text, set in src/text/blocks.json — the lines' room shared, not editable here)
+    edit.value = l.block; edit.disabled = true; edit.classList.add('changed');
+    count.textContent = 'блок'; reset.disabled = true;
+    note.textContent = 'задано блоком: строки и перенос между ними переложены вместе (правится в blocks.json)';
+    note.classList.remove('hidden');
+    row.append(where, orig, edit, count, reset, note);
+    return row;
+  }
+  const update = () => {
+    const c = check(edit.value, l.room);
+    count.textContent = `${c.n}/${l.room}`; count.classList.toggle('over', c.over);
+    edit.classList.toggle('changed', edit.value !== l.text);
+    edit.classList.toggle('wrong', c.over || c.bad.length > 0);
+    note.textContent = c.bad.length ? `нет в шрифте игры: ${[...new Set(c.bad)].join(' ')}` : c.over ? `длиннее строки игры на ${c.n - l.room}` : '';
+    note.classList.toggle('hidden', !note.textContent);
+  };
+  edit.addEventListener('input', () => {
+    // (the font has capitals only: typed as they will show)
+    const at = edit.selectionStart, up = edit.value.toUpperCase();
+    if (up !== edit.value) { edit.value = up; edit.setSelectionRange(at, at); }
+    typed[l.offset] = edit.value;
+    update(); dirty = true; $('#save').disabled = false; status('Есть несохранённые правки.');
+  });
+  reset.addEventListener('click', () => { edit.value = l.text; edit.dispatchEvent(new Event('input')); });
+  update();
+  row.append(where, orig, edit, count, reset, note);
+  return row;
+}
+
+function render() {
+  const list = $('#list'); list.innerHTML = '';
+  if (scenes && $('#byScene').checked) {
+    // by scene, in the order the game shows them (src/text/scenes.json: when each line is first read)
+    const by = new Map();
+    for (const l of lines) {
+      const s = scenes.lines[l.offset];
+      const k = s ? s.scene : scenes.scenes.length;
+      if (!by.has(k)) by.set(k, []);
+      by.get(k).push([s ? s.order : 1e9, l]);
+    }
+    for (const k of [...by.keys()].sort((a, b) => a - b)) {
+      const sc = scenes.scenes[k] ?? { title: 'Без сцены', frame: -1 };
+      const h = document.createElement('h2'); h.className = 'scene'; h.dataset.scene = k;
+      h.textContent = `${k + 1}. ${sc.title}`;
+      if (sc.frame >= 0) { const sm = document.createElement('small'); sm.textContent = `кадр ${sc.frame}`; h.append(sm); }
+      list.append(h);
+      for (const [, l] of by.get(k).sort((a, b) => a[0] - b[0])) list.append(makeRow(l, false));
+    }
+  } else {
+    const sections = [['script', 'Сценарии (строка после курсора)'], ['first', 'Первые строки (курсор поставлен иначе; среди них есть таблицы шрифта)'], ['loose', 'Обрывки без курсора: слова миссий, таблицы']];
+    for (const [kind, title] of sections) {
+      const h = document.createElement('h2'); h.textContent = title; h.dataset.kind = kind; list.append(h);
+      let prev = null;
+      for (const l of lines.filter((x) => x.kind === kind)) {
+        list.append(makeRow(l, prev && l.offset - (prev.offset + prev.length) > 8));
+        prev = l;
+      }
+    }
+  }
+  filter();
+}
+
+function filter() {
+  const q = $('#find').value.trim().toUpperCase(), loose = $('#loose').checked, only = $('#onlyChanged').checked;
+  for (const row of document.querySelectorAll('.row')) {
+    const l = lines.find((x) => String(x.offset) === row.dataset.offset);
+    const edit = row.querySelector('.edit');
+    const show = (row.dataset.kind !== 'loose' || loose) && (!q || l.text.includes(q) || edit.value.toUpperCase().includes(q)) && (!only || edit.value !== l.text);
+    row.classList.toggle('hidden', !show);
+  }
+  for (const h of document.querySelectorAll('h2')) {
+    if (h.dataset.scene !== undefined) {
+      // (a scene's title shown while any of its rows is)
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName !== 'H2') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.classList.toggle('hidden', !any);
+    } else h.classList.toggle('hidden', h.dataset.kind === 'loose' && !loose);
+  }
+}
+
+async function save() {
+  const edits = {};
+  for (const row of document.querySelectorAll('.row')) {
+    const l = lines.find((x) => String(x.offset) === row.dataset.offset), v = row.querySelector('.edit').value;
+    if (v !== l.text) edits[l.offset] = v;
+  }
+  $('#save').disabled = true; status('Сохраняю…');
+  const r = await fetch('/api/texts', { method: 'POST', body: JSON.stringify({ edits }) }).then((x) => x.json());
+  if (r.error) { status('Ошибка: ' + r.error, 'bad'); $('#save').disabled = false; return; }
+  saved = Object.fromEntries(Object.entries(edits).filter(([k]) => !(k in r.faults)));
+  dirty = false;
+  const bad = Object.keys(r.faults).length;
+  status(`Сохранено: ${r.runs} строк в boss-skin.lua${bad ? `, ${bad} не подошли (см. красные)` : ''}. Перезапусти скрипт в FCEUX.`, bad ? 'bad' : 'ok');
+  if (bad) $('#save').disabled = false;
+}
+
+$('#find').addEventListener('input', filter);
+$('#loose').addEventListener('change', filter);
+$('#onlyChanged').addEventListener('change', filter);
+$('#byScene').addEventListener('change', render);
+$('#save').addEventListener('click', save);
+window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+fetch('/api/texts').then((r) => r.json()).then((d) => {
+  lines = d.lines; saved = d.edits; scenes = d.scenes;
+  if (!scenes) $('#sceneSwitch').classList.add('hidden');
+  render();
+});
+</script>
+</body>
+</html>
