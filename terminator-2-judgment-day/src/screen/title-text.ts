@@ -1,5 +1,6 @@
 /**
- * The title's subtitle (STATUS §40): "JUDGMENT DAY" → "HANGOVER DAY" (was "BAR BOSS DAY", then for a day "BOOZER DAY": §59, §60). The line is row 9 of the logo, cells 19-28
+ * The title's subtitle (STATUS §40): "JUDGMENT DAY" → "BOOZER'S DAY" (was "BAR BOSS DAY", "BOOZER DAY" (§59) and
+ * "HANGOVER DAY" (§60) — the user's last word: one boozer's day, as Mother's Day). The line is row 9 of the logo, cells 19-28
  * (x 152-231, y 72-79), tiles $71-$7A — each on that cell only, in the title's own banks (R0 = $16, R1 = $18 at
  * $0000), palette 3 (greys). So only those ten tiles are redrawn; the logo's script is left as it is.
  * The font: letters 5 wide (A 6), 6 tall (y 74-79), 1-pixel strokes shaded black-grey-white (1-2-3). "DAY" is the
@@ -23,6 +24,8 @@ const GLYPHS: Record<string, string[]> = {
   H: ['1...1', '1...2', '2...2', '33332', '2...3', '1...1'],
   V: ['1...1', '2...2', '2...3', '3...2', '.2.2.', '..3..'],
   Z: ['11233', '...2.', '..3..', '.2...', '2....', '13221'],
+  // The apostrophe: a short tick at the cap height, bright then dim.
+  "'": ['3', '1', '.', '.', '.', '.'],
   // DAY's A as the game has it (columns 63-68; its 68th shares a column with Y's left stroke, left out).
   A: ['12....', '3.2...', '3..1..', '23221.', '1....1', '1.....'],
 };
@@ -40,15 +43,18 @@ function readRow(chr: Uint8Array): number[][] {
   return px;
 }
 
-/** "HANGOVER DAY": JUDGMENT cleared, the new letters laid, DAY kept. */
+/** "BOOZER'S DAY": JUDGMENT cleared, the new letters laid, DAY kept. */
 export function subtitlePixels(chr: Uint8Array): number[][] {
   const px = readRow(chr);
   const at = (rel: number) => ORIGIN + rel - X0; // the text grid's column → the row's x
   for (let y = 2; y < 8; y++) for (let x = at(0); x < at(56); x++) px[y][x] = 0;
   const lay = (g: string[], rel: number) => g.forEach((row, r) => [...row].forEach((ch, k) => { if (ch !== '.') px[2 + r][at(rel) + k] = Number(ch); }));
-  // H A N G O V E R, spaced as the game's (5 wide + 1; A and N 6), 5 before DAY (at 57) as JUDGMENT was.
-  let x = 3;
-  for (const ch of 'HANGOVER') { lay(GLYPHS[ch], x); x += GLYPHS[ch][0].length + 1; }
+  // B O O Z E R ' S, spaced as the game's (5 wide + 1, the apostrophe 1 + 1), the last letter's right edge at 50 as
+  // HANGOVER's R had it, so the gap before DAY (at 57) stays the same.
+  const WORD = "BOOZER'S";
+  const width = [...WORD].reduce((w, ch) => w + GLYPHS[ch][0].length + 1, 0) - 1;
+  let x = 51 - width;
+  for (const ch of WORD) { lay(GLYPHS[ch], x); x += GLYPHS[ch][0].length + 1; }
   return px;
 }
 

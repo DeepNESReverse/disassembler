@@ -1852,9 +1852,11 @@ area only.
   is two bytes ($F2 the whole pixels, $F1 the fraction: `LDA #$FC / STA $F1 / STA $F2`); #$F9.$F9 (113 px) took him
   over the lower platforms — now $FA.$80 (5.5 px a frame, ~94 px). On xrom as `boozer-day.lua` (queued, not pushed).
 
-## §60 Hangover Day: the Corral screens, every CHR lent, the kick, the steel mill's last words (2026-11-21)
+## §60 Boozer's Day: the Corral screens, every CHR lent, the kick, the steel mill's last words (2026-11-21)
 
-- **Name:** HANGOVER DAY on the title (src/screen/title-text.ts) and in the script's header, which now opens with
+- **Name:** BOOZER'S DAY on the title (src/screen/title-text.ts; an apostrophe drawn, the word right-aligned to keep
+  the gap before DAY; for a few hours HANGOVER DAY — the user's last word: one boozer's day, as Mother's Day) and in
+  the script's header, which now opens with
   "Made by xrom - https://xrom.dev" and the link to xrom.dev/mods; on start the script prints the same line to
   FCEUX's Lua console (never on the game's screen). The dev log's path no longer names the user's home folder.
 - **The robot screens between the levels** (the blue story screen and the orange mission screens) show the bar's
@@ -1880,6 +1882,6 @@ area only.
   look after he is shot — the same frames with the script off (38660-38900).
 - **FCEUX captures from saves** (scratchpad cap: CAP_SAVE=n / CAP_LOAD=n with CAP_HOME): runs from frame 0 kept
   dying in FCEUX's Qt window (SIGILL) at random; a save chained from an earlier save gets there in one short pass.
-- **xrom:** the mod is `hangover-day.lua` in a Mods section (xrom.dev/mods, the chapter /games/terminator-2-judgment-day/
-  hangover-day); the Text chapter got the line, and "T-1000 NEUTRALIZED." moved from after level 4 to the ending,
+- **xrom:** the mod is `boozers-day.lua` in a Mods section (xrom.dev/mods, the chapter /games/terminator-2-judgment-day/
+  boozers-day); the Text chapter got the line, and "T-1000 NEUTRALIZED." moved from after level 4 to the ending,
   where the game shows it. Queued, not pushed.
