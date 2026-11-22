@@ -182,11 +182,11 @@ and the nametable's tile and attribute quarter there are compared with the area'
   as each step ends), `$0424` its command, run through `$8F18` → handlers at `$8F6D`/`$8FA5`.
 - **A wave** (commands `$00` and `$09`): `$9045`-`$904B` puts the record's byte 11 into both enemy slots'
   kind (`who-writes.ts 300 312 c1 c7`: `$C1 = $C2 = 02` from PRG `$19AAA`, area 0's first record + 11);
-  byte 10 is the enemies' sprite bank (`$0499`), byte 12 how many the wave sends. Decoded from the ROM,
-  48 waves in 15 areas (`src/objects.ts`); the run (`src/experiments/steps-births.ts` →
-  `runs/steps-births.txt`) steps through 47 of them and each one's first enemy born has the record's kind,
-  47 of 47 (area 5's wave 3 of kind 3 is the one it reaches after the area's last wave it fought, the
-  same kind).
+  byte 10 is the enemies' sprite bank (`$0499`), byte 12 how many the wave sends. Decoded from the ROM:
+  56 waves in 15 areas (`src/objects.ts`). The run (`src/experiments/steps-births.ts` →
+  `runs/steps-births.txt`) reaches all 56, and on each the first enemy born has the record's kind (56 of 56; the
+  log's lines for area 3 step 8 and area 11 step 3 that show no birth are the frames the area changes,
+  `$0423` still the last area's, command `$81`: the wave's own lines follow, kinds `$08` and `$0A`).
 - **The pictures** are the drawer's own: the sprite drawer (`$E9E1`-`$EB18`) draws the slot in `$1A`
   (`$EA85: LDY $1A; ADC $0077,Y`), so each sprite of the page `$0200` belongs to the `$1A` named when it
   was written; the page is taken at the NMI's `$4014` and the slot's sprites drawn with line 140's
