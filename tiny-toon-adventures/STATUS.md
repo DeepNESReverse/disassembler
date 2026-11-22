@@ -206,8 +206,7 @@ tiles**; 0 differences in 13 sections; the rest:
   `$816F`, from `$CD90`'s play) takes a section's list at `word($82BD + 2 s)` (bank 10 at `$8000`):
   3-byte records `kind, screen << 4 | column, y screen << 4 | row`, `$FF` ends it; `$0670` holds the
   first record of each screen (`$8009-$8052`). Free slots are taken from `$0A` down to 0
-  (`$81D2`). The kinds `< $34` and `$34-$6F` are told apart by the hit-box tables `$8404` and
-  `$8508` (bank 8 `$8131`).
+  (`$81D2`).
 - The player is slot `$0F`, drawn by bank 6 `$8048` from the character's table (`$8001 + 2 $2B`); the
   others by `$8183` → `$81AD` (`$05` the slot while its sprites go to `$0200`, `$8206-$8230`).
 - `objects-table.ts` over the whole run: **102 kinds** (`runs/objects.log`). A kind's picture is its
@@ -227,7 +226,7 @@ tiles**; 0 differences in 13 sections; the rest:
 - **The character** is `$2B` (0 Buster, 1 Plucky, 2 Dizzy, 3 Furrball), **the partner** `$2C`
   (chosen before each round; the run takes Plucky, 1, then Furrball, 3, at 36 715, and plays as him
   from 37 228). The choice is Shirley the Loon's ("HI, I'M SHIRLEY THE LOON. I AM A FORTUNE TELLER …
-  PLEASE CHOOSE YOUR PARTNER", bank 11 `$1776E`), and the next screen "PLEASE GO WITH PLUCKY DUCK /
+  PLEASE CHOOSE YOUR PARTNER", PRG `$17735`, bank 11), and the next screen "PLEASE GO WITH PLUCKY DUCK /
   DIZZY DEVIL / FURRBALL TO THE NEXT ADVENTURE".
 - The characters differ by tables of four bytes, one per character, in bank 0: `$9537 28 28 18 28`,
   `$953B 38 34 18 34`, `$953F 28 22 18 22`, `$9543 38 28 18 28` (read with `LDY $2B` at
@@ -237,8 +236,11 @@ tiles**; 0 differences in 13 sections; the rest:
   (`src/experiments/characters-try.ts`) gave no clean numbers: the place was blocked by walls, and
   the partner's sprites need its CHR, loaded only when Buster changes (debt).
 - **Lives** `$07E0` (the counter shows it; 2 at the start, `$CF2A`), up to 9 (`$D0F3`); a life is
-  lost at `$9F7B`. Extra lives in the run come from the score (`$9103`, bank 1: `$07FB-` against a
-  table; frames 1 952, 4 419, 8 348, 12 289, 16 053, 18 043, 20 539).
+  lost at `$9F7B`. A life is added only by `$D0F3`, which three places call: bank 1 `$9116` (after
+  `$9103`, the score `$07FB-` against a table), bank 10 `$978F` (a heart taken with one held) and bank
+  11 `$BC46` (Hamton). The run's seven extra lives (frames 1 952, 4 419, 8 348, 12 289, 16 053,
+  18 043, 20 539, `$D10E` the writer) are the score's: the heart is never held and Hamton's code
+  never runs (below).
 - **Carrots** are background metatiles (§4): taking one is `$DCB0` (`$F11B` marks the column, the
   counter `$07E1` + 1, up to 99).
 - **The heart** `$07E4`: a hit with it takes it instead of a life (`$9E16`); a heart item taken
@@ -247,7 +249,7 @@ tiles**; 0 differences in 13 sections; the rest:
   (`$D92E`), emptied when the partner's move is used (`$91F0`).
 - **The clock** `$07E5-$07E8`: `$07E5` counts 59 frames (`$DA21`), then a digit steps (`$DA47`).
 - **Hamton** ("HI! I'M HAMTON. COLLECT AS MANY CARROTS AS POSSIBLE, YOU WILL GET AN EXTRA PLAYER IF
-  YOU COLLECT 30 CARROTS", bank 11 `$17578`): his scene's code (bank 11 `$BBC1-$BC5D`) checks the
+  YOU COLLECT 30 CARROTS", PRG `$17578`, bank 11): his scene's code (bank 11 `$BBC1-$BC5D`) checks the
   carrots against 30 (`$BBD4`), then counts them off one every 3 frames (`$052F`, `$BC21 DEC
   $07E1`), a life (`$BC46 JSR $D0F3`) for each 30, while 30 or more are left; under 30 it says "YOU
   NEED MORE CARROTS". There is no chance in it: no random number is read. The run never reaches it

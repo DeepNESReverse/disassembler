@@ -29,7 +29,7 @@ One folder per game:
 | [`ducktales-2/`](ducktales-2) | All seven levels of DuckTales 2 drawn from the cartridge (the secret underground of Scotland too), McBobX's best-ending TAS played over them in step with FCEUX, every kind of object, the map pieces and the hidden treasures, the known Game Genie codes checked and our own. |
 | [`double-dragon-3/`](double-dragon-3) | All five missions (America, China, Japan, Italy, Egypt) drawn from the cartridge and checked frame by frame, Xipo's TAS played over them in step with FCEUX, every kind of enemy and boss, Chin and Ranzou who join, the items, the known Game Genie codes checked and our own. |
 | [`double-dragon/`](double-dragon) | All four missions drawn from the cartridge (rows of tiles shared by screens, the warehouse unpacked from a command stream) and checked frame by frame, Alyosha's TAS played over them in step with FCEUX, every kind of enemy, the weapons, the hearts and the moves they open, the known Game Genie codes checked and our own. |
-| [`tiny-toon-adventures/`](tiny-toon-adventures) | Kaylee and Alyosha's TAS converted from BizHawk and played on the headless NES in step with FCEUX; the stages, objects and hacks next. |
+| [`tiny-toon-adventures/`](tiny-toon-adventures) | All twenty-three stage parts of the six rounds drawn from the cartridge and checked frame by frame, Kaylee's TAS played over them in step with FCEUX, every kind of object, the keys and the items, the known Game Genie codes checked and our own. |
 
 ## Getting it
 
