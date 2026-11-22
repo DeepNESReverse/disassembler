@@ -1,17 +1,17 @@
-// Double Dragon III: The Sacred Stones' run for the shared maps page (src/maps-run → libs/maps-run):
-// Xipo's TAS over the mission maps. The run is packed by src/take-pack.ts from this NES's replay of the
-// movie (in step with FCEUX, STATUS §3): per frame the mission, the frame's place on the map, the
+// Mighty Final Fight's run for the shared maps page (src/maps-run → libs/maps-run):
+// Xipo's TAS over the round maps. The run is packed by src/take-pack.ts from this NES's replay of the
+// movie (in step with FCEUX, STATUS §3): per frame the round, the frame's place on the map, the
 // PPU's control and mask, the scroll by lines, the CHR banks line by line, the sprite memory, the
-// palette and the four nametables, and the sound chip's writes. The field (lines 0-192, above the
-// status bar) is drawn as the PPU draws it and laid on the map.
+// palette and the four nametables, and the sound chip's writes. The field (lines 32-191, between the
+// status bars) is drawn as the PPU draws it and laid on the map.
 //
-// The page's levels are src/maps.ts's missions in the game's order.
+// The page's levels are src/maps.ts's rounds in the game's order.
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
 
-const W = 256, TOP = 0, H = 193;
+const W = 256, TOP = 32, H = 160;
 const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88, SCROLL = 4480;
 const PUBLIC = !!window.CART_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
@@ -176,8 +176,8 @@ const run = {
 let page = null;
 
 page = mountRunPage({
-  title: 'Double Dragon III: The Sacred Stones',
-  levelWord: 'mission',
+  title: 'Mighty Final Fight',
+  levelWord: 'round',
   levels: MAPS.map((l) => ({ n: l.n, label: l.label })),
   image: (n) => LEVELS + MAPS[n - 1].src,
   field: { w: W, h: H },
@@ -186,7 +186,7 @@ page = mountRunPage({
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
   runName: 'Xipo\u2019s TAS',
-  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by Xipo (TASVideos 3409M), played in FCEUX and replayed here frame for frame: the player&#39;s way' },
+  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by Xipo (TASVideos 3538M), played in FCEUX and replayed here frame for frame: the player&#39;s way' },
   runTitle: 'Xipo&#39;s TAS as the game plays it: the camera window shows the game&#39;s frame (as the PPU draws it, from our replay of the movie)',
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',

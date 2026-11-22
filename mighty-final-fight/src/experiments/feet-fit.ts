@@ -1,38 +1,27 @@
 /**
- * Where the player's feet are on the map: on every 61st frame in play, the lowest line of the sprites
- * the drawer wrote for slot 0 (`$1A` = 0 when the sprite page is written, objects-table.ts) against
- * depth `$CB:$D5` + height `$DF:$E9` and the camera y: FEET = (the feet's map y) + up − the map's height,
- * where the map y of screen line l is height − 240 − camera y + l. Prints how often each FEET comes.
- *   node --experimental-strip-types --no-warnings src/experiments/feet-fit.ts
+ * Where the hero's feet are against the ground line `$36` (STATUS §5): on frames of play, the lowest
+ * line of the sprites within 24 px of the hero's screen x (`$0380:$0360` − the camera) is set beside
+ * `$36` (`$03C0` is the hero's y, which climbs in a jump; `ground-cell.ts`).
+ *   node --experimental-strip-types --no-warnings src/experiments/feet-fit.ts [frame …]
  */
 import { Run } from '../run.ts';
-import { cameraOf } from '../camera.ts';
 
+const frames = process.argv.slice(2).map(Number);
 const run = new Run();
-const m = run.m;
-const owner = new Int8Array(64).fill(-1);
-const sent = new Int8Array(64);
-const page = new Uint8Array(256);
-const write = m.hooks.write;
-m.hooks.write = (a, v) => {
-  write?.(a, v);
-  if (a >= 0x200 && a < 0x300) owner[(a - 0x200) >> 2] = m.ram[0x1a];
-  if (a === 0x4014) {
-    page.set(m.ram.subarray(0x200, 0x300));
-    sent.set(owner);
-  }
-};
-const count = new Map<number, number>();
-for (let f = 1100; f < run.pads.length; f += 61) {
+const oam = (run.m.nes as unknown as { oam: Uint8Array }).oam;
+const diffs = new Map<number, number>();
+for (const f of frames.length ? frames : [600, 650, 700, 1000, 1500, 2000, 3000, 6000, 9000, 13500, 15000, 18000, 21000, 24500, 27000]) {
   run.to(f);
-  if (!(m.lineMask[100] & 0x18)) continue;
-  const r = m.ram;
+  const r = run.m.ram;
+  const sx = r[0x360] + 256 * r[0x380] - (r[0x2d] * 256 + r[0xfc]);
   let low = -1;
-  for (let i = 0; i < 64; i++) if (sent[i] === 0 && page[i * 4] < 0xef) low = Math.max(low, page[i * 4] + 1 + 8);
-  if (low < 0) continue;
-  const c = cameraOf(m);
-  const up = (r[0xcb] | (r[0xd5] << 8)) + (r[0xdf] | (r[0xe9] << 8));
-  const feet = -240 - c.y + low + up;
-  count.set(feet, (count.get(feet) ?? 0) + 1);
+  for (let k = 0; k < 64; k++) {
+    const y = oam[4 * k], x = oam[4 * k + 3];
+    if (y >= 0xef) continue;
+    if (Math.abs(x + 4 - sx) <= 24 && Math.abs(y - r[0x36]) < 40) low = Math.max(low, y + 1 + 8);
+  }
+  const d = low - r[0x36];
+  diffs.set(d, (diffs.get(d) ?? 0) + 1);
+  console.log(`frame ${f}: hero screen x ${sx}, $03C0 ${r[0x3c0]}, $36 ${r[0x36]}, lowest sprite line + 1 ${low} (${d >= 0 ? '+' : ''}${d})`);
 }
-console.log([...count].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, n]) => `${k}: ${n}`).join('  '));
+console.log([...diffs].map(([d, n]) => `${d}: ${n}`).join(', '));

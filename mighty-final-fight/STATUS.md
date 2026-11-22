@@ -95,7 +95,7 @@ NMI copies a column list from `$0780` (`$C201`, PPUCTRL's +32 step); the column 
   palette `$0F` until 2 588), and the round's card (the map of Metro City, `$98` = `$FF`) is a picture
   of its own (bank 4's tiles, `$C241`).
 - **Round 2-2 has a band scrolled apart**: the IRQ at line 109 starts the street at the camera's x;
-  the river and the skyline above it stand at x = 0 (`src/experiments/transition.ts`'s neighbour:
+  the river and the skyline above it stand at x = 0 (`src/experiments/line-scroll.ts 8180`:
   the lines' x at frame 8 180 are 0 down to line 108, 203 from 109). That band shows the same ring of
   columns as the street.
 
@@ -112,6 +112,26 @@ The scene patches (`$987A`, bank 0): patch Y's nametable list at `$989A/$989E + 
 calls: patch 0 on frame 2 609 (round 1-2, camera 0: the door at the left of the cinema street), patches 1
 and 2 on 4 031 and 4 033 (round 1-2's end, camera 768), patch 3 on 16 223 (round 3-2's end, camera 768).
 The maps show the cartridge's map without them.
+
+## 5. The page's maps (`src/seen.ts`, `src/maps.ts`, `src/take-pack.ts`, `src/play/`)
+
+- **One map a round** (`src/maps.ts`), its three parts left to right with a 16-px gap, named after the
+  round card's map of Metro City (its dot on SLUM, RIVERSIDE, OLD TOWN, FACTORY, BAYAREA for rounds 1-5:
+  `src/experiments/run-stills.ts 380 5400 12700 17200 23600`).
+- **What the run shows** (`src/seen.ts`): the camera passes over every column of every part; only each
+  part's first tile column is never shown, under the 8 px PPUMASK hides. The maps draw it dimmed.
+- **The run on the page** (`src/take-pack.ts` → `out/levels/take.bin.gz`): per frame the PPU's state as
+  Double Dragon III's pack has it, the field's place (screen line 32 at the camera on the part's piece);
+  shown while `camera.ts inField` (rendering on, the field's lines at their rows, the palette not all
+  black, no round card): 27 127 of 29 217 frames.
+- **The hero's path**: x `$0380:$0360` (slot 0's x, `src/experiments/cell-trace.ts 600 1100 fc 2d 360
+  380`: the hero stands at camera + 128 while the camera follows), y the ground line `$36` + 16. `$03C0` is
+  the hero's y and climbs in a jump; `$36` keeps the ground (`src/experiments/ground-cell.ts 690 720`: the
+  cells equal to `$03C0` before the jump at 691 that keep it to 720 are `$36`, `$A6`, `$056C/D`; `$36`
+  follows the hero's y on the ground through round 1, `cell-trace.ts 600 3000 3c0 36`). The feet are 16-17
+  px under it on standing frames (`src/experiments/feet-fit.ts`: the lowest sprite line near the hero; the
+  other values are frames where an enemy stands near).
+- `src/play/server.ts` serves the page on port 4383 (`launch.json` "maps-mighty-final-fight").
 
 ## Debt
 
