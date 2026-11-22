@@ -1,0 +1,197 @@
+{
+  "game": "Chip ’n Dale Rescue Rangers",
+  "for": "the USA cartridge",
+  "roms": [
+    "bd21b1c548f183a136b1357a283e46f73702d08d"
+  ],
+  "source": "chip-n-dale-s-rescue-rangers/STATUS.md §10-§11, fceux/GAME-GENIE.md",
+  "cheats": [
+    {
+      "id": "energy",
+      "name": "Infinite energy",
+      "note": "a hit never takes a heart away (Galoob’s code, §10)",
+      "genie": [
+        "AOEITEEN"
+      ]
+    },
+    {
+      "id": "invincible",
+      "name": "Invincible after the first hit",
+      "note": "the blinking after a hit never ends: nothing hurts him again (VisitntX’s code, §10)",
+      "genie": [
+        "ESSEZAEY"
+      ]
+    },
+    {
+      "id": "lives",
+      "name": "Infinite lives",
+      "note": "a life lost is not counted (Ramdemann’s code, §10)",
+      "genie": [
+        "GAOITXOO"
+      ]
+    },
+    {
+      "id": "mega-jump",
+      "name": "Mega-jump",
+      "pick": "jump",
+      "note": "a jump 2.2 times as high (Galoob’s code, §10)",
+      "genie": [
+        "ZEXKNPTE"
+      ]
+    },
+    {
+      "id": "air-jump",
+      "name": "Jump in midair",
+      "pick": "jump",
+      "note": "A in the air jumps again (Abystus’s codes, §10)",
+      "genie": [
+        "AAKGSGPA",
+        "SXXKEOZA"
+      ]
+    },
+    {
+      "id": "walls",
+      "name": "Walk through walls",
+      "note": "walls and crates no longer stop him (Mezmorize’s codes, §10)",
+      "genie": [
+        "EIEVVTEY",
+        "EIUVVTEY"
+      ]
+    },
+    {
+      "id": "run-2",
+      "name": "Runs faster",
+      "pick": "run",
+      "note": "2.8 px a frame for 1.8 (§11)",
+      "genie": [
+        "ZAEKNPPA"
+      ]
+    },
+    {
+      "id": "run-3",
+      "name": "Runs twice as fast",
+      "pick": "run",
+      "note": "3.8 px a frame for 1.8, the camera keeping up (§11)",
+      "genie": [
+        "LAEKNPPA"
+      ]
+    },
+    {
+      "id": "slow",
+      "name": "Slow motion",
+      "note": "the game runs at half speed (Mezmorize’s code, §10)",
+      "genie": [
+        "ENUGZAEI"
+      ]
+    },
+    {
+      "id": "no-enemies",
+      "name": "No enemies",
+      "note": "the zones’ lists place nothing: no enemies, no apples, no crates’ contents (Mezmorize’s code, §10)",
+      "genie": [
+        "ESOAGAEY"
+      ]
+    },
+    {
+      "id": "boss-one-hit",
+      "name": "Bosses fall at one hit",
+      "note": "the boss’s hit count starts at 4 of 5 (Letzter_wunsch’s codes, §10)",
+      "genie": [
+        "GEKTTIAA",
+        "VVKVASTU",
+        "TUKVGSVV",
+        "SXKVPISA"
+      ]
+    },
+    {
+      "id": "zone-a",
+      "name": "Start in zone A",
+      "pick": "start",
+      "note": "a new game begins in zone A (hybrid’s template, found again in the code, §7)",
+      "genie": [
+        "PAEKLTAA"
+      ]
+    },
+    {
+      "id": "zone-b",
+      "name": "Start in zone B",
+      "pick": "start",
+      "note": "a new game begins in zone B (hybrid’s template, found again in the code, §7)",
+      "genie": [
+        "ZAEKLTAA"
+      ]
+    },
+    {
+      "id": "zone-c",
+      "name": "Start in zone C",
+      "pick": "start",
+      "note": "a new game begins in zone C (hybrid’s template, found again in the code, §7)",
+      "genie": [
+        "LAEKLTAA"
+      ]
+    },
+    {
+      "id": "zone-d",
+      "name": "Start in zone D",
+      "pick": "start",
+      "note": "a new game begins in zone D (hybrid’s template, found again in the code, §7)",
+      "genie": [
+        "GAEKLTAA"
+      ]
+    },
+    {
+      "id": "zone-e",
+      "name": "Start in zone E",
+      "pick": "start",
+      "note": "a new game begins in zone E (hybrid’s template, found again in the code, §7)",
+      "genie": [
+        "IAEKLTAA"
+      ]
+    },
+    {
+      "id": "zone-f",
+      "name": "Start in zone F",
+      "pick": "start",
+      "note": "a new game begins in zone F (hybrid’s template, found again in the code, §7)",
+      "genie": [
+        "TAEKLTAA"
+      ]
+    },
+    {
+      "id": "zone-g",
+      "name": "Start in zone G",
+      "pick": "start",
+      "note": "a new game begins in zone G (hybrid’s template, found again in the code, §7)",
+      "genie": [
+        "YAEKLTAA"
+      ]
+    },
+    {
+      "id": "zone-h",
+      "name": "Start in zone H",
+      "pick": "start",
+      "note": "a new game begins in zone H (hybrid’s template, found again in the code, §7)",
+      "genie": [
+        "AAEKLTAE"
+      ]
+    },
+    {
+      "id": "zone-i",
+      "name": "Start in zone I",
+      "pick": "start",
+      "note": "a new game begins in zone I (hybrid’s template, found again in the code, §7)",
+      "genie": [
+        "PAEKLTAE"
+      ]
+    },
+    {
+      "id": "zone-j",
+      "name": "Start in zone J",
+      "pick": "start",
+      "note": "a new game begins in zone J (hybrid’s template, found again in the code, §7)",
+      "genie": [
+        "ZAEKLTAE"
+      ]
+    }
+  ]
+}

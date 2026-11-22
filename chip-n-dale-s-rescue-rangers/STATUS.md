@@ -222,3 +222,71 @@ the game as FCEUX had it after movie frame f.
 - `taken`: the frame its slot let it go with Chip's middle within 24 px and it never came back
   (the FCEUX capture). The speedrun takes almost nothing: one flower, one star, one acorn, one big
   crate.
+
+## 10. The known codes (`fceux/KNOWN-CODES.md`, `src/known-codes.ts`, `src/experiments/hack-try.ts`)
+
+- **Gathered** from GameHacking.org's page for this cartridge (https://gamehacking.org/game/29235,
+  CRC32 `8BF29CB6` = FCEUX's for ours): 136 entries, read in the app's browser pane (scripts get a
+  403). The page's notes were not opened; the Galoob book scans, TASVideos' resources, Data Crystal
+  and TCRF were not read (debt).
+- **Against the cartridge** (`src/known-codes.ts`, `runs/known-codes.txt`): of 121 Game Genie
+  codes 120 have their compare byte at their address in this cartridge — the fixed bank for
+  `$C000-$FFFF`, one or more of banks 0-6 for `$8000-$BFFF`. Galoob's "Freeze ditz" `ATSOYKSL`
+  (`$945F` = `$60` if `$BD`) matches no bank. Banked codes whose compare is in two banks:
+  "Infinite/Less Zipper Time" (`$895F`, `$891D`: banks 2 and 6), "X-Ray Vision" `ENKESLEI`
+  (`$8BCD`: banks 4 and 6); Dave Allwein's six-letter `VITALE` takes in every bank at `$8063`.
+- **Measured** on the headless NES (`src/experiments/hack-try.ts <set> …`, the game beside the game
+  with the code; hearts are the sprites `$0208/$020C/$0210` at y `$18`, `$F8` once lost — the hit
+  routine `$D07A` hides the last one shown, `$D131,X` its place):
+
+  | code | by | patch | measured |
+  |---|---|---|---|
+  | AOEITEEN | Galoob | `$D085 LDA #$F8` → `#$18`: the lost heart stays on its row | run 1 900-4 600: the game 3 → 2 (2 042) → 1 (2 242) → 0 hearts, with it 3 throughout |
+  | ESSEZAEY | VisitntX | bank 5 `$80DA BEQ` → `BNE`: the blinking timer `$5E,X` (60 after a hit, `$D0C7`) is never counted down | run 1 900-4 300: 3 hearts throughout |
+  | GAOITXOO | Ramdemann | `$D216 STA $05A0,Y` → `NOP`: the life count `$05B6` (a tile, `$82` = 2) is not lowered | zone 0 from its start with one heart, Right held: the game `$82` → `$81` at the death (~540), with it `$82` |
+  | ZEXKNPTE | Galoob | `$C9AE LDA #$06 / STA $0560,X` (the jump's speed) → `#$0A` | zone 0's start, A 20 frames: up 146 px for 67 |
+  | AAKGSGPA SXXKEOZA | Abystus | `$CC44 LDA #$01 / STA $54,X` → `#$00`; `$C9A8` | A again in the air: up 60 px more from the first jump's way down |
+  | EIEVVTEY EIUVVTEY | Mezmorize | the wall tests `$EE0E`, `$EE3E` (`BEQ` → `BNE`) | zone 0's start, Right held: the game stops at x 216 (crates), with it x 453 by frame 480 |
+  | ENUGZAEI | Mezmorize | the NMI's task counters `$C0B2` (`BNE` → `BEQ`) | Right held: 27 px in 30 frames for 53 |
+  | ESOAGAEY | Mezmorize | bank 4 `$8094` (`BEQ` → `BNE`): the spawner never walks the list | run 100-2 100: no slot 6-15 live, for 2-8 in the game |
+  | GEKTTIAA VVKVASTU TUKVGSVV SXKVPISA | Letzter_wunsch | `$E5C6-$E5CC`: the boss's hit count `$EE` starts at 4 | zone 0's boss: `$EE` 4 at the fight's start, the zone cleared on 4 270 for 4 510 |
+
+  Bank-checked over the whole run (`src/experiments/addr-reads.ts 80da 8094`): `$80DA` reads `$F0`
+  only in its own bank (8 KB bank 10), `$8094` `$F0` only in bank 8 — the two banked codes take
+  nowhere else.
+- **Tried without a visible effect** (debt): "Hit Anywhere" (Abystus, three codes) changes nothing in
+  zone 0's boss fight; "X-Ray Vision (alt)" `ENSEXLEI` shows nothing different at zone 0's start
+  (`src/experiments/hack-still.ts xray 260 --zone 0`); "Select Button Shows Debug Mode" `PEOAXOGA`
+  adds the letters `BCD RST UVE` to the Select screen (`runs/hack-still/debug-on-300.png`) — what they
+  do is not explored.
+- The other ~100 known codes are bank-checked only (`runs/known-codes.txt`), not measured.
+
+## 11. Our own hacks (`src/hack-sets.ts`, `cheats.json`, `fceux/GAME-GENIE.md`, `src/hacks.ts`)
+
+- **Start in any zone**: `$C60A LDA #$00 / STA $31` is the game's start (§7); the value at `$C60B`
+  (compare `$00`) is the zone — `PAEKLTAA` … `ZAEKLTAE` for A … J. The same byte as hybrid's
+  template `?AEKLTA?` on GameHacking.org (its second code, `?AEGGVL?` at `$C604`, the map's
+  `LDA #$0B`, is not needed); found again here and credited to him.
+- **Runs faster**: a step sets the speed `$0540:$0530` to 1.`$CC` px a frame (`$C909-$C910`); `$F21E`
+  adds it to the x each frame (`src/who-writes.ts 250 254 4f0 4f0`). `$C90F` 1 → 2 (`ZAEKNPPA`,
+  2.8 px) or 3 (`LAEKNPPA`, 3.8 px). Zone 0's start, Right held: x 24 → 191 in 45 frames for 24 →
+  103; the camera follows (`$FC` moves from frame 285).
+- `src/cheats.ts` → `cheats.json`: 21 cheats, 26 codes, ROM `bd21b1c5…`; every code is in
+  `fceux/GAME-GENIE.md` (the build fails otherwise).
+- `src/hacks.ts <dir>` → the Hacks chapter: 10 hacks, 8 clips (energy, invincible, jumps, walls,
+  run, slow, no enemies, boss at one hit) and ten stills of the zone starts. The clips are not yet
+  seen by the user.
+
+## Debt (2026-11-22)
+
+- **A run through zones A, C and E**: no TAS goes there (§1). Their maps are drawn and their looks
+  inferred (§5); the page has no run on them.
+- **Music and effects apart** on the maps page: the sound's writes are not tagged by the driver's
+  slot yet (§6).
+- **Known codes**: the notes on GameHacking.org, the Galoob book, TCRF, Data Crystal not read; ~100
+  codes bank-checked only; "Hit Anywhere", "X-Ray Vision", the debug mode's letters to explore; the
+  Lua-script group is empty.
+- **The `$0E` "acorn in a crate"** is drawn grey (flashing) — another picture may suit it; `$3D/$3E`
+  (zone E) were never drawn.
+- **The big red crates' handlers `$55-$5C`**: what each gives is not read.
+- **xrom art** (logo, cover, title animation) not made: the game page shows no art yet.
