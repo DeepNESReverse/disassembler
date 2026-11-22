@@ -246,7 +246,7 @@ the world's (level.ts `worldTile`):
   | 58 | AAEXUTZA | MasterGrand | works: `58 1000 1900 --pads 900:0`: energy stays $40 and Billy is not moved (x 110 against the game's 72); bank 4's `$AE0A BCC +2` → `BCC +0` |
   | 74 | one hit kills (6 codes) | nolberto82 | changes the enemies' energy (`$03B5`/`$03B6` at 0 and 8 where the game's differ), not looked at by eye: debt |
   | 88 | *EXVGYAA + *AVNLGAA | gedowski | works with P (mission 2); with Z mission 3 begins in its third area (2:2), with L the game goes to 3:3, an area past the tables (a room with a bed and a sofa, `runs/gg-L.png` of the first try): `$E7AC` is `LDA #n` before `STA $3D` **and** `STA $3E`, `$F46B` the `LDY #n` the state's restore starts at |
-  | 63 | `003D:??` | VisitntX | held, it pins the mission (the game's own `$E73E INC $3D` is answered with the held value) — not a start: set once at frame 14, the game writes 0 at `$E7AD` on frame 15 |
+  | 63 | `003D:??` | VisitntX | as a one-time write it does nothing: `$3D` = 2 written on frame 14, the game writes 0 at `$E7AD` on frame 15 and plays mission 1; held (FCEUX's way) not tried: debt |
 
   The others are left untried (debt), each decoded in `known-codes.ts`.
 
@@ -265,6 +265,23 @@ the world's (level.ts `worldTile`):
   1 550), higher jump, the three missions after their cards. No clip for the lives (a death is long to
   reach) and none for the kick behind (§8).
 
+## 11. On the local xrom (not committed there)
+
+- `~/xrom/src/content/games.ts`: the entry `double-dragon` (after `river-city-ransom`) with four live
+  chapters — Run and Maps (`maps/double-dragon`, credit Alyosha, TASVideos 3211M), Hacks
+  (`hacks/double-dragon/hacks.json`, preview `hearts.mp4`), Objects (`maps/double-dragon/kinds.json`);
+  a `RELEASES` row in `src/components/site/model.ts` (2026-11-22).
+- Files: `public/maps/double-dragon` (`src/public.ts`: no PRG, 76 of 128 1 KB CHR banks; take.pack.gz
+  214 KB; then `scripts/repack-maps-png.mjs`), `public/art/double-dragon` (`src/previews.ts`: run.mp4 from
+  mission 1's fight at frame 1 840, maps.webp of mission 4; `src/objects-preview.ts`: objects.webp;
+  `scripts/tile-media.mjs`: run.tile.mp4), `public/hacks/double-dragon` (`src/hacks.ts`).
+- Checked on :4100 (2026-11-22): the game's page and its four cards; the Run chapter plays mission 1 and
+  mission 3's caves with the frame on the map; the Hacks chapter lists 7 hacks in Levels / Billy /
+  Hearts; the Objects table. Prettier and eslint clean on the two changed files; tsc reports nothing in
+  them.
+- Not done: the game's `art` (logo, hero, cover: `scripts/game-art.mjs` has no recipe for it) and a bio
+  of Technos Japan (Double Dragon II and River City Ransom left it too).
+
 ## Mode B
 
 Mode B (the title menu's MODE B 1PLAYER / 2PLAYER, §2) is the duels: not taken apart here. The code's
@@ -274,6 +291,8 @@ guess) is not found.
 
 ## Debt
 
+- xrom: the game's art (logo, hero, cover, title animation) and Technos Japan's bio (§11).
+- `$0040` is the hearts (§8); the HUD's bar draws from `$046E`… (the buffer), not looked at further.
 - The known codes left untried (§9), and nolberto82's One Hit Kills looked at by eye.
 - The area 3:3 gedowski's L reaches (a room past the tables): what it is.
 - The event patches of bank 1 (§5) as a layer on the maps.
