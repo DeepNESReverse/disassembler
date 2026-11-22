@@ -128,3 +128,78 @@ again** (70 `$03F1`, 9 294 `$041D`, both bytes of the screen builder's buffers).
 
   `$F69C-$F6BC` puts a single block (`$BB00-$BF00 + Y`) into the column buffer: what Scrooge breaks
   or opens (§7). The maps show the cartridge's own blocks.
+
+## 6. The run on the maps (`src/take-pack.ts`, `src/maps.ts`, `src/play/`, port 4356)
+
+- `src/maps.ts` → `out/levels/maps.json`: the page's levels are the five lands in the game's order
+  (`$F6` 0-4), each the level's whole grid (`out/levels/<n>.png`).
+- `src/take-pack.ts` → `out/levels/take.bin.gz`, `tas.json`: per movie frame the page level, the
+  field's place on the map (its first line, the line after the status bar's split, through the
+  camera of §5), PPUCTRL and PPUMASK, the field's scroll by lines, the sprite memory, the palette, the
+  two nametables and the 8 KB of CHR-RAM (the tiles are the game's own copies: no ROM is needed to
+  draw a frame), and the frame's sound-chip writes. A frame is shown on the map when the level is in
+  play (`levelOf`: the boss rooms' scroll too), the background is on and more than half of the
+  field's tiles agree with the map there: **22 463 of 25 526 frames** (Amazon 4 721, Transylvania
+  7 204, the mines 3 663, the Himalayas 3 781, the Moon 3 094).
+- **Scrooge's place** (the route): slot 0's `$0730:$0720` is his x across the grid (`$AF6A-$AF71`
+  puts a list entry's x there for every slot, §7; at the Amazon's start, frame 150, x 140 with the
+  camera at 12 and his sprites at screen x 115-132), `$0640` the screen line of his feet (frame 500:
+  `$B4` = 180, his sprites on lines 160-184). His y on the map is the camera's + `$0640`.
+- `src/play/server.ts` (port 4356, launch.json `maps-ducktales`) serves the shared page
+  (`libs/maps-run` at `c155ca6`, fetched from Chip 'n Dale's clone: not on the remote yet) with
+  `src/play/player.js` (after Battletoads & Double Dragon's: the CHR-RAM in the take): the field from
+  line 46 drawn as the PPU draws it. Checked in the browser at 2× on the Amazon's start: the window's
+  tiles sit on the map's.
+- `src/public.ts <dir>` → the static folder for xrom (no ROM); `src/previews.ts <dir>` →
+  `run.mp4`/`run.png` (Scrooge's pogo across the Moon, frames 18 000-18 300) and `maps.webp` (the
+  Amazon's two bottom room rows).
+- **Not done yet** (debt): the sound's writes are not told apart as music and effects.
+
+## 10. The known codes (`fceux/KNOWN-CODES.md`, `src/known-codes.ts`, `src/experiments/hack-try.ts`)
+
+- **Gathered** from GameHacking.org's page for this cartridge (https://gamehacking.org/game/29473,
+  CRC32 `EFB09075` = FCEUX's for ours): 102 entries with their five folded groups (audio, the Indian
+  enemies, "Remove … from gameplay", the skeleton enemies, time), read in the app's browser pane
+  (non-essential cookies refused). The page's notes were not opened; the Galoob book scans,
+  TASVideos' resources, Data Crystal and TCRF were not read (debt).
+- **Against the cartridge** (`src/known-codes.ts`, `runs/known-codes.txt`): of 100 Game Genie codes
+  98 have their compare byte at their address in this cartridge — the fixed bank for `$C000-$FFFF`,
+  one or more of banks 0-6 for `$8000-$BFFF`. "Instant Swing" `PAKTNPIA` (`$E947` = `$01` if `$05`)
+  and "You Have Lots Of Time" `NYXSKVIE` (`$DE2C` = `$FF` if `$0D`) match no bank. Two banked codes
+  have their compare in two banks: "More Enemies" `ESNLPAEY` (`$B0F1`: banks 2 and 6) and "All Blocks
+  Broken By Skeleton Enemies Contain Food Or Diamonds" `EIOAZYEY` (`$8712`: banks 1 and 6).
+- **Measured** on the headless NES (`src/experiments/hack-try.ts <set> …`, the game beside the game
+  with the code; HP is the status sprites `$0342/$0346/$034A`, 0 = a full dot; lives `$0361`):
+
+  | code | by | patch | measured |
+  |---|---|---|---|
+  | ATVVXLEZ | Galoob | `$EB6A` (the hit: marks the first full HP dot lost, `$EB7E STA $033E,Y`) → `RTS` | Amazon from 200, Right held (`--pads 1200:128 --ahead 50`): the game 3 → 2 → 1 → 0 dots and a life lost (~1 150), with it 3 throughout; the run's own hits on the Moon (18 634, 19 025): 3 → 2 → 1, with it 3 |
+  | SXUIEKVK | Galoob | `$DCB0 DEC $0361` → `LDA $0361` | the same death: lives 2 → 1, with it 2 |
+  | AAESULZE | Galoob | the new game's count `$DB0A LDA #$02` → `#$08` | the run from frame 2: `$0361` 2 at frame 82, with it 8 |
+  | ZEOVYGPA / GEOVYGPA | nolberto82 | the walk's step at `$E49F` 1 → 2 / 4 | the Amazon's start, Right held from 150: x 155 → 170 in 10 frames (1.5 px a frame), with it 165 → 190 (2.5) |
+  | EUOTYULU UVXVALVT AOUVILEY NAETLKLL GXOTPTEY | nolberto82 | five patches in the jump `$E397-$E691` | from 230, A 12 frames, 10 off, 12 again: the game comes down to 180 after an apex of 136; with them the second press climbs on to 73 |
+  | OVUVAZSV | Galoob | the second's step `$E2B8 SBC $00` → `SBC #$00` (the digits `$0151/$0155/$0159`, `$E2A6-$E2CA`) | from 300: the ones' digit 8 → 7 → 6 → 5 a second, with it 8 |
+  | ENUKIAEI | Mezmorize | the NMI's task counters `$C0BD` `BNE` → `BEQ` | from 230, Right held: 30 px in 20 frames, with it 15 |
+
+- **Tried without the effect named** (debt): "One Hit Kills Bosses" `ASSNYTEY` (`$F6DF BEQ` → `BVC`
+  after `DEC $B1`, the boss's hit count; the Amazon's boss in the run, frames 3 540-3 800: `$B1` 5 → 4
+  at the first hit with it too); "Invincibility" `EISVZLEY EIEEGAEY` (the run parts from the movie
+  before its hits: Scrooge falls into a pit on the Moon at ~18 850); "Walk Through Walls" `AVXILKAL
+  AVUSAKAL` (the Amazon from 200, Right held: stopped at x 438 as without).
+- The other ~90 known codes are bank-checked only (`runs/known-codes.txt`), not measured.
+
+## 11. Our own hacks (`src/hack-sets.ts`, `cheats.json`, `fceux/GAME-GENIE.md`, `src/hacks.ts`)
+
+- **Higher jumps**: a jump (A, `$E3EC`) starts with the speed `$07B0/$07C0` taken from `$0790/$07A0`
+  (`$E3F2-$E3FB`), which Scrooge's start sets once to 4.`$BB` px a frame (`$D813 LDA #$BB / STA $0790`,
+  `$D818 LDA #$04 / STA $07A0`, `src/experiments/code-refs.ts 790 7a0`). `$D819` 4 → 5 (`IAOSOAGA`)
+  or 6 (`TAOSOAGA`). From frame 230 on the Amazon, A held 25 frames (`hack-try.ts jump6 230 290 --pads
+  25:1,60:0 --ahead 180`): the game's apex is y 121 from 180 (59 px), with 5 y 97 (83 px), with 6 y 72
+  (108 px). No known code changes the jump's height (the known ones: a jump in midair, the cane out).
+- **The timer** (`$0151/$0155/$0159`, three digits, `$E2A6-$E2CA` once every 60 frames, `$B0`): our
+  first find (`$E2B2 LDA #$01` → 0) is Galoob's "Freeze Timer" at the next instruction: the known code
+  is used.
+- `src/cheats.ts` → `cheats.json`: 10 cheats, 14 codes, ROM `6e700e8f…` (the PRG's SHA-1: no CHR ROM);
+  every code is in `fceux/GAME-GENIE.md` (the build fails otherwise).
+- `src/hacks.ts <dir>` → the Hacks chapter: 7 hacks, 6 clips (hit points, faster, higher jumps, the
+  jump in midair, the timer, slow motion). The clips are not yet seen by the user.

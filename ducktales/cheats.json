@@ -1,0 +1,98 @@
+{
+  "game": "DuckTales",
+  "for": "the USA cartridge",
+  "roms": [
+    "6e700e8f72f767918b096f6a5f17f8cd1e2d0866"
+  ],
+  "source": "ducktales/STATUS.md §10-§11, fceux/GAME-GENIE.md",
+  "cheats": [
+    {
+      "id": "hp",
+      "name": "Infinite hit points",
+      "note": "a hit never takes a dot of HP away (Galoob’s code, §10)",
+      "genie": [
+        "ATVVXLEZ"
+      ]
+    },
+    {
+      "id": "lives",
+      "name": "Infinite lives",
+      "note": "a life lost is not counted (Galoob’s code, §10)",
+      "genie": [
+        "SXUIEKVK"
+      ]
+    },
+    {
+      "id": "lives-9",
+      "name": "Start with 9 lives",
+      "note": "a new game counts 8 lives in reserve for 2 (Galoob’s code, §10)",
+      "genie": [
+        "AAESULZE"
+      ]
+    },
+    {
+      "id": "fast-2",
+      "name": "Move 2× faster",
+      "pick": "fast",
+      "note": "2.5 px a frame for 1.5 (nolberto82’s code, §10)",
+      "genie": [
+        "ZEOVYGPA"
+      ]
+    },
+    {
+      "id": "fast-4",
+      "name": "Move 4× faster",
+      "pick": "fast",
+      "note": "about 4.5 px a frame for 1.5 (nolberto82’s code, §10)",
+      "genie": [
+        "GEOVYGPA"
+      ]
+    },
+    {
+      "id": "jump-5",
+      "name": "Higher jump",
+      "pick": "jump",
+      "note": "the jump starts at 5.BB px a frame for 4.BB: 83 px high for 59 (§11)",
+      "genie": [
+        "IAOSOAGA"
+      ]
+    },
+    {
+      "id": "jump-6",
+      "name": "Much higher jump",
+      "pick": "jump",
+      "note": "the jump starts at 6.BB px a frame: 108 px high for 59 (§11)",
+      "genie": [
+        "TAOSOAGA"
+      ]
+    },
+    {
+      "id": "air-jump",
+      "name": "Jump in midair",
+      "note": "A in the air jumps again (nolberto82’s codes, §10)",
+      "genie": [
+        "EUOTYULU",
+        "UVXVALVT",
+        "AOUVILEY",
+        "NAETLKLL",
+        "GXOTPTEY"
+      ]
+    },
+    {
+      "id": "freeze-time",
+      "name": "Freeze the timer",
+      "note": "the level’s time never runs down (Galoob’s code, §10)",
+      "genie": [
+        "OVUVAZSV"
+      ]
+    },
+    {
+      "id": "slow",
+      "name": "Slow motion",
+      "note": "the game runs at half speed (Mezmorize’s code, §10)",
+      "genie": [
+        "ENUKIAEI"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1878 @@
+{
+ "words": {
+  "intro": "Everything the levels place, kind by kind, read from the cartridge and drawn as the game draws it. The id is the kind byte of the level’s list (PRG bank 6): each entry puts one in a free slot when the camera comes near, with its picture, handler and flags from the kind’s record. Things sent by other things have no kind of their own and are named by their handler. The levels are counted in the game’s order: 1 the Amazon, 2 Transylvania, 3 the African Mines, 4 the Himalayas, 5 the Moon.",
+  "place": "in the lists",
+  "where": "level",
+  "groups": {
+   "hero": "The player: Scrooge McDuck.",
+   "boss": "The bosses at the levels’ ends.",
+   "enemy": "The creatures and villains of each land.",
+   "shot": "Thrown or fired at Scrooge.",
+   "gear": "What Scrooge picks up: diamonds, ice cream, cake, treasures, lives.",
+   "hazard": "Things in the way.",
+   "people": "Scrooge’s family and friends.",
+   "other": "The rest."
+  }
+ },
+ "objects": [
+  {
+   "kind": 1,
+   "id": "$01",
+   "name": "kind 01",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    1
+   ],
+   "note": "handler $05",
+   "img": "kinds/01.png",
+   "w": 26,
+   "h": 32
+  },
+  {
+   "kind": 2,
+   "id": "$02",
+   "name": "kind 02",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 12,
+   "sections": [
+    1,
+    4
+   ],
+   "note": "handler $06",
+   "img": "kinds/02.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 3,
+   "id": "$03",
+   "name": "kind 03",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 17,
+   "sections": [
+    1,
+    3
+   ],
+   "note": "handler $07",
+   "img": "kinds/03.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 5,
+   "id": "$05",
+   "name": "kind 05",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    1,
+    3
+   ],
+   "note": "handler $07",
+   "img": "kinds/05.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 7,
+   "id": "$07",
+   "name": "kind 07",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 86,
+   "sections": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "note": "handler $08",
+   "img": "kinds/07.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 8,
+   "id": "$08",
+   "name": "kind 08",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 20,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "handler $08",
+   "img": "kinds/08.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 9,
+   "id": "$09",
+   "name": "kind 09",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 11,
+   "sections": [
+    1,
+    2
+   ],
+   "note": "handler $08",
+   "img": "kinds/09.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 10,
+   "id": "$0A",
+   "name": "kind 0a",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    1
+   ],
+   "note": "handler $02",
+   "img": "kinds/0a.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 11,
+   "id": "$0B",
+   "name": "kind 0b",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 18,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "handler $08",
+   "img": "kinds/0b.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 12,
+   "id": "$0C",
+   "name": "kind 0c",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "note": "handler $35",
+   "img": "kinds/0c.png",
+   "w": 24,
+   "h": 40
+  },
+  {
+   "kind": 13,
+   "id": "$0D",
+   "name": "kind 0d",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "handler $0E",
+   "img": "kinds/0d.png",
+   "w": 56,
+   "h": 72
+  },
+  {
+   "kind": 14,
+   "id": "$0E",
+   "name": "kind 0e",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "handler $0C",
+   "img": "kinds/0e.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 15,
+   "id": "$0F",
+   "name": "kind 0f",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 38,
+   "sections": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "note": "handler $08",
+   "img": "kinds/0f.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 16,
+   "id": "$10",
+   "name": "kind 10",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 33,
+   "sections": [
+    1,
+    2,
+    5
+   ],
+   "note": "handler $08",
+   "img": "kinds/10.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 17,
+   "id": "$11",
+   "name": "kind 11",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 17,
+   "sections": [
+    1,
+    5
+   ],
+   "note": "handler $08",
+   "img": "kinds/11.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 18,
+   "id": "$12",
+   "name": "kind 12",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 25,
+   "sections": [
+    1
+   ],
+   "note": "handler $0A",
+   "img": "kinds/12.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 19,
+   "id": "$13",
+   "name": "kind 13",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    1
+   ],
+   "note": "handler $0A",
+   "img": "kinds/13.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 20,
+   "id": "$14",
+   "name": "kind 14",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "handler $35",
+   "img": "kinds/14.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 22,
+   "id": "$16",
+   "name": "kind 16",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 44,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "handler $14",
+   "img": "kinds/16.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 23,
+   "id": "$17",
+   "name": "kind 17",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 34,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "handler $14",
+   "img": "kinds/17.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 24,
+   "id": "$18",
+   "name": "kind 18",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 12,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "handler $14",
+   "img": "kinds/18.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 25,
+   "id": "$19",
+   "name": "kind 19",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    1,
+    4,
+    5
+   ],
+   "note": "handler $14",
+   "img": "kinds/19.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 27,
+   "id": "$1B",
+   "name": "kind 1b",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "note": "handler $14",
+   "img": "kinds/1b.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 28,
+   "id": "$1C",
+   "name": "kind 1c",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    4
+   ],
+   "note": "handler $14",
+   "img": "kinds/1c.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 30,
+   "id": "$1E",
+   "name": "kind 1e",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    2
+   ],
+   "note": "handler $12",
+   "img": "kinds/1e.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 31,
+   "id": "$1F",
+   "name": "kind 1f",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 10,
+   "sections": [
+    2
+   ],
+   "note": "handler $10",
+   "img": "kinds/1f.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 32,
+   "id": "$20",
+   "name": "kind 20",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 7,
+   "sections": [
+    3
+   ],
+   "note": "handler $18",
+   "img": "kinds/20.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 33,
+   "id": "$21",
+   "name": "kind 21",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    3
+   ],
+   "note": "handler $19",
+   "img": "kinds/21.png",
+   "w": 32,
+   "h": 24
+  },
+  {
+   "kind": 39,
+   "id": "$27",
+   "name": "kind 27",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    2,
+    5
+   ],
+   "note": "handler $08",
+   "img": "kinds/27.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 40,
+   "id": "$28",
+   "name": "kind 28",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 11,
+   "sections": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "handler $14",
+   "img": "kinds/28.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 41,
+   "id": "$29",
+   "name": "kind 29",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    2,
+    3,
+    4
+   ],
+   "note": "handler $30",
+   "img": "kinds/29.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 43,
+   "id": "$2B",
+   "name": "kind 2b",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    3,
+    5
+   ],
+   "note": "handler $2C",
+   "img": "kinds/2b.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 44,
+   "id": "$2C",
+   "name": "kind 2c",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 13,
+   "sections": [
+    1,
+    2,
+    3
+   ],
+   "note": "handler $15",
+   "img": "kinds/2c.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 45,
+   "id": "$2D",
+   "name": "kind 2d",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    1,
+    2,
+    3
+   ],
+   "note": "handler $15",
+   "img": "kinds/2d.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 46,
+   "id": "$2E",
+   "name": "kind 2e",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    2
+   ],
+   "note": "handler $15",
+   "img": "kinds/2e.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 47,
+   "id": "$2F",
+   "name": "kind 2f",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    2
+   ],
+   "note": "handler $15",
+   "img": "kinds/2f.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 49,
+   "id": "$31",
+   "name": "kind 31",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 17,
+   "sections": [
+    3,
+    5
+   ],
+   "note": "handler $08",
+   "img": "kinds/31.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 50,
+   "id": "$32",
+   "name": "kind 32",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    1,
+    5
+   ],
+   "note": "handler $08",
+   "img": "kinds/32.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 51,
+   "id": "$33",
+   "name": "kind 33",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 14,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "handler $08",
+   "img": "kinds/33.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 52,
+   "id": "$34",
+   "name": "kind 34",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "note": "handler $08",
+   "img": "kinds/34.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 53,
+   "id": "$35",
+   "name": "kind 35",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "handler $08",
+   "img": "kinds/35.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 54,
+   "id": "$36",
+   "name": "kind 36",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    1,
+    2
+   ],
+   "note": "handler $08",
+   "img": "kinds/36.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 55,
+   "id": "$37",
+   "name": "kind 37",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "handler $2F",
+   "img": "kinds/37.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 56,
+   "id": "$38",
+   "name": "kind 38",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "handler $2F",
+   "img": "kinds/38.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 57,
+   "id": "$39",
+   "name": "kind 39",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "handler $2F",
+   "img": "kinds/39.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 58,
+   "id": "$3A",
+   "name": "kind 3a",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "handler $2F",
+   "img": "kinds/3a.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 59,
+   "id": "$3B",
+   "name": "kind 3b",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "handler $2F",
+   "img": "kinds/3b.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 60,
+   "id": "$3C",
+   "name": "kind 3c",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "handler $2F",
+   "img": "kinds/3c.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 61,
+   "id": "$3D",
+   "name": "kind 3d",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "handler $2F",
+   "img": "kinds/3d.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 63,
+   "id": "$3F",
+   "name": "kind 3f",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    2,
+    5
+   ],
+   "note": "handler $08",
+   "img": "kinds/3f.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 64,
+   "id": "$40",
+   "name": "kind 40",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 7,
+   "sections": [
+    1,
+    2,
+    5
+   ],
+   "note": "handler $08",
+   "img": "kinds/40.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 65,
+   "id": "$41",
+   "name": "kind 41",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "handler $08",
+   "img": "kinds/41.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 67,
+   "id": "$43",
+   "name": "kind 43",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 10,
+   "sections": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "note": "handler $14",
+   "img": "kinds/43.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 68,
+   "id": "$44",
+   "name": "kind 44",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "handler $08",
+   "img": "kinds/44.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 69,
+   "id": "$45",
+   "name": "kind 45",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    5
+   ],
+   "note": "handler $08",
+   "img": "kinds/45.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 70,
+   "id": "$46",
+   "name": "kind 46",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 12,
+   "sections": [
+    4
+   ],
+   "note": "handler $1C",
+   "img": "kinds/46.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 72,
+   "id": "$48",
+   "name": "kind 48",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    5
+   ],
+   "note": "handler $1F",
+   "img": "kinds/48.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 73,
+   "id": "$49",
+   "name": "kind 49",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 14,
+   "sections": [
+    5
+   ],
+   "note": "handler $20",
+   "img": "kinds/49.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 74,
+   "id": "$4A",
+   "name": "kind 4a",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    5
+   ],
+   "note": "handler $1E",
+   "img": "kinds/4a.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 77,
+   "id": "$4D",
+   "name": "kind 4d",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    4
+   ],
+   "note": "handler $08",
+   "img": "kinds/4d.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 78,
+   "id": "$4E",
+   "name": "kind 4e",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "handler $08",
+   "img": "kinds/4e.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 79,
+   "id": "$4F",
+   "name": "kind 4f",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 27,
+   "sections": [
+    4
+   ],
+   "note": "handler $08",
+   "img": "kinds/4f.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 80,
+   "id": "$50",
+   "name": "kind 50",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "handler $2E",
+   "img": "kinds/50.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 81,
+   "id": "$51",
+   "name": "kind 51",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "handler $26",
+   "img": "kinds/51.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 82,
+   "id": "$52",
+   "name": "kind 52",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "handler $28",
+   "img": "kinds/52.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 83,
+   "id": "$53",
+   "name": "kind 53",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "handler $2A",
+   "img": "kinds/53.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 84,
+   "id": "$54",
+   "name": "kind 54",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "handler $29",
+   "img": "kinds/54.png",
+   "w": 40,
+   "h": 40
+  },
+  {
+   "kind": 86,
+   "id": "$56",
+   "name": "kind 56",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    2
+   ],
+   "note": "handler $21",
+   "img": "kinds/56.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 90,
+   "id": "$5A",
+   "name": "kind 5a",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    3
+   ],
+   "note": "handler $1A",
+   "img": "kinds/5a.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 91,
+   "id": "$5B",
+   "name": "kind 5b",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "handler $24",
+   "img": "kinds/5b.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 92,
+   "id": "$5C",
+   "name": "kind 5c",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "handler $23",
+   "img": "kinds/5c.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 96,
+   "id": "$60",
+   "name": "kind 60",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "handler $08",
+   "img": "kinds/60.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 98,
+   "id": "$62",
+   "name": "kind 62",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    4
+   ],
+   "note": "handler $08",
+   "img": "kinds/62.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 101,
+   "id": "$65",
+   "name": "kind 65",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "handler $41",
+   "img": "kinds/65.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 102,
+   "id": "$66",
+   "name": "kind 66",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "handler $3E",
+   "img": "kinds/66.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 103,
+   "id": "$67",
+   "name": "kind 67",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "handler $35",
+   "img": "kinds/67.png",
+   "w": 17,
+   "h": 24
+  },
+  {
+   "kind": 104,
+   "id": "$68",
+   "name": "kind 68",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "handler $35",
+   "img": "kinds/68.png",
+   "w": 17,
+   "h": 24
+  },
+  {
+   "kind": 105,
+   "id": "$69",
+   "name": "kind 69",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "handler $35",
+   "img": "kinds/69.png",
+   "w": 17,
+   "h": 24
+  },
+  {
+   "kind": 106,
+   "id": "$6A",
+   "name": "kind 6a",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "handler $35",
+   "img": "kinds/6a.png",
+   "w": 17,
+   "h": 24
+  },
+  {
+   "kind": 108,
+   "id": "$6C",
+   "name": "kind 6c",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "handler $35",
+   "img": "kinds/6c.png",
+   "w": 17,
+   "h": 24
+  },
+  {
+   "kind": 109,
+   "id": "$6D",
+   "name": "kind 6d",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "handler $3D",
+   "img": "kinds/6d.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 110,
+   "id": "$6E",
+   "name": "kind 6e",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "handler $35",
+   "img": "kinds/6e.png",
+   "w": 17,
+   "h": 24
+  },
+  {
+   "kind": 111,
+   "id": "$6F",
+   "name": "kind 6f",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "handler $35",
+   "img": "kinds/6f.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 112,
+   "id": "$70",
+   "name": "kind 70",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "handler $35",
+   "img": "kinds/70.png",
+   "w": 17,
+   "h": 24
+  },
+  {
+   "kind": 113,
+   "id": "$71",
+   "name": "kind 71",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "handler $40",
+   "img": "kinds/71.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 114,
+   "id": "$72",
+   "name": "kind 72",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "handler $3C",
+   "img": "kinds/72.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 115,
+   "id": "$73",
+   "name": "kind 73",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "handler $3C",
+   "img": "kinds/73.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 116,
+   "id": "$74",
+   "name": "kind 74",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "handler $08",
+   "img": "kinds/74.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 118,
+   "id": "$76",
+   "name": "kind 76",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "handler $08",
+   "img": "kinds/76.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 119,
+   "id": "$77",
+   "name": "kind 77",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 23,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "handler $08",
+   "img": "kinds/77.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 120,
+   "id": "$78",
+   "name": "kind 78",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "handler $39",
+   "img": "kinds/78.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": -2,
+   "id": "handler $00",
+   "name": "kind h00",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h00.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": -3,
+   "id": "handler $01",
+   "name": "kind h01",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h01.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": -10,
+   "id": "handler $08",
+   "name": "kind h08",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h08.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": -11,
+   "id": "handler $09",
+   "name": "kind h09",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    2
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h09.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -13,
+   "id": "handler $0B",
+   "name": "kind h0b",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h0b.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": -15,
+   "id": "handler $0D",
+   "name": "kind h0d",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h0d.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -19,
+   "id": "handler $11",
+   "name": "kind h11",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    2
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h11.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": -21,
+   "id": "handler $13",
+   "name": "kind h13",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h13.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -22,
+   "id": "handler $14",
+   "name": "kind h14",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h14.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -29,
+   "id": "handler $1B",
+   "name": "kind h1b",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    4
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h1b.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": -31,
+   "id": "handler $1D",
+   "name": "kind h1d",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    4
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h1d.png",
+   "w": 24,
+   "h": 40
+  },
+  {
+   "kind": -39,
+   "id": "handler $25",
+   "name": "kind h25",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    5
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h25.png",
+   "w": 27,
+   "h": 32
+  },
+  {
+   "kind": -41,
+   "id": "handler $27",
+   "name": "kind h27",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    2
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h27.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": -45,
+   "id": "handler $2B",
+   "name": "kind h2b",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    4
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h2b.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -47,
+   "id": "handler $2D",
+   "name": "kind h2d",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    3
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h2d.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -52,
+   "id": "handler $32",
+   "name": "kind h32",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    5
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h32.png",
+   "w": 25,
+   "h": 32
+  },
+  {
+   "kind": -60,
+   "id": "handler $3A",
+   "name": "kind h3a",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    2
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h3a.png",
+   "w": 33,
+   "h": 40
+  },
+  {
+   "kind": -61,
+   "id": "handler $3B",
+   "name": "kind h3b",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    2
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h3b.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -1,
+   "id": "hero",
+   "name": "Scrooge McDuck",
+   "group": "hero",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "sent by another object",
+   "img": "kinds/hero.png",
+   "w": 25,
+   "h": 32
+  }
+ ]
+}

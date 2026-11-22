@@ -1,0 +1,44 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "level": 0,
+   "label": "The Amazon",
+   "src": "0.png",
+   "w": 2048,
+   "h": 1680
+  },
+  {
+   "n": 2,
+   "level": 1,
+   "label": "Transylvania",
+   "src": "1.png",
+   "w": 2048,
+   "h": 1920
+  },
+  {
+   "n": 3,
+   "level": 2,
+   "label": "The African Mines",
+   "src": "2.png",
+   "w": 2048,
+   "h": 1440
+  },
+  {
+   "n": 4,
+   "level": 3,
+   "label": "The Himalayas",
+   "src": "3.png",
+   "w": 2048,
+   "h": 1440
+  },
+  {
+   "n": 5,
+   "level": 4,
+   "label": "The Moon",
+   "src": "4.png",
+   "w": 2048,
+   "h": 1440
+  }
+ ]
+}

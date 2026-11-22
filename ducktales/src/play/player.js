@@ -1,23 +1,23 @@
-// Battletoads & Double Dragon's run for the shared maps page (src/maps-run → libs/maps-run):
-// Lobsterzelda and feos's TAS over the maps. The run is packed by src/take-pack.ts from this NES's
-// replay of the movie (in step with FCEUX, STATUS §3): per frame the page level, the field's place on
-// the map (src/maps.ts), the PPU's control and mask, the field's scroll by lines, the sprite memory,
-// the palette, the two one-screen nametable pages, the CHR-RAM, and the sound chip's writes. The
-// field — from the level's first field line to line 231, under the status bar — is drawn as the PPU
-// draws it and laid on the map.
+// DuckTales' run for the shared maps page (src/maps-run → libs/maps-run): Aglar and MESHUGGAH's TAS
+// over the maps. The run is packed by src/take-pack.ts from this NES's replay of the movie (in step
+// with FCEUX, STATUS §3): per frame the page level, the field's place on the map (the camera,
+// src/camera.ts), the PPU's control and mask, the field's first line, its scroll by lines, the sprite
+// memory, the palette, the two nametables (side by side), the CHR-RAM, and the sound chip's writes.
+// The field — from the line after the status bar to line 239 — is drawn as the PPU draws it and laid
+// on the map.
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
 
-const W = 256, LAST = 231;
+const W = 256, LAST = 239;
 const MAP = 2, SCROLL = 16, OAM = 48, PAL = 304, NT = 336, CHR = 2384;
 const PUBLIC = !!window.TAKE_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
 /** The page's levels (src/maps.ts → maps.json). */
 const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
-/** The tallest field (level 1's starts at line 36): the window's height. */
-const TOP = 32, H = LAST + 1 - TOP;
+/** The tallest field (it starts at line 46 or 47, under the status bar): the window's height. */
+const TOP = 46, H = LAST + 1 - TOP;
 
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
@@ -35,7 +35,7 @@ const i16 = (lo, hi) => ((hi << 8) | lo) << 16 >> 16;
 const scrollOf = (line) => {
   let b = SCROLL + 1;
   for (let k = 1; k < state[SCROLL]; k++) if (state[SCROLL + 1 + 5 * k] <= line) b = SCROLL + 1 + 5 * k;
-  return [state[b + 1], state[b + 3] | (state[b + 4] << 8)];
+  return [state[b + 1] | (state[b + 2] << 8), state[b + 3] | (state[b + 4] << 8)];
 };
 
 const run = {
@@ -61,7 +61,7 @@ const run = {
       shown[f] = s[1];
     }
     // A level is played from the first frame its field is on the map to the last: the screens
-    // between levels are left out; dark frames and the level 5 rooms inside stay, the window dark.
+    // between levels are left out; dark frames inside stay, the window dark.
     const first = new Map(), last = new Map();
     for (let f = 1; f < frames; f++) {
       if (!shown[f] || !level[f]) continue;
@@ -94,7 +94,6 @@ const run = {
     const backdrop = rgb(pal(0));
     const bgTable = (ctrl & 0x10) << 8;
     const first = state[8];
-    const page = NT + (state[9] & 1) * 0x400;
     for (let y = 0; y < H; y++) {
       const line = TOP + y;
       if (line < first) { px.fill(0, y * W, (y + 1) * W); bgOpaque.fill(0, y * W, (y + 1) * W); continue; }
@@ -104,7 +103,8 @@ const run = {
         const i = y * W + x;
         if (x < 8 && !(mask & 0x02)) { px[i] = 0; bgOpaque[i] = 0; continue; }
         if (!(mask & 0x08)) { px[i] = backdrop; bgOpaque[i] = 0; continue; }
-        const pxl = (planeX + x) & 255, cx = pxl >> 3;
+        const wx = (planeX + x) & 511, pxl = wx & 255, cx = pxl >> 3;
+        const page = NT + (wx >> 8) * 0x400;
         const tile = state[page + row * 32 + cx];
         const attr = state[page + 0x3c0 + (row >> 2) * 8 + (cx >> 2)];
         const p = (attr >> (((row & 2) << 1) | (cx & 2))) & 3;
@@ -158,41 +158,10 @@ const run = {
   },
 };
 
-/** Where the levels' lists place each object in the run (src/objects-table.ts → spawns.json), and
- *  each kind's picture by level (src/kinds.ts → kinds.json). */
-const SPOTS = (await (await fetch(LEVELS + 'spawns.json')).json()).spots;
-const KINDS = (await (await fetch(LEVELS + 'kinds.json')).json()).objects;
-const lookOf = (kind, level) => KINDS.find((k) => k.kind === kind && k.sections.includes(level));
-
 let page = null;
-/** The objects the lists place on the level picked, each its kind's picture with its feet at its place. */
-function showSpots() {
-  const lay = document.getElementById('spotLayer');
-  if (!lay || !page) return;
-  const on = document.getElementById('spotBox').checked;
-  const list = SPOTS.filter((s) => s.level === page.cur && lookOf(s.kind, s.level));
-  document.getElementById('spotN').textContent = `(${list.length})`;
-  if (!on) {
-    lay.innerHTML = '';
-    return;
-  }
-  const z = page.z;
-  lay.innerHTML = list
-    .map((s) => {
-      const k = lookOf(s.kind, s.level);
-      const x = s.x - k.w / 2, y = s.y - k.h;
-      return `<img class="spot" src="${LEVELS}${k.img}" alt="" title="${k.id} ${k.name}: placed on movie frame ${s.frame}" style="left:${x * z}px;top:${y * z}px;width:${k.w * z}px;height:${k.h * z}px">`;
-    })
-    .join('');
-}
 
 page = mountRunPage({
-  title: 'Battletoads & Double Dragon',
-  css: '.spot{position:absolute;image-rendering:pixelated;opacity:.85;filter:drop-shadow(0 0 2px #ffcf3a);pointer-events:auto}',
-  layersBelow: '<div id="spotLayer"></div>',
-  headerHtml: iconToggle({ id: 'spotBox', icon: `<img src="${LEVELS}kinds/31-2.png" alt="">`, label: 'objects', colour: '#ffcf3a', count: 'spotN', checked: true, title: 'The objects the levels&#39; lists in the cartridge place, where they stand a frame after the spawner takes them in Lobsterzelda and feos&#39;s run: each kind&#39;s picture as the game draws it (the Objects chapter has the table)' }),
-  onPick: () => showSpots(),
-  onZoom: () => showSpots(),
+  title: 'DuckTales',
   levelWord: 'level',
   levels: MAPS.map((l) => ({ n: l.n, label: l.label })),
   image: (n) => LEVELS + MAPS.find((l) => l.n === n).src,
@@ -201,16 +170,12 @@ page = mountRunPage({
   run,
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
-  runName: 'Lobsterzelda and feos’s TAS',
-  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by Lobsterzelda and feos (TASVideos 4323M), played in FCEUX and replayed here frame for frame: the two toads&#39; way' },
-  runTitle: 'Lobsterzelda and feos&#39;s two-player TAS as the game plays it: the camera window shows the game&#39;s frame (the field under the status bar as the PPU draws it, from our replay of the movie)',
+  runName: 'Aglar and MESHUGGAH’s TAS',
+  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by Aglar and MESHUGGAH (TASVideos 2441M), played in FCEUX and replayed here frame for frame: Scrooge&#39;s way' },
+  runTitle: 'Aglar and MESHUGGAH&#39;s TAS as the game plays it: the camera window shows the game&#39;s frame (the field under the status bar as the PPU draws it, from our replay of the movie)',
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
-  musicTitle: 'The songs: the sound driver&#39;s music writes (the voices&#39; music registers, and the sample player&#39;s drums)',
-  effectsTitle: 'The sound effects: the driver&#39;s effect writes (a voice&#39;s effect registers, while the effect holds it)',
   onMouse: (x, y) => {
     const el = document.getElementById('pos');
     if (el) el.textContent = `x ${x} y ${y}`;
   },
 });
-document.getElementById('spotBox').onchange = showSpots;
-showSpots();

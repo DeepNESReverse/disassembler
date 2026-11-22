@@ -1,8 +1,0 @@
-FCEUX: /usr/local/Cellar/fceux/2.6.6_5/libexec/fceux
-rom:   /Users/alex.m/roms/tas/DuckTales (USA) (iNES).nes
-movie: /Users/alex.m/disassembler/ducktales/fceux/aglar-meshuggah-ducktales.fm2 (25526 input rows)
-args:  (none)
-genie: (none)
-ram:   (none)
-FCEUX pid 26466
-captured frames 1..25526; log: done
