@@ -125,6 +125,20 @@ export const LEVELS: PageLevel[] = [];
           sec.vertical || id === 'm20'
             ? [{ x: 0, y: tall - 48, w: 256, h: 48, why: 'below the lowest the camera goes: the field is 192 lines, the screen 240' }]
             : [];
+        // Hamton's hidden house: a section record's bytes 5-6 (`$07B4` x, `$07B5` y: column << 4 |
+        // screen, row << 4 | screen) are the 16-px cell that takes Buster into his scene (`$B8C2`,
+        // STATUS §9); byte 7 the section the game goes on in.
+        for (const s of info.sections) {
+          const raw = section(s, info.pair).raw;
+          if (!raw[5]) continue;
+          unseen.push({
+            x: (raw[5] & 15) * 256 + (raw[5] >> 4) * 16,
+            y: (raw[6] & 15) * 256 + (raw[6] >> 4) * 16,
+            w: 16,
+            h: 16,
+            why: `Hamton’s hidden house: standing here starts his scene (30 carrots for a life), then the game goes on in section ${h2(raw[7])}`,
+          });
+        }
         pieces.push({ id, label, src: `${id}.png`, x, y, w, h: tall, sections: info.sections, part, unseen });
         x += w + GAP;
         shelf = Math.max(shelf, tall);

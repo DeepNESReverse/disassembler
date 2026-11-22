@@ -16,6 +16,7 @@ disassembly and measured on the run in STATUS §10-§11 (the codes read but not 
 | `PAXKUTAA` | Stage select | nolberto82, 12345 | `$CE2B` `#$00` → `#$01`: `$25` = 1 (fixed bank) |
 | `ELXOTSEG` `SZVOYVOU` | Mega jump, every character | Retrocheats | `$952E`, `$966F` (bank 0) |
 | `GENIVPPE` `GKNSEOIK` | Start completes the part | Abystus | `$D9F6` → `#$0C`, `$D9F8` → `STA $4C` (fixed bank) |
+| `PAKLXKTP` `PAUUVKTP` | Extra lives with 30 or more carrots (at Hamton's) | Retrocheats | `$BC3E`, `$BC42` `#$1E` → `#$01` (bank 11) |
 | RAM `07E4:01` | Have heart | Helder | the heart cell held |
 
 ## Ours

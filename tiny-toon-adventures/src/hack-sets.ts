@@ -41,6 +41,10 @@ export const SETS: Record<string, Set> = {
   // Press Start to complete the part (Abystus): the pause at `$D9F5 LDA #$01 / STA $4D` (fixed bank)
   // → `LDA #$0C / … STA $4C`, the part's "cleared" state.
   startClears: { codes: G('GENIVPPE', 'GKNSEOIK'), by: 'Abystus' },
+  // Get extra lives with 30 or more carrots (Retrocheats): Hamton's count (bank 11, STATUS §9) gives a
+  // life each time its tally `$053F` reaches 30 (`$BC3D CMP #$1E`, `$BC41 SBC #$1E`); both `#$1E` →
+  // `#$01`: a life for every carrot counted while 30 or more are left.
+  hamtonEach: { codes: G('PAKLXKTP', 'PAUUVKTP'), by: 'Retrocheats' },
   // Always Plucky / Dizzy / Furrball (Helder): the character cell `$2B` held.
   plucky: { ram: [[0x2b, 1]], by: 'Helder' },
   dizzy: { ram: [[0x2b, 2]], by: 'Helder' },

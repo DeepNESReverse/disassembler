@@ -209,7 +209,7 @@ page = mountRunPage({
       colour: '#d070ff',
       count: 'hidN',
       checked: false,
-      title: 'What a player never sees: in the parts that scroll down (and the last room) the camera stops with the last 240-line screen at its top, and the field is 192 lines, so its last 48 lines are never on screen',
+      title: 'What a player never sees: Hamton&#39;s four hidden houses (the place that takes Buster in, from the sections&#39; records), and in the parts that scroll down (and the last room) the last 48 lines, below the lowest the camera goes',
     }) +
     iconToggle({
       id: 'capBox',
@@ -259,7 +259,14 @@ function showLayers() {
   const unseen = lv.pieces.flatMap((p) => p.unseen.map((u) => ({ ...u, x: p.x + u.x, y: p.y + u.y })));
   document.getElementById('hidN').textContent = `(${unseen.length})`;
   hid.innerHTML = document.getElementById('hidBox').checked
-    ? unseen.map((u) => `<div title="${u.why}" style="left:${u.x * z}px;top:${u.y * z}px;width:${u.w * z}px;height:${u.h * z}px"></div>`).join('')
+    ? unseen
+        .map((u) => {
+          // A 16-px place (Hamton's houses) stays at least 12 px wide on any zoom, around its centre.
+          const w = Math.max(u.w * z, 12), h = Math.max(u.h * z, 12);
+          const x = (u.x + u.w / 2) * z - w / 2, y = (u.y + u.h / 2) * z - h / 2;
+          return `<div title="${u.why}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`;
+        })
+        .join('')
     : '';
   cap.innerHTML = document.getElementById('capBox').checked
     ? lv.pieces.map((p) => `<div class="pcap" style="left:${p.x * z}px;top:${p.y * z - 22}px">${p.label}</div>`).join('')

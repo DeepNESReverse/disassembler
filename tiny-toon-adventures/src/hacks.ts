@@ -41,6 +41,8 @@ interface Clip {
   band: [number, number];
   /** The columns shown, [first, count] (all 256 when not said). */
   cols?: [number, number];
+  /** RAM cells written once when the clip starts (both runs), e.g. the carrots one holds. */
+  poke?: [number, number][];
   /** The game above and with the hack below, the same frames, a grey line between. */
   compare?: boolean;
   /** Instead of `compare`: several runs side by side (`side`) or one above the other, each its own cheats. */
@@ -66,6 +68,7 @@ interface Hack {
 
 const START = 8;
 const DOWN = 32;
+const LEFT = 64;
 const RIGHT = 128;
 const HACKS: Hack[] = [
   {
@@ -137,6 +140,16 @@ const HACKS: Hack[] = [
     clip: { cheats: ['freeze-time'], from: 1000, pads: [[400, -1]], show: [1000, 1300], poster: 1290, band: [192, 48], compare: true },
   },
   {
+    id: 'hamton-each',
+    of: ['hamton-each'],
+    name: 'A life a carrot at Hamton’s',
+    gives: 'In Hamton’s hidden house every carrot he counts off gives a life, as long as 30 or more are left (up to 9 lives).',
+    game: 'Hamton counts the carrots off and gives a life for each 30. His house is a hidden alcove — round 1’s part 2, under a ledge of blocks — the run never goes in.',
+    // From frame 2 720 Buster walks left into the alcove (frame 2 841) with 40 carrots set; the count
+    // runs from 3 645.
+    clip: { cheats: ['hamton-each'], from: 2720, pads: [[121, LEFT], [1200, 0]], poke: [[0x7e1, 40]], show: [3620, 3760], poster: 3750, band: [0, 240], compare: true },
+  },
+  {
     id: 'carrots-stay',
     of: ['carrots-stay'],
     name: 'Carrots stay',
@@ -156,6 +169,7 @@ const GROUP_OF: Record<string, string> = {
   'lives-9': 'Lives, time and carrots',
   'freeze-time': 'Lives, time and carrots',
   'carrots-stay': 'Lives, time and carrots',
+  'hamton-each': 'Lives, time and carrots',
 };
 const GROUPS = ['Stages', 'Buster and the partners', 'Lives, time and carrots', 'Other'];
 const byId = new Map(file.cheats.map((c) => [c.id, c]));
@@ -179,6 +193,7 @@ function frames(c: Clip, each: (f: number, px: Uint32Array) => void) {
   let f = c.from + 1;
   for (const [n, b] of c.pads) for (let i = 0; i < n; i++, f++) if (b >= 0) run.pads[f] = b;
   new Cheats(run.m as never).set(withNeeds(c.cheats).map((id) => byId.get(id)!));
+  for (const [a, v] of c.poke ?? []) run.m.ram[a] = v;
   for (let g = c.from + 1; g <= c.show[1]; g++) {
     run.to(g);
     if (g >= c.show[0]) each(g, run.m.ppu.pixels.subarray(0, WIDTH * 240) as Uint32Array);

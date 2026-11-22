@@ -32,7 +32,15 @@
       2
      ],
      "part": 1,
-     "unseen": []
+     "unseen": [
+      {
+       "x": 1632,
+       "y": 144,
+       "w": 16,
+       "h": 16,
+       "why": "Hamton’s hidden house: standing here starts his scene (30 carrots for a life), then the game goes on in section 06"
+      }
+     ]
     },
     {
      "id": "m05",
@@ -177,7 +185,15 @@
       10
      ],
      "part": 6,
-     "unseen": []
+     "unseen": [
+      {
+       "x": 2672,
+       "y": 112,
+       "w": 16,
+       "h": 16,
+       "why": "Hamton’s hidden house: standing here starts his scene (30 carrots for a life), then the game goes on in section 0c"
+      }
+     ]
     },
     {
      "id": "m0b",
@@ -365,7 +381,15 @@
       16
      ],
      "part": 11,
-     "unseen": []
+     "unseen": [
+      {
+       "x": 1984,
+       "y": 384,
+       "w": 16,
+       "h": 16,
+       "why": "Hamton’s hidden house: standing here starts his scene (30 carrots for a life), then the game goes on in section 12"
+      }
+     ]
     },
     {
      "id": "m11",
@@ -665,7 +689,15 @@
       27
      ],
      "part": 20,
-     "unseen": []
+     "unseen": [
+      {
+       "x": 1728,
+       "y": 32,
+       "w": 16,
+       "h": 16,
+       "why": "Hamton’s hidden house: standing here starts his scene (30 carrots for a life), then the game goes on in section 20"
+      }
+     ]
     },
     {
      "id": "m26",

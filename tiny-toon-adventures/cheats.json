@@ -76,6 +76,15 @@
       ]
     },
     {
+      "id": "hamton-each",
+      "name": "A life a carrot at Hamton’s",
+      "note": "Hamton’s count gives a life for every carrot while 30 or more are left (Retrocheats’ codes, §10)",
+      "genie": [
+        "PAKLXKTP",
+        "PAUUVKTP"
+      ]
+    },
+    {
       "id": "carrots-stay",
       "name": "Carrots stay",
       "note": "a carrot is never taken: it counts again while Buster touches it (ours, §11)",

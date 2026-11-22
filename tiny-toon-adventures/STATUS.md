@@ -188,6 +188,11 @@ tiles**; 0 differences in 13 sections; the rest:
 - **The last 48 lines of a part that scrolls down**, and of the last room (`22`): the camera stops
   with the last 240-line screen at its top (§6, the run's camera in all four), the field is 192
   lines. Marked as a hatched band on those pieces (`maps.json` `unseen`).
+- **Hamton's four hidden houses** (§9): the 16-px cell of each record's bytes 5-6 — section `02`
+  (round 1, part 2) x 1 632 y 144, `0a` (round 2) x 2 672 y 112, `10` (round 3) x 1 984 y 384, `1b`
+  (Wacky Land) x 1 728 y 32 — marked on the same layer (`src/maps.ts`, at least 12 px on any zoom),
+  with the section the game goes on in. Checked on :4100: round 1's mark sits in the alcove under the
+  ledge of part 1-2 (2026-11-22).
 - **Block row 7's bottom half** of every screen in the tall and the scrolling-down parts is never
   drawn at all (§4): it is not on the maps.
 - **Sections nothing reaches**: `18`, `1c`, `1e`, `1f`, `21` and `31` are named by no exit, no part's
@@ -261,7 +266,9 @@ tiles**; 0 differences in 13 sections; the rest:
   row 9: an alcove under a ledge of blocks, entered from the right), `0a`, `10`, `1b`.
   `src/experiments/hamton-try.ts 2720 1640` with 75 carrots: Buster walks in at frame 2 841, the
   house with ENTER and EXIT doors and Hamton's talk, then 75 carrots → 2 lives, 15 left, and section
-  `06` (`runs/ham-sheet.png`). Not yet marked on the maps' "never seen" layer (debt).
+  `06` (`runs/ham-sheet.png`). The run's own 35 carrots there give 1 life, 5 left. Hamton's talk
+  ("HOW MANY CARROTS DO YOU HAVE?") lasts 713 frames whatever is pressed (step 7, frames 2 932-3 645 of
+  `runs/hamA.ts`); then one carrot every 3 frames. On the maps' "never seen" layer (§7).
 - **The random numbers** `$07D7/$07D8` come from the main loop's spin `$21` and the frame counter
   `$1B` (`$D0DF`); the run's sync holds anyway (§3).
 
@@ -288,19 +295,24 @@ Measured on the run (`hack-try.ts`, the game beside the game with it):
 - **Start completes the part** (Abystus `GENIVPPE GKNSEOIK`): Start at 1 003 → "STAGE 1-1 CLEAR".
 - **Have heart** (Helder `07E4:01`): the walk into the mice: the heart is taken and given back, Buster
   goes on.
+- **Get extra lives with 30 or more carrots** (Retrocheats `PAKLXKTP PAUUVKTP`, `$BC3E`/`$BC42`
+  `#$1E` → `#$01`, bank 11): in Hamton's house from frame 2 720 (40 carrots set), the game gives 1 life
+  and leaves 10 carrots; with it lives 4 → 9 (the cap) and 29 carrots are left (`hack-try.ts
+  hamtonEach`, the clip `hamton-each`).
 - **Always Plucky / Dizzy / Furrball** (Helder `002B:01-03`): works differently: Buster's tiles are
   drawn in the partner's poses (the partner's CHR is loaded only by the real change); not offered.
-- Read but not measured (debt): the other 60.
+- Read but not measured (debt): the other 59.
 
 ## 11. Our own hacks (`src/hack-sets.ts`, `cheats.json`, `src/hacks.ts`)
 
 - **Carrots stay** (`GXUSOGAX`: `$DCB9` `20` → `2C`, `JSR $F11B` → `BIT`): the carrot is never marked
   taken, it stays on the map and counts again while touched: frames 1 050-1 130, the game's carrots
   0 → 3, with it 0 → 25. The compare `$20` at `$DCB9` is the fixed bank's.
-- `cheats.json`: 9 cheats, 10 Genie codes (`src/cheats.ts`, checked against `fceux/GAME-GENIE.md`).
+- `cheats.json`: 10 cheats, 12 Genie codes (`src/cheats.ts`, checked against `fceux/GAME-GENIE.md`).
 - `src/hacks.ts` → the clips (`out/hacks`, copied to `~/xrom/public/hacks/tiny-toon-adventures`):
   stage select, Start completes, invincibility, the heart, mega jump, infinite lives, 9 lives, the
-  clock, carrots stay. Each poster was looked at (2026-11-22).
+  clock, a life a carrot at Hamton's (Buster in his hidden house; `poke` sets the carrots once at the
+  clip's start), carrots stay. Each poster was looked at (2026-11-22).
 
 ## 12. On the local xrom (not committed there)
 
@@ -309,13 +321,13 @@ Measured on the run (`hack-try.ts`, the game beside the game with it):
 - `public/maps/tiny-toon-adventures` (`src/public.ts`: no PRG, 95 of 128 CHR banks; then
   `scripts/repack-maps-png.mjs`), `public/art/tiny-toon-adventures` (`src/previews.ts`: run.mp4,
   maps.webp; `src/objects-preview.ts`: objects.webp), `public/hacks/tiny-toon-adventures`.
-- Checked on :4100 (2026-11-22): the game's page, Maps (round 1 with the run's route and exits),
-  Hacks (the clips play), Objects.
+- Checked on :4100 (2026-11-22): the game's page and Run, Maps, Hacks, Objects all answer 200 and
+  draw: the maps with the run's route, exits and the "never seen" layer (Hamton's houses), the ten
+  hacks with their clips, the 102 objects.
 
 ## Debt
 
-- **Hamton**: his four hidden houses (§9) to mark on the "never seen" layer, and a clip; no wheel
-  exists in his scene's code.
+- **Hamton's wheel**: none in his scene's code (§9); his houses are on the map and in a clip.
 - **The characters' abilities**: the per-character tables are found (§9), their meaning not
   measured (the trial place was walled; the partner needs its CHR).
 - **Names**: the bosses of rounds 1-4 and most enemies are named by their pictures (the web pages

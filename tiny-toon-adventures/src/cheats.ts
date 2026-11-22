@@ -27,6 +27,7 @@ export const CHEATS: { id: string; name: string; pick?: string; needs?: string[]
   { id: 'mega-jump', name: 'Mega jump', note: 'every character jumps higher (Retrocheats’ codes, §10)', genie: genie('megaJump') },
   { id: 'start-clears', name: 'Start completes the part', note: 'pausing ends the part as if its goal were reached (Abystus’s codes, §10)', genie: genie('startClears') },
   { id: 'heart', name: 'Always the heart', note: 'the heart that takes a hit for a life is always there (Helder’s RAM code `07E4:01`, §10)', ram: [{ address: '$07E4', value: 1 }] },
+  { id: 'hamton-each', name: 'A life a carrot at Hamton’s', note: 'Hamton’s count gives a life for every carrot while 30 or more are left (Retrocheats’ codes, §10)', genie: genie('hamtonEach') },
   { id: 'carrots-stay', name: 'Carrots stay', note: 'a carrot is never taken: it counts again while Buster touches it (ours, §11)', genie: genie('carrotsStay') },
 ];
 
