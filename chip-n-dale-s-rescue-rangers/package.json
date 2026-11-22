@@ -1,0 +1,9 @@
+{
+  "name": "chip-n-dale-s-rescue-rangers",
+  "private": true,
+  "type": "module",
+  "description": "Chip 'n Dale Rescue Rangers (USA): every zone drawn whole from the cartridge, with a TAS over it.",
+  "scripts": {
+    "setup": "npm --prefix libs/nes ci && ln -sfn libs/nes/node_modules node_modules"
+  }
+}
