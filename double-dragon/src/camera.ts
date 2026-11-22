@@ -1,42 +1,34 @@
 /**
- * The camera in a stage's grid (STATUS §5). `$FD:$FC` is the x across the grid (`$FD` the screen
- * column, `$DBEE-$DBFA`), `$FB:$FA` the y (`$FB` the screen row, `$FA` 0-239 within it, `$DC88-$DC95`):
- * the screen at the camera is grid index `$FB × width + $FD` (`$22`). The game has no status bar (the
- * heart and the gas letters are sprites), so every line is the field. The RAM may hold the next
- * frame's camera while the PPU shows this frame's: a line's world x is the one nearest
- * `$FD:$FC` that is the line's `lineX` mod 512 (two nametables side by side, vertical mirroring), and
- * its y the one nearest `$FB:$FA` + line that is its `lineY` mod 240.
+ * The camera a frame was drawn with (STATUS §4), from the PPU's own scroll (machine.ts `lineX`/`lineY`)
+ * and the camera cells `$DB:$DC` (x) and `$DD:$DE` (y, counting up):
+ *
+ * - the field is the lines above the status bar: the plane's y steps by one a line from line 0 until
+ *   the split (`field`);
+ * - its plane x ≡ the camera x mod 256; line 0 shows plane y = 240 − the camera y (mod 480);
+ * - the RAM holds the frame's end, so the drawn camera is the value ≡ the plane's nearest to the RAM's.
+ *
+ * Screen line l shows world y (up) = y + 239 − l; on an area's picture (render.ts, top down, `rows`
+ * pages tall) that is `mapY`.
  */
 import type { Machine } from './machine.ts';
-import { tileOfCell, type Cell, type Stage } from './level.ts';
 
-/** The value nearest `near` that is `fine` modulo `mod`. */
-export const nearest = (near: number, fine: number, mod: number) => near + ((((fine - near) % mod) + mod + mod / 2) % mod) - mod / 2;
-
-/** The camera from the RAM: the world point at the screen's top-left. */
-export const ramCamera = (ram: Uint8Array) => ({ x: ram[0xfd] * 256 + ram[0xfc], y: ram[0xfb] * 240 + ram[0xfa] });
-
-/** The world (x, y) of screen line `line`'s left edge. */
-export function lineAt(m: Machine, line: number): { x: number; y: number } {
-  const c = ramCamera(m.ram);
-  return { x: nearest(c.x, m.lineX[line] & 511, 512), y: nearest(c.y + line, m.lineY[line] % 240, 240) };
+export interface Camera {
+  x: number;
+  y: number;
+  /** The field's last line + 1 (the status bar's split). */
+  field: number;
 }
 
-/** The camera as the PPU drew the frame: line 0's world place. */
-export function cameraOf(m: Machine): { x: number; y: number } {
-  return lineAt(m, 0);
+const nearest = (v: number, ref: number, mod: number) => ref + ((((v - ref) % mod) + mod + mod / 2) % mod) - mod / 2;
+
+export function cameraOf(m: Machine): Camera {
+  const r = m.ram;
+  const x = nearest(m.lineX[100] & 255, r[0xdb] | (r[0xdc] << 8), 256);
+  const y = nearest((720 - m.lineY[0]) % 480, r[0xdd] | (r[0xde] << 8), 480);
+  let field = 1;
+  while (field < 240 && (m.lineY[field] - m.lineY[field - 1] + 480) % 480 === 1) field++;
+  return { x, y, field };
 }
 
-/** A stage's cells by grid place, for tile lookups. */
-export function cellIndex(s: Stage): Map<string, Cell> {
-  return new Map(s.cells.map((c) => [`${c.col},${c.row}`, c]));
-}
-
-/** The decoded tile at world tile (wx, wy) of a stage (a screen is 32 × 30 tiles). */
-export function tileAt(cells: Map<string, Cell>, wx: number, wy: number) {
-  const cx = Math.floor(wx / 32);
-  const cy = Math.floor(wy / 30);
-  const c = cells.get(`${cx},${cy}`);
-  if (!c) return undefined;
-  return { ...tileOfCell(c, wx - cx * 32, wy - cy * 30), cell: c };
-}
+/** The picture's y (top down, `rows` pages of 240) that screen line `l` shows. */
+export const mapY = (c: Camera, rows: number, l: number) => rows * 240 - 1 - (c.y + 239 - l);

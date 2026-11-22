@@ -1,0 +1,488 @@
+[
+ {
+  "key": "e00",
+  "category": 1,
+  "type": 0,
+  "count": 22,
+  "missions": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "areas": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "first": 942,
+  "drawn": null,
+  "img": null,
+  "w": 0,
+  "h": 0
+ },
+ {
+  "key": "e01",
+  "category": 1,
+  "type": 1,
+  "count": 1,
+  "missions": [
+   4
+  ],
+  "areas": [
+   9
+  ],
+  "first": 30258,
+  "drawn": 30336,
+  "img": "kinds/e01.png",
+  "w": 16,
+  "h": 40
+ },
+ {
+  "key": "e02",
+  "category": 1,
+  "type": 2,
+  "count": 14,
+  "missions": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "areas": [
+   0,
+   2,
+   3,
+   5,
+   8,
+   9
+  ],
+  "first": 947,
+  "drawn": 9907,
+  "img": "kinds/e02.png",
+  "w": 31,
+  "h": 43
+ },
+ {
+  "key": "e03",
+  "category": 1,
+  "type": 3,
+  "count": 12,
+  "missions": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "areas": [
+   0,
+   1,
+   2,
+   3,
+   7,
+   9
+  ],
+  "first": 2143,
+  "drawn": 5264,
+  "img": "kinds/e03.png",
+  "w": 16,
+  "h": 56
+ },
+ {
+  "key": "e04",
+  "category": 1,
+  "type": 4,
+  "count": 10,
+  "missions": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "areas": [
+   0,
+   2,
+   6,
+   9
+  ],
+  "first": 1547,
+  "drawn": 1904,
+  "img": "kinds/e04.png",
+  "w": 31,
+  "h": 40
+ },
+ {
+  "key": "e05",
+  "category": 1,
+  "type": 5,
+  "count": 9,
+  "missions": [
+   2,
+   3,
+   4
+  ],
+  "areas": [
+   2,
+   3,
+   4,
+   7,
+   9
+  ],
+  "first": 8346,
+  "drawn": 8819,
+  "img": "kinds/e05.png",
+  "w": 35,
+  "h": 36
+ },
+ {
+  "key": "e06",
+  "category": 1,
+  "type": 6,
+  "count": 9,
+  "missions": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "areas": [
+   1,
+   2,
+   3,
+   5,
+   7,
+   9
+  ],
+  "first": 4369,
+  "drawn": 4487,
+  "img": "kinds/e06.png",
+  "w": 42,
+  "h": 48
+ },
+ {
+  "key": "e07",
+  "category": 1,
+  "type": 7,
+  "count": 1,
+  "missions": [
+   4
+  ],
+  "areas": [
+   9
+  ],
+  "first": 29513,
+  "drawn": 30009,
+  "img": "kinds/e07.png",
+  "w": 33,
+  "h": 40
+ },
+ {
+  "key": "h00",
+  "category": 3,
+  "type": 0,
+  "count": 11,
+  "missions": [
+   3,
+   4
+  ],
+  "areas": [
+   4,
+   5,
+   7,
+   8
+  ],
+  "first": 14837,
+  "drawn": null,
+  "img": null,
+  "w": 0,
+  "h": 0
+ },
+ {
+  "key": "h0c",
+  "category": 3,
+  "type": 12,
+  "count": 1,
+  "missions": [
+   3
+  ],
+  "areas": [
+   5
+  ],
+  "first": 18709,
+  "drawn": null,
+  "img": null,
+  "w": 0,
+  "h": 0
+ },
+ {
+  "key": "h0f",
+  "category": 3,
+  "type": 15,
+  "count": 3,
+  "missions": [
+   3
+  ],
+  "areas": [
+   5
+  ],
+  "first": 18051,
+  "drawn": 18294,
+  "img": "kinds/h0f.png",
+  "w": 16,
+  "h": 16
+ },
+ {
+  "key": "h10",
+  "category": 3,
+  "type": 16,
+  "count": 12,
+  "missions": [
+   3,
+   4
+  ],
+  "areas": [
+   4,
+   5,
+   7,
+   8,
+   9
+  ],
+  "first": 14865,
+  "drawn": 21621,
+  "img": "kinds/h10.png",
+  "w": 40,
+  "h": 32
+ },
+ {
+  "key": "p00",
+  "category": 0,
+  "type": 0,
+  "count": 13,
+  "missions": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "areas": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "first": 20,
+  "drawn": 16552,
+  "img": "kinds/p00.png",
+  "w": 24,
+  "h": 40
+ },
+ {
+  "key": "p01",
+  "category": 0,
+  "type": 1,
+  "count": 1,
+  "missions": [
+   1
+  ],
+  "areas": [
+   0
+  ],
+  "first": 21,
+  "drawn": 22,
+  "img": "kinds/p01.png",
+  "w": 16,
+  "h": 40
+ },
+ {
+  "key": "p02",
+  "category": 0,
+  "type": 2,
+  "count": 2,
+  "missions": [
+   1
+  ],
+  "areas": [
+   0
+  ],
+  "first": 82,
+  "drawn": 166,
+  "img": "kinds/p02.png",
+  "w": 30,
+  "h": 40
+ },
+ {
+  "key": "p08",
+  "category": 0,
+  "type": 8,
+  "count": 5,
+  "missions": [
+   1
+  ],
+  "areas": [
+   0
+  ],
+  "first": 20,
+  "drawn": 114,
+  "img": "kinds/p08.png",
+  "w": 34,
+  "h": 40
+ },
+ {
+  "key": "w00",
+  "category": 2,
+  "type": 0,
+  "count": 1,
+  "missions": [
+   2
+  ],
+  "areas": [
+   2
+  ],
+  "first": 5186,
+  "drawn": null,
+  "img": null,
+  "w": 0,
+  "h": 0
+ },
+ {
+  "key": "w09",
+  "category": 2,
+  "type": 9,
+  "count": 2,
+  "missions": [
+   2,
+   3
+  ],
+  "areas": [
+   2,
+   3
+  ],
+  "first": 6059,
+  "drawn": 6458,
+  "img": "kinds/w09.png",
+  "w": 15,
+  "h": 24
+ },
+ {
+  "key": "w0a",
+  "category": 2,
+  "type": 10,
+  "count": 5,
+  "missions": [
+   3,
+   4
+  ],
+  "areas": [
+   3,
+   7,
+   9
+  ],
+  "first": 9767,
+  "drawn": 10028,
+  "img": "kinds/w0a.png",
+  "w": 16,
+  "h": 16
+ },
+ {
+  "key": "w0b",
+  "category": 2,
+  "type": 11,
+  "count": 4,
+  "missions": [
+   1,
+   2
+  ],
+  "areas": [
+   0,
+   2
+  ],
+  "first": 1547,
+  "drawn": 1922,
+  "img": "kinds/w0b.png",
+  "w": 8,
+  "h": 16
+ },
+ {
+  "key": "w0c",
+  "category": 2,
+  "type": 12,
+  "count": 2,
+  "missions": [
+   2,
+   3
+  ],
+  "areas": [
+   2,
+   5
+  ],
+  "first": 6059,
+  "drawn": 7057,
+  "img": "kinds/w0c.png",
+  "w": 32,
+  "h": 20
+ },
+ {
+  "key": "w0d",
+  "category": 2,
+  "type": 13,
+  "count": 1,
+  "missions": [
+   1
+  ],
+  "areas": [
+   0
+  ],
+  "first": 2143,
+  "drawn": 2323,
+  "img": "kinds/w0d.png",
+  "w": 24,
+  "h": 16
+ },
+ {
+  "key": "w0e",
+  "category": 2,
+  "type": 14,
+  "count": 1,
+  "missions": [
+   2
+  ],
+  "areas": [
+   2
+  ],
+  "first": 5191,
+  "drawn": 5192,
+  "img": "kinds/w0e.png",
+  "w": 16,
+  "h": 16
+ },
+ {
+  "key": "w10",
+  "category": 2,
+  "type": 16,
+  "count": 2,
+  "missions": [
+   4
+  ],
+  "areas": [
+   9
+  ],
+  "first": 30010,
+  "drawn": 30013,
+  "img": "kinds/w10.png",
+  "w": 16,
+  "h": 16
+ }
+]

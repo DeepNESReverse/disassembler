@@ -33,15 +33,15 @@ export const AREAS: [number, number][] = [
   [0, 0], [0, 1], [1, 0], [2, 0], [2, 1], [2, 2], [2, 3], [3, 0], [3, 1], [3, 2],
 ];
 export const AREA_NAMES = [
-  'Mission 1 — the city',
+  'Mission 1 — the city streets',
   'Mission 1 — the warehouse',
-  'Mission 2 — the industrial area',
+  'Mission 2 — the industrial area and the building',
   'Mission 3 — the forest',
-  'Mission 3 — the cave',
-  'Mission 3 — the cave, the crumbling bridges',
-  'Mission 3 — the cave, the last room',
-  "Mission 4 — the hideout's gate",
-  'Mission 4 — the hideout',
+  'Mission 3 — the purple cave',
+  'Mission 3 — the blue cave',
+  'Mission 3 — the rock ledges',
+  "Mission 4 — the hideout's halls",
+  "Mission 4 — the hideout's tower",
   "Mission 4 — Willy's room",
 ];
 export const areaOf = (mission: number, section: number) =>

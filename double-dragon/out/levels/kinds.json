@@ -1,0 +1,359 @@
+{
+ "words": {
+  "intro": "Everything the run meets, kind by kind, read from the cartridge and drawn as the game draws it. Eight object slots; each holds a category (enemy, a thing that lies about or is thrown, a trap) and a type byte, and the sprite drawer names the slot it draws, so each picture is the slot’s own sprites. The id is the category’s letter and the type.",
+  "place": "sent in the run",
+  "where": "mission",
+  "groups": {
+   "hero": "Billy.",
+   "boss": "The bosses.",
+   "enemy": "The Black Warriors’ gang.",
+   "gear": "What lies about, is picked up and thrown.",
+   "hazard": "Traps.",
+   "other": "The opening scene."
+  }
+ },
+ "objects": [
+  {
+   "kind": 257,
+   "id": "e$01",
+   "name": "a green-skinned fighter (Willy’s room)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "category 1 (enemy), type $01; first on frame 30258, drawn from frame 30336",
+   "img": "kinds/e01.png",
+   "w": 16,
+   "h": 40
+  },
+  {
+   "kind": 258,
+   "id": "e$02",
+   "name": "a thug in a brown vest with a knife",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 14,
+   "sections": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "category 1 (enemy), type $02; first on frame 947, drawn from frame 9907",
+   "img": "kinds/e02.png",
+   "w": 31,
+   "h": 43
+  },
+  {
+   "kind": 259,
+   "id": "e$03",
+   "name": "a man in green trousers lifting a crate",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 12,
+   "sections": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "category 1 (enemy), type $03; first on frame 2143, drawn from frame 5264",
+   "img": "kinds/e03.png",
+   "w": 16,
+   "h": 56
+  },
+  {
+   "kind": 260,
+   "id": "e$04",
+   "name": "Linda, the woman with the whip",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 10,
+   "sections": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "category 1 (enemy), type $04; first on frame 1547, drawn from frame 1904",
+   "img": "kinds/e04.png",
+   "w": 31,
+   "h": 40
+  },
+  {
+   "kind": 261,
+   "id": "e$05",
+   "name": "a bare-chested fighter in purple trousers",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    2,
+    3,
+    4
+   ],
+   "note": "category 1 (enemy), type $05; first on frame 8346, drawn from frame 8819",
+   "img": "kinds/e05.png",
+   "w": 35,
+   "h": 36
+  },
+  {
+   "kind": 262,
+   "id": "e$06",
+   "name": "Abobo, the giant",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "category 1 (enemy), type $06; first on frame 4369, drawn from frame 4487",
+   "img": "kinds/e06.png",
+   "w": 42,
+   "h": 48
+  },
+  {
+   "kind": 263,
+   "id": "e$07",
+   "name": "Willy, with the machine gun",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "category 1 (enemy), type $07; first on frame 29513, drawn from frame 30009",
+   "img": "kinds/e07.png",
+   "w": 33,
+   "h": 40
+  },
+  {
+   "kind": 783,
+   "id": "h$0F",
+   "name": "a falling rock",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    3
+   ],
+   "note": "category 3 (trap), type $0F; first on frame 18051, drawn from frame 18294",
+   "img": "kinds/h0f.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 784,
+   "id": "h$10",
+   "name": "a stone block that slides out of the wall",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 12,
+   "sections": [
+    3,
+    4
+   ],
+   "note": "category 3 (trap), type $10; first on frame 14865, drawn from frame 21621",
+   "img": "kinds/h10.png",
+   "w": 40,
+   "h": 32
+  },
+  {
+   "kind": 0,
+   "id": "p$00",
+   "name": "Billy",
+   "group": "hero",
+   "item": false,
+   "worth": null,
+   "count": 13,
+   "sections": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "category 0 (Billy’s slot / the opening scene), type $00; first on frame 20, drawn from frame 10759",
+   "img": "kinds/p00.png",
+   "w": 16,
+   "h": 40
+  },
+  {
+   "kind": 1,
+   "id": "p$01",
+   "name": "a man in red trousers (the opening scene)",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "category 0 (Billy’s slot / the opening scene), type $01; first on frame 21, drawn from frame 22",
+   "img": "kinds/p01.png",
+   "w": 16,
+   "h": 40
+  },
+  {
+   "kind": 2,
+   "id": "p$02",
+   "name": "the thug carrying Marian away (the opening scene)",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    1
+   ],
+   "note": "category 0 (Billy’s slot / the opening scene), type $02; first on frame 82, drawn from frame 166",
+   "img": "kinds/p02.png",
+   "w": 30,
+   "h": 40
+  },
+  {
+   "kind": 8,
+   "id": "p$08",
+   "name": "the thug who strikes Marian (the opening scene)",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    1
+   ],
+   "note": "category 0 (Billy’s slot / the opening scene), type $08; first on frame 20, drawn from frame 114",
+   "img": "kinds/p08.png",
+   "w": 34,
+   "h": 40
+  },
+  {
+   "kind": 521,
+   "id": "w$09",
+   "name": "a baseball bat",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    2,
+    3
+   ],
+   "note": "category 2 (what lies about), type $09; first on frame 6059, drawn from frame 6458",
+   "img": "kinds/w09.png",
+   "w": 15,
+   "h": 24
+  },
+  {
+   "kind": 522,
+   "id": "w$0A",
+   "name": "a burst",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    3,
+    4
+   ],
+   "note": "category 2 (what lies about), type $0A; first on frame 9767, drawn from frame 10028",
+   "img": "kinds/w0a.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 523,
+   "id": "w$0B",
+   "name": "the whip, dropped",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    1,
+    2
+   ],
+   "note": "category 2 (what lies about), type $0B; first on frame 1547, drawn from frame 1922",
+   "img": "kinds/w0b.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 524,
+   "id": "w$0C",
+   "name": "a blast",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    2,
+    3
+   ],
+   "note": "category 2 (what lies about), type $0C; first on frame 6059, drawn from frame 7057",
+   "img": "kinds/w0c.png",
+   "w": 32,
+   "h": 20
+  },
+  {
+   "kind": 525,
+   "id": "w$0D",
+   "name": "an oil drum",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "category 2 (what lies about), type $0D; first on frame 2143, drawn from frame 2323",
+   "img": "kinds/w0d.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 526,
+   "id": "w$0E",
+   "name": "a crate",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "category 2 (what lies about), type $0E; first on frame 5191, drawn from frame 5192",
+   "img": "kinds/w0e.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 528,
+   "id": "w$10",
+   "name": "a burst (Willy’s room)",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    4
+   ],
+   "note": "category 2 (what lies about), type $10; first on frame 30010, drawn from frame 30013",
+   "img": "kinds/w10.png",
+   "w": 16,
+   "h": 16
+  }
+ ]
+}

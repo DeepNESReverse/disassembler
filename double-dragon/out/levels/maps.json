@@ -1,0 +1,140 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "label": "Mission 1 — the city and the warehouse",
+   "src": "1.png",
+   "w": 1296,
+   "h": 216,
+   "pieces": [
+    {
+     "area": 0,
+     "label": "Mission 1 — the city",
+     "x": 0,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 1024,
+     "h": 216
+    },
+    {
+     "area": 1,
+     "label": "Mission 1 — the warehouse",
+     "x": 1040,
+     "y": 8,
+     "sx": 0,
+     "sy": 0,
+     "w": 256,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "label": "Mission 2 — the industrial area",
+   "src": "2.png",
+   "w": 1024,
+   "h": 464,
+   "pieces": [
+    {
+     "area": 2,
+     "label": "Mission 2 — the industrial area",
+     "x": 0,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 1024,
+     "h": 464
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "label": "Mission 3 — the forest and the cave",
+   "src": "3.png",
+   "w": 4400,
+   "h": 688,
+   "pieces": [
+    {
+     "area": 3,
+     "label": "Mission 3 — the forest",
+     "x": 0,
+     "y": 464,
+     "sx": 0,
+     "sy": 0,
+     "w": 1792,
+     "h": 224
+    },
+    {
+     "area": 4,
+     "label": "Mission 3 — the cave",
+     "x": 1808,
+     "y": 480,
+     "sx": 0,
+     "sy": 0,
+     "w": 1024,
+     "h": 208
+    },
+    {
+     "area": 5,
+     "label": "Mission 3 — the cave, the crumbling bridges",
+     "x": 2848,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 1024,
+     "h": 688
+    },
+    {
+     "area": 6,
+     "label": "Mission 3 — the cave, the last room",
+     "x": 3888,
+     "y": 240,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 448
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "label": "Mission 4 — the hideout and Willy's room",
+   "src": "4.png",
+   "w": 2344,
+   "h": 680,
+   "pieces": [
+    {
+     "area": 7,
+     "label": "Mission 4 — the hideout's gate",
+     "x": 0,
+     "y": 248,
+     "sx": 0,
+     "sy": 24,
+     "w": 1024,
+     "h": 432
+    },
+    {
+     "area": 8,
+     "label": "Mission 4 — the hideout",
+     "x": 1040,
+     "y": 0,
+     "sx": 0,
+     "sy": 8,
+     "w": 768,
+     "h": 680
+    },
+    {
+     "area": 9,
+     "label": "Mission 4 — Willy's room",
+     "x": 1824,
+     "y": 464,
+     "sx": 0,
+     "sy": 0,
+     "w": 520,
+     "h": 216
+    }
+   ]
+  }
+ ]
+}
