@@ -1494,5 +1494,93 @@
   "confidence": "high",
   "ru": "Электро-шахты: скопировать 8+8 байт плоскостей тайла из FA6E/FA7E в tmp_buffer, 2 или 4 тайла",
   "evidence": "loop of 8: byte_FA6E,Y -> tmp_buffer+$30,X, byte_FA7E,Y -> tmp_buffer+$38,X; X+=8, Y+=$18 until X=$20 or $50; called only from electro_shafts_anims (FB85, FC07) commented 'intruder and rat race'; writes $06B0-$06C7; ran on Intruder Excluder and Rat Race"
+ },
+ {
+  "old": "sub_0_D352",
+  "at": "BANK0:D352",
+  "new": "dark_queen_defeated_escape",
+  "confidence": "high",
+  "ru": "Побеждённая Тёмная Королева: таймер, взлёт с вращением, кадр $81, потом запуск концовки игры",
+  "evidence": "entered from object_dark_queen (BMI at BANK0:D39F when Objects_TargetID<0); counts objects_some_anim down, while various_flags<$56 adds Z and runs dark_queen_spin_attack, then counts flags to $D0 with gfx frame $81; first pass INC LevelCfgAdr + INC game_end_caller_var, JMP DA24 (story screens), second pass waits Objects_cnt3, $2001=0 and A=$18 to the between-levels card (loc_0_D515). Run: 918 calls from frame 78208, level $0D only, writes slot-3 fields $05A4/$0586/$04F0, game_end_caller_var once"
+ },
+ {
+  "old": "sub_0_D859",
+  "at": "BANK0:D859",
+  "new": "meanwhile_screen_load_bank6",
+  "confidence": "high",
+  "ru": "Обёртка: вызывает в банке 6 загрузку экрана «MEANWHILE...» с галактикой (слот $45)",
+  "evidence": "LDX #$45 / LDY #6 / JMP jump_from_bank0 -> BANK6:8045 JMP sub_6000_AC24 (zastavki.ts 'meanwhile', caller 0xd859). Callers D860 (intro) and call_game_end_2 BANK0:F5FB (ending); ran once at 81205"
+ },
+ {
+  "old": "sub_0_D860",
+  "at": "BANK0:D860",
+  "new": "meanwhile_screen_init",
+  "confidence": "medium",
+  "ru": "Экран с галактикой: загрузка, сброс стека, звук $18, NMI = meanwhile_screen_nmi",
+  "evidence": "JSR D859 (slot $45 meanwhile screen), clears stack page, Objects_various_flags=1, play_sound_ch4 $18, set_nmi_func_ptr D87D. Head entered from sub_0_D79D (Gargantua screen NMI) in the intro; in the ending call_game_end_2 jumps into loc_0_D863 after the ending text load, hence calls 0 but 14/15 instructions ran at 81229"
+ },
+ {
+  "old": "sub_0_D87D",
+  "at": "BANK0:D87D",
+  "new": "meanwhile_screen_nmi",
+  "confidence": "medium",
+  "ru": "NMI экрана с галактикой: кадр заставки (полёт корабля), в концовке — ждёт кнопку и сброс",
+  "evidence": "each frame calls bank6 slot $0F intro_credits_frame; with game_end_caller_var=0 (intro) any held button -> press_start_screen_init, end of script -> story card (D51B); with game_end_caller_var!=0 (ending) once Objects_X_speed>=$68 turns screen on and a tap -> screen_off_and_reset. Run: 2802 calls from 81229, reads game_end_caller_var, Objects_X_speed, InputTap_P1/P2"
+ },
+ {
+  "old": "sub_6000_8FB2",
+  "at": "BANK6:8FB2",
+  "new": "ending_text_screen_load",
+  "confidence": "high",
+  "ru": "Финальный экран: чистит экран, цвет $25, текст «AND SO, THE DARK QUEEN IS DEFEATED...», звёзды",
+  "evidence": "bank6 slot $63, only caller call_game_end_2 (BANK0:F5FE); logo_screen_base_load + clear_tilemaps, writes $25 to palette $3F03, write_some_text_to_vram text_d9d5 (decodes to 'AND SO, THE DARK QUEEN IS DEFEATED ONCE AGAIN ... UNTIL THE NEXT TIME.'), sub_6000_8FD9 CHR, intro_sprites_and_stars_init. Ran once at 81214, $2006 x2/$2007 x1"
+ },
+ {
+  "old": "sub_6000_8FD9",
+  "at": "BANK6:8FD9",
+  "new": "intro_logos_chr_load",
+  "confidence": "medium",
+  "ru": "Тайлы для текста/логотипов: набор 4 из банка 1, набор $A из банка 4, чистка 36 тайлов CHR",
+  "evidence": "call_unpack_tiles_bank1 #4, call_unpack_tiles_bank_y #$A/#4 (intro_logos set per zastavki.ts), title_logo_chr_clear_masks #$C. Callers: ending_text screen BANK6:8FD0 and title_logo_or_warp_init BANK6:90FF (MEGA WARP branch); ran once at 81224"
+ },
+ {
+  "old": "sub_6000_A934",
+  "at": "BANK6:A934",
+  "new": "talk_text_type_char",
+  "confidence": "high",
+  "ru": "Печать реплики: следующий символ текста в буфер строк; $FD — пауза $60, ≥$80 — новая строка",
+  "evidence": "reads (timer_cont_scrn_sec),Y with Y=global_var1 (text index), X=global_var2 (buffer pos); $FD sets global_var_cnt=$60; >=$80: low 5 bits = indent, next row start $2A/$44/$5E/$78/$92, past last row scrolls scroll_tilemap_buff up one $1A-wide row; else tile = byte_6000_DA8B[c-$20]+$C8 into scroll_tilemap_buff. Only caller A9AB; 285 calls from 78716"
+ },
+ {
+  "old": "sub_6000_A9AB",
+  "at": "BANK6:A9AB",
+  "new": "talk_text_type_tick",
+  "confidence": "high",
+  "ru": "Шаг печати реплики: если нет паузы, на каждом втором кадре печатает один символ",
+  "evidence": "returns if global_var_cnt!=0 or FrameCounter odd, else JSR talk_text_type_char. Bank6 slot $4E, called by the story-screen NMIs BANK0:D8FE (toads), DA06 (bosses), DA96 (Dark Queen) and by A9B9; 758 calls from 78716"
+ },
+ {
+  "old": "sub_6000_A9B9",
+  "at": "BANK6:A9B9",
+  "new": "framed_portrait_talk_frame",
+  "confidence": "medium",
+  "ru": "Кадр экрана разговора между уровнями: печать текста, анимация спрайтов портрета (рот, глаза)",
+  "evidence": "bank6 slot $36, called each frame from between_levels_card_nmi (BANK0:D586) set up after framed_portrait_talk_load (slot $33); JSR talk_text_type_tick, random6 into status_bar_buff+3..+$12, then some_sprites_ptr groups at fixed spots animated by FrameCounter/FrameCounter_Even, extra group when cont_screen_cnt<0, hide_sprites_by_Y. Run: 326 calls from 79590, level $FF"
+ },
+ {
+  "old": "sub_6000_AC24",
+  "at": "BANK6:AC24",
+  "new": "meanwhile_screen_load",
+  "confidence": "high",
+  "ru": "Экран «MEANWHILE, BACK ON THE SPACESHIP VULTURE»: тайлы, галактика на обе страницы, тексты",
+  "evidence": "zastavki.ts screen 'meanwhile' (slot $45): game_end_event_starter, clear_tilemaps/sprites, sets intro_logos (bank4 $A), bank1 #4, galaxy_end (bank7 $1C); AxROM page $16 then $06, each with AC9E + text_d9d8 / text_d933; seeds Objects_Zpos_H=6, Objects_X_speed=$4C, cnt2/cnt3, anim ptr $84, RandomValue_1/3/4=3 for intro_credits_frame; stars init. In the ending reached via call_game_end_2 at 81205"
+ },
+ {
+  "old": "sub_6000_AC9E",
+  "at": "BANK6:AC9E",
+  "new": "meanwhile_galaxy_page_draw",
+  "confidence": "high",
+  "ru": "Рисует галактику на текущую страницу: атрибуты $7E, палитры $28/$2A, тайлмап $9611 в $22CE",
+  "evidence": "load_attributes #$7E, load_palettes $28/$2A, PPU $22CE, unpack_tilemap from BANK6:9611 (galaxy_end tilemap pack, zastavki.ts tilemap cpu 0x9611 ppu 0x22ce). Called twice from AC24 (BANK6:AC4C, AC62), once per AxROM nametable page; 2 calls at 81211"
  }
 ]

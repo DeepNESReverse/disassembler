@@ -228,7 +228,7 @@ copies to `$0782`, `gfx_copy_code`, and `level2_anim_code`: their ROM copies nev
   `Battletoads_with_ROM_addresses.lst`, `Battletoads (U) [!].lst`, `.asm` and FCEUX's `.nes.*.nl`,
   the comment on the label's line before the `; 0x…` tail; no line added). The table with the old
   and new names, the comment, the confidence and the evidence is `out/coverage/names.json` and
-  `REPORT.md`. Confidence: 90 high, 89 medium, 8 low for the movie's 187. The listing as it was is
+  `REPORT.md`. Confidence: 97 high, 93 medium, 8 low. The listing's IDA-made function names left: 34, none of which ran. The listing as it was is
   kept beside it in `DisAssemble/Battletoads/backup-before-tas-names/`.
 
 ### (b) Code that never ran, even in the warpless run
@@ -255,9 +255,11 @@ copies to `$0782`, `gfx_copy_code`, and `level2_anim_code`: their ROM copies nev
   `BANK6:92D7-93CB` (123 instructions: the "unused unpacker", seven `LDA #<tilemap_packNN` that
   overwrite each other, which nobody jumps to); `gfx_copy_code` and `level2_anim_code` (they run,
   but from their RAM copies); the starship's tile rows (`starship_draw_tile_rows`'s head).
-- **The ending screens the movie does not reach without input** are no longer here: with the 6 000
-  frames after the movie the tilemap packs 23 (`sub_6000_AC24`/`AC9E`) and the end text ran; packs
-  21, 22, 25 (`sub_6000_AB8A`, `ABE5`, `ACF7`) did not — they are the other endings/cutscenes.
+- **The ending, which the movie does not reach**, is no longer here: in the 6 000 frames after it the
+  Dark Queen's defeat (`dark_queen_defeated_escape`), the "MEANWHILE" galaxy screen (tilemap pack 23,
+  `meanwhile_screen_load` / `meanwhile_galaxy_page_draw`) and the closing text
+  (`ending_text_screen_load`) ran. The tilemap packs 21, 22 and 25 (`sub_6000_AB8A`, `ABE5`, `ACF7`)
+  did not.
 
 ### (c) RAM
 

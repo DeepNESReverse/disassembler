@@ -1749,7 +1749,7 @@
    "at": "BANK0:D395",
    "to": "BANK0:D396",
    "instructions": 1,
-   "in": "sub_0_D352",
+   "in": "dark_queen_defeated_escape",
    "wholeFunction": false,
    "labels": []
   },
@@ -1840,17 +1840,17 @@
    "at": "BANK0:D860",
    "to": "BANK0:D862",
    "instructions": 1,
-   "in": "sub_0_D860",
+   "in": "meanwhile_screen_init",
    "wholeFunction": false,
    "labels": [
-    "sub_0_D860"
+    "meanwhile_screen_init"
    ]
   },
   {
    "at": "BANK0:D893",
    "to": "BANK0:D8A3",
    "instructions": 8,
-   "in": "sub_0_D87D",
+   "in": "meanwhile_screen_nmi",
    "wholeFunction": false,
    "labels": []
   },
@@ -1858,7 +1858,7 @@
    "at": "BANK0:D8A7",
    "to": "BANK0:D8B1",
    "instructions": 5,
-   "in": "sub_0_D87D",
+   "in": "meanwhile_screen_nmi",
    "wholeFunction": false,
    "labels": [
     "loc_0_D8A7"
@@ -1868,7 +1868,7 @@
    "at": "BANK0:D8C1",
    "to": "BANK0:D93B",
    "instructions": 57,
-   "in": "sub_0_D87D",
+   "in": "meanwhile_screen_nmi",
    "wholeFunction": false,
    "labels": [
     "loc_0_D8C1",
@@ -3901,7 +3901,7 @@
    "at": "BANK6:A9D1",
    "to": "BANK6:A9EC",
    "instructions": 13,
-   "in": "sub_6000_A9B9",
+   "in": "framed_portrait_talk_frame",
    "wholeFunction": false,
    "labels": []
   },
