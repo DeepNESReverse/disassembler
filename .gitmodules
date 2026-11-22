@@ -136,3 +136,9 @@
 [submodule "teenage-mutant-ninja-turtles/libs/maps-run"]
 	path = teenage-mutant-ninja-turtles/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "darkwing-duck/libs/nes"]
+	path = darkwing-duck/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "darkwing-duck/libs/maps-run"]
+	path = darkwing-duck/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run
