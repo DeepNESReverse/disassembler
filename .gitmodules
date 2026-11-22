@@ -112,3 +112,9 @@
 [submodule "chip-n-dale-s-rescue-rangers-2/libs/maps-run"]
 	path = chip-n-dale-s-rescue-rangers-2/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "ducktales/libs/nes"]
+	path = ducktales/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "ducktales/libs/maps-run"]
+	path = ducktales/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run
