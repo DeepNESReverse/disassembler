@@ -1,11 +1,11 @@
 /**
  * The maps for xrom.dev: a folder of static files with no ROM in it (after TMNT's).
- *   node --experimental-strip-types --no-warnings src/public.ts <dir>   (~/xrom/public/maps/tiny-toon-adventures)
+ *   node --experimental-strip-types --no-warnings src/public.ts <dir>   (~/xrom/public/maps/jackie-chan-s-action-kung-fu)
  *
  * The page is the shared maps page bundled with the run (src/play/player.js → one module,
  * player.js), fed cart.bin.gz instead of the ROM: the 256 KB of CHR with only the 1 KB banks the
  * game's frame is drawn from on the frames a map is shown (take.bin.gz) — the rest zero; the maps
- * themselves are pictures (render.ts). Beside it: the maps (maps.json), the run, Buster's route
+ * themselves are pictures (render.ts). Beside it: the maps (maps.json), the run, Jackie’s route
  * (tas.json) and the objects table (kinds.json, kinds/: the Objects
  * chapter's) when made, the sound's worklet, levels.json (what the site's page says of each map, as
  * text for search engines).
@@ -18,7 +18,7 @@ import { romFile } from './rom.ts';
 import { BANKS, SIZE } from './take-pack-layout.ts';
 
 const repo = resolve(import.meta.dirname, '..');
-const out = resolve(process.argv[2] ?? resolve(repo, 'out/public/tiny-toon-adventures'));
+const out = resolve(process.argv[2] ?? resolve(repo, 'out/public/jackie-chan-s-action-kung-fu'));
 const levels = resolve(repo, 'out/levels');
 mkdirSync(resolve(out, 'maps-run'), { recursive: true });
 
@@ -109,7 +109,7 @@ await esbuild.build({
 });
 writeFileSync(
   resolve(out, 'index.html'),
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tiny Toon Adventures — maps</title></head>
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Jackie Chan’s Action Kung Fu — maps</title></head>
 <body><script>window.CART_PACK='cart.bin.gz'</script><script type="module" src="player.js"></script></body></html>
 `,
 );

@@ -1,10 +1,11 @@
 /**
  * The pictures of xrom.dev's chapter cards (after TMNT's), from the TAS on this NES (in step
  * with FCEUX, STATUS §3):
- *   run.mp4 and its poster run.png — Buster in round 1's first part (movie frames FROM-FROM + 300),
- *     the game's own frames, lines 0-191 (the field), ×2 by nearest pixels, no sound;
- *   maps.webp — round 1's first part (out/levels/m01.png) above its cave (m03.png), cut to 1024 wide.
- *   node --experimental-strip-types --no-warnings src/previews.ts <dir>   (~/xrom/public/art/tiny-toon-adventures)
+ *   run.mp4 and its poster run.png — Jackie at stage 1's waterfalls (area $02, movie frames FROM-FROM +
+ *     300), the game's own frames, lines 0-191 (the field), ×2 by nearest pixels, no sound;
+ *   maps.webp — area $02's waterfalls (out/levels/03.png, x 1792-2816) above stage 3's river
+ *     (17-2.png, its first 1024 px).
+ *   node --experimental-strip-types --no-warnings src/previews.ts <dir>   (~/xrom/public/art/jackie-chan-s-action-kung-fu)
  */
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -16,7 +17,7 @@ import { runNear } from './state-cache.ts';
 const out = resolve(process.argv[2] ?? 'out/previews');
 mkdirSync(out, { recursive: true });
 
-const FROM = Number(process.env.FROM ?? 880), TO = FROM + 300, TOP = 0, LINES = 192, S = 2, COVER = Number(process.env.COVER ?? 1000);
+const FROM = Number(process.env.FROM ?? 1700), TO = FROM + 300, TOP = 0, LINES = 192, S = 2, COVER = Number(process.env.COVER ?? 1850);
 const run = runNear(FROM - 1);
 const parts: Buffer[] = [];
 for (let f = FROM; f <= TO; f++) {
@@ -41,11 +42,10 @@ const ff = spawnSync(
 );
 if (ff.status) throw new Error(`ffmpeg: ${ff.stderr}`);
 
-// Round 1: its first part's first 1024 px (192 high) above its cave's (432 high, from x 1024): 1024 × 624,
-// halved to 512 × 312.
+// Area $02's waterfalls above stage 3's river: 1024 × 384, halved to 512 × 192.
 const im = spawnSync('ffmpeg', [
-  '-y', '-loglevel', 'error', '-i', resolve('out/levels/m01.png'), '-i', resolve('out/levels/m03.png'),
-  '-filter_complex', '[0]crop=1024:192:0:0[a];[1]crop=1024:432:1024:0[b];[a][b]vstack=2,scale=512:312:flags=neighbor',
+  '-y', '-loglevel', 'error', '-i', resolve('out/levels/03.png'), '-i', resolve('out/levels/17-2.png'),
+  '-filter_complex', '[0]crop=1024:192:1792:0[a];[1]crop=1024:192:0:0[b];[a][b]vstack=2,scale=512:192:flags=neighbor',
   '-c:v', 'libwebp', '-lossless', '0', '-quality', '82', resolve(out, 'maps.webp'),
 ]);
 if (im.status) throw new Error(`ffmpeg: ${im.stderr}`);

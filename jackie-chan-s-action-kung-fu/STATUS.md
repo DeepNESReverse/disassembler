@@ -173,7 +173,7 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
 - **The energy bowl** (kind `$3D`, `$CA61`): life `$0702` + 2, at most 6 (`$CA7C`). The TAS is never
   hurt: `$0702` stays 6.
 - **Jade orbs** (kind `$3F`, `$CB89`): `$0704` + 1; at 30 it goes back to 0 (`$CBAA`), the five
-  balls `$0703` go up 5 (`$CA0E`, at most 5) and life is refilled (`$CA5D`, + 6). The run reaches 25.
+  balls `$0703` go up 5 (`$CA0E`, at most 5) and life is refilled (`$CA5D`, + 6). The run's `$0704` goes up to `$1D` = 29 and never reaches 30; `$0703` is 5 from the start (`cells-track 704,703`).
 - **Bells** (kind `$3A`): §7. The other kinds `$3B`, `$3C`, `$3E`, `$40` of the table at `$DD99` do
   nothing when taken (`$DDB9 RTS`).
 
@@ -227,3 +227,34 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
 - `src/hacks.ts out/hacks` (→ xrom): 12 hacks, 11 with a clip (the bowl has none: the run takes no
   bowl), every clip the headless NES from a frame of the run with the codes through the player's
   Cheats; posters checked by eye on 2026-11-22.
+
+## 12. On the local xrom (not committed there)
+
+- `~/xrom/src/content/games.ts`: the entry `jackie-chan-s-action-kung-fu` (before `tiny-toon-adventures`)
+  with Run, Maps, Hacks and Objects; `src/components/site/model.ts` a RELEASES row (2026-11-22). The
+  Hudson Soft bio was already there. No `art` yet (debt).
+- Files: `src/public.ts` → `public/maps/jackie-chan-s-action-kung-fu` (then `scripts/repack-maps-png.mjs`:
+  854 KB → 362 KB; `cart.bin.gz` 102 of 128 CHR banks, no PRG), `src/previews.ts` →
+  `public/art/jackie-chan-s-action-kung-fu` (run.mp4, maps.webp) + objects.webp, `src/hacks.ts` →
+  `public/hacks/jackie-chan-s-action-kung-fu`; `scripts/tile-media.mjs` made `run.tile.mp4`.
+- Checked in the browser on :4100 (2026-11-22): the game page, Run (plays, the camera window on the
+  maps, stages 1 and 3 looked at), Hacks (three groups, clips play), Objects (groups and pictures).
+  Prettier (my entry's lines), eslint and tsc clean on games.ts and model.ts.
+
+## Debt
+
+- **Vertical areas' fold**: how the game maps a 256-px page into the 240-row nametable (rows 30-31 of
+  each page; the + 16 of `vertical-match.ts`); the vertical pieces' check is by matching, not by line.
+- **The two scrolling bonus stages** (`$2A`, `$2B`): how the game loops their layout (drawn 2 and 1
+  pages, 95.6 % / 86.6 % matched).
+- **Sections are separate pieces**: the sky ride (area `$0E`, 13 pieces) and the river (area `$0F`)
+  are not glued into one road; the page shows them side by side.
+- **The spawn lists** (`$8A/$8B`, `$AC/$AD` of the header are likely them): not decoded; the objects
+  table is read off the run, so kinds the run never meets (e.g. the bowl `$3D`, area `$17`'s) are not
+  in it.
+- **Area `$17`** (stage 4, skipped by the TAS) and **area `$21`** (cherry trees): drawn, never visited;
+  what reaches them is not known. Entry `$10` (area `$2C`) has no header.
+- **Sound**: music and effects not told apart on the page (owner 0).
+- **Art** for xrom (logo, cover, font, title animation): not made.
+- The known code `YUZELK` measured no change; `STLLXN` neither; `SZUAOAAX` is for another cartridge.
+- A short about the cheats (cheat-short skill): not made.
