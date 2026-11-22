@@ -1,0 +1,2066 @@
+{
+ "words": {
+  "intro": "Everything the levels place, kind by kind, read from the cartridge and drawn as the game draws it. The id is the kind byte (a slot’s $03FE): the levels’ lists (PRG bank 6) put one in a free slot when the camera comes near, and things sent by other things (a chest’s diamond, a boss’s fireball) take a slot with a kind of their own. The levels are counted in the game’s order: 1 Niagara, 2 Bermuda, 3 Egypt, 4 Mu, 5 Scotland, 6 the secret underground of Scotland, 7 the ship of the last level.",
+  "place": "in the lists",
+  "where": "level",
+  "groups": {
+   "hero": "The player: Scrooge McDuck.",
+   "boss": "The bosses at the levels’ ends.",
+   "enemy": "The creatures and villains of each level.",
+   "gear": "What Scrooge opens or picks up: chests, diamonds, ice cream, cake, the map pieces, the treasures.",
+   "family": "Scrooge’s family and friends.",
+   "hazard": "Things in the way: what the enemies and bosses throw, spikes, falling things.",
+   "sign": "Never drawn: places that send enemies or bosses, and the hidden treasures that show only when the cane or the pogo strikes them.",
+   "effect": "Puffs and sparkles.",
+   "other": "Platforms, switches, bridges, the hook’s rings and the rest."
+  }
+ },
+ "objects": [
+  {
+   "kind": -1,
+   "id": "hero",
+   "name": "Scrooge McDuck",
+   "group": "hero",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "",
+   "img": "kinds/hero.png",
+   "w": 26,
+   "h": 32
+  },
+  {
+   "kind": 25,
+   "id": "$19",
+   "name": "A sparkle",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "sent by an opened chest; handler $8CDE; sent by another object",
+   "img": "kinds/19.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 26,
+   "id": "$1A",
+   "name": "A puff",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    2
+   ],
+   "note": "handler $8CAD; sent by another object",
+   "img": "kinds/1a.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 28,
+   "id": "$1C",
+   "name": "A rolling boulder",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    4
+   ],
+   "note": "handler $8C2F; sent by another object",
+   "img": "kinds/1c.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 29,
+   "id": "$1D",
+   "name": "A falling crate",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    4,
+    6
+   ],
+   "note": "a guess from the picture; handler $8BBF; sent by another object",
+   "img": "kinds/1d.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 30,
+   "id": "$1E",
+   "name": "A cannonball",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    2
+   ],
+   "note": "sent by the cannon $8D; handler $FD19; sent by another object",
+   "img": "kinds/1e.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 31,
+   "id": "$1F",
+   "name": "A puff of smoke",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    3,
+    4
+   ],
+   "note": "sent by a beaten enemy; handler $80E0; sent by another object",
+   "img": "kinds/1f.png",
+   "w": 28,
+   "h": 24
+  },
+  {
+   "kind": 32,
+   "id": "$20",
+   "name": "A chest",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    7
+   ],
+   "note": "sent by the last boss; handler $BECC; sent by another object",
+   "img": "kinds/20.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 33,
+   "id": "$21",
+   "name": "Footprints",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "handler $A646",
+   "img": "kinds/21.png",
+   "w": 80,
+   "h": 88
+  },
+  {
+   "kind": 34,
+   "id": "$22",
+   "name": "An enemy sender",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "handler $B433",
+   "img": "kinds/never.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 35,
+   "id": "$23",
+   "name": "The birds’ sender",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    1,
+    2
+   ],
+   "note": "never drawn; sends $53; handler $93B1",
+   "img": "kinds/never.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 36,
+   "id": "$24",
+   "name": "The pirates’ sender",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "never drawn; sends $50; handler $939D",
+   "img": "kinds/never.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 37,
+   "id": "$25",
+   "name": "The wasps’ sender",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    3
+   ],
+   "note": "never drawn; sends $54; handler $93AC",
+   "img": "kinds/never.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 38,
+   "id": "$26",
+   "name": "The cauldrons’ sender",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    6
+   ],
+   "note": "never drawn; sends $5B; handler $93A7",
+   "img": "kinds/never.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 40,
+   "id": "$28",
+   "name": "The sorcerer’s sender",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    4
+   ],
+   "note": "never drawn; sends $57; handler $93A2",
+   "img": "kinds/never.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 41,
+   "id": "$29",
+   "name": "A sparkle",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    6
+   ],
+   "note": "sent by the underground’s boss; handler $B718; sent by another object",
+   "img": "kinds/29.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 42,
+   "id": "$2A",
+   "name": "A red diamond",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    2,
+    4,
+    6
+   ],
+   "note": "handler $88B6; sent by another object",
+   "img": "kinds/2a.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 43,
+   "id": "$2B",
+   "name": "A diamond",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "note": "handler $8875; sent by another object",
+   "img": "kinds/2b.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 44,
+   "id": "$2C",
+   "name": "A small diamond",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    4,
+    5
+   ],
+   "note": "handler $88E6; sent by another object",
+   "img": "kinds/2c.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "kind": 45,
+   "id": "$2D",
+   "name": "An ice cream",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    4,
+    6
+   ],
+   "note": "a guess from the picture; handler $8841; sent by another object",
+   "img": "kinds/2d.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 47,
+   "id": "$2F",
+   "name": "A piece of the treasure map",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "in a big chest; taken, it sets the level’s bit in $CB; handler $87BE; sent by another object",
+   "img": "kinds/2f.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 48,
+   "id": "$30",
+   "name": "A key",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    4
+   ],
+   "note": "a guess from the picture; in Mu’s big chest, taken it sets $CA bit 7; handler $84B9; sent by another object",
+   "img": "kinds/30.png",
+   "w": 18,
+   "h": 16
+  },
+  {
+   "kind": 49,
+   "id": "$31",
+   "name": "The level’s treasure",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "note": "from the chest that comes after the boss; taken, it sets the level’s bit in $CA; handler $8500; sent by another object",
+   "img": "kinds/31.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 50,
+   "id": "$32",
+   "name": "A hidden red diamond",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 13,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "note": "never drawn until struck (its picture is the sparkle); then a red diamond $2A; handler $8941",
+   "img": "kinds/32.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 51,
+   "id": "$33",
+   "name": "A hidden diamond",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 32,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "note": "never drawn until struck (its picture is the sparkle); then a diamond $2B; handler $8941",
+   "img": "kinds/33.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 52,
+   "id": "$34",
+   "name": "A hidden small diamond",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 34,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "note": "never drawn until struck (its picture is the sparkle); then a small diamond $2C; handler $8941",
+   "img": "kinds/34.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 53,
+   "id": "$35",
+   "name": "A hidden ice cream",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 14,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "note": "never drawn until struck (its picture is the sparkle); then an ice cream $2D; handler $8941",
+   "img": "kinds/35.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 54,
+   "id": "$36",
+   "name": "A hidden chest",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "never drawn until struck; then a chest $67; handler $8941",
+   "img": "kinds/never.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 55,
+   "id": "$37",
+   "name": "A hidden chest",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    4,
+    5,
+    6
+   ],
+   "note": "never drawn until struck; then a chest $68; handler $8941",
+   "img": "kinds/never.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 56,
+   "id": "$38",
+   "name": "A hidden chest",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "never drawn until struck; then a chest $69; handler $8941",
+   "img": "kinds/never.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 57,
+   "id": "$39",
+   "name": "A hidden chest",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "never drawn until struck; then a chest $66; handler $8941",
+   "img": "kinds/never.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 58,
+   "id": "$3A",
+   "name": "The treasure’s sparkle",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "note": "sent by a beaten boss (sub-type 4: shown at once); it becomes the treasure’s chest $6B; handler $8941; sent by another object",
+   "img": "kinds/3a.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 59,
+   "id": "$3B",
+   "name": "A hidden thing",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    2
+   ],
+   "note": "never drawn until struck; then $52; handler $8941",
+   "img": "kinds/never.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 60,
+   "id": "$3C",
+   "name": "Huey",
+   "group": "family",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    1,
+    3
+   ],
+   "note": "handler $80FA",
+   "img": "kinds/3c.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 61,
+   "id": "$3D",
+   "name": "Dewey",
+   "group": "family",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    1,
+    3,
+    4
+   ],
+   "note": "handler $8135",
+   "img": "kinds/3d.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 62,
+   "id": "$3E",
+   "name": "Louie",
+   "group": "family",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    2,
+    3,
+    4
+   ],
+   "note": "handler $8186",
+   "img": "kinds/3e.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 63,
+   "id": "$3F",
+   "name": "Webby",
+   "group": "family",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "handler $820C",
+   "img": "kinds/3f.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 64,
+   "id": "$40",
+   "name": "Launchpad McQuack",
+   "group": "family",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "handler $82A6",
+   "img": "kinds/40.png",
+   "w": 24,
+   "h": 40
+  },
+  {
+   "kind": 65,
+   "id": "$41",
+   "name": "Gyro Gearloose",
+   "group": "family",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    1,
+    2,
+    4
+   ],
+   "note": "met, he upgrades the cane: the level’s bit in $D1; handler $8253",
+   "img": "kinds/41.png",
+   "w": 27,
+   "h": 40
+  },
+  {
+   "kind": 67,
+   "id": "$43",
+   "name": "A fireball",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1
+   ],
+   "note": "Niagara’s boss throws it; handler $AB66; sent by another object",
+   "img": "kinds/43.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 68,
+   "id": "$44",
+   "name": "A dropped bag",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    2
+   ],
+   "note": "a guess from the picture; the birds drop it; handler $F8E1; sent by another object",
+   "img": "kinds/44.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 69,
+   "id": "$45",
+   "name": "A spark",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    3
+   ],
+   "note": "Egypt’s boss throws it; handler $A1F2; sent by another object",
+   "img": "kinds/45.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 70,
+   "id": "$46",
+   "name": "A bolt",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    4
+   ],
+   "note": "the sorcerer throws it; handler $B359; sent by another object",
+   "img": "kinds/46.png",
+   "w": 32,
+   "h": 10
+  },
+  {
+   "kind": 71,
+   "id": "$47",
+   "name": "Falling rocks",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    4
+   ],
+   "note": "Mu’s boss sends them; handler $B1CA; sent by another object",
+   "img": "kinds/47.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 72,
+   "id": "$48",
+   "name": "A pair of stones",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    4
+   ],
+   "note": "Mu’s boss throws them; handler $B179; sent by another object",
+   "img": "kinds/48.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": 73,
+   "id": "$49",
+   "name": "A whirlwind",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    5
+   ],
+   "note": "Scotland’s boss sends it; handler $B6CA; sent by another object",
+   "img": "kinds/49.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 74,
+   "id": "$4A",
+   "name": "A rope",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    5
+   ],
+   "note": "Scotland’s boss sends it; handler $B76E; sent by another object",
+   "img": "kinds/4a.png",
+   "w": 8,
+   "h": 120
+  },
+  {
+   "kind": 76,
+   "id": "$4C",
+   "name": "A man-eating plant",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    1,
+    4
+   ],
+   "note": "handler $9BA9",
+   "img": "kinds/4c.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 77,
+   "id": "$4D",
+   "name": "A gorilla",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    1
+   ],
+   "note": "handler $9D3A",
+   "img": "kinds/4d.png",
+   "w": 24,
+   "h": 27
+  },
+  {
+   "kind": 78,
+   "id": "$4E",
+   "name": "A lizard",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    1,
+    5,
+    6
+   ],
+   "note": "handler $9C68",
+   "img": "kinds/4e.png",
+   "w": 32,
+   "h": 24
+  },
+  {
+   "kind": 79,
+   "id": "$4F",
+   "name": "A pirate duck",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    2
+   ],
+   "note": "handler $F9C6",
+   "img": "kinds/4f.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 80,
+   "id": "$50",
+   "name": "A pirate duck with a sword",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    2
+   ],
+   "note": "handler $F9DD; sent by another object",
+   "img": "kinds/50.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 81,
+   "id": "$51",
+   "name": "A crab",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 20,
+   "sections": [
+    2,
+    4,
+    6
+   ],
+   "note": "handler $F918",
+   "img": "kinds/51.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 82,
+   "id": "$52",
+   "name": "A rat",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "a guess from the picture; handler $FAA8",
+   "img": "kinds/52.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 83,
+   "id": "$53",
+   "name": "A bird",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "handler $F7E3",
+   "img": "kinds/53.png",
+   "w": 32,
+   "h": 42
+  },
+  {
+   "kind": 84,
+   "id": "$54",
+   "name": "A wasp",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    3
+   ],
+   "note": "a guess from the picture; handler $A3F3; sent by another object",
+   "img": "kinds/54.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 85,
+   "id": "$55",
+   "name": "A mummy",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    3
+   ],
+   "note": "handler $A246",
+   "img": "kinds/55.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 86,
+   "id": "$56",
+   "name": "A snake",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    3
+   ],
+   "note": "handler $A2F9",
+   "img": "kinds/56.png",
+   "w": 35,
+   "h": 32
+  },
+  {
+   "kind": 87,
+   "id": "$57",
+   "name": "A sorcerer",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "a guess from the picture; handler $B25F",
+   "img": "kinds/57.png",
+   "w": 40,
+   "h": 40
+  },
+  {
+   "kind": 89,
+   "id": "$59",
+   "name": "A stone head",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    4
+   ],
+   "note": "handler $B38C",
+   "img": "kinds/59.png",
+   "w": 24,
+   "h": 40
+  },
+  {
+   "kind": 90,
+   "id": "$5A",
+   "name": "A knight",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    5,
+    6
+   ],
+   "note": "handler $B861",
+   "img": "kinds/5a.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 91,
+   "id": "$5B",
+   "name": "A flying cauldron",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 26,
+   "sections": [
+    5,
+    6
+   ],
+   "note": "a guess from the picture; handler $B92B",
+   "img": "kinds/5b.png",
+   "w": 21,
+   "h": 29
+  },
+  {
+   "kind": 92,
+   "id": "$5C",
+   "name": "A flying cauldron",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    6
+   ],
+   "note": "a guess from the picture; handler $B940",
+   "img": "kinds/5c.png",
+   "w": 21,
+   "h": 29
+  },
+  {
+   "kind": 93,
+   "id": "$5D",
+   "name": "A wall of spikes",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "handler $B4D7",
+   "img": "kinds/5d.png",
+   "w": 32,
+   "h": 64
+  },
+  {
+   "kind": 94,
+   "id": "$5E",
+   "name": "The boss’s sender",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "note": "never drawn; sends the level’s boss; handler $8342",
+   "img": "kinds/never.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 95,
+   "id": "$5F",
+   "name": "Niagara’s boss",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1
+   ],
+   "note": "handler $A94A; sent by another object",
+   "img": "kinds/5f.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 96,
+   "id": "$60",
+   "name": "Bermuda’s boss",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    2
+   ],
+   "note": "handler $F630; sent by another object",
+   "img": "kinds/60.png",
+   "w": 37,
+   "h": 48
+  },
+  {
+   "kind": 97,
+   "id": "$61",
+   "name": "Egypt’s boss",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    3
+   ],
+   "note": "handler $A058; sent by another object",
+   "img": "kinds/61.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 98,
+   "id": "$62",
+   "name": "Mu’s boss",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    4
+   ],
+   "note": "handler $AE86; sent by another object",
+   "img": "kinds/62.png",
+   "w": 39,
+   "h": 40
+  },
+  {
+   "kind": 99,
+   "id": "$63",
+   "name": "Scotland’s boss",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    5
+   ],
+   "note": "handler $B51A; sent by another object",
+   "img": "kinds/63.png",
+   "w": 48,
+   "h": 32
+  },
+  {
+   "kind": 100,
+   "id": "$64",
+   "name": "The underground’s boss",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    6
+   ],
+   "note": "handler $B51A; sent by another object",
+   "img": "kinds/64.png",
+   "w": 48,
+   "h": 32
+  },
+  {
+   "kind": 101,
+   "id": "$65",
+   "name": "The last boss",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    7
+   ],
+   "note": "handler $BB33",
+   "img": "kinds/65.png",
+   "w": 36,
+   "h": 32
+  },
+  {
+   "kind": 102,
+   "id": "$66",
+   "name": "A chest",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 37,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "note": "opened by the cane or the pogo; what it holds comes from its kind; handler $89B6",
+   "img": "kinds/66.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 103,
+   "id": "$67",
+   "name": "A chest",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 45,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "note": "opened by the cane or the pogo; what it holds comes from its kind; handler $89B6",
+   "img": "kinds/67.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 104,
+   "id": "$68",
+   "name": "A chest",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 13,
+   "sections": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "note": "opened by the cane or the pogo; what it holds comes from its kind; handler $89B6",
+   "img": "kinds/68.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 105,
+   "id": "$69",
+   "name": "A chest",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 11,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "note": "opened by the cane or the pogo; what it holds comes from its kind; handler $89B6",
+   "img": "kinds/69.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 106,
+   "id": "$6A",
+   "name": "A chest",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    3,
+    4,
+    5
+   ],
+   "note": "opened by the cane or the pogo; what it holds comes from its kind; handler $89B6",
+   "img": "kinds/6a.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 107,
+   "id": "$6B",
+   "name": "The treasure’s chest",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "note": "sent after the boss; it holds the level’s treasure $31; handler $89B6; sent by another object",
+   "img": "kinds/6b.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 108,
+   "id": "$6C",
+   "name": "A big chest",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 17,
+   "sections": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "note": "opened by the cane or the pogo; what it holds comes from its kind; handler $8AD0",
+   "img": "kinds/6c.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 109,
+   "id": "$6D",
+   "name": "A big chest",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    1,
+    2,
+    4,
+    6
+   ],
+   "note": "opened by the cane or the pogo; what it holds comes from its kind; handler $8AD0",
+   "img": "kinds/6d.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 110,
+   "id": "$6E",
+   "name": "A big chest",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "it holds a piece of the treasure map $2F; handler $8AD0",
+   "img": "kinds/6e.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 111,
+   "id": "$6F",
+   "name": "A big chest",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    3,
+    4
+   ],
+   "note": "it holds the key $30; handler $8AD0",
+   "img": "kinds/6f.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 112,
+   "id": "$70",
+   "name": "A log",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    1,
+    2,
+    6
+   ],
+   "note": "handler $9E7E",
+   "img": "kinds/70.png",
+   "w": 32,
+   "h": 8
+  },
+  {
+   "kind": 113,
+   "id": "$71",
+   "name": "Falling rocks",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    4
+   ],
+   "note": "handler $B1CA; sent by another object",
+   "img": "kinds/71.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 114,
+   "id": "$72",
+   "name": "A pillar",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    4,
+    6
+   ],
+   "note": "handler $83F8",
+   "img": "kinds/72.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 115,
+   "id": "$73",
+   "name": "A chain",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    2,
+    7
+   ],
+   "note": "a guess from the picture; handler $FE80",
+   "img": "kinds/73.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 116,
+   "id": "$74",
+   "name": "A chain",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    2
+   ],
+   "note": "a guess from the picture; handler $FD5A",
+   "img": "kinds/74.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 117,
+   "id": "$75",
+   "name": "A rope",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "a guess from the picture; handler $FB7D",
+   "img": "kinds/75.png",
+   "w": 16,
+   "h": 40
+  },
+  {
+   "kind": 118,
+   "id": "$76",
+   "name": "A floating log",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    1
+   ],
+   "note": "handler $9E3E",
+   "img": "kinds/76.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 119,
+   "id": "$77",
+   "name": "Block 1",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "Egypt’s numbered blocks; handler $A4B3",
+   "img": "kinds/77.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 120,
+   "id": "$78",
+   "name": "Block 2",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "Egypt’s numbered blocks; handler $A4B3",
+   "img": "kinds/78.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 121,
+   "id": "$79",
+   "name": "Block 3",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "Egypt’s numbered blocks; handler $A4B3",
+   "img": "kinds/79.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 122,
+   "id": "$7A",
+   "name": "Block 4",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "Egypt’s numbered blocks; handler $A4B3",
+   "img": "kinds/7a.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 123,
+   "id": "$7B",
+   "name": "A column of blocks",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "handler $A554",
+   "img": "kinds/7b.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 124,
+   "id": "$7C",
+   "name": "An arrow block",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "handler $A797",
+   "img": "kinds/7c.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 125,
+   "id": "$7D",
+   "name": "An arrow block",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "it sends the trapdoor $89; handler $A797",
+   "img": "kinds/7d.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 126,
+   "id": "$7E",
+   "name": "An arrow block",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "it sends the trapdoor $89; handler $A797",
+   "img": "kinds/7e.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 127,
+   "id": "$7F",
+   "name": "An arrow block",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "it sends the trapdoor $89; handler $A797",
+   "img": "kinds/7f.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 128,
+   "id": "$80",
+   "name": "An arrow block",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    6
+   ],
+   "note": "handler $A797",
+   "img": "kinds/80.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 129,
+   "id": "$81",
+   "name": "An arrow block",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    6
+   ],
+   "note": "handler $A797",
+   "img": "kinds/81.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 130,
+   "id": "$82",
+   "name": "An arrow block",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "handler $A797",
+   "img": "kinds/82.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 131,
+   "id": "$83",
+   "name": "A bridge",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    5
+   ],
+   "note": "handler $BA61",
+   "img": "kinds/83.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 132,
+   "id": "$84",
+   "name": "A bridge",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    5
+   ],
+   "note": "handler $BA5D",
+   "img": "kinds/84.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 133,
+   "id": "$85",
+   "name": "A bridge",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    6
+   ],
+   "note": "handler $AD68",
+   "img": "kinds/85.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 135,
+   "id": "$87",
+   "name": "A column of blocks",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1
+   ],
+   "note": "it comes when Niagara’s map piece is taken; handler $AC45; sent by another object",
+   "img": "kinds/87.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 137,
+   "id": "$89",
+   "name": "A trapdoor",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    3
+   ],
+   "note": "a guess from the picture; handler $A805; sent by another object",
+   "img": "kinds/89.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 139,
+   "id": "$8B",
+   "name": "A brick block",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    5
+   ],
+   "note": "handler $BA1A; sent by another object",
+   "img": "kinds/8b.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 140,
+   "id": "$8C",
+   "name": "A chain",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1
+   ],
+   "note": "a guess from the picture; handler $9F8A; sent by another object",
+   "img": "kinds/8c.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 141,
+   "id": "$8D",
+   "name": "A cannon",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    2
+   ],
+   "note": "it fires the cannonball $1E; handler $FCAB",
+   "img": "kinds/8d.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "kind": 142,
+   "id": "$8E",
+   "name": "A lever",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    2
+   ],
+   "note": "handler $FD80",
+   "img": "kinds/8e.png",
+   "w": 16,
+   "h": 15
+  },
+  {
+   "kind": 143,
+   "id": "$8F",
+   "name": "A plant",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "a guess from the picture; handler $FC00",
+   "img": "kinds/8f.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 144,
+   "id": "$90",
+   "name": "A handle",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "it sends the brick block $8B; handler $B9C0",
+   "img": "kinds/90.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 145,
+   "id": "$91",
+   "name": "A pump",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "a guess from the picture; handler $A59B",
+   "img": "kinds/91.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 146,
+   "id": "$92",
+   "name": "A striped block",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    4
+   ],
+   "note": "handler $8B50",
+   "img": "kinds/92.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 147,
+   "id": "$93",
+   "name": "A striped block",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    1,
+    2,
+    3
+   ],
+   "note": "handler $8B50",
+   "img": "kinds/93.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 148,
+   "id": "$94",
+   "name": "A striped column",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    3,
+    4
+   ],
+   "note": "handler $8B32",
+   "img": "kinds/94.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 149,
+   "id": "$95",
+   "name": "A place never drawn",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 10,
+   "sections": [
+    3
+   ],
+   "note": "handler $A72F",
+   "img": "kinds/never.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 150,
+   "id": "$96",
+   "name": "A ring for the hook",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    2
+   ],
+   "note": "a guess from the picture; handler $FE04",
+   "img": "kinds/96.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 151,
+   "id": "$97",
+   "name": "A bat",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    3
+   ],
+   "note": "a guess from the picture; handler $ADB2",
+   "img": "kinds/97.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 152,
+   "id": "$98",
+   "name": "A red cart",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    6
+   ],
+   "note": "a guess from the picture; handler $ACDD",
+   "img": "kinds/98.png",
+   "w": 16,
+   "h": 24
+  }
+ ]
+}

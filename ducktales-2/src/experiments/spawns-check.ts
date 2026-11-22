@@ -1,39 +1,50 @@
 /**
- * The decoded lists (src/objects.ts) against the run: each time the spawner fills a slot (`$AFBD`,
- * bank 6, the entry in Y's place `$07F0,X`), the slot's x (`$0730/$0720`), y (`$0740`), picture
- * (`$0620`) and handler (`$0710`) are compared with the entry's and its kind's record.
+ * The decoded lists (src/objects.ts) against the run: each time the spawner has filled a slot from a
+ * list (`$F4BC`, X the slot, `$06` the entry's index, `$09` the list's room row, `$F430`),
+ * the slot's kind (`$03FE,X`), x (`$04BE:$04AE`) and y (`$04EE:$04DE`) are compared with the entry's.
+ * Also: every room row the camera rests on in each level (so the lists never reached are known).
  *   node --experimental-strip-types --no-warnings src/experiments/spawns-check.ts
  */
 import { Run } from '../run.ts';
 import { spawns } from '../objects.ts';
-import { LEVELS } from '../level.ts';
+import { LEVELS, inPlay } from '../level.ts';
 
-const lists = Array.from({ length: LEVELS }, (_, l) => new Map(spawns(l).map((s) => [s.i, s])));
+const lists = Array.from({ length: LEVELS }, (_, l) => new Map(spawns(l).map((s) => [`${s.row}.${s.i}`, s])));
 const run = new Run();
 const m = run.m;
 const cpu = m.nes.cpu as unknown as { x: number };
 let ok = 0;
 let bad = 0;
-const byLevel = new Map<number, Set<number>>();
+const byLevel = new Map<number, Set<string>>();
+const rows = new Map<number, Set<number>>();
 const exec = m.hooks.exec;
 m.hooks.exec = (pc) => {
   exec?.(pc);
-  if (pc !== 0xafbd || m.prgOffset(pc) !== 0x1afbd) return;
+  if (pc !== 0xf4bc) return;
   const r = m.ram;
   const x = cpu.x;
-  const l = r[0xf6];
-  const e = lists[l]?.get(r[0x7f0 + x]);
-  const wx = r[0x730 + x] * 256 + r[0x720 + x];
-  const good = e && e.x === wx && e.y % 240 === r[0x740 + x] && e.picture === r[0x620 + x] && e.handler === r[0x710 + x];
+  const l = r[0xc8];
+  const key = `${r[0x09]}.${r[0x06]}`;
+  const e = lists[l]?.get(key);
+  const wx = r[0x4be + x] * 256 + r[0x4ae + x];
+  const wy = r[0x4ee + x] * 256 + r[0x4de + x];
+  const good = e && e.kind === r[0x3fe + x] && e.x === wx && e.y === wy;
   if (good) {
     ok++;
     if (!byLevel.has(l)) byLevel.set(l, new Set());
-    byLevel.get(l)!.add(e.i);
+    byLevel.get(l)!.add(key);
   } else {
     bad++;
-    if (bad < 10) console.log(`frame ${run.frame} level ${l} slot ${x} entry ${r[0x7f0 + x]}: slot at ${wx},${r[0x740 + x]} pic ${r[0x620 + x]} handler ${r[0x710 + x]}; list ${JSON.stringify(e)}`);
+    if (bad < 20) console.log(`frame ${run.frame + 1} level ${l} entry ${key}: slot kind ${r[0x3fe + x].toString(16)} at ${wx},${wy}; list ${e ? `${e.kind.toString(16)} at ${e.x},${e.y}` : 'none'}`);
   }
 };
-run.to(run.pads.length - 1);
-console.log(`${ok} spawns agree with the lists, ${bad} do not`);
-for (const [l, s] of [...byLevel].sort((p, q) => p[0] - q[0])) console.log(`   level ${l}: ${s.size} of ${lists[l].size} entries spawned`);
+for (let f = 1; f < run.pads.length; f++) {
+  run.to(f);
+  if (!inPlay(m.ram)) continue;
+  const l = m.ram[0xc8];
+  if (!rows.has(l)) rows.set(l, new Set());
+  rows.get(l)!.add(m.ram[0x1b]);
+}
+console.log(`${ok} spawns match their entry, ${bad} do not`);
+for (const [l, s] of [...byLevel].sort((a, b) => a[0] - b[0]))
+  console.log(`  level ${l}: ${s.size} of ${lists[l].size} entries spawned; camera rows ${[...rows.get(l)!].sort().join(' ')}`);

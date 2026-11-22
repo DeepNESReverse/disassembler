@@ -155,3 +155,82 @@ again** (8 288 `$0577`, 8 682, 31 998 `$0067`, 36 486 `$0028`, 40 262 `$0067`, 4
   (`libs/maps-run` at `c155ca6`, as DuckTales) with `src/play/player.js` (DuckTales's: the field from
   line 51 drawn as the PPU draws it). Checked in the browser at 2× on Niagara's start (frame 751): the
   window's tiles sit on the map's, the route runs along Scrooge's feet.
+
+## 7. What the levels place (`src/objects.ts`, `src/experiments/spawns-check.ts`)
+
+- **Slots**: 16, arrays at `$03FE + slot` (the kind, 0 none), `$040E` the sub-type, `$041E` the list
+  entry it came from (`$FF` if sent), `$04AE/$04BE` x, `$04DE/$04EE` y (the cartridge's 256-high rooms),
+  `$046E/$047E` the hit box, `$048E` struck, copies of the place at `$04FE/$050E/$051E`. Whatever fills a
+  slot goes through `$F348` (`$F33A` a free slot, then the kind from Y and the place from `$0A-$0D`).
+- **The object loop** (`$F259-$F2CB`): every slot more than 288 px from the camera is freed but kinds
+  `$70`, `$73`, `$86`, `$96`; the others run their handler, the word at bank 5's `$8E51 + 2 kind`, with
+  bank 6 in place (`$F29B-$F2CB`).
+- **The lists** (`$F430-$F4F3`): the list of level `$C8` and room row `$09` is the word at bank 6's
+  `$9424 + 2 × (6 × level + row)`; it starts `$FF, row`, then entries of three bytes — x / 8 across the
+  grid, y in the room, the kind — sorted by x, ended by `$FF`. As the camera's x moves (`$F221-$F241`;
+  right `$F395`, left `$F3B7`, a level's start `$F3DB`) the spawner gives each entry whose x comes into
+  the strip a slot, unless a slot holds that entry or its flag is 0: one byte per entry, 40 per row, at
+  `$030E + 40 row` (`$F512/$F518`; all 1 at a level's start, `$F4F6`). Kinds `$99-$9C` set the room's
+  mode `$8E`, `$9D` and up `$8B` (`$F4CD-$F4F1`). A list whose second byte is `$FF` is empty
+  (Scotland's row 5; the ship's rows 3-5 point at `$FF $FF` and code after it — the run never brings
+  the camera to those rows: the ship's camera rows are 1 and 2).
+- Niagara 91 entries, Bermuda 102, Egypt 105, Mu 102, Scotland 89, the underground 89, the ship 9.
+- **Against the run** (`src/experiments/spawns-check.ts`): every time the spawner fills a slot from a
+  list (`$F4BC`), the slot's kind, x and y are the entry's — **838 of 838** (Niagara 60 entries,
+  Bermuda 65, Egypt 51, Mu 59, Scotland 66, the underground 35, the ship 3).
+
+## 8. The objects table (`src/objects-table.ts` → `kinds-raw.json`, `src/kinds.ts` → `kinds.json`, `kinds/`)
+
+- The object loop keeps the slot in `$B1`; the handlers call the drawer (`$D0C8`, `$D0D3`, `$D0DE`,
+  each with its metasprite table, all through `$D0E6`; sprites written at `$D180-$D199`; the screen
+  place is the object's minus the camera, `$D0EA-$D10D`). So a sprite belongs to the slot in `$B1` when
+  the drawer is entered inside the loop; Scrooge is drawn from `$E8B5` before it
+  (`src/experiments/draw-calls.ts 751`). Every object has a kind byte (sent ones too), the table's id.
+- 106 kinds drawn by the run (Scrooge with 117 looks), 4 more by putting the kind in a slot on a frame
+  of its level (`$21`, `$32`, `$5D`, `$6A`, `$85`, `$8F`, `$91`); 13 kinds the lists place are never
+  drawn: `$22-$26`, `$28` (senders), `$36-$39`, `$3B` (hidden, below), `$5E` (the bosses' sender), `$95`.
+- **What sends what** (`src/experiments/senders.ts`, every `$F356` over the run with the slot in `$B1`):
+  `$5E` sends each level's boss (`$5F` Niagara, `$60` Bermuda, `$61` Egypt, `$62` Mu, `$63` Scotland,
+  `$64` the underground) and the boss room's `$86`; `$65` is the ship's last boss (two list entries).
+  Each boss at its end sends `$3A`, which becomes the chest `$6B`, which sends `$31`, the level's
+  treasure: its handler (`$8500`, sub-type 3 at `$8514`) sets the level's bit in `$CA` (the run: `$01`
+  at 7 612, `$03` 15 010, `$07` 21 698, `$8F` 31 326, `$9F` 39 103, `$BF` 45 298). `$22-$26` and `$28` send
+  enemies (`$53`, `$50`, `$54`, `$5B`, `$57`).
+- **The hidden treasures** (handler `$8941`, kinds `$32-$3B`): sub-type 0 sets a hit box of 8 × 14 and
+  draws nothing; struck (`$048E`), sound `$25` and 16 frames of a sparkle (`$8CFA`), then the slot
+  becomes the kind of `$89AC/$89B0` (`$F355`): `$32` → the red diamond `$2A`, `$33` → a diamond `$2B`,
+  `$34` → a small diamond `$2C`, `$35` → an ice cream `$2D`, `$36-$39` → the chests `$67`, `$68`,
+  `$69`, `$66`, `$3A` → the treasure's chest `$6B`, `$3B` → `$52`. The run strikes 12 of them.
+- **The map pieces** (`$CB`): the big chests `$6E` (one in each of Niagara, Bermuda, Egypt, Mu, Scotland)
+  hold `$2F`, whose handler (`$87BE`) sets the level's bit and `$80` in `$CB` when taken (the run: bit 0
+  at 1 644, 1 at 11 838, 2 at 18 158, 3 at 28 636, 4 at 36 026). The new game sets `$CB` to `$40`
+  (`$C0FC`: the piece the game starts with, "we've gotten 2 pieces of the map" after Niagara's, frame
+  8 400); `$D914` sets bit 5 (`$CB | $A0`) in Scotland at 40 329, after `$D92A` counts the bits of `$C9`.
+  In Niagara, taking the piece also sends `$87` at x `$178`, y `$440` (`$87E2-$87F8`). The big chest
+  `$6F` holds `$30` (Egypt's is left by the run; Mu's, taken at 27 064, sets `$CA` bit 7 through
+  `$84CB` and the table `$84FA`: Egypt `$40`, Mu `$80`).
+- **Gyro** (`$41`, handler `$8253`): met, he sets the level's bit in `$D1` (`$8286-$828D`): the run's
+  `$D1` is 1 at 3 183 (Niagara: "you can use it on things that wouldn't break"), 3 at 13 535 (Bermuda),
+  `$0B` at 23 808 (Mu). `$D1` bit 1 lets the pogo break blocks `$F4-$F7` (`$F056 AND $D3A5`).
+- Names (`src/kind-names.ts`) read off the pictures and from what sends what; "a guess from the
+  picture" where it is one. Groups: Scrooge, 7 bosses, 17 enemies, 6 of the family (the nephews,
+  Webby, Launchpad, Gyro), 18 things to open or pick up, 13 hazards, 17 never drawn, 5 effects, 36 others.
+- `src/objects-preview.ts` → `objects.webp`, the chapter's card.
+
+## 9. The items, the hidden things and the breakable blocks on the maps (`src/items.ts` → `items.json`)
+
+- **The breakable blocks** (`$F540-$F575`, `$F03C-$F08C`): a block `$EC-$F7` struck by the cane or the
+  pogo becomes block b − `$EB` (`$F0B4`, `$CD5E` writes it to the collision map and the nametable);
+  `$F4-$F7` only with a bit of `$D1` (Gyro's upgrade). The run breaks 94 blocks (hooks on `$F08C`, the
+  pogo, and `$F575`, the cane and the objects), all inside rooms (Niagara `$EC`, `$F0`; Mu `$EC`, `$ED`,
+  `$F2-$F4`, `$F7`; …). The same blocks also make the rooms' top block row in long runs (Niagara 318
+  `$EC`, Bermuda and the ship 48 `$EE`, Mu 302 `$F4` and 15 `$EF`), which the run never strikes: they
+  are counted, not shown.
+- On the page: "items" — the chests and big chests the lists place (Niagara 26, Bermuda 17, Egypt 20,
+  Mu 19, Scotland 22, the underground 28), numbered in the order the run opens them (`taken`: the
+  entry's flag at `$030E + 40 row + i` turning 0); "never seen" — the hidden treasures drawn as what
+  they become (Niagara 12, Bermuda 21, Egypt 13, Mu 29, Scotland 18, the underground 9), the big chests
+  with the map pieces and `$30` (7), and the breakable blocks as boxes, dashed for `$F4-$F7` (Niagara
+  39, Bermuda 45, Egypt 60, Mu 308, Scotland 42, the underground 38, the ship 45).
+- Checked on the page (port 4374, Niagara at 1×): the chests stand on the ledges, the hidden diamonds
+  on the floors.

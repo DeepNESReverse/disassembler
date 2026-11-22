@@ -158,19 +158,19 @@ const run = {
   },
 };
 
-/** What the lands' lists place to strike, open or pick up (src/items.ts): where each lies, when the
- *  run uses it up; `hidden` ones go to the "never seen" layer. */
+/** What the levels' lists place to open, the hidden treasures and the breakable blocks (src/items.ts):
+ *  where each lies, when the run uses it up; `hidden` ones go to the "never seen" layer. */
 const ITEMS = await fetch(LEVELS + 'items.json').then((r) => (r.ok ? r.json() : { items: [] })).then((j) => j.items);
 
 let page = null;
 
 page = mountRunPage({
   title: 'DuckTales 2',
-  css: '.isp{position:absolute;image-rendering:pixelated;pointer-events:none}.isp.glow{filter:drop-shadow(0 0 2px #ffcf3a) drop-shadow(0 0 4px #ffcf3a)}.isp.hid{filter:drop-shadow(0 0 2px #d070ff) drop-shadow(0 0 4px #d070ff)}.item{position:absolute;border:3px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #0008,0 0 14px #ffcf3a;pointer-events:none}.item.hid{border-color:#d070ff;box-shadow:0 0 0 3px #0008,0 0 14px #d070ff}.item b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#ffcf3a;color:#000;font:bold 12px system-ui;padding:0 5px;border-radius:3px}.item.off{border-style:dashed;opacity:.8}',
+  css: '.isp{position:absolute;image-rendering:pixelated;pointer-events:none}.isp.glow{filter:drop-shadow(0 0 2px #ffcf3a) drop-shadow(0 0 4px #ffcf3a)}.isp.hid{filter:drop-shadow(0 0 2px #d070ff) drop-shadow(0 0 4px #d070ff)}.item{position:absolute;border:3px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #0008,0 0 14px #ffcf3a;pointer-events:none}.item.hid{border-color:#d070ff;box-shadow:0 0 0 3px #0008,0 0 14px #d070ff}.item b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#ffcf3a;color:#000;font:bold 12px system-ui;padding:0 5px;border-radius:3px}.item.off{border-style:dashed;opacity:.8}.blk{position:absolute;box-sizing:border-box;border:2px solid #d070ff;box-shadow:0 0 6px #d070ff}.blk.up{border-style:dashed}',
   layersBelow: '<div id="itemLayer"></div>',
   headerHtml:
-    iconToggle({ id: 'itemBox', icon: `<img src="${LEVELS}kinds/08.png" alt="">`, label: 'items', colour: '#ffcf3a', count: 'itemN', checked: false, title: 'What the lands&#39; lists place to strike, open or pick up (chests, stone and ice blocks, rocks, bone piles) as the game draws each, where it lies; numbered in the order Aglar and MESHUGGAH&#39;s run uses them (a dashed ring: one the run leaves). The blocks and rocks are tiles of the map until struck' }) +
-    iconToggle({ id: 'hidBox', icon: `<img src="${LEVELS}kinds/2c.png" alt="">`, label: 'never seen', colour: '#d070ff', count: 'hidN', checked: false, title: 'What a player does not see: the diamonds, medallions and lives the game keeps hidden (the drawer skips them) until Scrooge comes by, and the places never drawn that take him out of or across the land when he touches them (dashed squares)' }),
+    iconToggle({ id: 'itemBox', icon: `<img src="${LEVELS}kinds/66.png" alt="">`, label: 'items', colour: '#ffcf3a', count: 'itemN', checked: false, title: 'What the levels&#39; lists place to open: the chests and big chests as the game draws each, where it lies; numbered in the order McBobX&#39;s run opens them (a dashed ring: one the run leaves)' }) +
+    iconToggle({ id: 'hidBox', icon: `<img src="${LEVELS}kinds/2f.png" alt="">`, label: 'never seen', colour: '#d070ff', count: 'hidN', checked: false, title: 'What a player does not see: the hidden treasures (never drawn until the cane or the pogo strikes the spot: diamonds, ice cream, chests), the big chests that hold the pieces of the treasure map, and the breakable blocks (boxes; a dashed box: only after Gyro&#39;s upgrade)' }),
   onPick: () => showItems(),
   onZoom: () => showItems(),
   levelWord: 'level',
@@ -210,17 +210,21 @@ function showItems() {
   const here = ITEMS.filter((it) => it.level === page.cur && showing(it, f));
   const on = { item: document.getElementById('itemBox').checked, hid: document.getElementById('hidBox').checked };
   document.getElementById('itemN').textContent = `(${here.filter((it) => !it.hidden).length})`;
-  document.getElementById('hidN').textContent = `(${here.filter((it) => it.hidden).length})`;
+  document.getElementById('hidN').textContent = `(${here.filter((it) => it.hidden && it.kind !== -1).length} + ${here.filter((it) => it.kind === -1).length} blocks)`;
   const ring = Math.max(32, 32 * z);
   lay.innerHTML = here
     .filter((it) => (it.hidden ? on.hid : on.item))
     .map((it) => {
+      if (it.kind === -1) {
+        const title = `${it.name} (block $${it.block.toString(16).toUpperCase()}) at x ${it.x}, y ${it.y}`;
+        return `<div class="blk${it.block >= 0xf4 ? ' up' : ''}" style="left:${it.x * z}px;top:${it.y * z}px;width:${it.w * z}px;height:${it.h * z}px" title="${title}"></div>`;
+      }
       const cls = it.hidden ? 'hid' : 'glow';
       const pic = `<img class="isp ${cls}" src="${LEVELS}${it.img}" alt="" style="left:${it.x * z}px;top:${it.y * z}px;width:${it.w * z}px;height:${it.h * z}px">`;
       const cx = it.x + it.w / 2;
       const cy = it.y + it.h / 2;
       const id = it.kind.toString(16).toUpperCase().padStart(2, '0');
-      const title = `${it.name} ($${id}), entry ${it.entry} of the land&#39;s list, at x ${it.x}, y ${it.y}${it.taken !== null ? `, used by the run on frame ${it.taken}` : ', left by the run'}`;
+      const title = `${it.name} ($${id})${it.note ? `: ${it.note}` : ''}, entry ${it.entry} of the level&#39;s row ${it.row} list, at x ${it.x}, y ${it.y}${it.taken !== null ? `, used by the run on frame ${it.taken}` : ', left by the run'}`;
       return pic + `<div class="item ${it.hidden ? 'hid' : ''}${it.n ? '' : ' off'}" style="left:${cx * z - ring / 2}px;top:${cy * z - ring / 2}px;width:${ring}px;height:${ring}px" title="${title}">${it.n ? `<b>${it.n}</b>` : ''}</div>`;
     })
     .join('');
