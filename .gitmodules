@@ -124,3 +124,9 @@
 [submodule "double-dragon-2/libs/maps-run"]
 	path = double-dragon-2/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "river-city-ransom/libs/nes"]
+	path = river-city-ransom/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "river-city-ransom/libs/maps-run"]
+	path = river-city-ransom/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run

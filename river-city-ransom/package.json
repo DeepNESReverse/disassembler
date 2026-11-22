@@ -1,0 +1,9 @@
+{
+  "name": "river-city-ransom-levels",
+  "private": true,
+  "type": "module",
+  "description": "River City Ransom (USA): every screen of the world drawn from the cartridge and joined into one map, with a TAS over it.",
+  "scripts": {
+    "setup": "npm --prefix libs/nes ci && ln -sfn libs/nes/node_modules node_modules"
+  }
+}
