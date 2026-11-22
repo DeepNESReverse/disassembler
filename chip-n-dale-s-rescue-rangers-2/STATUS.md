@@ -226,3 +226,37 @@ movie frame f.
 - `src/hacks.ts <dir>` → the Hacks chapter: 6 hacks, 4 clips (hearts, invincible, jumps ×3 side by
   side, one-hit on stage 2's boss) and eight stills of the stage starts. The clips are not yet seen
   by the user.
+
+## 12. On the local xrom (not pushed, not committed)
+
+- `~/xrom/src/content/games.ts`: the game with Run, Maps, Hacks and Objects chapters (credit: feos,
+  TASVideos 2044M), `art` (cover and hero from `~/xrom-art-prep/out/chip-n-dale-2`, the recipe
+  `chip-n-dale-2.json`; the logo cut from its title shot; the font from the cartridge by
+  `src/xrom-art.ts`: the STAGE CLEAR card's sprites, ASCII in CHR bank `$1F`, ink colour 3); a
+  `RELEASES` row (2026-11-22) in `src/components/site/model.ts`. Capcom's bio was there already
+  (part 1's, `checked: false`).
+- Files: `public/maps/chip-n-dale-s-rescue-rangers-2` (`src/public.ts`, then `repack-maps-png.mjs`:
+  1 248 KB → 558 KB of pictures; the CHR packed to 108 of 128 banks, the run to 702 KB),
+  `public/art/chip-n-dale-s-rescue-rangers-2` (`src/previews.ts`, `src/objects-preview.ts`,
+  `src/xrom-art.ts`, `tile-media.mjs`), `public/hacks/chip-n-dale-s-rescue-rangers-2` (`src/hacks.ts`).
+- Checked on :4100 (2026-11-22): the game page with its four cards, Run playing with the route and
+  the camera window, Hacks (6 hacks in 3 groups, the stage stills), the Objects table. Prettier has
+  nothing on the entry's lines, eslint and tsc nothing at all.
+
+## Debt (2026-11-22)
+
+- **The current TAS**: Tegron & feos's 6418M (BizHawk) desyncs in FCEUX after conversion (§2); the
+  maps carry the older 2044M. To try: the NesHawk lag frames against FCEUX's around the crane boss.
+- **The two bosses drawn in the background** (`$BB5E`, `$BCEE`): their fights are off the maps (the
+  scroll is the boss's); the robot's 10 000 frames of the run are not shown.
+- **Music and effects apart** on the maps page: the sound's writes are not tagged by the driver's
+  slot yet (both switches play the same).
+- **Objects**: 15 kinds of the lists draw nothing in the run (§8); `$01`, `$02`, `$03`, `$0E` were
+  never put in a slot to be drawn. What a crate gives is not read.
+- **Known codes**: the notes on GameHacking.org, the Galoob book, TCRF and Data Crystal not read; 45
+  codes bank-checked only. The "Lives" hack has no clip (it needs a death in the run).
+- **Our own hacks**: only the stage select; a faster run, no-clip and the like are not found yet.
+- **Story scenes** (`$BD6B-$BF14`, the scene headers): not drawn.
+- **The clips are not yet seen by the user**; the stage names on the maps are read off the pictures.
+- **xrom**: the logo keeps the title's backdrop (not cut out); no title animation (`art.title`), no
+  share image for the maps.

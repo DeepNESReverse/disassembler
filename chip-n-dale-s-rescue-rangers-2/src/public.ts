@@ -1,6 +1,6 @@
 /**
  * The maps for xrom.dev: a folder of static files with no ROM in it (after TMNT II's).
- *   node --experimental-strip-types --no-warnings src/public.ts <dir>   (~/xrom/public/maps/chip-n-dale-s-rescue-rangers)
+ *   node --experimental-strip-types --no-warnings src/public.ts <dir>   (~/xrom/public/maps/chip-n-dale-s-rescue-rangers-2)
  *
  * The page is the shared maps page bundled with the run (src/play/player.js → one module,
  * player.js), fed cart.bin.gz instead of the ROM: the 256 KB of CHR with only the 1 KB banks the
@@ -18,7 +18,7 @@ import { romFile } from './rom.ts';
 import { BANKS, SIZE } from './take-pack-layout.ts';
 
 const repo = resolve(import.meta.dirname, '..');
-const out = resolve(process.argv[2] ?? resolve(repo, 'out/public/chip-n-dale-s-rescue-rangers'));
+const out = resolve(process.argv[2] ?? resolve(repo, 'out/public/chip-n-dale-s-rescue-rangers-2'));
 const levels = resolve(repo, 'out/levels');
 mkdirSync(resolve(out, 'maps-run'), { recursive: true });
 
@@ -72,7 +72,7 @@ writeFileSync(
   resolve(out, 'levels.json'),
   JSON.stringify(
     {
-      word: 'zone',
+      word: 'stage',
       levels: maps.map((l) => ({
         n: l.n,
         name: l.label,

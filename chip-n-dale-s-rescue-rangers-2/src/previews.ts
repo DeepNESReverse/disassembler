@@ -1,10 +1,10 @@
 /**
  * The pictures of xrom.dev's chapter cards (after TMNT II's), from the TAS on this NES (in step
  * with FCEUX, STATUS §3):
- *   run.mp4 and its poster run.png — Chip over the wires of zone 0 (movie frames FROM-FROM + 300),
+ *   run.mp4 and its poster run.png — Chip through the diner of stage 1 (movie frames FROM-FROM + 300),
  *     the game's own frames, lines 0-231, ×2 by nearest pixels, no sound;
- *   maps.webp — zone 0's wires over its street (out/levels/0.png, grid rows 1 and 5).
- *   node --experimental-strip-types --no-warnings src/previews.ts <dir>   (~/xrom/public/art/chip-n-dale-s-rescue-rangers)
+ *   maps.webp — stage 1's diner over its kitchen (out/levels/1.png, grid rows 2 and 7).
+ *   node --experimental-strip-types --no-warnings src/previews.ts <dir>   (~/xrom/public/art/chip-n-dale-s-rescue-rangers-2)
  */
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -16,7 +16,7 @@ import { Run } from './run.ts';
 const out = resolve(process.argv[2] ?? 'out/previews');
 mkdirSync(out, { recursive: true });
 
-const FROM = Number(process.env.FROM ?? 2000), TO = FROM + 300, TOP = 0, LINES = 232, S = 2, COVER = Number(process.env.COVER ?? 2150);
+const FROM = Number(process.env.FROM ?? 500), TO = FROM + 300, TOP = 0, LINES = 232, S = 2, COVER = Number(process.env.COVER ?? 640);
 const run = new Run();
 run.to(FROM - 1);
 const parts: Buffer[] = [];
@@ -42,10 +42,10 @@ const ff = spawnSync(
 );
 if (ff.status) throw new Error(`ffmpeg: ${ff.stderr}`);
 
-// Zone 0: the wires (grid row 1) over the street (row 5), 1 536 × 240 each, halved: 768 × 240.
+// Stage 1: the diner (grid row 2) over the kitchen (row 7), 1 536 × 240 each, halved: 768 × 240.
 const im = spawnSync('ffmpeg', [
-  '-y', '-loglevel', 'error', '-i', resolve('out/levels/0.png'),
-  '-filter_complex', '[0]crop=1536:240:0:240[a];[0]crop=1536:240:0:1200[b];[a][b]vstack=2,scale=768:240:flags=neighbor',
+  '-y', '-loglevel', 'error', '-i', resolve('out/levels/1.png'),
+  '-filter_complex', '[0]crop=1536:240:0:480[a];[0]crop=1536:240:0:1680[b];[a][b]vstack=2,scale=768:240:flags=neighbor',
   '-c:v', 'libwebp', '-lossless', '0', '-quality', '82', resolve(out, 'maps.webp'),
 ]);
 if (im.status) throw new Error(`ffmpeg: ${im.stderr}`);
