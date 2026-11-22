@@ -40,6 +40,9 @@ export interface Header {
   blocks: number;
   solid: number;
   vertical: boolean;
+  /** A horizontal page's blocks per column (`$5A`: 6, or 8 in the bonus stages) and its bytes (`$59`). */
+  rows: number;
+  pageBytes: number;
   /** The last page (horizontal: `$78`; vertical: `$79`). */
   lastPage: number;
   /** The start page (`$7A` or `$7B`) and the fine start (`$62` or `$63`). */
@@ -82,6 +85,8 @@ export function header(entry: number): Header {
     blocks: w(6),
     solid: raw[13],
     vertical,
+    rows: raw[16] || 6,
+    pageBytes: raw[15] || 48,
     lastPage: raw[21],
     startPage: (raw[22] << 24) >> 24,
     startFine: raw[23],
@@ -104,36 +109,110 @@ export interface MapData {
 }
 
 /**
- * The area whole: `pages` pages laid side by side (horizontal: 256 × 192 each, 48 layout bytes), or
- * one under the other (`stack`, a vertical area: 64 layout bytes, 8 columns of 8 blocks, drawn 240 px
- * tall, the 8th block row's top half only, as the nametable holds 30 rows; `$7B:$63` is the camera).
+ * The area whole. Horizontal: `pages` pages side by side, `$59` layout bytes each, column by column
+ * (8 columns of `$5A` blocks: 6 under the status bar, 8 in the bonus stages). Vertical (`stack`):
+ * rows of 8 blocks one under the other, 8 bytes a row, 8 rows (256 px) a page, the camera `$7B:$63`
+ * counting 256-px pages (STATUS §4).
  */
 export function decodeMap(h: Header, pages: number, stack = false): MapData {
-  const rows = stack ? 8 : 6;
-  const pageRows = stack ? 30 : 24;
-  const bw = stack ? 8 : 8 * pages;
+  const rows = stack ? 8 : h.rows;
+  const bw = 8 * (stack ? 1 : pages);
+  const bh = stack ? 8 * pages : rows;
   const w = bw * 4;
-  const hh = stack ? pageRows * pages : 24;
+  const hh = bh * 4;
   const tiles = new Uint8Array(w * hh);
   const pal = new Uint8Array((w / 2) * (hh / 2));
-  const blockAt = new Uint16Array(bw * Math.ceil(hh / 4));
-  for (let p = 0; p < pages; p++)
-    for (let c = 0; c < 8; c++)
-      for (let r = 0; r < rows; r++) {
-        const b = areaByte(h, h.layout + p * rows * 8 + c * rows + r);
-        const bx = stack ? c : p * 8 + c;
-        const ty0 = (stack ? p * pageRows : 0) + r * 4;
-        if (stack) blockAt[Math.floor(ty0 / 4) * bw + bx] = b;
-        else blockAt[r * bw + bx] = b;
-        for (let i = 0; i < 16; i++) {
-          if ((i >> 2) + r * 4 >= pageRows) continue;
-          tiles[(ty0 + (i >> 2)) * w + bx * 4 + (i & 3)] = areaByte(h, h.blocks + 16 * b + i);
-        }
-        const at = areaByte(h, h.attrs + b);
-        for (let q = 0; q < 4; q++) {
-          if (r * 4 + (q >> 1) * 2 >= pageRows) continue;
-          pal[((ty0 >> 1) + (q >> 1)) * (w / 2) + bx * 2 + (q & 1)] = (at >> (2 * q)) & 3;
-        }
-      }
+  const blockAt = new Uint16Array(bw * bh);
+  for (let bx = 0; bx < bw; bx++)
+    for (let by = 0; by < bh; by++) {
+      const at = stack ? by * 8 + bx : (bx >> 3) * h.pageBytes + (bx & 7) * rows + by;
+      const b = areaByte(h, h.layout + at);
+      blockAt[by * bw + bx] = b;
+      for (let i = 0; i < 16; i++) tiles[(by * 4 + (i >> 2)) * w + bx * 4 + (i & 3)] = areaByte(h, h.blocks + 16 * b + i);
+      const a = areaByte(h, h.attrs + b);
+      for (let q = 0; q < 4; q++) pal[(by * 2 + (q >> 1)) * (w / 2) + bx * 2 + (q & 1)] = (a >> (2 * q)) & 3;
+    }
   return { w, h: hh, tiles, pal, blockAt };
+}
+
+/**
+ * The areas whose layout the game switches midway (`$F2B8`, STATUS §4), by area cell, and the header
+ * index their sections count from (`$0D` in area `$16`, else 1; the first switch takes base + 1,
+ * `$0732` counting up). The five are the ones the run switches in (src/experiments/sections-run.ts).
+ */
+export const SECTION_AREAS = new Map([
+  [0x0a, 1],
+  [0x0e, 1],
+  [0x0f, 1],
+  [0x16, 0x0d],
+  [0x1d, 1],
+]);
+
+/**
+ * A section: a header of the area's bank (`$8003 + 2 i`) read at `$F2F5`: 0-1 the layout (`$21`),
+ * 2-3 `$7D`, 4-5 `$8A`, 6-7 `$AC`, 8 `$AB` (bit 7: vertical), 9 `$B0`, 10 `$B2`, 11 `$B1`, 12 `$78`
+ * (last page, horizontal), 13 `$7A`, 14 `$79` (last page, vertical), 15 `$7B`, 16 `$74`. The blocks,
+ * their attributes, the CHR and the palette stay the area's.
+ */
+export function sections(area: Header, c5: number): Header[] {
+  const base = SECTION_AREAS.get(c5);
+  if (base === undefined) return [];
+  const out: Header[] = [];
+  for (let k = 1; k < 32; k++) {
+    const at = word8(area.bank, 0x8003 + 2 * (base + k));
+    if (at >> 8 === 0xff) break;
+    const raw = Array.from({ length: 19 }, (_, i) => bank8(area.bank, at + i));
+    const vertical = (raw[8] & 0x80) !== 0;
+    out.push({
+      ...area,
+      at,
+      index: base + k,
+      layout: raw[0] | (raw[1] << 8),
+      vertical,
+      lastPage: vertical ? raw[14] : raw[12],
+      startPage: vertical ? raw[15] : raw[13],
+      startFine: 0,
+      raw,
+    });
+  }
+  return out;
+}
+
+/**
+ * The two bonus stages that scroll (`$2A`, `$2B`) say 16 pages (`$78` = 15), but past the first
+ * pages their layout runs into other data: the picture matches the map best taken modulo 2 pages
+ * (`$2A`, 95.6 %) and 1 page (`$2B`, 86.6 %; src/experiments/bonus-check.ts, STATUS §7). Drawn that
+ * long; how the game loops them is in the debt.
+ */
+export const LOOP_PAGES = new Map([
+  [0x2a, 2],
+  [0x2b, 1],
+]);
+
+/** A piece of the map: an area's own layout (`section` 0) or one of its sections (1…). */
+export interface Piece {
+  id: string;
+  c5: number;
+  section: number;
+  h: Header;
+}
+
+/** Every area cell's pieces, the title (`$00`) and the cells whose entry has no header left out. */
+export function pieces(): Piece[] {
+  const out: Piece[] = [];
+  const seen = new Set<string>();
+  for (let c5 = 1; c5 < 0x31; c5++) {
+    const e = entryOfArea(c5);
+    const h = header(e);
+    if (h.at < 0x8000 || e === 0x00 || e === 0x22) continue;
+    const loop = LOOP_PAGES.get(c5);
+    const list = [loop ? { ...h, lastPage: loop - 1 } : h, ...sections(h, c5)];
+    list.forEach((s, k) => {
+      const id = `${e.toString(16).padStart(2, '0')}${k ? `-${k}` : ''}`;
+      if (seen.has(id)) return;
+      seen.add(id);
+      out.push({ id, c5, section: k, h: s });
+    });
+  }
+  return out;
 }

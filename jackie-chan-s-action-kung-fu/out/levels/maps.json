@@ -1,0 +1,1535 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "label": "Stage 1",
+   "w": 5120,
+   "h": 1728,
+   "pieces": [
+    {
+     "id": "01",
+     "label": "Stage 1 — area $01",
+     "src": "01.png",
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 192,
+     "c5": 1,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "03",
+     "label": "Stage 1 — area $02",
+     "src": "03.png",
+     "x": 0,
+     "y": 240,
+     "w": 4864,
+     "h": 192,
+     "c5": 2,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "04",
+     "label": "Stage 1 — area $03",
+     "src": "04.png",
+     "x": 0,
+     "y": 480,
+     "w": 1536,
+     "h": 192,
+     "c5": 3,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "05",
+     "label": "Stage 1 — area $04",
+     "src": "05.png",
+     "x": 1584,
+     "y": 480,
+     "w": 2304,
+     "h": 192,
+     "c5": 4,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "06",
+     "label": "Stage 1 — area $05",
+     "src": "06.png",
+     "x": 0,
+     "y": 720,
+     "w": 5120,
+     "h": 192,
+     "c5": 5,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "07",
+     "label": "Stage 1 — area $06",
+     "src": "07.png",
+     "x": 0,
+     "y": 960,
+     "w": 256,
+     "h": 768,
+     "c5": 6,
+     "section": 0,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 704,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 736,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "08",
+     "label": "Stage 1 — area $07",
+     "src": "08.png",
+     "x": 304,
+     "y": 960,
+     "w": 1024,
+     "h": 192,
+     "c5": 7,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "09",
+     "label": "Stage 1 — area $08",
+     "src": "09.png",
+     "x": 1376,
+     "y": 960,
+     "w": 512,
+     "h": 192,
+     "c5": 8,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "0a",
+     "label": "Stage 1 — area $09",
+     "src": "0a.png",
+     "x": 1936,
+     "y": 960,
+     "w": 256,
+     "h": 512,
+     "c5": 9,
+     "section": 0,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 448,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 480,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    }
+   ],
+   "links": []
+  },
+  {
+   "n": 2,
+   "label": "Stage 2",
+   "w": 5168,
+   "h": 3360,
+   "pieces": [
+    {
+     "id": "0b",
+     "label": "Stage 2 — area $0a",
+     "src": "0b.png",
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 192,
+     "c5": 10,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "0b-1",
+     "label": "Stage 2 — area $0a part 2",
+     "src": "0b-1.png",
+     "x": 816,
+     "y": 0,
+     "w": 256,
+     "h": 768,
+     "c5": 10,
+     "section": 1,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 672,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 704,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 736,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "0b-2",
+     "label": "Stage 2 — area $0a part 3",
+     "src": "0b-2.png",
+     "x": 0,
+     "y": 816,
+     "w": 4352,
+     "h": 192,
+     "c5": 10,
+     "section": 2,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "0b-3",
+     "label": "Stage 2 — area $0a part 4",
+     "src": "0b-3.png",
+     "x": 4400,
+     "y": 816,
+     "w": 256,
+     "h": 2304,
+     "c5": 10,
+     "section": 3,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 192,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 224,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 256,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 288,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 320,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 352,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 384,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 416,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 448,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 480,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 512,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 544,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 576,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 608,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 640,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 672,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 704,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 736,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 768,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 800,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 832,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 864,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 896,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 928,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 960,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 992,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 1024,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 1056,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 1088,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 1120,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 1408,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 1440,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 1472,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 1504,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 1536,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 1568,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 1600,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 2240,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 2272,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "15",
+     "label": "Stage 2 — area $0b",
+     "src": "15.png",
+     "x": 0,
+     "y": 3168,
+     "w": 4608,
+     "h": 192,
+     "c5": 11,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "2a",
+     "label": "Stage 2 — area $0c",
+     "src": "2a.png",
+     "x": 4656,
+     "y": 3168,
+     "w": 512,
+     "h": 192,
+     "c5": 12,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    }
+   ],
+   "links": []
+  },
+  {
+   "n": 3,
+   "label": "Stage 3",
+   "w": 5152,
+   "h": 1792,
+   "pieces": [
+    {
+     "id": "16",
+     "label": "Stage 3 — area $0e",
+     "src": "16.png",
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 192,
+     "c5": 14,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "16-1",
+     "label": "Stage 3 — area $0e part 2",
+     "src": "16-1.png",
+     "x": 816,
+     "y": 0,
+     "w": 256,
+     "h": 512,
+     "c5": 14,
+     "section": 1,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 480,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "16-2",
+     "label": "Stage 3 — area $0e part 3",
+     "src": "16-2.png",
+     "x": 1120,
+     "y": 0,
+     "w": 768,
+     "h": 192,
+     "c5": 14,
+     "section": 2,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "16-3",
+     "label": "Stage 3 — area $0e part 4",
+     "src": "16-3.png",
+     "x": 1936,
+     "y": 0,
+     "w": 256,
+     "h": 512,
+     "c5": 14,
+     "section": 3,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 448,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 480,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "16-4",
+     "label": "Stage 3 — area $0e part 5",
+     "src": "16-4.png",
+     "x": 2240,
+     "y": 0,
+     "w": 768,
+     "h": 192,
+     "c5": 14,
+     "section": 4,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "16-5",
+     "label": "Stage 3 — area $0e part 6",
+     "src": "16-5.png",
+     "x": 3056,
+     "y": 0,
+     "w": 256,
+     "h": 512,
+     "c5": 14,
+     "section": 5,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 448,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 480,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "16-6",
+     "label": "Stage 3 — area $0e part 7",
+     "src": "16-6.png",
+     "x": 3360,
+     "y": 0,
+     "w": 768,
+     "h": 192,
+     "c5": 14,
+     "section": 6,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "16-7",
+     "label": "Stage 3 — area $0e part 8",
+     "src": "16-7.png",
+     "x": 4176,
+     "y": 0,
+     "w": 256,
+     "h": 512,
+     "c5": 14,
+     "section": 7,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 448,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 480,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "16-8",
+     "label": "Stage 3 — area $0e part 9",
+     "src": "16-8.png",
+     "x": 0,
+     "y": 560,
+     "w": 768,
+     "h": 192,
+     "c5": 14,
+     "section": 8,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "16-9",
+     "label": "Stage 3 — area $0e part 10",
+     "src": "16-9.png",
+     "x": 816,
+     "y": 560,
+     "w": 256,
+     "h": 512,
+     "c5": 14,
+     "section": 9,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 448,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 480,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "16-10",
+     "label": "Stage 3 — area $0e part 11",
+     "src": "16-10.png",
+     "x": 1120,
+     "y": 560,
+     "w": 768,
+     "h": 192,
+     "c5": 14,
+     "section": 10,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "16-11",
+     "label": "Stage 3 — area $0e part 12",
+     "src": "16-11.png",
+     "x": 1936,
+     "y": 560,
+     "w": 256,
+     "h": 512,
+     "c5": 14,
+     "section": 11,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 448,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 480,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "16-12",
+     "label": "Stage 3 — area $0e part 13",
+     "src": "16-12.png",
+     "x": 2240,
+     "y": 560,
+     "w": 768,
+     "h": 192,
+     "c5": 14,
+     "section": 12,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "17",
+     "label": "Stage 3 — area $0f",
+     "src": "17.png",
+     "x": 3056,
+     "y": 560,
+     "w": 1792,
+     "h": 192,
+     "c5": 15,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "17-1",
+     "label": "Stage 3 — area $0f part 2",
+     "src": "17-1.png",
+     "x": 4896,
+     "y": 560,
+     "w": 256,
+     "h": 512,
+     "c5": 15,
+     "section": 1,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 448,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 480,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "17-2",
+     "label": "Stage 3 — area $0f part 3",
+     "src": "17-2.png",
+     "x": 0,
+     "y": 1120,
+     "w": 1792,
+     "h": 192,
+     "c5": 15,
+     "section": 2,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "17-4",
+     "label": "Stage 3 — area $0f part 5",
+     "src": "17-4.png",
+     "x": 1840,
+     "y": 1120,
+     "w": 2816,
+     "h": 192,
+     "c5": 15,
+     "section": 4,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "17-6",
+     "label": "Stage 3 — area $0f part 7",
+     "src": "17-6.png",
+     "x": 0,
+     "y": 1360,
+     "w": 3328,
+     "h": 192,
+     "c5": 15,
+     "section": 6,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "17-8",
+     "label": "Stage 3 — area $0f part 9",
+     "src": "17-8.png",
+     "x": 0,
+     "y": 1600,
+     "w": 2304,
+     "h": 192,
+     "c5": 15,
+     "section": 8,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "17-10",
+     "label": "Stage 3 — area $0f part 11",
+     "src": "17-10.png",
+     "x": 2352,
+     "y": 1600,
+     "w": 1792,
+     "h": 192,
+     "c5": 15,
+     "section": 10,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "18",
+     "label": "Stage 3 — area $10",
+     "src": "18.png",
+     "x": 4192,
+     "y": 1600,
+     "w": 512,
+     "h": 192,
+     "c5": 16,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    }
+   ],
+   "links": []
+  },
+  {
+   "n": 4,
+   "label": "Stage 4",
+   "w": 5168,
+   "h": 1888,
+   "pieces": [
+    {
+     "id": "1a",
+     "label": "Stage 4 — area $11",
+     "src": "1a.png",
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 192,
+     "c5": 17,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "1b",
+     "label": "Stage 4 — area $12",
+     "src": "1b.png",
+     "x": 1584,
+     "y": 0,
+     "w": 2048,
+     "h": 192,
+     "c5": 18,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "1c",
+     "label": "Stage 4 — area $13",
+     "src": "1c.png",
+     "x": 3680,
+     "y": 0,
+     "w": 1024,
+     "h": 192,
+     "c5": 19,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "1d",
+     "label": "Stage 4 — area $14",
+     "src": "1d.png",
+     "x": 4752,
+     "y": 0,
+     "w": 256,
+     "h": 768,
+     "c5": 20,
+     "section": 0,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 704,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 736,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "1f",
+     "label": "Stage 4 — area $16",
+     "src": "1f.png",
+     "x": 0,
+     "y": 816,
+     "w": 4864,
+     "h": 192,
+     "c5": 22,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "1f-1",
+     "label": "Stage 4 — area $16 part 2",
+     "src": "1f-1.png",
+     "x": 4912,
+     "y": 816,
+     "w": 256,
+     "h": 512,
+     "c5": 22,
+     "section": 1,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 448,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 480,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "1f-2",
+     "label": "Stage 4 — area $16 part 3",
+     "src": "1f-2.png",
+     "x": 0,
+     "y": 1376,
+     "w": 512,
+     "h": 192,
+     "c5": 22,
+     "section": 2,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "23",
+     "label": "Stage 4 — area $17",
+     "src": "23.png",
+     "x": 560,
+     "y": 1376,
+     "w": 256,
+     "h": 512,
+     "c5": 23,
+     "section": 0,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 256,
+       "h": 512,
+       "why": "area $17: the TAS never enters it"
+      }
+     ]
+    }
+   ],
+   "links": []
+  },
+  {
+   "n": 5,
+   "label": "Stage 5",
+   "w": 6144,
+   "h": 5296,
+   "pieces": [
+    {
+     "id": "20",
+     "label": "Stage 5 — area $18",
+     "src": "20.png",
+     "x": 0,
+     "y": 0,
+     "w": 4352,
+     "h": 192,
+     "c5": 24,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "21",
+     "label": "Stage 5 — area $19",
+     "src": "21.png",
+     "x": 4400,
+     "y": 0,
+     "w": 256,
+     "h": 768,
+     "c5": 25,
+     "section": 0,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 704,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 736,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "24",
+     "label": "Stage 5 — area $1a",
+     "src": "24.png",
+     "x": 0,
+     "y": 816,
+     "w": 2304,
+     "h": 192,
+     "c5": 26,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "25",
+     "label": "Stage 5 — area $1b",
+     "src": "25.png",
+     "x": 2352,
+     "y": 816,
+     "w": 256,
+     "h": 512,
+     "c5": 27,
+     "section": 0,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 448,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 480,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "26",
+     "label": "Stage 5 — area $1c",
+     "src": "26.png",
+     "x": 0,
+     "y": 1376,
+     "w": 6144,
+     "h": 192,
+     "c5": 28,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "27",
+     "label": "Stage 5 — area $1d",
+     "src": "27.png",
+     "x": 0,
+     "y": 1616,
+     "w": 256,
+     "h": 2048,
+     "c5": 29,
+     "section": 0,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 1984,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 2016,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "27-1",
+     "label": "Stage 5 — area $1d part 2",
+     "src": "27-1.png",
+     "x": 304,
+     "y": 1616,
+     "w": 1792,
+     "h": 192,
+     "c5": 29,
+     "section": 1,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "27-2",
+     "label": "Stage 5 — area $1d part 3",
+     "src": "27-2.png",
+     "x": 2144,
+     "y": 1616,
+     "w": 256,
+     "h": 1280,
+     "c5": 29,
+     "section": 2,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 1216,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 1248,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "28",
+     "label": "Stage 5 — area $1e",
+     "src": "28.png",
+     "x": 0,
+     "y": 3712,
+     "w": 4608,
+     "h": 192,
+     "c5": 30,
+     "section": 0,
+     "vertical": false,
+     "unseen": []
+    },
+    {
+     "id": "29",
+     "label": "Stage 5 — area $1f",
+     "src": "29.png",
+     "x": 4656,
+     "y": 3712,
+     "w": 256,
+     "h": 512,
+     "c5": 31,
+     "section": 0,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 480,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "0c",
+     "label": "Stage 5 — area $20",
+     "src": "0c.png",
+     "x": 0,
+     "y": 4272,
+     "w": 256,
+     "h": 1024,
+     "c5": 32,
+     "section": 0,
+     "vertical": true,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 448,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 480,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 512,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 544,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 576,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 608,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 640,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 672,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 704,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 736,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 768,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 800,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 832,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 864,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 896,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 928,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 960,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 992,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      }
+     ]
+    },
+    {
+     "id": "0d",
+     "label": "Stage 5 — area $21",
+     "src": "0d.png",
+     "x": 304,
+     "y": 4272,
+     "w": 768,
+     "h": 192,
+     "c5": 33,
+     "section": 0,
+     "vertical": false,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 768,
+       "h": 192,
+       "why": "area $21: the TAS never enters it"
+      }
+     ]
+    }
+   ],
+   "links": []
+  },
+  {
+   "n": 6,
+   "label": "Bonus stages",
+   "w": 1936,
+   "h": 256,
+   "pieces": [
+    {
+     "id": "0e",
+     "label": "Bonus stages — area $2a",
+     "src": "0e.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 256,
+     "c5": 42,
+     "section": 0,
+     "vertical": false,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 512,
+       "h": 256,
+       "why": "bonus stage $2a: entered only from a bell (an item of kind 5-7, $DDBA); the TAS takes none"
+      }
+     ]
+    },
+    {
+     "id": "0f",
+     "label": "Bonus stages — area $2b",
+     "src": "0f.png",
+     "x": 560,
+     "y": 0,
+     "w": 256,
+     "h": 256,
+     "c5": 43,
+     "section": 0,
+     "vertical": false,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 256,
+       "h": 256,
+       "why": "bonus stage $2b: entered only from a bell (an item of kind 5-7, $DDBA); the TAS takes none"
+      }
+     ]
+    },
+    {
+     "id": "11",
+     "label": "Bonus stages — area $2d",
+     "src": "11.png",
+     "x": 864,
+     "y": 0,
+     "w": 512,
+     "h": 256,
+     "c5": 45,
+     "section": 0,
+     "vertical": false,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 512,
+       "h": 256,
+       "why": "bonus stage $2d: entered only from a bell (an item of kind 5-7, $DDBA); the TAS takes none"
+      }
+     ]
+    },
+    {
+     "id": "12",
+     "label": "Bonus stages — area $2e",
+     "src": "12.png",
+     "x": 1424,
+     "y": 0,
+     "w": 512,
+     "h": 256,
+     "c5": 46,
+     "section": 0,
+     "vertical": false,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 0,
+       "w": 512,
+       "h": 256,
+       "why": "bonus stage $2e: entered only from a bell (an item of kind 5-7, $DDBA); the TAS takes none"
+      }
+     ]
+    }
+   ],
+   "links": []
+  }
+ ]
+}

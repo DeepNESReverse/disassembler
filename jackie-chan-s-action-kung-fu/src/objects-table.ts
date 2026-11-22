@@ -1,18 +1,18 @@
 /**
- * Every kind of object the run meets, one picture a kind (more for the hero: one per character), with
- * how many the run meets and in which parts (STATUS §8): out/levels/kinds-raw.json (then
- * kind-names.ts → kinds.json) and out/levels/kinds/<id>.png.
+ * Every kind of object the run meets, one picture a kind, with how many the run meets and in which
+ * areas (STATUS §8): out/levels/kinds-raw.json (then kind-names.ts → kinds.json) and
+ * out/levels/kinds/<id>.png.
  *   node --experimental-strip-types --no-warnings src/objects-table.ts [step]
  *
- * Slots: 16, arrays at `$0400 + $10·field + slot`. The spawner (bank 10 `$816F`) fills slots `$0A`
- * down to 0 from a section's list (3-byte records [kind, x, y], `$82BD + 2 s`); `$0440,X` is the kind.
- * Slot `$0F` is the player (drawn by bank 6 `$8048` from the character's table, `$2B`), `$0B-$0E`
- * the others the drawer takes first. A slot is drawn when `$0400,X` (its picture) is not 0.
+ * Slots: 16, arrays at `$05B0 + $10·field + slot` (`$0600` flags, `$0610` x, `$0620` y, `$0630` the
+ * frame, `$0640` the sprite set, `$0650` the kind, `$05B0` what it carries). The spawner (`$F4C9`)
+ * sets the kind (`$F5CE`, from `$11`, which also picks its record at bank 8's `$8003 + 2k`); a
+ * beaten enemy's drop is a new slot (`$B7F5`). Slot 0 is Jackie. A slot is live while `$0600,X` ≠ 0.
  *
- * The pictures are read off the game: the drawer (bank 6, `$8183` → `$81AD`) keeps the slot in `$05`
- * and writes its sprites to the page `$0200` (`$8206-$8230`); the player's at `$809A-$80BC`. The page
- * is taken as the NMI sends it (`$4014`), with the PPU's sprite colours and the play's CHR banks
- * (`$32-$37`; 8 × 16 sprites, PPUCTRL `$A8`: a tile's bit 0 picks `$0000` or `$1000`).
+ * The pictures are read off the game: the drawer (`$C353`, X = the slot) writes its sprites to the
+ * page `$0200` (`$C3F3`-`$C449`); the page is taken as the NMI sends it (`$4014`), with the PPU's
+ * sprite colours and the play's CHR banks from their shadows `$07E0-$07E5` (8 × 16 sprites, PPUCTRL
+ * `$A0`: a tile's bit 0 picks `$0000`, R0-R1, or `$1000`, R2-R5).
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
@@ -36,6 +36,7 @@ interface Kind {
   n: number;
   parts: Set<number>;
   sections: Set<number>;
+  carries: Set<number>;
   first: number;
   look: Look | null;
   /** The best look per set of tiles: the puff is one set shared by many kinds. */
@@ -49,61 +50,50 @@ const ram = m.ram;
 const ppu = m.ppu as unknown as { palette: Uint8Array };
 const owner = new Int8Array(64).fill(-1);
 let pc = 0;
+let slot = -1;
 m.hooks.exec = (p) => {
   pc = p;
+  if (p === 0xc353) slot = m.cpu.x;
 };
 const kinds = new Map<number, Kind>();
-/** The player's rows: `HERO + $2B` (0 Buster, 1 Plucky, 2 Dizzy, 3 Furrball). */
+/** Jackie's row (slot 0). */
 export const HERO = 0x100;
 const slotKind = new Int16Array(16).fill(-1);
-/** The frame each slot took its kind: a look counts only in its first 30 frames (a kind dies in a puff). */
-const born = new Int32Array(16);
 m.hooks.write = (a, v) => {
-  if (a >= 0x200 && a < 0x300 && (a & 3) === 0) {
-    const off = m.prgOffset(pc);
-    owner[(a - 0x200) >> 2] = off >= 0xc1ed && off <= 0xc260 ? ram[0x05] : off >= 0xc090 && off <= 0xc0c6 ? 0x0f : -1;
-  }
+  if (a >= 0x200 && a < 0x300 && (a & 3) === 0) owner[(a - 0x200) >> 2] = pc >= 0xc353 && pc < 0xc460 ? slot : -1;
   if (a === 0x4014 && v === 2) snap();
 };
 
-const inPlay = () => ram[0x18] === 5 && ram[0x4c] === 8 && ram[0x63a] > 0;
+const inPlay = () => ram[0x71] === 2 && ram[0x72] === 3;
 
 function snap() {
   if (!inPlay()) return;
   for (let x = 0; x < 16; x++) {
-    if (ram[0x400 + x] === 0) {
+    if (ram[0x600 + x] === 0) {
       slotKind[x] = -1;
       continue;
     }
-    const k = x === 0x0f ? HERO + ram[0x2b] : ram[0x440 + x];
-    if (x !== 0x0f && k === 0) continue;
+    const k = x === 0 ? HERO : ram[0x650 + x];
     let e = kinds.get(k);
-    if (!e) kinds.set(k, (e = { kind: k, n: 0, parts: new Set(), sections: new Set(), first: run.frame, look: null, looks: new Map(), slots: new Set() }));
-    if (slotKind[x] !== k) {
-      e.n++;
-      born[x] = run.frame;
-    }
+    if (!e) kinds.set(k, (e = { kind: k, n: 0, parts: new Set(), sections: new Set(), carries: new Set(), first: run.frame, look: null, looks: new Map(), slots: new Set() }));
+    if (slotKind[x] !== k) e.n++;
     slotKind[x] = k;
-    e.parts.add(ram[0x53]);
-    e.sections.add(ram[0x63a]);
+    e.parts.add(ram[0xc5]);
+    e.carries.add(ram[0x5b0 + x]);
     e.slots.add(x);
     const sprites: Sprite[] = [];
     for (let s = 0; s < 64; s++) {
       if (owner[s] !== x) continue;
       const o = 0x200 + s * 4;
       if (ram[o] >= 0xef) continue;
-      if (Math.abs(ram[o + 3] - ram[0x420 + x]) > 48 || Math.abs(ram[o] - ram[0x410 + x]) > 64) continue;
+      if (Math.abs(ram[o + 3] - ram[0x610 + x]) > 48 || Math.abs(ram[o] - ram[0x620 + x]) > 64) continue;
       sprites.push([ram[o], ram[o + 1], ram[o + 2], ram[o + 3]]);
     }
-    // The look with the most sprites (a whole pose, not one cut by the screen's edge or flicker).
-    const pic = ram[0x400 + x];
-    // Looks are kept by their tiles: the puff a kind appears and dies in is one set of tiles for all.
+    const pic = ram[0x630 + x];
     const key = sprites.map((s) => s[1]).sort((a, b) => a - b).join(',');
     const was = e.looks.get(key);
     if (sprites.length && sprites.length <= 24 && (!was || sprites.length > was.sprites.length)) {
-      // The play's CHR banks from their shadows `$32-$37` (R0-R5, copied to the MMC3 after the sprite
-      // DMA, `$F89F`): at the DMA the MMC3 still has the status bar's, set by the IRQ at line 193.
-      const r = ram.subarray(0x32, 0x38);
+      const r = ram.subarray(0x7e0, 0x7e6);
       const banks = [r[0] & 0xfe, r[0] | 1, r[1] & 0xfe, r[1] | 1, r[2], r[3], r[4], r[5]];
       e.looks.set(key, { sprites, palette: [...ppu.palette.slice(16, 32)], banks, frame: run.frame, slot: x, pic });
     }
@@ -151,7 +141,7 @@ export function picture(look: Look): { w: number; h: number; px: Int32Array } {
 }
 
 mkdirSync('out/levels/kinds', { recursive: true });
-const h = (v: number) => (v >= HERO ? `hero-${v - HERO}` : v.toString(16).toUpperCase().padStart(2, '0'));
+const h = (v: number) => (v >= HERO ? 'hero' : v.toString(16).toUpperCase().padStart(2, '0'));
 const out = [...kinds.values()]
   .sort((a, b) => a.kind - b.kind)
   .map((e) => {
@@ -166,7 +156,7 @@ const out = [...kinds.values()]
       id: h(e.kind),
       seen: e.n,
       parts: [...e.parts].sort((a, b) => a - b),
-      sections: [...e.sections].sort((a, b) => a - b),
+      carries: [...e.carries].sort((a, b) => a - b),
       slots: [...e.slots].sort((a, b) => a - b),
       first: e.first,
       look: e.look ? { frame: e.look.frame, slot: e.look.slot, sprites: e.look.sprites.length, picture: e.look.pic } : null,
@@ -175,4 +165,4 @@ const out = [...kinds.values()]
     };
   });
 writeFileSync('out/levels/kinds-raw.json', JSON.stringify({ kinds: out }, null, 1) + '\n');
-for (const k of out) console.log(`$${k.id}: seen ${k.seen}, parts ${k.parts.map((p) => p.toString(16)).join(',')}, slots ${k.slots.join(',')}, first ${k.first}, ${k.look ? `${k.look.sprites} sprites (frame ${k.look.frame})` : 'never drawn'}`);
+for (const k of out) console.log(`$${k.id}: seen ${k.seen}, areas ${k.parts.map((p) => p.toString(16)).join(',')}, carries ${k.carries.map((p) => p.toString(16)).join(',')}, slots ${k.slots.join(',')}, first ${k.first}, ${k.look ? `${k.look.sprites} sprites (frame ${k.look.frame})` : 'never drawn'}`);

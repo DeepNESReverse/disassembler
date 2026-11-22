@@ -6,7 +6,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
 import { NES_RGB } from '../libs/nes/src/palette.ts';
-import { chr, decodeMap, ENTRIES, header, type MapData } from './level.ts';
+import { chr, decodeMap, header, pieces, type Header, type MapData } from './level.ts';
 
 /** The CHR byte offset of background tile `t` with R0/R1 (1-KB units, 2-KB banks) at $0000/$0800. */
 export const bgTileOffset = (t: number, r0: number, r1: number) =>
@@ -33,20 +33,36 @@ export function draw(m: MapData, palette: number[], r0: number, r1: number) {
   return { w, h, px };
 }
 
-/** An entry drawn: `pages` defaults to the header's last page + 1, stacked when the area is vertical. */
-export function renderEntry(entry: number, pages?: number) {
-  const h = header(entry);
+/** A piece drawn: `pages` defaults to the header's last page + 1, stacked when it is vertical. */
+export function renderHeader(h: Header, pages?: number) {
   const m = decodeMap(h, pages ?? h.lastPage + 1, h.vertical);
   return { header: h, m, ...draw(m, h.palette, h.r0, h.r1) };
+}
+export const renderEntry = (entry: number, pages?: number) => renderHeader(header(entry), pages);
+
+/** The pieces with a layout of their own (later areas reuse earlier layouts: restart points). */
+export function distinctPieces() {
+  const drawn = new Map<string, string>();
+  const out: { piece: ReturnType<typeof pieces>[number]; sameAs?: string }[] = [];
+  for (const p of pieces()) {
+    const key = `${p.h.bank} ${p.h.layout} ${p.h.blocks}`;
+    out.push({ piece: p, sameAs: drawn.get(key) });
+    if (!drawn.has(key)) drawn.set(key, p.id);
+  }
+  return out;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   mkdirSync('out/levels', { recursive: true });
-  const args = process.argv.slice(2).map((x) => parseInt(x, 16));
-  const want = args.length ? args : Array.from({ length: ENTRIES }, (_, i) => i);
-  for (const e of want) {
-    const { header: h, w, h: height, px } = renderEntry(e);
-    writeFileSync(`out/levels/e${e.toString(16).padStart(2, '0')}.png`, encodePng(px, w, height, 1));
-    console.log(`entry ${e.toString(16)}: bank ${h.bank} header $${h.at.toString(16)} ${h.vertical ? 'vertical' : 'horizontal'} pages ${h.lastPage + 1} ${w}×${height}`);
+  const want = new Set(process.argv.slice(2));
+  for (const { piece: p, sameAs } of distinctPieces()) {
+    if (want.size && !want.has(p.id)) continue;
+    if (sameAs) {
+      console.log(`piece ${p.id} (area $${p.c5.toString(16)}): the layout of ${sameAs}`);
+      continue;
+    }
+    const { header: h, w, h: height, px } = renderHeader(p.h);
+    writeFileSync(`out/levels/${p.id}.png`, encodePng(px, w, height, 1));
+    console.log(`piece ${p.id} (area $${p.c5.toString(16)}): bank ${h.bank} layout $${h.layout.toString(16)} ${h.vertical ? 'vertical' : 'horizontal'} pages ${h.lastPage + 1} ${w}×${height}`);
   }
 }

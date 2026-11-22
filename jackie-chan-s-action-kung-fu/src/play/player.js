@@ -1,12 +1,12 @@
-// Tiny Toon Adventures' run for the shared maps page (src/maps-run → libs/maps-run): Kaylee's TAS
-// over the rounds' maps. The run is packed by src/take-pack.ts from this NES's replay of the movie (in
+// Jackie Chan's Action Kung Fu's run for the shared maps page (src/maps-run → libs/maps-run):
+// DreamYao's TAS over the stages' maps. The run is packed by src/take-pack.ts from this NES's replay of the movie (in
 // step with FCEUX, STATUS §3): per frame the page level, the frame's place on it, the PPU's control
 // and mask, the scroll by lines, the CHR banks line by line, the sprite memory, the palette and the
 // four nametables, and the sound chip's writes. The field (lines 0-191, above the status bar) is
 // drawn as the PPU draws it and laid on the map.
 //
-// The page's levels are src/maps.ts's: one per round, its parts' maps (pieces), and the exits between
-// sections (where the player is taken on, where the next section starts him) as a layer.
+// The page's levels are src/maps.ts's: one per stage (and one for the bonus stages), its areas' and
+// sections' maps (pieces); what a player never sees as a layer.
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
@@ -175,8 +175,8 @@ const run = {
 let page = null;
 
 page = mountRunPage({
-  title: 'Tiny Toon Adventures',
-  levelWord: 'round',
+  title: 'Jackie Chan’s Action Kung Fu',
+  levelWord: 'stage',
   levels: MAPS.map((l) => ({ n: l.n, label: l.label })),
   image: (n) => ({ w: MAPS[n - 1].w, h: MAPS[n - 1].h, pieces: MAPS[n - 1].pieces.map((p) => ({ src: LEVELS + p.src, x: p.x, y: p.y, w: p.w, h: p.h })) }),
   field: { w: W, h: H },
@@ -184,9 +184,9 @@ page = mountRunPage({
   run,
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
-  runName: 'Kaylee’s TAS',
-  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by Kaylee (TASVideos 1575M), played in FCEUX and replayed here frame for frame: Buster&#39;s way' },
-  runTitle: 'Kaylee&#39;s TAS as the game plays it: the camera window shows the game&#39;s field (as the PPU draws it, from our replay of the movie)',
+  runName: 'DreamYao’s TAS',
+  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by DreamYao (TASVideos 4632M), played in FCEUX and replayed here frame for frame: Jackie&#39;s way' },
+  runTitle: 'DreamYao&#39;s TAS as the game plays it: the camera window shows the game&#39;s field (as the PPU draws it, from our replay of the movie)',
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
   effectsTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
@@ -194,22 +194,13 @@ page = mountRunPage({
   layersAbove: '<div id="hidLayer"></div><div id="passLayer"></div><div id="capLayer"></div>',
   headerHtml:
     iconToggle({
-      id: 'passBox',
-      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3.2"/><path d="M8.5 8.5 16 16"/><path d="M12 17h5v-5"/></svg>',
-      label: 'exits',
-      colour: '#3ad1ff',
-      count: 'passN',
-      checked: true,
-      title: 'The sections&#39; exits from the cartridge (bank 7, table at $B917): a blue ring where the player is taken on, a line to the yellow dot where the next section starts him; a yellow ring where the part ends',
-    }) +
-    iconToggle({
       id: 'hidBox',
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M4 20 20 4"/></svg>',
       label: 'never seen',
       colour: '#d070ff',
       count: 'hidN',
       checked: false,
-      title: 'What a player never sees: Hamton&#39;s four hidden houses (the place that takes Buster in, from the sections&#39; records), and in the parts that scroll down (and the last room) the last 48 lines, below the lowest the camera goes',
+      title: 'What a player never sees: the parts of the maps the camera never showed during the TAS, the areas it never enters, and the bonus stages, reached only from a bell',
     }) +
     iconToggle({
       id: 'capBox',
@@ -217,7 +208,7 @@ page = mountRunPage({
       label: 'names',
       colour: '#cfd4de',
       checked: true,
-      title: 'Which part each map is: round-part as the cartridge&#39;s table at $F162 numbers them',
+      title: 'Which area each map is: the stage, and the area cell $C5 as the cartridge numbers it (a part: a section the game switches to midway)',
     }),
   onPick: () => showLayers(),
   onZoom: () => showLayers(),
@@ -226,42 +217,21 @@ page = mountRunPage({
   },
 });
 
-/** The exits and the maps' names of the page level, scaled to the zoom. */
+/** What a player never sees and the maps' names of the page level, scaled to the zoom. */
 function showLayers() {
   if (!page) return;
   const z = page.z;
   const lv = MAPS[page.cur - 1];
   const pass = document.getElementById('passLayer');
   const cap = document.getElementById('capLayer');
-  document.getElementById('passN').textContent = `(${lv.links.length})`;
-  if (document.getElementById('passBox').checked) {
-    const r = 12;
-    const h2 = (n) => n.toString(16).toUpperCase().padStart(2, '0');
-    const lines = lv.links
-      .filter((l) => l.to)
-      .map((l) => {
-        const x1 = l.from.x * z, y1 = l.from.y * z, x2 = l.to.x * z, y2 = l.to.y * z;
-        const mx = (x1 + x2) / 2 + (y2 - y1) * 0.15, my = (y1 + y2) / 2 - (x2 - x1) * 0.15;
-        const d = `M${x1},${y1} Q${mx},${my} ${x2},${y2}`;
-        return `<path class="lnb" d="${d}"/><path class="ln" d="${d}"><title>section ${h2(l.section)} → section ${h2(l.dest)}</title></path>`;
-      })
-      .join('');
-    const marks = lv.links
-      .map((l) =>
-        l.to
-          ? `<circle class="door" cx="${l.from.x * z}" cy="${l.from.y * z}" r="${r}"/><text class="num" x="${l.from.x * z + r + 2}" y="${l.from.y * z - r}">→${h2(l.dest)}</text><circle class="out" cx="${l.to.x * z}" cy="${l.to.y * z}" r="4"/>`
-          : `<circle class="goal" cx="${l.from.x * z}" cy="${l.from.y * z}" r="${r}"><title>the part ends here</title></circle><text class="num" x="${l.from.x * z + r + 2}" y="${l.from.y * z - r}">end</text>`,
-      )
-      .join('');
-    pass.innerHTML = `<svg width="${lv.w * z}" height="${lv.h * z}">${lines}${marks}</svg>`;
-  } else pass.innerHTML = '';
+  pass.innerHTML = '';
   const hid = document.getElementById('hidLayer');
   const unseen = lv.pieces.flatMap((p) => p.unseen.map((u) => ({ ...u, x: p.x + u.x, y: p.y + u.y })));
   document.getElementById('hidN').textContent = `(${unseen.length})`;
   hid.innerHTML = document.getElementById('hidBox').checked
     ? unseen
         .map((u) => {
-          // A 16-px place (Hamton's houses) stays at least 12 px wide on any zoom, around its centre.
+          // A small place stays at least 12 px wide on any zoom, around its centre.
           const w = Math.max(u.w * z, 12), h = Math.max(u.h * z, 12);
           const x = (u.x + u.w / 2) * z - w / 2, y = (u.y + u.h / 2) * z - h / 2;
           return `<div title="${u.why}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`;
@@ -269,10 +239,9 @@ function showLayers() {
         .join('')
     : '';
   cap.innerHTML = document.getElementById('capBox').checked
-    ? lv.pieces.map((p) => `<div class="pcap" style="left:${p.x * z}px;top:${p.y * z - 22}px">${p.label}</div>`).join('')
+    ? lv.pieces.map((p) => `<div class="pcap" style="left:${p.x * z}px;top:${p.y * z + 2}px">${p.label}</div>`).join('')
     : '';
 }
-document.getElementById('passBox').onchange = showLayers;
 document.getElementById('capBox').onchange = showLayers;
 document.getElementById('hidBox').onchange = showLayers;
 showLayers();

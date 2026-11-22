@@ -1,5 +1,5 @@
 /**
- * Kaylee's TAS packed for the maps' page, from this NES's replay of it (in step with FCEUX, STATUS §3).
+ * DreamYao's TAS packed for the maps' page, from this NES's replay of it (in step with FCEUX, STATUS §3).
  *   node --experimental-strip-types --no-warnings src/take-pack.ts
  *
  * Per movie frame f, the state the page draws the game's frame from (layout: take-pack-layout.ts):
@@ -13,21 +13,23 @@
  *   line, x u16, y at line 0 u16)
  * and the frame's sound-chip writes (owner 0: music and effects are not told apart yet, STATUS debt).
  *
- * The place: the section (`$063A`, its map and level banks: level.ts) and the camera (`$82:$81`,
- * `$85:$84`) moved to the scroll line 0 was drawn with (as check.ts), plus the map's place on its page
- * level (maps.ts). Shown: in play (`$18` = 5), rendering on, and the frame's tiles agree with the map
- * there on more than half of the field.
+ * The place: the piece whose layout the RAM holds (check.ts `pieceOf`) and line 0's world place in
+ * it: horizontal, the camera `$7A:$5F` moved to the scroll line 0 was drawn with, and the nametable
+ * row; vertical, the camera `$7B:$63` of the frame before (STATUS §5). Shown: rendering on and the
+ * frame's tiles agree with the map there on more than half of the field.
  *
  * Out: out/levels/take.bin.gz — "T2TK", u32 frames, u16 state size, then per frame: u16 count,
  * count × (u16 index, u8 value) changed since the frame before; u16 writes, writes × (u8 register
- * - $4000 | owner, u8 value). And out/levels/tas.json, the player's path per page level: segments of
- * [x, y, frame] (`$62:$61`, `$6A:$69`, his place in the map), cut where it jumps.
+ * - $4000 | owner, u8 value). out/levels/tas.json, Jackie's path per page level: segments of
+ * [x, y, frame] (object slot 0: screen x `$0610`, y `$0620`, + the field's place), cut where it
+ * jumps. out/levels/seen.json: per piece, the 32-px blocks the camera's field covered (`#`) or not.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { Run } from './run.ts';
-import { decodeMap, pairOfPart, section, type MapData } from './level.ts';
-import { LEVELS, placeOf } from './maps.ts';
+import { decodeMap, pieces, type MapData, type Piece as LevelPiece } from './level.ts';
+import { LEVELS, placeOf, size } from './maps.ts';
+import { distinctPieces } from './render.ts';
 import { BANKS, FIELD_TOP, MAP, NT, OAM, PAL, RUNS, SCROLL, SIZE } from './take-pack-layout.ts';
 
 const run = new Run();
@@ -108,19 +110,22 @@ function matching(zn: MapData, x: number, y: number): number {
 }
 
 const near = (d: number, n: number) => ((((d % n) + n + n / 2) % n) - n / 2);
-/** Line 0's place in the section's map: the camera moved to the scroll the line was drawn with. */
-function worldOf(r: Uint8Array) {
-  const camX = r[0x81] | (r[0x82] << 8), camY = r[0x84] | (r[0x85] << 8);
-  return { x: camX + near(m.lineX[0] - camX, 256), y: camY + near(m.lineY[0] - camY, 240) };
-}
 
-const maps = new Map<number, MapData>();
-function mapOf(r: Uint8Array): MapData | null {
-  const s = r[0x63a], part = r[0x53];
-  if (!s || s > 0x32 || part > 0x16) return null;
-  if (!maps.has(s)) maps.set(s, decodeMap(section(s, pairOfPart(part)), pairOfPart(part)));
-  return maps.get(s)!;
+const all = pieces();
+/** The drawn piece a layout is shown on (restart areas reuse an earlier one: distinctPieces). */
+const drawnAs = new Map<string, string>();
+for (const { piece, sameAs } of distinctPieces()) drawnAs.set(piece.id, sameAs ?? piece.id);
+function pieceOf(r: Uint8Array): LevelPiece | null {
+  const layout = r[0x21] | (r[0x22] << 8);
+  const blocks = r[0x7f] | (r[0x80] << 8);
+  return all.find((p) => p.h.bank === r[0x87] && p.h.layout === layout && p.h.blocks === blocks) ?? null;
 }
+const maps = new Map<string, MapData>();
+const mapOf = (p: LevelPiece) => {
+  if (!maps.has(p.id)) maps.set(p.id, decodeMap(p.h, p.h.lastPage + 1, p.h.vertical));
+  return maps.get(p.id)!;
+};
+
 const total = run.pads.length;
 const chunks: Buffer[] = [];
 let chunk = Buffer.alloc(1 << 20);
@@ -141,16 +146,20 @@ const cur = new Uint8Array(SIZE);
 const prev = new Uint8Array(SIZE);
 const shownCount = new Map<number, number>();
 const trails = new Map<number, [number, number, number][][]>();
+const seen = new Map<string, Uint8Array>();
 let lastPt: [number, number, number] | null = null;
 let lastN = 0;
 let shownFrames = 0;
+let prevY = 0;
 const put16 = (i: number, v: number) => ((cur[i] = v & 255), (cur[i + 1] = (v >> 8) & 255));
 for (let f = 0; f <= total; f++) {
   writes.length = 0;
+  prevY = m.ram[0x7b] * 256 + m.ram[0x63];
   if (f > 0) run.to(f);
   const r = m.ram;
-  const map = r[0x18] === 5 ? mapOf(r) : null;
-  const place = map ? placeOf(r[0x63a]) : null;
+  const piece = pieceOf(r);
+  const id = piece ? drawnAs.get(piece.id)! : null;
+  const place = id ? placeOf(id) : null;
   const n = place ? place.n : 0;
   state[0] = n;
   state[12] = runs;
@@ -162,11 +171,19 @@ for (let f = 0; f <= total; f++) {
   cur.set(state);
   let shown = 0;
   let at = { x: 0, y: 0 };
-  if (place && state[7] & 0x08) {
-    const w = worldOf(r);
-    if (matching(map!, w.x, w.y) > 0.5) {
+  let w = { x: 0, y: 0 };
+  if (piece && place && state[7] & 0x08) {
+    const camX = ((r[0x7a] << 24) >> 16) + r[0x5f];
+    w = piece.h.vertical ? { x: 0, y: prevY } : { x: camX + near(m.lineX[0] - camX, 256), y: m.lineY[0] % 240 };
+    if (matching(mapOf(piece), w.x, w.y) > 0.5) {
       shown = 1;
       at = { x: place.piece.x + w.x, y: place.piece.y + w.y };
+      const { w: pw, h: ph } = size(piece.h);
+      const bw = pw >> 5;
+      if (!seen.has(id!)) seen.set(id!, new Uint8Array(bw * (ph >> 5)));
+      const g = seen.get(id!)!;
+      for (let by = Math.max(0, w.y >> 5); by <= Math.min((ph >> 5) - 1, (w.y + 191) >> 5); by++)
+        for (let bx = Math.max(0, w.x >> 5); bx <= Math.min(bw - 1, (w.x + 255) >> 5); bx++) g[by * bw + bx] = 1;
     }
   }
   cur[1] = shown;
@@ -183,7 +200,7 @@ for (let f = 0; f <= total; f++) {
   } else {
     shownFrames++;
     shownCount.set(n, (shownCount.get(n) ?? 0) + 1);
-    const pt: [number, number, number] = [place!.piece.x + (r[0x61] | (r[0x62] << 8)), place!.piece.y + (r[0x69] | (r[0x6a] << 8)), f];
+    const pt: [number, number, number] = [at.x + r[0x610], at.y + r[0x620], f];
     if (!trails.has(n)) trails.set(n, []);
     const segs = trails.get(n)!;
     if (!lastPt || n !== lastN || f - lastPt[2] > 2 || Math.abs(pt[0] - lastPt[0]) > 24 || Math.abs(pt[1] - lastPt[1]) > 24) segs.push([]);
@@ -199,10 +216,17 @@ const raw = Buffer.concat(chunks);
 mkdirSync('out/levels', { recursive: true });
 writeFileSync('out/levels/take.bin.gz', gzipSync(raw, { level: 9 }));
 const paths: Record<number, { segments: [number, number, number][][]; frames: number }> = {};
-for (const [n, segs] of trails) paths[n] = { segments: segs.filter((g) => g.length > 1), frames: shownCount.get(n) ?? 0 };
+for (const [k, segs] of trails) paths[k] = { segments: segs.filter((g) => g.length > 1), frames: shownCount.get(k) ?? 0 };
 writeFileSync(
   'out/levels/tas.json',
-  JSON.stringify({ source: "Kaylee's TAS (TASVideos 1575M, fceux/dreamyao-jackie-chan-s-action-kung-fu.fm2), replayed on the headless NES in step with FCEUX", levels: paths }) + '\n',
+  JSON.stringify({ source: "DreamYao's TAS (TASVideos 4632M, fceux/dreamyao-jackie-chan-s-action-kung-fu.fm2), replayed on the headless NES in step with FCEUX", levels: paths }) + '\n',
 );
+const seenOut: Record<string, string[]> = {};
+for (const [id, g] of seen) {
+  const p = all.find((q) => q.id === id)!;
+  const bw = size(p.h).w >> 5;
+  seenOut[id] = Array.from({ length: g.length / bw }, (_, by) => Array.from(g.subarray(by * bw, by * bw + bw), (v) => (v ? '#' : '.')).join(''));
+}
+writeFileSync('out/levels/seen.json', JSON.stringify(seenOut, null, 1) + '\n');
 console.log(`${total} frames, ${shownFrames} shown on the maps; ${(raw.length / 1e6).toFixed(1)} MB raw → out/levels/take.bin.gz`);
-for (const [n, k] of [...shownCount].sort((p, q) => p[0] - q[0])) console.log(`   page level ${n} (${LEVELS[n - 1].label}): ${k} frames shown`);
+for (const [k, c] of [...shownCount].sort((p, q) => p[0] - q[0])) console.log(`   page level ${k} (${LEVELS[k - 1].label}): ${c} frames shown`);

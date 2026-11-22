@@ -1,7 +1,7 @@
 /**
  * The maps' page on 127.0.0.1 (after TMNT's src/play/server.ts).
  *
- *   node --experimental-strip-types src/play/server.ts [--port 4378]
+ *   node --experimental-strip-types src/play/server.ts [--port 4385]
  *
  * GET / the page (src/play/index.html); /levels/… the maps and the packed run (out/levels);
  * /rom the cartridge;
@@ -15,7 +15,7 @@ import { stripTypeScriptTypes } from 'node:module';
 import { romFile } from '../rom.ts';
 
 const args = process.argv.slice(2);
-const port = Number(args.includes('--port') ? args[args.indexOf('--port') + 1] : 4378);
+const port = Number(args.includes('--port') ? args[args.indexOf('--port') + 1] : 4385);
 const repo = resolve(import.meta.dirname, '../..');
 const xrom = resolve(repo, 'libs/nes');
 

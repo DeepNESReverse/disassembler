@@ -50,3 +50,78 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   area cell `$C5` never differs, so every area change falls on FCEUX's frame.
 - From here `new Run(); run.to(f)` (`src/run.ts`) is the game as FCEUX had it after movie frame f;
   `src/state-cache.ts --all` keeps states along it in `runs/states/`.
+
+## 4. Where an area lies in the cartridge (`src/level.ts`, `src/render.ts`)
+
+- **Area → table entry.** The area cell `$C5` picks `$F220 + $C5` (fixed bank, `$D13F`), an entry
+  of the area table at bank 11's `$BF90`: [bank `$87` put at `$8000`, header index i], and the
+  header is the word at `$8003 + 2i` of that bank (`$B892`-`$B8C7`, read while the loader `$B846`
+  runs). Every one of the run's 33 area loads (`src/experiments/area-headers.ts` →
+  `runs/area-headers.txt`) is that table's header; the loader is called with A = `$F220[$C5]`
+  (`$D13F` → `$C101`) or with `$22` (the stage card between areas, `$D09B`).
+- **The header** (`$B8D4`-`$B9AE`): 0-1 the layout (`$21/$22`), 2-3 `$7D/$7E`, 4-5 the blocks'
+  attribute bytes (`$81/$82`), 6-7 the blocks' tiles (`$7F/$80`), 8-9 `$8A/$8B`, 10-11 `$AC/$AD`,
+  12 `$7C`, 13 the first solid tile (`$B3`, compared at `$F943`), 14 `$B4`, 15-16 `$59/$5A` (bytes
+  per page and blocks per column), 17 flags (bit 7 vertical), six bytes (horizontal: `$B0`+1, `$C3`,
+  `$B1`, `$78` the last page, `$7A` the start page, `$62` the start x; vertical: `$B0`, `$C3`, `$B1`,
+  `$79`, `$7B`, `$63`), then 24 the CHR set (`$BDEF + 2n` → 3 bytes to `$07E0-$07E2`: R0, R1, R2,
+  `$BA06`), 25-28 `$74/$DD`, `$DA`, `$5C`, `$C7`, 29 the palette (`$C1`, `$BA91`).
+- **The layout** (the collision lookup `$F8A9` and the column writer `$B617`): a horizontal page is
+  `$59` bytes, 8 columns of `$5A` blocks (6 under the status bar; 8 in the bonus stages, the title
+  and the stage card), column by column, top to bottom. A vertical area is rows of 8 blocks, 8 bytes
+  a row, 8 rows a 256-px page (`runs/vblocks.ts` matched the nametable's blocks to page 1's bytes row
+  by row). A block is 32 × 32 px: 16 tile numbers, row by row, at `blocks + 16 b` (`$B6D2`-`$B71D`
+  write them four at a time), and one attribute byte at `attrs + b` (`$B633`), the nametable's own.
+- **The background CHR**: tiles `$00-$7F` from R0 (`$07E0`), `$80-$FF` from R1 (`$07E1`), 2-KB banks.
+  The waterfall areas step R0 through 6/8/A every 5 frames (`cells-track.ts 7e0`); the map uses the
+  header's.
+- **The palette**: `$C1` → bank 7's word `$977E + 2·$C1` → bytes 1-32 copied to `$0180` (`$9434`);
+  the background is bytes 1-16 (`runs/pal-check.ts`: equal to the run's `$0180-$018F` in areas 2, 3,
+  `$0A`, `$0F`).
+- **Sections.** In five areas the game switches the layout midway (`$F2B8`): `$0732` counts up and
+  the header index (1, `$0D` in area `$16`) + `$0732` of the same bank gives a 19-byte section header
+  read at `$F2F5`: 0-1 the layout, 2-3 `$7D`, 4-5 `$8A`, 6-7 `$AC`, 8 `$AB` (bit 7 vertical), 9 `$B0`,
+  10 `$B2`, 11 `$B1`, 12 `$78`, 13 `$7A`, 14 `$79`, 15 `$7B`, 16 `$74`; the list ends at a word
+  `$FFxx`. `src/experiments/sections-run.ts`: the run makes 29 switches (area `$0A` 3, `$0E` 12,
+  `$0F` 10, `$16` 2, `$1D` 2), each the header the cartridge's list gives (`level.ts sections`).
+- **The camera**: horizontal `$7A:$5F` (page, x of the next frame's picture; `camera-cells.ts`,
+  `runs/cam-peek.ts`), vertical `$7B:$63` (256-px pages). Jackie is object slot 0: screen x `$0610`,
+  y `$0620`, frame `$0630` (the sprite drawer `$C353` reads them).
+- `src/render.ts` draws every piece (an area's own layout or a section) to `out/levels/<id>.png`:
+  60 pieces with a layout of their own; areas `$23`-`$28` (restart areas) reuse earlier layouts and
+  are not drawn twice. Entry `$10` (area `$2C`) has no header (its word is 0).
+
+## 5. The maps against the game (`src/check.ts`, `src/experiments/vertical-match.ts`)
+
+- `check.ts 5` (every 5th frame of the whole run, `runs/check-5.txt`): on each frame the piece is
+  the one whose layout the RAM holds (`$21/$22`, `$87`, `$7F/$80`), and every 8 × 8 tile of the
+  field (lines 0-191) is looked up in the nametable the PPU drew it from and compared with the map.
+  **30 pieces match on every frame, tile for tile** (01, 03, 04, 05, 08, 09, 0b, 0b-2, 15, 16, 16-2,
+  16-4, 16-6, 16-8, 16-10, 17, 17-2, 17-4, 17-6, 17-8, 17-10, 18, 1a, 1b, 1c, 20, 24, 27-1, 29, 2a:
+  about 5.5 million tiles).
+- The horizontal pieces that differ (06, 1f, 26, 28: 0.3-2.4 % of their tiles) differ only where one
+  routine of the game, `$9B6B`, wrote over the map (the check tags each nametable byte with the
+  instruction that wrote it): bridges and gates changed in play. Piece `0b-3` (area `$0A`'s last
+  section, the climb with the rising lava) differs where `$9B6B` draws the lava over it.
+- The vertical pieces differ only in the 30th-31st tile rows of a 256-px page (rows 30, 31, 62, 63…):
+  the nametable has 30 rows, the page 32. `vertical-match.ts 4` (`runs/vertical-match.txt`) looks for
+  the picture's 20 tile rows in the decoded map on every 4th frame: piece 29 all 32 frames at 640 of
+  640 tiles; 07 50 of 76; 0a 25 of 36 (all ≥ 90 %); 1d 47 of 80; 21 53 of 88; 25 50 of 66; the best
+  match lies at `$7B·256 + scroll y` + 16 when the scroll is in the page's lower part. How the game
+  folds the page into 240 rows is in the debt.
+
+## 6. The maps' page (`src/maps.ts`, `src/take-pack.ts`, `src/play/`)
+
+- `maps.ts`: one page level per stage as the game counts them (`$9B5D` compares `$C5` with `$03`,
+  `$0A`, `$0E`, `$11`, `$18`: stages 1-5 are areas 1-9, `$0A`-`$0D`, `$0E`-`$10`, `$11`-`$17`,
+  `$18`-`$21`), then the bonus stages; each piece left to right in the game's order, a new row past
+  5 200 px. The screens between areas (title, the stage card `$22`, the starfield `$29`, the score
+  `$2F`, `$30`) are not drawn.
+- `take-pack.ts` (Tiny Toon's, the place from this game's cells): per movie frame the frame's state
+  (nametables, CHR banks by line, sprites, palette, scroll by line) and the sound-chip writes;
+  **55 211 of 59 427 frames** are laid on the maps (stage 1 11 646, 2 7 423, 3 10 560, 4 7 549,
+  5 18 033). Jackie's path is slot 0's `$0610/$0620` on the field's place. `out/levels/seen.json`:
+  the 32-px blocks the camera's field covered.
+- The page (`src/play/server.ts`, port 4385, launch.json `maps-jackie-chan-s-action-kung-fu`) is the
+  shared maps-run page; checked in the browser on 2026-11-22: the camera window's frame sits on the
+  map without a seam in area 2 at ×1, the route follows Jackie's jumps.
