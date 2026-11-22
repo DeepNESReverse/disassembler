@@ -18,7 +18,7 @@ One folder per game:
 | [`robocop-3/`](robocop-3) | dragonxyk's TAS converted from FCEU's old `.fcm` and played in step with FCEUX; the levels next. |
 | [`teenage-mutant-ninja-turtles-3/`](teenage-mutant-ninja-turtles-3) | Geesk, GJJJGJJJ and aiqiyou's two-player TAS captured in FCEUX and played on the headless NES in step with it; the levels next. |
 | [`teenage-mutant-ninja-turtles-2/`](teenage-mutant-ninja-turtles-2) | Baxter's one-player TAS converted from FCEU's old `.fcm`, captured in FCEUX and played on the headless NES in step with it; the levels next. |
-| [`battletoads-double-dragon/`](battletoads-double-dragon) | Lobsterzelda and feos's two-player TAS played on the headless NES in step with FCEUX (its sprite-0 waits, open bus and mid-line scroll as FCEUX has them); the levels next. |
+| [`battletoads-double-dragon/`](battletoads-double-dragon) | Lobsterzelda and feos's two-player TAS played on the headless NES in step with FCEUX, all seven levels drawn from the cartridge (level 3's paged staircase, level 2's bike ride laid out) and checked against the run, every object the levels' lists place. |
 | [`chip-n-dale-s-rescue-rangers/`](chip-n-dale-s-rescue-rangers) | All eleven zones drawn from the cartridge and checked frame by frame, Aglar's TAS played over them in step with FCEUX, every kind of object and what lies under the crates, the known Game Genie codes checked and our own. |
 
 ## Getting it
