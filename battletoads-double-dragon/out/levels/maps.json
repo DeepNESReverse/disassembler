@@ -1,0 +1,74 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "label": "Level 1 — the hull",
+   "src": "1.png",
+   "w": 2240,
+   "h": 272,
+   "x0": -8,
+   "y0": 8,
+   "gathered": false
+  },
+  {
+   "n": 2,
+   "label": "Level 2 — the corridors",
+   "src": "2.png",
+   "w": 28968,
+   "h": 200,
+   "x0": 0,
+   "y0": -16,
+   "gathered": true
+  },
+  {
+   "n": 3,
+   "label": "Level 3 — the shaft",
+   "src": "3.png",
+   "w": 11008,
+   "h": 6600,
+   "x0": -8,
+   "y0": 288,
+   "gathered": false
+  },
+  {
+   "n": 4,
+   "label": "Level 4 — the space flight",
+   "src": "4.png",
+   "w": 544,
+   "h": 304,
+   "x0": -40,
+   "y0": 16,
+   "gathered": false
+  },
+  {
+   "n": 5,
+   "label": "Level 5 — the cylinder",
+   "src": "5.png",
+   "w": 4520,
+   "h": 216,
+   "x0": -8,
+   "y0": 32,
+   "gathered": false
+  },
+  {
+   "n": 6,
+   "label": "Level 6 — the red brick",
+   "src": "6.png",
+   "w": 1032,
+   "h": 200,
+   "x0": -8,
+   "y0": 16,
+   "gathered": false
+  },
+  {
+   "n": 7,
+   "label": "Level 7 — the dark queen",
+   "src": "7.png",
+   "w": 520,
+   "h": 208,
+   "x0": -8,
+   "y0": -8,
+   "gathered": false
+  }
+ ]
+}

@@ -9,3 +9,4 @@ out/levels/take.bin.gz
 out/levels/tas.json
 out/hacks/
 fceux/trace*/
+out/levels/place.bin
