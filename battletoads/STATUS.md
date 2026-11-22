@@ -230,7 +230,7 @@ copies to `$0782`, `gfx_copy_code`, and `level2_anim_code`: their ROM copies nev
   and new names, the comment, the confidence and the evidence is `out/coverage/names.json` and
   `REPORT.md`. Confidence: 97 high, 93 medium, 8 low. The listing's IDA-made function names left: 34, none of which ran. The listing as it was is
   kept beside it in `DisAssemble/Battletoads/backup-before-tas-names/`. The workshop's code, docs and
-  skills that cited the old labels were renamed the same way (128 files, 1 376 places; the music
+  skills that cited the old labels were renamed the same way (128 files, 1 387 places; the music
   tool's `opcodes.js` among them, and `driverCommands.ts` now takes a named order's address from a
   table, as the label no longer spells it); `generate-rom-functions.mjs` writes the same file as the
   renaming did, and the workshop's 2 530 tests pass.
