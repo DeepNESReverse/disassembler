@@ -187,7 +187,8 @@ a284,9c69 2c,2d,2a,2b,46,42`: every area change of the run).
 ## 8. The shops, the goods, the stats and the money (`src/items.ts` → `out/levels/shops.json`, `shops.txt`; `src/shops-table.ts`)
 
 Found from the run's one purchase (Boat Shoes at Happy Feet Shoes, Flatirons Mall: the shop entered on
-frame 7 755, the goods' page 8 343, used from the belongings on 8 635) by following the shop number
+frame 7 755, the price copied and the money taken on frames 8 092-8 095 — `pc-trace.ts 7700 8890 990c`,
+the capture's money $38.25 → $0.30 on 8 095 —, the shoes worn from the belongings on 8 635) by following the shop number
 `$0686` (`src/experiments/ram-reads.ts 7740 8440 686 686 w`), the item number `$068F` (`ram-reads.ts 7740
 8640 68f 68f w`: `$98DF`) and the stat cells it changed (`ram-reads.ts 8340 8890 4a0 4bf w`: `$9310`
 writes `$04A3` +10 and `$04AF` +30), then reading the code (`src/dis.ts`, PRG bank 2 at $8000).
@@ -228,3 +229,70 @@ writes `$04A3` +10 and `$04AF` +30), then reading the code (`src/dis.ts`, PRG ba
 - **On the page**: the Objects chapter has a row a shop (`shops-table.ts`: its name drawn with the game's
   letters — the text bytes are the font's tile numbers `$C0`-`$FF`, the background's last 1 KB bank — and
   its goods, prices and raises in the note); the gangs' and bosses' rows carry what beating one pays.
+
+## 9. Hacks (`src/hack-sets.ts` → `src/cheats.ts` → `cheats.json`, `fceux/GAME-GENIE.md`, `src/hacks.ts`)
+
+- **The known codes** (`fceux/KNOWN-CODES.md`): GameHacking.org's USA page (game 30672, our cartridge's
+  CRC32 `E9C387EC`), read in the app's browser pane: the 91 codes listed outright (of 144; the collapsed
+  sections were not opened). `src/known-codes.ts` → `out/levels/known-codes.txt`: all 90 Game Genie codes
+  decode to an address whose compare byte (8 letters) is in a bank of our cartridge — none misses.
+- **Measured on the run** (`src/experiments/hack-try.ts` → `runs/hack-try.txt`, 2026-11-22):
+
+  | set | codes | by | measure: the game / with it |
+  | --- | --- | --- | --- |
+  | invincible | SZSAEGAX (`$8C50` JSR → LDA) | nolberto82 | Ryan's lowest stamina `$04BF`, frames 461-8 000: 0 / 63 |
+  | health | OOELVUOU (`$BB86`) | megaman_exe | the same: 0 / 0 — no effect on this run's Ryan (the page says "just with Ryan": Ryan as player 2, slot 1; here he plays in slot 0); not taken |
+  | maxStats | LVSNAVYA (`$F6D8` 15 → 99) | Whipon | the ten stats `$049F + 4n` on frame 470: 15 ×8, 63, 63 / 99 ×8, 63, 63 |
+  | doubleStats | TOSNAVYE (`$F6D8` 15 → 30) | Galoob | the same: 15 ×8 / 30 ×8 (stamina and max power stay 63) |
+  | money100 | PAENIYAA (`$F70D` 0 → 1, the hundreds) | Galoob | the money on frame 470: $20.00 / $120.00 |
+  | keepMoney | ATSVEKTI (`$EC58`) | megaman_exe | the money after the run's defeat, frame 9 400: $0.15 / $0.30 |
+  | coinsMax | LZXTXGLP (`$EC22`) | Whipon | the money after the first beating, frame 4 400: $20.75 / $808.13 |
+  | grotto | ZAKYTTAA (`$F646` 0 → 2) | Whipon | the area `$42` on frame 470: 0 / 2 |
+  | start-… | `$F646` = 6, 9, `$0A`, `$11`, `$14`, `$18`, `$1A`, `$1C` | ours | the area on frame 470: 0 / 6, 9, `$0A`, `$11`, `$14`, `$18`, `$1A`, `$1C` |
+  | free | GZEOKOSE GZOPXOSE GZOOEOSE (`$990C`, `$9912`, `$9918`: `STA` → `BIT`) | ours | the money after the run buys Boat Shoes ($37.95), frame 8 890: $0.30 / $38.25 |
+
+  `$F645 LDA #$00 / STA $42` is the new game's first area (Whipon's Grotto Mall code changes its operand):
+  ours put each district's first area there. Free shopping: `$9905` copies the item's price to
+  `$06F5-$06F7` (`$990C`, `$9912`, `$9918`), which the purchase takes from the money; as `BIT abs` the copy
+  is not made and the price stays 0.
+- **The compare bytes over the whole run** (`hack-try.ts reads` → `runs/hack-reads.txt`: every CPU read
+  of each code's address at `$8000-$BFFF`, with the bank and byte): `$8C50` is read in banks 0, 2, 4, 6 and
+  8, the code's `20` only in bank 8; `$990C`/`$9912`/`$9918` in banks 0 (`20`) and 4 (`8D`, the code's);
+  `$BB86` `B9` in bank 1 only. The rest lie in the fixed banks.
+- **Clips** (`src/hacks.ts` → `~/xrom/public/hacks/river-city-ransom`): free shopping (the run's purchase,
+  frames 8 030-8 170: the shop's money line $.30 / $38.25), money (the same frames with +$100 from the
+  power-on: $.30 / $100.30), invincible (the run's fight with Turk, frames 6 170-6 300: two blows take
+  Ryan's stamina 40 → 19 → 0 on 6 207 and 6 259 — the TAS's intentional defeat — and with the code he
+  stands); the nine districts' starts as stills (frame 560 with the code on from the power-on). Checked in
+  the browser: the clips play, the labels sit at the parts' bottom left under the HUD.
+
+## 10. On the local xrom
+
+- `~/xrom/src/content/games.ts`: `river-city-ransom` with Run, Maps, Hacks and Objects chapters (after
+  `double-dragon-2`), a RELEASES row in `src/components/site/model.ts` (2026-11-22). Files:
+  `public/maps/river-city-ransom` (`src/public.ts`, then `scripts/repack-maps-png.mjs`: 50 pictures with a
+  palette, 197 KB → 121 KB; the run packed 188 KB, 82 of 128 CHR banks kept), `public/art/river-city-ransom`
+  (`src/previews.ts`: run.mp4 in the warehouse with Rocko, maps.webp; `src/objects-preview.ts`;
+  `scripts/tile-media.mjs`), `public/hacks/river-city-ransom` (`src/hacks.ts`). Checked in the browser on
+  :4100: the game's page and its four chapters open, the run plays on the world map, the objects table has
+  its bosses, gangs, things, people and 24 shops with their names in the game's letters, the hacks' clips and
+  stills show. Not committed (the user's word). prettier/eslint clean on the entry (the file's other
+  entries have prettier warnings of their own); tsc clean.
+
+## Debt
+
+- **The password** is not read: where the "Present Password" screen builds it and what each character
+  holds (stats, money, techniques, bosses) is left for later.
+- **The books' techniques** (type `$90`: Stone Hands, Dragon Feet, Grand Slam, Acro Circus, Javelin Man,
+  Fatal Steps) and the other type bytes (`$C0`, `$A0`, `$82`) and the record's bytes 4-5 are not traced; the
+  table says what the mask raises only.
+- **The spawn lists** (`$B502 + 2 × area` in bank 9: a threshold byte and gang numbers, `$B3D7`-`$B416`) are
+  not decoded: the objects table lists who the run meets, not every area's gangs; the Cowboys (gang 0),
+  Moose, Benny and Clyde, Tex and Slick are never met (or never drawn: Simon on the movie's last frames).
+- **The ids past the name table** (`$17` → CYNDI by the formula, `$19`, `$1B`-`$1E`, the malls' people) are
+  named by look only.
+- **The background patches** of §5 (doors and gates from PRG `$08700-$08BFF`) are not decoded.
+- **The sound** is not split into music and effects on the page (owner 0).
+- **No art for the game on xrom** (logo, hero, cover, title animation: `scripts/game-art.mjs`), and no
+  bio for Technos Japan (the xrom-credits-bios skill; Double Dragon II's session left it too).
+- **Area numbers on the objects page** are printed in decimal by the site (STATUS uses hex).

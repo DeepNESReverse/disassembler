@@ -1,0 +1,67 @@
+1-Hit And The Enemies Die (lmcgrew): SOSPPP $91D1=95 → no compare
+127 Level In All Stats (megaman_exe): YNSNAVYE $F6D8=7F if 0F → bank 15
+2p Game B selectable (hybrid): LEXNGIZA $F5AC=03 if 02 → bank 15
+920 Bucks (megaman_exe): PAENIYAE $F70D=09 if 00 → bank 15
+All Enemies "pain suffering" pose lasts WAY longer (and so they are VULNERABLE in that pose) (megaman_exe): SPOZXVVZ $AE12=95 if AE → bank 13
+Always boss fight with MOOSE in every level with enemies (megaman_exe): AAOLLGPA $B413=00 if 01 → bank 9
+Always fight MOOSE instead of each enemy of the current gang (megaman_exe): ZAOLLGPA $B413=02 if 01 → bank 9
+Any enemy you touch gets removed and grab their cash (megaman_exe): GAEIIGZG $D405=04 if 42 → bank 14
+Bosses die without talking (Retrocheats): GKUXPKPX $A4B9=4C if 29 → bank 13; VUUXZGAK $A4BA=BE if 40 → bank 13; KXUXLGEY $A4BB=A4 if F0 → bank 13
+Coins Don't Fade Away (BeyondTheStatic): SUXZNYVY $AFA7=B5 if F6 → bank 5,13
+Coins worth max amount of money (Whipon): LZXTXGLP $EC22=23 if 13 → bank 15
+Collect Coins Easily (expanded collection radius) (BeyondTheStatic): GPOSAKAA $D418=14 if 08 → bank 14; PPXITKAA $D426=11 if 08 → bank 14
+Disable Blocking (nolberto82): AEUEVKYY $8CBE=00 if 7F → bank 8
+Disable Friendly Fire (2-player) (wolfgunblood): OZSEZESX $805A=A9 if AD → bank 8; ZASELEAL $805B=02 if 38 → bank 8; XTSEGAAE $805C=EA if 00 → bank 8
+Don't Lose Money After Being Defeated (megaman_exe): ATSVEKTI $EC58=60 if 5E → bank 15
+Dont loose techniques when you throw away books (Whipon): OUEUONOO $BF89=B9 if 99 → bank 5
+Enemies Jump Higher (megaman_exe): PESOUXPX $9ADB=09 if 29 → bank 12
+Fall Faster After Jumping (megaman_exe): AEUILVOY $D6B3=00 if F9 → bank 14
+Gray And Blue (lmcgrew): GGGGGG $C444=44 → no compare
+Guys Are Always Pissed Off (megaman_exe): OXOAGSPX $8594=A9 if 29 → bank 12; OEOAISNA $8595=81 if 8F → bank 12
+Guys Die But They Revive. (megaman_exe): NLVEAINO $8568=BF if 97 → bank 8
+Guys Walk Backwards When One Is In Their Left, And At Malls A Girl Starts Talking Non-Sense (megaman_exe): XNKAZYGE $87C2=FA if 04 → bank 12
+Hyper Mode (megaman_exe): APNXOUZA $AB79=10 if 0A → bank 13
+Increase stamina to 99 (Galoob): LVNYIVYL $F6F5=63 if 3F → bank 15
+Infinite Gold (Whipon): SUKOOXSO $9AC9=BD if 9D → bank 4; SUSPEXSO $9AD0=BD if 9D → bank 4; SUSPNXSO $9AD7=BD if 9D → bank 4
+infinite health just with ryan (megaman_exe): OOELVUOU $BB86=99 if B9 → bank 1
+Infinite Health With Alex and Ryan (megaman_exe): OOELVUOU $BB86=99 if B9 → bank 1; OXVUVUOV $BBEE=A9 if E9 → bank 1
+Infinite Lives (electric_jimi): SUNEUKSO $8CFB=BD if 9D → bank 8
+Infinite Staminia (Whipon): NYNPIUYN $9375=FF if 7F → bank 4
+Infinite Will Power (Whipon): SLOXNNSO $AF1F=BD if 9D → bank 13
+Invincibility Human Players (nolberto82): SZSAEGAX $8C50=AD if 20 → bank 8
+Jump As Low As Bosses (megaman_exe): LEXZSZIA $AAA5=03 if 05 → bank 13
+Jump Much Less Than Bosses (megaman_exe): ZEXZSZIA $AAA5=02 if 05 → bank 13
+Max Agility (Whipon): YYNPPUYU $9371=7F if 3F → bank 4
+Max Defense (Whipon): YYNPZUYU $9372=7F if 3F → bank 4
+Max Kick (Whipon): YYVOTUYU $936E=7F if 3F → bank 4
+Max Punch (Whipon): YYVOIUYU $936D=7F if 3F → bank 4
+Max Stamina (Whipon): NYNPTUYN $9376=FF if 7F → bank 4
+Max Stats [254] (Retrocheats): VNINAV $F6D8=FE → no compare
+Max Strength (Whipon): YYNPLUYU $9373=7F if 3F → bank 4
+Max Throw (Whipon): YYNPAUYU $9370=7F if 3F → bank 4
+Max Weapon (Whipon): YYVOYUYU $936F=7F if 3F → bank 4
+Max Will Power (Whipon): YYNPGUYU $9374=7F if 3F → bank 4
+Money Disappears Fast And Some Weapons Just Drop Out Of The Sky (lmcgrew): YZOZZZ $A212=27 → no compare
+Orange And The Bosses Are Cool (lmcgrew): OSITTT $E6D6=D1 → no compare
+Player 1 starts with $100 extra (Galoob): PAENIYAA $F70D=01 if 00 → bank 15
+Player 1 starts with double money (Galoob): AGENAYAZ $F708=40 if 20 → bank 15
+Player 2 starts with $100 extra (Galoob): PAONGYAA $F71C=01 if 00 → bank 15
+Player 2 starts with double money (Galoob): AGOYYYAZ $F717=40 if 20 → bank 15
+Remote Control (almost) Everything (BeyondTheStatic): SXVSPSSU $D5E9=AD if BD → bank 14
+Screen Scrolling Threshold Is Set To 1/3 Instead Of 1/4 (BeyondTheStatic): IIEVLPAG $E10B=55 if 40 → bank 15; IIUVZPAG $E13A=55 if 40 → bank 15; UZOTIPEK $E115=AB if C0 → bank 15; UZUVIPEK $E13D=AB if C0 → bank 15
+Screen Scrolling Threshold Is Set To 2/5 Instead Of 1/4 (BeyondTheStatic): TTEVLPAG $E10B=66 if 40 → bank 15; TTUVZPAG $E13A=66 if 40 → bank 15; XPOTIPEK $E115=9A if C0 → bank 15; XPUVIPEK $E13D=9A if C0 → bank 15
+Screen Scrolling Threshold Is Set To Center (BeyondTheStatic): EAEVLPAG $E10B=80 if 40 → bank 15; EAUVZPAG $E13A=80 if 40 → bank 15; EAOTIPEG $E115=80 if C0 → bank 15; EAUVIPEG $E13D=80 if C0 → bank 15
+See The Credits (megaman_exe): ENVYZZEI $F2E2=F0 if D0 → bank 15
+Stamina & Max Power At 200! (Gary G): EKYYIV $F6F5=C8 → no compare
+Stamina maxed out after you loose all (Whipon): OZEXVNZK $AF0E=A9 if 4A → bank 13; EGEXNNZK $AF0F=C8 if 4A → bank 13
+Start in Grotto Mall (Whipon): ZAKYTTAA $F646=02 if 00 → bank 15
+Start with double every attribute! (Galoob): TOSNAVYE $F6D8=1E if 0F → bank 15
+Start with max gold P1 (Whipon): OPEYLYAE $F703=99 if 00 → bank 15; OPENAYAX $F708=99 if 20 → bank 15; OPENIYAE $F70D=99 if 00 → bank 15
+Start with max gold P2 (Whipon): OPOYZYAE $F712=99 if 00 → bank 15; OPOYYYAX $F717=99 if 20 → bank 15; OPONGYAE $F71C=99 if 00 → bank 15
+Start with max Stamina (Whipon): NNNYIVYU $F6F5=FF if 3F → bank 15
+Start with max Stats (Whipon): LVSNAVYA $F6D8=63 if 0F → bank 15
+Stone Hands gives all the techniques (Whipon): NYVUEYPE $BF68=FF if 01 → bank 5
+Super Power Punch (lmcgrew): EKISSS $DDDD=C8 → no compare
+Super, Ultra, Mega Stats! [222] (Gary G): VSINAV $F6D8=DE → no compare
+The Plague is The Only Turf In The Game (megaman_exe): SXKUTSOU $B5CE=AD if B9 → bank 9; ENKUYSET $B5CF=F0 if E8 → bank 9
+90 codes, 0 whose compare byte is in no bank

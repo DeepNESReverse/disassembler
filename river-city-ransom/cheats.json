@@ -1,0 +1,151 @@
+{
+  "game": "River City Ransom",
+  "for": "the USA cartridge",
+  "roms": [
+    "ca794e6a2b0ecf69b2be1753d379cce6434c49d7"
+  ],
+  "source": "river-city-ransom/STATUS.md §9, fceux/GAME-GENIE.md",
+  "cheats": [
+    {
+      "id": "start-grotto",
+      "name": "Start in Grotto Mall",
+      "pick": "start",
+      "note": "a new game begins in area 2 (Grotto Mall), not at Cross Town High (Whipon’s code, §9)",
+      "genie": [
+        "ZAKYTTAA"
+      ]
+    },
+    {
+      "id": "start-waterfront",
+      "name": "Start in Waterfront Mall",
+      "pick": "start",
+      "note": "a new game begins in area 6 (Waterfront Mall), not at Cross Town High (ours, §9)",
+      "genie": [
+        "TAKYTTAA"
+      ]
+    },
+    {
+      "id": "start-downtown",
+      "name": "Start in Downtown",
+      "pick": "start",
+      "note": "a new game begins in area 9 (Downtown), not at Cross Town High (ours, §9)",
+      "genie": [
+        "PAKYTTAE"
+      ]
+    },
+    {
+      "id": "start-warehouse",
+      "name": "Start in W.S.L. Co. Warehouse",
+      "pick": "start",
+      "note": "a new game begins in area 10 (the W.S.L. Co. Warehouse), not at Cross Town High (ours, §9)",
+      "genie": [
+        "ZAKYTTAE"
+      ]
+    },
+    {
+      "id": "start-flatirons",
+      "name": "Start in Flatirons Mall",
+      "pick": "start",
+      "note": "a new game begins in area 17 (Flatirons Mall), not at Cross Town High (ours, §9)",
+      "genie": [
+        "PPKYTTAA"
+      ]
+    },
+    {
+      "id": "start-factory",
+      "name": "Start in Vacant 3rd Wheel Factory",
+      "pick": "start",
+      "note": "a new game begins in area 20 (the Vacant 3rd Wheel Factory), not at Cross Town High (ours, §9)",
+      "genie": [
+        "GPKYTTAA"
+      ]
+    },
+    {
+      "id": "start-oak-hill",
+      "name": "Start in Oak Hill Mall",
+      "pick": "start",
+      "note": "a new game begins in area 24 (Oak Hill Mall), not at Cross Town High (ours, §9)",
+      "genie": [
+        "APKYTTAE"
+      ]
+    },
+    {
+      "id": "start-burb",
+      "name": "Start in Burb Village",
+      "pick": "start",
+      "note": "a new game begins in area 26 (Burb Village), not at Cross Town High (ours, §9)",
+      "genie": [
+        "ZPKYTTAE"
+      ]
+    },
+    {
+      "id": "start-school",
+      "name": "Start in River City High",
+      "pick": "start",
+      "note": "a new game begins in area 28 (River City High), not at Cross Town High (ours, §9)",
+      "genie": [
+        "GPKYTTAE"
+      ]
+    },
+    {
+      "id": "free",
+      "name": "Free shopping",
+      "note": "the price is never copied for the purchase: everything costs $0 (ours, §9)",
+      "genie": [
+        "GZEOKOSE",
+        "GZOPXOSE",
+        "GZOOEOSE"
+      ]
+    },
+    {
+      "id": "money-100",
+      "name": "Start with $100 extra",
+      "note": "$120.00 for $20.00 (Galoob’s code, §9)",
+      "genie": [
+        "PAENIYAA"
+      ]
+    },
+    {
+      "id": "keep-money",
+      "name": "Keep your money when you fall",
+      "note": "no half taken at a defeat (megaman_exe’s code, §9)",
+      "genie": [
+        "ATSVEKTI"
+      ]
+    },
+    {
+      "id": "coins-max",
+      "name": "Coins worth the most",
+      "note": "every beaten enemy pays the most (Whipon’s code, §9)",
+      "genie": [
+        "LZXTXGLP"
+      ]
+    },
+    {
+      "id": "max-stats",
+      "name": "Start with every stat at 99",
+      "pick": "stats",
+      "note": "the eight fighting stats (punch … will power) start at 99 for 15 (Whipon’s code, §9)",
+      "genie": [
+        "LVSNAVYA"
+      ]
+    },
+    {
+      "id": "double-stats",
+      "name": "Start with every stat doubled",
+      "pick": "stats",
+      "note": "the eight fighting stats start at 30 for 15 (Galoob’s code, §9)",
+      "genie": [
+        "TOSNAVYE"
+      ]
+    },
+    {
+      "id": "invincible",
+      "name": "Invincible",
+      "note": "blows do not take stamina (nolberto82’s code, §9)",
+      "genie": [
+        "SZSAEGAX"
+      ]
+    }
+  ]
+}

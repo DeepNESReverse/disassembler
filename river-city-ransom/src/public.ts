@@ -72,7 +72,7 @@ writeFileSync(
   resolve(out, 'levels.json'),
   JSON.stringify(
     {
-      word: 'mission',
+      word: 'map',
       levels: maps.map((l) => ({
         n: l.n,
         name: l.label,
