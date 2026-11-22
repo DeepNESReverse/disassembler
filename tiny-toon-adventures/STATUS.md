@@ -253,8 +253,15 @@ tiles**; 0 differences in 13 sections; the rest:
   carrots against 30 (`$BBD4`), then counts them off one every 3 frames (`$052F`, `$BC21 DEC
   $07E1`), a life (`$BC46 JSR $D0F3`) for each 30, while 30 or more are left; under 30 it says "YOU
   NEED MORE CARROTS". There is no chance in it: no random number is read. The run never reaches it
-  (`src/experiments/hamton-run.ts`: the code never runs in 39 778 frames). **No wheel was found**
-  (debt).
+  (`src/experiments/hamton-run.ts`: the code never runs in 39 778 frames). **No wheel was found.**
+- **Hamton's house is a hidden place.** A section record's bytes 5-7 (`$07B4` x, `$07B5` y, `$07B7`
+  a section) mark it: standing there (`$B8C2`, bank 7, after the exits) starts his scene
+  (`$F814` → bank 11 `$BA79`, `$4C` = `$0E`, steps `$06D5` through the table at `$BA99`), and the
+  game goes on in section `$07B7` with `$07B6` = 1 (once). Four: sections `02` (screen 6, column 6,
+  row 9: an alcove under a ledge of blocks, entered from the right), `0a`, `10`, `1b`.
+  `src/experiments/hamton-try.ts 2720 1640` with 75 carrots: Buster walks in at frame 2 841, the
+  house with ENTER and EXIT doors and Hamton's talk, then 75 carrots → 2 lives, 15 left, and section
+  `06` (`runs/ham-sheet.png`). Not yet marked on the maps' "never seen" layer (debt).
 - **The random numbers** `$07D7/$07D8` come from the main loop's spin `$21` and the frame counter
   `$1B` (`$D0DF`); the run's sync holds anyway (§3).
 
@@ -307,8 +314,8 @@ Measured on the run (`hack-try.ts`, the game beside the game with it):
 
 ## Debt
 
-- **Hamton's wheel**: not found. Hamton's carrot count is read (§9), but where his scene is spawned
-  (which kind's handler, which section) is not, and the run never reaches it.
+- **Hamton**: his four hidden houses (§9) to mark on the "never seen" layer, and a clip; no wheel
+  exists in his scene's code.
 - **The characters' abilities**: the per-character tables are found (§9), their meaning not
   measured (the trial place was walled; the partner needs its CHR).
 - **Names**: the bosses of rounds 1-4 and most enemies are named by their pictures (the web pages
