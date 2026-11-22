@@ -110,3 +110,138 @@ starts, where FCEUX's frame ends; `runs/sync-at240*.txt`):
 
 `new Run(); run.to(f)` is the game as FCEUX had it after movie frame f; `runAt(f)` (`src/state-cache.ts`)
 the same from a state kept in `runs/states/`.
+
+## 4. Where a level lies in the cartridge (`src/level.ts`)
+
+Found by following the nametable writes back (`src/vram-origins.ts`, `src/who-writes.ts`,
+`src/experiments/who-reads-range.ts`, `map-reads.ts`, `src/dis.ts`). The engine is Battletoads': the
+same column builder, map, block and attribute tables, with other addresses.
+
+| Cell / address | What |
+| --- | --- |
+| `$0015` | the area, 1-`$0E` (§2) |
+| `$0010` | the map: level 1 is 3, level 2 5, level 3 2, level 4 4, level 5 8, level 6 9, level 7 6 |
+| `$8E:$8D`, `$90:$8F` | the camera x and y (signed; `src/experiments/camera-cells.ts`, `camera-print.ts`) |
+| `$BE` | blocks a map row (the area record's fifth byte) |
+| `$EA` | 1-3 on level 5's three rooms: the builder then reads map `$EA` + 9 |
+| `$0100-$0160` | the column buffer the NMI pops (`PLA / STA $2007`, bank 5 `$812A`-`$81A7`) |
+
+- **The column builder** (bank 5, `$A000`-`$A12A`) pushes a column of 32-px blocks onto the stack page:
+  the block number from the map `($21),Y` (`$A0DF`), its 16 tiles at `$BC:$BD` + 16 × block (4 × 4,
+  row by row), its attribute byte at `$BA:$BB` + block (a PPU attribute byte: the four 16-px quarters).
+- **The map pointer** (`$A305`): `$A4D5/$A4E2[$10]` + x / 32 + (y / 32 − 1) × `$BE` (a row above the
+  map is the bytes before it). The tables (bank 5, 13 entries each): the map `$A4D5/$A4E2`, the tiles
+  `$A4A1/$A4AE`, the attributes `$A4BB/$A4C8`. In each level the tiles follow the map, so the map's
+  rows are (tiles − map) / `$BE`: level 1 72 × 9 blocks, level 2 64 × 6, level 3 8 × 232, level 5
+  144 × 8, level 6 32 × 7, level 7 16 × 5.
+- **Level 4's map is in RAM** (`$0600`, the map pointer's entry for map 4): the game builds it (the
+  big ship comes into it as the flight goes on); `check.ts` reads it off the RAM on each frame.
+- **Level 3 is paged** (`$AFAC`, `$9EE0`, map 2 only): the world is 256 × 256 pages, page (x >> 8,
+  (y + 32) >> 8), each mod 16, is the map's page `$F0F5[16 py + px]` (bank 5), 8 blocks across and 8
+  rows, at map index 64 × page. So the 8-wide map is a staircase 11 008 × 6 600 px: right, down a
+  shaft, right, … (`level.ts storageIndex`).
+- **Level 2's walls are picked** column by column from pieces of its map: in the corridors (areas 8
+  and 9) the map x is the camera's + 511 (rows 0-2); in the ride on the speeder bikes (area 10, camera
+  x 1 552-27 923) the builder reads 256-px pieces of map x 768-1 784 (rows 3-6) in an order the game
+  picks (`src/experiments/bike-columns.ts`: 60 runs, e.g. 768-1 784 then 768-1 272, 1 024-1 784, …).
+  The ceiling (its first four tile rows) and the floor (lines 158 on) are bands with a scroll of their
+  own (`src/experiments/bands.ts`), from map columns 0-23 (`nt-find.ts`): the floor scrolls apart from
+  the walls, the ceiling repeats every 64 px.
+- **Level 5's rooms** (`$EA` 1-3) use maps 10-12, one map (`$D5A2`).
+- The status bar and the field are on the two one-screen pages of AxROM (the page is switched at the
+  sprite-0 split): `Machine.lineNt` keeps each line's.
+
+`src/render.ts` draws a map whole (the first look); the page's maps are `src/maps.ts`' (§6).
+
+## 5. The maps against the game, every 10th frame of the run (`src/check.ts 10`, `runs/check-10.txt`)
+
+On every 10th frame, every field tile of the main band (the lines that share the commonest scroll x,
+from the level's first field line to 231) is looked up in the PPU's nametable (the line's page) and
+compared with the decoded world, tile and palette, two points per tile near its corners. The place:
+the camera + the level's origin (level 1 −1, −1; level 2 511, −14; level 3 −1, −7; level 5-7 −1, −1),
+±3 px by the tiles that agree (the frame is drawn with the scroll of the frame before).
+
+| level | frames | with a sample apart | samples same | apart | off the map |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 the hull | 647 | 154 | 1 917 693 | 26 627 | 0 |
+| 2 the corridors | 1 178 | 828 | 643 957 | 802 090 | 780 621 |
+| 3 the shaft | 1 644 | 1 516 | 4 257 638 | 216 902 | 0 |
+| 4 the space flight | 702 | 151 | 1 647 262 | 94 660 | 390 010 |
+| 5 the cylinder | 1 031 | 511 | 3 019 131 | 27 735 | 0 |
+| 6 the red brick | 356 | 159 | 1 079 564 | 1 964 | 0 |
+| 7 the Dark Queen | 238 | 5 | 590 214 | 88 | 132 804 |
+
+- Level 3: the samples apart are mostly the column coming in at the right edge, its attributes not
+  written yet (`src/experiments/apart-lines.ts 21000 -1 -7`: only screen x 253).
+- Level 2: the walls agree in the corridors (frame 8 000: 1 488 of 1 488 below the ceiling); the
+  ceiling, the floor and the ride's walls are not where this check looks for them (§4).
+- Level 4: area 6's ship flies about the field while the camera stands; area 7 agrees whole (frames
+  41 000 and 42 000: 3 038 of 3 038).
+- Not tagged yet (debt): which code writes the other tiles apart (animated pieces, late rewrites).
+
+## 6. The run on the maps (`src/maps.ts`, `src/take-pack.ts`, `src/play/`, port 4344)
+
+- `src/maps.ts` places the field in the level's world on every frame (decoded levels: registered on
+  the map as in §5, ±2 px; level 2: the camera's coordinates, areas 9-10 laid after area 8, 785 px on)
+  and draws each 8-px cell the first time the field shows it (level 4: the last, as the ship comes
+  in), with the CHR-RAM and palette of that frame; a cell the field never shows stays clear. Levels 1,
+  3, 5, 6, 7 and 4 take the tile from the decoded map, level 2 from the nametable (gathered). The
+  maps: 1 2 240 × 272, 2 28 968 × 200, 3 11 008 × 6 600 (the staircase), 4 544 × 304, 5 4 520 × 216,
+  6 1 032 × 200, 7 520 × 208 (`out/levels/<level>.png`, `maps.json`).
+- `src/take-pack.ts`: per movie frame the place, PPUCTRL/PPUMASK, the field's first line and page, its
+  scroll by lines (the bands), the sprite page, the palette, both nametable pages, the 8 KB of CHR-RAM
+  (the game unpacks its tiles itself, so the take carries them), and the sound writes with their owner
+  (§7) → `out/levels/take.bin.gz` (47 MB raw, 16 MB packed). 52 084 of 59 351 frames show the field
+  on a map; level 5's rooms and frames not on a map (fades, level 4's ship when it does not register)
+  leave the window dark.
+- The way (`out/levels/tas.json`): each toad's x `$03EF/$03FE` and the y of its feet, depth
+  `$040D/$041C` − height `$042B/$043A`, where they fall on the field. Level 3's objects keep other
+  coordinates: its way is short (debt).
+- The page: the shared maps page (`libs/maps-run`, c155ca6) with `src/play/player.js`, and an
+  "objects" layer (§8). `.claude/launch.json` "maps-battletoads-double-dragon".
+
+## 7. The sound: music and effects apart
+
+The driver is Battletoads' (the workshop's `docs/en/BTDD_MUSIC.md`), proved here by its writers
+(`src/experiments/apu-writers.ts 2500 3500`): the music writes the chip from `$8ECF`-`$8EEA` (bank 3:
+the voices' music registers `$0321+X`, X = 0, 4, 8, `$C`), skipped while `$0311+X` holds an effect
+(`$8EC2`); the effects from `$8FA2`-`$8FCD` (`$0331+X`). `$4011` is written by the sample player
+`$89AC` (6 416 times in 1 000 frames: the music's drums). Over the run: 934 600 music writes, 47 277
+the effects', 2 977 other (the reset's).
+
+## 8. What the levels place (`src/objects.ts`)
+
+- **The slots**: Battletoads' structure one byte on, 15 parallel arrays from `$03C2`: slot s's field f
+  is `$03C2 + 15 f + s` — the kind `$03C2`, x `$03EF/$03FE`, depth `$040D/$041C`, height
+  `$042B/$043A` (the spawner `$D178`-`$D1B2` writes them in this order). Slots 0 and 1 are the players.
+- **The lists** (bank 3): the pointer `$AE:$AF` is `$D330/$D338[$10]` at a level's start and
+  `$D0CF/$D0DD[$15]` at an area's (unless `$D0C1[$15]` has bit 7). An entry is 11 bytes: [kind, the
+  camera's mark (2), x (2), depth (2), height (2), → `$0584`, → `$04A3`/`$051B`]; it is taken once the
+  camera x is at or past the mark (maps 2 and 5: x, y or at once, by the mark's low bits). `$FF`
+  jumps, `$FE` is a pause: the spawner stops there until the game steps the pointer past it (after a
+  fight).
+- **Checked over the run** (`objects.ts`: every entry the spawner takes, at `$D178`, set beside the
+  decoded list): **540 of 540** as decoded, 66 kinds; the lists hold 792 entries in all.
+
+## 9. The objects table (`src/objects-table.ts`, `src/kinds.ts` → `out/levels/kinds.json`, `kinds/`)
+
+- **The pictures are the drawer's own**: the metasprite drawer (bank 6, `$8E26`-`$8E8D`) writes the
+  sprite page with the slot it draws in `$1B` (`src/experiments/drawer-slot.ts`: every one of its
+  sprite x writes on frames 3 000-3 100 and 44 000-44 100 lies by that slot's object). A sprite is the
+  slot's `$1B` held when its x was written; per kind and level the fullest look wholly on the field,
+  drawn with that frame's CHR-RAM and sprite palette.
+- 71 kinds drawn over the run, 115 looks (kind × level), 78 rows: a kind whose look is another thing
+  on another level gets a row a level (`$01` is player 1's ship on level 4; `$3C` a fighter in blue on
+  level 5 and the Dark Queen on level 7; `$50` a block, an egg, a ball, a disc). Names are read off the
+  pictures and not checked by the user yet. `src/objects-preview.ts` → `out/art/objects.webp`.
+- **On the maps** (`out/levels/spawns.json`, the page's "objects" switch): 424 of the 540 entries the
+  run takes, where the object stands a frame after the spawner takes it, with its kind's picture.
+  Items: the golden eggs (`$30`, `$50` on levels 2 and 5) and the pipe `$2E` are what the players
+  pick up; what they give is not read yet (debt).
+
+## Debt
+
+- §5: the tiles apart are not tagged by the code that wrote them.
+- Level 3's objects use other coordinates: no way and no places on its map.
+- Level 5's rooms (maps 10-12) are not on the page.
+- The kinds' names are read off the pictures; what the pickups give is not read.
