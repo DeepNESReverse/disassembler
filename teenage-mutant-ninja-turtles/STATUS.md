@@ -112,3 +112,73 @@ and `src/vram-origins.ts` / `src/who-reads.ts` on overhead frames.
   Technodrome, has no overhead map. Area 2's interior 1 is the dam (9 × 3 screens).
 
 `src/render.ts` draws them all to `out/levels/<id>.png` (`top-<area>`, `in-<area>-<n>`).
+
+## 5. The maps against the game (`src/check.ts`, `src/camera.ts`)
+
+`src/check.ts 2` (every second frame of the run, 2026-11-22): in play (`$34` = 6, the map's
+background CHR in `$28`), each field line (8-191) whose world row starts a tile is looked up in the
+nametable the PPU drew it from (machine.ts lineX/lineY), at two points near each tile's corners, and
+compared with the decoded map at the world place (camera.ts: `$4F/$50` x, `$51/$52` y, the line - 4,
+moved by however far the drawn scroll is from the camera — the NMI writes the scroll before the
+frame's work moves the camera). Result per map the run shows:
+
+```
+top-1    501 frames,   5 differ,  2 732 of   340 115 tiles   in-1-1  550 frames, 0 differ
+in-1-3   428 frames,   0 differ                              in-1-5 1110 frames, 0 differ
+top-2    305 frames,   0 differ                              in-2-0 1435 frames, 3 differ, 46 tiles
+in-2-1  3139 frames,  13 differ,  6 298 of 2 089 050 tiles   (the dam)
+top-3   2224 frames,   6 differ,     77 tiles                in-3-0  696 frames, 4 differ
+in-3-5  1012 frames,   0 differ                              in-3-6 1746 frames, 221 differ (row 60)
+top-4   1313 frames,   9 differ,     86 tiles                in-4-1 … in-4-16: 0 differ (8 maps)
+in-4-17 1337 frames, 879 differ (one 4 × 2-tile spot)        top-5   111 frames, 50 differ (one spot)
+in-5-2   432 frames,   0 differ                              in-6-0 1253 frames, 62 differ
+in-6-1   916 frames,   6 differ                              in-6-2, in-6-3: 0 differ
+```
+
+- The frames that differ whole are the ones where the screen is being built anew (the fill
+  routines `$C9E5`/`$C9C8` write those tiles: the area's first frames, a fade).
+- Row 60 of area 3's interior 6, a 4 × 2-tile spot of area 4's interior `$11` and of area 5's overhead
+  map, column 69 of area 6's interior 0: tiles the game rewrites as the run goes (`CA94`, the buffer's
+  writer, or `$C2F7`), all inside one spot each: things in the background that change (debt: which).
+- Area 4's interior 0 uses tile set 0 (the sewers' of area 1): `$D375` takes `$5D` itself when it is
+  0. With set 3 every frame differed; with set 0, as above.
+- Area 5's room 6 is the fight with the Technodrome: its background is drawn by code (`$C9E5` rows of
+  tiles), not from map data (its set, 12, is area 4's boss room's). The page shows a frame of the run
+  there (`src/code-drawn.ts`, frame 49 800, background only) and the check leaves it out.
+- The information screen and the scenes between (Shredder on the TV, April) come with `$34` still 6
+  and the map cells kept: their background CHR (`$28`) is another bank; the check leaves them out.
+
+## 6. The maps' page (`src/maps.ts`, `src/take-pack.ts`, `src/play/`)
+
+The page's levels (`src/maps.ts` → out/levels/maps.json), in the game's order: areas 1, 2, the dam,
+3, 4, 5 and 6. Each level is the area's overhead map at the top and its interiors under it on
+shelves (pieces of one picture), with the passages between them (§7) as a layer: a ring where the
+hero goes through, a line to the dot where he comes out. The dam (area 2's interior 1, 9 × 3 screens,
+the longest map of the game) is a level of its own; area 6 (the Technodrome) has only interiors.
+
+`src/take-pack.ts` packs the run for the page from this NES's replay: per frame the page level, the
+field's place on it (the map's piece + the world place of line 4), the PPU's state, the CHR banks by
+line, the sprite page, the palette, the nametables and the sound chip's writes; the turtle's path (the
+camera + x `$0480`, y `$0460` - 4). The field the page shows is lines 4-195 (256 × 192): above it four
+lines of attribute rows (the scroll's y is the camera's - 4), below it the status bar after sprite
+0's split on line 194. Local page: `node --experimental-strip-types src/play/server.ts` (port 4364,
+launch.json `maps-teenage-mutant-ninja-turtles`).
+
+## 7. The passages (`level.ts passages`, `src/experiments/passages.ts`, `passages-run.ts`)
+
+The handler at `$E68B` takes the current map's list — `$E838`: the table at `$E84F` (fixed bank),
+entry `$48` inside or entry 6 on the overhead map, then the word `$5D` — of 11-byte records, ended by
+`$FF`: the place (`$7F`, the map's grid cell; x, y in the cell, within `$20` of the hero, `$28` in
+area 6), then the new `$5C`, `$5D`, the hero's x and y on the screen (`$0480`, `$0460`: the sprite
+drawer `$C0C3` takes y from `$0460,X` and x from `$0480,X`) and the camera (`$50:$4F`, `$52:$51`).
+
+- 135 records over the 52 maps (`passages.ts`). Area 4's interior 16 has no `$FF`: its two records
+  run into area 5's table at `$EDCF` (the decoder stops at the next table). The dam's word points
+  outside the fixed bank: it has no passages (it is left by finishing it).
+- Against the run (`passages-run.ts`, the FCEUX capture): **34 of the 38 changes of map** are a record
+  of the map left, leading to the map entered, with the camera and the hero two frames on exactly as
+  the record has them. The other four: frames 148 and 151 (`$5C` flickers to 1 and back as the game
+  starts, no passage); frame 20 730 (area 3's interior 0 back to the overhead map: the record's camera,
+  the hero 8 px on, he walked on in the two frames); frame 48 728 (area 5's interior 2 to 6: the
+  record leads to 5, and `$E747` makes it 6 when `$5D` equals `$55` — the sewer that leads to the
+  Technodrome).

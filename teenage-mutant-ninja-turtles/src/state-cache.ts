@@ -2,7 +2,8 @@
  * The run at a frame from a state kept on disk (runs/states/<frame>.json.gz, gitignored), so that an
  * experiment late in the movie does not replay it from power-on: `await runAt(f)` is `new Run();
  * run.to(f)`, the first time saved. The state is every plain field of the machine, the NES, its CPU,
- * the MMC3, the PPU and FCEUX's DMC (machine.ts), typed arrays as base64.
+ * the MMC1, the PPU and FCEUX's DMC (machine.ts), typed arrays as base64.
+ *   node --experimental-strip-types --no-warnings src/state-cache.ts --all   — keep one every STEP frames
  *   node --experimental-strip-types --no-warnings src/state-cache.ts <frame>   — save it, then check:
  *   from the loaded state, 300 frames of RAM against the FCEUX capture (as sync.ts --at240 does not:
  *   at line 241, `$22` left out).
@@ -82,7 +83,32 @@ export function runAt(f: number): Run {
   return run;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+/** The run after movie frame f, from the nearest kept state before it (`STEP` apart, made by
+ *  `state-cache.ts --all`), else from power-on. */
+export const STEP = 2500;
+export function runNear(f: number): Run {
+  for (let k = Math.floor(f / STEP) * STEP; k > 0; k -= STEP) {
+    const path = new URL(`../runs/states/${k}.json.gz`, import.meta.url);
+    if (!existsSync(path)) continue;
+    const run = new Run();
+    loadRun(run, readFileSync(path));
+    run.to(f);
+    return run;
+  }
+  const run = new Run();
+  run.to(f);
+  return run;
+}
+
+if (import.meta.url === `file://${process.argv[1]}` && process.argv[2] === '--all') {
+  const run = new Run();
+  mkdirSync(new URL('../runs/states/', import.meta.url), { recursive: true });
+  for (let k = STEP; k < run.pads.length; k += STEP) {
+    run.to(k);
+    writeFileSync(new URL(`../runs/states/${k}.json.gz`, import.meta.url), saveRun(run));
+  }
+  console.log('states kept every', STEP);
+} else if (import.meta.url === `file://${process.argv[1]}`) {
   const f = Number(process.argv[2]);
   runAt(f);
   const run = runAt(f);

@@ -10,15 +10,16 @@
  * y - 4). A mismatch is tagged with the instruction that last wrote the nametable byte (the NMI's
  * buffer copy at `$C2D1` is traced back to the instruction that filled the buffer byte).
  */
-import { Run } from './run.ts';
-import { interior, overhead, tileAt, type MapDef } from './level.ts';
+import { runNear } from './state-cache.ts';
+import { worldOf as worldAt } from './camera.ts';
+import { CODE_DRAWN, interior, overhead, tileAt, type MapDef } from './level.ts';
 
 const step = Number(process.argv[2] || 1);
 const DY = Number(process.env.DY ?? 4);
 const TOP = Number(process.env.TOP ?? 8);
 const BOTTOM = Number(process.env.BOTTOM ?? 192);
 
-const run = new Run();
+const run = runNear(Math.max(1, Number(process.env.FROM ?? 100) - 1));
 const m = run.m;
 const ppu = m.ppu as unknown as { scanline(l: number): void; vram: Uint8Array; bank(n: number): number };
 const nt = new Uint8Array(0x1000);
@@ -86,18 +87,7 @@ export function mapOf(ram: Uint8Array): MapDef | null {
   return maps.get(key)!;
 }
 
-/**
- * The world place line `line`'s first pixel shows: the camera + the line - DY, moved by however far
- * the scroll the PPU drew with is from the camera (the NMI sets the scroll from the camera before
- * the frame's work moves it: a line's nametable x is the world's modulo 256, its y modulo 240).
- */
-export function worldOf(line: number, camX: number, camY: number) {
-  const near = (d: number, n: number) => ((((d % n) + n + n / 2) % n) - n / 2);
-  const x = camX + near(m.lineX[line] - camX, 256);
-  const y0 = camY + line - DY;
-  const y = y0 + near(m.lineY[line] - y0, 240);
-  return { x, y };
-}
+const worldOf = (line: number, _x: number, _y: number) => worldAt(m, line);
 
 const DUMP = !!process.env.DUMP;
 type Stat = { frames: number; skipped: number; tiles: number; bad: number; badFrames: number; kinds: Map<string, number>; spots: Map<string, number>; examples: string[] };
@@ -108,6 +98,11 @@ for (let f = Number(process.env.FROM ?? 100); f < Number(process.env.TO ?? run.p
   if (m.ram[0x34] !== 6) continue; // the game's mode: 6 in play (3-5 the area being built, faded in)
   const map = mapOf(m.ram);
   if (!map || (process.env.MAP && map.id !== process.env.MAP)) continue;
+  // The information screen and the scenes between (Shredder on the TV, April's "good job") come
+  // with `$34` still 6 and the map's cells kept: their background CHR (`$28`) is another bank.
+  if (m.ram[0x28] !== map.chrBg) continue;
+  // Area 5's room 6, the Technodrome's fight, is drawn by code (`$C9E5` rows), not from the map.
+  if (map.id === CODE_DRAWN) continue;
   let s = stats.get(map.id);
   if (!s) stats.set(map.id, (s = { frames: 0, skipped: 0, tiles: 0, bad: 0, badFrames: 0, kinds: new Map(), spots: new Map(), examples: [] }));
   if ((m.lineMask[100] & 0x08) === 0) {

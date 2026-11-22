@@ -93,7 +93,9 @@ export function interiorCount(a: number): number {
 
 /** Interior `i` of area `a` (0-5), as the loader at `$D367` sets it. */
 export function interior(a: number, i: number): MapDef {
-  const set = a === 4 ? 6 + i : a === 3 && i === 0x11 ? 0x0c : a;
+  // `$D367`: area 5 6 + i; area 4 set 0 for its interior 0 (the sewer's tiles: `LDA $5D; BEQ`),
+  // `$0C` for its interior `$11`, else the area.
+  const set = a === 4 ? 6 + i : a === 3 && i === 0 ? 0 : a === 3 && i === 0x11 ? 0x0c : a;
   const g = word(FIXED, word(FIXED, 0xf49e + 2 * a) + 2 * i);
   const chr = word(FIXED, 0xd5ce + 2 * a) + 2 * i;
   const s = cpu(FIXED, chr + 1);
@@ -148,8 +150,8 @@ export function tileAt(m: MapDef, tx: number, ty: number): { tile: number; group
  * end, a map's edge) and where it leads. The handler at `$E68B` takes the current map's list
  * (`$E838`: the table at `$E84F`, by the area inside or entry 6 on the overhead map, then by `$5D`)
  * of 11-byte records, ended by `$FF`: the place (`$7F`, x, y in that cell, near the hero's `$AC/$AD`
- * by less than `$20`, `$28` in area 6), then the new `$5C`, `$5D`, the hero's y and x (`$0480`,
- * `$0460`) and the camera (`$50:$4F`, `$52:$51`).
+ * by less than `$20`, `$28` in area 6), then the new `$5C`, `$5D`, the hero's x and y on the screen
+ * (`$0480`, `$0460`: the sprite drawer `$C0C3` takes y from `$0460,X` and x from `$0480,X`) and the camera (`$50:$4F`, `$52:$51`).
  */
 export interface Passage {
   from: string;
@@ -203,8 +205,8 @@ export function passages(m: MapDef): Passage[] {
       to: inside ? `in-${m.area + 1}-${index}` : `top-${index + 1}`,
       inside,
       index,
-      heroY: b(5),
-      heroX: b(6),
+      heroX: b(5),
+      heroY: b(6),
       camX: (b(7) << 8) | b(8),
       camY: (b(9) << 8) | b(10),
       at: off(FIXED, p),
@@ -212,3 +214,10 @@ export function passages(m: MapDef): Passage[] {
   }
   return out;
 }
+
+/**
+ * Area 5's interior 6 is the fight with the Technodrome (`$E747`: the sewer whose number is `$55`
+ * leads to it): its background is drawn by code (`$C9E5`/`$C9C8` rows), its map data are another
+ * set's (STATUS §5). The page shows a frame of the run there instead (maps.ts).
+ */
+export const CODE_DRAWN = 'in-5-6';
