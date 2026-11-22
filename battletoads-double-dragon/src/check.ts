@@ -40,7 +40,10 @@ export function camera(run: Run) {
   const r = run.m.ram;
   let y = (r[0x90] << 8) | r[0x8f];
   if (y >= 0x8000) y -= 0x10000;
-  return { x: (r[0x8e] << 8) | r[0x8d], y, area: r[0x15], map: r[0x10] };
+  let x = (r[0x8e] << 8) | r[0x8d];
+  // Signed too: level 4 starts at x −64, level 2 at −1.
+  if (x >= 0xf000) x -= 0x10000;
+  return { x, y, area: r[0x15], map: r[0x10] };
 }
 
 interface Sample {
@@ -124,7 +127,13 @@ export function levelOf(map: number): Level | undefined {
 export function mapNow(run: Run): MapData {
   const r = run.m.ram;
   const map = r[0xea] >= 1 && r[0xea] < 0x80 ? r[0xea] + 9 : r[0x10];
-  return mapData(map, r[0xbe], map === 2 ? 232 : undefined);
+  const d = mapData(map, r[0xbe], map === 2 ? 232 : undefined);
+  // Map 4 (the space flight) is the game's own, in RAM from `$0600`: the blocks as they are now.
+  if (d.mapAt < 0x8000) {
+    d.rows = Math.floor(0x80 / d.width);
+    d.blocks = r.slice(d.mapAt, d.mapAt + d.rows * d.width);
+  }
+  return d;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -162,7 +171,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const run = runAt(f);
       const cam = camera(run);
       const lv = levelOf(cam.map)!;
-      const d = mapData(lv.map, area(lv.areas[0]).width);
+      const d = mapNow(run);
       const { ss, other } = samples(run, TOP[lv.level]);
       const [ox, oy] = ORIGIN[lv.level] ?? [0, 0];
       const best = register(d, d.blocks, cam, ss, ox, oy, Number(process.env.R ?? 32));
