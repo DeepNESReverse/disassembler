@@ -10,6 +10,6 @@ export const NT = 384;
  *  nametable x (u16, 0-511) and y at line 0 (u16, 0-479). */
 export const SCROLL = 4480;
 export const RUNS = 6;
-/** The field: lines 0-185, above the status bar (its split, STATUS §4). */
+/** The field: lines 0-192, above the status bar (its split, STATUS §4). */
 export const FIELD_TOP = 0;
-export const FIELD = 186;
+export const FIELD = 193;

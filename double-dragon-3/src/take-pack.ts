@@ -14,15 +14,14 @@
  * and the frame's sound-chip writes (owner 0: music and effects are not told apart yet, STATUS debt).
  *
  * The place: the camera (camera.ts) on the area's piece of the mission's map (maps.ts). Shown: the
- * status bar's split is there (the field ends between lines 150 and 190), rendering is on, and more
- * than half of the field's tiles are the map's there (seen.ts' `matching`) — or the area has an event
- * page on (area 1's chopper, area 5's tank).
+ * status bar's split is there (the field ends between lines 150 and 200), rendering is on, and more
+ * than half of the field's tiles are the map's there (seen.ts' `matching`).
  *
  * Out: out/levels/take.bin.gz — "T2TK", u32 frames, u16 state size, then per frame: u16 count,
  * count × (u16 index, u8 value) changed since the frame before; u16 writes, writes × (u8 register
- * − $4000 | owner, u8 value). And out/levels/tas.json, Billy's path per page level: segments of
- * [x, y, frame] — x `$77:$80`, the feet's y on the map = the map's height + 1 − (depth `$92` + height
- * `$AD:$B6`) (STATUS §4) — cut where it jumps.
+ * − $4000 | owner, u8 value). And out/levels/tas.json, the player's path per page level: segments of
+ * [x, y, frame] — x `$B7:$C1`, the feet's y on the map = the map's height + FEET − (depth `$CB:$D5` +
+ * height `$DF:$E9`) (STATUS §6) — cut where it jumps.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
@@ -93,6 +92,8 @@ function bands() {
 }
 
 const areas = new Map<number, AreaMap>();
+/** The feet's map y = the map's height + FEET − (depth + height): STATUS §6 (`src/experiments/feet-fit.ts`). */
+const FEET = Number(process.env.FEET ?? 1);
 const total = run.pads.length;
 const chunks: Buffer[] = [];
 let chunk = Buffer.alloc(1 << 20);
@@ -121,10 +122,11 @@ for (let f = 0; f <= total; f++) {
   writes.length = 0;
   if (f > 0) run.to(f);
   const r = m.ram;
-  const area = r[0x422];
-  if (!areas.has(area)) areas.set(area, areaMap(area));
-  const a = areas.get(area)!;
-  const n = f >= 309 ? missionOf(area).n : 0;
+  const area = r[0xf3];
+  const key = area * 256 + (r[0x35] & 8);
+  if (!areas.has(key)) areas.set(key, areaMap(area, r[0x35]));
+  const a = areas.get(key)!;
+  const n = f >= 1060 ? missionOf(area).n : 0;
   state[0] = n;
   state[12] = runs;
   const planeX = m.lineX[140];
@@ -138,10 +140,9 @@ for (let f = 0; f <= total; f++) {
   let piece: Piece | undefined;
   if (n && state[7] & 0x08) {
     const c = cameraOf(m);
-    const event = (area === 1 || area === 5) && (r[0x644] | (r[0x645] << 8)) >= 0x400;
-    if (c.bottom >= 150 && c.bottom <= 190 && (event || matching(m, a, c) > 0.5)) {
+    if (c.bottom >= 150 && c.bottom <= 200 && matching(m, a, c) > 0.5) {
       piece = maps[n - 1].pieces.find((p) => p.area === mapArea(area))!;
-      // The frame's line 0 on the mission's picture (area 13 on area 14's map: the same rows).
+      // The frame's line 0 on the mission's picture.
       at = { x: piece.x + c.x - piece.sx, y: piece.y + mapY(c, a.rows, 0) - piece.sy };
       shown = 1;
     }
@@ -160,9 +161,9 @@ for (let f = 0; f <= total; f++) {
   } else {
     shownFrames++;
     shownCount.set(n, (shownCount.get(n) ?? 0) + 1);
-    const wx = r[0x77] | (r[0x80] << 8);
-    const up = r[0x92] + (r[0xad] | (r[0xb6] << 8));
-    const pt: [number, number, number] = [piece.x + wx - piece.sx, piece.y + a.rows * 240 + 1 - up - piece.sy, f];
+    const wx = r[0xb7] | (r[0xc1] << 8);
+    const up = (r[0xcb] | (r[0xd5] << 8)) + (r[0xdf] | (r[0xe9] << 8));
+    const pt: [number, number, number] = [piece.x + wx - piece.sx, piece.y + a.rows * 240 + FEET - up - piece.sy, f];
     if (!trails.has(n)) trails.set(n, []);
     const segs = trails.get(n)!;
     if (!lastPt || n !== lastN || f - lastPt[2] > 2 || Math.abs(pt[0] - lastPt[0]) > 24 || Math.abs(pt[1] - lastPt[1]) > 24) segs.push([]);
@@ -181,7 +182,7 @@ const paths: Record<number, { segments: [number, number, number][][]; frames: nu
 for (const [n, segs] of trails) paths[n] = { segments: segs.filter((g) => g.length > 1), frames: shownCount.get(n) ?? 0 };
 writeFileSync(
   'out/levels/tas.json',
-  JSON.stringify({ source: "Xipo's TAS (TASVideos 2481M, fceux/xipo-double-dragon-2.fm2), replayed on the headless NES in step with FCEUX", levels: paths }) + '\n',
+  JSON.stringify({ source: "Xipo's TAS (TASVideos 3409M, fceux/xipo-double-dragon-3.fm2), replayed on the headless NES in step with FCEUX", levels: paths }) + '\n',
 );
 console.log(`${total} frames, ${shownFrames} shown on the maps; ${(raw.length / 1e6).toFixed(1)} MB raw → out/levels/take.bin.gz`);
 for (const [n, k] of [...shownCount].sort((p, q) => p[0] - q[0])) console.log(`   page level ${n} (${MISSIONS[n - 1].label}): ${k} frames shown`);

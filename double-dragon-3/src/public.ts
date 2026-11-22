@@ -109,7 +109,7 @@ await esbuild.build({
 });
 writeFileSync(
   resolve(out, 'index.html'),
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Double Dragon II: The Revenge — maps</title></head>
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Double Dragon III: The Sacred Stones — maps</title></head>
 <body><script>window.CART_PACK='cart.bin.gz'</script><script type="module" src="player.js"></script></body></html>
 `,
 );

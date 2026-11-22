@@ -1,7 +1,7 @@
 /**
- * The hacks as Game Genie codes (STATUS §8): first the known ones (fceux/KNOWN-CODES.md, from
- * GameHacking.org), each decoded here and its compare byte checked against Rev 1 (src/known-codes.ts:
- * every one below is that bank's byte on our cartridge), then our own. Every set is measured by
+ * The hacks as Game Genie codes and held RAM cells (STATUS §8): first the known ones
+ * (fceux/KNOWN-CODES.md, from GameHacking.org), each decoded here and its compare byte checked against
+ * the cartridge (src/known-codes.ts: every one is in its bank), then our own. Every set is measured by
  * src/experiments/hack-try.ts on the run. `$C000-$FFFF` is the fixed banks 14-15, so a code there takes
  * only where it is meant; a code at `$8000-$BFFF` has its compare checked over the whole run by
  * hack-try.ts (`reads`: every read of the address over the run, which banks, which values).
@@ -20,38 +20,38 @@ export interface Set {
 
 export const SETS: Record<string, Set> = {
   // --- The known codes (GameHacking.org, fceux/KNOWN-CODES.md), as they are. ---
-  /**
-   * Infinite lives: a life is taken (`DEC $0432,X`, `$DE`) at three places — energy gone at `$8A97`
-   * (bank 4; Mezmorize's code on the Rev 1 page, `$DE` → `$BD` LDA), a fall at `$8427` (bank 12; the run's
-   * two deaths, frames 5 387 and 20 575, `who-writes.ts 5380 5390 432`) and water at `$8B6D` (bank 4):
-   * Galoob's "never lose lives from falling / water" (`$DE` → `$AD`).
-   */
-  lives: { codes: G('SUOANXVS', 'SZXAYKVS', 'SZVESUVS'), by: 'Mezmorize, Galoob' },
-  /** Invulnerability (Mezmorize, the Rev 1 page): `$ADA9`. */
-  invulnerable: { codes: G('AEXXOITA'), by: 'Mezmorize' },
-  /** Infinite health (Ramdemann): `$AED3-$AED4`. */
-  health: { codes: G('NNSZKTGE', 'NNSZUVTO'), by: 'Ramdemann' },
-  /** One hit kills (nolberto82): four codes. */
-  oneHit: { codes: G('OXUPGLOU', 'PEUPIULZ', 'PAVXAILP', 'PAOEOVYY'), by: 'nolberto82' },
-  /** Jump much further (BigBossman): `$9E37`. */
-  farJump: { codes: G('NYUPNTAT'), by: 'BigBossman' },
-  /** Slow down gameplay (Galoob) and speed up game (brunsr): `$ED89`. */
-  slow: { codes: G('NNEVOIAE'), by: 'Galoob' },
-  fast: { codes: G('EEEVOIAA'), by: 'brunsr' },
-  /** Player 1 starts with 8 lives (Galoob): `$EE58`. */
-  lives8: { codes: G('AASVETGE'), by: 'Galoob' },
+  /** Invincibility (MasterGrand): `$8028` (bank 4) `$FF` → `$01`. */
+  invincible: { codes: G('PAXEAENY'), by: 'MasterGrand' },
+  /** Billy and Jimmy start with 255 energy (drgonzo7): the start table's `$54` at `$9C82` (bank 12). */
+  health255: { codes: G('NNEPXGGS'), by: 'drgonzo7' },
+  /** Billy, Jimmy and Chin start with 99 weapon uses (gedowski): `$9C94` (bank 12) 5 → 99. */
+  weapons99: { codes: G('LVOPKGIA'), by: 'gedowski' },
+  /** Infinite special weapons for all (Galoob): `$B405` (bank 4) and `$B329` (bank 5). */
+  specials: { codes: G('AAELIGPA', 'GZXUPUVS'), by: 'Galoob' },
+  /** Enemies die by themselves (nolberto82): three codes in bank 9. */
+  enemiesDie: { codes: G('OXKZVIEU', 'SXNLOPSP', 'VXKZNIGA'), by: 'nolberto82' },
+  /** Every character to pick from the start (Retrocheats): seven codes, bank 13 and `$F1C9`. */
+  allCharacters: { codes: G('OXULXGES', 'SNULUKYE', 'SEULKKSX', 'OXULNKPE', 'EEUUEKAZ', 'SSUUXGXI', 'AEKNPPIA'), by: 'Retrocheats' },
+  /** The developers' debug keys (nolberto82): `$F6E8 BPL` taken past both checks (`$F6E9` `$64` → `$07`). */
+  debug: { codes: G('YEVNPTGT'), by: 'nolberto82' },
+  /** Start on China, Japan, Italy, Egypt (hybrid): the mission at `$F690`, the first area at `$E328`. */
+  china: { codes: G('PEOYATAA', 'LAXVALAA'), by: 'hybrid' },
+  japan: { codes: G('ZEOYATAA', 'IAXVALAA'), by: 'hybrid' },
+  italy: { codes: G('LEOYATAA', 'AAXVALAE'), by: 'hybrid' },
+  egypt: { codes: G('GEOYATAA', 'ZAXVALAE'), by: 'hybrid' },
 };
-
-// --- The missions: the game's start puts the first area in `$0422` with `$EE31 LDA #$00` (STATUS §8).
-// The known codes give some (drgonzo7: 2, 3, 8, the final boss; Galoob: 4-7, its "mission 7" being the
-// cogs room, area 9); the missions' first areas (STATUS §2) are 0, 1, 2, 3, 5, 6, 7, 12, 13. ---
-const FIRST_AREA = [0, 1, 2, 3, 5, 6, 7, 12, 13];
-const MISSION_BY: Record<number, string> = { 2: 'drgonzo7', 3: 'drgonzo7', 4: 'Galoob', 5: 'Galoob', 6: 'Galoob', 7: 'ours', 8: 'drgonzo7', 9: 'ours' };
-for (let n = 2; n <= 9; n++) SETS[`mission${n}`] = { codes: [P(0xee32, FIRST_AREA[n - 1], 0x00)], by: MISSION_BY[n] };
 
 // --- Our own. ---
 /**
- * Supreme Master without the menu's Select: the power-on puts Warrior (1) in the difficulty `$0435`
- * with `$ED66 LDA #$01` (who-writes.ts 0 300 435: `$ED68`, the value from `$ED67`); 1 → 2.
+ * Start in any area (STATUS §8): hybrid's codes put the mission in `$F690` and the area in `$E328`
+ * (`$E327 LDA #$00 / STA $F3`); the same two codes with any area of §2 and its mission start there —
+ * the bosses' rooms among them (Chin's, area 4; Ranzou's, 7; the throne room, 14).
  */
-SETS.supreme = { codes: [P(0xed67, 0x02, 0x01)], by: 'ours' };
+export const MISSION_OF = [0, 0, 0, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4];
+for (let area = 1; area < 15; area++) SETS[`area${area}`] = { codes: [P(0xf690, MISSION_OF[area], 0x00), P(0xe328, area, 0x00)], by: [3, 5, 8, 10].includes(area) ? 'hybrid' : 'ours' };
+/**
+ * Chin's iron claw never runs out: the weapon counts are `$06DF + character` (0 Billy, 1 Jimmy, 2 Ranzou,
+ * 3 Chin: the run's Chin spends `$06E2`, STATUS §7); GameHacking.org's "Infinite Iron Claws For Chen"
+ * holds `$06E3`, one past it.
+ */
+SETS.clawForever = { ram: [[0x06e2, 0x05]], by: 'ours' };

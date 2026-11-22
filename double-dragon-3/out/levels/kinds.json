@@ -1,0 +1,410 @@
+{
+ "words": {
+  "intro": "Everything the run meets, kind by kind, read from the cartridge and drawn as the game draws it. Each area runs a script (PRG bank 13, a list of steps per area): a wave step sends enemies into the two enemy slots with the kind its record names, and a weapon for them to carry into the next slot; the bosses come by the same steps. The id is the kind byte the slot holds; the player’s own slot holds the character.",
+  "place": "sent in the run",
+  "where": "mission",
+  "groups": {
+   "hero": "The players: Billy, and the two who join him.",
+   "boss": "The missions’ bosses.",
+   "enemy": "The enemies.",
+   "gear": "What the enemies carry and throw.",
+   "hazard": "Traps and things in the way.",
+   "other": "The rest."
+  }
+ },
+ "objects": [
+  {
+   "kind": 4,
+   "id": "$04",
+   "name": "Hiruko, the fortune teller",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 7,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "enemy slots 2-3; first on frame 6716, drawn from frame 6720",
+   "img": "kinds/e04.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 5,
+   "id": "$05",
+   "name": "thug in a red shirt and grey trousers",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 46,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "enemy slots 2-3; first on frame 1257, drawn from frame 20796",
+   "img": "kinds/e05.png",
+   "w": 35,
+   "h": 48
+  },
+  {
+   "kind": 6,
+   "id": "$06",
+   "name": "thug with a mohawk",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 16,
+   "sections": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "note": "enemy slots 2-3; first on frame 2161, drawn from frame 3270",
+   "img": "kinds/e06.png",
+   "w": 39,
+   "h": 48
+  },
+  {
+   "kind": 7,
+   "id": "$07",
+   "name": "bearded giant in a vest (America’s boss)",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "enemy slots 2-3; first on frame 6148, drawn from frame 6150",
+   "img": "kinds/e07.png",
+   "w": 33,
+   "h": 48
+  },
+  {
+   "kind": 8,
+   "id": "$08",
+   "name": "Yagyu Ranzou (Japan’s boss)",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "enemy slots 2-3; first on frame 18015, drawn from frame 18017",
+   "img": "kinds/e08.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 9,
+   "id": "$09",
+   "name": "Chin Seimei (China’s boss)",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "enemy slots 2-3; first on frame 11248, drawn from frame 11250",
+   "img": "kinds/e09.png",
+   "w": 28,
+   "h": 40
+  },
+  {
+   "kind": 10,
+   "id": "$0A",
+   "name": "ninja in brown",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 14,
+   "sections": [
+    3,
+    5
+   ],
+   "note": "enemy slots 2-3; first on frame 14048, drawn from frame 14148",
+   "img": "kinds/e0a.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 11,
+   "id": "$0B",
+   "name": "thug in purple trousers",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    1,
+    2
+   ],
+   "note": "enemy slots 2-3; first on frame 2996, drawn from frame 3030",
+   "img": "kinds/e0b.png",
+   "w": 27,
+   "h": 40
+  },
+  {
+   "kind": 12,
+   "id": "$0C",
+   "name": "thug in green trousers with a knife",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 11,
+   "sections": [
+    2
+   ],
+   "note": "enemy slots 2-3; first on frame 7830, drawn from frame 9062",
+   "img": "kinds/e0c.png",
+   "w": 41,
+   "h": 48
+  },
+  {
+   "kind": 13,
+   "id": "$0D",
+   "name": "ninja in purple",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 20,
+   "sections": [
+    3,
+    5
+   ],
+   "note": "enemy slots 2-3; first on frame 14052, drawn from frame 14214",
+   "img": "kinds/e0d.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 14,
+   "id": "$0E",
+   "name": "bare-chested fighter (Italy’s boss)",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "enemy slots 2-3; first on frame 23662, drawn from frame 23678",
+   "img": "kinds/e0e.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 15,
+   "id": "$0F",
+   "name": "boxer in red trousers",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 26,
+   "sections": [
+    4,
+    5
+   ],
+   "note": "enemy slots 2-3; first on frame 20320, drawn from frame 26595",
+   "img": "kinds/e0f.png",
+   "w": 36,
+   "h": 40
+  },
+  {
+   "kind": 21,
+   "id": "$15",
+   "name": "Brett, on the dojo’s floor",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "enemy slots 2-3; first on frame 1257, drawn from frame 1533",
+   "img": "kinds/e15-a0.png",
+   "w": 25,
+   "h": 24
+  },
+  {
+   "kind": 21,
+   "id": "$15",
+   "name": "enemy $15",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "enemy slots 2-3; first on frame 27237, drawn from frame 27239",
+   "img": "kinds/e15-a11.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 21,
+   "id": "$15",
+   "name": "spikes out of the floor",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    3
+   ],
+   "note": "enemy slots 2-3; first on frame 15484, drawn from frame 15490",
+   "img": "kinds/e15-a6.png",
+   "w": 8,
+   "h": 40
+  },
+  {
+   "kind": 25,
+   "id": "$19",
+   "name": "the woman on the throne (the last boss)",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 0,
+   "sections": [
+    5
+   ],
+   "note": "enemy slots 2-3; first on frame 35342, drawn from frame 35546",
+   "img": "kinds/e19.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 26,
+   "id": "$1A",
+   "name": "mummy",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    5
+   ],
+   "note": "enemy slots 2-3; first on frame 33534, drawn from frame 33692",
+   "img": "kinds/e1a.png",
+   "w": 29,
+   "h": 48
+  },
+  {
+   "kind": 0,
+   "id": "$00",
+   "name": "Billy Lee",
+   "group": "hero",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    1,
+    2,
+    3
+   ],
+   "note": "the player’s slot; first on frame 1067, drawn from frame 9306",
+   "img": "kinds/h00.png",
+   "w": 37,
+   "h": 44
+  },
+  {
+   "kind": 2,
+   "id": "$02",
+   "name": "Yagyu Ranzou (once he has joined)",
+   "group": "hero",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    5
+   ],
+   "note": "the player’s slot; first on frame 24322, drawn from frame 26819",
+   "img": "kinds/h02.png",
+   "w": 40,
+   "h": 40
+  },
+  {
+   "kind": 3,
+   "id": "$03",
+   "name": "Chin Seimei (once he has joined)",
+   "group": "hero",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    3,
+    4,
+    5
+   ],
+   "note": "the player’s slot; first on frame 14103, drawn from frame 14152",
+   "img": "kinds/h03.png",
+   "w": 37,
+   "h": 40
+  },
+  {
+   "kind": 18,
+   "id": "$12",
+   "name": "knife",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 15,
+   "sections": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "note": "slots 4-7, 9; first on frame 3526, drawn from frame 3728",
+   "img": "kinds/t12.png",
+   "w": 16,
+   "h": 11
+  },
+  {
+   "kind": 19,
+   "id": "$13",
+   "name": "bottle",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "note": "slots 4-7, 9; first on frame 3226, drawn from frame 3418",
+   "img": "kinds/t13.png",
+   "w": 16,
+   "h": 11
+  },
+  {
+   "kind": 24,
+   "id": "$18",
+   "name": "sai",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    2
+   ],
+   "note": "slots 4-7, 9; first on frame 9016, drawn from frame 9132",
+   "img": "kinds/t18.png",
+   "w": 16,
+   "h": 8
+  }
+ ]
+}

@@ -1,14 +1,13 @@
 /**
  * The maps the page shows (its levels): one a mission, in the game's order (STATUS §2), its areas laid
- * left to right, each drawn whole from the cartridge (render.ts) and cut to the box the run shows of it
- * (seen.ts → out/levels/seen.json):
+ * left to right, each drawn whole from the cartridge (render.ts):
  *   node --experimental-strip-types --no-warnings src/maps.ts   → out/levels/<n>.png, maps.json
  *
- * Two event pages are drawn as the player sees them (level.ts EVENT_PAGE): area 5's tank in place of
- * the last page of its upper row (the camera stops there and the fight is fought on it), and area 1's
- * chopper over the sky above the roof where it hovers (its tiles that are not blank).
- * Area 13 is the first page of area 14's list (both start at `$C994`): mission 9 is one map.
- * A tile the run never shows is left clear: the lists hold filler pages the camera never reaches.
+ * What is drawn of an area (STATUS §6): every page of its screen list the run shows at least one tile
+ * of, whole — the lists' filler pages (screen 0 where the camera never goes) are left out — cut at the
+ * bottom where the run's field ends (the rows under the status bar are never shown). A tile of a drawn
+ * page the run never shows is drawn dimmed (seen.ts → out/levels/seen.json): the cartridge has it, the
+ * run does not go there.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
@@ -18,20 +17,15 @@ import { LOOK, drawArea } from './render.ts';
 import type { Seen } from './seen.ts';
 
 export const MISSIONS: { n: number; label: string; areas: number[] }[] = [
-  { n: 1, label: 'Mission 1 — the city', areas: [0] },
-  { n: 2, label: 'Mission 2 — at the heliport', areas: [1] },
-  { n: 3, label: 'Mission 3 — battle in the chopper', areas: [2] },
-  { n: 4, label: 'Mission 4 — undersea base', areas: [3, 4] },
-  { n: 5, label: 'Mission 5 — forest of death', areas: [5] },
-  { n: 6, label: 'Mission 6 — mansion of terror', areas: [6] },
-  { n: 7, label: 'Mission 7 — trap room', areas: [7, 8, 9, 10, 11] },
-  { n: 8, label: 'Mission 8 — the double illusion', areas: [12] },
-  { n: 9, label: 'Mission 9 — final confrontation', areas: [14] },
+  { n: 1, label: 'Mission 1 — America', areas: [0, 1, 2] },
+  { n: 2, label: 'Mission 2 — China', areas: [3, 4] },
+  { n: 3, label: 'Mission 3 — Japan', areas: [5, 6, 7] },
+  { n: 4, label: 'Mission 4 — Italy', areas: [8, 9] },
+  { n: 5, label: 'Mission 5 — Egypt', areas: [10, 11, 12, 13, 14] },
 ];
 
-/** The map an area's frames are laid on (13 → 14's). */
-export const mapArea = (area: number) => (area === 13 ? 14 : area);
-export const missionOf = (area: number) => MISSIONS.find((m) => m.areas.includes(mapArea(area)))!;
+export const mapArea = (area: number) => area;
+export const missionOf = (area: number) => MISSIONS.find((m) => m.areas.includes(mapArea(area))) ?? MISSIONS[0];
 
 export interface Piece {
   area: number;
@@ -47,7 +41,29 @@ export interface Piece {
 
 const GAP = 16;
 
-/** The pieces of each mission (from seen.json), laid left to right, tops aligned. */
+/** The pages (list index) of an area the run shows at least one tile of. */
+export function shownPages(s: Seen, a: AreaMap): Set<number> {
+  const out = new Set<number>();
+  for (let ty = 0; ty < s.rows; ty++)
+    for (let tx = 0; tx < s.cols; tx++)
+      if (s.mask[ty][tx] === '1') out.add((a.rows - 1 - Math.floor(ty / 30)) * 4 + (tx >> 5));
+  return out;
+}
+
+/** The box of an area drawn (tiles): the shown pages, cut at the bottom where the seen field ends. */
+export function drawnBox(s: Seen, a: AreaMap): [number, number, number, number] {
+  let x0 = Infinity, y0 = Infinity, x1 = 0, y1 = 0;
+  for (const p of shownPages(s, a)) {
+    const px = (p % 4) * 32;
+    const py = (a.rows - 1 - Math.floor(p / 4)) * 30;
+    x0 = Math.min(x0, px); y0 = Math.min(y0, py); x1 = Math.max(x1, px + 32); y1 = Math.max(y1, py + 30);
+  }
+  // The field is 193 lines (24 tile rows and one line): the bottom page row's rows 24-29 lie under the
+  // status bar.
+  return [x0, y0, x1, Math.min(y1, s.box[3], a.rows * 30 - 6)];
+}
+
+/** The pieces of each mission (from seen.json), laid left to right, bottoms aligned. */
 export function pieces(): Map<number, Piece[]> {
   const seen: Seen[] = JSON.parse(readFileSync('out/levels/seen.json', 'utf8'));
   const out = new Map<number, Piece[]>();
@@ -56,22 +72,20 @@ export function pieces(): Map<number, Piece[]> {
     const list: Piece[] = [];
     for (const area of ms.areas) {
       const s = seen.find((v) => v.area === area)!;
-      const own = seen.find((v) => v.area === 13);
-      let [x0, y0, x1, y1] = s.box;
-      if (area === 14 && own) x0 = Math.min(x0, own.box[0]);
+      const [x0, y0, x1, y1] = drawnBox(s, areaMap(area));
       list.push({ area, x, y: 0, sx: x0 * 8, sy: y0 * 8, w: (x1 - x0) * 8, h: (y1 - y0) * 8 });
       x += (x1 - x0) * 8 + GAP;
     }
+    const h = Math.max(...list.map((p) => p.h));
+    for (const p of list) p.y = h - p.h;
     out.set(ms.n, list);
   }
   return out;
 }
 
-/** The area's map as the player sees it (the event pages put in, see above). */
+/** The area's map as the player sees it. */
 export function playerMap(area: number): AreaMap {
-  const m = areaMap(area);
-  if (area === 5) m.pages[4 + 3] = 0x1e;
-  return m;
+  return areaMap(area);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -82,21 +96,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const drawn = new Map<number, ReturnType<typeof drawArea>>();
   for (let area = 0; area < LOOK.length; area++) {
     run.to(LOOK[area]);
-    const m = playerMap(area);
-    const pic = drawArea(m, run.m.ppu.palette.slice());
-    if (area === 1) {
-      // The chopper (event page $0A) over the sky of the roof's page: its tiles that are not blank,
-      // at the columns the ring shows them (page column 1 of the upper row).
-      const ev = areaMap(1);
-      ev.pages[4 + 1] = 0x0a;
-      const chopper = drawArea({ ...ev, pages: ev.pages.map((p, i) => (i === 5 ? p : -1)) }, run.m.ppu.palette.slice());
-      for (let i = 0; i < pic.pixels.length; i++) {
-        const y = Math.floor(i / pic.width);
-        const x = i % pic.width;
-        if (x >= 256 && x < 512 && y < 240 && chopper.pixels[i] !== chopper.pixels[0]) pic.pixels[i] = chopper.pixels[i];
-      }
-    }
-    drawn.set(area, pic);
+    drawn.set(area, drawArea(playerMap(area), run.m.ppu.palette.slice()));
   }
   for (const ms of MISSIONS) {
     const list = all.get(ms.n)!;
@@ -105,13 +105,17 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const pixels = new Uint32Array(w * h).fill(0x1000000);
     for (const p of list) {
       const pic = drawn.get(p.area)!;
-      // A tile the run never shows stays clear (the lists' filler pages, seen.ts); area 14's first page
-      // is area 13's.
-      const masks = [p.area, ...(p.area === 14 ? [13] : [])].map((a) => seen.find((v) => v.area === a)!.mask);
-      const shown = (tx: number, ty: number) => masks.some((mk) => mk[ty]?.[tx] === '1');
+      const mask = seen.find((v) => v.area === p.area)!.mask;
       for (let y = 0; y < p.h; y++)
-        for (let x = 0; x < p.w; x++)
-          if (shown((p.sx + x) >> 3, (p.sy + y) >> 3)) pixels[(p.y + y) * w + p.x + x] = pic.pixels[(p.sy + y) * pic.width + p.sx + x];
+        for (let x = 0; x < p.w; x++) {
+          let c = pic.pixels[(p.sy + y) * pic.width + p.sx + x];
+          if (c <= 0xffffff && mask[(p.sy + y) >> 3]?.[(p.sx + x) >> 3] !== '1') {
+            // Never shown in the run: dimmed to a third (pixels are 0xRRGGBB, above that clear).
+            const r = ((c >> 16) & 0xff) / 3, g = ((c >> 8) & 0xff) / 3, b = (c & 0xff) / 3;
+            c = (r << 16) | (g << 8) | b;
+          }
+          pixels[(p.y + y) * w + p.x + x] = c;
+        }
     }
     writeFileSync(`out/levels/${ms.n}.png`, encodePng(pixels, w, h, 1));
     levels.push({ n: ms.n, label: ms.label, src: `${ms.n}.png`, w, h, pieces: list });
