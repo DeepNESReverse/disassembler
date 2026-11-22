@@ -221,7 +221,7 @@ the effects', 2 977 other (the reset's).
   jumps, `$FE` is a pause: the spawner stops there until the game steps the pointer past it (after a
   fight).
 - **Checked over the run** (`objects.ts`: every entry the spawner takes, at `$D178`, set beside the
-  decoded list): **540 of 540** as decoded, 66 kinds; the lists hold 792 entries in all.
+  decoded list): **540 of 540** as decoded, 61 kinds; the lists hold 792 entries in all.
 
 ## 9. The objects table (`src/objects-table.ts`, `src/kinds.ts` → `out/levels/kinds.json`, `kinds/`)
 
