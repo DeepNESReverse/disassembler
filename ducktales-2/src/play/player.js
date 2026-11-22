@@ -1,0 +1,230 @@
+// DuckTales' run for the shared maps page (src/maps-run → libs/maps-run): Aglar and MESHUGGAH's TAS
+// over the maps. The run is packed by src/take-pack.ts from this NES's replay of the movie (in step
+// with FCEUX, STATUS §3): per frame the page level, the field's place on the map (the camera,
+// src/camera.ts), the PPU's control and mask, the field's first line, its scroll by lines, the sprite
+// memory, the palette, the two nametables (side by side), the CHR-RAM, and the sound chip's writes.
+// The field — from the line after the status bar to line 239 — is drawn as the PPU draws it and laid
+// on the map.
+import { NES_RGB } from '/libs/nes/src/palette.ts';
+import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
+import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
+import { unpackTake } from '/src/maps-run/take-codec.js';
+
+const W = 256, LAST = 239;
+const MAP = 2, SCROLL = 16, OAM = 48, PAL = 304, NT = 336, CHR = 2384;
+const PUBLIC = !!window.TAKE_PACK;
+const LEVELS = PUBLIC ? '' : '/levels/';
+/** The page's levels (src/maps.ts → maps.json). */
+const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
+/** The tallest field (it starts at line 46 or 47, under the status bar): the window's height. */
+const TOP = 46, H = LAST + 1 - TOP;
+
+let image, px;
+const bgOpaque = new Uint8Array(W * H);
+let data, frames, size, offsets, keys, state;
+
+async function gunzip(url) {
+  const res = await fetch(url);
+  return new Uint8Array(await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+}
+
+const rgb = (i) => { const c = NES_RGB[i & 0x3f]; return 0xff000000 | ((c & 0xff) << 16) | (c & 0xff00) | ((c >> 16) & 0xff); };
+const pal = (i) => state[PAL + ((i & 0x13) === 0x10 ? i & 0x0f : i)];
+const i16 = (lo, hi) => ((hi << 8) | lo) << 16 >> 16;
+/** The field's scroll on a frame line: [x, y at line 0], from src/take-pack.ts' runs. */
+const scrollOf = (line) => {
+  let b = SCROLL + 1;
+  for (let k = 1; k < state[SCROLL]; k++) if (state[SCROLL + 1 + 5 * k] <= line) b = SCROLL + 1 + 5 * k;
+  return [state[b + 1] | (state[b + 2] << 8), state[b + 3] | (state[b + 4] << 8)];
+};
+
+const run = {
+  async load() {
+    data = PUBLIC ? unpackTake(await gunzip(window.TAKE_PACK)) : await gunzip(LEVELS + 'take.bin.gz');
+    frames = (data[4] | (data[5] << 8) | (data[6] << 16) | (data[7] * 0x1000000)) + 1;
+    size = data[8] | (data[9] << 8);
+    state = new Uint8Array(size);
+    offsets = new Uint32Array(frames);
+    keys = [];
+    const s = new Uint8Array(size);
+    const level = new Uint8Array(frames);
+    const shown = new Uint8Array(frames);
+    let o = 10;
+    for (let f = 0; f < frames; f++) {
+      offsets[f] = o;
+      const count = data[o] | (data[o + 1] << 8);
+      o += 2;
+      for (let k = 0; k < count; k++, o += 3) s[data[o] | (data[o + 1] << 8)] = data[o + 2];
+      o += 2 + 2 * (data[o] | (data[o + 1] << 8));
+      if (f % 600 === 0) keys.push(s.slice());
+      level[f] = s[0];
+      shown[f] = s[1];
+    }
+    // A level is played from the first frame its field is on the map to the last: the screens
+    // between levels are left out; dark frames inside stay, the window dark.
+    const first = new Map(), last = new Map();
+    for (let f = 1; f < frames; f++) {
+      if (!shown[f] || !level[f]) continue;
+      if (!first.has(level[f])) first.set(level[f], f);
+      last.set(level[f], f);
+    }
+    const spans = [...first].map(([n, a]) => [n, a, last.get(n)]).sort((p, q) => p[1] - q[1]);
+    return { frames, spans };
+  },
+  seek(f) {
+    const k = Math.floor(f / 600);
+    state.set(keys[k]);
+    for (let g = k * 600 + 1; g <= f; g++) run.apply(g);
+  },
+  apply(f) {
+    let p = offsets[f];
+    const count = data[p] | (data[p + 1] << 8);
+    p += 2;
+    for (let k = 0; k < count; k++, p += 3) state[data[p] | (data[p + 1] << 8)] = data[p + 2];
+  },
+  last: { x: 0, y: 0 },
+  draw(f, ctx) {
+    if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
+    if (!state[1]) {
+      px.fill(0xff000000);
+      ctx.putImageData(image, 0, 0);
+      return run.last;
+    }
+    const ctrl = state[6], mask = state[7];
+    const backdrop = rgb(pal(0));
+    const bgTable = (ctrl & 0x10) << 8;
+    const first = state[8];
+    for (let y = 0; y < H; y++) {
+      const line = TOP + y;
+      if (line < first) { px.fill(0, y * W, (y + 1) * W); bgOpaque.fill(0, y * W, (y + 1) * W); continue; }
+      const [planeX, planeY] = scrollOf(line);
+      const py = (planeY + line) % 240, row = py >> 3, fy = py & 7;
+      for (let x = 0; x < W; x++) {
+        const i = y * W + x;
+        if (x < 8 && !(mask & 0x02)) { px[i] = 0; bgOpaque[i] = 0; continue; }
+        if (!(mask & 0x08)) { px[i] = backdrop; bgOpaque[i] = 0; continue; }
+        const wx = (planeX + x) & 511, pxl = wx & 255, cx = pxl >> 3;
+        const page = NT + (wx >> 8) * 0x400;
+        const tile = state[page + row * 32 + cx];
+        const attr = state[page + 0x3c0 + (row >> 2) * 8 + (cx >> 2)];
+        const p = (attr >> (((row & 2) << 1) | (cx & 2))) & 3;
+        const a = CHR + bgTable + tile * 16 + fy, b = 7 - (pxl & 7);
+        const c = ((state[a] >> b) & 1) | (((state[a + 8] >> b) & 1) << 1);
+        bgOpaque[i] = c ? 1 : 0;
+        px[i] = c ? rgb(pal(p * 4 + c)) : backdrop;
+      }
+    }
+    // Sprites from the sprite memory: the first eight on a line, earlier ones over later ones.
+    if (mask & 0x10) {
+      const tall = (ctrl & 0x20) !== 0, height = tall ? 16 : 8;
+      for (let y = 0; y < H; y++) {
+        const line = TOP + y;
+        if (line < first) continue;
+        const found = [];
+        for (let k = 0; k < 64 && found.length < 8; k++) {
+          const r = line - (state[OAM + k * 4] + 1);
+          if (r >= 0 && r < height) found.push(k);
+        }
+        for (let m = found.length - 1; m >= 0; m--) {
+          const k = found[m], tile = state[OAM + k * 4 + 1], attr = state[OAM + k * 4 + 2], sx = state[OAM + k * 4 + 3];
+          let r = line - (state[OAM + k * 4] + 1);
+          if (attr & 0x80) r = height - 1 - r;
+          let base;
+          if (tall) { base = ((tile & 1) << 12) | ((tile & 0xfe) << 4); if (r >= 8) { base += 16; r -= 8; } }
+          else base = ((ctrl & 0x08) << 9) | (tile << 4);
+          const lo = state[CHR + base + r], hi = state[CHR + base + r + 8];
+          for (let j = 0; j < 8; j++) {
+            const x = sx + j;
+            if (x > 255 || (x < 8 && !(mask & 0x04))) continue;
+            const bit = attr & 0x40 ? j : 7 - j;
+            const c = ((lo >> bit) & 1) | (((hi >> bit) & 1) << 1);
+            if (!c || (attr & 0x20 && bgOpaque[y * W + x])) continue;
+            px[y * W + x] = rgb(pal(16 + (attr & 3) * 4 + c));
+          }
+        }
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+    // The field's place on the map is its first line's; the window starts TOP − first lines above it.
+    run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) - (first - TOP) };
+    return run.last;
+  },
+  writesOf(f, each) {
+    let p = offsets[f];
+    p += 2 + 3 * (data[p] | (data[p + 1] << 8));
+    const count = data[p] | (data[p + 1] << 8);
+    p += 2;
+    for (let i = 0; i < count; i++, p += 2) each(0x4000 + (data[p] & 0x3f), data[p + 1], data[p] & 0xc0);
+  },
+};
+
+/** What the lands' lists place to strike, open or pick up (src/items.ts): where each lies, when the
+ *  run uses it up; `hidden` ones go to the "never seen" layer. */
+const ITEMS = (await (await fetch(LEVELS + 'items.json')).json()).items;
+
+let page = null;
+
+page = mountRunPage({
+  title: 'DuckTales',
+  css: '.isp{position:absolute;image-rendering:pixelated;pointer-events:none}.isp.glow{filter:drop-shadow(0 0 2px #ffcf3a) drop-shadow(0 0 4px #ffcf3a)}.isp.hid{filter:drop-shadow(0 0 2px #d070ff) drop-shadow(0 0 4px #d070ff)}.item{position:absolute;border:3px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #0008,0 0 14px #ffcf3a;pointer-events:none}.item.hid{border-color:#d070ff;box-shadow:0 0 0 3px #0008,0 0 14px #d070ff}.item b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#ffcf3a;color:#000;font:bold 12px system-ui;padding:0 5px;border-radius:3px}.item.off{border-style:dashed;opacity:.8}',
+  layersBelow: '<div id="itemLayer"></div>',
+  headerHtml:
+    iconToggle({ id: 'itemBox', icon: `<img src="${LEVELS}kinds/08.png" alt="">`, label: 'items', colour: '#ffcf3a', count: 'itemN', checked: false, title: 'What the lands&#39; lists place to strike, open or pick up (chests, stone and ice blocks, rocks, bone piles) as the game draws each, where it lies; numbered in the order Aglar and MESHUGGAH&#39;s run uses them (a dashed ring: one the run leaves). The blocks and rocks are tiles of the map until struck' }) +
+    iconToggle({ id: 'hidBox', icon: `<img src="${LEVELS}kinds/2c.png" alt="">`, label: 'never seen', colour: '#d070ff', count: 'hidN', checked: false, title: 'What a player does not see: the diamonds, medallions and lives the game keeps hidden (the drawer skips them) until Scrooge comes by, and the places never drawn that take him out of or across the land when he touches them (dashed squares)' }),
+  onPick: () => showItems(),
+  onZoom: () => showItems(),
+  levelWord: 'level',
+  levels: MAPS.map((l) => ({ n: l.n, label: l.label })),
+  image: (n) => LEVELS + MAPS.find((l) => l.n === n).src,
+  field: { w: W, h: H },
+  zoom: 'fith',
+  run,
+  apu: { Apu, mixApu, OutputFilters },
+  soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
+  runName: 'Aglar and MESHUGGAH’s TAS',
+  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by Aglar and MESHUGGAH (TASVideos 2441M), played in FCEUX and replayed here frame for frame: Scrooge&#39;s way' },
+  runTitle: 'Aglar and MESHUGGAH&#39;s TAS as the game plays it: the camera window shows the game&#39;s frame (the field under the status bar as the PPU draws it, from our replay of the movie)',
+  soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
+  onMouse: (x, y) => {
+    const el = document.getElementById('pos');
+    if (el) el.textContent = `x ${x} y ${y}`;
+  },
+});
+
+/** Which items the frame last drawn shows (the layer is redrawn when it changes): one used up is
+ *  gone from the frame it is used. */
+let itemsKey = '';
+const showing = (it, f) => f === undefined || !(it.taken !== null && it.taken <= f);
+run.onFrame = () => {
+  const f = window.takeFrame;
+  const key = ITEMS.map((it) => +showing(it, f)).join('');
+  if (key !== itemsKey) (itemsKey = key), showItems();
+};
+
+/** The items on the page's map, each switch its own: the picture with a glow and a ring. */
+function showItems() {
+  const lay = document.getElementById('itemLayer');
+  if (!lay || !page) return;
+  const z = page.z;
+  const f = window.takeFrame;
+  const here = ITEMS.filter((it) => it.level === page.cur && showing(it, f));
+  const on = { item: document.getElementById('itemBox').checked, hid: document.getElementById('hidBox').checked };
+  document.getElementById('itemN').textContent = `(${here.filter((it) => !it.hidden).length})`;
+  document.getElementById('hidN').textContent = `(${here.filter((it) => it.hidden).length})`;
+  const ring = Math.max(32, 32 * z);
+  lay.innerHTML = here
+    .filter((it) => (it.hidden ? on.hid : on.item))
+    .map((it) => {
+      const cls = it.hidden ? 'hid' : 'glow';
+      const pic = `<img class="isp ${cls}" src="${LEVELS}${it.img}" alt="" style="left:${it.x * z}px;top:${it.y * z}px;width:${it.w * z}px;height:${it.h * z}px">`;
+      const cx = it.x + it.w / 2;
+      const cy = it.y + it.h / 2;
+      const id = it.kind.toString(16).toUpperCase().padStart(2, '0');
+      const title = `${it.name} ($${id}), entry ${it.entry} of the land&#39;s list, at x ${it.x}, y ${it.y}${it.taken !== null ? `, used by the run on frame ${it.taken}` : ', left by the run'}`;
+      return pic + `<div class="item ${it.hidden ? 'hid' : ''}${it.n ? '' : ' off'}" style="left:${cx * z - ring / 2}px;top:${cy * z - ring / 2}px;width:${ring}px;height:${ring}px" title="${title}">${it.n ? `<b>${it.n}</b>` : ''}</div>`;
+    })
+    .join('');
+}
+document.getElementById('itemBox').onchange = showItems;
+document.getElementById('hidBox').onchange = showItems;
+showItems();

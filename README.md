@@ -26,6 +26,7 @@ One folder per game:
 | [`river-city-ransom/`](river-city-ransom) | All 35 areas of River City drawn from the cartridge (streets built column by column from row tables, malls and rooms unpacked from command streams in the pattern tables) and checked frame by frame, willbobsled's TAS played over them in step with FCEUX. |
 | [`teenage-mutant-ninja-turtles/`](teenage-mutant-ninja-turtles) | DreamYao's TAS played on the headless NES in step with FCEUX, the six areas' overhead maps and the side-scrolling interiors behind their doors drawn from the cartridge, the underwater dam, every kind of enemy and boss and the items, the known Game Genie codes checked and our own. |
 | [`darkwing-duck/`](darkwing-duck) | Every stage drawn from the cartridge and checked frame by frame, DreamYao, J.Y and aiqiyou's TAS played over them in step with FCEUX, every kind of object and item, the known Game Genie codes checked and our own. |
+| [`ducktales-2/`](ducktales-2) | All seven levels of DuckTales 2 drawn from the cartridge (the secret underground of Scotland too), McBobX's best-ending TAS played over them in step with FCEUX, every kind of object, the map pieces and the hidden treasures, the known Game Genie codes checked and our own. |
 
 ## Getting it
 

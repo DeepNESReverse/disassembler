@@ -1,0 +1,9 @@
+{
+  "name": "ducktales-2",
+  "private": true,
+  "type": "module",
+  "description": "DuckTales 2 (USA): every level drawn whole from the cartridge, with a TAS over it.",
+  "scripts": {
+    "setup": "npm --prefix libs/nes ci && ln -sfn libs/nes/node_modules node_modules"
+  }
+}

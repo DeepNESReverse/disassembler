@@ -1,0 +1,9 @@
+FCEUX: /usr/local/Cellar/fceux/2.6.6_5/libexec/fceux
+rom:   /Users/alex.m/roms/tas/DuckTales 2 (USA) (iNES).nes
+movie: /Users/alex.m/disassembler/ducktales-2/fceux/mcbobx-ducktales2-bestending.fm2 (48079 input rows)
+args:  (none)
+genie: (none)
+ram:   (none)
+FCEUX pid 47865
+captured frames 1..48079; log: done
+done
