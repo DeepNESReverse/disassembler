@@ -1,0 +1,9 @@
+{
+  "name": "teenage-mutant-ninja-turtles",
+  "private": true,
+  "type": "module",
+  "description": "Teenage Mutant Ninja Turtles (USA): every area drawn whole from the cartridge, with a TAS over it.",
+  "scripts": {
+    "setup": "npm --prefix libs/nes ci && ln -sfn libs/nes/node_modules node_modules"
+  }
+}

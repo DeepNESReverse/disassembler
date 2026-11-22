@@ -24,6 +24,7 @@ One folder per game:
 | [`ducktales/`](ducktales) | All five lands drawn from the cartridge and checked frame by frame, Aglar and MESHUGGAH's TAS played over them in step with FCEUX, every kind of object, the hidden diamonds and the places never drawn, the known Game Genie codes checked and our own. |
 | [`double-dragon-2/`](double-dragon-2) | All nine missions drawn from the cartridge (rows of tiles shared by screens, rooms unpacked from the pattern tables, the tank and the chopper drawn in column by column) and checked frame by frame, Xipo's Supreme Master TAS played over them in step with FCEUX, the areas' scripts and every kind of enemy the run meets, the known Game Genie codes checked and our own. |
 | [`river-city-ransom/`](river-city-ransom) | All 35 areas of River City drawn from the cartridge (streets built column by column from row tables, malls and rooms unpacked from command streams in the pattern tables) and checked frame by frame, willbobsled's TAS played over them in step with FCEUX. |
+| [`teenage-mutant-ninja-turtles/`](teenage-mutant-ninja-turtles) | DreamYao's TAS played on the headless NES in step with FCEUX, the six areas' overhead maps and the side-scrolling interiors behind their doors drawn from the cartridge, the underwater dam, every kind of enemy and boss and the items, the known Game Genie codes checked and our own. |
 
 ## Getting it
 

@@ -130,3 +130,9 @@
 [submodule "river-city-ransom/libs/maps-run"]
 	path = river-city-ransom/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "teenage-mutant-ninja-turtles/libs/nes"]
+	path = teenage-mutant-ninja-turtles/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "teenage-mutant-ninja-turtles/libs/maps-run"]
+	path = teenage-mutant-ninja-turtles/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run
