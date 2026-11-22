@@ -85,3 +85,79 @@ stalls, the open bus) was copied unchanged; nothing in it had to change for this
   `$CDA6`, `$CDE4`, `$CEE6`, `$CF0C`, `$CF9C`, `$D591`; `$D05A` jumps through the table after its `JSR`).
 - `$21` differs here from FCEUX's on some frames and nothing follows from it: no other cell parts.
 - From here `new Run(); run.to(f)` is the game as FCEUX had it after movie frame f.
+
+## 4. Where a stage lies in the cartridge (`src/level.ts`, `src/render.ts`)
+
+Found by `src/vram-origins.ts`, `src/who-writes.ts` and `src/who-reads.ts` over the run's first part
+(frames 700-1100), then the code read (`src/dis.ts`). Every table below is named with the code that
+reads it; `level.ts`' header has the same list.
+
+- **Rounds and parts.** `$53` is the stage part, 0-$16. `$F162 + part` (fixed bank) is
+  `round << 4 | n`: rounds 1-4 have five parts each, round 5 one, round 6 two
+  (`11 12 13 14 15 21 … 45 51 61 62`). Part n = 5 of rounds 1-4 is the boss's room; the code skips
+  `$DA7A` for n = 3 and 5 (`$E89C`). The game's own clear screens count stages otherwise: "STAGE 1-2
+  CLEAR" comes after part 3 (n = 3, frame 4 200), "STAGE 1-3 CLEAR" after the boss (7 300), "WACKY
+  LAND CLEAR" after round 5 (35 900) (`src/experiments/stills-at.ts`, `runs/clear/`). The page names
+  parts by the table: "1-3" is round 1's third part.
+- **Sections.** A part starts at the section `$F132 + part` (`$E87C`): `01 02 07 03 08 09 0a 0d 0b
+  0e 0f 10 13 11 14 15 16 19 17 1a 1b 1d 22`. The section `$063A` is an 8-byte record at
+  `word($8001) + 8 s` in the level banks (`$E8C5`); fields in `level.ts`. Byte 3's high nibble is the
+  number of screens: `$EAB7` fills that many screen pointers at `$0700` (`$0631` is it - 1); the
+  rendered screen after them is other data (seen in the first renders, then dropped).
+- **Banks.** Parts below `$0F` have PRG banks 2,3 at `$8000-$BFFF` while the level is read, the rest
+  4,5 (`$F75C`: `LDA $53; CMP #$0F`); both banks 2 and 4 start with the same section table. The
+  header and the column builder read with that pair (`src/experiments/builder-banks.ts`: every part
+  of the run, the header read at `$EA67` and the builder at `$EE6F`).
+- **A map** (`$EA65`): the screens at `word($8199 + 2 map)`, `$30` bytes apart (8 × 6 blocks of
+  32 × 32, rows of 8; `$DBC2` is the row table 0, 8, … $68), `$70` in a tall part (`$062F`, 14 rows),
+  `$40` in a vertical one (`$78`, 8 rows); the four quarter tables at the 4 words
+  `word($81ED) + 8 map` → `$A0-$A7` (top-left, top-right, bottom-left, bottom-right metatile of a
+  block: `$EE56`/`$EE69`/`$EE77`/`$EE8A`); the attribute byte of a block at `word($8335 + 2 map)`
+  (`$A8`).
+- **A metatile** is four tiles from four 256-byte tables in the fixed bank, `$F1BB` top-left,
+  `$F2BB` bottom-left, `$F3BB` top-right, `$F4BB` bottom-right (pointers at `$F1B3`, read by
+  `$EECC`/`$EED1`/`$EED6`). One tile set for the whole game; the CHR banks make the looks.
+  Metatiles `$05`, `$58` and `$D0` are replaced by `$DD63 + part` / `$DD7B + part` when `$F0C1` says
+  the column's item is taken (`$EE98`): the carrots.
+- **The screen of 240 lines.** The column builder (`$EC80`) writes block rows 0-6 and only the top
+  metatile row of block row 7 to one nametable, then rows 8-13 to the next: a screen is 15 metatile
+  rows, the bottom half of block row 7 is never drawn. A tall part is 432 lines tall
+  (240 + 6 × 32); a vertical part stacks screens of 240 lines, its first screen at the top (section
+  `$17` starts at y = `$99` × 16 = 2 448, near its bottom, and climbs).
+- **Background CHR** (`$D505`): `$D51E + s` → a set (bit 7 set: not animated) → R0, R1 at `$D550 + 2
+  set` → `$32/$33`, copied to the MMC3 each frame (`$F89F`, R0-R5 from `$32-$37`; the status bar's from
+  `$42-$47`, `$F8B2`). When animated, R1 steps `$40, $42, $44, $46` every 8 frames (`$D57A`). The
+  background is at PPU `$0000` (PPUCTRL `$A8`).
+- **Palette** (`$B165`, bank 5): `$B17B + s` → the word `$B1AE + 2 i` → 17 bytes to `$06D9`: groups
+  0-2, then (the 13th-16th bytes are replaced) group 3 is the status bar's `0F 0F 20 38` (`$D357`, at
+  the part's start), and the 17th byte goes to `$3F10`, the backdrop's mirror, written last: the sky.
+- **Exits** (`$B81A`, bank 7 at `$A000`): `word($B917 + 2 s)` → entries of three bytes, to section,
+  x (16-px column << 4 | screen), y (16-px row << 4 | screen), ended by a byte ≥ `$80`; the player's
+  place (`$62:$61`, `$6A:$69`) on an entry's cell (or the one under it) moves the run to that section
+  (`$4C` = 9), to = 0 ends the part (`$4C` = `$0C`). Not checked when `$70` is set (byte 3, bit 2).
+  Section `$22` is the last part's (`$B891`: `$53` = `$16`); `$05A1` sends the run to section `$32`
+  (`$B801`).
+- **The parts' sections** (`src/experiments/sections-walk.ts`): most parts are one section. Part 3
+  (the cave) has `03` and `05` on one map (exit `05` is a way down inside it); part 8, `0b`, `24`,
+  `26` on map 9 and `28` (map `$21`); part `$0D`, `11` → `29` → `2a`; round 5's part `$14` loops
+  `1b` → `2f` → `30` → `1b`, and the run leaves it for `$32` (frame 34 949) through `$05A1`; round 6's
+  `1d` → `2b` → `2c` → `2d` → `2e`, then part `$16`, section `22`. Sections no exit reaches:
+  `04 06 0c 12 18 1c 1e 1f 20 21 23 25 27 31` — most repeat a map with another start (`04`, `06`,
+  `0c`, `12`, `23`, `25`, `27`); `18`, `1c`, `21` and `31` have maps of their own (debt).
+
+## 5. The maps against the game (`src/check.ts`)
+
+Every frame of the run in play (`$18` = 5, `$4C` = 8, the background on), every tile of lines 0-191
+(above the status bar, which starts at line 193: `runs/lines.ts`) looked up in the nametable the PPU
+drew it from at two points near the tile's corners, against the decoded map at the camera
+(`$82:$81`, `$85:$84`). `runs/check.log`, 2026-11-22: **30 sections, 19 087 frames, 14.1 million
+tiles**; 0 differences in 13 sections; the rest:
+
+- **The carrots taken**: metatile 5 (and `$58`, `$6A` in round 4's boss room) blanked by `$D235`
+  after the player took it — sections 01, 02, 09, 0f, 15, 16, 1a (2 492 … 13 840 tiles).
+- **The scroll's edge**: attribute bytes of the column coming in at x ≥ 247, written a frame after
+  the tiles (`$EF5C`/`$EF7D`): ≤ 182 tiles a section.
+- **Section `0d`** (round 2's part 3): 378 tiles of column 11 (`$EED1/$EED6`, the builder) and
+  **section `13`** 440 tiles of column 63 (the map's last), with the builder's own writes: debt.
+- **Section `22`**, the last part: 8 834 tiles where the final boss is drawn into the background
+  (`$A3C9`, `$AD83`), the rest of its room is the map's.
