@@ -106,3 +106,9 @@
 [submodule "chip-n-dale-s-rescue-rangers/libs/maps-run"]
 	path = chip-n-dale-s-rescue-rangers/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "chip-n-dale-s-rescue-rangers-2/libs/nes"]
+	path = chip-n-dale-s-rescue-rangers-2/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "chip-n-dale-s-rescue-rangers-2/libs/maps-run"]
+	path = chip-n-dale-s-rescue-rangers-2/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run
