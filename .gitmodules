@@ -154,3 +154,9 @@
 [submodule "double-dragon-3/libs/maps-run"]
 	path = double-dragon-3/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "double-dragon/libs/nes"]
+	path = double-dragon/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "double-dragon/libs/maps-run"]
+	path = double-dragon/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run

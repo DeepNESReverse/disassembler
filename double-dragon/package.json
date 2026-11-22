@@ -1,0 +1,9 @@
+{
+  "name": "double-dragon",
+  "private": true,
+  "type": "module",
+  "description": "Double Dragon (USA): all four missions drawn whole from the cartridge, with a TAS over them.",
+  "scripts": {
+    "setup": "npm --prefix libs/nes ci && ln -sfn libs/nes/node_modules node_modules"
+  }
+}
