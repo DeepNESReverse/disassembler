@@ -171,3 +171,55 @@ again** (26 262 `$0080`, 26 334 `$0097`, 26 624 `$0026`, 31 478 `$00E4`; `runs/s
   `src/play/player.js` (Chip 'n Dale 2's). Seen in the app's browser: the Sewers with the route and
   the camera window playing, the frame's pipes running on into the map's; the Ship with Steelbeak's
   hall at row 0, column 12.
+
+## 7. What the stages place (`src/objects.ts`)
+
+- **The object list** of area `$31` (`$8000-$8032`, PRG bank 4): five arrays whose addresses load into
+  `$72-$7B` from `$81F3 …` — `$74` the screen column, `$72` the x in it, `$78` the screen row, `$76` the
+  y in it, `$7A` the kind; in order of x, one after another, so an area's count is `$72 − $74`
+  (the Bridge 51, the City 60, the Sewers 68, the Tower 54, the Woods 80, the Harbour 63, the Ship 58,
+  each ending with kind `$FF`).
+- **The spawner** (`$8090-$8191`, bank 4) keeps a window of entries `$70-$71` near the camera; an entry
+  coming into it (`$80DA`) whose bit in `$0340 + entry / 8` is clear (`$80FC-$8110`: taken or beaten
+  for good) and that no slot holds takes a free slot 15 … 5 (`$04D0,X` bit 7 clear): `$0590,X` the
+  entry, `$04F0/$0500/$0510/$0520,X` the place, and from the kind's four bytes at `$8AB3 + 4 k`
+  `$0400,X` (flags), `$04E0,X`, `$0420,X` (the picture) and `$0570,X`, `$8C57 + 4 k` → `$05A0,X`.
+  Checked by `src/experiments/who-writes.ts 1066 1700 591 59f`: every `$0590` the run writes but `$FF`
+  comes from `$8134`.
+- **Slots**: 16, arrays `$0400 + s` … `$05A0 + s`; slot 0 is Darkwing. `src/experiments/boss-keys.ts`
+  (`runs/boss-keys.txt`): in each boss room the boss is a list entry (the Sewers' entry 66 kind `$4D`,
+  the Bridge's 49 `$4A`, the City's 58 `$4C`, the Woods' 77 `$4F`, the Harbour's 60 `$4E`, the Tower's
+  49 `$47`, the Ship's 56 `$50`) whose picture changes through the fight.
+
+## 8. The objects table (`src/objects-table.ts` → `kinds-raw.json`, `src/kinds.ts` → `kinds.json`)
+
+- The drawer (`$8000-$802E`, bank 5; in a boss room its copy at `$9800`, bank 4) keeps the slot in
+  `$96` and writes its sprites to the page `$0200` (`$81B2-$81D6`; `$99A3-$99C7`), found by
+  `src/experiments/oam-writers.ts 1500 1502` and `4800 4802`. A sprite belongs to the slot in `$96`.
+- A slot holding a list entry is keyed by its kind; any other by its picture `$0420,X` and the stage
+  (the sprite CHR differs by stage). 81 list kinds; the run draws 67, a slot put in by hand draws 0 more
+  of the rest. **Never drawn**: `$1B`, `$1D`, `$59-$63` (picture `$37`, the GO signs: two a stage,
+  shown only when the game shows them — `$1C`, the Bridge's, the run shows once, frame 8 571) and
+  `$68`; `$65` (one in every stage, picture `$B7`) draws a jumble when put in a slot by hand, left out.
+- Names (`src/kind-names.ts`) read off the pictures (`runs/kinds-lists3.png`); the bosses by the
+  stage they end. **96 rows**: Darkwing, 17 boss rows (7 villains and the parts of their fights), 32
+  enemies, 13 things to pick up, 14 rings and bars to hang on, 7 hazards, 5 platforms, the GO sign, the
+  gas and the arrow, 4 effects.
+
+## 9. The things to pick up (`src/items.ts` → `out/levels/items.json`, the page's layer)
+
+- **What each gives** (bank 6, the pickup table `$8857/$885E` by picture − `$22`, `$8842-$8853`):
+  - `$22` the first-aid kit (list kind `$13`): the heart full (`$89E2`: `$05B2-$05B8` = `80 80 81 81`,
+    the heart's four tiles); `$23` (left by enemies): a quarter of it (`$89F3`);
+  - `$24` the gas canister (kinds `$15`, `$1E`): 10 gas (`$88F7`); `$25` (left by enemies): 1 (`$88FB`);
+  - `$26` (kind `$17`): the arrow gas, letter A (`$7B` to `$05BA`), `$54` = 2, 10 gas; `$27` (`$18`):
+    the heavy gas, H, `$54` = 1; `$28` (`$19`): the thunder gas, T, `$54` = 3 (`$8865-$88D8`; the
+    letters drawn from the 4 KB sprite CHR banks 1 and 5);
+  - the diamond (`$10`, picture `$1C`), the bonus (`$11`, `$1D`) and Darkwing's head (`$12`, `$1E`) turn
+    into the “100”, “500” and “1UP” they show (`src/experiments/pickups.ts`, `runs/pickups.txt`: frames
+    3 607, 1 725, 3 516) and set their entry's bit in `$0340-$034F` (taken for good).
+  - The gas shown is two digit tiles `$60:$61` (`$70` + digit); the arrow costs 3 (`src/experiments/
+    cells-over.ts 1530 2800 6 … 60 61`: 10, 7, 4, 1).
+- The lists place **81 things to pick up and 14 GO signs**: diamonds 11, bonuses 10, 1UPs 13,
+  first-aid kits 15, gas canisters 13, arrow gas 5, heavy gas 6, thunder gas 8. The run takes 18
+  (a slot holding the entry going away within 24 px of Darkwing).

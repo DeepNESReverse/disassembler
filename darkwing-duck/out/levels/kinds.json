@@ -1,0 +1,1658 @@
+{
+ "words": {
+  "intro": "Everything the stages place, kind by kind, read from the cartridge and drawn as the game draws it. The id is the kind byte of the stage’s list (five arrays of PRG bank 4, in the order of x): an entry takes a free slot when the camera comes near, its picture, flags and strength from the kind’s four bytes. The things enemies leave, Darkwing’s gas and the points shown have no kind: they are named by their picture. The stages are counted in the run’s order: 1 the Sewers, 2 the Bridge, 3 the City, 4 the Woods, 5 the Harbour, 6 the Tower, 7 the Ship and F.O.W.L.’s hall.",
+  "place": "in the lists",
+  "where": "stage",
+  "groups": {
+   "hero": "The player: Darkwing Duck.",
+   "boss": "The villain at the end of each stage, and the parts of their fights.",
+   "enemy": "F.O.W.L.’s men and the creatures of each stage.",
+   "item": "What Darkwing picks up: diamonds and bonuses for points, a 1UP, health, gas.",
+   "gear": "What Darkwing hangs on: rings and bars.",
+   "platform": "What moves under Darkwing.",
+   "hazard": "Things in the way.",
+   "shot": "Darkwing’s gas.",
+   "sign": "The GO signs of the bonus missions.",
+   "effect": "Points shown where a thing was taken, sparkles.",
+   "other": "The rest."
+  }
+ },
+ "objects": [
+  {
+   "kind": 0,
+   "id": "$00",
+   "name": "F.O.W.L. eggman with a gun",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    2
+   ],
+   "note": "picture $41",
+   "img": "kinds/00.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 1,
+   "id": "$01",
+   "name": "bat",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 15,
+   "sections": [
+    2,
+    4,
+    5
+   ],
+   "note": "picture $45",
+   "img": "kinds/01.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 2,
+   "id": "$02",
+   "name": "red-capped thug",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    2
+   ],
+   "note": "picture $5B",
+   "img": "kinds/02.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 3,
+   "id": "$03",
+   "name": "ring",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    2,
+    5
+   ],
+   "note": "Darkwing hangs on it (picture $58); picture $58",
+   "img": "kinds/03.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 4,
+   "id": "$04",
+   "name": "bar",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    2
+   ],
+   "note": "Darkwing hangs on it (picture $59); picture $59",
+   "img": "kinds/04.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": 5,
+   "id": "$05",
+   "name": "ring",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "Darkwing hangs on it (picture $58); picture $58",
+   "img": "kinds/05.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 6,
+   "id": "$06",
+   "name": "ring",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "Darkwing hangs on it (picture $58); picture $58",
+   "img": "kinds/06.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 7,
+   "id": "$07",
+   "name": "F.O.W.L. eggman with a gun",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    5
+   ],
+   "note": "the Harbour’s; picture $41",
+   "img": "kinds/07.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 8,
+   "id": "$08",
+   "name": "bar",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "Darkwing hangs on it (picture $59); picture $59",
+   "img": "kinds/08.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": 9,
+   "id": "$09",
+   "name": "green slime man",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 10,
+   "sections": [
+    1,
+    2,
+    7
+   ],
+   "note": "picture $4C",
+   "img": "kinds/09.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 10,
+   "id": "$0A",
+   "name": "little green lizard",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    2
+   ],
+   "note": "picture $67",
+   "img": "kinds/0a.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 11,
+   "id": "$0B",
+   "name": "ring",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "Darkwing hangs on it (picture $58); picture $58",
+   "img": "kinds/0b.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 12,
+   "id": "$0C",
+   "name": "green lizard",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    7
+   ],
+   "note": "picture $68",
+   "img": "kinds/0c.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 13,
+   "id": "$0D",
+   "name": "rat in a coat",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    7
+   ],
+   "note": "picture $97",
+   "img": "kinds/0d.png",
+   "w": 32,
+   "h": 24
+  },
+  {
+   "kind": 14,
+   "id": "$0E",
+   "name": "turtle",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 12,
+   "sections": [
+    3,
+    6
+   ],
+   "note": "picture $48",
+   "img": "kinds/0e.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 15,
+   "id": "$0F",
+   "name": "duck with a bomb",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 12,
+   "sections": [
+    3,
+    6
+   ],
+   "note": "picture $63",
+   "img": "kinds/0f.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 16,
+   "id": "$10",
+   "name": "diamond",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 11,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "note": "100 points (turns into the “100” it shows); taken once ($0340 bit); picture $1C",
+   "img": "kinds/10.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 17,
+   "id": "$11",
+   "name": "bonus",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 10,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "note": "500 points (turns into “500”); taken once; picture $1D",
+   "img": "kinds/11.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 18,
+   "id": "$12",
+   "name": "Darkwing’s head",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 13,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "one more life (turns into “1UP”); taken once; picture $1E",
+   "img": "kinds/12.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 19,
+   "id": "$13",
+   "name": "first-aid kit",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 15,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "the heart filled ($89E2: $05B2-$05B8 = $80 $80 $81 $81); picture $22",
+   "img": "kinds/13.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 21,
+   "id": "$15",
+   "name": "gas canister",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 11,
+   "sections": [
+    1,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "10 gas ($88F7); picture $24",
+   "img": "kinds/15.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 23,
+   "id": "$17",
+   "name": "arrow gas",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    1,
+    3,
+    4,
+    6,
+    7
+   ],
+   "note": "the arrow gas, letter A, and 10 gas ($8865: $54 = 2); picture $26",
+   "img": "kinds/17.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 24,
+   "id": "$18",
+   "name": "heavy gas",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    1,
+    2,
+    3,
+    5,
+    7
+   ],
+   "note": "the heavy gas, letter H, and 10 gas ($8889: $54 = 1); picture $27",
+   "img": "kinds/18.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 25,
+   "id": "$19",
+   "name": "thunder gas",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "the thunder gas, letter T, and 10 gas ($88AD: $54 = 3); picture $28",
+   "img": "kinds/19.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": 26,
+   "id": "$1A",
+   "name": "banana peel",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    1,
+    3
+   ],
+   "note": "Darkwing slips on it (GameHacking.org’s “Walk Over Bananas Without Slipping”, AAEZLEAY); picture $35",
+   "img": "kinds/1a.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": 28,
+   "id": "$1C",
+   "name": "GO sign",
+   "group": "sign",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "picture $37; two a stage, drawn only when the game shows them; picture $37",
+   "img": "kinds/1c.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 30,
+   "id": "$1E",
+   "name": "gas canister",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    4
+   ],
+   "note": "10 gas ($88F7); picture $24",
+   "img": "kinds/1e.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 31,
+   "id": "$1F",
+   "name": "rat with a sign",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    1
+   ],
+   "note": "picture $7E",
+   "img": "kinds/1f.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 32,
+   "id": "$20",
+   "name": "green henchman with a drill",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    7
+   ],
+   "note": "picture $5F",
+   "img": "kinds/20.png",
+   "w": 32,
+   "h": 24
+  },
+  {
+   "kind": 33,
+   "id": "$21",
+   "name": "sailor duck",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 10,
+   "sections": [
+    7
+   ],
+   "note": "picture $76",
+   "img": "kinds/21.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 34,
+   "id": "$22",
+   "name": "magic lamp",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 10,
+   "sections": [
+    5
+   ],
+   "note": "a genie comes out of it; picture $69",
+   "img": "kinds/22.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": 35,
+   "id": "$23",
+   "name": "rolling tyre",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    3
+   ],
+   "note": "picture $30",
+   "img": "kinds/23.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 36,
+   "id": "$24",
+   "name": "rolling tyre",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "picture $30",
+   "img": "kinds/24.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 37,
+   "id": "$25",
+   "name": "egg on a parachute",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    1
+   ],
+   "note": "picture $AA",
+   "img": "kinds/25.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 38,
+   "id": "$26",
+   "name": "flamethrower duck",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    1,
+    3
+   ],
+   "note": "picture $A0",
+   "img": "kinds/26.png",
+   "w": 40,
+   "h": 32
+  },
+  {
+   "kind": 39,
+   "id": "$27",
+   "name": "propeller-cap duck",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 10,
+   "sections": [
+    3
+   ],
+   "note": "picture $A4",
+   "img": "kinds/27.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 40,
+   "id": "$28",
+   "name": "black crow",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 11,
+   "sections": [
+    1
+   ],
+   "note": "picture $8B",
+   "img": "kinds/28.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 41,
+   "id": "$29",
+   "name": "cannon robot",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    6
+   ],
+   "note": "picture $81",
+   "img": "kinds/29.png",
+   "w": 32,
+   "h": 24
+  },
+  {
+   "kind": 42,
+   "id": "$2A",
+   "name": "dog with a sack",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 11,
+   "sections": [
+    6
+   ],
+   "note": "picture $7A",
+   "img": "kinds/2a.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 43,
+   "id": "$2B",
+   "name": "flying tray",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    3
+   ],
+   "note": "picture $32",
+   "img": "kinds/2b.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": 44,
+   "id": "$2C",
+   "name": "green ball",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    3
+   ],
+   "note": "picture $9B",
+   "img": "kinds/2c.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 45,
+   "id": "$2D",
+   "name": "fox",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    1
+   ],
+   "note": "picture $51",
+   "img": "kinds/2d.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 46,
+   "id": "$2E",
+   "name": "dog in a doghouse",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    4
+   ],
+   "note": "picture $8D",
+   "img": "kinds/2e.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 47,
+   "id": "$2F",
+   "name": "biting flower",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    4
+   ],
+   "note": "picture $87",
+   "img": "kinds/2f.png",
+   "w": 24,
+   "h": 48
+  },
+  {
+   "kind": 48,
+   "id": "$30",
+   "name": "brick platform",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    5
+   ],
+   "note": "picture $3A",
+   "img": "kinds/30.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 49,
+   "id": "$31",
+   "name": "wooden platform",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    4
+   ],
+   "note": "picture $3C",
+   "img": "kinds/31.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 50,
+   "id": "$32",
+   "name": "owl",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 7,
+   "sections": [
+    4
+   ],
+   "note": "picture $85",
+   "img": "kinds/32.png",
+   "w": 32,
+   "h": 24
+  },
+  {
+   "kind": 51,
+   "id": "$33",
+   "name": "eagle",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 20,
+   "sections": [
+    4
+   ],
+   "note": "picture $86",
+   "img": "kinds/33.png",
+   "w": 32,
+   "h": 24
+  },
+  {
+   "kind": 52,
+   "id": "$34",
+   "name": "knight",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    4,
+    7
+   ],
+   "note": "picture $94",
+   "img": "kinds/34.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 53,
+   "id": "$35",
+   "name": "puffball bird",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 11,
+   "sections": [
+    4,
+    7
+   ],
+   "note": "picture $90",
+   "img": "kinds/35.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 54,
+   "id": "$36",
+   "name": "bar",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    6
+   ],
+   "note": "Darkwing hangs on it (picture $59); picture $59",
+   "img": "kinds/36.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": 56,
+   "id": "$38",
+   "name": "girder platform",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    6
+   ],
+   "note": "picture $33",
+   "img": "kinds/38.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 57,
+   "id": "$39",
+   "name": "gator",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    1
+   ],
+   "note": "picture $4F",
+   "img": "kinds/39.png",
+   "w": 32,
+   "h": 24
+  },
+  {
+   "kind": 58,
+   "id": "$3A",
+   "name": "cat",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    5
+   ],
+   "note": "picture $60",
+   "img": "kinds/3a.png",
+   "w": 32,
+   "h": 24
+  },
+  {
+   "kind": 59,
+   "id": "$3B",
+   "name": "duck on a flying carpet",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 13,
+   "sections": [
+    5
+   ],
+   "note": "picture $6D",
+   "img": "kinds/3b.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 60,
+   "id": "$3C",
+   "name": "barrel",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    7
+   ],
+   "note": "picture $70",
+   "img": "kinds/3c.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 61,
+   "id": "$3D",
+   "name": "bar",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    7
+   ],
+   "note": "Darkwing hangs on it (picture $59); picture $59",
+   "img": "kinds/3d.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": 62,
+   "id": "$3E",
+   "name": "bar",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    7
+   ],
+   "note": "Darkwing hangs on it (picture $59); picture $59",
+   "img": "kinds/3e.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": 64,
+   "id": "$40",
+   "name": "bar",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    7
+   ],
+   "note": "Darkwing hangs on it (picture $59); picture $59",
+   "img": "kinds/40.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": 65,
+   "id": "$41",
+   "name": "green platform",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 7,
+   "sections": [
+    1
+   ],
+   "note": "picture $33",
+   "img": "kinds/41.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 66,
+   "id": "$42",
+   "name": "skull mound",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "picture $33",
+   "img": "kinds/42.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 67,
+   "id": "$43",
+   "name": "arch",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    1
+   ],
+   "note": "picture $98",
+   "img": "kinds/43.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 68,
+   "id": "$44",
+   "name": "ring",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "Darkwing hangs on it (picture $58); picture $58",
+   "img": "kinds/44.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 69,
+   "id": "$45",
+   "name": "spark",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    4
+   ],
+   "note": "picture $13",
+   "img": "kinds/45.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "kind": 70,
+   "id": "$46",
+   "name": "electric ball",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    6
+   ],
+   "note": "in Megavolt’s fight; picture $56",
+   "img": "kinds/46.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "kind": 71,
+   "id": "$47",
+   "name": "Megavolt",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    6
+   ],
+   "note": "the Tower; picture $48",
+   "img": "kinds/47.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 72,
+   "id": "$48",
+   "name": "Bushroot’s root",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "in his fight; picture $00",
+   "img": "kinds/48.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 73,
+   "id": "$49",
+   "name": "Quackerjack’s toy",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "thrown in his fight; picture $92",
+   "img": "kinds/49.png",
+   "w": 17,
+   "h": 24
+  },
+  {
+   "kind": 74,
+   "id": "$4A",
+   "name": "Quackerjack",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "the Bridge; picture $99",
+   "img": "kinds/4a.png",
+   "w": 40,
+   "h": 40
+  },
+  {
+   "kind": 75,
+   "id": "$4B",
+   "name": "storm cloud",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "in Wolfduck’s fight; picture $6D",
+   "img": "kinds/4b.png",
+   "w": 56,
+   "h": 24
+  },
+  {
+   "kind": 76,
+   "id": "$4C",
+   "name": "Wolfduck",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "the City; picture $6B",
+   "img": "kinds/4c.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 77,
+   "id": "$4D",
+   "name": "the Liquidator",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "the Sewers; picture $4C",
+   "img": "kinds/4d.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 78,
+   "id": "$4E",
+   "name": "Moliarty",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "the Harbour; picture $57",
+   "img": "kinds/4e.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 79,
+   "id": "$4F",
+   "name": "Bushroot",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "the Woods; picture $4F",
+   "img": "kinds/4f.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 80,
+   "id": "$50",
+   "name": "Steelbeak",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    7
+   ],
+   "note": "F.O.W.L.’s hall, the last fight; picture $60",
+   "img": "kinds/50.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 81,
+   "id": "$51",
+   "name": "egg on a ledge",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    7
+   ],
+   "note": "in Steelbeak’s fight; picture $61",
+   "img": "kinds/51.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 82,
+   "id": "$52",
+   "name": "bombs",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    7
+   ],
+   "note": "in Steelbeak’s fight; picture $3E",
+   "img": "kinds/52.png",
+   "w": 8,
+   "h": 32
+  },
+  {
+   "kind": 83,
+   "id": "$53",
+   "name": "egg on a ledge",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    7
+   ],
+   "note": "in Steelbeak’s fight; picture $61",
+   "img": "kinds/53.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 84,
+   "id": "$54",
+   "name": "electric ball",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    6
+   ],
+   "note": "in Megavolt’s fight; picture $00",
+   "img": "kinds/54.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "kind": 85,
+   "id": "$55",
+   "name": "electric ball",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    6
+   ],
+   "note": "in Megavolt’s fight; picture $56",
+   "img": "kinds/55.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "kind": 86,
+   "id": "$56",
+   "name": "bar",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    6
+   ],
+   "note": "Darkwing hangs on it (picture $59); picture $59",
+   "img": "kinds/56.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": 87,
+   "id": "$57",
+   "name": "bar",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    6
+   ],
+   "note": "Darkwing hangs on it (picture $59); picture $59",
+   "img": "kinds/57.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": 88,
+   "id": "$58",
+   "name": "bar",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    6
+   ],
+   "note": "Darkwing hangs on it (picture $59); picture $59",
+   "img": "kinds/58.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": 102,
+   "id": "$66",
+   "name": "skull mound",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "picture $33",
+   "img": "kinds/66.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 103,
+   "id": "$67",
+   "name": "flash",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "in Moliarty’s fight; picture $5D",
+   "img": "kinds/67.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -12,
+   "id": "picture $0A",
+   "name": "sparkle",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "no list places it",
+   "img": "kinds/a0a-2.png",
+   "w": 24,
+   "h": 8
+  },
+  {
+   "kind": -22,
+   "id": "picture $14",
+   "name": "gas",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "the gas gun; no list places it",
+   "img": "kinds/a14-2.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -25,
+   "id": "picture $17",
+   "name": "arrow",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "the arrow gas: Darkwing climbs on it; no list places it",
+   "img": "kinds/a17-2.png",
+   "w": 24,
+   "h": 8
+  },
+  {
+   "kind": -33,
+   "id": "picture $1F",
+   "name": "100",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "note": "a diamond taken; no list places it",
+   "img": "kinds/a1f-2.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": -34,
+   "id": "picture $20",
+   "name": "500",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "note": "a bonus taken; no list places it",
+   "img": "kinds/a20-2.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": -35,
+   "id": "picture $21",
+   "name": "1UP",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    5
+   ],
+   "note": "Darkwing’s head taken; no list places it",
+   "img": "kinds/a21-2.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": -36,
+   "id": "picture $22",
+   "name": "first-aid kit",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "left by an enemy: the heart filled; no list places it",
+   "img": "kinds/a22-2.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -37,
+   "id": "picture $23",
+   "name": "small heart bottle",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "left by an enemy: a quarter of the heart ($89F3); no list places it",
+   "img": "kinds/a23-6.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": -38,
+   "id": "picture $24",
+   "name": "gas canister",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "left by an enemy: 10 gas; no list places it",
+   "img": "kinds/a24-2.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -39,
+   "id": "picture $25",
+   "name": "small gas canister",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "note": "left by an enemy: 1 gas ($88FB); no list places it",
+   "img": "kinds/a25-2.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": -1,
+   "id": "hero",
+   "name": "Darkwing Duck",
+   "group": "hero",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "slot 0; no list places it",
+   "img": "kinds/hero.png",
+   "w": 32,
+   "h": 40
+  }
+ ]
+}
