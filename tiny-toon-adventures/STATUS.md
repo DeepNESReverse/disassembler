@@ -150,7 +150,7 @@ reads it; `level.ts`' header has the same list.
 Every frame of the run in play (`$18` = 5, `$4C` = 8, the background on), every tile of lines 0-191
 (above the status bar, which starts at line 193: `runs/lines.ts`) looked up in the nametable the PPU
 drew it from at two points near the tile's corners, against the decoded map at the camera
-(`$82:$81`, `$85:$84`). `runs/check.log`, 2026-11-22: **30 sections, 19 087 frames, 14.1 million
+(`$82:$81`, `$85:$84`). `runs/check.log`, 2026-11-22: **34 sections, 22 304 frames, 16.3 million
 tiles**; 0 differences in 13 sections; the rest:
 
 - **The carrots taken**: metatile 5 (and `$58`, `$6A` in round 4's boss room) blanked by `$D235`
