@@ -7,7 +7,7 @@
 // draws it and laid on the map.
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
-import { mountRunPage } from '/src/maps-run/run-page.js';
+import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
 
 const W = 256, LAST = 231;
@@ -158,8 +158,41 @@ const run = {
   },
 };
 
-mountRunPage({
+/** Where the levels' lists place each object in the run (src/objects-table.ts → spawns.json), and
+ *  each kind's picture by level (src/kinds.ts → kinds.json). */
+const SPOTS = (await (await fetch(LEVELS + 'spawns.json')).json()).spots;
+const KINDS = (await (await fetch(LEVELS + 'kinds.json')).json()).objects;
+const lookOf = (kind, level) => KINDS.find((k) => k.kind === kind && k.sections.includes(level));
+
+let page = null;
+/** The objects the lists place on the level picked, each its kind's picture with its feet at its place. */
+function showSpots() {
+  const lay = document.getElementById('spotLayer');
+  if (!lay || !page) return;
+  const on = document.getElementById('spotBox').checked;
+  const list = SPOTS.filter((s) => s.level === page.cur && lookOf(s.kind, s.level));
+  document.getElementById('spotN').textContent = `(${list.length})`;
+  if (!on) {
+    lay.innerHTML = '';
+    return;
+  }
+  const z = page.z;
+  lay.innerHTML = list
+    .map((s) => {
+      const k = lookOf(s.kind, s.level);
+      const x = s.x - k.w / 2, y = s.y - k.h;
+      return `<img class="spot" src="${LEVELS}${k.img}" alt="" title="${k.id} ${k.name}: placed on movie frame ${s.frame}" style="left:${x * z}px;top:${y * z}px;width:${k.w * z}px;height:${k.h * z}px">`;
+    })
+    .join('');
+}
+
+page = mountRunPage({
   title: 'Battletoads & Double Dragon',
+  css: '.spot{position:absolute;image-rendering:pixelated;opacity:.85;filter:drop-shadow(0 0 2px #ffcf3a);pointer-events:auto}',
+  layersBelow: '<div id="spotLayer"></div>',
+  headerHtml: iconToggle({ id: 'spotBox', icon: `<img src="${LEVELS}kinds/31-2.png" alt="">`, label: 'objects', colour: '#ffcf3a', count: 'spotN', checked: true, title: 'The objects the levels&#39; lists in the cartridge place, where they stand a frame after the spawner takes them in Lobsterzelda and feos&#39;s run: each kind&#39;s picture as the game draws it (the Objects chapter has the table)' }),
+  onPick: () => showSpots(),
+  onZoom: () => showSpots(),
   levelWord: 'level',
   levels: MAPS.map((l) => ({ n: l.n, label: l.label })),
   image: (n) => LEVELS + MAPS.find((l) => l.n === n).src,
@@ -179,3 +212,5 @@ mountRunPage({
     if (el) el.textContent = `x ${x} y ${y}`;
   },
 });
+document.getElementById('spotBox').onchange = showSpots;
+showSpots();
