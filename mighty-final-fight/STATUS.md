@@ -232,13 +232,22 @@ The ones measured (`src/experiments/hack-try.ts`, the run from a frame, the code
 | Infinite lives (Galoob) | `SZKSNIVG`: `$DD4F DEC $3E` → `LDA` | the same to 2 900: lives 3, with it 5 |
 | One hit kills (nolberto82) | `GNVAITEO SNVATTGE`: `$86E5-6` (bank 12) | the run's pads from 590: round 1's slots 12-13 die on 889, 1 153, 1 232 …, with it 748, 750, 2 119 … |
 | Guy is much stronger (Galoob) | `OZSATVOU AGSAYVEZ XTSEAVEE`: `$8656` (bank 12) `LDA $88A8,Y` → `LDA #$40; NOP` | the same deaths as one hit kills |
+| Hit anywhere (nolberto82) | `APVYNEAU TASAXOPO`: `$F867` `$38` → `$18`, `$8952` (bank 8) `$19` → `$0E` | the run's pads from 590: the slots die on 865, 968, 1 385, 1 458, 2 259 |
 | Experience 20 a blow (Galoob) | `OXKAXZSX AXKAUZIA`: `$8AC2` (bank 12) `LDA $05` → `LDA #$20` | frame 1 700: the game level 0 EXP 19, with it level 1 EXP 0 |
 | The special attack costs no energy (terpsfan101) | `SZSANASA`: `$8857` (bank 0) `STA $3A` → `LDA` | frame 1 000: the game's energy 42 after the A + B of frame 953, with it 48 |
 | Maximum level (VisitntX) | `$006B` held at 5 | frame 1 000: the energy 48 with it (the held cell answers the game's reads; the RAM keeps 0) |
 
 **The compares at `$8000-$BFFF`, read-hooked over the whole run** (`hack-try.ts`'s `reads`): `$86E5` is
 read with banks 6 (`$34`), 10 (`$0E`), 12 (`$90`), 2 (`$03`) and 4 (`$C7`) under it: the compare `$90` is
-bank 12's alone; `$86E6` the same with `$04`. The other sets' lines are in `runs/hack-try.txt` (below).
+bank 12's alone; `$86E6` the same with `$04`. Galoob's Guy codes: `$8656-$8658` are read with banks 6, 12,
+4, 8 (and 2 at `$8658`) under them, the compares `$B9 $A8 $88` bank 12's alone. nolberto82's hit anywhere:
+`$8952` read with banks 6, 4, 2, 0 and 8, the compare `$19` bank 8's alone; it lands blows sooner (round
+1's slots die on 865, 968, 1 385 … for 889, 1 153, 1 232 …). Galoob's experience: `$8AC2/$8AC3` read with
+banks 6, 12, 8, 2, 0, the compares `$A5 $05` bank 12's alone. terpsfan101's special: `$8857` read with banks
+6 (`$C1`) and 0 (`$85`), the compare bank 0's. Ours: `$8A92` read with banks 2, 8, 12, 0 — `$2F` bank 12's
+alone; `$8AA1` with 6, 12, 8, 2, 0 — `$20` bank 12's alone. (`runs/hack-try.txt`, the whole run read-hooked
+once a set; its invincible/health/lives lines are an older test that only stood still, the ones above are
+`READS=0 hack-try.ts invincible health lives` → `runs/hack-try-hero.txt`.)
 
 ### Ours
 
@@ -278,6 +287,7 @@ Not committed there (the user pushes through /deploy-queue).
 - **"Always Have Weapon" (`$A9`)**: not tried; which weapon the hero holds is not known.
 - **Music and effects** are not told apart on the maps page (owner 0 for every write).
 - **No art** (logo, font, cover) for xrom; no Capcom bio check needed (Capcom is there).
-- **Our hacks' compares in bank 12** (`$8A92`, `$8AA1`): `runs/hack-try.txt` has the reads; to be set in
-  this section once read.
+- **Known codes not measured one by one**: the energy-at-start, weaker/stronger Cody and Haggar, credits,
+  skip-intro and "Disable Enemy Blocking" codes are decoded and their compares are this cartridge's
+  (`known-codes.ts`), but not played; they are not in cheats.json.
 
