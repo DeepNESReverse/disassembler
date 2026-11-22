@@ -1,10 +1,10 @@
 /**
  * The pictures of xrom.dev's chapter cards (after Chip 'n Dale's), from the TAS on this NES (in step
  * with FCEUX, STATUS §3):
- *   run.mp4 and its poster run.png — America's building: the camera climbs with Billy to the roof
- *     (movie frames FROM-FROM + 300), the game's own frames, lines 0-231, ×2 by nearest pixels, no sound;
- *   maps.webp — mission 1, America (out/levels/1.png), 1824 × 432 halved.
- *   node --experimental-strip-types --no-warnings src/previews.ts <dir>   (~/xrom/public/art/double-dragon-3)
+ *   run.mp4 and its poster run.png — round 1's street: Guy fights the Slum's first thugs (movie frames
+ *     FROM-FROM + 300), the game's own frames, all 240 lines, ×2 by nearest pixels, no sound;
+ *   maps.webp — round 1, the Slum (out/levels/1.png), 2592 × 160 halved.
+ *   node --experimental-strip-types --no-warnings src/previews.ts <dir>   (~/xrom/public/art/mighty-final-fight)
  */
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -16,7 +16,7 @@ import { Run } from './run.ts';
 const out = resolve(process.argv[2] ?? 'out/previews');
 mkdirSync(out, { recursive: true });
 
-const FROM = Number(process.env.FROM ?? 4150), TO = FROM + 300, TOP = 0, LINES = 232, S = 2, COVER = Number(process.env.COVER ?? 4420);
+const FROM = Number(process.env.FROM ?? 1000), TO = FROM + 300, TOP = 0, LINES = 240, S = 2, COVER = Number(process.env.COVER ?? 1140);
 const run = new Run();
 run.to(FROM - 1);
 const parts: Buffer[] = [];
@@ -42,10 +42,10 @@ const ff = spawnSync(
 );
 if (ff.status) throw new Error(`ffmpeg: ${ff.stderr}`);
 
-// Mission 1, America, halved.
+// Round 1, the Slum, halved.
 const im = spawnSync('ffmpeg', [
   '-y', '-loglevel', 'error', '-i', resolve('out/levels/1.png'),
-  '-vf', 'scale=912:216:flags=neighbor',
+  '-vf', 'scale=1296:80:flags=neighbor',
   '-c:v', 'libwebp', '-lossless', '0', '-quality', '82', resolve(out, 'maps.webp'),
 ]);
 if (im.status) throw new Error(`ffmpeg: ${im.stderr}`);

@@ -4,7 +4,7 @@
   "place": "sent in the run",
   "where": "round",
   "groups": {
-   "hero": "The three heroes: the character byte `$34` picks Cody (0), Guy (1, the run’s) or Haggar (2).",
+   "hero": "The three heroes: the character byte $34 picks Cody (0), Guy (1, the run’s) or Haggar (2).",
    "boss": "The rounds’ bosses.",
    "enemy": "The enemies.",
    "food": "Things to pick up: food gives energy back, or experience when the energy is full.",
@@ -14,20 +14,6 @@
  },
  "objects": [
   {
-   "kind": 2,
-   "id": "hero 2",
-   "name": "Haggar (character 2)",
-   "group": "hero",
-   "item": false,
-   "worth": null,
-   "count": 0,
-   "sections": [],
-   "note": "not played in the run: `$34` = 2 put in on the select screen (frame 312), drawn on frame 560",
-   "img": "kinds/h02.png",
-   "w": 24,
-   "h": 40
-  },
-  {
    "kind": 0,
    "id": "hero 0",
    "name": "Cody (character 0)",
@@ -36,14 +22,14 @@
    "worth": null,
    "count": 0,
    "sections": [],
-   "note": "not played in the run: `$34` = 0 put in on the select screen (frame 312), drawn on frame 560",
+   "note": "not played in the run: $34 = 0 put in on the select screen (frame 312), drawn on frame 560",
    "img": "kinds/h00.png",
    "w": 17,
    "h": 31
   },
   {
    "kind": 1,
-   "id": "hero 01",
+   "id": "hero 1",
    "name": "Guy (character 1, the run’s)",
    "group": "hero",
    "item": false,
@@ -60,6 +46,20 @@
    "img": "kinds/h01.png",
    "w": 32,
    "h": 32
+  },
+  {
+   "kind": 2,
+   "id": "hero 2",
+   "name": "Haggar (character 2)",
+   "group": "hero",
+   "item": false,
+   "worth": null,
+   "count": 0,
+   "sections": [],
+   "note": "not played in the run: $34 = 2 put in on the select screen (frame 312), drawn on frame 560",
+   "img": "kinds/h02.png",
+   "w": 24,
+   "h": 40
   },
   {
    "kind": 105,

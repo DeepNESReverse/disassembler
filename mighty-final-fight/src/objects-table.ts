@@ -214,7 +214,7 @@ for (const k of [...kinds.values()].sort((a, b) => a.key.localeCompare(b.key))) 
   const name = NAMES[id] ?? id;
   objects.push({
     kind: k.type,
-    id: k.hero ? `hero ${id.slice(1)}` : `$${id.slice(1).toUpperCase()}`,
+    id: k.hero ? `hero ${Number(id.slice(1))}` : `$${id.slice(1).toUpperCase()}`,
     name,
     group: GROUPS[id] ?? 'other',
     item: (GROUPS[id] ?? '') === 'food',

@@ -212,7 +212,72 @@ The maps show the cartridge's map without them.
   (`src/experiments/food-try.ts 19861 72 168`, walking over it and pressing B) did not pick it up — debt.
 - **Weapons**: what is thrown at the hero — knives (`$2E` from the hooded men, `$06` in rounds 4-5), the
   rolling barrels (`$91`), and the bonus stages' oil drums (`$72`) to break; the run shows no weapon the
-  hero picks up.
+  hero picks up. GameHacking.org has an "Always Have Weapon" cell (`$A9`, CRACKdown; `$C80D` clears it
+  at a new game): not tried here — debt.
+
+## 8. Hacks (`src/hack-sets.ts` → `src/cheats.ts` → `cheats.json`, `fceux/GAME-GENIE.md`, `src/hacks.ts`)
+
+### The known codes (`fceux/KNOWN-CODES.md`, `src/known-codes.ts`)
+
+GameHacking.org's page for this cartridge (CRC32 `3F78037C` = this PRG+CHR's) has 68 entries: 56 Game
+Genie (76 codes, most of them Galoob's book) and 12 RAM. **All 76 codes' compare bytes are this
+cartridge's** (`src/known-codes.ts`: each in its bank; the `$C000-$FFFF` ones in the fixed banks 14-15).
+The ones measured (`src/experiments/hack-try.ts`, the run from a frame, the codes on, without and with):
+
+| set | codes | measured |
+| --- | --- | --- |
+| Start on round 2-5 (terpsfan101) | `PASGIYAA` … `GASGIYAA`: `$C755 LDY #0` → n | from the power-on, frame 700: `$22` (the round's bank) 1-4 for 0, `$61` and `$67` stay 0 — the place moves, the card and the status bar still say round 1 (the stills `round-2.png` … `round-5.png`: the park, Old Town, the factory, the ship) |
+| Invincible (gedowski) | `EAXKNYAA`: `$CF2F` `$00` → `$80` | Guy walks right 120 frames from 600 and stands (`src/experiments/stand-hit.ts 600 120 2000`: hit from 829): frame 2 400 the game's energy 4 and lives 4, with it 48 and 5 |
+| Infinite health (terpsfan101; Galoob's "Protection from most hazards") | `SZXNUPSA`: `$F92B STA $3A` → `LDA` | the same: 4 and 4, with it 48 and 5 |
+| Infinite lives (Galoob) | `SZKSNIVG`: `$DD4F DEC $3E` → `LDA` | the same to 2 900: lives 3, with it 5 |
+| One hit kills (nolberto82) | `GNVAITEO SNVATTGE`: `$86E5-6` (bank 12) | the run's pads from 590: round 1's slots 12-13 die on 889, 1 153, 1 232 …, with it 748, 750, 2 119 … |
+| Guy is much stronger (Galoob) | `OZSATVOU AGSAYVEZ XTSEAVEE`: `$8656` (bank 12) `LDA $88A8,Y` → `LDA #$40; NOP` | the same deaths as one hit kills |
+| Experience 20 a blow (Galoob) | `OXKAXZSX AXKAUZIA`: `$8AC2` (bank 12) `LDA $05` → `LDA #$20` | frame 1 700: the game level 0 EXP 19, with it level 1 EXP 0 |
+| The special attack costs no energy (terpsfan101) | `SZSANASA`: `$8857` (bank 0) `STA $3A` → `LDA` | frame 1 000: the game's energy 42 after the A + B of frame 953, with it 48 |
+| Maximum level (VisitntX) | `$006B` held at 5 | frame 1 000: the energy 48 with it (the held cell answers the game's reads; the RAM keeps 0) |
+
+**The compares at `$8000-$BFFF`, read-hooked over the whole run** (`hack-try.ts`'s `reads`): `$86E5` is
+read with banks 6 (`$34`), 10 (`$0E`), 12 (`$90`), 2 (`$03`) and 4 (`$C7`) under it: the compare `$90` is
+bank 12's alone; `$86E6` the same with `$04`. The other sets' lines are in `runs/hack-try.txt` (below).
+
+### Ours
+
+- **The special move from level 0**: `AAUSZLLA AAKILLPA` — `$D33A` `$03` → `$00` and `$D343` `$01` → `$00`
+  (the fixed bank: the level compares of §7's gate). `hack-try.ts specialAtOnce`: Guy at level 0, B held
+  from 605 and right pressed on 610: the hero's state `$30` takes 0, 3, `$0C` (a blow) in the game, 0, 3,
+  `$27` (Guy's special, `$FCCF`) with it.
+- **Every blow raises a level**: `AEOAXXYZ AEXAOZAZ` — `$8A92` `$2F` → `$00` and `$8AA1` `$20` → `$00`
+  (bank 12: both `BCC $8AC2` past the level-up made to fall through). `hack-try.ts levelPerBlow`: frame
+  1 300, the game level 0 EXP 16 energy 42, with it level 3 EXP 0 energy 72. (One code alone was not
+  enough: with `$8A92` only, the thresholds under 100 keep their own branch, level 0 at 1 300.)
+
+### The chapter
+
+`src/cheats.ts` → `cheats.json` (15 cheats, 21 codes and one held cell, the cartridge's PRG+CHR SHA-1);
+`src/hacks.ts` → `~/xrom/public/hacks/mighty-final-fight`: the four round starts as stills, and four
+clips — invincible (Guy stands among round 1's thugs: the game's bar empties, with it it stays), one hit
+kills (the run's own pads), the special move from level 0, every blow a level (the LEVEL bar under the
+field, labels below).
+
+## 9. On the local xrom
+
+`~/xrom/src/content/games.ts`: 'mighty-final-fight' (after double-dragon-3: Run, Maps, Hacks, Objects;
+no art), a RELEASES row in `src/components/site/model.ts`; `public/maps/mighty-final-fight`
+(`src/public.ts`, then `scripts/repack-maps-png.mjs`), `public/art/mighty-final-fight` (`src/previews.ts`,
+`src/objects-preview.ts`, `scripts/tile-media.mjs`), `public/hacks/mighty-final-fight` (`src/hacks.ts`).
+Not committed there (the user pushes through /deploy-queue).
 
 ## Debt
+
+- **Food not eaten in play**: the eating code and its tables are read (§7), but putting the hero on the
+  apple of round 4-3 (`food-try.ts`) did not pick it up; the condition of `$9ED2` (the hero's state and
+  blow `$A7`, the touch) is not worked out. The things `$62`/`$63` (food in the table, not in the run) and
+  `$69` (round 4's lift, `i5e`) are not seen eaten either.
+- **The special move's name and look per character** (Cody `$23`, Haggar `$10`): only Guy's (`$27`) was
+  started; the per-level damage tables (§7) are read but not set beside the blows `$A7` by name.
+- **"Always Have Weapon" (`$A9`)**: not tried; which weapon the hero holds is not known.
+- **Music and effects** are not told apart on the maps page (owner 0 for every write).
+- **No art** (logo, font, cover) for xrom; no Capcom bio check needed (Capcom is there).
+- **Our hacks' compares in bank 12** (`$8A92`, `$8AA1`): `runs/hack-try.txt` has the reads; to be set in
+  this section once read.
 

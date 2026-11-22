@@ -70,7 +70,7 @@ for (const n of [0, 2]) {
   }
   const id = `h0${n}`;
   writeFileSync(`out/levels/kinds/${id}.png`, encodePng(px, w, h, 1));
-  kinds.objects.unshift({
+  kinds.objects.push({
     kind: n,
     id: `hero ${n}`,
     name: NAMES[id],
@@ -79,11 +79,14 @@ for (const n of [0, 2]) {
     worth: null,
     count: 0,
     sections: [],
-    note: `not played in the run: \`$34\` = ${n} put in on the select screen (frame 312), drawn on frame ${AT}`,
+    note: `not played in the run: $34 = ${n} put in on the select screen (frame 312), drawn on frame ${AT}`,
     img: `kinds/${id}.png`,
     w,
     h,
   });
   console.log(`${id} ${NAMES[id]}: ${list.length} sprites, ${w}×${h}`);
 }
+// The three heroes first, in the character's order (Cody 0, Guy 1, Haggar 2).
+type Row = { group: string; kind: number };
+kinds.objects.sort((a: Row, b: Row) => Number(b.group === 'hero') - Number(a.group === 'hero') || (a.group === 'hero' ? a.kind - b.kind : 0));
 writeFileSync('out/levels/kinds.json', JSON.stringify(kinds, null, 1) + '\n');

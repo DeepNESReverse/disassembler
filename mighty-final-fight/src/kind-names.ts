@@ -111,7 +111,7 @@ export const WORDS = {
   place: 'sent in the run',
   where: 'round',
   groups: {
-    hero: 'The three heroes: the character byte `$34` picks Cody (0), Guy (1, the run’s) or Haggar (2).',
+    hero: 'The three heroes: the character byte $34 picks Cody (0), Guy (1, the run’s) or Haggar (2).',
     boss: 'The rounds’ bosses.',
     enemy: 'The enemies.',
     food: 'Things to pick up: food gives energy back, or experience when the energy is full.',

@@ -1,6 +1,6 @@
 /**
  * The maps for xrom.dev: a folder of static files with no ROM in it (after Chip 'n Dale's).
- *   node --experimental-strip-types --no-warnings src/public.ts <dir>   (~/xrom/public/maps/double-dragon-3)
+ *   node --experimental-strip-types --no-warnings src/public.ts <dir>   (~/xrom/public/maps/mighty-final-fight)
  *
  * The page is the shared maps page bundled with the run (src/play/player.js → one module,
  * player.js), fed cart.bin.gz instead of the ROM: the 256 KB of CHR with only the 1 KB banks the
@@ -18,7 +18,7 @@ import { romFile } from './rom.ts';
 import { BANKS, SIZE } from './take-pack-layout.ts';
 
 const repo = resolve(import.meta.dirname, '..');
-const out = resolve(process.argv[2] ?? resolve(repo, 'out/public/double-dragon-3'));
+const out = resolve(process.argv[2] ?? resolve(repo, 'out/public/mighty-final-fight'));
 const levels = resolve(repo, 'out/levels');
 mkdirSync(resolve(out, 'maps-run'), { recursive: true });
 
@@ -72,7 +72,7 @@ writeFileSync(
   resolve(out, 'levels.json'),
   JSON.stringify(
     {
-      word: 'mission',
+      word: 'round',
       levels: maps.map((l) => ({
         n: l.n,
         name: l.label,
@@ -109,7 +109,7 @@ await esbuild.build({
 });
 writeFileSync(
   resolve(out, 'index.html'),
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Double Dragon III: The Sacred Stones — maps</title></head>
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Mighty Final Fight — maps</title></head>
 <body><script>window.CART_PACK='cart.bin.gz'</script><script type="module" src="player.js"></script></body></html>
 `,
 );

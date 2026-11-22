@@ -1,0 +1,144 @@
+{
+  "game": "Mighty Final Fight",
+  "for": "the USA cartridge",
+  "roms": [
+    "cc5bac121d94b23d7581f4f443dd42f6cfe8eb67"
+  ],
+  "source": "mighty-final-fight/STATUS.md §8, fceux/GAME-GENIE.md",
+  "cheats": [
+    {
+      "id": "round-2",
+      "name": "Start on round 2 — Riverside",
+      "pick": "start",
+      "note": "a new game begins in round 2's place (terpsfan101’s code, §8)",
+      "genie": [
+        "PASGIYAA"
+      ]
+    },
+    {
+      "id": "round-3",
+      "name": "Start on round 3 — Old Town",
+      "pick": "start",
+      "note": "a new game begins in round 3's place (terpsfan101’s code, §8)",
+      "genie": [
+        "ZASGIYAA"
+      ]
+    },
+    {
+      "id": "round-4",
+      "name": "Start on round 4 — Factory",
+      "pick": "start",
+      "note": "a new game begins in round 4's place (terpsfan101’s code, §8)",
+      "genie": [
+        "LASGIYAA"
+      ]
+    },
+    {
+      "id": "round-5",
+      "name": "Start on round 5 — Bay Area",
+      "pick": "start",
+      "note": "a new game begins in round 5's place (terpsfan101’s code, §8)",
+      "genie": [
+        "GASGIYAA"
+      ]
+    },
+    {
+      "id": "invincible",
+      "name": "Invincible",
+      "note": "blows do not reach the hero (gedowski’s code, §8)",
+      "genie": [
+        "EAXKNYAA"
+      ]
+    },
+    {
+      "id": "health",
+      "name": "Infinite health",
+      "note": "the energy never drops (terpsfan101’s code, §8)",
+      "genie": [
+        "SZXNUPSA"
+      ]
+    },
+    {
+      "id": "lives",
+      "name": "Infinite lives",
+      "note": "a life lost is not counted (Galoob’s code, §8)",
+      "genie": [
+        "SZKSNIVG"
+      ]
+    },
+    {
+      "id": "one-hit",
+      "name": "One hit kills",
+      "note": "an enemy falls to one blow (nolberto82’s code, §8)",
+      "genie": [
+        "GNVAITEO",
+        "SNVATTGE"
+      ]
+    },
+    {
+      "id": "guy-strong",
+      "name": "Guy is much stronger",
+      "note": "Guy's every blow takes 64 (Galoob’s code, §8)",
+      "genie": [
+        "OZSATVOU",
+        "AGSAYVEZ",
+        "XTSEAVEE"
+      ]
+    },
+    {
+      "id": "exp-20",
+      "name": "Experience 20 a blow",
+      "note": "every blow gives 20 experience (Galoob’s code, §8)",
+      "genie": [
+        "OXKAXZSX",
+        "AXKAUZIA"
+      ]
+    },
+    {
+      "id": "special-free",
+      "name": "The special attack costs no energy",
+      "note": "A + B no longer takes energy (terpsfan101’s code, §8)",
+      "genie": [
+        "SZSANASA"
+      ]
+    },
+    {
+      "id": "hit-anywhere",
+      "name": "Hit anywhere",
+      "note": "blows land whatever the depth (nolberto82’s code, §8)",
+      "genie": [
+        "APVYNEAU",
+        "TASAXOPO"
+      ]
+    },
+    {
+      "id": "max-level",
+      "name": "Maximum level",
+      "note": "held RAM $006B = 5 (VisitntX’s code, §8)",
+      "ram": [
+        {
+          "address": "$006B",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": "special-at-once",
+      "name": "The special move from level 0",
+      "note": "B held + forward starts the character's special move at any level (ours, §8)",
+      "genie": [
+        "AAUSZLLA",
+        "AAKILLPA"
+      ]
+    },
+    {
+      "id": "level-per-blow",
+      "name": "Every blow raises a level",
+      "note": "a blow that gives experience levels up, to the character's last level (ours, §8)",
+      "genie": [
+        "AEOAXXYZ",
+        "AEXAOZAZ"
+      ]
+    }
+  ]
+}
