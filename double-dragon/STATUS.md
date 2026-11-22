@@ -201,26 +201,81 @@ the world's (level.ts `worldTile`):
   | a | punch (B) | 15 | 1 heart |
   | b | knee (on a held enemy) | 12 | first at 2 hearts in the run |
   | c, d | — (the same wind-up pose) | 10, 10 | first at 3 and 4 hearts in the run |
-  | e | the kick behind (Left+A facing right) | 03 | 6 hearts on |
+  | e | Left+A facing right with no enemy near (§8 below) | 03 | 6 hearts on |
   | f | — | 03 | |
 
   Attacks 7 and 9 share attack 0's record. `moves-try.ts 1000` (the enemies' slots emptied, `$40` held
   at 0-6, each pad sequence from the same state): B is always attack `a`, A always `0`; A+B is attack 1
-  at 1-2 hearts and 2 from 3 hearts on; Left+A facing right is `0` up to 5 hearts and `e` at 6 and 7.
+  at 1-2 hearts and 2 from 3 hearts on; Left+A facing right is `0` up to 5 hearts and `e` at 6 and 7 —
+  with the enemies' slots empty. With the gang near (the run's frame 1 030, `$40` held at 6) the same
+  Left+A stays attack `0`: the `$AAF7` gate also reads the enemy in reach (`$0425`, `$03A8,Y`); what it
+  wants of him is debt, and the Hacks chapter has no clip of it.
 - **The code's gates on `$40`** (bank 6, each skipped when `$32` ≠ 0): `$AB79` ≥ 1 (2 hearts), `$9052`
   and `$AC62` ≥ 2 (3 hearts; `$AC62` picks the grab's move from `$ACAF` by the enemy's type), `$ACC3`
   ≥ 3 (4 hearts), `$AD10` ≥ 4 (5 hearts), `$AAF7` ≥ 5 (6 hearts: the kick behind, above), `$AB35` ≥ 6
   (7 hearts: action `$0F` when the attack is `d`). The gates on a held enemy need one in reach; naming
   each of them by experiment is debt.
 
+## 9. The known codes (`fceux/KNOWN-CODES.md`, `src/known-codes.ts`, `src/experiments/known-try.ts`)
+
+- **Gathered**: GameHacking.org's page for this cartridge (https://gamehacking.org/game/29402, CRC32
+  `0F1CC048` = our PRG+CHR's), read in the app's browser pane on 2026-11-22: 113 entries (Game Genie and
+  RAM), with their authors; the Galoob book's codes are the ones credited to Galoob. The notes behind
+  "Info/Note" were not read (a window the site serves through its bot check).
+- **Decoded** (`known-codes.ts`): 122 Game Genie codes; 4 whose compare byte no bank holds at that
+  address (`PAVUELZA` `$BB68`, gedowski's Weapon Modifier written as raw `A8EC?29:A9`), 41 that take in
+  more than one bank (the 6-letter ones at `$8000-$BFFF`, no compare: drgonzo7's life codes, Daniel T's).
+- **Tried on the run** (two machines from the same frame, the code on in one, `known-try.ts <n> <from>
+  <to>`):
+
+  | # | code | by | on this cartridge |
+  | --- | --- | --- | --- |
+  | 48 | OSOLIAEI | rimsky82 | works: `48 1000 1900 --pads 900:0` (Billy stands among the gang): the game's energy `$03B4` $40 → $28, the code's stays $40; bank 4's `$B094 STA $03D0,X` → `STA $03D1,X` |
+  | 47 | `03B4:50` | Phil The Hammer, dlong | works: held at $50 (the bar is full at $40) |
+  | 52 | SXSTPTVG | rimsky82 | works: `52 1000 1400 --pads 400:0 --poke 3b4:2`: the game's lives `$43` 2 → 1, the code's stay 2 (`$E6D1 DEC $43` → `LDA`) |
+  | 50 | `0043:04` | Phil The Hammer | works: held at 4 |
+  | 56 | SZKYAUSE | rimsky82 | works: the clock `$0505` stays 199 (the game's 195 by frame 1 400; `$F340 STA` → `LDA`) |
+  | 38 | AAUNYLPA | Galoob | works: the same (`$F33F` 1 → 0, the clock's step) |
+  | 42 | VKKYXLVT | Tony Hedstrom | works: 3 hearts by frame 1 400, 5 by 2 200 on the run's pads (the game's 1; `$FBC2 INC $42` → `DEC $42`) |
+  | 39 | EKINNL | drgonzo7 | works: 6 hearts by frame 1 800 (`$FBDE JMP $FBD7` → `JMP $FBC0`) |
+  | 25 | SXSNKLSA | Tony Hedstrom | works: no heart at 1000 points (frame 3 700: the game's 2 hearts, the code's 1) |
+  | 107 | PEKNSLAE | gedowski | works: the counter starts again at 900, not 0 (frame 3 700: 0984 for the game's 0075) |
+  | 95 | LEXTIZAA | olafurson | works differently: `$E2A5` is the value `$E2A4`-`$E2B0` fills the player's saved state `$06AB-$06B6` with, restored into `$3D-$48` (`$F467`): 4 hearts and 318 points at frame 1 000 |
+  | 91 | AEUTLZZE | Galoob | works: 8 in `$43` at frame 1 000 (the game's 2) |
+  | 96 | `0040:07` | Phil The Hammer | works differently: 8 hearts (`$40` = 7), past the game's top (6, §8) |
+  | 58 | AAEXUTZA | MasterGrand | works: `58 1000 1900 --pads 900:0`: energy stays $40 and Billy is not moved (x 110 against the game's 72); bank 4's `$AE0A BCC +2` → `BCC +0` |
+  | 74 | one hit kills (6 codes) | nolberto82 | changes the enemies' energy (`$03B5`/`$03B6` at 0 and 8 where the game's differ), not looked at by eye: debt |
+  | 88 | *EXVGYAA + *AVNLGAA | gedowski | works with P (mission 2); with Z mission 3 begins in its third area (2:2), with L the game goes to 3:3, an area past the tables (a room with a bed and a sofa, `runs/gg-L.png` of the first try): `$E7AC` is `LDA #n` before `STA $3D` **and** `STA $3E`, `$F46B` the `LDY #n` the state's restore starts at |
+  | 63 | `003D:??` | VisitntX | held, it pins the mission (the game's own `$E73E INC $3D` is answered with the held value) — not a start: set once at frame 14, the game writes 0 at `$E7AD` on frame 15 |
+
+  The others are left untried (debt), each decoded in `known-codes.ts`.
+
+## 10. Our own (`src/hack-sets.ts`, `src/cheats.ts` → `cheats.json`, `fceux/GAME-GENIE.md`, `src/hacks.ts`)
+
+- **Start at mission 2, 3 or 4**: gedowski's two codes with the second letter kept at P: `$E7AC` = the
+  mission, `$F46B` = 1 (the restore keeps `$3D` and brings back `$3E` = 0). From power-on with the run's
+  Start (frame 14), then no presses: `$3D:$3E` = 1:0 from frame 576, 2:0 from 575, 3:0 from 573; the
+  background CHR banks `$12`, `$13`, `$17` (areas 2, 3, 7's); energy $3A/$40/$40. `PEXVGYAA/ZEXVGYAA/
+  LEXVGYAA + PAVNLGAA`. Both bytes in the fixed bank.
+- **Seven hearts**: `0040:06` held (the game's top, §8), after Phil The Hammer's `0040:07` (8 hearts).
+- `cheats.json`: 11 cheats (8 known, 3 + 1 ours), 14 codes; every code in `fceux/GAME-GENIE.md`.
+- **The clips** (`src/hacks.ts out/hacks`, through alien-3's player Cheats): energy (the status bar,
+  the game's 10 ticks against the code's 14 at frame 1 890), invincible (Billy stands where the game's is
+  knocked down), time (199 against 196), hearts (the game's 1 heart, the codes' 3, 6 and 7 at frame
+  1 550), higher jump, the three missions after their cards. No clip for the lives (a death is long to
+  reach) and none for the kick behind (§8).
+
 ## Mode B
 
 Mode B (the title menu's MODE B 1PLAYER / 2PLAYER, §2) is the duels: not taken apart here. The code's
-`$32` ≠ 0 skips every heart gate and the experience (§8), so all moves are open there — by the code; not
-played.
+heart gates and the experience (§8) are all skipped when `$32` ≠ 0; `$32` is 0 on every frame of the
+run, and the fixed bank only ever writes 0 there (`$E246`, `$E7EA`): what makes it non-zero (Mode B is a
+guess) is not found.
 
 ## Debt
 
+- The known codes left untried (§9), and nolberto82's One Hit Kills looked at by eye.
+- The area 3:3 gedowski's L reaches (a room past the tables): what it is.
 - The event patches of bank 1 (§5) as a layer on the maps.
 - The wave records (§7) decoded into the enemies' places.
 - Which move each heart gate opens on a held enemy (§8: `$AB79`, `$9052`, `$AC62`, `$ACC3`, `$AD10`,

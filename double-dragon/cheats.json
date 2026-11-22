@@ -1,0 +1,111 @@
+{
+  "game": "Double Dragon",
+  "for": "the USA cartridge",
+  "roms": [
+    "96356da50ff4cd4e3d399181ac19dafbf298eea8"
+  ],
+  "source": "double-dragon/STATUS.md §9-§10, fceux/GAME-GENIE.md",
+  "cheats": [
+    {
+      "id": "energy",
+      "name": "Infinite energy",
+      "note": "a blow never takes Billy’s energy (rimsky82’s code, §9)",
+      "genie": [
+        "OSOLIAEI"
+      ]
+    },
+    {
+      "id": "invincible",
+      "name": "Invincible",
+      "note": "a blow neither hurts nor knocks Billy back (MasterGrand’s code, §9)",
+      "genie": [
+        "AAEXUTZA"
+      ]
+    },
+    {
+      "id": "lives",
+      "name": "Infinite lives",
+      "note": "a life lost is not counted (rimsky82’s code, §9)",
+      "genie": [
+        "SXSTPTVG"
+      ]
+    },
+    {
+      "id": "time",
+      "name": "Infinite time",
+      "note": "the clock stays (rimsky82’s code, §9)",
+      "genie": [
+        "SZKYAUSE"
+      ]
+    },
+    {
+      "id": "hearts-quick",
+      "name": "Hearts very quickly",
+      "pick": "hearts",
+      "note": "the experience’s hundreds count down past 0 (Tony Hedstrom’s code, §9)",
+      "genie": [
+        "VKKYXLVT"
+      ]
+    },
+    {
+      "id": "heart-each-hit",
+      "name": "A heart every hit",
+      "pick": "hearts",
+      "note": "every scoring hit gives a heart (drgonzo7’s code, §9)",
+      "genie": [
+        "EKINNL"
+      ]
+    },
+    {
+      "id": "hearts-7",
+      "name": "Seven hearts",
+      "pick": "hearts",
+      "note": "all seven hearts and every move they open (held RAM $40 = 6; ours after Phil The Hammer’s, §10)",
+      "ram": [
+        {
+          "address": "$0040",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "id": "higher-jump",
+      "name": "Higher jump",
+      "note": "two bytes of the jump’s tables 8 → 14 (Retrocheats’ code, §9)",
+      "genie": [
+        "TEVLNSAE",
+        "TENLXSAE"
+      ]
+    },
+    {
+      "id": "mission-2",
+      "name": "Start at mission 2",
+      "pick": "mission",
+      "note": "a new game at mission 2, its first area (ours after gedowski’s, §10)",
+      "genie": [
+        "PEXVGYAA",
+        "PAVNLGAA"
+      ]
+    },
+    {
+      "id": "mission-3",
+      "name": "Start at mission 3",
+      "pick": "mission",
+      "note": "a new game at mission 3, its first area (ours after gedowski’s, §10)",
+      "genie": [
+        "ZEXVGYAA",
+        "PAVNLGAA"
+      ]
+    },
+    {
+      "id": "mission-4",
+      "name": "Start at mission 4",
+      "pick": "mission",
+      "note": "a new game at mission 4, its first area (ours after gedowski’s, §10)",
+      "genie": [
+        "LEXVGYAA",
+        "PAVNLGAA"
+      ]
+    }
+  ]
+}
