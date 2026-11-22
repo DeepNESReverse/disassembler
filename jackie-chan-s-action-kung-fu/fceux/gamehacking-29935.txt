@@ -1,0 +1,42 @@
+# https://gamehacking.org/game/29935  (Jackie Chan's Action Kung Fu (USA), NES-V5-USA, 256K, CRC32 45A41784), read 2026-11-22 in the app's browser
+0 180o Spin Kicks on pick-up by Galoob|Game Genie|AESISNPA
+0 360o Spin Kicks on pick-up by Galoob|Game Genie|AESIVYYA
+0 Sky Attacks on pick-up by Galoob|Game Genie|AESINYYA
+0 Tornado Attacks on pick-up by Galoob|Game Genie|AESIKYYA
+3 Jade Orbs on Pickup by Letzter_wunsch|Game Genie|LEEKXLPA
+9 360o Spin Kicks on pick-up by Galoob|Game Genie|PESIVYYE
+9 Sky Attacks on pick-up by Galoob|Game Genie|PESINYYE
+9 Tornado Attacks on pick-up by Galoob|Game Genie|PESIKYYE
+Auto-Scroll by CRACKdown|Standard|00E1:??
+Enemy Modifiers by Abystus|Standard|0086:?? 0087:?? 0088:?? 0089:?? 008A:?? 008B:?? 008C:?? 008D:??
+Fake Infinite energy by BigBossman|Game Genie|STLLXN
+Get One Red Ball Item For 1-Up by Rune|Standard|0704:63
+Hit Anywhere by nolberto82|Game Genie|GKKEAZSK OVKEPXPA XEKEZZEP
+Infinite "Rolling" Technique by Rune|Standard|0705:09
+Infinite Continues by Rune|Standard|0701:09
+Infinite Energy by VisitntX|Standard|0702:06
+Infinite First Special by VisitntX|Standard|0703:05
+Infinite Health by Unknown|Standard|04A6:1E
+Infinite Health by electric_jimi|Game Genie|VXEGXXSE
+Infinite Health by Rune|Standard|0702:07
+Infinite Lives by Unknown|Standard|005C:09
+Infinite Second Special by VisitntX|Standard|0705:09
+Infinite special attacks by Galoob|Game Genie|SXSKEXVK
+Infinite Time by Whipon|Game Genie|SZUAOAAX
+Infinite Time In Bonus Round by Rune|Standard|0054:09 0055:09
+Invincibility by VisitntX|Game Genie|ESSINLEY
+Invincible by CRACKdown|Standard|0660:00
+Jump in Midair by CRACKdown|Standard|00AA:00
+Jump in Midair by nolberto82|Game Genie|AEOTTIGA
+Less energy from Energy Bowl by Galoob|Game Genie|PAVGXZZA
+Level Modifier by Rune|Standard|00C5:??
+Level Select by ReyVGM|Standard|005F:??
+Max energy from Energy Bowl by Galoob|Game Genie|TAVGXZZA
+Night Mode by CRACKdown|Standard|0185:01 0186:0C 0187:0F 0189:01 018A:22 018B:11 018D:01 018E:11 018F:04 0199:37 019B:25 019D:20 019F:27
+No Health For Bosses by Rune|Standard|0039:00
+Rise Jump by CRACKdown|Standard|00A3:00
+Slippery Floors by CRACKdown|Standard|00E1:10
+Special Modifier by CRACKdown|Standard|0706:??
+Start With Lots Of Lives by Brian Johnson|Game Genie|YUZELK
+Take Less Damage by Horacioatlanta|Game Genie|PTYSEK
+Walk Behind Scenery by CRACKdown|Standard|0600:07

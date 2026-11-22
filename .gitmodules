@@ -166,3 +166,9 @@
 [submodule "tiny-toon-adventures/libs/maps-run"]
 	path = tiny-toon-adventures/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "jackie-chan-s-action-kung-fu/libs/nes"]
+	path = jackie-chan-s-action-kung-fu/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "jackie-chan-s-action-kung-fu/libs/maps-run"]
+	path = jackie-chan-s-action-kung-fu/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run

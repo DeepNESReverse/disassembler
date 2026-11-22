@@ -1,0 +1,9 @@
+{
+  "name": "jackie-chan-s-action-kung-fu",
+  "private": true,
+  "type": "module",
+  "description": "Jackie Chan's Action Kung Fu (USA): every stage drawn whole from the cartridge, with a TAS over it.",
+  "scripts": {
+    "setup": "npm --prefix libs/nes ci && ln -sfn libs/nes/node_modules node_modules"
+  }
+}

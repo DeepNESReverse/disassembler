@@ -30,6 +30,7 @@ One folder per game:
 | [`double-dragon-3/`](double-dragon-3) | All five missions (America, China, Japan, Italy, Egypt) drawn from the cartridge and checked frame by frame, Xipo's TAS played over them in step with FCEUX, every kind of enemy and boss, Chin and Ranzou who join, the items, the known Game Genie codes checked and our own. |
 | [`double-dragon/`](double-dragon) | All four missions drawn from the cartridge (rows of tiles shared by screens, the warehouse unpacked from a command stream) and checked frame by frame, Alyosha's TAS played over them in step with FCEUX, every kind of enemy, the weapons, the hearts and the moves they open, the known Game Genie codes checked and our own. |
 | [`tiny-toon-adventures/`](tiny-toon-adventures) | All twenty-three stage parts of the six rounds drawn from the cartridge and checked frame by frame, Kaylee's TAS played over them in step with FCEUX, every kind of object, the keys and the items, the known Game Genie codes checked and our own. |
+| [`jackie-chan-s-action-kung-fu/`](jackie-chan-s-action-kung-fu) | Jackie Chan's Action Kung Fu (USA): DreamYao's TAS captured in FCEUX and played in step on the headless NES; the stages, objects and hacks follow. |
 
 ## Getting it
 
