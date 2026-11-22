@@ -8,7 +8,7 @@
 // The page's levels are src/maps.ts's zones in the game's order.
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
-import { mountRunPage } from '/src/maps-run/run-page.js';
+import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
 
 const W = 256, TOP = 0, H = 240;
@@ -17,6 +17,8 @@ const PUBLIC = !!window.CART_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
 /** The page's levels (src/maps.ts → maps.json). */
 const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
+/** The things to pick up the zones' lists place (src/items.ts): where each lies, when the run takes it. */
+const ITEMS = (await (await fetch(LEVELS + 'items.json')).json()).items;
 
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
@@ -191,7 +193,55 @@ page = mountRunPage({
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
   effectsTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
+  css: '.isp{position:absolute;image-rendering:pixelated;pointer-events:none}.isp.glow{filter:drop-shadow(0 0 2px #ffcf3a) drop-shadow(0 0 4px #ffcf3a)}.item{position:absolute;border:3px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #0008,0 0 14px #ffcf3a;pointer-events:none}.item b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#ffcf3a;color:#000;font:bold 12px system-ui;padding:0 5px;border-radius:3px}.item.off{border-style:dashed;opacity:.8}',
+  layersBelow: '<div id="itemLayer"></div>',
+  headerHtml: iconToggle({
+    id: 'itemBox',
+    icon: `<img src="${LEVELS}kinds/0b.png" alt="">`,
+    label: 'items',
+    colour: '#ffcf3a',
+    count: 'itemN',
+    checked: false,
+    title: 'What the zones&#39; lists place to pick up — apples, flowers, stars, acorns, the big red crates, the red ball — as the game draws each, where it lies; numbered in the order Aglar&#39;s run takes them (a dashed ring: one the run leaves). The small crates are part of the map',
+  }),
+  onPick: () => showItems(),
+  onZoom: () => showItems(),
   onMouse: (x, y) => {
     document.getElementById('pos').textContent = `x ${x} y ${y}`;
   },
 });
+
+/** Which items the frame last drawn shows (the layer is redrawn when it changes): one taken is
+ *  gone from the frame it is taken. */
+let itemsKey = '';
+const showing = (it, f) => f === undefined || !(it.taken !== null && it.taken <= f);
+run.onFrame = () => {
+  const f = window.takeFrame;
+  const key = ITEMS.map((it) => +showing(it, f)).join('');
+  if (key !== itemsKey) (itemsKey = key), showItems();
+};
+
+/** The items on the page's map: the picture always, the switch adding a glow and a ring. */
+function showItems() {
+  const lay = document.getElementById('itemLayer');
+  if (!lay || !page) return;
+  const z = page.z;
+  const f = window.takeFrame;
+  const list = ITEMS.filter((it) => it.level === page.cur && showing(it, f));
+  document.getElementById('itemN').textContent = `(${list.length})`;
+  const mark = document.getElementById('itemBox').checked;
+  const ring = Math.max(32, 32 * z);
+  lay.innerHTML = list
+    .map((it) => {
+      const pic = `<img class="isp${mark ? ' glow' : ''}" src="${LEVELS}${it.img}" alt="" style="left:${it.x * z}px;top:${it.y * z}px;width:${it.w * z}px;height:${it.h * z}px">`;
+      if (!mark) return pic;
+      const cx = it.x + it.w / 2;
+      const cy = it.y + it.h / 2;
+      const id = it.kind.toString(16).toUpperCase().padStart(2, '0');
+      const title = `${it.name} ($${id}), entry ${it.entry} of the zone&#39;s list, at x ${it.x}, y ${it.y}${it.taken !== null ? `, taken on frame ${it.taken}` : ', left by the run'}`;
+      return pic + `<div class="item${it.n ? '' : ' off'}" style="left:${cx * z - ring / 2}px;top:${cy * z - ring / 2}px;width:${ring}px;height:${ring}px" title="${title}">${it.n ? `<b>${it.n}</b>` : ''}</div>`;
+    })
+    .join('');
+}
+document.getElementById('itemBox').onchange = showItems;
+showItems();

@@ -169,3 +169,56 @@ the game as FCEUX had it after movie frame f.
   frames 2 000-2 300) and `maps.webp` (zone 0's wires over its street).
 - **Not done yet** (debt): the sound's writes are not told apart as music and effects (the page's
   two switches play the same); zones A, C and E have no run.
+
+## 7. What the zones place (`src/objects.ts`)
+
+- **Slots**: 16, arrays at `$0400 + slot` (`$0400` flags, `$0420` picture, `$0440/$0450` screen y/x,
+  `$04D0` live (bit 7), `$04E0` handler, `$04F0/$0500` x, `$0510/$0520` y, `$0570`, `$0590` the list
+  entry). Slot 0 is Chip, 1 Dale, 2-5 what they carry or throw, 6-15 what the lists place
+  (`src/experiments/cells-over.ts` and a RAM dump of frames 2 150-2 170; `src/who-writes.ts 100 700
+  596 59f` / `4e6 4ef`: `$C23E` clears `$0590-$059F` to `$FF` at a zone's start, `$8163` of PRG bank 4
+  writes the handler).
+- **The lists** (bank 4, `$8000`): per zone six pointers — x high (the screen across the grid,
+  `$8193/$81A2`), x low (`$81B1/$81C0`), y high (the grid row, `$81CF/$81DE`, compared with the
+  camera's row `$FB`), y low (`$81ED/$81FC`), kind (`$820B/$821A`) and one byte per grid row
+  (`$8229/$8238`). Each zone's lists lie one after another (x high, x low, y high, y low, kind), so
+  a list is (x low − x high) long, its last entry `$FF` everywhere (the end mark). Zone 0 75 entries,
+  A 30, B 72, C 56, D 96, E 73, F 40, G 82, H 52, I 44, J 70.
+- `$80FA-$818F`: an entry not already in a slot takes a free one of 6-15 (kind `$53` always slot
+  2), its place to `$04F0-$0520`, and the kind's record of four bytes at bank 4's `$9028 + 4 kind`:
+  flags (`$0400`, bit 6 to `$04D0`), handler (`$04E0`), picture (`$0420`), `$0570`.
+- **Against the run** (`src/experiments/spawns-check.ts`, the FCEUX capture): every time a slot
+  takes an entry its place is the list's and its handler the kind's record's — 515 of 515 in the
+  eight zones played, but for 10 at frames 1-6 (the power-on RAM, before the game runs).
+- **Starting any zone** (`src/experiments/zone-start.ts`): the game's start sets the zone with
+  `$C60A LDA #$00 / STA $31`; the value at `$C60B` (Game Genie, compare `$00`) is the zone. A, C, E
+  and J started from the title: `$31` 1, 3, 5, `$0A`, Chip in the zone's first screen
+  (`runs/zone-start/`).
+
+## 8. The objects table (`src/objects-table.ts` → `out/levels/kinds.json`, `kinds/`)
+
+- The sprite drawer `$8100` (bank 5) is called with the slot in X; it writes the slot's sprites to
+  `$0200` at `$819A-$81BE`. So a sprite belongs to the slot whose drawer last wrote its tile (exec
+  hook at `$8100`, until its `RTS` at `$8135` or `$81D7`). A slot from a list is keyed by its entry's
+  kind; one that came from no entry (thrown, carried, sent) by its handler (`h` + hex).
+- The run draws 94 of the kinds; the rest (zones A, C and E, never played) are drawn by putting the
+  kind's record in slot 15 in the middle of the screen of the zone started from the title. `$3D` and
+  `$3E` (zone E) draw nothing that way.
+- Names (`src/kind-names.ts`) read off the pictures: 96 rows — Chip, 26 enemies, 17 bosses and their
+  parts, 21 things to pick up, 17 hazards, 9 shots, 5 others. The table's offsets of each picture
+  from its slot's place (`$0450/$0440`) go to `out/levels/kinds-raw.json` for the items layer.
+- `src/objects-preview.ts` → `objects.webp`, the chapter's card.
+
+## 9. The items on the maps (`src/items.ts` → `out/levels/items.json`, the page's layer)
+
+- **Crates hold things**: every entry of the kinds `$0B-$0F` (handler `$3B`) lies on a block of the
+  map whose kind (the high nibble of `$BEE0 + b`) is `$F` — the crate blocks, 260 of 260
+  (`runs/under.ts`-style listing in the session: the block under each entry by kind). So the lists
+  place what lies under a crate: `$0B` flower (118), `$0C`/`$0F` star, `$0D`/`$0E` acorn. The
+  crates themselves are blocks of the map; the loose flowers too (picked up through `$E89F`, the
+  single-block redraw of §5).
+- The other items: `$09` apple (14), `$0A`/`$1A` star, `$10-$18` big red crates (19, each kind its
+  own handler `$55-$5C`), `$53` the red ball (one in most zones). 288 in all.
+- `taken`: the frame its slot let it go with Chip's middle within 24 px and it never came back
+  (the FCEUX capture). The speedrun takes almost nothing: one flower, one star, one acorn, one big
+  crate.
