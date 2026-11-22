@@ -1,0 +1,81 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "stage": 2,
+   "label": "The Sewers (Liquidator)",
+   "src": "1.png",
+   "w": 4096,
+   "h": 960,
+   "ox": 0,
+   "oy": 0,
+   "screens": 22
+  },
+  {
+   "n": 2,
+   "stage": 0,
+   "label": "The Bridge (Quackerjack)",
+   "src": "2.png",
+   "w": 4096,
+   "h": 720,
+   "ox": 0,
+   "oy": 240,
+   "screens": 20
+  },
+  {
+   "n": 3,
+   "stage": 1,
+   "label": "The City (Wolfduck)",
+   "src": "3.png",
+   "w": 4096,
+   "h": 720,
+   "ox": 0,
+   "oy": 240,
+   "screens": 20
+  },
+  {
+   "n": 4,
+   "stage": 4,
+   "label": "The Woods (Bushroot)",
+   "src": "4.png",
+   "w": 4608,
+   "h": 720,
+   "ox": 0,
+   "oy": 0,
+   "screens": 23
+  },
+  {
+   "n": 5,
+   "stage": 5,
+   "label": "The Harbour (Moliarty)",
+   "src": "5.png",
+   "w": 4608,
+   "h": 720,
+   "ox": 0,
+   "oy": 0,
+   "screens": 21
+  },
+  {
+   "n": 6,
+   "stage": 3,
+   "label": "The Tower (Megavolt)",
+   "src": "6.png",
+   "w": 2304,
+   "h": 2880,
+   "ox": 0,
+   "oy": 0,
+   "screens": 22
+  },
+  {
+   "n": 7,
+   "stage": 6,
+   "label": "The Ship and the Fortress (Steelbeak)",
+   "src": "7.png",
+   "w": 4608,
+   "h": 720,
+   "ox": 0,
+   "oy": 0,
+   "screens": 21
+  }
+ ]
+}

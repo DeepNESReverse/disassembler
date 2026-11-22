@@ -1,5 +1,5 @@
 /**
- * Every stage drawn whole from the cartridge (level.ts) -> out/levels/<n>.png: the stage's screens
+ * Every stage drawn whole from the cartridge (level.ts) -> out/levels/stage-<n>.png: the stage's screens
  * at their grid places, each 256 × 240, with the background CHR bank of its header (or its door's)
  * and the palette `$EDF1` gives that screen (level.ts paletteOf). Empty cells stay transparent.
  *   node --experimental-strip-types --no-warnings src/render.ts [stage …]
@@ -51,7 +51,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (want.size && !want.has(n)) continue;
     const s = stage(n);
     const { rgba, width, height } = renderStage(s);
-    writeFileSync(`out/levels/${n}.png`, encodePng(rgba, width, height, 1));
+    writeFileSync(`out/levels/stage-${n}.png`, encodePng(rgba, width, height, 1));
     console.log(`stage ${n} ${s.name}: ${width} × ${height}, ${s.cells.length} screens`);
   }
 }

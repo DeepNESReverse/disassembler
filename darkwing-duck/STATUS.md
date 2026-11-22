@@ -150,3 +150,24 @@ again** (26 262 `$0080`, 26 334 `$0097`, 26 624 `$0026`, 31 478 `$00E4`; `runs/s
   | the Woods | 437 | 0 | 411 092 | — |
   | the Harbour | 446 | 12 | 419 904 | `$E8A9` (the same) |
   | the Ship | 504 | 2 560 | 475 626 | `$B2EB` (Steelbeak's hall, from 37 800: the fight redraws it), `$802B`/`$C1BC`/`$AB40` (the ending, from 38 600, CHR `$1E`), 16 at 35 640 (`$E716`: the row under a vertical move) |
+
+## 6. The run on the maps (`src/take-pack.ts`, `src/maps.ts`, `src/play/`, port 4366)
+
+- `src/maps.ts` → `out/levels/maps.json`, `out/levels/<n>.png`: the page's levels are the seven stages in
+  the run's order (the Sewers, the Bridge, the City, the Woods, the Harbour, the Tower, the Ship), each
+  cut to the grid cells holding its screens.
+- **Darkwing's place** is object 0's: x = `$0500` × 256 + `$04F0`, y = `$0520` × 240 + `$0510` (`$DAEE`
+  puts the camera's x + `$F0` there at a door; `$DB73` compares `$0520` with the camera's row `$FB` and
+  `$0510 − $FA` with `$E8` before the down move; `src/experiments/cells-over.ts 1066 1600 40 4f0 500 510
+  520 fc fd`: x runs with the camera's x while the screen scrolls).
+- `src/take-pack.ts` → `out/levels/take.bin.gz`, `tas.json`: as Chip 'n Dale 2's (CHR ROM by 1 KB slots
+  per line, the sprite memory, the palette, the nametables, the scroll by lines, the sound-chip
+  writes). A frame is shown while a stage is played (`stageInPlay`), rendering is on and more than
+  half of its tiles agree with the stage at the camera: **31 131 of 38 650 frames** (the Sewers 4 308,
+  the Bridge 4 314, the City 4 422, the Woods 4 375, the Harbour 4 459, the Tower 4 236, the Ship
+  5 017).
+- `src/play/server.ts` (port 4366, launch.json `maps-darkwing-duck`; started by hand with Bash, the
+  preview servers' limit being full) serves the shared page (`libs/maps-run` at `c155ca6`) with
+  `src/play/player.js` (Chip 'n Dale 2's). Seen in the app's browser: the Sewers with the route and
+  the camera window playing, the frame's pipes running on into the map's; the Ship with Steelbeak's
+  hall at row 0, column 12.
