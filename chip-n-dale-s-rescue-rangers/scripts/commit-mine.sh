@@ -39,7 +39,15 @@ for s in nes maps-run; do
 done
 git add --all -- $G ':!'$G/libs
 tree=$(git write-tree)
+old=$(git rev-parse HEAD)
 commit=$(git commit-tree "$tree" -p HEAD -m "$msg")
 git update-ref -m "commit (cnd): $msg" HEAD "$commit" "$(git rev-parse HEAD)"
 rm -f "$idx" "$gm" "$rd"
+unset GIT_INDEX_FILE
+# The shared index: this folder's entries back to the new HEAD (other paths untouched).
+git reset -q -- $G
+# README.md / .gitmodules: where the shared index still held the old HEAD's blob, move it to the new one.
+for f in README.md .gitmodules; do
+  if [ "$(git ls-files -s -- $f | cut -d' ' -f2)" = "$(git rev-parse $old:$f)" ]; then git reset -q -- $f; fi
+done
 git log --oneline -1

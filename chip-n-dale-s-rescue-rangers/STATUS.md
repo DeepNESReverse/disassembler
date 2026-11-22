@@ -71,3 +71,77 @@ the game as FCEUX had it after movie frame f.
   two frames) and its dot clock for the NMI and the `$2002` flag (TMNT III's STATUS §3). Its MMC3
   parts do nothing on the MMC1 (no `scanline`, no `irq`).
 - Stills of every zone change + 120 frames: `src/experiments/run-stills.ts` (`runs/stills/`).
+
+## 4. Where a zone lies in the cartridge (`src/level.ts`)
+
+- **The screen builder** (`$DF8A`, fixed bank; found by `src/vram-origins.ts 84 400` — every
+  nametable byte goes through the NMI's buffer copy `$C12D` from `$0360-$03FF` — and
+  `src/experiments/rom-readers.ts 84 140`, the cartridge reads by instruction):
+  - `$E06B`: a screen number from the zone's grid, `($32),Y`, made a pointer `$7FC0 + 64 × screen`
+    (`$26/$27`); `$E01B` puts PRG bank 0 at `$8000` for tile sets 0-5, bank 1 for set 6.
+  - `$E033`: `($26),Y` with Y = `$24` (0-63) a macro number `m` → `$B6E0 + 4 m`;
+    `$DF92` then puts the tile set's bank (`$36`) at `$8000`.
+  - `$DFAA`: the macro's four blocks (`$E04F` = buffer places 0, 2, 8, 10: top-left, top-right,
+    bottom-left, bottom-right); `$DFE9-$DFFB`: block `b`'s four tiles from `$BAE0/$BBE0/$BCE0/$BDE0 + b`;
+    `$DFAD`: `$BEE0 + b`, whose low two bits are shifted into the attribute byte `$10` (`$DFD8-$DFE5`)
+    and whose high nibble goes to `$11/$12` (the blocks' kinds; `$E008`: the screen's eighth macro
+    row keeps only its top half: a screen is 7½ macros = 240 px high).
+  - `src/experiments/rom-readers.ts 5114 5130` (zone B, set 1) and `22908 22930` (zone H, set 6):
+    the macros and blocks come from bank 1 and bank 6, the screens from bank 0 and bank 1.
+  - **The palette is `$BEE0`'s low two bits**: `src/experiments/attr-probe.ts 17300 17600` lists
+    the palette the PPU shows per block byte and place in the macro — always `attr & 3`
+    (bits 4-5 or 6-7 gave 50-90 % of tiles wrong in §5).
+- **The zone's tables** (`$E096`, indexed by `$31`; 15 entries: the 11 zones, the maps, the
+  "clear" card): `$E287/$E296` → `$32/$33` the grid of screen numbers, `$E2A5/$E2B4` → `$34/$35` a flag
+  byte per grid cell, `$E1F1` → `$36` the tile set, `$E200` → `$22/$23` the first cell, `$E21E` → `$2C`
+  the grid's width − 1, `$E23C` → `$1B` the background's CHR bank (NMI `$C050`: `$1B & $1F` to the
+  MMC1's CHR 1, 4 KB at PPU `$1000`; `src/experiments/mapper-writers.ts 4960 5130` shows `$FF4B` write
+  `$13` for zone B), `$E24B` the first palette (`$E0F8 JSR $C2F7`: 16 bytes from `$C344 + 16 p` to
+  `$0300/$0320`).
+- **The grid**: zone 0 is 7 screens wide and 6 high; the others 8 wide (A: 3), 3-5 high. A cell 0 is
+  empty. The camera's cell is `$22` (§5).
+- **Transitions**: a flag's low five bits, when not 0, name an entry of the tables at `$E662`
+  (the cell it leads to, `$22`), `$E67A` (`$FB`), `$E692` (`$FD`), `$E6AA` (sprite CHR `$1A`),
+  `$E6C2` (background CHR `$1B`), `$E6DA` (palette), `$E6F2` (sprite palette) … (`$E590-$E5F1`). The
+  run's palette loads (`src/experiments/palette-loads.ts`) are all at a zone's start (`$E0F8`) or
+  at a transition (`$E5E9`): zone 0's cell 13 (flag `$C1`) leads to cell 0 (the laboratory row,
+  frame 2 809), cell 5 (`$C2`) to cell 20 (3 674) and cell 20 (`$98`, entry `$18`, read one past the
+  24-byte tables) to cell 18, the boss's room (palette 19, frame 3 913).
+- The flags' high bits are about the camera, not about which screens join: the pairs of cells the
+  run scrolls between (`src/experiments/scroll-pairs.ts`) have every combination of them (zone F's
+  shaft is four cells with flags `$99, 0, 0, 0`).
+
+## 5. The zones against the game, every 10th frame of the run (`src/check.ts 10`)
+
+- **The camera** (`src/camera.ts`): the cell `$22` (the left screen sideways, the top one up and down)
+  at (cell % width) × 256, ⌊cell / width⌋ × 240, plus the scroll. `src/experiments/camera-probe.ts
+  150 4400 97` matched the screen against the zone at `$22` and ± a screen with the PPU's own
+  scroll: 98-100 % of tiles at offset 0 on every frame. The RAM's `$22/$FC/$FA` are the *next*
+  frame's (frame 1 470: `$22` 22 and `$FC` 255 while the picture showed cell 23 at x 1), so the
+  camera is the point nearest the RAM's whose x mod 256 and y mod 240 are the first line's scroll.
+- **The looks** (`src/looks.ts` → `out/levels/looks.json`): the look (palette, background CHR bank)
+  the camera had most often on each cell. The run shows every screen of zones 0, B, F, G, H, I, J
+  and 26 of D's 27; zones A, C and E (never played by the run) take the zone start's and the
+  transitions' own looks, spread to neighbouring screens along the rows, then the columns.
+- `src/render.ts` → `out/levels/<zone>.png`, the grid with empty cells transparent.
+- **The check** (`src/check.ts 10`, `runs/check-10.txt`): every tile wholly in view on lines drawn
+  with one scroll, tile and palette at two points, against the decoded zone; frames skipped while
+  `$31` is not a zone in play (`level.ts inPlay`: its bit in `$38/$39` not yet set — the scene where
+  Gadget joins after G, frames 21 948-22 891, and the ending) or before the zone's start has loaded
+  its palette (`$E0F8`: the map still on screen, e.g. 5 050-5 114). A mismatch is tagged with the
+  instruction that last wrote the byte (through the `$0360` buffer: its filler).
+
+  | zone | frames | tiles differ | of | who wrote them |
+  |---|---|---|---|---|
+  | 0 | 436 | 780 | 410 060 | `$E8A2-$E8B4` (one block redrawn) |
+  | B | 366 | 4 742 | 344 310 | `$87B5`, `$FAD1-$FADD` (the taps' water), `$E8A2-$E8B4` |
+  | D | 416 | 1 440 | 367 126 | `$E8A2-$E8B4` |
+  | F | 222 | 2 162 | 209 640 | `$E8A2-$E8B4`, `$DDFD` (palette) |
+  | G | 393 | 2 904 | 369 240 | `$E8A2-$E8B4` |
+  | H | 265 | 3 264 | 248 904 | `$E8A2-$E8B4`, `$DDCE` |
+  | I | 418 | 2 458 | 393 510 | `$E8A2-$E8B4` |
+  | J | 465 | 66 173 | 438 950 | `$802A`, `$C1E0`, `$9441`: Fat Cat's room, the boss drawn in the background (cell 7, frames 34 180 on) |
+
+  `$E89F-$E8B7` redraws a single block from the tables at `$BAE0-$BFDF`
+  (`src/experiments/rom-readers.ts 14380 14420 bae0 bfdf`): a crate or a flower taken leaves the
+  empty block behind; the maps show the cartridge's own blocks.
