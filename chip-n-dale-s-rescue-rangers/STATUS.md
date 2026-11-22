@@ -212,7 +212,7 @@ the game as FCEUX had it after movie frame f.
 ## 9. The items on the maps (`src/items.ts` → `out/levels/items.json`, the page's layer)
 
 - **Crates hold things**: every entry of the kinds `$0B-$0F` (handler `$3B`) lies on a block of the
-  map whose kind (the high nibble of `$BEE0 + b`) is `$F` — the crate blocks, 260 of 260
+  map whose kind (the high nibble of `$BEE0 + b`) is `$F` — the crate blocks, 208 of 208
   (`src/experiments/under-entries.ts`). So the lists
   place what lies under a crate: `$0B` flower (118), `$0C`/`$0F` star, `$0D`/`$0E` acorn. The
   crates themselves are blocks of the map; the loose flowers too (picked up through `$E89F`, the
