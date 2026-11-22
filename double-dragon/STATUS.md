@@ -292,7 +292,8 @@ guess) is not found.
 ## Debt
 
 - xrom: the game's art (logo, hero, cover, title animation) and Technos Japan's bio (§11).
-- `$0040` is the hearts (§8); the HUD's bar draws from `$046E`… (the buffer), not looked at further.
+- The energy bar's tiles: with OSOLIAEI at frame 1 890 only `$03B4`, `$03D0/1` and `$046E/F`, `$0555/6`, `$057E/F`
+  (`FD` against 0) differ from the game's: where the bar is drawn from is not followed further.
 - The known codes left untried (§9), and nolberto82's One Hit Kills looked at by eye.
 - The area 3:3 gedowski's L reaches (a room past the tables): what it is.
 - The event patches of bank 1 (§5) as a layer on the maps.
