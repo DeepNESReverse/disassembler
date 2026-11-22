@@ -22,6 +22,7 @@ One folder per game:
 | [`chip-n-dale-s-rescue-rangers/`](chip-n-dale-s-rescue-rangers) | All eleven zones drawn from the cartridge and checked frame by frame, Aglar's TAS played over them in step with FCEUX, every kind of object and what lies under the crates, the known Game Genie codes checked and our own. |
 | [`chip-n-dale-s-rescue-rangers-2/`](chip-n-dale-s-rescue-rangers-2) | Every area drawn from the cartridge and checked frame by frame, feos's TAS played over them in step with FCEUX, every kind of object, the known Game Genie codes checked and our own. |
 | [`ducktales/`](ducktales) | Aglar and MESHUGGAH's TAS captured in FCEUX and played on the headless NES in step with it; the levels, objects and hacks next. |
+| [`double-dragon-2/`](double-dragon-2) | Xipo's Supreme Master TAS captured in FCEUX and played on the headless NES in step with it, all nine missions; the maps, objects and hacks next. |
 
 ## Getting it
 

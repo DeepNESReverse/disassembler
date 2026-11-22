@@ -1,0 +1,9 @@
+{
+  "name": "double-dragon-2-levels",
+  "private": true,
+  "type": "module",
+  "description": "Double Dragon II: The Revenge (USA, Rev 1): every mission drawn whole from the cartridge, with a TAS over it.",
+  "scripts": {
+    "setup": "npm --prefix libs/nes ci && ln -sfn libs/nes/node_modules node_modules"
+  }
+}

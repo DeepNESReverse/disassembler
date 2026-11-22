@@ -118,3 +118,9 @@
 [submodule "ducktales/libs/maps-run"]
 	path = ducktales/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "double-dragon-2/libs/nes"]
+	path = double-dragon-2/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "double-dragon-2/libs/maps-run"]
+	path = double-dragon-2/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run
