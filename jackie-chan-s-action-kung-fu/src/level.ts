@@ -1,200 +1,139 @@
 /**
- * Tiny Toon Adventures' stage parts as the cartridge keeps them (STATUS §4).
+ * Jackie Chan's Action Kung Fu's areas as the cartridge keeps them (STATUS §4).
  *
- * - A stage part (`$53`, 0-$16) starts at a section: `$F132 + part` (fixed bank).
- * - A section (`$063A`, 1-$32) is an 8-byte record at `$8003 + 8 s` in the level banks (`$E8C5`):
- *   0 the map; 1 the start x (16-px units, `$06`); 2 the start y (16-px units, `$07`); 3 the screen
- *   count in the high nibble (`$EAB7` fills that many pointers at `$0700`), then bit 0 a vertical part (`$78`), bit 1 x + 8 (`$61`), bit 2 `$70`,
- *   bit 3 a tall part (`$062F`, 14 block rows); 4 bit 0 `$066C`; 5-7 `$07B4/$07B5/$07B7`.
- * - The level banks: parts below $0F have banks 2,3 at `$8000-$BFFF`, the rest 4,5 (`$F75C`).
- * - A map m (`$E8C5`, `$EA65`): its screens start at the word `$8199 + 2m`, each $30 bytes (8 × 6
- *   blocks of 32 × 32 px, rows of 8), $70 in a tall part (8 × 14), $40 in a vertical one (8 × 8);
- *   the four quarter tables (top-left, top-right, bottom-left, bottom-right metatile of a block) at
- *   the 4 words `word($81ED) + 8m`; the attribute byte of a block at the word `$8335 + 2m`.
- * - A metatile (16 × 16) is four tiles from the fixed bank's tables: top-left `$F1BB`, bottom-left
- *   `$F2BB`, top-right `$F3BB`, bottom-right `$F4BB` (`$F1B3`, `$EE0E`, `$EECC`).
- * - The background CHR: `$D51E + s` (bit 7: no animation) picks a pair R0,R1 at `$D550` (`$D505`);
- *   R1 steps $40-$46 every 8 frames when animated (`$D57A`).
- * - The palette: bank 5's `$B17B + s` → the word `$B1AE + 2 i` → 17 bytes to `$06D9` (`$B165`).
- * - The exits of a section: bank 7's word `$B917 + 2 s` → entries [to section, x, y], ended by a byte
- *   ≥ $80 (`$B81A`): x is (16-px column << 4) | screen, y (16-px row << 4) | y screen; to = 0 ends
- *   the part.
+ * - The area cell `$C5` picks an entry of the area table: `$F220 + $C5` (fixed bank, `$D13F`).
+ * - The area table (bank 11 at `$A000`, `$BF90 + 2e`): [8-KB PRG bank put at `$8000` (`$87`),
+ *   header index i]; the header is at the word `$8003 + 2i` of that bank (`$B892`-`$B8C7`).
+ * - The header (`$B8D4`): 0-1 the layout (`$21/$22`), 2-3 `$7D/$7E`, 4-5 the blocks' attribute bytes
+ *   (`$81/$82`), 6-7 the blocks' tiles (`$7F/$80`), 8-9 `$8A/$8B`, 10-11 `$AC/$AD`, 12 `$7C`, 13 the
+ *   first solid tile (`$B3`, `$F943`), 14 `$B4`, 15-16 `$59/$5A`, 17 flags (`$0B`: bit 7 a vertical
+ *   area, bit 6 `$AB` bit 0), then six bytes: horizontal [`$B0`+1, `$C3`, `$B1`, `$78` the last
+ *   page, `$7A` the start page, `$62` the start x]; vertical [`$B0`, `$C3`, `$B1`, `$79`, `$7B`, `$63`].
+ * - The layout (`$F8A9`, `$B617`): a page of 256 px is 48 bytes, 8 columns of 6 blocks (column
+ *   by column, top to bottom); a block is 32 × 32 px, 16 tile numbers row by row at
+ *   `blocks + 16 b`, and one attribute byte at `attrs + b` (the nametable's own attribute byte).
  */
 import { romFile } from './rom.ts';
 
 export const file = romFile();
 export const prg = file.subarray(16, 16 + file[4] * 0x4000);
 export const chr = file.subarray(16 + file[4] * 0x4000);
-/** A byte of PRG bank `b` (8 KB) at CPU address `a` (its window's offset is `a & $1FFF`). */
+/** A byte of 8-KB PRG bank `b` at CPU address `a`. */
 export const bank8 = (b: number, a: number) => prg[b * 0x2000 + (a & 0x1fff)];
 export const word8 = (b: number, a: number) => bank8(b, a) | (bank8(b, a + 1) << 8);
-/** A byte of the fixed banks (`$C000-$FFFF`, the PRG's last 16 KB). */
+/** The fixed banks at `$C000-$FFFF` (the PRG's last 16 KB). */
 export const fixed = (a: number) => prg[prg.length - 0x4000 + (a - 0xc000)];
-export const fixedWord = (a: number) => fixed(a) | (fixed(a + 1) << 8);
+/** Bank 11 is at `$A000` while the loader runs (`$B846`). */
+const LOADER_BANK = 11;
 
-/** A byte at `$8000-$BFFF` with the level pair `p` (2 or 4) there. */
-export const pair = (p: number, a: number) => bank8(a < 0xa000 ? p : p + 1, a);
-export const pairWord = (p: number, a: number) => pair(p, a) | (pair(p, a + 1) << 8);
+/** The area table's entry an area cell value picks (`$F220`). */
+export const entryOfArea = (c5: number) => fixed(0xf220 + c5);
+export const ENTRIES = 0x32;
 
-export const PARTS = 0x17;
-export const SECTIONS = 0x33;
-/** The level bank pair of a stage part (`$F75C`). */
-export const pairOfPart = (part: number) => (part < 0x0f ? 2 : 4);
-/** The section a stage part starts in (`$F132`). */
-export const firstSection = (part: number) => fixed(0xf132 + part);
-
-export interface Section {
+export interface Header {
+  entry: number;
+  bank: number;
   index: number;
-  map: number;
-  x: number;
-  y: number;
-  screens: number;
+  at: number;
+  layout: number;
+  attrs: number;
+  blocks: number;
+  solid: number;
   vertical: boolean;
-  xHalf: boolean;
-  flag70: boolean;
-  tall: boolean;
+  /** The last page (horizontal: `$78`; vertical: `$79`). */
+  lastPage: number;
+  /** The start page (`$7A` or `$7B`) and the fine start (`$62` or `$63`). */
+  startPage: number;
+  startFine: number;
+  /** The background CHR: R0 and R1 (2-KB banks of 1-KB units, `$07E0/$07E1`) from the set at `$BDEF`. */
+  r0: number;
+  r1: number;
+  /** The palette index (`$C1`) and the background's 16 colours: bytes 1-16 of its record at bank 7's `$977E` (`$9434` copies 1-32 to `$0180`). */
+  paletteIndex: number;
+  palette: number[];
   raw: number[];
 }
 
-export function section(s: number, p = 2): Section {
-  const base = pairWord(p, 0x8001) + 8 * s;
-  const raw = Array.from({ length: 8 }, (_, i) => pair(p, base + i));
+/** Bank 7 is at `$8000` when the palette is copied (`$9423`). */
+const PALETTE_BANK = 7;
+
+export function header(entry: number): Header {
+  const bank = bank8(LOADER_BANK, 0xbf90 + 2 * entry);
+  const index = bank8(LOADER_BANK, 0xbf91 + 2 * entry);
+  const at = word8(bank, 0x8003 + 2 * index);
+  const raw = Array.from({ length: 32 }, (_, i) => bank8(bank, at + i));
+  const w = (i: number) => raw[i] | (raw[i + 1] << 8);
+  const vertical = (raw[17] & 0x80) !== 0;
+  // After the six bytes (`$B9E8`): the CHR set, `$74/$DD`, `$DA`, `$5C`, `$C7`, the palette.
+  const set = word8(LOADER_BANK, 0xbdef + ((raw[24] << 1) & 0xff));
+  const paletteIndex = raw[29];
+  const pal = word8(PALETTE_BANK, 0x977e + ((paletteIndex << 1) & 0x7f));
   return {
-    index: s,
-    map: raw[0],
-    x: raw[1],
-    y: raw[2],
-    screens: raw[3] >> 4,
-    vertical: (raw[3] & 1) !== 0,
-    xHalf: (raw[3] & 2) !== 0,
-    flag70: (raw[3] & 4) !== 0,
-    tall: (raw[3] & 8) !== 0,
+    entry,
+    r0: bank8(LOADER_BANK, set),
+    r1: bank8(LOADER_BANK, set + 1),
+    paletteIndex,
+    palette: Array.from({ length: 16 }, (_, i) => bank8(PALETTE_BANK, pal + 1 + i)),
+    bank,
+    index,
+    at,
+    layout: w(0),
+    attrs: w(4),
+    blocks: w(6),
+    solid: raw[13],
+    vertical,
+    lastPage: raw[21],
+    startPage: (raw[22] << 24) >> 24,
+    startFine: raw[23],
     raw,
   };
 }
 
-export interface Exit {
-  to: number;
-  col: number;
-  screen: number;
-  row: number;
-  yScreen: number;
-}
-
-/** The exits of a section (bank 7's table at `$B917`). */
-export function exits(s: number): Exit[] {
-  const b7 = (a: number) => bank8(7, a);
-  let a = b7(0xb917 + 2 * s) | (b7(0xb918 + 2 * s) << 8);
-  const out: Exit[] = [];
-  for (let k = 0; k < 32; k++) {
-    const to = b7(a);
-    if (to & 0x80) break;
-    const x = b7(a + 1);
-    const y = b7(a + 2);
-    out.push({ to, col: x >> 4, screen: x & 15, row: y >> 4, yScreen: y & 15 });
-    a += 3;
-  }
-  return out;
-}
-
-/** The background CHR pair (R0, R1: 2-KB banks at $0000 and $0800) of a section, and if R1 steps. */
-export function chrOf(s: number) {
-  const k = fixed(0xd51d + s);
-  const i = (k << 1) & 0xff;
-  return { r0: fixed(0xd550 + i), r1: fixed(0xd551 + i), animated: (k & 0x80) === 0 };
-}
-
-/**
- * The 16 background colours of a section as play shows them: bank 5's 17 bytes (`$B165`) give
- * groups 0-2, their 17th byte (`$3F10`, the backdrop's mirror, written last) the backdrop, and group
- * 3 is the status bar's `0F 0F 20 38`, set at the part's start (`$D357`).
- */
-export function paletteOf(s: number): number[] {
-  const i = bank8(5, 0xb17b + s);
-  const a = bank8(5, 0xb1ae + 2 * i) | (bank8(5, 0xb1af + 2 * i) << 8);
-  const p = Array.from({ length: 16 }, (_, k) => bank8(5, a + k));
-  p.splice(12, 4, 0x0f, 0x0f, 0x20, 0x38);
-  const back = bank8(5, a + 16);
-  for (let g = 0; g < 4; g++) p[g * 4] = back;
-  return p;
-}
+/** A byte of the area's bank pair at `$8000-$BFFF` (the header's bank and the next one). */
+export const areaByte = (h: Header, a: number) => bank8(a < 0xa000 ? h.bank : h.bank + 1, a);
 
 export interface MapData {
-  map: number;
-  pair: number;
-  rows: number;
-  screens: number;
-  vertical: boolean;
-  /** Tiles, `w × h`. */
+  /** Width and height in tiles. */
   w: number;
   h: number;
   tiles: Uint8Array;
-  /** The palette (0-3) of every 16-px metatile cell, `w/2 × h/2`. */
+  /** The palette group per 16 × 16 cell. */
   pal: Uint8Array;
-  /** The metatile of every 16-px cell. */
-  meta: Uint8Array;
-  /** The block of every 32-px cell, `w/4 × h/4`. */
-  blocks: Uint8Array;
+  /** The block number per 32 × 32 cell. */
+  blockAt: Uint16Array;
 }
 
 /**
- * A whole map drawn from the cartridge: `screens` screens of `rows` block rows.
- *
- * The NES's nametable is 240 lines tall, a block row 32: the game draws block rows 0-6 and only the
- * top metatile row of block row 7 (`$EC80`: six `$EE56` calls, one more and a `$EE69` half, then the
- * next nametable's rows from block row 8), so a 240-line screen holds 15 metatile rows and the bottom
- * half of block row 7 is never on screen. A tall part (`$062F`) is 240 + 6 × 32 = 432 lines tall; a
- * vertical part (`$78`) stacks screens of 240 lines (rows 0-7, the 8th's bottom half dropped) — those
- * dropped metatiles are kept in `hidden` for the "never seen" layer.
+ * The area whole: `pages` pages laid side by side (horizontal: 256 × 192 each, 48 layout bytes), or
+ * one under the other (`stack`, a vertical area: 64 layout bytes, 8 columns of 8 blocks, drawn 240 px
+ * tall, the 8th block row's top half only, as the nametable holds 30 rows; `$7B:$63` is the camera).
  */
-export function decodeMap(sec: Section, p: number): MapData {
-  const m = sec.map;
-  const screens = sec.screens;
-  const rows = sec.tall ? 14 : sec.vertical ? 8 : 6;
-  const stride = sec.vertical ? 0x40 : sec.tall ? 0x70 : 0x30;
-  const layout = pairWord(p, 0x8199 + 2 * m);
-  const attr = pairWord(p, 0x8335 + 2 * m);
-  const qbase = pairWord(p, 0x81ed) + 8 * m;
-  const quads = [0, 1, 2, 3].map((k) => pairWord(p, qbase + 2 * k));
-  // Metatile rows of one screen as the game lays them: rows past the 15th of a 240-line screen move
-  // up by one (the 16th, block row 7's bottom, is dropped).
-  const metaRows = sec.tall ? 27 : sec.vertical ? 15 : 12;
-  const rowOf = (my: number) => (my < 15 ? my : my === 15 ? -1 : my - 1);
-  const bw = sec.vertical ? 8 : 8 * screens;
-  const bh = sec.vertical ? rows * screens : rows;
+export function decodeMap(h: Header, pages: number, stack = false): MapData {
+  const rows = stack ? 8 : 6;
+  const pageRows = stack ? 30 : 24;
+  const bw = stack ? 8 : 8 * pages;
   const w = bw * 4;
-  const h = (sec.vertical ? metaRows * screens : metaRows) * 2;
-  const tiles = new Uint8Array(w * h);
-  const pal = new Uint8Array((w / 2) * (h / 2));
-  const meta = new Uint8Array((w / 2) * (h / 2));
-  const blocks = new Uint8Array(bw * bh);
-  const T = [0xf1bb, 0xf2bb, 0xf3bb, 0xf4bb]; // TL, BL, TR, BR
-  for (let s = 0; s < screens; s++) {
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < 8; c++) {
-        const b = pair(p, layout + s * stride + r * 8 + c);
-        const bx = sec.vertical ? c : s * 8 + c;
-        const by = sec.vertical ? s * rows + r : r;
-        blocks[by * bw + bx] = b;
-        const at = pair(p, attr + b);
+  const hh = stack ? pageRows * pages : 24;
+  const tiles = new Uint8Array(w * hh);
+  const pal = new Uint8Array((w / 2) * (hh / 2));
+  const blockAt = new Uint16Array(bw * Math.ceil(hh / 4));
+  for (let p = 0; p < pages; p++)
+    for (let c = 0; c < 8; c++)
+      for (let r = 0; r < rows; r++) {
+        const b = areaByte(h, h.layout + p * rows * 8 + c * rows + r);
+        const bx = stack ? c : p * 8 + c;
+        const ty0 = (stack ? p * pageRows : 0) + r * 4;
+        if (stack) blockAt[Math.floor(ty0 / 4) * bw + bx] = b;
+        else blockAt[r * bw + bx] = b;
+        for (let i = 0; i < 16; i++) {
+          if ((i >> 2) + r * 4 >= pageRows) continue;
+          tiles[(ty0 + (i >> 2)) * w + bx * 4 + (i & 3)] = areaByte(h, h.blocks + 16 * b + i);
+        }
+        const at = areaByte(h, h.attrs + b);
         for (let q = 0; q < 4; q++) {
-          // quarters: 0 TL, 1 TR, 2 BL, 3 BR
-          const mt = pair(p, quads[q] + b);
-          const row = rowOf(r * 2 + (q >> 1));
-          if (row < 0) continue;
-          const mx = bx * 2 + (q & 1);
-          const my = (sec.vertical ? s * metaRows : 0) + row;
-          meta[my * (w / 2) + mx] = mt;
-          pal[my * (w / 2) + mx] = (at >> (2 * q)) & 3;
-          const tx = mx * 2;
-          const ty = my * 2;
-          tiles[ty * w + tx] = fixed(T[0] + mt);
-          tiles[(ty + 1) * w + tx] = fixed(T[1] + mt);
-          tiles[ty * w + tx + 1] = fixed(T[2] + mt);
-          tiles[(ty + 1) * w + tx + 1] = fixed(T[3] + mt);
+          if (r * 4 + (q >> 1) * 2 >= pageRows) continue;
+          pal[((ty0 >> 1) + (q >> 1)) * (w / 2) + bx * 2 + (q & 1)] = (at >> (2 * q)) & 3;
         }
       }
-    }
-  }
-  return { map: m, pair: p, rows, screens, vertical: sec.vertical, w, h, tiles, pal, meta, blocks };
+  return { w, h: hh, tiles, pal, blockAt };
 }

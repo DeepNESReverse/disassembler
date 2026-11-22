@@ -1,12 +1,12 @@
 /**
- * Draw the sections' maps whole from the cartridge (level.ts): `out/levels/<ss>.png`, one per
- * section (its map, screens, background CHR and palette).
- *   node --experimental-strip-types --no-warnings src/render.ts [section hex …]   (none: every one)
+ * Draw the areas whole from the cartridge (level.ts): `out/levels/e<entry>.png`, one per entry of the
+ * area table, with the header's background CHR (R0, R1) and palette.
+ *   node --experimental-strip-types --no-warnings src/render.ts [entry hex …]   (none: every one)
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
 import { NES_RGB } from '../libs/nes/src/palette.ts';
-import { chr, chrOf, decodeMap, paletteOf, section, type MapData } from './level.ts';
+import { chr, decodeMap, ENTRIES, header, type MapData } from './level.ts';
 
 /** The CHR byte offset of background tile `t` with R0/R1 (1-KB units, 2-KB banks) at $0000/$0800. */
 export const bgTileOffset = (t: number, r0: number, r1: number) =>
@@ -33,27 +33,20 @@ export function draw(m: MapData, palette: number[], r0: number, r1: number) {
   return { w, h, px };
 }
 
-/** The level pair a section's data lies in: sections of parts $0F and later are in banks 4,5. */
-export function pairOfSection(s: number): number {
-  return SECTION_PAIR.get(s) ?? 2;
-}
-// Filled by maps.ts' walk of the parts (STATUS §4); render.ts alone assumes banks 2,3.
-export const SECTION_PAIR = new Map<number, number>();
-
-export function renderSection(s: number, p = pairOfSection(s)) {
-  const sec = section(s, p);
-  const m = decodeMap(sec, p);
-  const { r0, r1 } = chrOf(s);
-  return { sec, m, ...draw(m, paletteOf(s), r0, r1) };
+/** An entry drawn: `pages` defaults to the header's last page + 1, stacked when the area is vertical. */
+export function renderEntry(entry: number, pages?: number) {
+  const h = header(entry);
+  const m = decodeMap(h, pages ?? h.lastPage + 1, h.vertical);
+  return { header: h, m, ...draw(m, h.palette, h.r0, h.r1) };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   mkdirSync('out/levels', { recursive: true });
-  const want = process.argv.slice(2).map((h) => parseInt(h, 16));
-  const p = Number(process.env.PAIR ?? 2);
-  for (const s of want) {
-    const { sec, w, h, px } = renderSection(s, p);
-    writeFileSync(`out/levels/${s.toString(16).padStart(2, '0')}.png`, encodePng(px, w, h, 1));
-    console.log(`section ${s.toString(16)}: map ${sec.map.toString(16)}, ${sec.screens} screens, ${w}×${h}`);
+  const args = process.argv.slice(2).map((x) => parseInt(x, 16));
+  const want = args.length ? args : Array.from({ length: ENTRIES }, (_, i) => i);
+  for (const e of want) {
+    const { header: h, w, h: height, px } = renderEntry(e);
+    writeFileSync(`out/levels/e${e.toString(16).padStart(2, '0')}.png`, encodePng(px, w, height, 1));
+    console.log(`entry ${e.toString(16)}: bank ${h.bank} header $${h.at.toString(16)} ${h.vertical ? 'vertical' : 'horizontal'} pages ${h.lastPage + 1} ${w}×${height}`);
   }
 }
