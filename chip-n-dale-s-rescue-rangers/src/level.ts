@@ -139,7 +139,7 @@ export function transitionsOf(zn: Zone): Map<number, Transition> {
 
 /**
  * Whether the game is in a zone's play: `$31` a zone whose bit in the cleared set `$38/$39` is not
- * yet set (STATUS §2). After zone G is cleared `$31` is G again for the scene where Gadget joins
+ * yet set (STATUS §2). After zone G is cleared `$31` is G again for a scene with Gadget
  * (frames 21 948-22 891), and after J for the ending.
  */
 export function inPlay(ram: Uint8Array): boolean {

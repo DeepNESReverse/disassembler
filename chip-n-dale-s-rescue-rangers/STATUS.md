@@ -34,8 +34,7 @@ are drawn from the cartridge all the same (§4); a run through them is in the de
 - **The zone cell is `$0031`** (`src/experiments/capture-rare-cells.ts`, then
   `src/experiments/capture-areas.ts`): `$00`-`$0A` the zones 0, A … J; `$0B` the map of zones 0-G,
   `$0C` the second map (H, I, J), `$0D` the "ZONE x CLEAR! GET READY!" card. The run goes 0 (85),
-  B (5 050), D (9 407), F (14 212), G (17 061), G again after the map (21 948: the scene where Gadget
-  joins, `runs/stills/f-22025.png`), H (22 892), I (26 116), J (30 960) — the eight zones of the
+  B (5 050), D (9 407), F (14 212), G (17 061), G again after the map (21 948: a scene with Gadget, `runs/stills/f-22025.png`), H (22 892), I (26 116), J (30 960) — the eight zones of the
   author's notes.
 - **The zones cleared** are bits in `$0038/$0039` (zone n = bit n of `$0038`, n − 8 of `$0039`):
   `$01, $05, $15, $55, $D5`, then `$0039` `$01, $03`; **`$0037`** is the last zone cleared (2, 4, 6, 7, 8,
@@ -126,8 +125,8 @@ the game as FCEUX had it after movie frame f.
 - `src/render.ts` → `out/levels/<zone>.png`, the grid with empty cells transparent.
 - **The check** (`src/check.ts 10`, `runs/check-10.txt`): every tile wholly in view on lines drawn
   with one scroll, tile and palette at two points, against the decoded zone; frames skipped while
-  `$31` is not a zone in play (`level.ts inPlay`: its bit in `$38/$39` not yet set — the scene where
-  Gadget joins after G, frames 21 948-22 891, and the ending) or before the zone's start has loaded
+  `$31` is not a zone in play (`level.ts inPlay`: its bit in `$38/$39` not yet set — the scene with
+  Gadget after G, frames 21 948-22 891, and the ending) or before the zone's start has loaded
   its palette (`$E0F8`: the map still on screen, e.g. 5 050-5 114). A mismatch is tagged with the
   instruction that last wrote the byte (through the `$0360` buffer: its filler).
 
