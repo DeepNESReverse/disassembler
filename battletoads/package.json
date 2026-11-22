@@ -1,0 +1,9 @@
+{
+  "name": "battletoads-levels",
+  "private": true,
+  "type": "module",
+  "description": "Battletoads (USA): the warpless TAS in step with FCEUX, played over the levels, and a profile of the code it runs.",
+  "scripts": {
+    "setup": "npm --prefix libs/nes ci && ln -sfn libs/nes/node_modules node_modules"
+  }
+}
