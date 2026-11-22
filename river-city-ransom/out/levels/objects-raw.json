@@ -1,0 +1,1256 @@
+[
+ {
+  "key": "gang-2-4",
+  "kind": "enemy",
+  "a": 2,
+  "b": 4,
+  "name": "Cary",
+  "areas": [
+   0,
+   1,
+   5
+  ],
+  "frames": 860,
+  "first": 461,
+  "pick": {
+   "frame": 9423,
+   "slot": 2,
+   "gap": 32
+  }
+ },
+ {
+  "key": "gang-2-8",
+  "kind": "enemy",
+  "a": 2,
+  "b": 8,
+  "name": "Ralph",
+  "areas": [
+   0,
+   1,
+   5
+  ],
+  "frames": 856,
+  "first": 461,
+  "pick": {
+   "frame": 10659,
+   "slot": 3,
+   "gap": 41
+  }
+ },
+ {
+  "key": "thing-a",
+  "kind": "thing",
+  "a": 10,
+  "b": 0,
+  "name": "",
+  "areas": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ],
+  "frames": 1906,
+  "first": 461,
+  "pick": {
+   "frame": 10869,
+   "slot": 6,
+   "gap": 129
+  }
+ },
+ {
+  "key": "thing-f",
+  "kind": "thing",
+  "a": 15,
+  "b": 0,
+  "name": "",
+  "areas": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "frames": 5034,
+  "first": 839,
+  "pick": {
+   "frame": 17571,
+   "slot": 5,
+   "gap": 191
+  }
+ },
+ {
+  "key": "thing-e",
+  "kind": "thing",
+  "a": 14,
+  "b": 0,
+  "name": "",
+  "areas": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   9,
+   11,
+   16,
+   4,
+   17,
+   18,
+   20
+  ],
+  "frames": 7898,
+  "first": 841,
+  "pick": {
+   "frame": 12975,
+   "slot": 4,
+   "gap": 99
+  }
+ },
+ {
+  "key": "gang-8-1",
+  "kind": "enemy",
+  "a": 8,
+  "b": 1,
+  "name": "Trent",
+  "areas": [
+   3
+  ],
+  "frames": 530,
+  "first": 1361,
+  "pick": {
+   "frame": 1361,
+   "slot": 2,
+   "gap": 121
+  }
+ },
+ {
+  "key": "gang-8-6",
+  "kind": "enemy",
+  "a": 8,
+  "b": 6,
+  "name": "Tyler",
+  "areas": [
+   3
+  ],
+  "frames": 528,
+  "first": 1361,
+  "pick": {
+   "frame": 10395,
+   "slot": 3,
+   "gap": 96
+  }
+ },
+ {
+  "key": "thing-c",
+  "kind": "thing",
+  "a": 12,
+  "b": 0,
+  "name": "",
+  "areas": [
+   3,
+   4,
+   7,
+   14,
+   15
+  ],
+  "frames": 990,
+  "first": 1361,
+  "pick": {
+   "frame": 12561,
+   "slot": 5,
+   "gap": 104
+  }
+ },
+ {
+  "key": "thing-d",
+  "kind": "thing",
+  "a": 13,
+  "b": 0,
+  "name": "",
+  "areas": [
+   5,
+   6,
+   7,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   3,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "frames": 12632,
+  "first": 1737,
+  "pick": {
+   "frame": 5369,
+   "slot": 5,
+   "gap": 176
+  }
+ },
+ {
+  "key": "boss-1c",
+  "kind": "boss",
+  "a": 28,
+  "b": 0,
+  "name": "boss 1c",
+  "areas": [
+   6,
+   18,
+   25
+  ],
+  "frames": 3306,
+  "first": 1937,
+  "pick": {
+   "frame": 15061,
+   "slot": 2,
+   "gap": 187
+  }
+ },
+ {
+  "key": "boss-17",
+  "kind": "boss",
+  "a": 23,
+  "b": 0,
+  "name": "CYNDI",
+  "areas": [
+   7
+  ],
+  "frames": 1330,
+  "first": 2305,
+  "pick": {
+   "frame": 2305,
+   "slot": 2,
+   "gap": 104
+  }
+ },
+ {
+  "key": "gang-8-4",
+  "kind": "enemy",
+  "a": 8,
+  "b": 4,
+  "name": "Drake",
+  "areas": [
+   9,
+   7
+  ],
+  "frames": 502,
+  "first": 3649,
+  "pick": {
+   "frame": 11319,
+   "slot": 2,
+   "gap": 61
+  }
+ },
+ {
+  "key": "gang-8-8",
+  "kind": "enemy",
+  "a": 8,
+  "b": 8,
+  "name": "Clark",
+  "areas": [
+   9,
+   7
+  ],
+  "frames": 500,
+  "first": 3649,
+  "pick": {
+   "frame": 3829,
+   "slot": 3,
+   "gap": 66
+  }
+ },
+ {
+  "key": "thing-8",
+  "kind": "thing",
+  "a": 8,
+  "b": 0,
+  "name": "",
+  "areas": [
+   10,
+   12,
+   13,
+   16,
+   17,
+   18,
+   6,
+   4,
+   3,
+   14,
+   19,
+   20
+  ],
+  "frames": 6424,
+  "first": 3845,
+  "pick": {
+   "frame": 7059,
+   "slot": 5,
+   "gap": 178
+  }
+ },
+ {
+  "key": "gang-5-4",
+  "kind": "enemy",
+  "a": 5,
+  "b": 4,
+  "name": "Doug",
+  "areas": [
+   11,
+   9,
+   10
+  ],
+  "frames": 608,
+  "first": 4173,
+  "pick": {
+   "frame": 4195,
+   "slot": 2,
+   "gap": 120
+  }
+ },
+ {
+  "key": "gang-5-8",
+  "kind": "enemy",
+  "a": 5,
+  "b": 8,
+  "name": "Brady",
+  "areas": [
+   11,
+   9,
+   10,
+   12
+  ],
+  "frames": 868,
+  "first": 4173,
+  "pick": {
+   "frame": 11583,
+   "slot": 3,
+   "gap": 83
+  }
+ },
+ {
+  "key": "gang-5-1",
+  "kind": "enemy",
+  "a": 5,
+  "b": 1,
+  "name": "Chip",
+  "areas": [
+   11,
+   12
+  ],
+  "frames": 522,
+  "first": 4363,
+  "pick": {
+   "frame": 4783,
+   "slot": 2,
+   "gap": 10
+  }
+ },
+ {
+  "key": "gang-5-7",
+  "kind": "enemy",
+  "a": 5,
+  "b": 7,
+  "name": "Bobby",
+  "areas": [
+   11
+  ],
+  "frames": 288,
+  "first": 4577,
+  "pick": {
+   "frame": 4669,
+   "slot": 3,
+   "gap": 13
+  }
+ },
+ {
+  "key": "boss-c",
+  "kind": "boss",
+  "a": 12,
+  "b": 0,
+  "name": "ROCKO",
+  "areas": [
+   11
+  ],
+  "frames": 320,
+  "first": 4953,
+  "pick": {
+   "frame": 5043,
+   "slot": 3,
+   "gap": 21
+  }
+ },
+ {
+  "key": "gang-5-6",
+  "kind": "enemy",
+  "a": 5,
+  "b": 6,
+  "name": "Peter",
+  "areas": [
+   12
+  ],
+  "frames": 64,
+  "first": 5289,
+  "pick": {
+   "frame": 5301,
+   "slot": 3,
+   "gap": 27
+  }
+ },
+ {
+  "key": "gang-1-1",
+  "kind": "enemy",
+  "a": 1,
+  "b": 1,
+  "name": "Erwin",
+  "areas": [
+   13
+  ],
+  "frames": 60,
+  "first": 5367,
+  "pick": {
+   "frame": 5395,
+   "slot": 2,
+   "gap": 5
+  }
+ },
+ {
+  "key": "thing-9",
+  "kind": "thing",
+  "a": 9,
+  "b": 0,
+  "name": "",
+  "areas": [
+   13,
+   14,
+   15,
+   19,
+   21,
+   28,
+   32,
+   34
+  ],
+  "frames": 1482,
+  "first": 5367,
+  "pick": {
+   "frame": 18171,
+   "slot": 6,
+   "gap": 176
+  }
+ },
+ {
+  "key": "gang-1-6",
+  "kind": "enemy",
+  "a": 1,
+  "b": 6,
+  "name": "Howie",
+  "areas": [
+   13
+  ],
+  "frames": 58,
+  "first": 5369,
+  "pick": {
+   "frame": 5413,
+   "slot": 3,
+   "gap": 4
+  }
+ },
+ {
+  "key": "gang-6-4",
+  "kind": "enemy",
+  "a": 6,
+  "b": 4,
+  "name": "Vinny",
+  "areas": [
+   14,
+   16,
+   19
+  ],
+  "frames": 530,
+  "first": 5441,
+  "pick": {
+   "frame": 12699,
+   "slot": 2,
+   "gap": 43
+  }
+ },
+ {
+  "key": "gang-6-8",
+  "kind": "enemy",
+  "a": 6,
+  "b": 8,
+  "name": "Louie",
+  "areas": [
+   14,
+   16,
+   19
+  ],
+  "frames": 526,
+  "first": 5441,
+  "pick": {
+   "frame": 12715,
+   "slot": 3,
+   "gap": 70
+  }
+ },
+ {
+  "key": "thing-b",
+  "kind": "thing",
+  "a": 11,
+  "b": 0,
+  "name": "",
+  "areas": [
+   14,
+   34
+  ],
+  "frames": 134,
+  "first": 5441,
+  "pick": {
+   "frame": 5567,
+   "slot": 6,
+   "gap": 15
+  }
+ },
+ {
+  "key": "gang-1-0",
+  "kind": "enemy",
+  "a": 1,
+  "b": 0,
+  "name": "Herb",
+  "areas": [
+   15,
+   21
+  ],
+  "frames": 632,
+  "first": 5585,
+  "pick": {
+   "frame": 5621,
+   "slot": 2,
+   "gap": 42
+  }
+ },
+ {
+  "key": "gang-1-5",
+  "kind": "enemy",
+  "a": 1,
+  "b": 5,
+  "name": "Byron",
+  "areas": [
+   15,
+   21
+  ],
+  "frames": 656,
+  "first": 5585,
+  "pick": {
+   "frame": 13787,
+   "slot": 3,
+   "gap": 173
+  }
+ },
+ {
+  "key": "gang-1-4",
+  "kind": "enemy",
+  "a": 1,
+  "b": 4,
+  "name": "Berni",
+  "areas": [
+   15,
+   16,
+   14
+  ],
+  "frames": 496,
+  "first": 5729,
+  "pick": {
+   "frame": 5747,
+   "slot": 2,
+   "gap": 39
+  }
+ },
+ {
+  "key": "gang-1-8",
+  "kind": "enemy",
+  "a": 1,
+  "b": 8,
+  "name": "Linus",
+  "areas": [
+   15,
+   16,
+   14
+  ],
+  "frames": 626,
+  "first": 5755,
+  "pick": {
+   "frame": 9191,
+   "slot": 3,
+   "gap": 25
+  }
+ },
+ {
+  "key": "boss-b",
+  "kind": "boss",
+  "a": 11,
+  "b": 0,
+  "name": "TURK",
+  "areas": [
+   15
+  ],
+  "frames": 502,
+  "first": 5887,
+  "pick": {
+   "frame": 6203,
+   "slot": 2,
+   "gap": 49
+  }
+ },
+ {
+  "key": "gang-1-2",
+  "kind": "enemy",
+  "a": 1,
+  "b": 2,
+  "name": "Felix",
+  "areas": [
+   16
+  ],
+  "frames": 164,
+  "first": 6419,
+  "pick": {
+   "frame": 6419,
+   "slot": 2,
+   "gap": 104
+  }
+ },
+ {
+  "key": "gang-1-7",
+  "kind": "enemy",
+  "a": 1,
+  "b": 7,
+  "name": "Waldo",
+  "areas": [
+   16
+  ],
+  "frames": 176,
+  "first": 6421,
+  "pick": {
+   "frame": 6453,
+   "slot": 3,
+   "gap": 75
+  }
+ },
+ {
+  "key": "gang-1-3",
+  "kind": "enemy",
+  "a": 1,
+  "b": 3,
+  "name": "Morty",
+  "areas": [
+   16
+  ],
+  "frames": 162,
+  "first": 6585,
+  "pick": {
+   "frame": 6627,
+   "slot": 2,
+   "gap": 18
+  }
+ },
+ {
+  "key": "boss-a",
+  "kind": "boss",
+  "a": 10,
+  "b": 0,
+  "name": "MOJO",
+  "areas": [
+   16
+  ],
+  "frames": 706,
+  "first": 6747,
+  "pick": {
+   "frame": 7341,
+   "slot": 3,
+   "gap": 81
+  }
+ },
+ {
+  "key": "boss-1b",
+  "kind": "boss",
+  "a": 27,
+  "b": 0,
+  "name": "boss 1b",
+  "areas": [
+   17,
+   18
+  ],
+  "frames": 1180,
+  "first": 7485,
+  "pick": {
+   "frame": 7635,
+   "slot": 2,
+   "gap": 104
+  }
+ },
+ {
+  "key": "thing-1c",
+  "kind": "thing",
+  "a": 28,
+  "b": 0,
+  "name": "",
+  "areas": [
+   18,
+   17,
+   16,
+   6,
+   5,
+   3,
+   4,
+   7,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   34
+  ],
+  "frames": 10176,
+  "first": 8097,
+  "pick": {
+   "frame": 14693,
+   "slot": 7,
+   "gap": 56
+  }
+ },
+ {
+  "key": "boss-1e",
+  "kind": "boss",
+  "a": 30,
+  "b": 0,
+  "name": "boss 1e",
+  "areas": [
+   6,
+   17
+  ],
+  "frames": 396,
+  "first": 9387,
+  "pick": {
+   "frame": 9387,
+   "slot": 3,
+   "gap": 31
+  }
+ },
+ {
+  "key": "gang-4-3",
+  "kind": "enemy",
+  "a": 4,
+  "b": 3,
+  "name": "Nick",
+  "areas": [
+   3
+  ],
+  "frames": 150,
+  "first": 9587,
+  "pick": {
+   "frame": 9705,
+   "slot": 2,
+   "gap": 10
+  }
+ },
+ {
+  "key": "gang-4-8",
+  "kind": "enemy",
+  "a": 4,
+  "b": 8,
+  "name": "Jake",
+  "areas": [
+   3,
+   13
+  ],
+  "frames": 198,
+  "first": 9587,
+  "pick": {
+   "frame": 9697,
+   "slot": 3,
+   "gap": 19
+  }
+ },
+ {
+  "key": "boss-f",
+  "kind": "boss",
+  "a": 15,
+  "b": 0,
+  "name": "BLADE",
+  "areas": [
+   4
+  ],
+  "frames": 612,
+  "first": 9751,
+  "pick": {
+   "frame": 10339,
+   "slot": 2,
+   "gap": 171
+  }
+ },
+ {
+  "key": "boss-19",
+  "kind": "boss",
+  "a": 25,
+  "b": 0,
+  "name": "boss 19",
+  "areas": [
+   6
+  ],
+  "frames": 554,
+  "first": 10717,
+  "pick": {
+   "frame": 10821,
+   "slot": 3,
+   "gap": 57
+  }
+ },
+ {
+  "key": "gang-5-3",
+  "kind": "enemy",
+  "a": 5,
+  "b": 3,
+  "name": "Steve",
+  "areas": [
+   12
+  ],
+  "frames": 52,
+  "first": 12195,
+  "pick": {
+   "frame": 12195,
+   "slot": 2,
+   "gap": 39
+  }
+ },
+ {
+  "key": "gang-4-4",
+  "kind": "enemy",
+  "a": 4,
+  "b": 4,
+  "name": "Brad",
+  "areas": [
+   13
+  ],
+  "frames": 48,
+  "first": 12261,
+  "pick": {
+   "frame": 12261,
+   "slot": 2,
+   "gap": -1
+  }
+ },
+ {
+  "key": "boss-10",
+  "kind": "boss",
+  "a": 16,
+  "b": 0,
+  "name": "THOR",
+  "areas": [
+   22
+  ],
+  "frames": 708,
+  "first": 13961,
+  "pick": {
+   "frame": 14645,
+   "slot": 3,
+   "gap": 126
+  }
+ },
+ {
+  "key": "boss-1d",
+  "kind": "boss",
+  "a": 29,
+  "b": 0,
+  "name": "boss 1d",
+  "areas": [
+   24
+  ],
+  "frames": 144,
+  "first": 14791,
+  "pick": {
+   "frame": 14791,
+   "slot": 2,
+   "gap": -1
+  }
+ },
+ {
+  "key": "gang-7-3",
+  "kind": "enemy",
+  "a": 7,
+  "b": 3,
+  "name": "Wang",
+  "areas": [
+   27
+  ],
+  "frames": 186,
+  "first": 15177,
+  "pick": {
+   "frame": 15317,
+   "slot": 2,
+   "gap": 148
+  }
+ },
+ {
+  "key": "gang-7-8",
+  "kind": "enemy",
+  "a": 7,
+  "b": 8,
+  "name": "Lars",
+  "areas": [
+   27,
+   28,
+   32
+  ],
+  "frames": 660,
+  "first": 15179,
+  "pick": {
+   "frame": 17891,
+   "slot": 3,
+   "gap": 24
+  }
+ },
+ {
+  "key": "gang-7-0",
+  "kind": "enemy",
+  "a": 7,
+  "b": 0,
+  "name": "Boris",
+  "areas": [
+   28,
+   32
+  ],
+  "frames": 274,
+  "first": 15377,
+  "pick": {
+   "frame": 18105,
+   "slot": 2,
+   "gap": 22
+  }
+ },
+ {
+  "key": "gang-7-5",
+  "kind": "enemy",
+  "a": 7,
+  "b": 5,
+  "name": "Juan",
+  "areas": [
+   28
+  ],
+  "frames": 134,
+  "first": 15377,
+  "pick": {
+   "frame": 15377,
+   "slot": 3,
+   "gap": 27
+  }
+ },
+ {
+  "key": "gang-7-2",
+  "kind": "enemy",
+  "a": 7,
+  "b": 2,
+  "name": "Fuji",
+  "areas": [
+   28
+  ],
+  "frames": 188,
+  "first": 15509,
+  "pick": {
+   "frame": 15583,
+   "slot": 2,
+   "gap": 10
+  }
+ },
+ {
+  "key": "boss-12",
+  "kind": "boss",
+  "a": 18,
+  "b": 0,
+  "name": "IVAN",
+  "areas": [
+   28
+  ],
+  "frames": 508,
+  "first": 15769,
+  "pick": {
+   "frame": 16237,
+   "slot": 2,
+   "gap": 43
+  }
+ },
+ {
+  "key": "gang-3-4",
+  "kind": "enemy",
+  "a": 3,
+  "b": 4,
+  "name": "Stick",
+  "areas": [
+   29
+  ],
+  "frames": 226,
+  "first": 16371,
+  "pick": {
+   "frame": 16557,
+   "slot": 2,
+   "gap": 41
+  }
+ },
+ {
+  "key": "gang-3-8",
+  "kind": "enemy",
+  "a": 3,
+  "b": 8,
+  "name": "Ziggy",
+  "areas": [
+   29
+  ],
+  "frames": 256,
+  "first": 16371,
+  "pick": {
+   "frame": 16449,
+   "slot": 3,
+   "gap": 43
+  }
+ },
+ {
+  "key": "gang-3-3",
+  "kind": "enemy",
+  "a": 3,
+  "b": 3,
+  "name": "Tonto",
+  "areas": [
+   29
+  ],
+  "frames": 204,
+  "first": 16597,
+  "pick": {
+   "frame": 16683,
+   "slot": 2,
+   "gap": 21
+  }
+ },
+ {
+  "key": "gang-3-7",
+  "kind": "enemy",
+  "a": 3,
+  "b": 7,
+  "name": "Sting",
+  "areas": [
+   29
+  ],
+  "frames": 180,
+  "first": 16627,
+  "pick": {
+   "frame": 16697,
+   "slot": 3,
+   "gap": 21
+  }
+ },
+ {
+  "key": "boss-11",
+  "kind": "boss",
+  "a": 17,
+  "b": 0,
+  "name": "OTIS",
+  "areas": [
+   29
+  ],
+  "frames": 578,
+  "first": 16971,
+  "pick": {
+   "frame": 17379,
+   "slot": 2,
+   "gap": 177
+  }
+ },
+ {
+  "key": "gang-0-4",
+  "kind": "enemy",
+  "a": 0,
+  "b": 4,
+  "name": "Duke",
+  "areas": [
+   30
+  ],
+  "frames": 80,
+  "first": 17573,
+  "pick": {
+   "frame": 17573,
+   "slot": 2,
+   "gap": -1
+  }
+ },
+ {
+  "key": "gang-0-8",
+  "kind": "enemy",
+  "a": 0,
+  "b": 8,
+  "name": "Merle",
+  "areas": [
+   30
+  ],
+  "frames": 80,
+  "first": 17573,
+  "pick": {
+   "frame": 17573,
+   "slot": 3,
+   "gap": -1
+  }
+ },
+ {
+  "key": "gang-3-0",
+  "kind": "enemy",
+  "a": 3,
+  "b": 0,
+  "name": "Slash",
+  "areas": [
+   31
+  ],
+  "frames": 22,
+  "first": 17681,
+  "pick": {
+   "frame": 17681,
+   "slot": 2,
+   "gap": -1
+  }
+ },
+ {
+  "key": "gang-3-5",
+  "kind": "enemy",
+  "a": 3,
+  "b": 5,
+  "name": "Mooky",
+  "areas": [
+   31
+  ],
+  "frames": 22,
+  "first": 17681,
+  "pick": {
+   "frame": 17681,
+   "slot": 3,
+   "gap": -1
+  }
+ },
+ {
+  "key": "gang-7-4",
+  "kind": "enemy",
+  "a": 7,
+  "b": 4,
+  "name": "Akbar",
+  "areas": [
+   32
+  ],
+  "frames": 282,
+  "first": 17731,
+  "pick": {
+   "frame": 17885,
+   "slot": 2,
+   "gap": 31
+  }
+ },
+ {
+  "key": "gang-7-7",
+  "kind": "enemy",
+  "a": 7,
+  "b": 7,
+  "name": "Hans",
+  "areas": [
+   32
+  ],
+  "frames": 142,
+  "first": 18017,
+  "pick": {
+   "frame": 18041,
+   "slot": 3,
+   "gap": 22
+  }
+ },
+ {
+  "key": "boss-14",
+  "kind": "boss",
+  "a": 20,
+  "b": 0,
+  "name": "RANDY",
+  "areas": [
+   32
+  ],
+  "frames": 614,
+  "first": 18265,
+  "pick": {
+   "frame": 18373,
+   "slot": 2,
+   "gap": 27
+  }
+ },
+ {
+  "key": "boss-15",
+  "kind": "boss",
+  "a": 21,
+  "b": 0,
+  "name": "ANDY",
+  "areas": [
+   32
+  ],
+  "frames": 614,
+  "first": 18265,
+  "pick": {
+   "frame": 18433,
+   "slot": 3,
+   "gap": 28
+  }
+ },
+ {
+  "key": "boss-16",
+  "kind": "boss",
+  "a": 22,
+  "b": 0,
+  "name": "SIMON",
+  "areas": [
+   34
+  ],
+  "frames": 6,
+  "first": 18893,
+  "pick": {
+   "frame": 18893,
+   "slot": 2,
+   "gap": -1
+  }
+ }
+]

@@ -149,3 +149,37 @@ a284,9c69 2c,2d,2a,2b,46,42`: every area change of the run).
 - Page on port 4371 (`.claude/launch.json` "maps-river-city-ransom"); checked in the browser (2026-11-22):
   the frame lies on the map with no seam in area 0 and on the Capitol Ave. Bridge, the route under
   Ryan's feet.
+
+## 7. The gangs, the bosses and the things (`src/objects.ts`, `src/objects-table.ts` → `out/levels/kinds.json`)
+
+- **Slots** (`src/experiments/pc-trace.ts`, `ram-reads.ts`; arrays `$83/$8C + slot` x, `$9E + slot` depth,
+  `$CB + slot` the look): 0-1 the players (Ryan is slot 0 in this one-player run), 2-3 the two enemies,
+  4-8 the things.
+- **An enemy** (`$B3C8`-`$B4A4`, the spawner; `$B5D9`, the name): `$04F1 + slot` bit 7 while it lives (`$B47A`
+  sets `$90`), `$04F5 + slot` its gang 0-8 or, from 9, a boss, `$04F9 + slot` its member. The name: a boss
+  is string `$53 + n − 9`, a member `9 × gang + member + 2` of the name table at `$BD20` (PRG bank 0,
+  `$CB21`; `$CD69`-`$CD8E` reads it when someone speaks, `$06C4` the name: `runs` of
+  `pc-trace.ts 1000 3000 cd87`). 81 member names (Bubba … Clark), then MOOSE, MOJO, TURK, ROCKO, BENNY,
+  CLYDE, BLADE, THOR, OTIS, IVAN, TEX, RANDY, ANDY, SIMON, CYNDI.
+- **The gangs' words**: the status bar's "The … turf." is bank 1 string `$B5D0 + gang` (`$B5A8`-`$B5B9`):
+  0 Cowboys (Bubba …), 1 Squids (Herb …), 2 Generic Dudes (Larry …), 3 Plague (Slash …), 4 Jocks (Rex …),
+  5 Home Boys (Robby …), 6 Mob (Lefty …), 7 Internationals (Boris …), 8 Frat Guys (Skip …). Each gang's
+  nine names sit together in the table, so the turf string names the member list (Squids = Herb, Erwin,
+  Felix … the run's area `$0F`-`$10` enemies).
+- **What the run meets** (`objects.ts` → `out/levels/objects-raw.json`, every 2nd frame): 8 gangs (not
+  the Cowboys), the bosses Rocko (W.S.L. Warehouse, `$0B`), Turk (`$0F`), Mojo (`$10`), Blade (Sherman Park),
+  Thor (the Vacant Factory, `$16`), Ivan (`$1C`), Otis (`$1D`), Randy and Andy (`$20`), Simon (the roof,
+  `$22`, the movie's last frames: never drawn), and ids past the table: `$17` (CYNDI by the formula, area
+  7), `$19`, `$1B`-`$1E` (people in the malls).
+- **The pictures** are the drawer's own: it places every sprite at the object's origin, screen x
+  `$0E:$0F` and depth `$10:$11` (`$EF44`-`$EF56`; frame 5 043: the four objects' sprites each at their
+  slot's x − camera and depth), so a sprite belongs to the slot at that origin. The page is taken at the
+  NMI's `$4014`, drawn with line 100's sprite banks and palette; a frame in a fade (the colours all
+  `$0F`) is skipped, a standing pose (30-34 px tall, ≤ 24 wide) preferred, and a frame with another
+  object within 12 px and 6 of depth skipped (frame 3 822: a thing held over a head is drawn with its
+  carrier's body at the thing's origin). The stick, the pipe and the chain are never alone in the run:
+  drawn in a hand. The things are named by look (`src/kind-names.ts`): rock, brass knuckles, stick,
+  pipe, chain, crate, tire, trash can, and a white shoe-like thing (look `$1C`) that is about from the
+  shoe shop (frame 7 755) on.
+- `kinds.json`: 31 rows (10 bosses and the id `$17`, 8 gangs with the members met, 9 things, 4 people);
+  `src/objects-preview.ts` → the chapter's card.
