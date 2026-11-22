@@ -3,7 +3,7 @@
  * game does without it, and a short clip of it at work — the headless NES from a frame of the run (or
  * a new game started from the title), the cheats on, the pads scripted — so a visitor sees at once what
  * a code does (STATUS §10-§11).
- *   node --experimental-strip-types --no-warnings src/hacks.ts <dir> [ids|none]   (e.g. ~/xrom/public/hacks/tiny-toon-adventures)
+ *   node --experimental-strip-types --no-warnings src/hacks.ts <dir> [ids|none]   (e.g. ~/xrom/public/hacks/jackie-chan-s-action-kung-fu)
  *
  * Out: <dir>/hacks.json and per clip <id>.mp4 (H.264, the NES picture ×2 by nearest pixels, no sound,
  * 60 fps) with <id>.png, its poster. The clips go through the player's
@@ -24,7 +24,6 @@ mkdirSync(out, { recursive: true });
 const file = JSON.parse(readFileSync('cheats.json', 'utf8')) as CheatFile;
 const only = process.argv[3]?.split(',');
 
-const A = 1;
 /** A pad script: [frames, buttons] in turn; -1 keeps the run's own pads for those frames. */
 type Pads = [number, number][];
 
@@ -67,111 +66,127 @@ interface Hack {
 }
 
 const START = 8;
-const DOWN = 32;
-const LEFT = 64;
-const RIGHT = 128;
+const B = 2;
+/** Punches tapped: B for 2 frames, 10 free, `n` times. */
+const taps = (n: number): Pads => Array.from({ length: n }, () => [[2, B], [10, 0]] as Pads).flat();
 const HACKS: Hack[] = [
   {
     id: 'stage-select',
-    of: ['stage-select'],
-    name: 'Stage select',
-    gives: 'Starting a game opens the cartridge’s STAGE SELECT screen (`$25` set to 1 on the title): Up and Down pick any of the 23 parts (`$53`), A starts there.',
-    game: 'A new game starts at round 1, part 1.',
-    // The run's title presses, then Down four times (part 4, round 1's boss) and A.
-    clip: { cheats: ['stage-select'], from: 150, pads: [[286, -1], [64, 0], [1, DOWN], [19, 0], [1, DOWN], [19, 0], [1, DOWN], [19, 0], [1, DOWN], [40, 0], [1, A], [400, 0]], show: [480, 960], poster: 590, band: [0, 240] },
-  },
-  {
-    id: 'start-clears',
-    of: ['start-clears'],
-    name: 'Start completes the part',
-    gives: 'Pressing Start ends the part at once, as if Buster had reached its goal: the clear screen, then the next part.',
-    game: 'Start pauses the game.',
-    // Round 1's first part: Start pressed once on frame 1 003.
-    clip: { cheats: ['start-clears'], from: 1000, pads: [[2, 0], [1, START], [200, 0]], show: [1000, 1260], poster: 1250, band: [0, 240], compare: true },
+    of: ['stage-2', 'stage-3', 'stage-4', 'stage-5'],
+    name: 'Start at any stage',
+    gives: 'A new game starts in the first area of stage 2, 3, 4 or 5 (one code each).',
+    game: 'A new game starts in area $01, stage 1.',
+    // The run's own title presses (Start at frame 42); each variant's game then plays the run's pads.
+    clip: { cheats: [], from: 30, pads: [[800, -1]], show: [330, 760], poster: 700, band: [0, 240], variants: [['stage-2'], ['stage-3'], ['stage-4'], ['stage-5']], side: true, labels: ['stage 2', 'stage 3', 'stage 4', 'stage 5'] },
   },
   {
     id: 'invincible',
     of: ['invincible'],
     name: 'Invincibility',
-    gives: 'Enemies touch Buster and nothing happens.',
-    game: 'A touch knocks Buster back and costs the heart, or a life.',
-    // Round 1's first part, walking right into the mice from frame 830 (the run's pads replaced).
-    clip: { cheats: ['invincible'], from: 830, pads: [[300, RIGHT]], show: [880, 1010], poster: 960, band: [0, 240], compare: true },
+    gives: 'Enemies hit Jackie and his life stays full.',
+    game: 'Each hit takes life; at 0 the game is over.',
+    // Area $05: Jackie stands still among the enemies from frame 6 700 (the run's pads replaced).
+    clip: { cheats: ['invincible'], from: 6700, pads: [[600, 0]], show: [6720, 7060], poster: 6990, band: [0, 240], compare: true, labelsBelow: false },
   },
   {
-    id: 'heart',
-    of: ['heart'],
-    name: 'Always the heart',
-    gives: 'The heart (a hit taken for a life) is always there: a touch costs nothing.',
-    game: 'Without a heart, the first touch costs a life.',
-    clip: { cheats: ['heart'], from: 830, pads: [[400, RIGHT]], show: [880, 1140], poster: 1000, band: [0, 240], compare: true },
+    id: 'inf-health',
+    of: ['inf-health'],
+    name: 'Life never changes',
+    gives: 'Life is never written: hits take nothing (and a bowl would add nothing).',
+    game: 'Each hit takes life.',
+    clip: { cheats: ['inf-health'], from: 6700, pads: [[600, 0]], show: [6720, 7060], poster: 6990, band: [0, 240], compare: true },
   },
   {
-    id: 'mega-jump',
-    of: ['mega-jump'],
-    name: 'Mega jump',
-    gives: 'Every jump goes higher.',
-    game: 'The jump as the run has it.',
-    clip: { cheats: ['mega-jump'], from: 1000, pads: [[200, -1]], show: [1000, 1070], poster: 1030, band: [0, 192], compare: true },
+    id: 'less-damage',
+    of: ['less-damage'],
+    name: 'One hit, then no more',
+    gives: 'The first hit takes one point of life; after it no hit takes any.',
+    game: 'Each hit takes life.',
+    clip: { cheats: ['less-damage'], from: 6700, pads: [[600, 0]], show: [6720, 7060], poster: 6990, band: [0, 240], compare: true },
   },
   {
-    id: 'lives',
-    of: ['lives'],
-    name: 'Infinite lives',
-    gives: 'A life lost is not counted: the counter stays.',
-    game: 'Each life lost takes one from the counter; with none left, the game is over.',
-    // The same walk into the mice: Buster is hit, falls and starts again (frame ~1 125).
-    clip: { cheats: ['lives'], from: 830, pads: [[500, RIGHT]], show: [1060, 1300], poster: 1290, band: [0, 240], compare: true },
+    id: 'inf-special',
+    of: ['inf-special'],
+    name: 'Special moves never run out',
+    gives: 'The 180° Spin Kick used against stage 1’s boss: its count stays at 9.',
+    game: 'Each use counts down (9, 8, 7 …).',
+    clip: { cheats: ['inf-special'], from: 11290, pads: [[300, -1]], show: [11300, 11560], poster: 11500, band: [0, 240], compare: true },
   },
   {
-    id: 'lives-9',
-    of: ['lives-9'],
-    name: 'Start with 9 lives',
-    gives: 'A new game begins with 9 (the counter shows 8 more than the one in play).',
-    game: 'A new game begins with 3.',
-    clip: { cheats: ['lives-9'], from: 430, pads: [[300, -1]], show: [700, 830], poster: 820, band: [0, 240], compare: true },
+    id: 'special-9',
+    of: ['tornado-9', 'spin360-9', 'sky-9'],
+    name: 'Special moves with 9 uses',
+    gives: 'The Tornado Attack, the 360° Spin Kick and the Sky Attack come with 9 uses (one code each).',
+    game: 'They come with 7 (the 180° Spin Kick with 9).',
+    // The run's first frog (area $02) drops the Tornado Attack at frame 1 169.
+    clip: { cheats: ['tornado-9'], from: 1100, pads: [[200, -1]], show: [1130, 1230], poster: 1200, band: [0, 240], compare: true },
   },
   {
-    id: 'freeze-time',
-    of: ['freeze-time'],
-    name: 'The clock stands',
-    gives: 'The time never runs down.',
-    game: 'The clock counts a second every 60 frames; at 0 Buster is out.',
-    clip: { cheats: ['freeze-time'], from: 1000, pads: [[400, -1]], show: [1000, 1300], poster: 1290, band: [192, 48], compare: true },
+    id: 'frog-sky',
+    of: ['frog-sky', 'frog-spin'],
+    name: 'Every frog gives the same move',
+    gives: 'A kicked frog always drops the Sky Attack (or, with the other code, the 360° Spin Kick).',
+    game: 'A frog drops a move or a bowl from its table, by a random number.',
+    // Area $05: the run's frog at frame 7 364 drops the 180° Spin Kick (9 uses); with the code, the Sky
+    // Attack (7).
+    clip: { cheats: ['frog-sky'], from: 7100, pads: [[400, -1]], show: [7290, 7430], poster: 7400, band: [0, 240], compare: true },
   },
   {
-    id: 'hamton-each',
-    of: ['hamton-each'],
-    name: 'A life a carrot at Hamton’s',
-    gives: 'In Hamton’s hidden house every carrot he counts off gives a life, as long as 30 or more are left (up to 9 lives).',
-    game: 'Hamton counts the carrots off and gives a life for each 30. His house is a hidden alcove — round 1’s part 2, under a ledge of blocks — the run never goes in.',
-    // From frame 2 720 Buster walks left into the alcove (frame 2 841) with 40 carrots set; the count
-    // runs from 3 645.
-    clip: { cheats: ['hamton-each'], from: 2720, pads: [[121, LEFT], [1200, 0]], poke: [[0x7e1, 40]], show: [3620, 3760], poster: 3750, band: [0, 240], compare: true },
+    id: 'orbs-3',
+    of: ['orbs-3'],
+    name: 'Three jade orbs a pickup',
+    gives: 'A jade orb counts 3: 30, and its reward, come three times sooner.',
+    game: 'An orb counts 1.',
+    clip: { cheats: ['orbs-3'], from: 12780, pads: [[200, -1]], show: [12800, 12940], poster: 12900, band: [0, 240], compare: true },
   },
   {
-    id: 'carrots-stay',
-    of: ['carrots-stay'],
-    name: 'Carrots stay',
-    gives: 'A carrot is never taken: it stays where it is and counts again every time Buster touches it. Ours.',
-    game: 'A carrot is taken once and counts once; 30 give a life.',
-    clip: { cheats: ['carrots-stay'], from: 1040, pads: [[200, -1]], show: [1050, 1200], poster: 1190, band: [0, 240], compare: true },
+    id: 'bowl-6',
+    of: ['bowl-6'],
+    name: 'A bowl fills the life',
+    gives: 'An energy bowl gives 6 points of life, all of it (src/experiments/bowl-try.ts: 2 → 6).',
+    game: 'A bowl gives 2.',
+  },
+  {
+    id: 'midair-jump',
+    of: ['midair-jump'],
+    name: 'Jump in midair',
+    gives: 'A pressed in the air jumps again: Jackie climbs out of the top of the screen.',
+    game: 'A jump is one jump.',
+    clip: { cheats: ['midair-jump'], from: 1500, pads: [[12, 1], [14, 0], [12, 1], [80, 0]], show: [1500, 1600], poster: 1536, band: [0, 240], compare: true },
+  },
+  {
+    id: 'hit-anywhere',
+    of: ['hit-anywhere'],
+    name: 'Hit anywhere',
+    gives: 'Jackie punches stage 1’s boss from the floor, where the game counts no blow: with the code every punch lands and the boss falls (its life `$39` 9 → 0 by frame 11 900).',
+    game: 'From there the punches do nothing: the boss keeps all 9.',
+    clip: { cheats: ['hit-anywhere'], from: 11250, pads: taps(80), show: [11640, 12080], poster: 12060, band: [0, 240], compare: true },
+  },
+  {
+    id: 'no-boss-life',
+    of: ['no-boss-life'],
+    name: 'Bosses without life',
+    gives: 'The boss’s life reads 0: the first blow that lands beats stage 1’s boss, about 200 frames sooner.',
+    game: 'The boss takes 9 blows.',
+    clip: { cheats: ['no-boss-life'], from: 11250, pads: [[600, -1]], show: [11260, 11700], poster: 11660, band: [0, 240], compare: true },
   },
 ];
 
 const GROUP_OF: Record<string, string> = {
   'stage-select': 'Stages',
-  'start-clears': 'Stages',
-  invincible: 'Buster and the partners',
-  heart: 'Buster and the partners',
-  'mega-jump': 'Buster and the partners',
-  lives: 'Lives, time and carrots',
-  'lives-9': 'Lives, time and carrots',
-  'freeze-time': 'Lives, time and carrots',
-  'carrots-stay': 'Lives, time and carrots',
-  'hamton-each': 'Lives, time and carrots',
+  'no-boss-life': 'Stages',
+  invincible: 'Jackie',
+  'inf-health': 'Jackie',
+  'less-damage': 'Jackie',
+  'midair-jump': 'Jackie',
+  'hit-anywhere': 'Jackie',
+  'inf-special': 'Special moves and items',
+  'special-9': 'Special moves and items',
+  'frog-sky': 'Special moves and items',
+  'orbs-3': 'Special moves and items',
+  'bowl-6': 'Special moves and items',
 };
-const GROUPS = ['Stages', 'Buster and the partners', 'Lives, time and carrots', 'Other'];
+const GROUPS = ['Stages', 'Jackie', 'Special moves and items', 'Other'];
 const byId = new Map(file.cheats.map((c) => [c.id, c]));
 const withNeeds = (ids: string[]) => {
   const on = new Set<string>();

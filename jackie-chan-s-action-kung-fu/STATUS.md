@@ -176,3 +176,54 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   balls `$0703` go up 5 (`$CA0E`, at most 5) and life is refilled (`$CA5D`, + 6). The run reaches 25.
 - **Bells** (kind `$3A`): §7. The other kinds `$3B`, `$3C`, `$3E`, `$40` of the table at `$DD99` do
   nothing when taken (`$DDB9 RTS`).
+
+## 10. The known codes (fceux/KNOWN-CODES.md, `src/known-codes.ts`, `src/experiments/hack-try.ts`)
+
+- Gathered from GameHacking.org's page for this cartridge (https://gamehacking.org/game/29935, read
+  in the app's browser on 2026-11-22; scripts get a bot check): 41 entries, 21 Game Genie codes.
+  TCRF and Data Crystal answer scripts with a bot check: not read.
+- `known-codes.ts`: 20 of the 21 Genie codes take on this cartridge (their compare byte is the fixed
+  bank's, bank 6's or, for the six-letter ones, there is none); **`SZUAOAAX` (Infinite Time,
+  Whipon) matches no bank** (`$8831` is never `$20`): it is for another cartridge. The game has no
+  clock in play.
+- Measured on the run (`hack-try.ts <set> <from> <to>`, the game beside the game with the code):
+  - `SXSKEXVK` (Galoob): the uses `$0705` stay 9 through stage 1's boss (11 300-11 480: the game
+    9 → 6). **Works.**
+  - `PESIKYYE`, `AESISNPA` (Galoob): the frog's Tornado Attack at frame 1 169 comes with 9 uses (the
+    game 7); the 180° Spin Kick at 7 364 with 0 (the game 9). The other five of the set change the
+    bytes beside them (`$DFD4-$DFD7`, §9). **Work.**
+  - `LEEKXLPA` (Letzter_wunsch): the orb at 12 870 makes `$0704` 4 → 7 (the game 4 → 5). **Works.**
+  - Bowls (`bowl-try.ts`, an orb turned into a bowl at the pickup routine, life 2): the game 2 → 4,
+    `PAVGXZZA` 2 → 3, `TAVGXZZA` 2 → 6, `VXEGXXSE` 2 → 2. **Work.**
+  - Standing still in area `$05` from frame 6 700 (life 6 → 0 by 7 100 in the game):
+    `VXEGXXSE` (electric_jimi) life stays 6; `ESSINLEY` (VisitntX) stays 6; RAM `0660:00` stays 6;
+    `PTYSEK` (Horacioatlanta) takes the first point and then nothing (5 to the end): **works
+    differently** from its name; `STLLXN` ("Fake infinite energy", BigBossman) changes nothing.
+  - `AEOTTIGA` (nolberto82): a second A in the air at frame 1 526 lifts Jackie from y 42 to 5 and out
+    of the top of the screen (the game falls back to 96). RAM `00AA:00` does the same and also stops
+    the camera. **Works.**
+  - `GKKEAZSK OVKEPXPA XEKEZZEP` (nolberto82): punches tapped at the foot of stage 1's boss from
+    11 250: its life `$39` 9 → 0 by 11 900 (the game keeps 9). **Works.**
+  - RAM `0039:00` (Rune): stage 1's boss falls at the run's next blow; area 9 starts at 11 650 (the
+    game 11 842). **Works.**
+  - `YUZELK` (Brian Johnson, six letters at `$84AB`): lives `$5C` and continues `$0701` unchanged
+    after a new game (40-900). The new game sets `$0701` = 5 at `$D033`; lives are `$5C`, 0 on the
+    last (a death at 7 100 with `$5C` = 0 is the game over, mode `$71` = 6).
+- In cheats.json the ones that work: Invincibility, Life never changes, One hit then no more,
+  Special moves never run out, Tornado / 360° / Sky with 9 uses, Three jade orbs, A bowl fills the
+  life, Jump in midair, Hit anywhere, Bosses without life (RAM).
+
+## 11. Our own hacks (`src/hack-sets.ts`, `cheats.json`, `src/hacks.ts`)
+
+- **Start at any stage** (`PAEIGAAE`, `IAEIGAAE`, `APEIGAAA`, `YPEIGAAA`): a new game's area is
+  `$D003 LDX #$00` + `$D011 INX` → `$D042 STX $C5`; the operand `$D004` (fixed bank, compare 00) =
+  the stage's first area − 1. `hack-try.ts stage3 30 900`: area `$0E` at frame 610 (the game `$01`),
+  likewise `$0A`, `$11`, `$18`. No known code did it (GameHacking.org's "Level Select" is the RAM cell
+  `$5F`, which is not the area here: it counts up on the title, §2).
+- **Every frog gives the same move** (`OZSUXEOU GGSUUAEA XTSUKEEU`; `LGSUUAEA` for the 360° Spin
+  Kick): bank 9's `$B85A LDA $B880,Y` → `LDA #$44 / NOP`; the three compare bytes are bank 9's alone
+  at their addresses. `hack-try.ts frogSky 1000 1180`: the frog at 1 169 gives move 4 × 7 (the game
+  1 × 7); at 7 364 4 × 7 (the game 2 × 9).
+- `src/hacks.ts out/hacks` (→ xrom): 12 hacks, 11 with a clip (the bowl has none: the run takes no
+  bowl), every clip the headless NES from a frame of the run with the codes through the player's
+  Cheats; posters checked by eye on 2026-11-22.

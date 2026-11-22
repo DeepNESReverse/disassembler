@@ -19,16 +19,24 @@ const sha1 = createHash('sha1').update(body).digest('hex');
 
 const genie = (...sets: string[]) => sets.flatMap((s) => SETS[s].codes ?? []).map(encode);
 export const CHEATS: { id: string; name: string; pick?: string; needs?: string[]; note: string; genie?: string[]; ram?: { address: string; value: number }[] }[] = [
-  { id: 'lives', name: 'Infinite lives', note: 'a life lost is not counted (Galoob’s code, §10)', genie: genie('infLives') },
-  { id: 'lives-9', name: 'Start with 9 lives', note: 'a new game gives 8 more than the one in play (Galoob’s code, §10)', genie: genie('lives9') },
-  { id: 'invincible', name: 'Invincibility', note: 'enemies touch Buster and nothing happens (VisitntX’s code, §10)', genie: genie('invincible') },
-  { id: 'freeze-time', name: 'The clock stands', note: 'the time never runs down (VisitntX’s code, §10)', genie: genie('freezeTime') },
-  { id: 'stage-select', name: 'Stage select', note: 'the title opens the stage select (nolberto82’s code, §10)', genie: genie('stageSelect') },
-  { id: 'mega-jump', name: 'Mega jump', note: 'every character jumps higher (Retrocheats’ codes, §10)', genie: genie('megaJump') },
-  { id: 'start-clears', name: 'Start completes the part', note: 'pausing ends the part as if its goal were reached (Abystus’s codes, §10)', genie: genie('startClears') },
-  { id: 'heart', name: 'Always the heart', note: 'the heart that takes a hit for a life is always there (Helder’s RAM code `07E4:01`, §10)', ram: [{ address: '$07E4', value: 1 }] },
-  { id: 'hamton-each', name: 'A life a carrot at Hamton’s', note: 'Hamton’s count gives a life for every carrot while 30 or more are left (Retrocheats’ codes, §10)', genie: genie('hamtonEach') },
-  { id: 'carrots-stay', name: 'Carrots stay', note: 'a carrot is never taken: it counts again while Buster touches it (ours, §11)', genie: genie('carrotsStay') },
+  { id: 'invincible', name: 'Invincibility', note: 'a hit does nothing (VisitntX’s code, §10)', genie: genie('invincible') },
+  { id: 'inf-health', name: 'Life never changes', note: 'life `$0702` is never stored: no hit takes it, no bowl adds (electric_jimi’s code, §10)', genie: genie('infHealth') },
+  { id: 'less-damage', name: 'One hit, then no more', note: 'the first hit takes one point, the next nothing (Horacioatlanta’s six-letter code, §10)', genie: genie('lessDamage') },
+  { id: 'inf-special', name: 'Special moves never run out', note: 'a special move’s use is not counted (Galoob’s code, §10)', genie: genie('infSpecial') },
+  { id: 'tornado-9', name: 'Tornado Attack: 9 uses', pick: 'tornado', note: 'the Tornado Attack comes with 9 uses, not 7 (Galoob’s code, §10)', genie: genie('tornado9') },
+  { id: 'spin360-9', name: '360° Spin Kick: 9 uses', pick: 'spin360', note: 'the 360° Spin Kick comes with 9 uses, not 7 (Galoob’s code, §10)', genie: genie('spin360x9') },
+  { id: 'sky-9', name: 'Sky Attack: 9 uses', pick: 'sky', note: 'the Sky Attack comes with 9 uses, not 7 (Galoob’s code, §10)', genie: genie('sky9') },
+  { id: 'orbs-3', name: 'Three jade orbs a pickup', note: 'an orb counts 3 (Letzter_wunsch’s code, §10)', genie: genie('orbs3') },
+  { id: 'bowl-6', name: 'A bowl fills the life', pick: 'bowl', note: 'an energy bowl gives 6, not 2 (Galoob’s code, §10)', genie: genie('bowl6') },
+  { id: 'midair-jump', name: 'Jump in midair', note: 'A jumps again in the air (nolberto82’s code, §10)', genie: genie('midairJump') },
+  { id: 'hit-anywhere', name: 'Hit anywhere', note: 'a blow reaches an enemy wherever it is (nolberto82’s codes, §10)', genie: genie('hitAnywhere') },
+  { id: 'no-boss-life', name: 'Bosses without life', note: 'the boss’s life read as 0: the next blow beats it (Rune’s RAM code `0039:00`, §10)', ram: [{ address: '$0039', value: 0 }] },
+  { id: 'stage-2', name: 'Start at stage 2', pick: 'stage', note: 'a new game starts in area $0A (ours, §11)', genie: genie('stage2') },
+  { id: 'stage-3', name: 'Start at stage 3', pick: 'stage', note: 'a new game starts in area $0E (ours, §11)', genie: genie('stage3') },
+  { id: 'stage-4', name: 'Start at stage 4', pick: 'stage', note: 'a new game starts in area $11 (ours, §11)', genie: genie('stage4') },
+  { id: 'stage-5', name: 'Start at stage 5', pick: 'stage', note: 'a new game starts in area $18 (ours, §11)', genie: genie('stage5') },
+  { id: 'frog-sky', name: 'Every frog gives the Sky Attack', pick: 'frog', note: 'a kicked frog always drops the Sky Attack (ours, §11)', genie: genie('frogSky') },
+  { id: 'frog-spin', name: 'Every frog gives the 360° Spin Kick', pick: 'frog', note: 'a kicked frog always drops the 360° Spin Kick (ours, §11)', genie: genie('frogSpin') },
 ];
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -36,10 +44,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const missing = CHEATS.flatMap((c) => c.genie ?? []).filter((code) => !doc.includes(code));
   if (missing.length) throw new Error(`not in fceux/GAME-GENIE.md: ${missing.join(' ')}`);
   const file = {
-    game: 'Tiny Toon Adventures',
+    game: 'Jackie Chan’s Action Kung Fu',
     for: 'the USA cartridge',
     roms: [sha1],
-    source: 'tiny-toon-adventures/STATUS.md §10-§11, fceux/GAME-GENIE.md',
+    source: 'jackie-chan-s-action-kung-fu/STATUS.md §10-§11, fceux/GAME-GENIE.md',
     cheats: CHEATS,
   };
   writeFileSync('cheats.json', JSON.stringify(file, null, 2) + '\n');

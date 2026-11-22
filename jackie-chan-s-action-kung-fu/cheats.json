@@ -1,0 +1,173 @@
+{
+  "game": "Jackie Chan’s Action Kung Fu",
+  "for": "the USA cartridge",
+  "roms": [
+    "a602168cd5e0143f28ebc59b914f84c0aba352c2"
+  ],
+  "source": "jackie-chan-s-action-kung-fu/STATUS.md §10-§11, fceux/GAME-GENIE.md",
+  "cheats": [
+    {
+      "id": "invincible",
+      "name": "Invincibility",
+      "note": "a hit does nothing (VisitntX’s code, §10)",
+      "genie": [
+        "ESSINLEY"
+      ]
+    },
+    {
+      "id": "inf-health",
+      "name": "Life never changes",
+      "note": "life `$0702` is never stored: no hit takes it, no bowl adds (electric_jimi’s code, §10)",
+      "genie": [
+        "VXEGXXSE"
+      ]
+    },
+    {
+      "id": "less-damage",
+      "name": "One hit, then no more",
+      "note": "the first hit takes one point, the next nothing (Horacioatlanta’s six-letter code, §10)",
+      "genie": [
+        "PTYSEK"
+      ]
+    },
+    {
+      "id": "inf-special",
+      "name": "Special moves never run out",
+      "note": "a special move’s use is not counted (Galoob’s code, §10)",
+      "genie": [
+        "SXSKEXVK"
+      ]
+    },
+    {
+      "id": "tornado-9",
+      "name": "Tornado Attack: 9 uses",
+      "pick": "tornado",
+      "note": "the Tornado Attack comes with 9 uses, not 7 (Galoob’s code, §10)",
+      "genie": [
+        "PESIKYYE"
+      ]
+    },
+    {
+      "id": "spin360-9",
+      "name": "360° Spin Kick: 9 uses",
+      "pick": "spin360",
+      "note": "the 360° Spin Kick comes with 9 uses, not 7 (Galoob’s code, §10)",
+      "genie": [
+        "PESIVYYE"
+      ]
+    },
+    {
+      "id": "sky-9",
+      "name": "Sky Attack: 9 uses",
+      "pick": "sky",
+      "note": "the Sky Attack comes with 9 uses, not 7 (Galoob’s code, §10)",
+      "genie": [
+        "PESINYYE"
+      ]
+    },
+    {
+      "id": "orbs-3",
+      "name": "Three jade orbs a pickup",
+      "note": "an orb counts 3 (Letzter_wunsch’s code, §10)",
+      "genie": [
+        "LEEKXLPA"
+      ]
+    },
+    {
+      "id": "bowl-6",
+      "name": "A bowl fills the life",
+      "pick": "bowl",
+      "note": "an energy bowl gives 6, not 2 (Galoob’s code, §10)",
+      "genie": [
+        "TAVGXZZA"
+      ]
+    },
+    {
+      "id": "midair-jump",
+      "name": "Jump in midair",
+      "note": "A jumps again in the air (nolberto82’s code, §10)",
+      "genie": [
+        "AEOTTIGA"
+      ]
+    },
+    {
+      "id": "hit-anywhere",
+      "name": "Hit anywhere",
+      "note": "a blow reaches an enemy wherever it is (nolberto82’s codes, §10)",
+      "genie": [
+        "GKKEAZSK",
+        "OVKEPXPA",
+        "XEKEZZEP"
+      ]
+    },
+    {
+      "id": "no-boss-life",
+      "name": "Bosses without life",
+      "note": "the boss’s life read as 0: the next blow beats it (Rune’s RAM code `0039:00`, §10)",
+      "ram": [
+        {
+          "address": "$0039",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "stage-2",
+      "name": "Start at stage 2",
+      "pick": "stage",
+      "note": "a new game starts in area $0A (ours, §11)",
+      "genie": [
+        "PAEIGAAE"
+      ]
+    },
+    {
+      "id": "stage-3",
+      "name": "Start at stage 3",
+      "pick": "stage",
+      "note": "a new game starts in area $0E (ours, §11)",
+      "genie": [
+        "IAEIGAAE"
+      ]
+    },
+    {
+      "id": "stage-4",
+      "name": "Start at stage 4",
+      "pick": "stage",
+      "note": "a new game starts in area $11 (ours, §11)",
+      "genie": [
+        "APEIGAAA"
+      ]
+    },
+    {
+      "id": "stage-5",
+      "name": "Start at stage 5",
+      "pick": "stage",
+      "note": "a new game starts in area $18 (ours, §11)",
+      "genie": [
+        "YPEIGAAA"
+      ]
+    },
+    {
+      "id": "frog-sky",
+      "name": "Every frog gives the Sky Attack",
+      "pick": "frog",
+      "note": "a kicked frog always drops the Sky Attack (ours, §11)",
+      "genie": [
+        "OZSUXEOU",
+        "GGSUUAEA",
+        "XTSUKEEU"
+      ]
+    },
+    {
+      "id": "frog-spin",
+      "name": "Every frog gives the 360° Spin Kick",
+      "pick": "frog",
+      "note": "a kicked frog always drops the 360° Spin Kick (ours, §11)",
+      "genie": [
+        "OZSUXEOU",
+        "LGSUUAEA",
+        "XTSUKEEU"
+      ]
+    }
+  ]
+}
