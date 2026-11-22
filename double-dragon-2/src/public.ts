@@ -1,11 +1,11 @@
 /**
- * The maps for xrom.dev: a folder of static files with no ROM in it (after TMNT II's).
- *   node --experimental-strip-types --no-warnings src/public.ts <dir>   (~/xrom/public/maps/chip-n-dale-s-rescue-rangers)
+ * The maps for xrom.dev: a folder of static files with no ROM in it (after Chip 'n Dale's).
+ *   node --experimental-strip-types --no-warnings src/public.ts <dir>   (~/xrom/public/maps/double-dragon-2)
  *
  * The page is the shared maps page bundled with the run (src/play/player.js → one module,
  * player.js), fed cart.bin.gz instead of the ROM: the 256 KB of CHR with only the 1 KB banks the
  * game's frame is drawn from on the frames a map is shown (take.bin.gz) — the rest zero; the maps
- * themselves are pictures (render.ts). Beside it: the maps (maps.json), the run, Chip's route
+ * themselves are pictures (render.ts). Beside it: the maps (maps.json), the run, Billy's route
  * (tas.json), the items (items.json) and the objects table (kinds.json, kinds/: the Objects
  * chapter's) when made, the sound's worklet, levels.json (what the site's page says of each map, as
  * text for search engines).
@@ -18,7 +18,7 @@ import { romFile } from './rom.ts';
 import { BANKS, SIZE } from './take-pack-layout.ts';
 
 const repo = resolve(import.meta.dirname, '..');
-const out = resolve(process.argv[2] ?? resolve(repo, 'out/public/chip-n-dale-s-rescue-rangers'));
+const out = resolve(process.argv[2] ?? resolve(repo, 'out/public/double-dragon-2'));
 const levels = resolve(repo, 'out/levels');
 mkdirSync(resolve(out, 'maps-run'), { recursive: true });
 
@@ -72,7 +72,7 @@ writeFileSync(
   resolve(out, 'levels.json'),
   JSON.stringify(
     {
-      word: 'zone',
+      word: 'mission',
       levels: maps.map((l) => ({
         n: l.n,
         name: l.label,
@@ -109,7 +109,7 @@ await esbuild.build({
 });
 writeFileSync(
   resolve(out, 'index.html'),
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Chip 'n Dale Rescue Rangers — maps</title></head>
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Double Dragon II: The Revenge — maps</title></head>
 <body><script>window.CART_PACK='cart.bin.gz'</script><script type="module" src="player.js"></script></body></html>
 `,
 );

@@ -1,0 +1,175 @@
+/**
+ * Every kind of object the run meets, one picture a kind, with its group, how many times the run sends
+ * it and in which missions, for xrom's Objects chapter (STATUS §7): out/levels/kinds.json and
+ * out/levels/kinds/<id>.png.
+ *   node --experimental-strip-types --no-warnings src/objects-table.ts
+ *
+ * Slots (nine, arrays at `$3C + slot` flags — bit 7 alive —, `$BF + slot` kind, `$77/$80 + slot` x,
+ * `$92 + slot` depth, `$AD/$B6 + slot` height, STATUS §7): 0 Billy, 1 Jimmy (never in this one-player
+ * run), 2-3 the enemies a script's wave sends (the kind is the wave record's byte 11, `$9047`), 4-6
+ * what they carry, throw or set going and the bosses' parts, 7 Billy's blow (kind 0, left out).
+ *
+ * The picture is read off the game with no guessing by place: the sprite drawer (`$E9E1`-`$EB18`)
+ * draws the slot in `$1A` (`$EA85`: `LDY $1A; ADC $0077,Y`), so each sprite of the page `$0200` belongs
+ * to the slot `$1A` named when the drawer wrote it. The page is taken when the NMI sends it (`$4014`)
+ * and the slot's sprites drawn with line 140's sprite CHR banks and palette; the frame with the most
+ * of the slot's sprites on screen is kept.
+ */
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { encodePng } from '../libs/nes/src/png.ts';
+import { TRANSPARENT } from '../libs/nes/src/ppu.ts';
+import { Run } from './run.ts';
+import { NES_RGB } from '../libs/nes/src/palette.ts';
+import { missionOf } from './maps.ts';
+import { GROUPS, NAMES } from './kind-names.ts';
+
+interface Best {
+  frame: number;
+  score: number;
+  pixels: Uint32Array;
+  w: number;
+  h: number;
+}
+interface Kind {
+  key: string;
+  slots: 'enemy' | 'thing';
+  kind: number;
+  count: number;
+  missions: Set<number>;
+  first: number;
+  best: Best | null;
+}
+
+const run = new Run();
+const m = run.m;
+const end = run.pads.length - 1;
+const kinds = new Map<string, Kind>();
+const alive = new Array(9).fill(false);
+const owner = new Int8Array(64).fill(-1);
+const page = new Uint8Array(256);
+const sent = new Int8Array(64);
+const mapper = m.nes.mapper as unknown as { chrAt(a: number): number };
+const CHR = (m.cart as unknown as { chr: Uint8Array }).chr;
+/** A sprite pattern byte at PPU `a` ($1000-$1FFF) through line 140's banks (the status bar switches them later in the frame). */
+const chr = (a: number) => CHR[chrBanks[(a - 0x1000) >> 10] + (a & 0x3ff)];
+const write = m.hooks.write;
+m.hooks.write = (a, v) => {
+  write?.(a, v);
+  if (a >= 0x200 && a < 0x300) owner[(a - 0x200) >> 2] = m.ram[0x1a];
+  if (a === 0x4014 && v === 2) {
+    page.set(m.ram.subarray(0x200, 0x300));
+    sent.set(owner);
+  }
+};
+let pal = new Uint8Array(32);
+let chrBanks: number[] = [0, 0, 0, 0];
+const ppu = m.ppu as unknown as { scanline(l: number): void; palette: Uint8Array };
+const scanline = ppu.scanline.bind(ppu);
+ppu.scanline = (line) => {
+  scanline(line);
+  if (line === 140) {
+    pal = ppu.palette.slice();
+    chrBanks = [4, 5, 6, 7].map((i) => mapper.chrAt(i * 0x400));
+  }
+};
+
+/** The slot's sprites of the page sent, drawn: 8 × 8 sprites at $1000 (PPUCTRL $88). */
+function draw(s: number): Best | null {
+  const list = [];
+  for (let i = 0; i < 64; i++) if (sent[i] === s && page[i * 4] < 0xef) list.push(i);
+  if (!list.length) return null;
+  const xs = list.map((i) => page[i * 4 + 3]);
+  const ys = list.map((i) => page[i * 4] + 1);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys);
+  const w = Math.max(...xs) + 8 - x0, h = Math.max(...ys) + 8 - y0;
+  if (w > 96 || h > 112) return null;
+  const px = new Uint32Array(w * h).fill(TRANSPARENT);
+  for (const i of [...list].reverse()) {
+    const [y, tile, attr, x] = [page[i * 4] + 1, page[i * 4 + 1], page[i * 4 + 2], page[i * 4 + 3]];
+    for (let r = 0; r < 8; r++) {
+      const row = attr & 0x80 ? 7 - r : r;
+      const lo = chr(0x1000 + tile * 16 + row), hi = chr(0x1000 + tile * 16 + row + 8);
+      for (let c = 0; c < 8; c++) {
+        const bit = attr & 0x40 ? c : 7 - c;
+        const v = ((lo >> bit) & 1) | (((hi >> bit) & 1) << 1);
+        if (v) px[(y - y0 + r) * w + x - x0 + c] = NES_RGB[pal[0x10 + (attr & 3) * 4 + v] & 0x3f];
+      }
+    }
+  }
+  // A standing pose is preferred: a cut taller than wide counts double.
+  return { frame: 0, score: list.length * (h >= w ? 2 : 1), pixels: px, w, h };
+}
+
+for (let f = 309; f <= end; f++) {
+  run.to(f);
+  const r = m.ram;
+  for (let s = 2; s <= 6; s++) {
+    const now = (r[0x3c + s] & 0x80) !== 0;
+    const born = now && !alive[s];
+    alive[s] = now;
+    if (!now) continue;
+    const group = s <= 3 ? 'enemy' : 'thing';
+    const key = `${group}-${r[0xbf + s].toString(16).padStart(2, '0')}`;
+    let k = kinds.get(key);
+    if (!k) kinds.set(key, (k = { key, slots: group, kind: r[0xbf + s], count: 0, missions: new Set(), first: f, best: null }));
+    if (born) k.count++;
+    k.missions.add(missionOf(r[0x422]).n);
+    if (!(m.lineMask[100] & 0x10)) continue;
+    const b = draw(s);
+    if (b && (!k.best || b.score > k.best.score)) k.best = { ...b, frame: f };
+  }
+}
+
+mkdirSync('out/levels/kinds', { recursive: true });
+const objects = [];
+const unseen: string[] = [];
+for (const k of [...kinds.values()].sort((a, b) => a.key.localeCompare(b.key))) {
+  const id = `${k.slots === 'enemy' ? 'e' : 't'}${k.kind.toString(16).padStart(2, '0')}`;
+  let img = null;
+  let w = 0;
+  let h = 0;
+  if (k.best) {
+    w = k.best.w;
+    h = k.best.h;
+    writeFileSync(`out/levels/kinds/${id}.png`, encodePng(k.best.pixels, w, h, 1));
+    img = `kinds/${id}.png`;
+  }
+  if (!img) {
+    // Never drawn on a frame of the run (off screen or behind the status bar): left out of the
+    // table, which shows a picture a row (STATUS §7 lists them).
+    unseen.push(id);
+    console.log(`${id}: sent ${k.count}, never drawn in the run — left out of kinds.json`);
+    continue;
+  }
+  const name = NAMES[id] ?? `${k.slots === 'enemy' ? 'enemy' : 'thing'} $${k.kind.toString(16).padStart(2, '0')}`;
+  objects.push({
+    kind: k.kind,
+    id: `$${k.kind.toString(16).toUpperCase().padStart(2, '0')}`,
+    name,
+    group: GROUPS[id] ?? (k.slots === 'enemy' ? 'enemy' : 'other'),
+    item: false,
+    worth: null,
+    count: k.count,
+    sections: [...k.missions].sort((a, b) => a - b),
+    note: `${k.slots === 'enemy' ? 'enemy slots 2-3' : 'slots 4-6'}; first on frame ${k.first}${k.best ? `, drawn from frame ${k.best.frame}` : ''}`,
+    img,
+    w,
+    h,
+  });
+  console.log(`${id} ${name}: ${k.count} sent, missions ${[...k.missions].join(',')}, picture ${k.best ? `frame ${k.best.frame} ${w}×${h}` : 'none'}`);
+}
+const words = {
+  intro:
+    'Everything the run meets, kind by kind, read from the cartridge and drawn as the game draws it. Each area runs a script (PRG bank 12, a list of steps per area): a wave step sends enemies into the two enemy slots with the kind its record names; what they carry or throw, the traps and the bosses’ parts take the next three slots. The id is the kind byte the slot holds.',
+  place: 'sent in the run',
+  where: 'mission',
+  groups: {
+    hero: 'Billy.',
+    boss: 'The missions’ bosses.',
+    enemy: 'The Shadow Warriors’ gang.',
+    gear: 'What the enemies carry and throw.',
+    hazard: 'Traps and things in the way.',
+    other: 'The rest.',
+  },
+};
+writeFileSync('out/levels/kinds.json', JSON.stringify({ words, objects }, null, 1) + '\n');

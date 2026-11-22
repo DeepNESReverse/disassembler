@@ -163,8 +163,39 @@ and the nametable's tile and attribute quarter there are compared with the area'
   its upper row's last page, area 1's chopper over the roof's sky.
 - **The run** (`take-pack.ts`): 32 639 of 33 522 frames lie on the maps. Billy's route: x `$77:$80`,
   the feet's map y = the map's height + 1 − (depth `$92` + height `$AD:$B6`) — the lowest sprite near
-  him ends on screen line 241 − (depth + height − camera y) on 221 of 434 sampled frames, ±1 on 97 more
+  him ends on screen line 241 − (depth + height − camera y): of the frames sampled every 61st, 221 at 241, 74 at 242, 23 at 240
   (TASVideos' submission named `$77`, `$92`, `$AD` as the player's X, Y, Z: checked here, the high
   bytes `$80`, `$B6` found by the same fit).
 - Page on port 4362 (`.claude/launch.json` "maps-double-dragon-2"); checked in the browser: mission 1
   and 2 play with the frame on the map without a seam.
+
+## 7. The enemies and the things (`src/objects.ts`, `src/objects-table.ts` → `out/levels/kinds.json`)
+
+- **Slots**: nine, arrays at `$3C + slot` (flags, bit 7 alive), `$BF + slot` (the kind), `$77/$80 + slot`
+  (x), `$92 + slot` (depth), `$AD/$B6 + slot` (height), `$041E + slot` (energy). Slot 0 is Billy, 1 Jimmy
+  (never alive in this one-player run), 2-3 the enemies, 4-6 what they carry and throw, the traps and
+  the bosses' parts, 7 Billy's blow (kind 0, born on every hit). Found by `src/experiments/kind-cells.ts`
+  (the cells of slot 2 that change only when it comes to life: `$C1`, 12 values over 80 births) and the
+  spawner's code below.
+- **The scripts** (`src/objects.ts`, PRG bank 12): `$992D + 2 × area` → a table of step records; `$0423`
+  the step (`who-writes.ts 300 900 423`: 0 at an area's start, `INC $0423` at `$8B40`, `$88C2`, `$893C` …
+  as each step ends), `$0424` its command, run through `$8F18` → handlers at `$8F6D`/`$8FA5`.
+- **A wave** (commands `$00` and `$09`): `$9045`-`$904B` puts the record's byte 11 into both enemy slots'
+  kind (`who-writes.ts 300 312 c1 c7`: `$C1 = $C2 = 02` from PRG `$19AAA`, area 0's first record + 11);
+  byte 10 is the enemies' sprite bank (`$0499`), byte 12 how many the wave sends. Decoded from the ROM,
+  48 waves in 15 areas (`src/objects.ts`); the run (`src/experiments/steps-births.ts` →
+  `runs/steps-births.txt`) steps through 47 of them and each one's first enemy born has the record's kind,
+  47 of 47 (area 5's wave 3 of kind 3 is the one it reaches after the area's last wave it fought, the
+  same kind).
+- **The pictures** are the drawer's own: the sprite drawer (`$E9E1`-`$EB18`) draws the slot in `$1A`
+  (`$EA85: LDY $1A; ADC $0077,Y`), so each sprite of the page `$0200` belongs to the `$1A` named when it
+  was written; the page is taken at the NMI's `$4014` and the slot's sprites drawn with line 140's
+  sprite banks (the status bar switches them lower down). 25 kinds alive in the run: 12 in the enemy
+  slots (`$02`-`$11` and `$1E`, the black silhouette of mission 9), 13 in slots 4-6 (`$12`-`$1E`).
+  Three of the latter (`$19` ×4, `$1A` ×7, `$1C` ×1) are never drawn on a frame of the run and are left
+  out of the table (debt).
+- Names are by look (`src/kind-names.ts`); groups: the last boss and the silhouette as bosses, knives,
+  sticks and chains as gear, flames, blades, shells and bullets as hazards. Which enemy is a mission's
+  boss is not read from the cartridge yet (debt).
+- The background patches of §5 (doors, torches, traps, cogs: PRG `$1A800-$1BBFF`) are drawn into the
+  nametable, not sprites; they are not in the table yet (debt).
