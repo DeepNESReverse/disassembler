@@ -21,7 +21,7 @@ One folder per game:
 | [`battletoads-double-dragon/`](battletoads-double-dragon) | Lobsterzelda and feos's two-player TAS played on the headless NES in step with FCEUX, all seven levels drawn from the cartridge (level 3's paged staircase, level 2's bike ride laid out) and checked against the run, every object the levels' lists place. |
 | [`chip-n-dale-s-rescue-rangers/`](chip-n-dale-s-rescue-rangers) | All eleven zones drawn from the cartridge and checked frame by frame, Aglar's TAS played over them in step with FCEUX, every kind of object and what lies under the crates, the known Game Genie codes checked and our own. |
 | [`chip-n-dale-s-rescue-rangers-2/`](chip-n-dale-s-rescue-rangers-2) | Every area drawn from the cartridge and checked frame by frame, feos's TAS played over them in step with FCEUX, every kind of object, the known Game Genie codes checked and our own. |
-| [`ducktales/`](ducktales) | Aglar and MESHUGGAH's TAS captured in FCEUX and played on the headless NES in step with it; the levels, objects and hacks next. |
+| [`ducktales/`](ducktales) | All five lands drawn from the cartridge and checked frame by frame, Aglar and MESHUGGAH's TAS played over them in step with FCEUX, every kind of object, the hidden diamonds and the places never drawn, the known Game Genie codes checked and our own. |
 | [`double-dragon-2/`](double-dragon-2) | Xipo's Supreme Master TAS captured in FCEUX and played on the headless NES in step with it, all nine missions; the maps, objects and hacks next. |
 
 ## Getting it

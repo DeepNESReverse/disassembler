@@ -5,7 +5,7 @@
  *   node --experimental-strip-types --no-warnings src/hacks.ts <dir> [ids|none]   (e.g. ~/xrom/public/hacks/ducktales)
  *
  * Out: <dir>/hacks.json and per clip <id>.mp4 (H.264, the NES picture ×2 by nearest pixels, no sound,
- * 60 fps) with <id>.png, its poster; the zone starts as stills. The clips go through the player's
+ * 60 fps) with <id>.png, its poster. The clips go through the player's
  * own Cheats (alien-3/src/play/cheats.ts) with the codes of cheats.json: what is shown is what the
  * codes do. Chip 'n Dale's src/hacks.ts is the model.
  */

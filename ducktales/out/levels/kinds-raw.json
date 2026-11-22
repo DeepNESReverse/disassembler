@@ -368,6 +368,21 @@
   "oy": -7
  },
  {
+  "key": "1a",
+  "kind": 26,
+  "handler": 49,
+  "count": 1,
+  "levels": [
+   3
+  ],
+  "img": "kinds/1a.png",
+  "w": 24,
+  "h": 32,
+  "frame": null,
+  "ox": -12,
+  "oy": -15
+ },
+ {
   "key": "1b",
   "kind": 27,
   "handler": 20,
@@ -459,6 +474,66 @@
   "frame": 10432,
   "ox": -16,
   "oy": -11
+ },
+ {
+  "key": "22",
+  "kind": 34,
+  "handler": 26,
+  "count": 2,
+  "levels": [
+   3
+  ],
+  "img": "kinds/22.png",
+  "w": 24,
+  "h": 32,
+  "frame": null,
+  "ox": -12,
+  "oy": -15
+ },
+ {
+  "key": "23",
+  "kind": 35,
+  "handler": 34,
+  "count": 1,
+  "levels": [
+   3
+  ],
+  "img": "kinds/23.png",
+  "w": 32,
+  "h": 32,
+  "frame": null,
+  "ox": -16,
+  "oy": -16
+ },
+ {
+  "key": "24",
+  "kind": 36,
+  "handler": 51,
+  "count": 1,
+  "levels": [
+   3
+  ],
+  "img": "kinds/24.png",
+  "w": 16,
+  "h": 16,
+  "frame": null,
+  "ox": -8,
+  "oy": -7
+ },
+ {
+  "key": "26",
+  "kind": 38,
+  "handler": 33,
+  "count": 1,
+  "levels": [
+   3
+  ],
+  "img": "kinds/26.png",
+  "w": 32,
+  "h": 48,
+  "frame": null,
+  "ox": -16,
+  "oy": -31
  },
  {
   "key": "27",
@@ -590,6 +665,21 @@
   "frame": null,
   "ox": -8,
   "oy": -26
+ },
+ {
+  "key": "30",
+  "kind": 48,
+  "handler": 8,
+  "count": 14,
+  "levels": [
+   3
+  ],
+  "img": "kinds/30.png",
+  "w": 16,
+  "h": 16,
+  "frame": null,
+  "ox": -8,
+  "oy": -7
  },
  {
   "key": "31",
@@ -1076,6 +1166,21 @@
   "oy": -27
  },
  {
+  "key": "55",
+  "kind": 85,
+  "handler": 52,
+  "count": 1,
+  "levels": [
+   3
+  ],
+  "img": "kinds/55.png",
+  "w": 32,
+  "h": 24,
+  "frame": null,
+  "ox": -20,
+  "oy": -11
+ },
+ {
   "key": "56",
   "kind": 86,
   "handler": 33,
@@ -1088,6 +1193,21 @@
   "h": 32,
   "frame": null,
   "ox": -16,
+  "oy": -15
+ },
+ {
+  "key": "59",
+  "kind": 89,
+  "handler": 26,
+  "count": 4,
+  "levels": [
+   3
+  ],
+  "img": "kinds/59.png",
+  "w": 24,
+  "h": 32,
+  "frame": null,
+  "ox": -12,
   "oy": -15
  },
  {
@@ -1164,6 +1284,36 @@
   "frame": null,
   "ox": -13,
   "oy": -15
+ },
+ {
+  "key": "63",
+  "kind": 99,
+  "handler": 8,
+  "count": 2,
+  "levels": [
+   3
+  ],
+  "img": "kinds/63.png",
+  "w": 24,
+  "h": 32,
+  "frame": null,
+  "ox": -13,
+  "oy": -15
+ },
+ {
+  "key": "64",
+  "kind": 100,
+  "handler": 65,
+  "count": 1,
+  "levels": [
+   3
+  ],
+  "img": "kinds/64.png",
+  "w": 24,
+  "h": 32,
+  "frame": null,
+  "ox": -12,
+  "oy": -19
  },
  {
   "key": "65",
@@ -1252,6 +1402,21 @@
   "w": 17,
   "h": 24,
   "frame": 9063,
+  "ox": -9,
+  "oy": -15
+ },
+ {
+  "key": "6b",
+  "kind": 107,
+  "handler": 53,
+  "count": 1,
+  "levels": [
+   3
+  ],
+  "img": "kinds/6b.png",
+  "w": 17,
+  "h": 24,
+  "frame": null,
   "ox": -9,
   "oy": -15
  },
@@ -1387,6 +1552,21 @@
   "w": 32,
   "h": 32,
   "frame": 11166,
+  "ox": -16,
+  "oy": -15
+ },
+ {
+  "key": "75",
+  "kind": 117,
+  "handler": 8,
+  "count": 2,
+  "levels": [
+   3
+  ],
+  "img": "kinds/75.png",
+  "w": 32,
+  "h": 32,
+  "frame": null,
   "ox": -16,
   "oy": -15
  },

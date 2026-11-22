@@ -155,6 +155,62 @@ again** (70 `$03F1`, 9 294 `$041D`, both bytes of the screen builder's buffers).
   Amazon's two bottom room rows).
 - **Not done yet** (debt): the sound's writes are not told apart as music and effects.
 
+## 7. What the levels place (`src/objects.ts`)
+
+- **Slots**: 16, arrays at `$0600 + slot` and `$0700 + slot` (`$0700` bit 7 live, `$0710` the handler,
+  `$0620` the picture, `$0720/$0730` x, `$0740` and `$0640` y, `$0650` the screen x, `$07F0` the list
+  entry). Slot 0 is Scrooge.
+- **The lists** (bank 6, `$AE20`, the level `$F6` in X): `$B050/$B059` x high (the room column),
+  `$B062/$B06B` x low, `$B074/$B07D` the first entry of each room row, `$B086/$B08F` y in the row,
+  `$B098/$B0A1` the kind. Each level's lists lie one after another, so a list is (x low − x high)
+  long; a row's entries end with an `$FF` mark in every list. Amazon 174 entries, Transylvania 149,
+  the mines 120, the Himalayas 113, the Moon 176.
+- `$AF2B-$AFBD` (who-writes on `$0600-$060F`, frames 120-3 000: `$AFA9` writes the flags): an entry whose
+  bit in `$0120` is clear (byte entry / 8, bit `$B048 + (entry & 7)`) and that no slot holds takes a
+  free slot (`$F7BE`); its x to `$0730/$0720`, its y to `$0740` and `$0640`, the kind's record at bank
+  6's `$BE16 + 4 kind`: the flags (high nibble to `$0700` and `$0600`, low to `$06B0`), the picture
+  `$0620`, the handler `$0710` (dispatched by bank 6's `$8000`, table `$802C/$806F`), `$07D0`.
+- **Against the run** (`src/experiments/spawns-check.ts`, the run on this NES in step with FCEUX):
+  every time the spawner fills a slot (`$AFBD`), the slot's x, y, picture and handler are the
+  list's and its kind's record's — **412 of 412** (Amazon 98 entries, Transylvania 78, the mines 37,
+  the Himalayas 41, the Moon 60).
+
+## 8. The objects table (`src/objects-table.ts` → `out/levels/kinds-raw.json`, `src/kinds.ts` → `kinds.json`, `kinds/`)
+
+- The drawer loop `$8070-$8089` / `$809C-$80AF` (bank 5) keeps the slot in `$96` and its routine
+  `$80BE` writes the slot's sprites to `$0200` (`$81E4-$8219`, `src/experiments/oam-writers.ts 300 301`).
+  So a sprite belongs to the slot in `$96` when its tile was written. A slot filled by the spawner is
+  keyed by its entry's kind; one whose handler someone else wrote, by the handler (`h` + hex).
+- **Bit 4 of the flags hides a slot** from the drawer (`$810E-$8113`: `LDA $0700,X / AND #$10 /
+  BEQ` → draw): the blocks, rocks and ice blocks stay tiles of the map until struck, and the things
+  of handlers `$14` and `$15` show with a white flash when their handler clears the bit (the run's
+  stills at frames 201 and 289: the flash beside Scrooge).
+- Most keys are drawn by the run; the rest are drawn by putting the kind's record in slot 15 in the
+  middle of the screen on a frame of the run in their level (400 frames after its start, the state
+  kept in `runs/states/`), bit 4 cleared, for 90 frames: 122 rows, one (`$5D`, handler `$0A`, the
+  Himalayas) drawing nothing.
+- Names (`src/kind-names.ts`) read off the pictures, with "a guess from the picture" where it is one:
+  Scrooge, 25 enemies, 6 bosses (the five lands' and the caped duck of the last race), 13 of the
+  family and friends (Launchpad and his helicopter, the nephews, Gizmoduck), 47 things to strike or
+  pick up, 9 places never drawn, the rest. The way-out places (kinds `$37-$3D`, handler `$2F`) have
+  picture 0, Scrooge's own: they are never drawn (`$9065`: touched, `$7E` ← `$80 | n`), the table
+  shows a dashed square for them.
+- `src/objects-preview.ts` → `objects.webp`, the chapter's card.
+
+## 9. The items on the maps (`src/items.ts` → `out/levels/items.json`, the page's two layers)
+
+- The kinds of the groups `gear` and `sign`: 571 entries — 207 stone blocks, 76 chests, 5 big chests,
+  47 rocks, 33 ice blocks, 20 bone piles, 18 striped drums, and the hidden ones: 117 diamonds, 11 red
+  diamonds, 16 medallions, 10 others, 2 lives, 7 way-out places and 2 more places never drawn.
+- **"Never seen"**: the things of handlers `$14`/`$15` (hidden until Scrooge comes by) and the places
+  never drawn — Amazon 32, Transylvania 52, the mines 32, the Himalayas 26, the Moon 23. The rest go
+  to the "items" layer.
+- `taken`: the first frame the entry's bit in `$0120` is set in the FCEUX capture: the spawner never
+  takes it again (`$AF2B-$AF3F`). The run uses up 56 (Amazon 13, Transylvania 20, the mines 11, the
+  Himalayas 8, the Moon 4).
+- On the page (port 4356, checked at 2× in the Amazon's top rooms): the stone-block pile stands on
+  the dark room's floor; the way-out square on its vine.
+
 ## 10. The known codes (`fceux/KNOWN-CODES.md`, `src/known-codes.ts`, `src/experiments/hack-try.ts`)
 
 - **Gathered** from GameHacking.org's page for this cartridge (https://gamehacking.org/game/29473,
@@ -203,3 +259,35 @@ again** (70 `$03F1`, 9 294 `$041D`, both bytes of the screen builder's buffers).
   every code is in `fceux/GAME-GENIE.md` (the build fails otherwise).
 - `src/hacks.ts <dir>` → the Hacks chapter: 7 hacks, 6 clips (hit points, faster, higher jumps, the
   jump in midair, the timer, slow motion). The clips are not yet seen by the user.
+
+## Debt (2026-11-22)
+
+- **Music and effects apart** on the maps page: the sound's writes are not tagged by the driver's
+  slot yet (§6).
+- **What the chests and blocks hold**: the flags' low nibble (`$06B0`) is read, not followed through
+  handler `$08`'s opening (`$870D-$871F`, `$8A11`, `$88DF`); the ice cream and cake are named from
+  their pictures only.
+- **Names**: several kinds are "kind xx" (handlers `$21-$41` of one entry each); the hidden diamonds
+  `$16-$19` show their flash in the table, not the diamond.
+- **The game's block swaps** (`$CD24-$CD7C`, §4) are not drawn on the maps: which flags `$A1`/`$A2`
+  are, and what the swapped blocks look like.
+- **Known codes**: "One Hit Kills Bosses", "Invincibility", "Walk Through Walls" without the effect
+  named (§10); ~90 bank-checked only; the notes on GameHacking.org, the Galoob book, TCRF, Data
+  Crystal not read; no Lua-script hacks.
+- **The page's "never seen" layer** is the game's own hidden things and places, not a camera search:
+  rooms of the grid the run never shows are not marked yet (`run-seen.ts`, `visible.ts` of Alien 3).
+- **xrom**: no title animation (`art.title`), no share image for the maps.
+
+## 12. On the local xrom (not pushed)
+
+- `~/xrom/src/content/games.ts`: the game with Run, Maps, Hacks and Objects chapters (credit: Aglar and
+  MESHUGGAH, TASVideos 2441M), `art` (logo, cover and heroes from `~/xrom-art-prep/out/ducktales`, the
+  recipe `ducktales.json`; the font from the cartridge by `src/xrom-art.ts`: the "LAND CLEAR" screen's
+  tiles, digits `$00-$09`, A-Z `$0A-$23`); a `RELEASES` row (2026-11-22) in
+  `src/components/site/model.ts`. Capcom's bio was already there (Chip 'n Dale's).
+- Files: `public/maps/ducktales` (`src/public.ts`, then `repack-maps-png.mjs`; the run packed to 335 KB),
+  `public/art/ducktales` (`src/previews.ts`, `src/objects-preview.ts`, `src/xrom-art.ts`,
+  `tile-media.mjs`), `public/hacks/ducktales` (`src/hacks.ts`).
+- Checked on :4100 (2026-11-22): the game page with its four cards, Run playing with the route and
+  the camera window, Hacks with the clips, the Objects table. eslint and tsc have nothing on the
+  changed files; prettier's complaints on games.ts are older lines, not this entry.

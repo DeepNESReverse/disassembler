@@ -158,10 +158,21 @@ const run = {
   },
 };
 
+/** What the lands' lists place to strike, open or pick up (src/items.ts): where each lies, when the
+ *  run uses it up; `hidden` ones go to the "never seen" layer. */
+const ITEMS = (await (await fetch(LEVELS + 'items.json')).json()).items;
+
 let page = null;
 
 page = mountRunPage({
   title: 'DuckTales',
+  css: '.isp{position:absolute;image-rendering:pixelated;pointer-events:none}.isp.glow{filter:drop-shadow(0 0 2px #ffcf3a) drop-shadow(0 0 4px #ffcf3a)}.isp.hid{filter:drop-shadow(0 0 2px #d070ff) drop-shadow(0 0 4px #d070ff)}.item{position:absolute;border:3px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #0008,0 0 14px #ffcf3a;pointer-events:none}.item.hid{border-color:#d070ff;box-shadow:0 0 0 3px #0008,0 0 14px #d070ff}.item b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#ffcf3a;color:#000;font:bold 12px system-ui;padding:0 5px;border-radius:3px}.item.off{border-style:dashed;opacity:.8}',
+  layersBelow: '<div id="itemLayer"></div>',
+  headerHtml:
+    iconToggle({ id: 'itemBox', icon: `<img src="${LEVELS}kinds/08.png" alt="">`, label: 'items', colour: '#ffcf3a', count: 'itemN', checked: false, title: 'What the lands&#39; lists place to strike, open or pick up (chests, stone and ice blocks, rocks, bone piles) as the game draws each, where it lies; numbered in the order Aglar and MESHUGGAH&#39;s run uses them (a dashed ring: one the run leaves). The blocks and rocks are tiles of the map until struck' }) +
+    iconToggle({ id: 'hidBox', icon: `<img src="${LEVELS}kinds/2c.png" alt="">`, label: 'never seen', colour: '#d070ff', count: 'hidN', checked: false, title: 'What a player does not see: the diamonds, medallions and lives the game keeps hidden (the drawer skips them) until Scrooge comes by, and the places never drawn that take him out of or across the land when he touches them (dashed squares)' }),
+  onPick: () => showItems(),
+  onZoom: () => showItems(),
   levelWord: 'level',
   levels: MAPS.map((l) => ({ n: l.n, label: l.label })),
   image: (n) => LEVELS + MAPS.find((l) => l.n === n).src,
@@ -179,3 +190,41 @@ page = mountRunPage({
     if (el) el.textContent = `x ${x} y ${y}`;
   },
 });
+
+/** Which items the frame last drawn shows (the layer is redrawn when it changes): one used up is
+ *  gone from the frame it is used. */
+let itemsKey = '';
+const showing = (it, f) => f === undefined || !(it.taken !== null && it.taken <= f);
+run.onFrame = () => {
+  const f = window.takeFrame;
+  const key = ITEMS.map((it) => +showing(it, f)).join('');
+  if (key !== itemsKey) (itemsKey = key), showItems();
+};
+
+/** The items on the page's map, each switch its own: the picture with a glow and a ring. */
+function showItems() {
+  const lay = document.getElementById('itemLayer');
+  if (!lay || !page) return;
+  const z = page.z;
+  const f = window.takeFrame;
+  const here = ITEMS.filter((it) => it.level === page.cur && showing(it, f));
+  const on = { item: document.getElementById('itemBox').checked, hid: document.getElementById('hidBox').checked };
+  document.getElementById('itemN').textContent = `(${here.filter((it) => !it.hidden).length})`;
+  document.getElementById('hidN').textContent = `(${here.filter((it) => it.hidden).length})`;
+  const ring = Math.max(32, 32 * z);
+  lay.innerHTML = here
+    .filter((it) => (it.hidden ? on.hid : on.item))
+    .map((it) => {
+      const cls = it.hidden ? 'hid' : 'glow';
+      const pic = `<img class="isp ${cls}" src="${LEVELS}${it.img}" alt="" style="left:${it.x * z}px;top:${it.y * z}px;width:${it.w * z}px;height:${it.h * z}px">`;
+      const cx = it.x + it.w / 2;
+      const cy = it.y + it.h / 2;
+      const id = it.kind.toString(16).toUpperCase().padStart(2, '0');
+      const title = `${it.name} ($${id}), entry ${it.entry} of the land&#39;s list, at x ${it.x}, y ${it.y}${it.taken !== null ? `, used by the run on frame ${it.taken}` : ', left by the run'}`;
+      return pic + `<div class="item ${it.hidden ? 'hid' : ''}${it.n ? '' : ' off'}" style="left:${cx * z - ring / 2}px;top:${cy * z - ring / 2}px;width:${ring}px;height:${ring}px" title="${title}">${it.n ? `<b>${it.n}</b>` : ''}</div>`;
+    })
+    .join('');
+}
+document.getElementById('itemBox').onchange = showItems;
+document.getElementById('hidBox').onchange = showItems;
+showItems();

@@ -191,7 +191,7 @@ LISTS.forEach((list, l) => {
     r[0x650 + s] = 128;
     r[0x7f0 + s] = list.find((e) => e.kind === kind)!.i;
     w.slotKey[s] = key;
-    for (let f = start + 1; f <= start + 30; f++) {
+    for (let f = start + 1; f <= start + 90; f++) {
       run.to(f);
       take(w, f, key);
     }
@@ -221,9 +221,18 @@ function draw(look: Look, file: string) {
   return { w, h };
 }
 
-/** Per kind the commonest look, among the common ones (a fifth of the commonest) the fullest. */
+/** A look drawn in white alone: the flash a hidden thing shows before it appears (`h14`). */
+function flash(look: Look): boolean {
+  return look.sprites.every((p) => [1, 2, 3].every((c) => [0x20, 0x30].includes(look.palette[(p[3] & 3) * 4 + c] & 0x3f)));
+}
+
+/**
+ * Per kind the commonest look, among the common ones (a fifth of the commonest) the fullest; the
+ * white flash only when there is no other.
+ */
 function best(looks: Map<string, Look>): Look {
-  const all = [...looks.values()];
+  const any = [...looks.values()];
+  const all = any.some((l) => !flash(l)) ? any.filter((l) => !flash(l)) : any;
   const top = Math.max(...all.map((l) => l.n));
   return all.filter((l) => l.n * 5 >= top).sort((a, b) => b.sprites.length - a.sprites.length || b.n - a.n)[0];
 }
