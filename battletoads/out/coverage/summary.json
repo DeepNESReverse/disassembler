@@ -1,16 +1,16 @@
 {
- "frames": 78031,
+ "frames": 84031,
  "listingInstructions": 24820,
- "ran": 20558,
- "percent": 82.83,
+ "ran": 21024,
+ "percent": 84.71,
  "ranOutsideListingCode": 9,
  "ranFromRam": 107,
  "banks": [
   {
    "bank": 0,
    "code": 13465,
-   "ran": 11060,
-   "percent": 82.1,
+   "ran": 11206,
+   "percent": 83.2,
    "ranOutside": 0
   },
   {
@@ -37,8 +37,8 @@
   {
    "bank": 4,
    "code": 137,
-   "ran": 91,
-   "percent": 66.4,
+   "ran": 99,
+   "percent": 72.3,
    "ranOutside": 0
   },
   {
@@ -51,8 +51,8 @@
   {
    "bank": 6,
    "code": 4191,
-   "ran": 3002,
-   "percent": 71.6,
+   "ran": 3314,
+   "percent": 79.1,
    "ranOutside": 0
   },
   {
@@ -64,12 +64,12 @@
   }
  ],
  "functions": 624,
- "functionsRan": 553,
- "functionsNeverRan": 71,
- "placeholderFunctions": 232,
- "placeholderFunctionsRan": 187,
+ "functionsRan": 566,
+ "functionsNeverRan": 58,
+ "placeholderFunctions": 45,
+ "placeholderFunctionsRan": 11,
  "runsAsData": 4,
- "neverRanBlocks": 430,
+ "neverRanBlocks": 420,
  "ramTouched": 2048,
  "ramUnnamed": 739,
  "ramNeverTouched": 0

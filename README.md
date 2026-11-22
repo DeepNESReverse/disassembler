@@ -7,7 +7,7 @@ One folder per game:
 | Folder | What is in it |
 | --- | --- |
 | [`alien-3/`](alien-3) | All twelve levels drawn whole from the cartridge, checked frame by frame, with a TAS over them. |
-| [`battletoads/`](battletoads) | What the automatic explorer found: a disassembly with names from evidence, variables, maps, objects. |
+| [`battletoads/`](battletoads) | feos, Alyosha and Samsara's warpless TAS played on the headless NES in step with FCEUX and over the level maps, a profile of every instruction it runs set against the listing, and what the automatic explorer found. |
 | [`gyrodine/`](gyrodine) | The whole flight gathered from a playthrough, checked frame by frame. |
 | [`circus-charlie/`](circus-charlie) | The stages drawn from the cartridge with a TAS over them, the known Game Genie codes checked and our own, every object, and the explorer’s findings. |
 | [`spelunker/`](spelunker) | The cave drawn whole from the cartridge with a TAS by yuigenron2 played over it. |

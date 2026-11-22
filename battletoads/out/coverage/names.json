@@ -1,0 +1,1498 @@
+[
+ {
+  "old": "sub_0_8000",
+  "at": "BANK0:8000",
+  "new": "bank0_call_jump_table",
+  "confidence": "high",
+  "ru": "Вход трамплина банков: JMP (JumpTable_ptr_main) в таблицу JMP банка 0; 8962 вызова",
+  "evidence": "3 bytes JMP (JumpTable_ptr_main); only caller BANK0:FFDC inside jump_from_bank0 (JSR after bank switch); reads $0013/$0014 x8962"
+ },
+ {
+  "old": "sub_0_8033",
+  "at": "BANK0:8033",
+  "new": "level_draw_start_screen",
+  "confidence": "high",
+  "ru": "Рисует первый экран уровня: камера -256, 32 столбца по 8 px; на старте и рестарте, 22 раза",
+  "evidence": "DEC Camera_X_pos_H then 32x (Camera_X+=8, level_backg_scroll, tilemaps_write); Ragnarok without boss blanks columns with tile $61/attr $FF; callers level init BANK0:835B and restart BANK0:8574; 22 calls, every level"
+ },
+ {
+  "old": "sub_0_875E",
+  "at": "BANK0:875E",
+  "new": "write_tiles_of_block_bank5",
+  "confidence": "high",
+  "ru": "Обёртка: X,A в tmp_var_15/16 и вызов write_tiles_of_block в банке 5",
+  "evidence": "STX tmp_var_15 / STA tmp_var_16 / LDX #9 / LDY #5 / JMP jump_from_bank0 -> BANK5:$800C JMP write_tiles_of_block; caller BANK0:B58F (bkg block update)"
+ },
+ {
+  "old": "sub_0_88EF",
+  "at": "BANK0:88EF",
+  "new": "vehicle_follow_rider",
+  "confidence": "medium",
+  "ru": "Транспорт следует за наездником: координаты, флаги и кадр байка/самолёта; сброс седока",
+  "evidence": "Y=Linker_ID&$1F-1; copy_objects_XYZ, ORs rider Flags, gfx_frame from bike_frames_ids or samolet_frames (Level_ID>=4) by player1_obj_wanted_frame; rider thrown: X_speed $80, unlink; ran on Ragnarok (dragon), Turbo, Volkmire, Clinger, Terra, Surf; 19882 calls"
+ },
+ {
+  "old": "sub_0_8DBA",
+  "at": "BANK0:8DBA",
+  "new": "ragnarok_intro_obj2_fall",
+  "confidence": "low",
+  "ru": "Z-физика объекта в слоте 2 с ускорением из $0039; дальний вызов из банка 6, только Ragnarok",
+  "evidence": "LDA snd_tmp_var_39 / LDX #2 / JMP objects_Z_phys?; reached only via BANK0 table $800C from BANK6:A6B4 (sub_6000_A600: fade-in + raster screen); 481 calls, Ragnarok only, from frame 1209"
+ },
+ {
+  "old": "sub_0_95BA",
+  "at": "BANK0:95BA",
+  "new": "obj_x_ahead_by_facing",
+  "confidence": "medium",
+  "ru": "Точка X на A пикселей впереди объекта по направлению → objects_some_anim",
+  "evidence": "Y=A, negated if Objects_dir bit7; A=Xpos_L+offset stored in objects_some_anim and returned; caller BANK0:94AA in object_tall_walker (Ragnarok, Surf City)"
+ },
+ {
+  "old": "sub_0_96BE",
+  "at": "BANK0:96BE",
+  "new": "flyer_wait_or_fly",
+  "confidence": "medium",
+  "ru": "Летун ждёт: смотрит на жабу, отсчёт до взлёта, кадр $20/$21 ($29 у ворона); иначе полёт",
+  "evidence": "X_speed!=0 -> jumps to loc_0_96F7 flight; else obj_set_dir_by_Xlow, DEC some_anim then INC X_speed; frame by Y_shad, type $16 -> $29; callers object_last_lvl_flying BANK0:D0C5 and object_raven_large; Wookie Hole, Revolution"
+ },
+ {
+  "old": "sub_0_96F4",
+  "at": "BANK0:96F4",
+  "new": "flyer_swoop_grab_carry",
+  "confidence": "medium",
+  "ru": "Полёт дракона/ворона/летуна: пикирует, хватает жабу, несёт и бросает",
+  "evidence": "shared by types $17 dragon, $16 raven_large, $5D/$5E flyers: obj_moving_by_speed, objects_Z_phys?, set_target_random, check_hitting_ -> anim $30/$32, carries linked obj then sets its state $40 and unlink_objects; Ragnarok, Wookie Hole, Revolution"
+ },
+ {
+  "old": "sub_0_9B68",
+  "at": "BANK0:9B68",
+  "new": "invader_flash_palette",
+  "confidence": "medium",
+  "ru": "Мигание захватчика: палитра в Objects_Flags = FrameCounter & 3",
+  "evidence": "LDA FrameCounter / AND #3 / STA Objects_Flags,X (low bits = sprite palette); only caller BANK0:9A40 in object_invader (life stealers); Turbo, Volkmire, Surf City"
+ },
+ {
+  "old": "sub_0_9B72",
+  "at": "BANK0:9B72",
+  "new": "invader_target_life_cell",
+  "confidence": "medium",
+  "ru": "Цель захватчика: клетка шкалы жизни игрока Y → Objects_TargetID",
+  "evidence": "Objects_Life,Y & $38 + byte_0_9B70,Y (+8 unless type $15) -> Objects_TargetID; callers object_invader BANK0:9A99, BANK0:9A3A and flying_life_bar BANK0:9AD8"
+ },
+ {
+  "old": "sub_0_9E59",
+  "at": "BANK0:9E59",
+  "new": "obj_stun_timer_tick",
+  "confidence": "medium",
+  "ru": "Таймер оглушения: роняет схваченного, по нулю новая цель, сброс бита $40 состояния",
+  "evidence": "if Obj_anims_timer>$30 and linked bit7: damage_linked_object, Z_speed 4, X_speed $A0; DEC timer; on 0 set_target_random (enemies) or clear player flags, Life|=7, state&=$BF; 7 callers (rat, retro_blaster, hordhead, watermine...), 11 levels, 5982 calls"
+ },
+ {
+  "old": "sub_0_9F8E",
+  "at": "BANK0:9F8E",
+  "new": "player_taken_physics",
+  "confidence": "medium",
+  "ru": "Схваченный игрок: торможение по X, движение, гравитация $B0, следует за схватившим",
+  "evidence": "object_inc_to_Xspeed #$FE, obj_moving_by_speed, JMP loc_0_B06B (objects_Z_phys? #$B0, follow Linker_ID); only caller player_taken_by_enemy BANK0:9F7B; Turbo Tunnel, Revolution"
+ },
+ {
+  "old": "sub_0_B802",
+  "at": "BANK0:B802",
+  "new": "bike_crash_and_ramp_jump",
+  "confidence": "medium",
+  "ru": "Байк об препятствие: разбиться (вход не исполнялся) или трамплин — подброс по Z",
+  "evidence": "entry (crash: X=obstacle+$13, sub_0_B8D9, bikes_speed=0) never ran; loc_0_B829 ran: hit box vs ramp, Z_speed from Z_speed_table by Life, players_obj_un2/un3, snd $5A tramplin; from bikes_check_point_sub (type $24); Turbo, Volkmire, Surf"
+ },
+ {
+  "old": "sub_0_B976",
+  "at": "BANK0:B976",
+  "new": "obj_hover_bob_z",
+  "confidence": "medium",
+  "ru": "Покачивание в воздухе/на воде: ускорение Z меняет знак каждые 16 кадров",
+  "evidence": "INC Objects_various_flags, (cnt+8)&$10 picks accel $E3 or inverted, JMP loc_0_AAF8 -> objects_Z_phys? with max 1; callers raven_large, retro_blaster, watermine, BANK0:C894; 6 levels, 6434 calls"
+ },
+ {
+  "old": "sub_0_BC85",
+  "at": "BANK0:BC85",
+  "new": "powerup_float_up",
+  "confidence": "medium",
+  "ru": "Подобранный бонус/очки всплывают вверх $50 кадров и исчезают",
+  "evidence": "INC Zpos, DEC Objects_cnt2, at 0 -> clear_object_vars; entered from objects_power_ups (type $30) when some_anim=0 after pickup (cnt2=$50); every level, 16093 calls"
+ },
+ {
+  "old": "sub_0_BD70",
+  "at": "BANK0:BD70",
+  "new": "enemy_knockback_recover",
+  "confidence": "medium",
+  "ru": "Отброшенный враг: торможение, гравитация, удаление при флаге, выход из оглушения",
+  "evidence": "object_inc_to_Xspeed #$FE, obj_moving_by_speed, objects_Z_phys? #$E8, levels_physics_bank5, clear_object_vars if hurt+delete, else sub_0_9E59 then reset fields (not for snowman $33); retro_blaster BANK0:BDB7, snowman via BD78; Wookie, Arctic"
+ },
+ {
+  "old": "sub_0_BE62",
+  "at": "BANK0:BE62",
+  "new": "revolution_hordhead_face_target",
+  "confidence": "medium",
+  "ru": "Бык поворачивается к своей цели (знак расстояния по X → Objects_dir)",
+  "evidence": "obj_cmp_and_get_X_dist to Objects_TargetID, tmp_var_8F sign -> Objects_dir; callers in object_hordhead (BANK0:BF43, BF89); Revolution only, 25 calls"
+ },
+ {
+  "old": "sub_0_BE74",
+  "at": "BANK0:BE74",
+  "new": "revolution_hordhead_hit",
+  "confidence": "medium",
+  "ru": "Бык Revolution: движение после удара, оглушение, отскок, кадры $B7/$B8/$BB",
+  "evidence": "obj_moving_by_speed, sub_0_E1A7, remove if dead+delete, timer & state $40 -> Z_speed $FE, sub_0_9E59; IDA span also holds object_hordhead ($5C) AI; Revolution only, 834 calls"
+ },
+ {
+  "old": "sub_0_C009",
+  "at": "BANK0:C009",
+  "new": "volkmire_electricity_warning",
+  "confidence": "medium",
+  "ru": "Электробарьер Volkmire: звук, мигает у края камеры, затем включается (Y=$CC)",
+  "evidence": "in object_inferno_race_electricity at Ypos $CA: snd $6A, object_X_by_camera $EC, count various_flags to $40 ($30 if Camera_X_H>=$DA) blinking by bit 3, then X=cam+$FF, Ypos $CC; Volkmire only, 979 calls"
+ },
+ {
+  "old": "sub_0_C2E4",
+  "at": "BANK0:C2E4",
+  "new": "terra_gear_mirror_half",
+  "confidence": "medium",
+  "ru": "Вторая половина шестерёнки: копирует XYZ и кадр родителя, зеркально",
+  "evidence": "copy_objects_XYZ, gfx_frame from TargetID object, Flags=$40, JMP shesterenka_movement; entered from object_shesterenka ($6B) when TargetID!=0; Terra Tubes only, 4334 calls"
+ },
+ {
+  "old": "sub_0_C464",
+  "at": "BANK0:C464",
+  "new": "robot_hit_react",
+  "confidence": "low",
+  "ru": "Робот после удара: отсчёт, кадр $D8, минус жизнь, подскок; при флаге отлёт",
+  "evidence": "entered from object_robot ($6D) when anims_timer|death_timer; DEC Obj_various_cnt, frame $D8, Life-=4, Z hop, sub_0_9E59; hurt branch knockback; ran once (11/40) on Turbo Tunnel"
+ },
+ {
+  "old": "sub_0_C6AC",
+  "at": "BANK0:C6AC",
+  "new": "terra_electrofish_zap",
+  "confidence": "high",
+  "ru": "Электрорыба: рядом жаба — разряд (кадры $E4/$E5, звук $98, damage_shock)",
+  "evidence": "from object_electrofish: load_PL_1_or_2, X/Z within $40 -> frames $E4|$E5, snd $98, close hit -> damage_shock; else swim frames byte_0_C716 $E2/$E3; hurt: Z phys, remove; Terra Tubes only, 2720 calls"
+ },
+ {
+  "old": "sub_0_C78B",
+  "at": "BANK0:C78B",
+  "new": "terra_fish_attack_if_near",
+  "confidence": "medium",
+  "ru": "Рыба выбирает цель; если жаба близко по X и Z — анимация атаки $7C",
+  "evidence": "set_target_random, object_compare_Z $20, obj_cmp_and_get_X_dist $50, Z diff window $34 -> write_obj_Anim_ID #$7C; callers object_hammerfish BANK0:C71F and sub_0_C7B6; Terra Tubes only"
+ },
+ {
+  "old": "sub_0_C7B6",
+  "at": "BANK0:C7B6",
+  "new": "terra_fish_aim_at_target",
+  "confidence": "medium",
+  "ru": "Рыба целится: направление на жабу ($18/$98, по диагонали −$30)",
+  "evidence": "JSR sub_0_C78B, Objects_dir = (tmp_var_8F&$80)^$98, minus $30 if tmp_var_8d sign differs; callers object_electrofish BANK0:C66C, object_shark BANK0:C7DE; Terra Tubes only"
+ },
+ {
+  "old": "sub_0_C9D5",
+  "at": "BANK0:C9D5",
+  "new": "surf_whirlpool_spin_move",
+  "confidence": "medium",
+  "ru": "Водоворот: поворот dir на some_anim, скорость = Life, движение, кадр $ED",
+  "evidence": "Objects_dir += objects_some_anim, X_speed = Objects_Life, obj_moving_by_speed, gfx_frame $ED; only caller object_vodovorot BANK0:C992; Surf City only, 1141 calls"
+ },
+ {
+  "old": "sub_0_CADC",
+  "at": "BANK0:CADC",
+  "new": "big_blag_face_target",
+  "confidence": "medium",
+  "ru": "Big Blag поворачивается к цели; если по Y далеко — диагональ через C7B9",
+  "evidence": "Y diff -> tmp_var_8d, obj_cmp_and_get_X_dist $50, dir from tmp_var_8F (Clinger skips Y check), else JMP loc_0_C7B9; caller big_blag_and_electroball_sub BANK0:CC60; ran once, Surf City"
+ },
+ {
+  "old": "sub_0_CB5E",
+  "at": "BANK0:CB5E",
+  "new": "obj_move_fall_physics",
+  "confidence": "medium",
+  "ru": "Движение с гравитацией $C0 и физикой уровня; при ударе Z_floor=0",
+  "evidence": "objects_Z_phys? #$C0, obj_moving_by_speed, levels_physics_bank5 unless death_timer; callers Big Blag, Robo-Manus, Dark Queen, D348; Intruder, Clinger, Surf, Dark Queen"
+ },
+ {
+  "old": "sub_0_CCE7",
+  "at": "BANK0:CCE7",
+  "new": "boss_landing_crush_player",
+  "confidence": "medium",
+  "ru": "Босс падает на жабу: раздавить, в Clinger током, иначе анимация $84/$86",
+  "evidence": "check_collision_Z_index_2; falling onto player within X $10 -> player_razdavlen; Clinger: electro_damage; Surf: anim $84, else $86; callers Big Blag, electroball, Robo-Manus, General Slaughter; 1508 calls"
+ },
+ {
+  "old": "sub_0_CD70",
+  "at": "BANK0:CD70",
+  "new": "boss_play_queued_sound",
+  "confidence": "medium",
+  "ru": "Отложенный звук босса: various_flags → some_sound_flag и обнуление",
+  "evidence": "if Objects_various_flags: STA some_sound_flag, clear; callers object_general_slaughter BANK0:CDCB, object_robu_manus BANK0:CED5; Intruder Excluder"
+ },
+ {
+  "old": "sub_0_CD7D",
+  "at": "BANK0:CD7D",
+  "new": "boss_take_hit_or_die",
+  "confidence": "high",
+  "ru": "Удар по боссу: урон +$C; от $F0 — смерть (тип $46, очки, звук), иначе сброс",
+  "evidence": "if death_timer: some_anim>=$F0 -> X_speed $80, F530, TypeID=$46, snd $46, drop caller; else death_timer=0, some_anim+=$C; then some_state_upd; callers General Slaughter, Robo-Manus, Dark Queen"
+ },
+ {
+  "old": "sub_0_CE1A",
+  "at": "BANK0:CE1A",
+  "new": "intruder_slaughter_intro",
+  "confidence": "low",
+  "ru": "General Slaughter: рёв на входе с тряской, затем прыжки, отскок от стен, стук",
+  "evidence": "entry (never ran): write_dir_and_anim_fear, cnt2<$20 -> Camera_Y_pos_l_2=$C; tail loc_0_CE34 ran: Z phys $C0, levels_physics_bank5, wall turn -> hop, landing snd 62; from object_general_slaughter; Intruder only"
+ },
+ {
+  "old": "sub_0_CF4A",
+  "at": "BANK0:CF4A",
+  "new": "boss_jump_timer_by_damage",
+  "confidence": "medium",
+  "ru": "Таймер прыжка босса: порог короче с ростом урона; C=1 пока ждать",
+  "evidence": "INC Obj_various_cnt; CMP with (some_anim^$F0)/2+$10; callers object_robu_manus BANK0:CF21, object_dark_queen BANK0:D3A6/D3EA; Intruder, Dark Queen"
+ },
+ {
+  "old": "sub_0_CF59",
+  "at": "BANK0:CF59",
+  "new": "boss_brake_x_speed",
+  "confidence": "medium",
+  "ru": "Торможение босса: X_speed чётный и уменьшается на 4 до нуля",
+  "evidence": "X_speed&=$FE, JMP object_inc_to_Xspeed #$FC; callers object_robu_manus BANK0:CECF, object_dark_queen BANK0:D3C1; Intruder, Dark Queen"
+ },
+ {
+  "old": "sub_0_D406",
+  "at": "BANK0:D406",
+  "new": "dark_queen_tick_phase",
+  "confidence": "medium",
+  "ru": "Через кадр +1 к фазе Королевы (Objects_various_flags)",
+  "evidence": "FrameCounter ROR, INC Objects_various_flags on odd frames; only caller sub_0_D40F; Dark Queen only, 44 calls"
+ },
+ {
+  "old": "sub_0_D40F",
+  "at": "BANK0:D40F",
+  "new": "dark_queen_spin_attack",
+  "confidence": "medium",
+  "ru": "Вихрь Королевы: разгон и торможение, кривой полёт, удар жабы при касании",
+  "evidence": "D406 phase; X_speed +1 then -2 to <$20 end+new target; dir+=cnt2, D4DA turns; Ypos $90; frames $82/$83; collision -> damage_from_tbl_heavy $A; from object_dark_queen D3BF/D368; Dark Queen only"
+ },
+ {
+  "old": "sub_0_D4DA",
+  "at": "BANK0:D4DA",
+  "new": "dark_queen_pick_turn",
+  "confidence": "medium",
+  "ru": "Королева: случайный поворот cnt2 и длительность cnt3; в воздухе к $C0",
+  "evidence": "cnt2=(rand&7)-3, cnt3=(rand2&$3F)+$20; if airborne steer to dir $C0 (cnt2 +-2, cnt3 = diff/2); callers BANK0:D402, D45A; Dark Queen only, 9 calls"
+ },
+ {
+  "old": "sub_0_D547",
+  "at": "BANK0:D547",
+  "new": "planA_spr_blink_bank1",
+  "confidence": "high",
+  "ru": "Обёртка: вызывает planA_spr_blink в банке 1 (мигание спрайтов экрана)",
+  "evidence": "LDX #$12 / LDY #1 / JMP jump_from_bank0 -> BANK1:$8015 JMP planA_spr_blink; callers sub_0_D54E, BANK0:D8E6, D9D1, DA55; between levels"
+ },
+ {
+  "old": "sub_0_D54E",
+  "at": "BANK0:D54E",
+  "new": "between_levels_card_nmi",
+  "confidence": "medium",
+  "ru": "Кадр экрана между уровнями: мигание, скролл, ждёт таймер или кнопку",
+  "evidence": "NMI set by clears_between_levels? (D540); TXS $FF, planA_spr_blink, Camera_X $F8, write_VScrlReg_ScreenON_UpdMusic; counter or InputTap of a living player -> sub_0_D5C9; else bank6 $8039; 12 calls, between levels"
+ },
+ {
+  "old": "sub_0_D5C9",
+  "at": "BANK0:D5C9",
+  "new": "start_level_plan_screen",
+  "confidence": "high",
+  "ru": "Следующий уровень: Level_ID из Level_ID_Table, звук $58, NMI = level_plans_NMI",
+  "evidence": "Level_ID=Level_ID_Table[Levels_passed_cnt], sounds_stop, snd $58, tmp_var_8d=level_planA_pic, screen_off, bank6 $803C, set_nmi_func_ptr level_plans_NMI; 12 calls, once per level"
+ },
+ {
+  "old": "sub_0_D6EF",
+  "at": "BANK0:D6EF",
+  "new": "clinger_orb_flash_then_phase2",
+  "confidence": "medium",
+  "ru": "Электрошар Clinger Winger мигает, затем фаза 2 (тип $7B, музыка босса)",
+  "evidence": "INC cnt3, bit7 -> TypeID=$7B, players Ypos $EE, dir $50, set_music_by_level_id $E; else blink frame by FrameCounter&4, play_sound_16; from object_electroball; Clinger only, 128 calls"
+ },
+ {
+  "old": "sub_0_D71D",
+  "at": "BANK0:D71D",
+  "new": "clinger_orb_chase",
+  "confidence": "high",
+  "ru": "Погоня электрошара: разгон, по трассе, на поворотах музыка быстрее, касание — смерть",
+  "evidence": "from object_electroball: waits for TargetID, X_speed $A4 up to $F0, levels_physics_bank5, dir change -> X_speed $D5 and INC music_speed, contact -> bike_death_effects; Clinger only, 5266 calls"
+ },
+ {
+  "old": "sub_0_D946",
+  "at": "BANK0:D946",
+  "new": "attract_tv_static_nmi",
+  "confidence": "low",
+  "ru": "NMI заставки: шум в CHR и титульная музыка; хвост DA24 — выход после уровня на экран между уровнями",
+  "evidence": "Head (never entered in run): 48 random bytes to CHR $1FD0 (static), pal fade, music $10 (= title music, see E51E), set up from D911 in attract chain D8C4->D8E6. Only tail loc_0_DA24 ran (23 instr x12): screen off, reset stack, Levels_passed==armageddon -> Level_ID, else bank6 $8057 (between-level screen load) + NMI=DA55; reached from level_completed/game end/game over"
+ },
+ {
+  "old": "sub_0_DA55",
+  "at": "BANK0:DA55",
+  "new": "between_levels_screen_nmi",
+  "confidence": "high",
+  "ru": "NMI экрана между уровнями: ждёт нажатия и переходит к следующему уровню",
+  "evidence": "Set as NMI by D946 tail after bank6 $8057 screen load; flush PPU (D547), scroll $F0, bank6 $805A anim each frame, InputTap -> clears_between_levels? (next level) or final level if game_end_caller_var; 11 calls, Level_ID $FE/$FF only"
+ },
+ {
+  "old": "sub_0_DDAD",
+  "at": "BANK0:DDAD",
+  "new": "anim_pick_up_object",
+  "confidence": "high",
+  "ru": "Команда анимации $E3: поднять палку или предмет — привязать к игроку и подбросить",
+  "evidence": "obj_moves_code_ptr entry e3 (DB40); used by player anim move_pick_obj; check_hitting with Z table 1; have_stick -> set state, delete stick; else link objects (LinkedObj/Linker +$81), Z speed 5; 5 calls Ragnarok/Arctic/Surf City"
+ },
+ {
+  "old": "sub_0_DDFB",
+  "at": "BANK0:DDFB",
+  "new": "anim_pick_up_enemy",
+  "confidence": "high",
+  "ru": "Команда анимации $E4: схватить врага и поднять его над собой",
+  "evidence": "obj_moves_code_ptr entry e4 (DB42); used by player anims move_pick_enemy etc.; check_hitting with Z table 2, clears target AnimID, raises Z by 8 (not on Wookie Hole), then shares link code with DDAD; 2 calls in Arctic Caverns"
+ },
+ {
+  "old": "sub_0_DF83",
+  "at": "BANK0:DF83",
+  "new": "spawn_snowball_shot",
+  "confidence": "medium",
+  "ru": "Создаёт снаряд $3A (снежок/электрозаряд) или большой снежок $3D со скоростью и целью",
+  "evidence": "Called from make_weapon (anim op) and object_robot (Terra Tubes); create_weapon then TypeID $3A, Z speed by up/down hold, X speed from tmp_1B, TargetID=thrower; bit7 -> type $3D large snowball; 118 calls Arctic/Intruder/Rat Race/Terra Tubes"
+ },
+ {
+  "old": "sub_0_E183",
+  "at": "BANK0:E183",
+  "new": "psyko_pig_held",
+  "confidence": "medium",
+  "ru": "Psyko Pig в руках игрока: тормозит, двигается за держащим, кадр 8",
+  "evidence": "object_Psyko_Pig jumps here when Objects_Linker_ID != 0 (held after anim_pick_up_enemy); 9F8E decel+move, gfx frame 8. Entry never ran in run; only shared tail loc_0_E186 (frame 8) ran via E18C, Ragnarok/Volkmire"
+ },
+ {
+  "old": "sub_0_E18C",
+  "at": "BANK0:E18C",
+  "new": "enemy_dead_lie_remove",
+  "confidence": "medium",
+  "ru": "Поверженный враг: падает, лежит (кадр 8), по таймеру смерти удаляется",
+  "evidence": "Z gravity + levels_physics_bank5, X speed 0, DEC Objects_death_timer: still negative -> frame 8, else clear_object_vars; called from object_tall_walker and Psyko Pig path (sub_0_88EF) when death_timer set; 207 calls"
+ },
+ {
+  "old": "sub_0_E1A7",
+  "at": "BANK0:E1A7",
+  "new": "enemy_knockback_update",
+  "confidence": "medium",
+  "ru": "Враг после удара: отлетает, падает, кадры 4/5/7/8 и звук приземления",
+  "evidence": "X speed toward 0 (-4), Z phys $C8, physics (floor 8 on Volkmire/Revolution), landing sound B057, gfx frames by Obj_anims_timer and damaged_heavy, then 9E59; called from tall_walker, giblet, BE74, Psyko Pig when anim timer set; 3357 calls"
+ },
+ {
+  "old": "sub_0_E226",
+  "at": "BANK0:E226",
+  "new": "psyko_pig_walk_update",
+  "confidence": "high",
+  "ru": "Psyko Pig на свободе: идёт к цели, прыгает на ступеньки, бег и кадры шага",
+  "evidence": "Fallthrough target of object_Psyko_Pig (Linker_ID == 0); dispatches to E1A7 (hit) / E18C (dead), else Z phys, physics, E271 step jump, running -> X speed $A0, anim or E317 + walk frames byte_0_E46D; 2066 calls, Ragnarok only"
+ },
+ {
+  "old": "sub_0_E271",
+  "at": "BANK0:E271",
+  "new": "obj_jump_up_step",
+  "confidence": "medium",
+  "ru": "Объект на земле упёрся в ступеньку: Z-скорость прыжка по высоте ступеньки",
+  "evidence": "If some_lvl_flag_cnt bit7 (step ahead) and on floor and some_for_Z? != $F0: Z speed = byte_0_E294[(height-Z)/16], sub $C0; callers Psyko Pig walk and object_tall_walker; 617 calls Ragnarok/Turbo/Surf City"
+ },
+ {
+  "old": "sub_0_E30A",
+  "at": "BANK0:E30A",
+  "new": "enemy_pick_random_target",
+  "confidence": "medium",
+  "ru": "Цель врага недоступна: выбрать случайную цель, при беге ограничить скорость",
+  "evidence": "Reached from E317 when target is dead/hurt/held: set_target_random, running flag $10 -> speed_limit; 10 calls Turbo Tunnel"
+ },
+ {
+  "old": "sub_0_E317",
+  "at": "BANK0:E317",
+  "new": "enemy_check_target_or_aim",
+  "confidence": "medium",
+  "ru": "Проверка цели врага: если цель вне игры — новая, иначе раз в 8 кадров нацелиться",
+  "evidence": "Y=TargetID; death_timer|Lives bit7, damaged_heavy or Linker_ID -> E30A; else (X^FrameCounter)&7 == 0 falls into E33B aim; callers Psyko Pig, tall_walker, giblet; 695 calls"
+ },
+ {
+  "old": "sub_0_E33B",
+  "at": "BANK0:E33B",
+  "new": "enemy_aim_at_target",
+  "confidence": "medium",
+  "ru": "Направление к цели: dx/dy до игрока в tmp_15..18, угол для свиньи/шагохода/дракона",
+  "evidence": "dX/dY between X and target Y into tmp_var_15..18, Objects_dir set for types $0B/$11/$12/$17/$47, falls into E3C0; called from sub_0_96F4 and via E317; 172 calls"
+ },
+ {
+  "old": "sub_0_E3C0",
+  "at": "BANK0:E3C0",
+  "new": "enemy_flip_to_target_pig_chase",
+  "confidence": "medium",
+  "ru": "Поворот спрайта к цели; для Psyko Pig ещё подход, удар ($28/$2A) или разбег",
+  "evidence": "Sets flag $40 (turned left) from dX sign (doubled on Revolution); TypeID $0B only: X speed table E44F, close -> write_obj_Anim_ID $28/$2A by target life, random running flag; fallthrough of E33B, 172 calls"
+ },
+ {
+  "old": "sub_0_E471",
+  "at": "BANK0:E471",
+  "new": "physics_ragnarok_bottom_edge",
+  "confidence": "high",
+  "ru": "Физика уровня; на Ragnarok ещё не даёт объекту уйти за нижний край экрана",
+  "evidence": "Wrapper of levels_physics_bank5 (71007 calls, every level); on Ragnarok w/o timer_end_music: screen Y (Y-Z+floor-Camera_Y) in $D0..$D4 -> pushes Ypos up"
+ },
+ {
+  "old": "sub_0_E4C2",
+  "at": "BANK0:E4C2",
+  "new": "fade_out_wait_load_nmi",
+  "confidence": "medium",
+  "ru": "NMI затемнения: гасит палитру, пока основной код не задал новый NMI",
+  "evidence": "bank6 $8012 (pal_reduce +$10 every 4 frames), until jump_ptr_nmi+1 set, then enables NMI; button on restart -> 8313 (title); sibling entry game_start_nmi; title, from frame 15"
+ },
+ {
+  "old": "sub_0_E4FB",
+  "at": "BANK0:E4FB",
+  "new": "title_screen_init",
+  "confidence": "high",
+  "ru": "Подготовка титульного экрана и установка его NMI",
+  "evidence": "load_flag2=$28, bank6 $8015 (sub_6000_90E8 title VRAM setup), NMI=E50D; reached via 8313 (bank0 $8009 table); 1 call at title"
+ },
+ {
+  "old": "sub_0_E50D",
+  "at": "BANK0:E50D",
+  "new": "title_screen_nmi",
+  "confidence": "high",
+  "ru": "NMI титула: анимация логотипа, на кадре $48 титульная музыка и ожидание",
+  "evidence": "bank6 $8018 each frame; Levels_passed==0: at FrameCounter $48 set_music_track $10 (title music), Level_ID=$FF, NMI=E55A; else plays music and at $98 -> level_completed; 73 calls"
+ },
+ {
+  "old": "sub_0_E55A",
+  "at": "BANK0:E55A",
+  "new": "title_wait_input_nmi",
+  "confidence": "high",
+  "ru": "NMI титула: ждёт кнопку, конец музыки или таймер, потом экран PRESS START",
+  "evidence": "Clear_Scrolls_ScreenON_UpdMusic, joypads; button/music_active_flag==0/FrameCounter_Even $99 -> E58F; tail E571..E58C is the common NMI end (wait, PCM, frame_end_wait_nmi)"
+ },
+ {
+  "old": "sub_0_E58F",
+  "at": "BANK0:E58F",
+  "new": "press_start_screen_init",
+  "confidence": "high",
+  "ru": "Экран PRESS START TO PLAY и копирайт Rare: жизни $FF, NMI ожидания старта",
+  "evidence": "Level_ID $FE, screen off, Lives P1/P2=$FF, bank6 $802D (sub_6000_90B2 draws text_d827 PRESS START / COPYRIGHT 1991 RARE), bank3 $8042, NMI=E5C4; also target of input skips in attract"
+ },
+ {
+  "old": "sub_0_E5C4",
+  "at": "BANK0:E5C4",
+  "new": "press_start_screen_nmi",
+  "confidence": "high",
+  "ru": "NMI экрана PRESS START: Start — начать игру, по таймеру — в демо",
+  "evidence": "InputTap & button_start -> sounds_stop, set_players_lifes, set_lvl_tmp_0; FrameCounter_Even $90 -> 8316 (sub_0_E646 attract); Level_ID $FE"
+ },
+ {
+  "old": "sub_0_E6C3",
+  "at": "BANK0:E6C3",
+  "new": "ragnarok_intro_ship_init",
+  "confidence": "medium",
+  "ru": "Перед Ragnarok: сцена с кораблём — Levels_passed+1, загрузка, NMI E6E4",
+  "evidence": "From level_plans_NMI when Level_ID 0->1 (D65C) and D5C6; INC Levels_passed_cnt, clear slot 2, bank6 $8024 (9CB9 scene load), sound $38, NMI=E6E4; frame 1200"
+ },
+ {
+  "old": "sub_0_E6E4",
+  "at": "BANK0:E6E4",
+  "new": "ragnarok_intro_ship_nmi",
+  "confidence": "medium",
+  "ru": "NMI сцены с кораблём перед Ragnarok: спрайты корабля, гул $38, звук $42",
+  "evidence": "bank6 $8027 (starship_sprites?) each frame, sound $42 at FrameCounter_Even $90, loops sound $38 while sound_id_D==0, music update; 481 calls on Ragnarok start"
+ },
+ {
+  "old": "sub_0_E820",
+  "at": "BANK0:E820",
+  "new": "spring_reset_base_z",
+  "confidence": "medium",
+  "ru": "Пружина: вернуть Z в сохранённую базу и сбросить шаг прыжка",
+  "evidence": "Zpos = Objects_cnt2/cnt3 (saved base), various_flags=0; callers object_prujina (end of bounce table) and E98F; 171 calls Revolution/Intruder Excluder"
+ },
+ {
+  "old": "sub_0_E832",
+  "at": "BANK0:E832",
+  "new": "spring_bounce_step",
+  "confidence": "medium",
+  "ru": "Шаг прыжка пружины: Z-скорость из таблицы, кадр, катапульта игроков",
+  "evidence": "Fallthrough of object_prujina: Z speed from prujina_Z_spd, INC step, Y<$22 -> E988 else E98F with A, frame $69 when rising, obj_add_Z_by_Zspd?; 1764 calls"
+ },
+ {
+  "old": "sub_0_E860",
+  "at": "BANK0:E860",
+  "new": "obj_save_base_z_once",
+  "confidence": "high",
+  "ru": "Один раз запоминает Z объекта в cnt2/cnt3 как базовую высоту",
+  "evidence": "If Objects_cnt2==0: cnt2/cnt3 = Zpos_L/H; callers object_prujina, object_level4_platform_mov_down; 12150 calls Arctic/Revolution/Intruder"
+ },
+ {
+  "old": "sub_0_E926",
+  "at": "BANK0:E926",
+  "new": "platform_shake_x",
+  "confidence": "medium",
+  "ru": "Платформа с флагами 3 дрожит по X на ±1 каждый кадр",
+  "evidence": "Flags&3==3: Xpos +-1 by Ypos bit0 (entry E933 reused to shake the standing player); callers object_prujina, object_platform_last_level; 15862 calls"
+ },
+ {
+  "old": "sub_0_E988",
+  "at": "BANK0:E988",
+  "new": "platform_delete_or_carry",
+  "confidence": "high",
+  "ru": "Платформа: за экраном — удалить, иначе нести стоящих игроков",
+  "evidence": "Flags bit7 -> clear_object_vars (E977), else A=0 and fall into E98F; from spring step E844 and platforms; 15437 calls"
+ },
+ {
+  "old": "sub_0_E98F",
+  "at": "BANK0:E98F",
+  "new": "platform_carry_players",
+  "confidence": "high",
+  "ru": "Игроки на платформе: прилипают по Z, скорость платформы, пружина подбрасывает",
+  "evidence": "For both players: alive, Z within 6, X dist $0E/$16 (Arctic) -> Zpos=plat+5, copy Z speed, state |=$10; spring $36 launch Z 5/7, $3E carries X, shake; 49304 calls"
+ },
+ {
+  "old": "sub_0_EE61",
+  "at": "BANK0:EE61",
+  "new": "elevator_touch_shock",
+  "confidence": "medium",
+  "ru": "Лифт: игрок рядом — флаг, при кадре $AC током; крысе даёт цель 2",
+  "evidence": "Called from object_elevator_platform; Z/X box vs player Y; non-player -> TargetID 2; player -> players_obj_unk16>=3, frame $AC and not invulnerable falls into damage_shock; 921 calls Intruder/Rat Race"
+ },
+ {
+  "old": "sub_0_EEB7",
+  "at": "BANK0:EEB7",
+  "new": "karnath_snake_end_free_head",
+  "confidence": "medium",
+  "ru": "Karnath: удалить отработавшую змею и обнулить Zpos_H головы $4E",
+  "evidence": "Bank0 $8024 trampoline target, called from bank2 snake code (type $4D life table end); clear_object_vars, get_obj_slot_type_by_ID $4E, Zpos_H=0; 17 calls Karnath only"
+ },
+ {
+  "old": "sub_0_F025",
+  "at": "BANK0:F025",
+  "new": "gas_cloud_animate",
+  "confidence": "medium",
+  "ru": "Облако газа: кадры $A3/$A4, счётчик, сторона по Z, флаги по направлению",
+  "evidence": "Called from object_gas (F0E9); gfx frame $A3+FrameCounter_Even&1, INC objects_some_anim, dir from Zpos bit1, obj_set_flags_by_dir; 467 calls Revolution/Intruder/Rat Race"
+ },
+ {
+  "old": "sub_0_F10E",
+  "at": "BANK0:F10E",
+  "new": "wind_blow_push_players",
+  "confidence": "high",
+  "ru": "Ветер: порождает частицы $56/$61 со звуком $A3 и сдувает игроков",
+  "evidence": "Callers object_last_lvl_flying, object_last_lvl_head; spawn wind obj $56/$61 with random Y; per player: moved_by_wind frame $13, push X by distance, strong -> F5CA; 1350 calls Revolution/Intruder"
+ },
+ {
+  "old": "sub_0_F4AB",
+  "at": "BANK0:F4AB",
+  "new": "obj_spin_and_move_fixed_y",
+  "confidence": "medium",
+  "ru": "Поворот угла на cnt2, затем движение с высотой вместо Y",
+  "evidence": "dir += Objects_cnt2, falls into F4B5; caller object_hammerfish; 1758 calls Clinger Winger/Terra Tubes"
+ },
+ {
+  "old": "sub_0_F4B5",
+  "at": "BANK0:F4B5",
+  "new": "obj_move_y_into_height",
+  "confidence": "medium",
+  "ru": "Движение по скорости; сдвиг Y переводит в Z, Y держит на $D8",
+  "evidence": "obj_moving_by_speed, Z speed=$D8-Ypos, objects_add_Z?, Ypos=$D8; callers object_electrofish, object_shark, object_electroball_phase2; 6416 calls"
+ },
+ {
+  "old": "sub_0_F5CA",
+  "at": "BANK0:F5CA",
+  "new": "obj_kill_and_toss_up",
+  "confidence": "medium",
+  "ru": "Убить объект и подбросить: таймер смерти, Z-скорость 3",
+  "evidence": "loc_0_8F1B (death_timer $D0, Life 0), Obj_anims_timer $D4, unk16 $FF, Z speed 3; from wind push F23F and F559/F55D; body never ran, only shared RTS F5DC (Ragnarok)"
+ },
+ {
+  "old": "sub_0_F639",
+  "at": "BANK0:F639",
+  "new": "arctic_snowman_clamp_z_speed",
+  "confidence": "high",
+  "ru": "Снеговик: ограничивает Z-скорость от -4 до +2",
+  "evidence": "Clamps Objects_Z_speed to [$FC..2]; only caller object_snowman (F663); 101 calls Arctic Caverns only"
+ },
+ {
+  "old": "sub_0_F79F",
+  "at": "BANK0:F79F",
+  "new": "arctic_ice_slide_update",
+  "confidence": "medium",
+  "ru": "Ледяной куб и большой снежок: скольжение, край, падение, затем урон касанием",
+  "evidence": "Callers object_ice_cube, object_large_snowball; X>=$18 clamp, fall when Zpos_H>=$20, Y $D7 countdown, damaged_heavy, Z phys $B0 + physics, falls into obj_hitting_index_A; 2404 calls Arctic only"
+ },
+ {
+  "old": "sub_0_FB0F",
+  "at": "BANK0:FB0F",
+  "new": "projectile_hit_objects",
+  "confidence": "high",
+  "ru": "Снаряд против всех объектов: попал — урон и превращение в эффект удара",
+  "evidence": "Loop X=$E..0 (labels check_collision_snowbal/next_collision_for_snowballs): X/Y/Z hit vs players/pig/dragon/snowman/wall, damage_from_tbl_heavy, TypeID $C (dmg_hit), frame $76/$F; 999 calls"
+ },
+ {
+  "old": "sub_0_FC6C",
+  "at": "BANK0:FC6C",
+  "new": "stone_block_push_players",
+  "confidence": "medium",
+  "ru": "Каменный блок: упирает и отталкивает игрока, давит сверху, дрожит от удара",
+  "evidence": "Caller object_level4_sosulka_kamennaya; X dist hit -> stop player, player_razdavlen if falling, push 2px; death -> spawn $41 + create_obj_4; hit shake; frame $7E/$E6; 1891 calls"
+ },
+ {
+  "old": "sub_3000_8000",
+  "at": "BANK3:8000",
+  "new": "bank3_call_jump_table",
+  "confidence": "high",
+  "ru": "Банк 3: прыжок по JumpTable_ptr_main в таблицу JMP с $8003; вход для jump_from_bankN",
+  "evidence": "3 bytes JMP (JumpTable_ptr_main); only caller is the trampoline JSR at BANK3:FFDC; 235280 runs, every level"
+ },
+ {
+  "old": "sub_3000_856D",
+  "at": "BANK3:856D",
+  "new": "pcm_write_dac_sample",
+  "confidence": "high",
+  "ru": "PCM: отсчёт в $4011, пауза wait_after_pcm_cnt, шаг RandomValue_4; вход через jump_ptr_pcm",
+  "evidence": "LSR x3, STA $4011, DEX delay loop on wait_after_pcm_cnt, INC RandomValue_4; address set by set_pcm_ptr (A=3 skips the LSRs), reached via JMP (jump_ptr_pcm) so calls=0; 382722 $4011 writes"
+ },
+ {
+  "old": "sub_3000_8A55",
+  "at": "BANK3:8A55",
+  "new": "music_note_to_chip",
+  "confidence": "high",
+  "ru": "Новая нота голоса в чип: $4001, $4000|громкость, $4002 и всегда $4003 (рестарт)",
+  "evidence": "sets snd_tmp_var_3A=$FF so $4003 is always written, writes $4001 then falls into music_to_chip ($4000/$4002/$4003); JSR from note start BANK3:8928 when no SFX on the channel, JMP from 8B14 when an SFX ends over active music; io $4000-$400F"
+ },
+ {
+  "old": "sub_3000_8BD1",
+  "at": "BANK3:8BD1",
+  "new": "order_sfx_release",
+  "confidence": "high",
+  "ru": "Команда $02 SFX_RELEASE: гасит бит 0 sounds_ids и читает следующий байт эффекта",
+  "evidence": "order_routines[$02] (8B7F); AND #$FE on sounds_ids,X, INY, JMP loc_3000_8B02 (SFX byte loop); opcodes.js name SFX_RELEASE"
+ },
+ {
+  "old": "sub_3000_8BDD",
+  "at": "BANK3:8BDD",
+  "new": "order_length_per_note",
+  "confidence": "high",
+  "ru": "Команда $07 LENGTH_PER_NOTE: music_note_length=0, у каждой ноты свой байт длины",
+  "evidence": "order_routines[$07]; STA #0 music_note_length,X, JMP read_track_loop2; opcodes.js LENGTH_PER_NOTE"
+ },
+ {
+  "old": "sub_3000_8BE5",
+  "at": "BANK3:8BE5",
+  "new": "order_note_length",
+  "confidence": "high",
+  "ru": "Команда $06 NOTE_LENGTH: длительность по умолчанию из байта трека",
+  "evidence": "order_routines[$06]; reads 1 arg into music_note_length,X; opcodes.js NOTE_LENGTH"
+ },
+ {
+  "old": "sub_3000_8C08",
+  "at": "BANK3:8C08",
+  "new": "music_set_volume",
+  "confidence": "high",
+  "ru": "Ставит music_volume голоса; если включён FADE_EACH_NOTE, обновляет и его громкость",
+  "evidence": "STA music_volume,X; if music_fade_restart_vol,X has bit 7, rewrites it as volume|$80; called from order_instrument 8BF6, VOLUME 8D50, echo step 88A8, per-note volume 891B; 19645 runs"
+ },
+ {
+  "old": "sub_3000_8C19",
+  "at": "BANK3:8C19",
+  "new": "order_goto",
+  "confidence": "high",
+  "ru": "Команда $01 GOTO: переход трека по абсолютному адресу из двух байт",
+  "evidence": "order_routines[$01]; loads 2-byte pointer into snd_data_ptr_tmp, JMP read_track_loop1; opcodes.js GOTO"
+ },
+ {
+  "old": "sub_3000_8C2A",
+  "at": "BANK3:8C2A",
+  "new": "order_call_a",
+  "confidence": "high",
+  "ru": "Команда $23 CALL_A; в теле также CALL_B, RETURN_A/B и REPEAT ($24-$26, $1E)",
+  "evidence": "order_routines[$23]; saves return in music_call_a_ret_l/h then jumps to 2-byte target; loc 8C3B/8C4C/8C5B/8C6A are CALL_B/RETURN_A/RETURN_B/REPEAT (music_repeat_passes, repeat_back)"
+ },
+ {
+  "old": "sub_3000_8C8F",
+  "at": "BANK3:8C8F",
+  "new": "order_repeat_end",
+  "confidence": "high",
+  "ru": "Команда $05 REPEAT_END: пока счётчик не 0, назад к началу блока REPEAT",
+  "evidence": "order_routines[$05]; DEC music_repeat_passes,X, reload music_repeat_back_l/h, else skip; opcodes.js REPEAT_END; 2037 runs"
+ },
+ {
+  "old": "sub_3000_8CB2",
+  "at": "BANK3:8CB2",
+  "new": "order_vibrato_from",
+  "confidence": "high",
+  "ru": "Команда $17 VIBRATO_FROM: вибрато как $08 плюс начальный счётчик кадров",
+  "evidence": "order_routines[$17]; JSR order_vibrato_read_args then 4th arg into music_vib_frames_left,X; opcodes.js VIBRATO_FROM"
+ },
+ {
+  "old": "sub_3000_8CBE",
+  "at": "BANK3:8CBE",
+  "new": "order_vibrato",
+  "confidence": "high",
+  "ru": "Команда $08 VIBRATO: модуляция высоты, три аргумента",
+  "evidence": "order_routines[$08]; JSR order_vibrato_read_args, JMP read_track_loop2; opcodes.js VIBRATO"
+ },
+ {
+  "old": "sub_3000_8CC4",
+  "at": "BANK3:8CC4",
+  "new": "order_vibrato_read_args",
+  "confidence": "high",
+  "ru": "Читает 3 байта вибрато: шаги до разворота, кадров на шаг, размер шага",
+  "evidence": "shared by $08 (8CBE) and $17 (8CB2); writes music_vib_steps, _steps_left (=steps/2), music_vib_frames(+1), _frames_left, music_vib_step (negated)"
+ },
+ {
+  "old": "sub_3000_8CE6",
+  "at": "BANK3:8CE6",
+  "new": "order_vibrato_off",
+  "confidence": "high",
+  "ru": "Команда $09 VIBRATO_OFF: обнуляет music_vib_steps голоса",
+  "evidence": "order_routines[$09]; STA #0 music_vib_steps,X; ran only in Terra Tubes and Surf City tracks (50 runs)"
+ },
+ {
+  "old": "sub_3000_8CEE",
+  "at": "BANK3:8CEE",
+  "new": "order_slide_down",
+  "confidence": "high",
+  "ru": "Команда $0B SLIDE_DOWN (период растёт); в теле и $0A SLIDE_UP с 8CF4",
+  "evidence": "order_routines[$0B]=8CEE, [$0A]=loc 8CF4 (negates step); JSR order_slide_read_args, stores music_slide_step and music_slide_back_steps"
+ },
+ {
+  "old": "sub_3000_8D08",
+  "at": "BANK3:8D08",
+  "new": "order_slide_read_args",
+  "confidence": "high",
+  "ru": "Читает первые 4 аргумента слайда: ожидание, кадров на шаг, шагов, шаг",
+  "evidence": "called from 8CEE and 8CF4; writes music_slide_wait, music_slide_frames(+1), _frames_left, music_slide_steps_left, returns step in A"
+ },
+ {
+  "old": "sub_3000_8D24",
+  "at": "BANK3:8D24",
+  "new": "order_length_reset",
+  "confidence": "high",
+  "ru": "Команда $21 LENGTH_RESET; в теле $20 ECHO_OFF и $22 VOLUME_PER_NOTE",
+  "evidence": "order_routines[$21]; music_note_length,X=0 and music_echo_pattern,X=0; loc 8D2B sets echo_pattern=$80 ($22), 8D2F clears it ($20)"
+ },
+ {
+  "old": "sub_3000_8D37",
+  "at": "BANK3:8D37",
+  "new": "order_echo",
+  "confidence": "high",
+  "ru": "Команда $1F ECHO: чередование громкости; в теле и $0C VOLUME с 8D46",
+  "evidence": "order_routines[$1F]; writes music_echo_pattern, music_echo_level (|$10), music_fade_on=0, then volume via music_set_volume; loc 8D46 is $0C VOLUME"
+ },
+ {
+  "old": "sub_3000_8D5E",
+  "at": "BANK3:8D5E",
+  "new": "order_fade_each_note",
+  "confidence": "high",
+  "ru": "Команда $16 FADE_EACH_NOTE: огибающая с перезапуском на каждой ноте; в теле $0D FADE",
+  "evidence": "order_routines[$16]; music_fade_restart_vol=volume|$80, then falls into $0D FADE (8D66): music_fade_on/wait/frames/level; 1624 runs"
+ },
+ {
+  "old": "sub_3000_8DBD",
+  "at": "BANK3:8DBD",
+  "new": "order_tempo",
+  "confidence": "high",
+  "ru": "Команда $10 TEMPO: music_speed = байт трека",
+  "evidence": "order_routines[$10]; A=0 + arg -> music_speed; entry never ran (calls 0), only the shared tail from TEMPO_BY, 2 writes in Volkmire"
+ },
+ {
+  "old": "sub_3000_8DC8",
+  "at": "BANK3:8DC8",
+  "new": "order_tempo_by",
+  "confidence": "high",
+  "ru": "Команда $11 TEMPO_BY: music_speed += байт трека",
+  "evidence": "order_routines[$11]; LDA music_speed, JMP into order_tempo tail; ran twice, Volkmire only"
+ },
+ {
+  "old": "sub_3000_8DCD",
+  "at": "BANK3:8DCD",
+  "new": "order_transpose",
+  "confidence": "high",
+  "ru": "Команда $12 TRANSPOSE: транспонирование голоса = байт трека",
+  "evidence": "order_routines[$12]; arg -> music_transpose,X (all 4 voices seen); opcodes.js TRANSPOSE"
+ },
+ {
+  "old": "sub_3000_8DD9",
+  "at": "BANK3:8DD9",
+  "new": "order_transpose_by",
+  "confidence": "high",
+  "ru": "Команда $13 TRANSPOSE_BY: транспонирование голоса += байт трека",
+  "evidence": "order_routines[$13]; LDA music_transpose,X, JMP into order_transpose tail; opcodes.js TRANSPOSE_BY"
+ },
+ {
+  "old": "sub_3000_8DF1",
+  "at": "BANK3:8DF1",
+  "new": "order_pcm_81",
+  "confidence": "high",
+  "ru": "Команда $18 PCM_81: nmi_pcm_flags=$81, пауза после сэмпла из байта трека",
+  "evidence": "order_routines[$18]; LDA #$81 -> nmi_pcm_flags, arg -> wait_after_pcm_cnt; shared tail 8DF3 for $19-$1B/$1D"
+ },
+ {
+  "old": "sub_3000_8DFD",
+  "at": "BANK3:8DFD",
+  "new": "order_pcm_82",
+  "confidence": "high",
+  "ru": "Команда $19 PCM_82; в теле PCM_83/84/85 и $1C PCM_PARAMS",
+  "evidence": "order_routines[$19]; entry LDA #$82 never ran (calls 0), but 8E0D PCM_PARAMS ran: pcm_info1, pcm_info2, set_pcm_ptr"
+ },
+ {
+  "old": "sub_3000_CD8F",
+  "at": "BANK3:CD8F",
+  "new": "play_sound_ch2_keep_x",
+  "confidence": "high",
+  "ru": "Эффект id A на канал 2, X снова = Object_RamSlotID_tmp",
+  "evidence": "STA snd_tmp_var_39, JSR set_play_sound_ch2, LDX Object_RamSlotID_tmp; callers CD99 (gear, sound $9B) and CE65 (elevator, $98); Intruder Excluder and Terra Tubes"
+ },
+ {
+  "old": "sub_3000_CD97",
+  "at": "BANK3:CD97",
+  "new": "terra_shesterenka_next_step",
+  "confidence": "medium",
+  "ru": "Terra Tubes, шестерёнка: следующий шаг пути из таблицы CCE5 (направление, длительность)",
+  "evidence": "bank3 table $2D, called from object_shesterenka BANK0:C377; sound $9B, Objects_dir from byte_3000_CCE5[objects_some_anim], $FF = path end (noise sound $B), Objects_cnt2=next<<4, index+=2; Terra Tubes only, 88 runs"
+ },
+ {
+  "old": "sub_3000_CDC4",
+  "at": "BANK3:CDC4",
+  "new": "level_init_finish",
+  "confidence": "medium",
+  "ru": "Конец старта уровня: фон/спрайты, доп. init 4 уровней, панель счёта, $4015=$0F",
+  "evidence": "bank3 table $30, called from level init BANK0:835E before set_level_music; background_vs_sprites_pos, bank2 $1B for armageddon/clinger/terra/arctic, update_info_scores_lifes, Ragnarok camera Y; 13 runs = once per level"
+ },
+ {
+  "old": "sub_3000_CE45",
+  "at": "BANK3:CE45",
+  "new": "elevator_platform_move_x",
+  "confidence": "medium",
+  "ru": "Платформа-лифт: ход по X между $3A и $CC, разворот со звуком, перерисовка тайлов",
+  "evidence": "bank3 table $33, called from object_elevator_platform BANK0:EE3D; Xpos += objects_some_anim, reverse at $CC/$3A with sound $79, flashing frame + sound $98, every 8 px fills bkg_update_buff; Intruder Excluder and Rat Race"
+ },
+ {
+  "old": "sub_3000_CF17",
+  "at": "BANK3:CF17",
+  "new": "remove_objects_except_type_b6",
+  "confidence": "low",
+  "ru": "Удаляет объекты (кроме типа tmp_var_15) и возвращает в банк 6, а не 0",
+  "evidence": "bank3 table $36; JSR remove_objects_except_type, then previous_bankID=6 via CF60 (the shared tail stores 0); 2 runs, Ragnarok only, caller not found by grep"
+ },
+ {
+  "old": "sub_3000_CF1E",
+  "at": "BANK3:CF1E",
+  "new": "remove_objects_except_type",
+  "confidence": "medium",
+  "ru": "Удаляет объекты со слота 0 (tmp_var_15<0) или 2, кроме типа tmp_var_15 и $19/$1A",
+  "evidence": "bank3 table $42; loops slots to $F calling clear_object_vars (bank0 $0F), skips TypeID == tmp_var_15, $19, $1A; caller BANK0:E5B4 sets tmp_var_15=$C0 before Level_ID++ ; 3 runs"
+ },
+ {
+  "old": "sub_3000_D08A",
+  "at": "BANK3:D08A",
+  "new": "remove_object_by_type",
+  "confidence": "medium",
+  "ru": "Ищет объект типа A (слоты 2-14) и удаляет его через clear_object_vars",
+  "evidence": "JSR get_slot_with_obj_42 (CMP Objects_TypeID,Y), if found Object_RamSlotID_tmp=Y and bank0 $0F clear_object_vars; called from D09B with A=$42; Karnath only"
+ },
+ {
+  "old": "sub_3000_D099",
+  "at": "BANK3:D099",
+  "new": "karnath_restart_on_checkpoint",
+  "confidence": "medium",
+  "ru": "Karnath: рестарт с чекпойнта — убрать змею $42, конфиг точки, затем restart_on_checkpoint",
+  "evidence": "bank3 table $3F, from restart_for_karnath BANK0:8584; removes obj $42, karnath_read_restart_cfg, obj $42 objects_some_anim = restart_point_id+9, JMP restart_on_checkpoint; 3 runs"
+ },
+ {
+  "old": "sub_3000_D263",
+  "at": "BANK3:D263",
+  "new": "set_lvl_cfg_ptr_by_respawn",
+  "confidence": "high",
+  "ru": "LevelCfgAdr = levels_sub_ptr[tmp_var_15] — конфиг объектов от точки возрождения",
+  "evidence": "bank3 table $24; from restart_on_checkpoint D082 and checkpoint touch BANK0:FDF4 (tmp_var_15 = objects_some_anim*2), BANK2:EF82; writes LevelCfgAdr_L/H; 4 levels with checkpoints"
+ },
+ {
+  "old": "sub_3000_D270",
+  "at": "BANK3:D270",
+  "new": "karnath_read_restart_cfg",
+  "confidence": "medium",
+  "ru": "Karnath: LevelCfgAdr по restart_point_id из lvl_sub_ptl/pth и чтение конфига",
+  "evidence": "bank3 table $27, JSR from karnath_restart_on_checkpoint D09E; LDY restart_point_id, LevelCfgAdr_L/H, JMP level_config_reading; Karnath only, 3 runs"
+ },
+ {
+  "old": "sub_1000_8000",
+  "at": "BANK1:8000",
+  "new": "bank1_call_jump_table",
+  "confidence": "high",
+  "ru": "Банк 1: прыжок по JumpTable_ptr_main в таблицу JMP с $8003; вход для jump_from_bankN",
+  "evidence": "3 bytes JMP (JumpTable_ptr_main); only caller BANK1:FFDC in the bank's trampoline; 9324 runs"
+ },
+ {
+  "old": "sub_4000_8000",
+  "at": "BANK4:8000",
+  "new": "bank4_call_jump_table",
+  "confidence": "high",
+  "ru": "Банк 4: прыжок по JumpTable_ptr_main в таблицу JMP с $8003; вход для jump_from_bankN",
+  "evidence": "3 bytes JMP (JumpTable_ptr_main); only caller BANK4:FFDC in the bank's trampoline; 16 runs"
+ },
+ {
+  "old": "sub_7000_8000",
+  "at": "BANK7:8000",
+  "new": "bank7_call_jump_table",
+  "confidence": "high",
+  "ru": "Банк 7: прыжок по JumpTable_ptr_main в таблицу JMP с $8003; вход для jump_from_bankN",
+  "evidence": "3 bytes JMP (JumpTable_ptr_main); only caller BANK7:FFDC in the bank's trampoline; 1120 runs"
+ },
+ {
+  "old": "sub_7000_802A",
+  "at": "BANK7:802A",
+  "new": "title_logo_scale_by_zoom",
+  "confidence": "medium",
+  "ru": "Титул: X*(global_var7-1)/256 и сдвиг от центра — шаг и начало строки логотипа",
+  "evidence": "8-bit multiply of X by global_var7-1 (zoom, set >= $20 by bank6 9184), result into tmp_var_15/global_var3, centred around Y ($1C or $20); called from 8556/85B9 of the title logo renderer; title only, 518 runs"
+ },
+ {
+  "old": "sub_7000_8517",
+  "at": "BANK7:8517",
+  "new": "title_logo_spin_frame",
+  "confidence": "medium",
+  "ru": "Титул: кадр вращающегося и растущего логотипа — выборка строк по таблице 1/cos",
+  "evidence": "bank7 table $03, called from bank6 919B/A7F4 on the title; secant-like table byte_7000_80AC by global_counter, zoom global_var7, stack-page tricks (TXS), samples source bits (tmp_var_19),Y into buffers, bank switch $FFBA; title only, 553 runs"
+ },
+ {
+  "old": "sub_7000_8EF1",
+  "at": "BANK7:8EF1",
+  "new": "muhi_next_move_step",
+  "confidence": "medium",
+  "ru": "Мухи: следующий шаг полёта из 5-байтной таблицы (время, направление, скорость X, анимация)",
+  "evidence": "bank7 table $18, called from object_muhi BANK0:B4E4 when Objects_cnt2 hits 0; loads Objects_cnt2, Objects_dir, Objects_X_speed, Objects_cnt3, Objects_AnimID from byte_7000_8EA2+Y, index+=5; 7 levels, 106 runs"
+ },
+ {
+  "old": "sub_6000_8000",
+  "at": "BANK6:8000",
+  "new": "bank6_call_jump_table",
+  "confidence": "high",
+  "ru": "Банк 6: прыжок по JumpTable_ptr_main в таблицу JMP с $8003; вход для jump_from_bankN",
+  "evidence": "3-byte JMP (JumpTable_ptr_main); only caller is the trampoline jump_from_bank6 at BANK6:FFDC; 74509 calls, every level; same pattern as other banks' $8000"
+ },
+ {
+  "old": "sub_6000_854B",
+  "at": "BANK6:854B",
+  "new": "surf_render_scroll_buff",
+  "confidence": "high",
+  "ru": "Surf City: копия цикла render_scroll_buff банка 5 — набирает тайлы блоков полосы скролла в стек",
+  "evidence": "Byte-for-byte mirror of BANK5:8485-84C7 (render_scroll_buff_loop); bank5 jumps here via to_bank6 when Level_ID==SurfCity (surf blocks live in bank6); ran only on Surf City, 2893 calls; ends JMP get_byte_from_bank5"
+ },
+ {
+  "old": "sub_6000_8594",
+  "at": "BANK6:8594",
+  "new": "surf_render_scroll_block",
+  "confidence": "high",
+  "ru": "Surf City: блок 32x32 → указатель тайлов и атрибут, пуш тайлов в стек буфера скролла",
+  "evidence": "Mirror of BANK5:84CD-8514 (comment there: 'sub_6000_8594 (surf city mirror)'); reads lvl_blk_tiles_ptr/lvl_blk_attrib_ptr, writes tmp_19/1A ptr; entered from get_byte_from_bank5 FF69; Surf City only, 23767 calls"
+ },
+ {
+  "old": "sub_6000_8815",
+  "at": "BANK6:8815",
+  "new": "rope_segment_sprite",
+  "confidence": "high",
+  "ru": "Один спрайт верёвки: тайл, атрибут, X со сдвигом по шагу, Y; следующий слот OAM",
+  "evidence": "Only caller rope_sprites BANK6:87D5 loop; writes Sprites_Adress/Attrib/Xpos/Ypos,X from Objects_cnt3/Obj_various_cnt, adds step to tmp_18/tmp_8b; ran on Ragnarok, Wookie Hole, Turbo Tunnel, Surf City (rope descents), 59968 calls"
+ },
+ {
+  "old": "sub_6000_8A4B",
+  "at": "BANK6:8A4B",
+  "new": "stilt_leg_x_step",
+  "confidence": "medium",
+  "ru": "Ходули: шаг X ноги = (A - X объекта)/8 (или /16 для типа < $12), число сегментов в tmp_22",
+  "evidence": "Called from hoduli_spr_sub BANK6:8A07 (tall_walker_sprites); SBC Objects_Xpos_L, signed shift into tmp_1B/tmp_1C, tmp_22=4 or 8 by Objects_TypeID<$12; 473 calls on Ragnarok/Wookie Hole/Surf City"
+ },
+ {
+  "old": "sub_6000_8E74",
+  "at": "BANK6:8E74",
+  "new": "ragnarok_boss_screen_enter",
+  "confidence": "high",
+  "ru": "Ragnarok: вход в экран босса — камера $6C0, игроки пересчитаны, графика и палитры босса",
+  "evidence": "Bank6 entry $805D, called from BANK0 music_for_noga (object_level1_boss_noga counter $E0); sets Camera_X=$06C0, Y=8, remaps both players' X from Y, Z+$40, loads palettes and tiles; once on Ragnarok, frame 4313"
+ },
+ {
+  "old": "sub_6000_8F1B",
+  "at": "BANK6:8F1B",
+  "new": "ragnarok_boss_screen_exit",
+  "confidence": "high",
+  "ru": "Ragnarok: выход с экрана побеждённого босса — камера $520, игроки на месте, таймеры конца уровня",
+  "evidence": "Bank6 entry $8060, called from BANK0 object_level1_boss (loc_0_91EE) when its death timer runs out; Camera_X=$0520, fixed player positions, player1/2_endLvL_timer=$FF/$F0, timer_end_music=$88, LevelCfgAdr++; once, frame 5182, level ends at 5593"
+ },
+ {
+  "old": "sub_6000_901D",
+  "at": "BANK6:901D",
+  "new": "logo_screen_base_load",
+  "confidence": "medium",
+  "ru": "База экрана логотипа: чистит экраны и спрайты, тайлы банка 7 (0 и 2), палитры $24/$26, CHR $1C70",
+  "evidence": "clear_tilemaps, clear_sprites, load_attributes 0, bank7 unpack_tiles sets 0 and 2, load_palettes $24/$26, falls into sub_9047 with A=$1C; called from title-logo init 90F8, press-start screen 90C3 and the ending 8FB2"
+ },
+ {
+  "old": "sub_6000_9047",
+  "at": "BANK6:9047",
+  "new": "title_logo_chr_clear_masks",
+  "confidence": "medium",
+  "ru": "Логотип: обнуляет 36 тайлов CHR с $xC70 и строит таблицы байт/бит-маска для рисования пикселей",
+  "evidence": "Writes $240 zero bytes to PPU $1C70/$0C70 (A-$10 loop), sets ppu_adr_map=$0C70, fills gfx_buff_adr_h[X]=X/8 and byte_740[X]=rotating bit 1..$80 for 64 entries; used before the spinning-logo bitmap (title_logo_spin_frame); 5 calls on title"
+ },
+ {
+  "old": "sub_6000_9089",
+  "at": "BANK6:9089",
+  "new": "add_offset_to_nt_tiles",
+  "confidence": "high",
+  "ru": "Прибавляет A к каждому ненулевому тайлу экрана $2200-$23FF (смещение шрифта)",
+  "evidence": "Loops PPU $2200-$23FF: dummy read + read, if nonzero writes back tile+A; called once from press-start screen 90C0 with A=$C8 right after write_some_text_to_vram"
+ },
+ {
+  "old": "sub_6000_90B2",
+  "at": "BANK6:90B2",
+  "new": "press_start_screen_load",
+  "confidence": "high",
+  "ru": "Экран «PRESS START TO PLAY»: тексты копирайта, логотип $9407, палитры $34/$26",
+  "evidence": "Bank6 entry $802D, called from BANK0 sub_0_E58F (Level_ID=$FE, lives $FF) after any key on the logo; writes text_d827 (PRESS START TO PLAY, COPYRIGHT 1991 RARE LTD, LICENSED TO TRADEWEST), unpacks tilemap_pack1 at $2085; then E5C4 waits for Start; once, frame 1164"
+ },
+ {
+  "old": "sub_6000_90E8",
+  "at": "BANK6:90E8",
+  "new": "title_logo_or_warp_init",
+  "confidence": "high",
+  "ru": "Экран логотипа BATTLETOADS (или «MEGA WARP» при Levels_passed_cnt≠0): тайлмапы, затемнение $40",
+  "evidence": "Bank6 entry $8015 from BANK0 sub_0_E4FB; clears PPU ctrl and logo vars, logo_screen_base_load; Levels_passed_cnt==0 -> tilemap_pack1 at $2085, else text_da6d 'MEGA WARP / ADVANCE 2 LEVELS'; three tilemap_pack0 pieces; pal_reduce_value=$40; once on title, frame 1080"
+ },
+ {
+  "old": "sub_6000_9154",
+  "at": "BANK6:9154",
+  "new": "title_logo_screen_frame",
+  "confidence": "high",
+  "ru": "Кадр экрана логотипа: проявление палитры, выгрузка битмапа логотипа, рост и вращение (банк 7)",
+  "evidence": "Bank6 entry $8018, NMI func of BANK0 sub_0_E50D; fades pal_reduce_value by $10 every 4 frames, else title_logo_upload_tiles; grows global_var7, global_counter+=4; calls bank7 $8003 (title_logo_spin_frame); 73 calls on title"
+ },
+ {
+  "old": "sub_6000_91EF",
+  "at": "BANK6:91EF",
+  "new": "title_logo_upload_tiles",
+  "confidence": "high",
+  "ru": "Выгружает 14 тайлов битмапа логотипа из стека $0170+ в CHR по ppu_adr_map (8 байт + 8 нулей)",
+  "evidence": "Saves SP, points SP to $016F, sets PPU addr from ppu_adr_map, then 14-15 times PLA x8 -> $2007 and 8 zero bytes (or blank tile by global_counter/check_xz0 bit 5); 536 calls, 120320 $2007 writes; callers logo frame 9176 and intro A581"
+ },
+ {
+  "old": "sub_6000_9257",
+  "at": "BANK6:9257",
+  "new": "unpack_tilemap_pack0",
+  "confidence": "high",
+  "ru": "Распаковать tilemap_pack0 по адресу A (кусок логотипа); проваливается в unpack_tilemap",
+  "evidence": "LDX/LDY #tilemap_pack0 then falls into unpack_tilemap at 925B; called 3 times from logo init 9128/9132/913C for PPU $21CD, $2284, $2296"
+ },
+ {
+  "old": "sub_6000_98EA",
+  "at": "BANK6:98EA",
+  "new": "clear_scroll_tilemap_buff",
+  "confidence": "medium",
+  "ru": "Обнуляет scroll_tilemap_buff ($C0 байт), ставит метки буферов фона; дальше game over или корабль",
+  "evidence": "Selects bank6, stores 0 to scroll_tilemap_buff,X for X<$C0, bkg_update_buff=1/$FF markers; Y=0 -> game_over_event path 989F, else starship scene 9D16; called once from 9D13 before Ragnarok, frame 1207"
+ },
+ {
+  "old": "sub_6000_9910",
+  "at": "BANK6:9910",
+  "new": "starship_column_vram_addr",
+  "confidence": "high",
+  "ru": "Сцена корабля: адрес VRAM столбца слоя по его скроллу, шаг +32, X=8",
+  "evidence": "PPU addr = ($20|layer) : ((bkg_update_buff2[layer]>>3)&$1F)|$80, PPU_CTRL=$14 (vertical increment), X=8; called twice per column copy from 9933/994A; 1924 calls in the pre-Ragnarok ship scene"
+ },
+ {
+  "old": "sub_6000_992E",
+  "at": "BANK6:992E",
+  "new": "starship_copy_nt_column",
+  "confidence": "high",
+  "ru": "Сцена корабля: столбец 8 тайлов из второго экрана (AxROM $16) с маской → в первый",
+  "evidence": "Switches mapper to $16 (nametable page 1), reads 8 tiles down a column AND bkg_upd_buff2a_adr_l3 into bkg_update_buff3, switches back to bank 6/page 0, writes them to the same column; called per layer from starship_sprites? 9E7C/9E82/9E8D; 962 calls"
+ },
+ {
+  "old": "sub_6000_9D78",
+  "at": "BANK6:9D78",
+  "new": "starship_scene_set_scroll",
+  "confidence": "high",
+  "ru": "Сцена корабля: скролл X из bkg_update_buff2 (−8 в режиме 0), Y из object_3_Zpos_L с обходом 240",
+  "evidence": "Two writes to $2005: X=bkg_update_buff2 (+$F8 when object2_some_anim==0), Y=object_3_Zpos_L adjusted +$10 outside $30..$EF; called each frame from 9E93; 481 calls before Ragnarok"
+ },
+ {
+  "old": "sub_6000_9D9A",
+  "at": "BANK6:9D9A",
+  "new": "starship_draw_tile_rows",
+  "confidence": "low",
+  "ru": "Сцена корабля: 13 строк по 11 тайлов из таблицы $8082 в экран с $21E3, затем общий кадр",
+  "evidence": "Head copies 13-byte records (PPU addr + 11 tiles) from byte_6000_8082 for Y<$A9, then JMP 9E90; reached by BMI from 9DF6 when pal_reduce_value is negative; the head itself never ran (0 calls), the rest of the region is the ship-scene frame (starship_sprites? at 9E53)"
+ },
+ {
+  "old": "sub_6000_A1D2",
+  "at": "BANK6:A1D2",
+  "new": "intro_sprites_and_stars_init",
+  "confidence": "medium",
+  "ru": "Заставка: 28 спрайтов с тайлами $C7-$E2 в два ряда, затем звёзды случайно (A1FA)",
+  "evidence": "Writes tiles $C7.. to sprite15_adress,X and +$E to Sprites_Adress,X, attr 0, X<$38; then falls through A1F4 into scatter_random_star_sprites with X=$70, mask $FF, tile $6F; called from first_load A1CC (frame 15) and the ending 8FD3"
+ },
+ {
+  "old": "sub_6000_A1FA",
+  "at": "BANK6:A1FA",
+  "new": "scatter_random_star_sprites",
+  "confidence": "high",
+  "ru": "Звёзды: спрайты с X до конца OAM — случайные тайл (база Y+0..3), палитра, Y (маска A), X",
+  "evidence": "random6 four times per sprite: attr=(r&3)^$23, tile=tmp_16+(r&3), Y=r&tmp_15, X=r; loop X+=4 to 0; callers intro A1F4 and ship scene 9D66 (A=$BF, Y=$2B/$BC)"
+ },
+ {
+  "old": "sub_6000_A4F5",
+  "at": "BANK6:A4F5",
+  "new": "intro_credits_frame",
+  "confidence": "medium",
+  "ru": "Кадр заставки (TRADEWEST/RARE/копирайт/STARRING): затемнение, тексты по шагу, сплит-скролл",
+  "evidence": "Bank6 entry $800F, per-frame on title (1039 calls); fades palette by pal_reduce_value to $3F00, step Objects_Zpos_H 2/3 writes text_d7ba/text_d7de (COPYRIGHT 1991 RARE LTD, LICENSED BY NINTENDO), title_logo_upload_tiles, mapper $16 and $2005 split; falls into A600"
+ },
+ {
+  "old": "sub_6000_A5F0",
+  "at": "BANK6:A5F0",
+  "new": "intro_vscroll_step",
+  "confidence": "high",
+  "ru": "Vscroll_value +1 с переходом 240→0, стоп на 80",
+  "evidence": "Pure Vscroll_value counter: CPY #80 stop, INY, wrap at 240; called from intro A61A and A5E8; 163 calls on title"
+ },
+ {
+  "old": "sub_6000_A600",
+  "at": "BANK6:A600",
+  "new": "intro_credits_advance",
+  "confidence": "medium",
+  "ru": "Заставка: шаг сцены (Zpos_L до $8C → Zpos_H+1), звук $18 на шаге 4, конец по X_speed=$6C",
+  "evidence": "Reached from A4F5 every frame (1039); global_flags&3 -> logo spin (A6D8); counts Objects_Zpos_L to $8C then Objects_Zpos_H++, at step 4 sound $18 via A66C; Objects_X_speed==$6C -> intro_credits_stop"
+ },
+ {
+  "old": "sub_6000_A66C",
+  "at": "BANK6:A66C",
+  "new": "call_bank3_with_snd_arg",
+  "confidence": "high",
+  "ru": "Положить A в snd_tmp_var_39 и вызвать вход X банка 3 (звуковые функции)",
+  "evidence": "STA snd_tmp_var_39 / LDY #3 / JMP jump_from_bank6; once from A660 with X=$15 (bank3 set_play_sound_ch4), A=$18"
+ },
+ {
+  "old": "sub_6000_A673",
+  "at": "BANK6:A673",
+  "new": "intro_credits_stop",
+  "confidence": "medium",
+  "ru": "Конец заставки: чистит объект 0, сбрасывает затемнение, снимает NMI-функцию",
+  "evidence": "Branch target of A613 (Objects_X_speed==$6C); bank0 $800F clear_object_vars on slot 0, pal_reduce_value=pal_vram_upd_off=0, jump_ptr_nmi+1=0; head ran once; the IDA span also holds the $8012 fade-out (A68E) used on every level"
+ },
+ {
+  "old": "sub_6000_A88A",
+  "at": "BANK6:A88A",
+  "new": "framed_portrait_talk_load",
+  "confidence": "low",
+  "ru": "Экран разговора между уровнями: рамка, портрет tilemap13, текстовая область, начало реплики",
+  "evidence": "Bank6 entry $8033; fills nametable $F7, vertical bars at columns 7 and $16, tilemap_pack12 at $22A1, tilemap_pack13 at $2068, palettes $36/$38, Level_ID=$FF, loc_E584 starts packed text; 12 calls = before level 1 and after levels 1-11"
+ },
+ {
+  "old": "sub_6000_AA70",
+  "at": "BANK6:AA70",
+  "new": "level_number_screen_load",
+  "confidence": "high",
+  "ru": "Экран «LEVEL N» перед уровнем: картинка по tmp_var_8d, номер Levels_passed_cnt+1",
+  "evidence": "Bank6 entry $8039; tilemaps some_tmap_ptr/some_tmap2_ptr by tmp_var_8d, tilemap_pack19, text_d883 'LEVEL' at $2342 then the decimal level number; 12 calls, one per level, first at frame 1187"
+ },
+ {
+  "old": "sub_6000_AD7A",
+  "at": "BANK6:AD7A",
+  "new": "face_sprite_talk_load",
+  "confidence": "low",
+  "ru": "Экран разговора после уровня: tilemap26, лицо спрайтами, реплика по уровню/жизням/концу игры",
+  "evidence": "Bank6 entry $8057; tilemap_pack26 at $2084, palettes $4A/$48; global_var3 = Levels_passed_cnt*2-1, or $1B when both lives <0, or $1C with game_end_caller_var; face via some_sprites_ptr Y=$A at ($80,$77), mouth via AE15; 11 calls, first at 5593 after Ragnarok"
+ },
+ {
+  "old": "sub_6000_AE15",
+  "at": "BANK6:AE15",
+  "new": "talk_mouth_anim",
+  "confidence": "medium",
+  "ru": "Разговор: 12 тайлов лица спрайтами из E124 по FrameCounter/4, рот закрыт после реплики",
+  "evidence": "Index byte_6000_AE43[FrameCounter>>2] (forced to 5 when global_var_cnt? set, i.e. text finished) *12 into byte_6000_E124, writes Sprites_Adress for 12 sprites; called from face_sprite_talk_load AE0B and the $805A per-frame entry; 22 calls"
+ },
+ {
+  "old": "sub_6000_DAE5",
+  "at": "BANK6:DAE5",
+  "new": "call_unpack_tiles_bank2",
+  "confidence": "high",
+  "ru": "Распаковать набор тайлов A из банка 2 (unpack_tiles_bank2)",
+  "evidence": "STA tmp_var_15 / LDX #6 / LDY #2 / JMP jump_from_bank6 -> BANK2:8006 unpack_tiles_bank2; callers AD85 and Armageddon branch of level_values_load DB5C/DB61"
+ },
+ {
+  "old": "sub_6000_DB92",
+  "at": "BANK6:DB92",
+  "new": "call_unpack_tiles_bank1",
+  "confidence": "high",
+  "ru": "Распаковать набор тайлов A из банка 1 (LDY #1, дальше call_unpack_tiles_bank_y)",
+  "evidence": "LDY #1 and falls into DB94 -> BANK1:8003 unpack_tiles_bank1; 91 calls from level_values_load, logo, talk and boss screens"
+ },
+ {
+  "old": "sub_6000_DB94",
+  "at": "BANK6:DB94",
+  "new": "call_unpack_tiles_bank_y",
+  "confidence": "high",
+  "ru": "Распаковать набор тайлов A из банка Y (вход $8003: unpack_tiles_bank1/4)",
+  "evidence": "STA tmp_var_15 / LDX #3 / JMP jump_from_bank6; Y=4 in all direct callers (BANK4:8003 unpack_tiles_bank4), Y=1 via DB92; 110 calls"
+ },
+ {
+  "old": "sub_6000_DB9B",
+  "at": "BANK6:DB9B",
+  "new": "call_unpack_tiles_bank7",
+  "confidence": "high",
+  "ru": "Распаковать набор тайлов A из банка 7 (unpack_tiles_bank7)",
+  "evidence": "LDY #7 / STA tmp_var_15 / LDX #$12 / JMP jump_from_bank6 -> BANK7:8012 unpack_tiles_bank7; IDA span 2720 bytes runs into level tables; 65 calls from level_values_load, talk and LEVEL screens"
+ },
+ {
+  "old": "sub_5000_8000",
+  "at": "BANK5:8000",
+  "new": "bank5_call_jump_table",
+  "confidence": "high",
+  "ru": "Вход в банк 5: JMP (JumpTable_ptr_main) на строку таблицы JMP с $8003; 191932 вызова",
+  "evidence": "3 bytes JMP (JumpTable_ptr_main); only caller jump_from_bank5 at BANK5:FFDC, which stores X into JumpTable_ptr_main; the JMP table follows at $8003 (level_backgnd_scroll, levels_physics...)"
+ },
+ {
+  "old": "sub_5000_B4BF",
+  "at": "BANK5:B4BF",
+  "new": "block_hazard_kill",
+  "confidence": "medium",
+  "ru": "Форма блока вида 7 (смертельная): игрок гибнет (Life=0, звуки $88/$80), враг становится типом 4",
+  "evidence": "reached only via B80F from B838 (shape kind 7 in block_shapes_collide); players: Objects_Life=0, death_timer=$90, state|=damaged_heavy, sounds $89,$89,$81; others: sound $81, TypeID=4 unless grabbed or Terra Tubes; ran on Arctic, Intruder, Karnath, Rat Race, Terra; tail B539 dispatches wall pushes to BA44/BA87"
+ },
+ {
+  "old": "sub_5000_B557",
+  "at": "BANK5:B557",
+  "new": "block_levels_physics",
+  "confidence": "high",
+  "ru": "Физика блочных уровней: по X и высоте находит большой блок, раздаёт по уровню (Revolution, Karnath…)",
+  "evidence": "defaults Z_floor=8 / Flags|8 (in air), row = $BF-Zpos (Clinger: Ypos-$40), rat_race_screens remap, JSR level_get_big_block_ptr, then branches to revolution_xz/intr_excl_and_ratrace_xz/karnath/clinger_winger_xz/terra_tubes_blocks_code, else JSR sub_B818 (twice for players); 67493 calls, 7 block levels; entered from levels_physics_all via BC24"
+ },
+ {
+  "old": "sub_5000_B615",
+  "at": "BANK5:B615",
+  "new": "block_wall_height_check",
+  "confidence": "medium",
+  "ru": "Стены (вид 3/4): стена выше объекта в блоке — толкнуть; в Karnath прыжок игрока с блока 4",
+  "evidence": "reached via B815 for shape kinds 3 and 4; tmp_var_20 = Zpos&$1F compared with FE62 height, carry -> B539 -> BA44/BA87; Karnath branch for players on block 4 sets X_speed $40/0 from InputHold, Z_speed 2 (+1 with A), players_obj_unk3=8; 16338 calls"
+ },
+ {
+  "old": "sub_5000_B7B3",
+  "at": "BANK5:B7B3",
+  "new": "karnath_block_shapes_collide",
+  "confidence": "medium",
+  "ru": "Karnath: код блока с подменой (клетка, занятая змеёй), отскок игрока с блоков 1/2/5/$A, затем формы",
+  "evidence": "reads (tmp_var_1B),Y but returns some_dat_saver when the pointer equals some_ptr_saver_l/h (written by the snake at BANK2:F1B9); for players low in block on blocks 1,2,5,$A with players_obj_unk3: X_speed $50, Z_speed 4; else FD4D,Y -> B822 shape loop; Karnath only, 11671 calls"
+ },
+ {
+  "old": "sub_5000_B80F",
+  "at": "BANK5:B80F",
+  "new": "block_hazard_kill_",
+  "confidence": "high",
+  "ru": "Переходник: JMP на block_hazard_kill (BEQ из B838 не достаёт)",
+  "evidence": "3 bytes JMP sub_5000_B4BF, target of BEQ at B838 (shape kind 7); house style for jump islands is a trailing underscore (revolution_xz_, Create_water_splash_)"
+ },
+ {
+  "old": "sub_5000_B818",
+  "at": "BANK5:B818",
+  "new": "block_shapes_collide",
+  "confidence": "high",
+  "ru": "Столкновение объекта с формами блока: пол, скаты, стены, шипы, ленты; ставит some_lvl_flag_cnt",
+  "evidence": "block code (tmp_var_1B),Y -> FD0C -> list of 2-byte shapes in FE61/FE62 walked by INY INY (B9FF); kind nibble: 3/4 walls (B815), 7 hazard (B80F), 8 conveyor (moves X by karnath_gfx_base_add, $4A elevator carry), 9 one-way; lands by setting Zpos and some_lvl_flag_cnt=kind+1, slope slide player1_updown_slide_cnt; 13990 calls on 6 block levels"
+ },
+ {
+  "old": "sub_5000_BA44",
+  "at": "BANK5:BA44",
+  "new": "block_wall_push_right",
+  "confidence": "medium",
+  "ru": "Стена вида 3: держит объект справа от линии стены, при сдвиге 0 — в начало следующего блока",
+  "evidence": "wall x = FE61>>3; 0 -> Xpos = (Xpos+$20)&$E0 and next block ptr, else within 6 px left of the wall -> BAAE snap to the wall; Karnath only when Xpos&$1F<$18; entered from B54D when tmp_var_15==3"
+ },
+ {
+  "old": "sub_5000_BA87",
+  "at": "BANK5:BA87",
+  "new": "block_wall_push_left",
+  "confidence": "medium",
+  "ru": "Стена вида 4: держит объект слева; враги отскакивают (скорость, звук, разворот), игрок стоп",
+  "evidence": "wall x = FE61>>3; 0 -> Xpos=(Xpos|$1F)-$20, previous block; within 6 px right of the wall -> Xpos=wall-1; enemies add_to_obj_X_speed + JSR BB59 + Objects_dir^=$80 (Terra: ^=$7F); players X_speed=0, updown_slide=0; re-runs block_shapes_collide or intr_excl_and_ratrace_xz"
+ },
+ {
+  "old": "sub_5000_BB59",
+  "at": "BANK5:BB59",
+  "new": "wall_bump_sound",
+  "confidence": "medium",
+  "ru": "Звук $82 удара о стену (канал $C), если объект не помечен на удаление",
+  "evidence": "Objects_Flags bit7 set -> RTS, else LDA #$82 LDX #$C JMP sound_for_bank5; called after an enemy is pushed back by a wall (BAC7, BB1C) and when the Wookie Hole retro blaster ($31) turns (BBC1); 58 calls; the rest of the IDA range (BB65..) is Wookie Hole's X clamp $28..$D6"
+ },
+ {
+  "old": "sub_5000_BBB2",
+  "at": "BANK5:BBB2",
+  "new": "wookie_wall_turn_around",
+  "confidence": "medium",
+  "ru": "Wookie Hole: объект упёрся в край ($28/$D6) — развернуть, у ретробластера звук, игроку Z_floor=$10",
+  "evidence": "Objects_dir^=$80, type $31 object_retro_blaster -> wall_bump_sound, players Z_floor=$10; reached only from the Wookie Hole clamp at BBAA (types other than $2D saturn_toadtrap); 108 calls, Wookie Hole only"
+ },
+ {
+  "old": "sub_5000_BBDA",
+  "at": "BANK5:BBDA",
+  "new": "clamp_obj_x_level_bounds",
+  "confidence": "high",
+  "ru": "Зажать X объекта в рамки уровня из таблиц BBCE/BBD2 (Y=уровень 7..$A); врагу дать направление",
+  "evidence": "Xpos clamped to [byte_BBCE-7,Y .. byte_BBD2-7,Y-1] ($50/$20/$40/$38 .. $E9/$E0/$F0/$F5); players get X_speed=0 (BBAC), others Objects_dir = bound&$80; callers BC0A (Y=Level_ID, bosses $7C/$7D), BC33 (Y=$A, players), BC8E (Y=8, Dark Queen level)"
+ },
+ {
+  "old": "sub_5000_BBFF",
+  "at": "BANK5:BBFF",
+  "new": "block_physics_clamp_bosses",
+  "confidence": "medium",
+  "ru": "Вход блочной физики: босс $7C/$7D в рамках уровня, игрок в прыжке/на палке — без пола, иначе блоки",
+  "evidence": "TypeID&$FE==$7C (object_general_slaughter/object_robu_manus) -> clamp_obj_x_level_bounds Y=Level_ID; players with players_obj_unk -> set_Z_floor_8_obj_flags_8, with state bit $10 -> some_lvl_flag_cnt=1 and BCA2; else JMP block_levels_physics; BC0D part is the entry for Arctic/Clinger/Terra/Karnath"
+ },
+ {
+  "old": "sub_5000_BC2D",
+  "at": "BANK5:BC2D",
+  "new": "intruder_ratrace_physics",
+  "confidence": "high",
+  "ru": "Intruder Excluder и Rat Race: игроков зажать по X в $38..$F4, затем блочная физика",
+  "evidence": "BEQ from levels_physics_all at BC79 (intruder_excluder) and BC7D (rat_race); players (X<2): LDY #$A, JSR clamp_obj_x_level_bounds; JMP sub_BBFF; ran on Intruder Excluder and Rat Race only"
+ },
+ {
+  "old": "sub_5000_BCB0",
+  "at": "BANK5:BCB0",
+  "new": "revolution_block_physics",
+  "confidence": "high",
+  "ru": "The Revolution: блочная физика с X, всегда равным $0090 (колонка башни)",
+  "evidence": "tmp_var_1A/19 = $00/$90, JMP loc_B561 (inside block_levels_physics, skips loading the object's X); called only from the revolution branch of levels_physics_all (BC9D/BC9F); 7961 calls, Revolution only"
+ },
+ {
+  "old": "sub_5000_BCBC",
+  "at": "BANK5:BCBC",
+  "new": "floor_map_3d_resolve",
+  "confidence": "high",
+  "ru": "Пол по 3D-карте: вход Volkmire (с палкой/за X $0E00 без пола), с BCD2 общий разбор полос",
+  "evidence": "entry is levels_physics_all's volkmire branch (BC5F); BCD2 = the resolver of docs/en/LEVEL_3D_COLLISION_FORMAT.md: get_cfg_ptr_3d_levels, walk bands, $F0 wall -> push Ypos back, else Z_floor = Zpos - floor, landing via obj_ZposL_tmp; ran on Ragnarok, Turbo, Volkmire, Surf City (and the block levels through the shared tail)"
+ },
+ {
+  "old": "sub_5000_BE02",
+  "at": "BANK5:BE02",
+  "new": "floor_band_depth",
+  "confidence": "high",
+  "ru": "Глубина границы полосы 3D-карты: байт0*4 плюс наклон по X&31 (Volkmire вдвое)",
+  "evidence": "tmp_var_16:15 = byte0<<2; low nibble 1 adds Xpos&$1F, 2 adds (Xpos^$1F)&$1F, doubled via tmp_var_8b on volkmire_inferno; called from the band loop BCE9 (and B331 in objects_3d_lvls_phys); 40555 calls on Ragnarok/Turbo/Volkmire/Surf"
+ },
+ {
+  "old": "sub_2000_8000",
+  "at": "BANK2:8000",
+  "new": "bank2_call_jump_table",
+  "confidence": "high",
+  "ru": "Вход в банк 2: JMP (JumpTable_ptr_main) на строку таблицы JMP с $8003; 216385 вызовов",
+  "evidence": "3 bytes JMP (JumpTable_ptr_main); only caller jump_from_bank2 at BANK2:FFDC; table at $8003 (gfx_animations_prepare, unpack_tiles_bank2, sub_EE65, level_moving...)"
+ },
+ {
+  "old": "sub_2000_ECBE",
+  "at": "BANK2:ECBE",
+  "new": "karnath_snake_head_hide",
+  "confidence": "medium",
+  "ru": "Голова змеи, уходящая в нору ($4E): флаги кроме $80 сбросить, кадр $98+ с покачиванием, шипение",
+  "evidence": "bank2 table entry $800F, reached from object_snake_hide_head (BANK0:EED7 LDX #$F) for type $4E; Objects_Flags&=$80, JMP EF0D: gfx_frame=$98..$9A by Xpos&$1F, Ypos_L=$D8|(FrameCounter&4), sound $21; Karnath only"
+ },
+ {
+  "old": "sub_2000_EE65",
+  "at": "BANK2:EE65",
+  "new": "karnath_snake_update",
+  "confidence": "medium",
+  "ru": "Змея Karnath за кадр: сдвиг тайлов тела, вспышка палитры, путь по таблице, конец пути → $4E",
+  "evidence": "bank2 entry $800C from object_snake_animation (type $4D); karnath_gfx_base += karnath_gfx_base_add/2; loc EE78 (entry $8009, object_snake $4C) does palette_ram flashes; path pointer via set_some_ptr_by_life (Life = path index), at path end TypeID=$4E / next cfg; 9935 calls, Karnath only"
+ },
+ {
+  "old": "sub_2000_EF9F",
+  "at": "BANK2:EF9F",
+  "new": "obj_moving_by_speed_bank2",
+  "confidence": "high",
+  "ru": "Из банка 2 вызвать obj_moving_by_speed_ банка 0 (X=$21, Y=0)",
+  "evidence": "LDX #$21 / LDY #0 / JMP jump_from_bank2_; BANK0:8021 is JMP obj_moving_by_speed_; called by the snake's horizontal step at F041; 7930 calls"
+ },
+ {
+  "old": "sub_2000_EFA6",
+  "at": "BANK2:EFA6",
+  "new": "karnath_snake_next_path_step",
+  "confidence": "medium",
+  "ru": "Змея: взять следующий шаг пути (длина, цель, направление) и выровнять X в клетке",
+  "evidence": "entered with A = path byte (BNE at EF5F): Objects_cnt3 = length, TargetID and Objects_dir from (tmp_var_19),Y+2/+1; dir&$40 (vertical) -> EFE1; else Xpos = (Xpos&$E0)|$1C/4/2; 162 calls, Karnath only"
+ },
+ {
+  "old": "sub_2000_EFE1",
+  "at": "BANK2:EFE1",
+  "new": "karnath_snake_move",
+  "confidence": "medium",
+  "ru": "Змея: вертикальный шаг, затем движение, рисование тела в фон и запись клеток в карту блоков",
+  "evidence": "aligns Zpos to $14/$1E in a cell for vertical steps; F01A per-frame part (entered from EF46 while cnt3>0): Z +-1 or obj_moving_by_speed_bank2, on-screen test, obj_scrl_cam_X/Y + obj_slotID_for_scroll to draw tiles, STA (tmp_var_19),Y into the $06xx block map, karnath_block_to_restore (bank7) for $4D"
+ },
+ {
+  "old": "sub_2000_F1CE",
+  "at": "BANK2:F1CE",
+  "new": "karnath_snake_face_dir",
+  "confidence": "medium",
+  "ru": "Змея: запомнить текущую клетку и выбрать кадр головы и флаги по направлению",
+  "evidence": "Objects_cnt2 = Xpos, Objects_AnimID = $D8-Zpos (cell marks compared at F04B/F158); index = Objects_dir>>6 (+4 unless type $4C) into byte_F22F -> gfx_frame, byte_F237 -> Objects_Flags; 12605 calls, Karnath only"
+ },
+ {
+  "old": "sub_2000_F1FD",
+  "at": "BANK2:F1FD",
+  "new": "karnath_snake_body_block_id",
+  "confidence": "medium",
+  "ru": "Змея: код блока тела под головой — 1..4 по направлению (ленты), иначе TargetID или старый",
+  "evidence": "if map cell (tmp_var_19),Y is 5..$C returns it; if cnt3<$10 returns TargetID; else dir 0->1, $80->2, $40->3, $C0->4; result is stored into the block map at F1CC; blocks 1/2/5/$A move a player in block_shapes_collide (B97A); 904 calls, Karnath only"
+ },
+ {
+  "old": "sub_2000_F5FF",
+  "at": "BANK2:F5FF",
+  "new": "camera_y_follow_players",
+  "confidence": "high",
+  "ru": "Камера по Y на вертикальных уровнях: по тени живых игроков (среднее в Arctic/Karnath/Clinger)",
+  "evidence": "uses Objects_Y_shad - Z_floor of P1/P2, skips dead (Lives, death_timer, Flags), averages on arctic/karnath/clinger, Clinger takes pl1_or_pl2_xz, steps via Camera_Y_update by distance; camera_lock_cnt=5 near the bottom; called from level_moving paths F3D1/F4A6/F4ED; 39747 calls on 7 vertical levels"
+ },
+ {
+  "old": "sub_2000_F76F",
+  "at": "BANK2:F76F",
+  "new": "camera_y_target_by_x",
+  "confidence": "medium",
+  "ru": "Цель камеры по Y из таблицы: камера по X прошла точку — новая Camera_Y_pos_l_2",
+  "evidence": "3-byte records byte_F793/F794/F795 indexed by camera_pos_inf?; when Camera_X >= record, Camera_Y_pos_l_2 = record[2], index += 3; only Level_ID < wookie_hole and Surf City (F767); called at F5F5; writes seen only 5 times"
+ },
+ {
+  "old": "sub_2000_F7A6",
+  "at": "BANK2:F7A6",
+  "new": "camera_y_ease_to_target",
+  "confidence": "medium",
+  "ru": "Камера по Y: пока таймер tmp_var_c8 ≥ $28 — вниз на 2, иначе на 1 к Camera_Y_pos_l_2",
+  "evidence": "DEC tmp_var_c8 and Camera_Y_update X=2 while >= $28; else sign of Camera_Y_pos_l - Camera_Y_pos_l_2 gives step -1/+1 via Camera_Y_update; called at F5F8 and from camera_y_follow_players (Intruder, Rat Race); 32698 calls"
+ },
+ {
+  "old": "sub_2000_F7F1",
+  "at": "BANK2:F7F1",
+  "new": "clinger_track_leading_player",
+  "confidence": "medium",
+  "ru": "Clinger Winger: считает пройденные клетки 32px каждого игрока и выбирает лидера для камеры",
+  "evidence": "for X=1..0: if Xpos/Ypos changed 32-px cell vs players_obj_unk5/6, 16-bit counter players_obj_unk7/8 += 1; pl1_or_pl2_xz = player with the larger counter (kept on near tie); called at F4AA after camera_y_follow_players; 5418 calls, Clinger Winger only"
+ },
+ {
+  "old": "sub_2000_FAEE",
+  "at": "BANK2:FAEE",
+  "new": "electro_shafts_copy_tiles",
+  "confidence": "high",
+  "ru": "Электро-шахты: скопировать 8+8 байт плоскостей тайла из FA6E/FA7E в tmp_buffer, 2 или 4 тайла",
+  "evidence": "loop of 8: byte_FA6E,Y -> tmp_buffer+$30,X, byte_FA7E,Y -> tmp_buffer+$38,X; X+=8, Y+=$18 until X=$20 or $50; called only from electro_shafts_anims (FB85, FC07) commented 'intruder and rat race'; writes $06B0-$06C7; ran on Intruder Excluder and Rat Race"
+ }
+]

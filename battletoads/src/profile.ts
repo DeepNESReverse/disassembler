@@ -7,7 +7,7 @@
  * workshop's `custom_scripts/ram_profiler.lua` gathers in FCEUX, here over the run in step with it —
  * and the writes to the PPU, sound and mapper registers by site.
  *
- *   node --experimental-strip-types --no-warnings src/profile.ts [--until F]   → runs/profile/*.json
+ *   node --experimental-strip-types --no-warnings src/profile.ts [--until F] [--after N]   → runs/profile/*.json
  *
  * A PRG offset is the file offset past the iNES header (AxROM: 32 KB bank b holds b * $8000 …):
  * bank = off >> 15, address = $8000 | (off & $7FFF). Code run from RAM (the game copies its CHR
@@ -19,6 +19,9 @@ import { Run } from './run.ts';
 
 const args = process.argv.slice(2);
 const until = args.includes('--until') ? Number(args[args.indexOf('--until') + 1]) : Infinity;
+// `--after N`: N frames more with no pads past the movie's end — the ending plays by itself (the
+// Dark Queen's ship, the closing text; STATUS §5).
+const after = args.includes('--after') ? Number(args[args.indexOf('--after') + 1]) : 0;
 const OUT = 'runs/profile';
 mkdirSync(OUT, { recursive: true });
 
@@ -120,7 +123,7 @@ m.hooks.write = (a, v) => {
 // NMI and IRQ entries: the vectors' targets, as sites.
 interrupts.set(siteOf(m.peek(0xfffa) | (m.peek(0xfffb) << 8)), 0xfffa);
 
-const end = Math.min(run.pads.length - 1, until);
+const end = Math.min(run.pads.length - 1 + after, until);
 const t0 = Date.now();
 const levelFrames: [number, number][] = [];
 for (let f = 0; f <= end; f++) {

@@ -53,14 +53,6 @@
    "instructions": 33
   },
   {
-   "name": "object_angelica_ili_pimpl",
-   "instructions": 8
-  },
-  {
-   "name": "sub_0_D352",
-   "instructions": 32
-  },
-  {
    "name": "sub_0_D78C",
    "instructions": 6
   },
@@ -79,18 +71,6 @@
   {
    "name": "sub_0_D832",
    "instructions": 16
-  },
-  {
-   "name": "sub_0_D859",
-   "instructions": 3
-  },
-  {
-   "name": "sub_0_D860",
-   "instructions": 15
-  },
-  {
-   "name": "sub_0_D87D",
-   "instructions": 31
   },
   {
    "name": "sub_0_D8C4",
@@ -149,10 +129,6 @@
    "instructions": 26
   },
   {
-   "name": "call_game_end_2",
-   "instructions": 7
-  },
-  {
    "name": "object_retro_blaster_shoot",
    "instructions": 20
   },
@@ -197,14 +173,6 @@
    "instructions": 2
   },
   {
-   "name": "sub_6000_8FB2",
-   "instructions": 15
-  },
-  {
-   "name": "sub_6000_8FD9",
-   "instructions": 7
-  },
-  {
    "name": "sub_6000_8FEA",
    "instructions": 24
   },
@@ -221,20 +189,8 @@
    "instructions": 132
   },
   {
-   "name": "sub_6000_A934",
-   "instructions": 49
-  },
-  {
    "name": "sub_6000_A994",
    "instructions": 11
-  },
-  {
-   "name": "sub_6000_A9AB",
-   "instructions": 7
-  },
-  {
-   "name": "sub_6000_A9B9",
-   "instructions": 67
   },
   {
    "name": "sub_6000_AB3B",
@@ -247,14 +203,6 @@
   {
    "name": "sub_6000_ABE5",
    "instructions": 26
-  },
-  {
-   "name": "sub_6000_AC24",
-   "instructions": 50
-  },
-  {
-   "name": "sub_6000_AC9E",
-   "instructions": 11
   },
   {
    "name": "continue_game_end",
@@ -330,14 +278,13 @@
   },
   {
    "at": "BANK0:8316",
-   "to": "BANK0:831E",
-   "instructions": 3,
+   "to": "BANK0:831B",
+   "instructions": 2,
    "in": "",
    "wholeFunction": false,
    "labels": [
     "loc_0_8316",
-    "loc_0_8319",
-    "call_game_end"
+    "loc_0_8319"
    ]
   },
   {
@@ -396,7 +343,7 @@
    "at": "BANK0:88FA",
    "to": "BANK0:893C",
    "instructions": 29,
-   "in": "sub_0_88EF",
+   "in": "vehicle_follow_rider",
    "wholeFunction": false,
    "labels": [
     "loc_0_890C",
@@ -408,7 +355,7 @@
    "at": "BANK0:89D6",
    "to": "BANK0:8A07",
    "instructions": 20,
-   "in": "sub_0_88EF",
+   "in": "vehicle_follow_rider",
    "wholeFunction": false,
    "labels": [
     "loc_0_89E9"
@@ -418,7 +365,7 @@
    "at": "BANK0:8A30",
    "to": "BANK0:8A32",
    "instructions": 1,
-   "in": "sub_0_88EF",
+   "in": "vehicle_follow_rider",
    "wholeFunction": false,
    "labels": []
   },
@@ -426,7 +373,7 @@
    "at": "BANK0:8A42",
    "to": "BANK0:8A45",
    "instructions": 2,
-   "in": "sub_0_88EF",
+   "in": "vehicle_follow_rider",
    "wholeFunction": false,
    "labels": []
   },
@@ -514,7 +461,7 @@
    "at": "BANK0:95C0",
    "to": "BANK0:95C4",
    "instructions": 4,
-   "in": "sub_0_95BA",
+   "in": "obj_x_ahead_by_facing",
    "wholeFunction": false,
    "labels": []
   },
@@ -548,7 +495,7 @@
    "at": "BANK0:96CB",
    "to": "BANK0:96CE",
    "instructions": 2,
-   "in": "sub_0_96BE",
+   "in": "flyer_wait_or_fly",
    "wholeFunction": false,
    "labels": []
   },
@@ -556,7 +503,7 @@
    "at": "BANK0:96E3",
    "to": "BANK0:96E4",
    "instructions": 1,
-   "in": "sub_0_96BE",
+   "in": "flyer_wait_or_fly",
    "wholeFunction": false,
    "labels": []
   },
@@ -564,7 +511,7 @@
    "at": "BANK0:9723",
    "to": "BANK0:9728",
    "instructions": 3,
-   "in": "sub_0_96F4",
+   "in": "flyer_swoop_grab_carry",
    "wholeFunction": false,
    "labels": []
   },
@@ -572,7 +519,7 @@
    "at": "BANK0:9747",
    "to": "BANK0:9753",
    "instructions": 6,
-   "in": "sub_0_96F4",
+   "in": "flyer_swoop_grab_carry",
    "wholeFunction": false,
    "labels": []
   },
@@ -580,7 +527,7 @@
    "at": "BANK0:978A",
    "to": "BANK0:9794",
    "instructions": 6,
-   "in": "sub_0_96F4",
+   "in": "flyer_swoop_grab_carry",
    "wholeFunction": false,
    "labels": []
   },
@@ -588,7 +535,7 @@
    "at": "BANK0:97AE",
    "to": "BANK0:97B9",
    "instructions": 5,
-   "in": "sub_0_96F4",
+   "in": "flyer_swoop_grab_carry",
    "wholeFunction": false,
    "labels": []
   },
@@ -596,7 +543,7 @@
    "at": "BANK0:97E7",
    "to": "BANK0:9839",
    "instructions": 36,
-   "in": "sub_0_96F4",
+   "in": "flyer_swoop_grab_carry",
    "wholeFunction": false,
    "labels": [
     "loc_0_982C",
@@ -607,7 +554,7 @@
    "at": "BANK0:9849",
    "to": "BANK0:9872",
    "instructions": 18,
-   "in": "sub_0_96F4",
+   "in": "flyer_swoop_grab_carry",
    "wholeFunction": false,
    "labels": []
   },
@@ -615,7 +562,7 @@
    "at": "BANK0:9876",
    "to": "BANK0:98AE",
    "instructions": 25,
-   "in": "sub_0_96F4",
+   "in": "flyer_swoop_grab_carry",
    "wholeFunction": false,
    "labels": [
     "loc_0_9876",
@@ -627,7 +574,7 @@
    "at": "BANK0:98B4",
    "to": "BANK0:98B9",
    "instructions": 3,
-   "in": "sub_0_96F4",
+   "in": "flyer_swoop_grab_carry",
    "wholeFunction": false,
    "labels": []
   },
@@ -635,7 +582,7 @@
    "at": "BANK0:98C5",
    "to": "BANK0:98CE",
    "instructions": 5,
-   "in": "sub_0_96F4",
+   "in": "flyer_swoop_grab_carry",
    "wholeFunction": false,
    "labels": [
     "loc_0_98C5",
@@ -646,7 +593,7 @@
    "at": "BANK0:9923",
    "to": "BANK0:9927",
    "instructions": 2,
-   "in": "sub_0_96F4",
+   "in": "flyer_swoop_grab_carry",
    "wholeFunction": false,
    "labels": [
     "loc_0_9923"
@@ -688,7 +635,7 @@
    "at": "BANK0:9E67",
    "to": "BANK0:9E73",
    "instructions": 5,
-   "in": "sub_0_9E59",
+   "in": "obj_stun_timer_tick",
    "wholeFunction": false,
    "labels": []
   },
@@ -1164,10 +1111,10 @@
    "at": "BANK0:B802",
    "to": "BANK0:B828",
    "instructions": 16,
-   "in": "sub_0_B802",
+   "in": "bike_crash_and_ramp_jump",
    "wholeFunction": false,
    "labels": [
-    "sub_0_B802",
+    "bike_crash_and_ramp_jump",
     "reset_bikes_speed"
    ]
   },
@@ -1301,7 +1248,7 @@
    "at": "BANK0:BCC2",
    "to": "BANK0:BCC2",
    "instructions": 1,
-   "in": "sub_0_BC85",
+   "in": "powerup_float_up",
    "wholeFunction": false,
    "labels": [
     "locret_0_BCC2"
@@ -1327,7 +1274,7 @@
    "at": "BANK0:BD97",
    "to": "BANK0:BDAC",
    "instructions": 8,
-   "in": "sub_0_BD70",
+   "in": "enemy_knockback_recover",
    "wholeFunction": false,
    "labels": []
   },
@@ -1365,7 +1312,7 @@
    "at": "BANK0:BEC9",
    "to": "BANK0:BEE2",
    "instructions": 10,
-   "in": "sub_0_BE74",
+   "in": "revolution_hordhead_hit",
    "wholeFunction": false,
    "labels": [
     "loc_0_BEC9"
@@ -1375,7 +1322,7 @@
    "at": "BANK0:BF7F",
    "to": "BANK0:BF88",
    "instructions": 4,
-   "in": "sub_0_BE74",
+   "in": "revolution_hordhead_hit",
    "wholeFunction": false,
    "labels": []
   },
@@ -1383,7 +1330,7 @@
    "at": "BANK0:BFA8",
    "to": "BANK0:BFAE",
    "instructions": 3,
-   "in": "sub_0_BE74",
+   "in": "revolution_hordhead_hit",
    "wholeFunction": false,
    "labels": []
   },
@@ -1391,7 +1338,7 @@
    "at": "BANK0:BFD5",
    "to": "BANK0:BFE2",
    "instructions": 6,
-   "in": "sub_0_BE74",
+   "in": "revolution_hordhead_hit",
    "wholeFunction": false,
    "labels": []
   },
@@ -1451,7 +1398,7 @@
    "at": "BANK0:C469",
    "to": "BANK0:C4AB",
    "instructions": 29,
-   "in": "sub_0_C464",
+   "in": "robot_hit_react",
    "wholeFunction": false,
    "labels": [
     "loc_0_C47B",
@@ -1524,7 +1471,7 @@
    "at": "BANK0:C6B1",
    "to": "BANK0:C6BB",
    "instructions": 4,
-   "in": "sub_0_C6AC",
+   "in": "terra_electrofish_zap",
    "wholeFunction": false,
    "labels": []
   },
@@ -1532,7 +1479,7 @@
    "at": "BANK0:C701",
    "to": "BANK0:C705",
    "instructions": 2,
-   "in": "sub_0_C6AC",
+   "in": "terra_electrofish_zap",
    "wholeFunction": false,
    "labels": []
   },
@@ -1636,7 +1583,7 @@
    "at": "BANK0:CB04",
    "to": "BANK0:CB06",
    "instructions": 1,
-   "in": "sub_0_CADC",
+   "in": "big_blag_face_target",
    "wholeFunction": false,
    "labels": [
     "loc_0_CB04"
@@ -1699,7 +1646,7 @@
    "at": "BANK0:CD1D",
    "to": "BANK0:CD21",
    "instructions": 2,
-   "in": "sub_0_CCE7",
+   "in": "boss_landing_crush_player",
    "wholeFunction": false,
    "labels": []
   },
@@ -1707,7 +1654,7 @@
    "at": "BANK0:CD36",
    "to": "BANK0:CD3B",
    "instructions": 3,
-   "in": "sub_0_CCE7",
+   "in": "boss_landing_crush_player",
    "wholeFunction": false,
    "labels": []
   },
@@ -1715,7 +1662,7 @@
    "at": "BANK0:CD46",
    "to": "BANK0:CD5F",
    "instructions": 10,
-   "in": "sub_0_CCE7",
+   "in": "boss_landing_crush_player",
    "wholeFunction": false,
    "labels": []
   },
@@ -1723,7 +1670,7 @@
    "at": "BANK0:CD66",
    "to": "BANK0:CD67",
    "instructions": 1,
-   "in": "sub_0_CCE7",
+   "in": "boss_landing_crush_player",
    "wholeFunction": false,
    "labels": []
   },
@@ -1745,10 +1692,10 @@
    "at": "BANK0:CE1A",
    "to": "BANK0:CE5E",
    "instructions": 29,
-   "in": "sub_0_CE1A",
+   "in": "intruder_slaughter_intro",
    "wholeFunction": false,
    "labels": [
-    "sub_0_CE1A",
+    "intruder_slaughter_intro",
     "loc_0_CE2A",
     "loc_0_CE34",
     "loc_0_CE5A"
@@ -1799,88 +1746,52 @@
    "labels": []
   },
   {
-   "at": "BANK0:D33F",
-   "to": "BANK0:D39B",
-   "instructions": 40,
-   "in": "object_angelica_ili_pimpl",
-   "wholeFunction": true,
-   "labels": [
-    "object_angelica_ili_pimpl",
-    "loc_0_D348",
-    "sub_0_D352",
-    "loc_0_D35B",
-    "loc_0_D36B",
-    "locret_0_D37A"
-   ]
+   "at": "BANK0:D395",
+   "to": "BANK0:D396",
+   "instructions": 1,
+   "in": "sub_0_D352",
+   "wholeFunction": false,
+   "labels": []
   },
   {
    "at": "BANK0:D41A",
    "to": "BANK0:D444",
    "instructions": 16,
-   "in": "sub_0_D40F",
+   "in": "dark_queen_spin_attack",
    "wholeFunction": false,
    "labels": []
   },
   {
-   "at": "BANK0:D45A",
-   "to": "BANK0:D45C",
-   "instructions": 1,
-   "in": "sub_0_D40F",
-   "wholeFunction": false,
-   "labels": []
-  },
-  {
-   "at": "BANK0:D486",
-   "to": "BANK0:D487",
-   "instructions": 1,
-   "in": "sub_0_D40F",
-   "wholeFunction": false,
-   "labels": []
-  },
-  {
-   "at": "BANK0:D492",
-   "to": "BANK0:D498",
-   "instructions": 4,
-   "in": "sub_0_D40F",
-   "wholeFunction": false,
-   "labels": []
-  },
-  {
-   "at": "BANK0:D4AD",
+   "at": "BANK0:D4B4",
    "to": "BANK0:D4D4",
-   "instructions": 18,
-   "in": "sub_0_D40F",
-   "wholeFunction": false,
-   "labels": []
-  },
-  {
-   "at": "BANK0:D4F6",
-   "to": "BANK0:D50A",
-   "instructions": 10,
-   "in": "sub_0_D4DA",
-   "wholeFunction": false,
-   "labels": [
-    "loc_0_D503"
-   ]
-  },
-  {
-   "at": "BANK0:D564",
-   "to": "BANK0:D567",
-   "instructions": 2,
-   "in": "sub_0_D54E",
-   "wholeFunction": false,
-   "labels": []
-  },
-  {
-   "at": "BANK0:D586",
-   "to": "BANK0:D5A5",
    "instructions": 15,
-   "in": "sub_0_D54E",
+   "in": "dark_queen_spin_attack",
+   "wholeFunction": false,
+   "labels": []
+  },
+  {
+   "at": "BANK0:D4FF",
+   "to": "BANK0:D502",
+   "instructions": 2,
+   "in": "dark_queen_pick_turn",
+   "wholeFunction": false,
+   "labels": []
+  },
+  {
+   "at": "BANK0:D59D",
+   "to": "BANK0:D59F",
+   "instructions": 1,
+   "in": "between_levels_card_nmi",
+   "wholeFunction": false,
+   "labels": []
+  },
+  {
+   "at": "BANK0:D5A3",
+   "to": "BANK0:D5A5",
+   "instructions": 1,
+   "in": "between_levels_card_nmi",
    "wholeFunction": false,
    "labels": [
-    "loc_0_D586",
-    "loc_0_D58F",
-    "loc_0_D5A0",
     "loc_0_D5A3"
    ]
   },
@@ -1895,16 +1806,6 @@
    ]
   },
   {
-   "at": "BANK0:D5C6",
-   "to": "BANK0:D5C8",
-   "instructions": 1,
-   "in": "",
-   "wholeFunction": false,
-   "labels": [
-    "loc_0_D5C6"
-   ]
-  },
-  {
    "at": "BANK0:D644",
    "to": "BANK0:D64F",
    "instructions": 5,
@@ -1916,14 +1817,14 @@
    "at": "BANK0:D77D",
    "to": "BANK0:D77F",
    "instructions": 1,
-   "in": "sub_0_D71D",
+   "in": "clinger_orb_chase",
    "wholeFunction": false,
    "labels": []
   },
   {
    "at": "BANK0:D78C",
-   "to": "BANK0:D93B",
-   "instructions": 192,
+   "to": "BANK0:D858",
+   "instructions": 87,
    "in": "sub_0_D78C",
    "wholeFunction": true,
    "labels": [
@@ -1936,13 +1837,56 @@
    ]
   },
   {
+   "at": "BANK0:D860",
+   "to": "BANK0:D862",
+   "instructions": 1,
+   "in": "sub_0_D860",
+   "wholeFunction": false,
+   "labels": [
+    "sub_0_D860"
+   ]
+  },
+  {
+   "at": "BANK0:D893",
+   "to": "BANK0:D8A3",
+   "instructions": 8,
+   "in": "sub_0_D87D",
+   "wholeFunction": false,
+   "labels": []
+  },
+  {
+   "at": "BANK0:D8A7",
+   "to": "BANK0:D8B1",
+   "instructions": 5,
+   "in": "sub_0_D87D",
+   "wholeFunction": false,
+   "labels": [
+    "loc_0_D8A7"
+   ]
+  },
+  {
+   "at": "BANK0:D8C1",
+   "to": "BANK0:D93B",
+   "instructions": 57,
+   "in": "sub_0_D87D",
+   "wholeFunction": false,
+   "labels": [
+    "loc_0_D8C1",
+    "sub_0_D8C4",
+    "loc_0_D8CF",
+    "loc_0_D8E3",
+    "sub_0_D8E6",
+    "loc_0_D90E"
+   ]
+  },
+  {
    "at": "BANK0:D946",
    "to": "BANK0:DA23",
    "instructions": 99,
-   "in": "sub_0_D946",
+   "in": "attract_tv_static_nmi",
    "wholeFunction": false,
    "labels": [
-    "sub_0_D946",
+    "attract_tv_static_nmi",
     "loc_0_D94E",
     "loc_0_D95B",
     "loc_0_D978",
@@ -1961,26 +1905,26 @@
    ]
   },
   {
-   "at": "BANK0:DA80",
-   "to": "BANK0:DAA9",
-   "instructions": 19,
-   "in": "sub_0_DA55",
+   "at": "BANK0:DA8A",
+   "to": "BANK0:DA95",
+   "instructions": 6,
+   "in": "between_levels_screen_nmi",
    "wholeFunction": false,
    "labels": [
     "loc_0_DA8A",
-    "loc_0_DA90",
-    "loc_0_DA96",
-    "screen_off_and_reset",
-    "game_end"
+    "loc_0_DA90"
    ]
   },
   {
-   "at": "BANK0:DAB3",
-   "to": "BANK0:DABC",
+   "at": "BANK0:DAA0",
+   "to": "BANK0:DAA9",
    "instructions": 4,
-   "in": "sub_0_DA55",
+   "in": "between_levels_screen_nmi",
    "wholeFunction": false,
-   "labels": []
+   "labels": [
+    "screen_off_and_reset",
+    "game_end"
+   ]
   },
   {
    "at": "BANK0:DAC0",
@@ -2024,7 +1968,7 @@
    "at": "BANK0:DE10",
    "to": "BANK0:DE18",
    "instructions": 3,
-   "in": "sub_0_DDFB",
+   "in": "anim_pick_up_enemy",
    "wholeFunction": false,
    "labels": []
   },
@@ -2032,7 +1976,7 @@
    "at": "BANK0:DE1F",
    "to": "BANK0:DE21",
    "instructions": 1,
-   "in": "sub_0_DDFB",
+   "in": "anim_pick_up_enemy",
    "wholeFunction": false,
    "labels": []
   },
@@ -2103,10 +2047,10 @@
    "at": "BANK0:E183",
    "to": "BANK0:E185",
    "instructions": 1,
-   "in": "sub_0_E183",
+   "in": "psyko_pig_held",
    "wholeFunction": false,
    "labels": [
-    "sub_0_E183"
+    "psyko_pig_held"
    ]
   },
   {
@@ -2121,7 +2065,7 @@
    "at": "BANK0:E1E4",
    "to": "BANK0:E1F6",
    "instructions": 8,
-   "in": "sub_0_E1A7",
+   "in": "enemy_knockback_update",
    "wholeFunction": false,
    "labels": []
   },
@@ -2137,7 +2081,7 @@
    "at": "BANK0:E25C",
    "to": "BANK0:E263",
    "instructions": 3,
-   "in": "sub_0_E226",
+   "in": "psyko_pig_walk_update",
    "wholeFunction": false,
    "labels": []
   },
@@ -2153,7 +2097,7 @@
    "at": "BANK0:E314",
    "to": "BANK0:E316",
    "instructions": 1,
-   "in": "sub_0_E30A",
+   "in": "enemy_pick_random_target",
    "wholeFunction": false,
    "labels": []
   },
@@ -2161,7 +2105,7 @@
    "at": "BANK0:E38D",
    "to": "BANK0:E395",
    "instructions": 4,
-   "in": "sub_0_E33B",
+   "in": "enemy_aim_at_target",
    "wholeFunction": false,
    "labels": []
   },
@@ -2169,7 +2113,7 @@
    "at": "BANK0:E3EF",
    "to": "BANK0:E3F1",
    "instructions": 1,
-   "in": "sub_0_E3C0",
+   "in": "enemy_flip_to_target_pig_chase",
    "wholeFunction": false,
    "labels": []
   },
@@ -2177,7 +2121,7 @@
    "at": "BANK0:E40D",
    "to": "BANK0:E410",
    "instructions": 2,
-   "in": "sub_0_E3C0",
+   "in": "enemy_flip_to_target_pig_chase",
    "wholeFunction": false,
    "labels": []
   },
@@ -2185,7 +2129,7 @@
    "at": "BANK0:E426",
    "to": "BANK0:E43A",
    "instructions": 9,
-   "in": "sub_0_E3C0",
+   "in": "enemy_flip_to_target_pig_chase",
    "wholeFunction": false,
    "labels": [
     "loc_0_E426",
@@ -2196,7 +2140,7 @@
    "at": "BANK0:E4A9",
    "to": "BANK0:E4AB",
    "instructions": 1,
-   "in": "sub_0_E471",
+   "in": "physics_ragnarok_bottom_edge",
    "wholeFunction": false,
    "labels": []
   },
@@ -2204,7 +2148,7 @@
    "at": "BANK0:E4DE",
    "to": "BANK0:E4ED",
    "instructions": 7,
-   "in": "sub_0_E4C2",
+   "in": "fade_out_wait_load_nmi",
    "wholeFunction": false,
    "labels": []
   },
@@ -2212,7 +2156,7 @@
    "at": "BANK0:E4F1",
    "to": "BANK0:E4F3",
    "instructions": 1,
-   "in": "sub_0_E4C2",
+   "in": "fade_out_wait_load_nmi",
    "wholeFunction": false,
    "labels": [
     "loc_0_E4F1"
@@ -2222,30 +2166,27 @@
    "at": "BANK0:E535",
    "to": "BANK0:E542",
    "instructions": 6,
-   "in": "sub_0_E50D",
+   "in": "title_screen_nmi",
    "wholeFunction": false,
    "labels": [
     "loc_0_E535"
    ]
   },
   {
-   "at": "BANK0:E571",
-   "to": "BANK0:E58E",
-   "instructions": 13,
-   "in": "sub_0_E55A",
+   "at": "BANK0:E57A",
+   "to": "BANK0:E58B",
+   "instructions": 8,
+   "in": "title_wait_input_nmi",
    "wholeFunction": false,
    "labels": [
-    "loc_0_E571",
-    "loc_0_E576",
-    "loc_0_E57A",
-    "loc_0_E58C"
+    "loc_0_E57A"
    ]
   },
   {
    "at": "BANK0:E5D2",
    "to": "BANK0:E5DD",
    "instructions": 5,
-   "in": "sub_0_E5C4",
+   "in": "press_start_screen_nmi",
    "wholeFunction": false,
    "labels": [
     "loc_0_E5DB"
@@ -2278,15 +2219,7 @@
    "at": "BANK0:E700",
    "to": "BANK0:E701",
    "instructions": 1,
-   "in": "sub_0_E6E4",
-   "wholeFunction": false,
-   "labels": []
-  },
-  {
-   "at": "BANK0:E712",
-   "to": "BANK0:E716",
-   "instructions": 2,
-   "in": "sub_0_E6E4",
+   "in": "ragnarok_intro_ship_nmi",
    "wholeFunction": false,
    "labels": []
   },
@@ -2310,14 +2243,6 @@
    "to": "BANK0:E891",
    "instructions": 1,
    "in": "object_level4_platform_mov_down",
-   "wholeFunction": false,
-   "labels": []
-  },
-  {
-   "at": "BANK0:EBEF",
-   "to": "BANK0:EC0B",
-   "instructions": 12,
-   "in": "rat_sub",
    "wholeFunction": false,
    "labels": []
   },
@@ -2473,7 +2398,7 @@
    "at": "BANK0:F162",
    "to": "BANK0:F166",
    "instructions": 2,
-   "in": "sub_0_F10E",
+   "in": "wind_blow_push_players",
    "wholeFunction": false,
    "labels": []
   },
@@ -2481,7 +2406,7 @@
    "at": "BANK0:F237",
    "to": "BANK0:F24F",
    "instructions": 12,
-   "in": "sub_0_F10E",
+   "in": "wind_blow_push_players",
    "wholeFunction": false,
    "labels": []
   },
@@ -2489,7 +2414,7 @@
    "at": "BANK0:F295",
    "to": "BANK0:F2A0",
    "instructions": 5,
-   "in": "sub_0_F10E",
+   "in": "wind_blow_push_players",
    "wholeFunction": false,
    "labels": []
   },
@@ -2497,7 +2422,7 @@
    "at": "BANK0:F2D0",
    "to": "BANK0:F2D7",
    "instructions": 4,
-   "in": "sub_0_F10E",
+   "in": "wind_blow_push_players",
    "wholeFunction": false,
    "labels": []
   },
@@ -2554,20 +2479,19 @@
    "at": "BANK0:F5CA",
    "to": "BANK0:F5DB",
    "instructions": 7,
-   "in": "sub_0_F5CA",
+   "in": "obj_kill_and_toss_up",
    "wholeFunction": false,
    "labels": [
-    "sub_0_F5CA"
+    "obj_kill_and_toss_up"
    ]
   },
   {
-   "at": "BANK0:F5F8",
+   "at": "BANK0:F608",
    "to": "BANK0:F638",
-   "instructions": 28,
-   "in": "call_game_end_2",
-   "wholeFunction": true,
+   "instructions": 21,
+   "in": "",
+   "wholeFunction": false,
    "labels": [
-    "call_game_end_2",
     "loc_0_F608",
     "object_retro_blaster_shoot",
     "loc_0_F621",
@@ -2578,7 +2502,7 @@
    "at": "BANK0:F642",
    "to": "BANK0:F645",
    "instructions": 2,
-   "in": "sub_0_F639",
+   "in": "arctic_snowman_clamp_z_speed",
    "wholeFunction": false,
    "labels": []
   },
@@ -2610,7 +2534,7 @@
    "at": "BANK0:F7AB",
    "to": "BANK0:F7B2",
    "instructions": 3,
-   "in": "sub_0_F79F",
+   "in": "arctic_ice_slide_update",
    "wholeFunction": false,
    "labels": []
   },
@@ -2618,7 +2542,7 @@
    "at": "BANK0:F7BA",
    "to": "BANK0:F7C3",
    "instructions": 4,
-   "in": "sub_0_F79F",
+   "in": "arctic_ice_slide_update",
    "wholeFunction": false,
    "labels": []
   },
@@ -2626,7 +2550,7 @@
    "at": "BANK0:F7DC",
    "to": "BANK0:F7E6",
    "instructions": 4,
-   "in": "sub_0_F79F",
+   "in": "arctic_ice_slide_update",
    "wholeFunction": false,
    "labels": [
     "loc_0_F7E2"
@@ -2701,7 +2625,7 @@
    "at": "BANK0:FBA0",
    "to": "BANK0:FBA3",
    "instructions": 2,
-   "in": "sub_0_FB0F",
+   "in": "projectile_hit_objects",
    "wholeFunction": false,
    "labels": []
   },
@@ -2727,7 +2651,7 @@
    "at": "BANK0:FC7C",
    "to": "BANK0:FC84",
    "instructions": 4,
-   "in": "sub_0_FC6C",
+   "in": "stone_block_push_players",
    "wholeFunction": false,
    "labels": []
   },
@@ -2876,7 +2800,7 @@
    "at": "BANK2:EF6C",
    "to": "BANK2:EF6D",
    "instructions": 1,
-   "in": "sub_2000_EE65",
+   "in": "karnath_snake_update",
    "wholeFunction": false,
    "labels": []
   },
@@ -2884,7 +2808,7 @@
    "at": "BANK2:EF7B",
    "to": "BANK2:EF93",
    "instructions": 13,
-   "in": "sub_2000_EE65",
+   "in": "karnath_snake_update",
    "wholeFunction": false,
    "labels": []
   },
@@ -2892,7 +2816,7 @@
    "at": "BANK2:F14E",
    "to": "BANK2:F151",
    "instructions": 2,
-   "in": "sub_2000_EFE1",
+   "in": "karnath_snake_move",
    "wholeFunction": false,
    "labels": []
   },
@@ -2953,7 +2877,7 @@
    "at": "BANK2:F626",
    "to": "BANK2:F652",
    "instructions": 21,
-   "in": "sub_2000_F5FF",
+   "in": "camera_y_follow_players",
    "wholeFunction": false,
    "labels": [
     "loc_2000_F626",
@@ -2964,7 +2888,7 @@
    "at": "BANK2:F663",
    "to": "BANK2:F66F",
    "instructions": 6,
-   "in": "sub_2000_F5FF",
+   "in": "camera_y_follow_players",
    "wholeFunction": false,
    "labels": [
     "loc_2000_F66E"
@@ -2974,7 +2898,7 @@
    "at": "BANK2:F684",
    "to": "BANK2:F690",
    "instructions": 7,
-   "in": "sub_2000_F5FF",
+   "in": "camera_y_follow_players",
    "wholeFunction": false,
    "labels": [
     "loc_2000_F68D"
@@ -2984,7 +2908,7 @@
    "at": "BANK2:F73E",
    "to": "BANK2:F740",
    "instructions": 1,
-   "in": "sub_2000_F5FF",
+   "in": "camera_y_follow_players",
    "wholeFunction": false,
    "labels": []
   },
@@ -2992,7 +2916,7 @@
    "at": "BANK2:F838",
    "to": "BANK2:F83A",
    "instructions": 1,
-   "in": "sub_2000_F7F1",
+   "in": "clinger_track_leading_player",
    "wholeFunction": false,
    "labels": []
   },
@@ -3116,17 +3040,17 @@
    "at": "BANK3:856D",
    "to": "BANK3:856E",
    "instructions": 2,
-   "in": "sub_3000_856D",
+   "in": "pcm_write_dac_sample",
    "wholeFunction": false,
    "labels": [
-    "sub_3000_856D"
+    "pcm_write_dac_sample"
    ]
   },
   {
    "at": "BANK3:857E",
    "to": "BANK3:857F",
    "instructions": 1,
-   "in": "sub_3000_856D",
+   "in": "pcm_write_dac_sample",
    "wholeFunction": false,
    "labels": []
   },
@@ -3175,7 +3099,7 @@
    "labels": [
     "sub_3000_8D91",
     "sub_3000_8DB5",
-    "sub_3000_8DBD"
+    "order_tempo"
    ]
   },
   {
@@ -3192,10 +3116,10 @@
    "at": "BANK3:8DFD",
    "to": "BANK3:8E04",
    "instructions": 4,
-   "in": "sub_3000_8DFD",
+   "in": "order_pcm_82",
    "wholeFunction": false,
    "labels": [
-    "sub_3000_8DFD",
+    "order_pcm_82",
     "loc_3000_8E01"
    ]
   },
@@ -3203,7 +3127,7 @@
    "at": "BANK3:8E09",
    "to": "BANK3:8E0C",
    "instructions": 2,
-   "in": "sub_3000_8DFD",
+   "in": "order_pcm_82",
    "wholeFunction": false,
    "labels": [
     "loc_3000_8E09"
@@ -3213,7 +3137,7 @@
    "at": "BANK3:CEF3",
    "to": "BANK3:CEFA",
    "instructions": 3,
-   "in": "sub_3000_CE45",
+   "in": "elevator_platform_move_x",
    "wholeFunction": false,
    "labels": []
   },
@@ -3304,13 +3228,19 @@
   },
   {
    "at": "BANK4:FF78",
-   "to": "BANK4:FFB2",
-   "instructions": 28,
+   "to": "BANK4:FF97",
+   "instructions": 15,
    "in": "",
    "wholeFunction": false,
-   "labels": [
-    "NMI4"
-   ]
+   "labels": []
+  },
+  {
+   "at": "BANK4:FFA3",
+   "to": "BANK4:FFAD",
+   "instructions": 5,
+   "in": "",
+   "wholeFunction": false,
+   "labels": []
   },
   {
    "at": "BANK4:FFCB",
@@ -3420,7 +3350,7 @@
    "at": "BANK5:B8B2",
    "to": "BANK5:B8B4",
    "instructions": 1,
-   "in": "sub_5000_B818",
+   "in": "block_shapes_collide",
    "wholeFunction": false,
    "labels": []
   },
@@ -3428,7 +3358,7 @@
    "at": "BANK5:B92A",
    "to": "BANK5:B92C",
    "instructions": 1,
-   "in": "sub_5000_B818",
+   "in": "block_shapes_collide",
    "wholeFunction": false,
    "labels": [
     "loc_5000_B92A"
@@ -3438,7 +3368,7 @@
    "at": "BANK5:B977",
    "to": "BANK5:B979",
    "instructions": 1,
-   "in": "sub_5000_B818",
+   "in": "block_shapes_collide",
    "wholeFunction": false,
    "labels": []
   },
@@ -3446,7 +3376,7 @@
    "at": "BANK5:BA82",
    "to": "BANK5:BA83",
    "instructions": 1,
-   "in": "sub_5000_BA44",
+   "in": "block_wall_push_right",
    "wholeFunction": false,
    "labels": []
   },
@@ -3454,7 +3384,7 @@
    "at": "BANK5:BB0B",
    "to": "BANK5:BB0C",
    "instructions": 1,
-   "in": "sub_5000_BA87",
+   "in": "block_wall_push_left",
    "wholeFunction": false,
    "labels": []
   },
@@ -3462,7 +3392,7 @@
    "at": "BANK5:BB2A",
    "to": "BANK5:BB33",
    "instructions": 4,
-   "in": "sub_5000_BA87",
+   "in": "block_wall_push_left",
    "wholeFunction": false,
    "labels": [
     "loc_5000_BB2A"
@@ -3472,7 +3402,7 @@
    "at": "BANK5:BB51",
    "to": "BANK5:BB53",
    "instructions": 1,
-   "in": "sub_5000_BA87",
+   "in": "block_wall_push_left",
    "wholeFunction": false,
    "labels": [
     "loc_5000_BB51"
@@ -3582,25 +3512,25 @@
    "labels": []
   },
   {
-   "at": "BANK6:8036",
-   "to": "BANK6:8038",
-   "instructions": 1,
-   "in": "",
-   "wholeFunction": false,
-   "labels": []
-  },
-  {
    "at": "BANK6:803C",
-   "to": "BANK6:8056",
-   "instructions": 9,
+   "to": "BANK6:8044",
+   "instructions": 3,
    "in": "",
    "wholeFunction": false,
    "labels": []
   },
   {
-   "at": "BANK6:8063",
-   "to": "BANK6:8065",
-   "instructions": 1,
+   "at": "BANK6:8048",
+   "to": "BANK6:804D",
+   "instructions": 2,
+   "in": "",
+   "wholeFunction": false,
+   "labels": []
+  },
+  {
+   "at": "BANK6:8051",
+   "to": "BANK6:8056",
+   "instructions": 2,
    "in": "",
    "wholeFunction": false,
    "labels": []
@@ -3711,19 +3641,17 @@
    "at": "BANK6:8FAD",
    "to": "BANK6:8FAE",
    "instructions": 1,
-   "in": "sub_6000_8F1B",
+   "in": "ragnarok_boss_screen_exit",
    "wholeFunction": false,
    "labels": []
   },
   {
-   "at": "BANK6:8FB2",
+   "at": "BANK6:8FEA",
    "to": "BANK6:901C",
-   "instructions": 46,
-   "in": "sub_6000_8FB2",
+   "instructions": 24,
+   "in": "sub_6000_8FEA",
    "wholeFunction": true,
    "labels": [
-    "sub_6000_8FB2",
-    "sub_6000_8FD9",
     "sub_6000_8FEA",
     "loc_6000_9008"
    ]
@@ -3732,7 +3660,7 @@
    "at": "BANK6:90FF",
    "to": "BANK6:9112",
    "instructions": 8,
-   "in": "sub_6000_90E8",
+   "in": "title_logo_or_warp_init",
    "wholeFunction": false,
    "labels": []
   },
@@ -3802,16 +3730,6 @@
    ]
   },
   {
-   "at": "BANK6:9A95",
-   "to": "BANK6:9AAC",
-   "instructions": 14,
-   "in": "Cont_screen_sprites?",
-   "wholeFunction": false,
-   "labels": [
-    "loc_6000_9A9D"
-   ]
-  },
-  {
    "at": "BANK6:9AC0",
    "to": "BANK6:9AC3",
    "instructions": 2,
@@ -3851,10 +3769,10 @@
    "at": "BANK6:9D9A",
    "to": "BANK6:9E52",
    "instructions": 77,
-   "in": "sub_6000_9D9A",
+   "in": "starship_draw_tile_rows",
    "wholeFunction": false,
    "labels": [
-    "sub_6000_9D9A",
+    "starship_draw_tile_rows",
     "loc_6000_9D9C",
     "loc_6000_9DF6",
     "loc_6000_9E08",
@@ -3866,7 +3784,7 @@
    "at": "BANK6:9E5E",
    "to": "BANK6:9E76",
    "instructions": 11,
-   "in": "sub_6000_9D9A",
+   "in": "starship_draw_tile_rows",
    "wholeFunction": false,
    "labels": [
     "loc_6000_9E68"
@@ -3876,7 +3794,7 @@
    "at": "BANK6:9E8A",
    "to": "BANK6:9E8F",
    "instructions": 2,
-   "in": "sub_6000_9D9A",
+   "in": "starship_draw_tile_rows",
    "wholeFunction": false,
    "labels": []
   },
@@ -3884,7 +3802,7 @@
    "at": "BANK6:9EAA",
    "to": "BANK6:9EB9",
    "instructions": 9,
-   "in": "sub_6000_9D9A",
+   "in": "starship_draw_tile_rows",
    "wholeFunction": false,
    "labels": [
     "loc_6000_9EAC"
@@ -3894,7 +3812,7 @@
    "at": "BANK6:9EEB",
    "to": "BANK6:9EED",
    "instructions": 1,
-   "in": "sub_6000_9D9A",
+   "in": "starship_draw_tile_rows",
    "wholeFunction": false,
    "labels": []
   },
@@ -3902,7 +3820,7 @@
    "at": "BANK6:9F1F",
    "to": "BANK6:9F94",
    "instructions": 50,
-   "in": "sub_6000_9D9A",
+   "in": "starship_draw_tile_rows",
    "wholeFunction": false,
    "labels": [
     "loc_6000_9F1F",
@@ -3914,20 +3832,10 @@
    ]
   },
   {
-   "at": "BANK6:9FE8",
-   "to": "BANK6:A004",
-   "instructions": 14,
-   "in": "sub_6000_9D9A",
-   "wholeFunction": false,
-   "labels": [
-    "loc_6000_9FF0"
-   ]
-  },
-  {
    "at": "BANK6:A023",
    "to": "BANK6:A07A",
    "instructions": 41,
-   "in": "sub_6000_9D9A",
+   "in": "starship_draw_tile_rows",
    "wholeFunction": false,
    "labels": [
     "loc_6000_A05B",
@@ -3935,69 +3843,18 @@
    ]
   },
   {
-   "at": "BANK6:A09E",
-   "to": "BANK6:A0A1",
-   "instructions": 2,
-   "in": "sub_6000_9D9A",
-   "wholeFunction": false,
-   "labels": []
-  },
-  {
-   "at": "BANK6:A0AF",
-   "to": "BANK6:A0B2",
-   "instructions": 2,
-   "in": "sub_6000_9D9A",
-   "wholeFunction": false,
-   "labels": []
-  },
-  {
-   "at": "BANK6:A0B7",
-   "to": "BANK6:A0B8",
-   "instructions": 1,
-   "in": "sub_6000_9D9A",
-   "wholeFunction": false,
-   "labels": [
-    "loc_6000_A0B7"
-   ]
-  },
-  {
-   "at": "BANK6:A0DE",
-   "to": "BANK6:A140",
-   "instructions": 48,
-   "in": "sub_6000_9D9A",
-   "wholeFunction": false,
-   "labels": [
-    "loc_6000_A0EE",
-    "loc_6000_A112",
-    "loc_6000_A114",
-    "loc_6000_A12C",
-    "loc_6000_A139"
-   ]
-  },
-  {
    "at": "BANK6:A146",
    "to": "BANK6:A14B",
    "instructions": 3,
-   "in": "sub_6000_9D9A",
+   "in": "starship_draw_tile_rows",
    "wholeFunction": false,
    "labels": []
-  },
-  {
-   "at": "BANK6:A156",
-   "to": "BANK6:A15E",
-   "instructions": 5,
-   "in": "sub_6000_9D9A",
-   "wholeFunction": false,
-   "labels": [
-    "loc_6000_A15B",
-    "loc_6000_A15D"
-   ]
   },
   {
    "at": "BANK6:A169",
    "to": "BANK6:A16C",
    "instructions": 2,
-   "in": "sub_6000_9D9A",
+   "in": "starship_draw_tile_rows",
    "wholeFunction": false,
    "labels": [
     "locret_6000_A169",
@@ -4005,37 +3862,20 @@
    ]
   },
   {
-   "at": "BANK6:A5C5",
-   "to": "BANK6:A5EF",
-   "instructions": 19,
-   "in": "sub_6000_A4F5",
+   "at": "BANK6:A5D4",
+   "to": "BANK6:A5E7",
+   "instructions": 9,
+   "in": "intro_credits_frame",
    "wholeFunction": false,
    "labels": [
-    "loc_6000_A5DC",
-    "loc_6000_A5E8"
+    "loc_6000_A5DC"
    ]
   },
   {
    "at": "BANK6:A6D4",
    "to": "BANK6:A6D5",
    "instructions": 1,
-   "in": "sub_6000_A673",
-   "wholeFunction": false,
-   "labels": []
-  },
-  {
-   "at": "BANK6:A758",
-   "to": "BANK6:A766",
-   "instructions": 7,
-   "in": "sub_6000_A673",
-   "wholeFunction": false,
-   "labels": []
-  },
-  {
-   "at": "BANK6:A814",
-   "to": "BANK6:A815",
-   "instructions": 1,
-   "in": "sub_6000_A673",
+   "in": "intro_credits_stop",
    "wholeFunction": false,
    "labels": []
   },
@@ -4048,70 +3888,66 @@
    "labels": []
   },
   {
-   "at": "BANK6:A92F",
-   "to": "BANK6:AA3C",
-   "instructions": 137,
-   "in": "",
-   "wholeFunction": false,
+   "at": "BANK6:A994",
+   "to": "BANK6:A9AA",
+   "instructions": 11,
+   "in": "sub_6000_A994",
+   "wholeFunction": true,
    "labels": [
-    "loc_6000_A92F",
-    "sub_6000_A934",
-    "loc_6000_A968",
-    "loc_6000_A971",
-    "loc_6000_A97C",
-    "loc_6000_A982"
+    "sub_6000_A994"
    ]
   },
   {
+   "at": "BANK6:A9D1",
+   "to": "BANK6:A9EC",
+   "instructions": 13,
+   "in": "sub_6000_A9B9",
+   "wholeFunction": false,
+   "labels": []
+  },
+  {
    "at": "BANK6:AB3B",
-   "to": "BANK6:AD79",
-   "instructions": 239,
+   "to": "BANK6:AC23",
+   "instructions": 95,
    "in": "sub_6000_AB3B",
    "wholeFunction": true,
    "labels": [
     "sub_6000_AB3B",
     "sub_6000_AB8A",
-    "sub_6000_ABE5",
-    "sub_6000_AC24",
-    "sub_6000_AC9E",
-    "continue_game_end"
+    "sub_6000_ABE5"
    ]
   },
   {
-   "at": "BANK6:ADBA",
-   "to": "BANK6:ADBD",
-   "instructions": 2,
-   "in": "sub_6000_AD7A",
-   "wholeFunction": false,
-   "labels": []
+   "at": "BANK6:ACB8",
+   "to": "BANK6:AD79",
+   "instructions": 83,
+   "in": "continue_game_end",
+   "wholeFunction": true,
+   "labels": [
+    "continue_game_end",
+    "sub_6000_ACF7",
+    "loc_6000_AD1A",
+    "loc_6000_AD1C",
+    "loc_6000_AD2D"
+   ]
   },
   {
    "at": "BANK6:ADC8",
-   "to": "BANK6:ADD9",
-   "instructions": 8,
-   "in": "sub_6000_AD7A",
+   "to": "BANK6:ADCD",
+   "instructions": 3,
+   "in": "face_sprite_talk_load",
    "wholeFunction": false,
-   "labels": [
-    "loc_6000_ADCE"
-   ]
+   "labels": []
   },
   {
    "at": "BANK6:ADF5",
    "to": "BANK6:ADF7",
    "instructions": 1,
-   "in": "sub_6000_AD7A",
+   "in": "face_sprite_talk_load",
    "wholeFunction": false,
    "labels": [
     "loc_6000_ADF5"
    ]
-  },
-  {
-   "at": "BANK6:AE27",
-   "to": "BANK6:AE28",
-   "instructions": 1,
-   "in": "sub_6000_AE15",
-   "wholeFunction": false,
-   "labels": []
   },
   {
    "at": "BANK6:D775",
@@ -4141,7 +3977,7 @@
    "at": "BANK6:E5E7",
    "to": "BANK6:E5E8",
    "instructions": 1,
-   "in": "sub_6000_DB9B",
+   "in": "call_unpack_tiles_bank7",
    "wholeFunction": false,
    "labels": []
   },
@@ -4207,7 +4043,7 @@
    "at": "BANK7:8076",
    "to": "BANK7:8077",
    "instructions": 1,
-   "in": "sub_7000_802A",
+   "in": "title_logo_scale_by_zoom",
    "wholeFunction": false,
    "labels": []
   },
@@ -4215,7 +4051,7 @@
    "at": "BANK7:854D",
    "to": "BANK7:854E",
    "instructions": 1,
-   "in": "sub_7000_8517",
+   "in": "title_logo_spin_frame",
    "wholeFunction": false,
    "labels": []
   },
@@ -4223,7 +4059,7 @@
    "at": "BANK7:8648",
    "to": "BANK7:8649",
    "instructions": 1,
-   "in": "sub_7000_8517",
+   "in": "title_logo_spin_frame",
    "wholeFunction": false,
    "labels": []
   },

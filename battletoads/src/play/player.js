@@ -15,7 +15,7 @@ import { unpackTake } from '/src/maps-run/take-codec.js';
 
 const W = 256, H = 240;
 const MAP = 2, FIELD_TOP = 6, OAM = 16, PAL = 272, NT = 304, CHR = 2352, X = 10544, Y = 10784, CTRL = 11024, LMASK = 11264;
-const PUBLIC = !!window.CART_PACK;
+const PUBLIC = !!window.PUBLIC_PAGE;
 const LEVELS = PUBLIC ? '' : '/levels/';
 /** The page's levels (src/maps.ts → maps.json): one a map. */
 const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
