@@ -1,0 +1,363 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "label": "River City",
+   "src": "1.png",
+   "w": 4152,
+   "h": 1232,
+   "pieces": [
+    {
+     "area": 0,
+     "name": "Cross Town High",
+     "x": 0,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 768,
+     "h": 160
+    },
+    {
+     "area": 1,
+     "name": "Sticksville",
+     "x": 776,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 2,
+     "name": "Grotto Mall",
+     "x": 1296,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 3,
+     "name": "Sticksville",
+     "x": 1816,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 768,
+     "h": 160
+    },
+    {
+     "area": 4,
+     "name": "Sherman Park",
+     "x": 2128,
+     "y": 168,
+     "sx": 0,
+     "sy": 0,
+     "w": 480,
+     "h": 160
+    },
+    {
+     "area": 5,
+     "name": "Sticksville",
+     "x": 2592,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 6,
+     "name": "Waterfront Mall",
+     "x": 3112,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 768,
+     "h": 160
+    },
+    {
+     "area": 7,
+     "name": "Capitol Ave. Bridge",
+     "x": 0,
+     "y": 352,
+     "sx": 0,
+     "sy": 0,
+     "w": 768,
+     "h": 160
+    },
+    {
+     "area": 8,
+     "name": "Capitol Ave. Bridge",
+     "x": 0,
+     "y": 520,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 9,
+     "name": "Downtown",
+     "x": 776,
+     "y": 352,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 10,
+     "name": "W.S.L. Co. Warehouse",
+     "x": 1296,
+     "y": 352,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 11,
+     "name": "W.S.L. Co. Warehouse",
+     "x": 1816,
+     "y": 352,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 12,
+     "name": "W.S.L. Co. Warehouse",
+     "x": 2336,
+     "y": 352,
+     "sx": 0,
+     "sy": 0,
+     "w": 256,
+     "h": 160
+    },
+    {
+     "area": 13,
+     "name": "Armstrong Thru-way",
+     "x": 2600,
+     "y": 352,
+     "sx": 0,
+     "sy": 0,
+     "w": 256,
+     "h": 160
+    },
+    {
+     "area": 14,
+     "name": "Armstrong Thru-way",
+     "x": 2864,
+     "y": 352,
+     "sx": 0,
+     "sy": 0,
+     "w": 256,
+     "h": 160
+    },
+    {
+     "area": 15,
+     "name": "Armstrong Thru-way",
+     "x": 3128,
+     "y": 352,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 16,
+     "name": "Downtown",
+     "x": 0,
+     "y": 704,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 17,
+     "name": "Flatirons Mall",
+     "x": 520,
+     "y": 704,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 18,
+     "name": "Flatirons Mall",
+     "x": 1040,
+     "y": 704,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 19,
+     "name": "Downtown",
+     "x": 1560,
+     "y": 704,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 20,
+     "name": "Vacant 3rd Wheel Factory",
+     "x": 2080,
+     "y": 704,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 21,
+     "name": "Vacant 3rd Wheel Factory",
+     "x": 2600,
+     "y": 704,
+     "sx": 0,
+     "sy": 0,
+     "w": 768,
+     "h": 160
+    },
+    {
+     "area": 22,
+     "name": "Vacant 3rd Wheel Factory",
+     "x": 3376,
+     "y": 704,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 23,
+     "name": "Downtown",
+     "x": 3896,
+     "y": 704,
+     "sx": 0,
+     "sy": 0,
+     "w": 256,
+     "h": 160
+    },
+    {
+     "area": 24,
+     "name": "OAK Hill Mall",
+     "x": 0,
+     "y": 888,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 25,
+     "name": "OAK Hill Mall",
+     "x": 520,
+     "y": 888,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 26,
+     "name": "Burb Village",
+     "x": 1040,
+     "y": 888,
+     "sx": 0,
+     "sy": 0,
+     "w": 256,
+     "h": 160
+    },
+    {
+     "area": 27,
+     "name": "Burb Village",
+     "x": 1304,
+     "y": 888,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 28,
+     "name": "River City High",
+     "x": 1824,
+     "y": 888,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    },
+    {
+     "area": 29,
+     "name": "River City High (inside)",
+     "x": 0,
+     "y": 1072,
+     "sx": 0,
+     "sy": 0,
+     "w": 768,
+     "h": 160
+    },
+    {
+     "area": 30,
+     "name": "River City High (inside)",
+     "x": 776,
+     "y": 1072,
+     "sx": 0,
+     "sy": 0,
+     "w": 768,
+     "h": 160
+    },
+    {
+     "area": 31,
+     "name": "River City High (inside)",
+     "x": 1552,
+     "y": 1072,
+     "sx": 0,
+     "sy": 0,
+     "w": 768,
+     "h": 160
+    },
+    {
+     "area": 32,
+     "name": "River City High (inside)",
+     "x": 2328,
+     "y": 1072,
+     "sx": 0,
+     "sy": 0,
+     "w": 1024,
+     "h": 160
+    },
+    {
+     "area": 33,
+     "name": "River City High (inside)",
+     "x": 3360,
+     "y": 1072,
+     "sx": 0,
+     "sy": 0,
+     "w": 256,
+     "h": 160
+    },
+    {
+     "area": 34,
+     "name": "River City High (inside)",
+     "x": 3624,
+     "y": 1072,
+     "sx": 0,
+     "sy": 0,
+     "w": 512,
+     "h": 160
+    }
+   ]
+  }
+ ]
+}

@@ -109,3 +109,43 @@ Areas 0-9, `$0C`-`$14`, `$17`-`$1B`, `$1E`, `$1F`: no difference at all.
   (10 576), `$1D` (1 792), `$20` (10 416) — doors and gates (`SHOW=1 check.ts 10 4100 4100`: a 2 × 6 tile
   door in area `$0A`).
 - Area `$22` (the roof) is in play on none of the sampled frames: the movie ends as it fades in.
+
+## 6. How the areas join, and the world map (`src/world.ts`, `src/maps.ts`, `src/take-pack.ts`, `src/play/`)
+
+Found from the code that changes the area (`src/experiments/ram-reads.ts 1060 1070 42 46 w`: `$46` is
+written at `$A28C`, `$42` at `$9C6B`) and the pointers it follows (`src/experiments/pc-trace.ts 400 18898
+a284,9c69 2c,2d,2a,2b,46,42`: every area change of the run).
+
+- **Exits** (`$9E9D`): `$A748 + 2 × area` (PRG bank 1) points at a list of exit pointers ended by one
+  whose high byte is 0. A record: byte 0 flags (bit 7 a shop's door, byte 1 the shop number → `$0686`,
+  `$A295`; bit 5 a slanted edge, read by `$A126`), byte 1 the entrance (→ `$46`, `$A28C`), 2-5 the
+  player's x range (16 bit, against `$83:$8C`), 6-7 the y range (against `$9E`), byte 9 against `$B9`
+  (`$A0A8`). The run's 46 area changes each take the record the trace names.
+- **Entrances** (`$9CDE`): 5 bytes at `$A43D + 5 × entrance`; byte 0 the area (→ `$42`), 1-2 a pointer
+  to the camera's x (`$9D09`), 3-4 to the players' places (`$9D3B`). Entrances 1-`$22` lead each into
+  area n (going east), `$23`-`$48` back (going west: area 1 to 0 is entrance `$23`) and into the
+  school's rooms.
+- **The town is one line** (`src/world.ts` → `out/levels/world.txt`): every area 0-`$21` has an exit into
+  the next, and one back; Sherman Park (4, through area 3's fence at x 376-408) and area 8 (from area 7
+  at x 24-40, under the bridge) are dead ends; area `$20` (the school's hall) has three doors, two into
+  the same room `$21` and one onto the roof `$22`. 24 shops' doors (numbers 0-`$17`) stand in areas 2
+  (Grotto Mall), 6 (Waterfront Mall), `$0E`, `$11`-`$12` (Flatirons Mall), `$18`-`$19` (Oak Hill Mall)
+  and `$1A`.
+- **Place names** (`$9CA5`): `$9CBB + area` is a string of the bank 3 table (`$CB1F` → `$B200`): Cross
+  Town High (0), Sticksville (1, 3, 5), Grotto Mall (2), Sherman Park (4), Waterfront Mall (6), Capitol
+  Ave. Bridge (7, 8), Downtown (9, `$10`, `$13`, `$17`), W.S.L. Co. Warehouse (`$0A`-`$0C`), Armstrong
+  Thru-way (`$0D`-`$0F`), Flatirons Mall (`$11`, `$12`), Vacant 3rd Wheel Factory (`$14`-`$16`), Oak Hill
+  Mall (`$18`, `$19`), Burb Village (`$1A`, `$1B`), River City High (`$1C`), none inside the school
+  (`$1D`-`$22`). The text is A-Z `$C0`-`$D9`, a-z `$DA`-`$F3`, strings ended by `$05`, `$06` a new line.
+- **The world map** (`maps.ts` → `out/levels/1.png`, 4 152 × 1 232): the line laid in five rows by the
+  place names (decided here, no one to ask: a 17 000 px strip would not read zoomed out): Cross Town
+  High to Waterfront Mall; Capitol Ave. Bridge to Armstrong Thru-way; Downtown to the Vacant Factory;
+  Oak Hill Mall to the school's yard; the school's inside. Each area is its field (rows 4-23), 8 px apart;
+  the dead ends lie under their doors.
+- **The run** (`take-pack.ts` → `out/levels/take.bin.gz`, `tas.json`): 16 548 of 18 898 frames on the
+  map (in play, rendering on, not a shop's or the menu's screen). The field's top-left is the area's
+  piece + the camera; Ryan's feet: x `$83:$8C`, map y = 215 − `$9E` (the lowest sprite near him ends on
+  screen line 247 − `$9E` on frames 600, 900, 1 500 and 6 000; the field's line 32 is the map's 0).
+- Page on port 4371 (`.claude/launch.json` "maps-river-city-ransom"); checked in the browser (2026-11-22):
+  the frame lies on the map with no seam in area 0 and on the Capitol Ave. Bridge, the route under
+  Ryan's feet.
