@@ -49,6 +49,12 @@ export class Machine {
   /** PPUMASK and PPUCTRL each visible line was drawn with. */
   readonly lineMask = new Uint8Array(240);
   readonly lineCtrl = new Uint8Array(240);
+  /**
+   * The nametable page each visible line was drawn from (the VRAM offset of logical nametable 0):
+   * AxROM's one-screen page is switched mid-frame (Battletoads & Double Dragon keeps its status bar
+   * and its field on two pages).
+   */
+  readonly lineNt = new Uint16Array(240);
   /** The PPU's I/O bus (FCEUX's PPUGenLatch), for the reads the NES lacks. */
   ppuLatch = 0;
   /**
@@ -353,6 +359,7 @@ export class Machine {
         this.lineY[line] = ppu.y;
         this.lineMask[line] = ppu.mask;
         this.lineCtrl[line] = ppu.ctrl;
+        this.lineNt[line] = (ppu as unknown as { bank(n: number): number }).bank(0);
       }
     };
     const cpu = this.nes.cpu;
