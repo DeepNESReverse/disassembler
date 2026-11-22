@@ -190,8 +190,8 @@ page = mountRunPage({
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
   effectsTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
-  css: '.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}#passLayer svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}#passLayer .ln{fill:none;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:.9}#passLayer .lnb{fill:none;stroke:#000;stroke-width:5;vector-effect:non-scaling-stroke;opacity:.5}#passLayer .door{fill:#3ad1ff33;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .goal{fill:#ffcf3a44;stroke:#ffcf3a;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .out{fill:#ffcf3a;stroke:#000;stroke-width:1.5;vector-effect:non-scaling-stroke}#passLayer .num{font:bold 13px system-ui;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px}',
-  layersAbove: '<div id="passLayer"></div><div id="capLayer"></div>',
+  css: '.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}#passLayer svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}#passLayer .ln{fill:none;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:.9}#passLayer .lnb{fill:none;stroke:#000;stroke-width:5;vector-effect:non-scaling-stroke;opacity:.5}#passLayer .door{fill:#3ad1ff33;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .goal{fill:#ffcf3a44;stroke:#ffcf3a;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .out{fill:#ffcf3a;stroke:#000;stroke-width:1.5;vector-effect:non-scaling-stroke}#passLayer .num{font:bold 13px system-ui;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px}#hidLayer div{position:absolute;pointer-events:none;border:2px dashed #d070ff;background:repeating-linear-gradient(45deg,#d070ff55 0 6px,#0000 6px 12px)}',
+  layersAbove: '<div id="hidLayer"></div><div id="passLayer"></div><div id="capLayer"></div>',
   headerHtml:
     iconToggle({
       id: 'passBox',
@@ -201,6 +201,15 @@ page = mountRunPage({
       count: 'passN',
       checked: true,
       title: 'The sections&#39; exits from the cartridge (bank 7, table at $B917): a blue ring where the player is taken on, a line to the yellow dot where the next section starts him; a yellow ring where the part ends',
+    }) +
+    iconToggle({
+      id: 'hidBox',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M4 20 20 4"/></svg>',
+      label: 'never seen',
+      colour: '#d070ff',
+      count: 'hidN',
+      checked: false,
+      title: 'What a player never sees: in the parts that scroll down (and the last room) the camera stops with the last 240-line screen at its top, and the field is 192 lines, so its last 48 lines are never on screen',
     }) +
     iconToggle({
       id: 'capBox',
@@ -246,10 +255,17 @@ function showLayers() {
       .join('');
     pass.innerHTML = `<svg width="${lv.w * z}" height="${lv.h * z}">${lines}${marks}</svg>`;
   } else pass.innerHTML = '';
+  const hid = document.getElementById('hidLayer');
+  const unseen = lv.pieces.flatMap((p) => p.unseen.map((u) => ({ ...u, x: p.x + u.x, y: p.y + u.y })));
+  document.getElementById('hidN').textContent = `(${unseen.length})`;
+  hid.innerHTML = document.getElementById('hidBox').checked
+    ? unseen.map((u) => `<div title="${u.why}" style="left:${u.x * z}px;top:${u.y * z}px;width:${u.w * z}px;height:${u.h * z}px"></div>`).join('')
+    : '';
   cap.innerHTML = document.getElementById('capBox').checked
     ? lv.pieces.map((p) => `<div class="pcap" style="left:${p.x * z}px;top:${p.y * z - 22}px">${p.label}</div>`).join('')
     : '';
 }
 document.getElementById('passBox').onchange = showLayers;
 document.getElementById('capBox').onchange = showLayers;
+document.getElementById('hidBox').onchange = showLayers;
 showLayers();

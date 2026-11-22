@@ -1,10 +1,10 @@
 /**
- * The pictures of xrom.dev's chapter cards (after Chip 'n Dale's), from the TAS on this NES (in step
+ * The pictures of xrom.dev's chapter cards (after TMNT's), from the TAS on this NES (in step
  * with FCEUX, STATUS §3):
- *   run.mp4 and its poster run.png — the turtle in area 1's first sewer (movie frames FROM-FROM + 300),
- *     the game's own frames, lines 4-195 (the field), ×2 by nearest pixels, no sound;
- *   maps.webp — area 1's overhead map beside its first sewer (out/levels/top-1.png, in-1-1.png).
- *   node --experimental-strip-types --no-warnings src/previews.ts <dir>   (~/xrom/public/art/teenage-mutant-ninja-turtles)
+ *   run.mp4 and its poster run.png — Buster in round 1's first part (movie frames FROM-FROM + 300),
+ *     the game's own frames, lines 0-191 (the field), ×2 by nearest pixels, no sound;
+ *   maps.webp — round 1's first part (out/levels/m01.png) above its cave (m03.png), cut to 1024 wide.
+ *   node --experimental-strip-types --no-warnings src/previews.ts <dir>   (~/xrom/public/art/tiny-toon-adventures)
  */
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -16,7 +16,7 @@ import { runNear } from './state-cache.ts';
 const out = resolve(process.argv[2] ?? 'out/previews');
 mkdirSync(out, { recursive: true });
 
-const FROM = Number(process.env.FROM ?? 880), TO = FROM + 300, TOP = 4, LINES = 192, S = 2, COVER = Number(process.env.COVER ?? 1000);
+const FROM = Number(process.env.FROM ?? 880), TO = FROM + 300, TOP = 0, LINES = 192, S = 2, COVER = Number(process.env.COVER ?? 1000);
 const run = runNear(FROM - 1);
 const parts: Buffer[] = [];
 for (let f = FROM; f <= TO; f++) {
@@ -41,11 +41,11 @@ const ff = spawnSync(
 );
 if (ff.status) throw new Error(`ffmpeg: ${ff.stderr}`);
 
-// Area 1: its overhead map (512 × 512) beside its first sewer's left two screens (512 × 192, ×2 high
-// cut to 384): 1024 × 512, halved to 512 × 256.
+// Round 1: its first part's first 1024 px (192 high) above its cave's (432 high, from x 1024): 1024 × 624,
+// halved to 512 × 312.
 const im = spawnSync('ffmpeg', [
-  '-y', '-loglevel', 'error', '-i', resolve('out/levels/top-1.png'), '-i', resolve('out/levels/in-1-1.png'),
-  '-filter_complex', '[1]crop=512:192:0:0,scale=512:384:flags=neighbor,pad=512:512:0:64:black[b];[0][b]hstack=2,scale=512:256:flags=neighbor',
+  '-y', '-loglevel', 'error', '-i', resolve('out/levels/m01.png'), '-i', resolve('out/levels/m03.png'),
+  '-filter_complex', '[0]crop=1024:192:0:0[a];[1]crop=1024:432:1024:0[b];[a][b]vstack=2,scale=512:312:flags=neighbor',
   '-c:v', 'libwebp', '-lossless', '0', '-quality', '82', resolve(out, 'maps.webp'),
 ]);
 if (im.status) throw new Error(`ffmpeg: ${im.stderr}`);

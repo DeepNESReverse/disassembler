@@ -11,8 +11,8 @@
  *
  * The pictures are read off the game: the drawer (bank 6, `$8183` → `$81AD`) keeps the slot in `$05`
  * and writes its sprites to the page `$0200` (`$8206-$8230`); the player's at `$809A-$80BC`. The page
- * is taken as the NMI sends it (`$4014`), with the PPU's sprite colours and the 8 × 1 KB CHR banks
- * then (8 × 16 sprites, PPUCTRL `$A8`: a tile's bit 0 picks `$0000` or `$1000`).
+ * is taken as the NMI sends it (`$4014`), with the PPU's sprite colours and the play's CHR banks
+ * (`$32-$37`; 8 × 16 sprites, PPUCTRL `$A8`: a tile's bit 0 picks `$0000` or `$1000`).
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
@@ -29,6 +29,7 @@ interface Look {
   banks: number[];
   frame: number;
   slot: number;
+  pic: number;
 }
 interface Kind {
   kind: number;
@@ -37,6 +38,8 @@ interface Kind {
   sections: Set<number>;
   first: number;
   look: Look | null;
+  /** The best look per set of tiles: the puff is one set shared by many kinds. */
+  looks: Map<string, Look>;
   slots: Set<number>;
 }
 
@@ -44,7 +47,6 @@ const run = new Run();
 const m = run.m;
 const ram = m.ram;
 const ppu = m.ppu as unknown as { palette: Uint8Array };
-const mapper = m.nes.mapper as unknown as { chrAt(a: number): number };
 const owner = new Int8Array(64).fill(-1);
 let pc = 0;
 m.hooks.exec = (p) => {
@@ -54,6 +56,8 @@ const kinds = new Map<number, Kind>();
 /** The player's rows: `HERO + $2B` (0 Buster, 1 Plucky, 2 Dizzy, 3 Furrball). */
 export const HERO = 0x100;
 const slotKind = new Int16Array(16).fill(-1);
+/** The frame each slot took its kind: a look counts only in its first 30 frames (a kind dies in a puff). */
+const born = new Int32Array(16);
 m.hooks.write = (a, v) => {
   if (a >= 0x200 && a < 0x300 && (a & 3) === 0) {
     const off = m.prgOffset(pc);
@@ -74,8 +78,11 @@ function snap() {
     const k = x === 0x0f ? HERO + ram[0x2b] : ram[0x440 + x];
     if (x !== 0x0f && k === 0) continue;
     let e = kinds.get(k);
-    if (!e) kinds.set(k, (e = { kind: k, n: 0, parts: new Set(), sections: new Set(), first: run.frame, look: null, slots: new Set() }));
-    if (slotKind[x] !== k) e.n++;
+    if (!e) kinds.set(k, (e = { kind: k, n: 0, parts: new Set(), sections: new Set(), first: run.frame, look: null, looks: new Map(), slots: new Set() }));
+    if (slotKind[x] !== k) {
+      e.n++;
+      born[x] = run.frame;
+    }
     slotKind[x] = k;
     e.parts.add(ram[0x53]);
     e.sections.add(ram[0x63a]);
@@ -89,9 +96,16 @@ function snap() {
       sprites.push([ram[o], ram[o + 1], ram[o + 2], ram[o + 3]]);
     }
     // The look with the most sprites (a whole pose, not one cut by the screen's edge or flicker).
-    if (sprites.length && sprites.length <= 24 && (!e.look || sprites.length > e.look.sprites.length)) {
-      const banks = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (mapper.chrAt(i * 0x400) >> 10) & 0xff);
-      e.look = { sprites, palette: [...ppu.palette.slice(16, 32)], banks, frame: run.frame, slot: x };
+    const pic = ram[0x400 + x];
+    // Looks are kept by their tiles: the puff a kind appears and dies in is one set of tiles for all.
+    const key = sprites.map((s) => s[1]).sort((a, b) => a - b).join(',');
+    const was = e.looks.get(key);
+    if (sprites.length && sprites.length <= 24 && (!was || sprites.length > was.sprites.length)) {
+      // The play's CHR banks from their shadows `$32-$37` (R0-R5, copied to the MMC3 after the sprite
+      // DMA, `$F89F`): at the DMA the MMC3 still has the status bar's, set by the IRQ at line 193.
+      const r = ram.subarray(0x32, 0x38);
+      const banks = [r[0] & 0xfe, r[0] | 1, r[1] & 0xfe, r[1] | 1, r[2], r[3], r[4], r[5]];
+      e.looks.set(key, { sprites, palette: [...ppu.palette.slice(16, 32)], banks, frame: run.frame, slot: x, pic });
     }
   }
 }
@@ -99,6 +113,16 @@ function snap() {
 for (let f = 1; f < run.pads.length; f += step) {
   run.to(f);
   if (f % 10000 === 0) console.log(`frame ${f}: ${kinds.size} kinds`);
+}
+
+// Each kind's look: its biggest whose tiles no 4 kinds share (the puff of appearing and dying), else
+// its biggest.
+const kindsOfKey = new Map<string, number>();
+for (const e of kinds.values()) for (const k of e.looks.keys()) kindsOfKey.set(k, (kindsOfKey.get(k) ?? 0) + 1);
+for (const e of kinds.values()) {
+  const all = [...e.looks].filter(([k]) => e.kind >= HERO || (kindsOfKey.get(k) ?? 0) < 4).map(([, l]) => l);
+  const pool = all.length ? all : [...e.looks.values()];
+  e.look = pool.reduce<Look | null>((b, l) => (!b || l.sprites.length > b.sprites.length ? l : b), null);
 }
 
 /** A look as a picture: the sprites' box, 8 × 16 each. */
@@ -145,7 +169,7 @@ const out = [...kinds.values()]
       sections: [...e.sections].sort((a, b) => a - b),
       slots: [...e.slots].sort((a, b) => a - b),
       first: e.first,
-      look: e.look ? { frame: e.look.frame, slot: e.look.slot, sprites: e.look.sprites.length } : null,
+      look: e.look ? { frame: e.look.frame, slot: e.look.slot, sprites: e.look.sprites.length, picture: e.look.pic } : null,
       img: e.look ? `kinds/${h(e.kind).toLowerCase()}.png` : null,
       ...size,
     };

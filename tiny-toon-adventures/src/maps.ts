@@ -22,6 +22,8 @@ export interface Piece {
   /** The sections drawn with this piece (they share its map). */
   sections: number[];
   part: number;
+  /** What a player never sees there (STATUS §7), in the piece's pixels. */
+  unseen: { x: number; y: number; w: number; h: number; why: string }[];
 }
 export interface Link {
   from: { piece: string; x: number; y: number };
@@ -116,7 +118,14 @@ export const LEVELS: PageLevel[] = [];
           shelf = 0;
         }
         const label = `${r}-${nOf(part)}` + (pieces.some((q) => q.part === part) ? ` (section ${h2(s0)})` : '');
-        pieces.push({ id, label, src: `${id}.png`, x, y, w, h: tall, sections: info.sections, part });
+        // The camera of a part that scrolls down stops with its top at the last 240-line screen's top
+        // (the run's camera: sections 17, 2c, 2e at (screens - 1) × 240, the last room's at 0), and
+        // the field is 192 lines: the last 48 lines are never on screen (STATUS §7).
+        const unseen =
+          sec.vertical || id === 'm20'
+            ? [{ x: 0, y: tall - 48, w: 256, h: 48, why: 'below the lowest the camera goes: the field is 192 lines, the screen 240' }]
+            : [];
+        pieces.push({ id, label, src: `${id}.png`, x, y, w, h: tall, sections: info.sections, part, unseen });
         x += w + GAP;
         shelf = Math.max(shelf, tall);
       }

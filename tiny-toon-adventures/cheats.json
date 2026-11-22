@@ -1,0 +1,87 @@
+{
+  "game": "Tiny Toon Adventures",
+  "for": "the USA cartridge",
+  "roms": [
+    "3c011e4ea5eb7e93299347f8009e5bdf51e223eb"
+  ],
+  "source": "tiny-toon-adventures/STATUS.md §10-§11, fceux/GAME-GENIE.md",
+  "cheats": [
+    {
+      "id": "lives",
+      "name": "Infinite lives",
+      "note": "a life lost is not counted (Galoob’s code, §10)",
+      "genie": [
+        "SZNOUNVK"
+      ]
+    },
+    {
+      "id": "lives-9",
+      "name": "Start with 9 lives",
+      "note": "a new game gives 8 more than the one in play (Galoob’s code, §10)",
+      "genie": [
+        "AAXKUYZE"
+      ]
+    },
+    {
+      "id": "invincible",
+      "name": "Invincibility",
+      "note": "enemies touch Buster and nothing happens (VisitntX’s code, §10)",
+      "genie": [
+        "EYKEGPEI"
+      ]
+    },
+    {
+      "id": "freeze-time",
+      "name": "The clock stands",
+      "note": "the time never runs down (VisitntX’s code, §10)",
+      "genie": [
+        "SIKINXVS"
+      ]
+    },
+    {
+      "id": "stage-select",
+      "name": "Stage select",
+      "note": "the title opens the stage select (nolberto82’s code, §10)",
+      "genie": [
+        "PAXKUTAA"
+      ]
+    },
+    {
+      "id": "mega-jump",
+      "name": "Mega jump",
+      "note": "every character jumps higher (Retrocheats’ codes, §10)",
+      "genie": [
+        "ELXOTSEG",
+        "SZVOYVOU"
+      ]
+    },
+    {
+      "id": "start-clears",
+      "name": "Start completes the part",
+      "note": "pausing ends the part as if its goal were reached (Abystus’s codes, §10)",
+      "genie": [
+        "GENIVPPE",
+        "GKNSEOIK"
+      ]
+    },
+    {
+      "id": "heart",
+      "name": "Always the heart",
+      "note": "the heart that takes a hit for a life is always there (Helder’s RAM code `07E4:01`, §10)",
+      "ram": [
+        {
+          "address": "$07E4",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "carrots-stay",
+      "name": "Carrots stay",
+      "note": "a carrot is never taken: it counts again while Buster touches it (ours, §11)",
+      "genie": [
+        "GXUSOGAX"
+      ]
+    }
+  ]
+}

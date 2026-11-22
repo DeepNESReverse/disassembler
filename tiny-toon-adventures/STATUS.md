@@ -161,3 +161,160 @@ tiles**; 0 differences in 13 sections; the rest:
   **section `13`** 440 tiles of column 63 (the map's last), with the builder's own writes: debt.
 - **Section `22`**, the last part: 8 834 tiles where the final boss is drawn into the background
   (`$A3C9`, `$AD83`), the rest of its room is the map's.
+
+## 6. The maps' page (`src/maps.ts`, `src/take-pack.ts`, `src/play/`)
+
+- `src/maps.ts` → `out/levels/maps.json` and the pieces `out/levels/m<map>.png`: one page level per round
+  (`$F162` high nibble), its parts one under another (`$F162` low nibble, labelled "round-part"), a
+  part's maps side by side (wrapped past 4 096 px); a piece is a map as its first section draws it
+  (the sections sharing a map share the piece: `03`/`05`, `0b`/`24`/`26`). The exits (§4) are the
+  links: the cell that takes the player on (+8, +8: its centre) → where the next section starts him
+  (`$E8F3`: x `screen << 4 | column`, y the same, in 16-px units, `+ 8` with byte 3's bit 1); an exit
+  to 0 is a goal ring. Round 4's boss part (`$13`) keeps only its own section; round 5's loop is
+  round 5's.
+- `src/take-pack.ts` packs the run: 39 778 frames, **25 873 shown on the maps** (rounds 1-6: 4 612,
+  5 950, 4 846, 5 542, 2 641, 2 282), `runs/take-pack.log`. Shown = in play (`$18` = 5), rendering
+  on, and more than half of the field's tiles the section map's at the camera.
+- The player (`src/play/player.js`, the shared `maps-run` page) draws the field (lines 0-191) as the
+  PPU draws it; the trail is the player's place `$62:$61`, `$6A:$69`. Checked on
+  `http://127.0.0.1:4378/` (launch.json `maps-tiny-toon-adventures`, started by hand: the preview
+  limit was full): the game's frame sits on the map with no seam (round 1 at 1×, 2026-11-22).
+- The camera in every section of the run (`src/experiments/camera-range.ts`): x from 0 to
+  (screens - 1) × 256, y in a tall part 0-239 (240 + 192 = 432: all of it), in a part that scrolls
+  down from (screens - 1) × 240 at most (sections `17`, `2c`, `2e`: 2 160, 720, 480).
+
+## 7. What a player never sees (the page's "never seen" layer)
+
+- **The last 48 lines of a part that scrolls down**, and of the last room (`22`): the camera stops
+  with the last 240-line screen at its top (§6, the run's camera in all four), the field is 192
+  lines. Marked as a hatched band on those pieces (`maps.json` `unseen`).
+- **Block row 7's bottom half** of every screen in the tall and the scrolling-down parts is never
+  drawn at all (§4): it is not on the maps.
+- **Sections nothing reaches**: `18`, `1c`, `1e`, `1f`, `21` and `31` are named by no exit, no part's
+  start (`$F132`) and no checkpoint (`$07B7`, written to `$063A` at `$17CD1`); the only three stores
+  to `$063A` are those (`$0F88E`, `$17CD1`, `$1E87F`). Their maps drawn with the level banks: `31`
+  (map `$28`) is a whole metal room, `18` (map `$16`) a small grid, the rest read as other data
+  (`runs/unused.png`). They are not on the page (debt).
+- The secret ways are the exits that lead off a part's main line: section 3's way down to `05` in
+  round 1's cave, map 9's doors to `24`, `26`, `28` in round 2, `11` → `29` → `2a` in round 3; all on
+  the exits layer.
+
+## 8. The objects (`src/objects-table.ts`, `src/kind-names.ts`)
+
+- 16 slots, arrays at `$0400 + $10·field + slot`: `$0400` the picture, `$0410` y, `$0420` x, `$0430`
+  attributes, `$0440` the kind, `$0480`/`$0490` the place in the section. The spawner (bank 10,
+  `$816F`, from `$CD90`'s play) takes a section's list at `word($82BD + 2 s)` (bank 10 at `$8000`):
+  3-byte records `kind, screen << 4 | column, y screen << 4 | row`, `$FF` ends it; `$0670` holds the
+  first record of each screen (`$8009-$8052`). Free slots are taken from `$0A` down to 0
+  (`$81D2`). The kinds `< $34` and `$34-$6F` are told apart by the hit-box tables `$8404` and
+  `$8508` (bank 8 `$8131`).
+- The player is slot `$0F`, drawn by bank 6 `$8048` from the character's table (`$8001 + 2 $2B`); the
+  others by `$8183` → `$81AD` (`$05` the slot while its sprites go to `$0200`, `$8206-$8230`).
+- `objects-table.ts` over the whole run: **102 kinds** (`runs/objects.log`). A kind's picture is its
+  biggest look whose tiles no 4 kinds share: the puff a kind appears and dies in is one set of tiles
+  for all (only `$75`, the puff itself, keeps it). The sprites' CHR banks are the play's shadows
+  `$32-$37`: at the sprite DMA the MMC3 still has the status bar's (§4), which drew every picture
+  empty at first.
+- The bosses are the kinds of each round's part 5: `$0C` (round 1), `$0D` (2), `$0E` (3), `$0F` (4);
+  `$10` in the last part is Montana Max (the game's story text names him, bank 11 `$B800`). The girl
+  with the hearts (`$21`) is in every round's part 3 (sections `07`, `0d`, `13`, `19`).
+- **The keys**: each boss leaves a key (kind `$77`); taking it is `$07E2` + 1 (frames 6 935, 15 601,
+  23 317, 31 463, and 35 491 in Wacky Land), and round 6's locked doors (`$5D`) take them one by one
+  (`$07E2` 5 → 0, frames 36 945-38 950) (`src/experiments/pickups.ts`).
+
+## 9. Buster, the partners, the items
+
+- **The character** is `$2B` (0 Buster, 1 Plucky, 2 Dizzy, 3 Furrball), **the partner** `$2C`
+  (chosen before each round; the run takes Plucky, 1, then Furrball, 3, at 36 715, and plays as him
+  from 37 228). The choice is Shirley the Loon's ("HI, I'M SHIRLEY THE LOON. I AM A FORTUNE TELLER …
+  PLEASE CHOOSE YOUR PARTNER", bank 11 `$1776E`), and the next screen "PLEASE GO WITH PLUCKY DUCK /
+  DIZZY DEVIL / FURRBALL TO THE NEXT ADVENTURE".
+- The characters differ by tables of four bytes, one per character, in bank 0: `$9537 28 28 18 28`,
+  `$953B 38 34 18 34`, `$953F 28 22 18 22`, `$9543 38 28 18 28` (read with `LDY $2B` at
+  `$8350-$8383`), `$935B`, `$9363 0A 18 06 1F`, `$9367`, `$936F`, `$9373 11 0C 10 0D`,
+  `$9377 0D 0A 0D 0B` (`$9054-$9271`); code tests `CPY #$01` (Plucky) at `$917E`, `#$02` at `$8E53`,
+  `#$03` (Furrball) at `$9663`. Holding `$2B` (the known RAM codes) and measuring
+  (`src/experiments/characters-try.ts`) gave no clean numbers: the place was blocked by walls, and
+  the partner's sprites need its CHR, loaded only when Buster changes (debt).
+- **Lives** `$07E0` (the counter shows it; 2 at the start, `$CF2A`), up to 9 (`$D0F3`); a life is
+  lost at `$9F7B`. Extra lives in the run come from the score (`$9103`, bank 1: `$07FB-` against a
+  table; frames 1 952, 4 419, 8 348, 12 289, 16 053, 18 043, 20 539).
+- **Carrots** are background metatiles (§4): taking one is `$DCB0` (`$F11B` marks the column, the
+  counter `$07E1` + 1, up to 99).
+- **The heart** `$07E4`: a hit with it takes it instead of a life (`$9E16`); a heart item taken
+  when one is held gives a life instead (`$977D`, bank 10). The run never takes one.
+- **Power** `$07E3` (`$CF` full), the bar on the status bar: filled 4 at a time to `$D0`
+  (`$D92E`), emptied when the partner's move is used (`$91F0`).
+- **The clock** `$07E5-$07E8`: `$07E5` counts 59 frames (`$DA21`), then a digit steps (`$DA47`).
+- **Hamton** ("HI! I'M HAMTON. COLLECT AS MANY CARROTS AS POSSIBLE, YOU WILL GET AN EXTRA PLAYER IF
+  YOU COLLECT 30 CARROTS", bank 11 `$17578`): his scene's code (bank 11 `$BBC1-$BC5D`) checks the
+  carrots against 30 (`$BBD4`), then counts them off one every 3 frames (`$052F`, `$BC21 DEC
+  $07E1`), a life (`$BC46 JSR $D0F3`) for each 30, while 30 or more are left; under 30 it says "YOU
+  NEED MORE CARROTS". There is no chance in it: no random number is read. The run never reaches it
+  (`src/experiments/hamton-run.ts`: the code never runs in 39 778 frames). **No wheel was found**
+  (debt).
+- **The random numbers** `$07D7/$07D8` come from the main loop's spin `$21` and the frame counter
+  `$1B` (`$D0DF`); the run's sync holds anyway (§3).
+
+## 10. The known codes (fceux/KNOWN-CODES.md, `src/known-codes.ts`, `src/experiments/hack-try.ts`)
+
+GameHacking.org's page for this cartridge (https://gamehacking.org/game/31179, CRC32 `99DDDB04` = our
+PRG+CHR), read in the app's browser pane: 72 entries. `known-codes.ts` decodes every Game Genie code:
+96 of 97 compare bytes are in one bank of this cartridge (MMC3 8 KB banks; fixed `$C000` = 14,
+`$E000` = 15); "Pick up more hearts" (`AEEPPYPA`, `$9781` if `01`) is in none.
+
+Measured on the run (`hack-try.ts`, the game beside the game with it):
+
+- **Infinite lives** (Galoob `SZNOUNVK`): walking into the mice from frame 830, the game's lives go
+  2 → 1 at 1 130; with it 2 (`src/hacks.ts` clip `lives`).
+- **Start with 9 lives** (Galoob `AAXKUYZE`): `$07E0` 8 for 2 at frame 460.
+- **Invincibility** (VisitntX `EYKEGPEI`): the same walk: the game's Buster is knocked back at ~925
+  and dies; with it he walks on to x 242.
+- **Freeze time** (VisitntX `SIKINXVS`): frames 1 000-1 300, the clock 197 → 192 in the game, 197
+  with it.
+- **Stage select** (nolberto82, 12345 `PAXKUTAA`): `$25` = 1 from the title; the new game shows the
+  cartridge's "STAGE SELECT" screen; Down/Up step `$53` (3 Downs → 3, 3 Ups → `$15`), A starts there
+  (`runs/ss2.ts`).
+- **Mega jump** (Retrocheats `ELXOTSEG SZVOYVOU`): the run's jump at 1 012 reaches y 45 for 57.
+- **Start completes the part** (Abystus `GENIVPPE GKNSEOIK`): Start at 1 003 → "STAGE 1-1 CLEAR".
+- **Have heart** (Helder `07E4:01`): the walk into the mice: the heart is taken and given back, Buster
+  goes on.
+- **Always Plucky / Dizzy / Furrball** (Helder `002B:01-03`): works differently: Buster's tiles are
+  drawn in the partner's poses (the partner's CHR is loaded only by the real change); not offered.
+- Read but not measured (debt): the other 60.
+
+## 11. Our own hacks (`src/hack-sets.ts`, `cheats.json`, `src/hacks.ts`)
+
+- **Carrots stay** (`GXUSOGAX`: `$DCB9` `20` → `2C`, `JSR $F11B` → `BIT`): the carrot is never marked
+  taken, it stays on the map and counts again while touched: frames 1 050-1 130, the game's carrots
+  0 → 3, with it 0 → 25. The compare `$20` at `$DCB9` is the fixed bank's.
+- `cheats.json`: 9 cheats, 10 Genie codes (`src/cheats.ts`, checked against `fceux/GAME-GENIE.md`).
+- `src/hacks.ts` → the clips (`out/hacks`, copied to `~/xrom/public/hacks/tiny-toon-adventures`):
+  stage select, Start completes, invincibility, the heart, mega jump, infinite lives, 9 lives, the
+  clock, carrots stay. Each poster was looked at (2026-11-22).
+
+## 12. On the local xrom (not committed there)
+
+- `src/content/games.ts`: the entry `tiny-toon-adventures` (before `ducktales`) with Run, Maps, Hacks
+  and Objects; `src/components/site/model.ts`: a RELEASES row (2026-11-22). No art (debt).
+- `public/maps/tiny-toon-adventures` (`src/public.ts`: no PRG, 95 of 128 CHR banks; then
+  `scripts/repack-maps-png.mjs`), `public/art/tiny-toon-adventures` (`src/previews.ts`: run.mp4,
+  maps.webp; `src/objects-preview.ts`: objects.webp), `public/hacks/tiny-toon-adventures`.
+- Checked on :4100 (2026-11-22): the game's page, Maps (round 1 with the run's route and exits),
+  Hacks (the clips play), Objects.
+
+## Debt
+
+- **Hamton's wheel**: not found. Hamton's carrot count is read (§9), but where his scene is spawned
+  (which kind's handler, which section) is not, and the run never reaches it.
+- **The characters' abilities**: the per-character tables are found (§9), their meaning not
+  measured (the trial place was walled; the partner needs its CHR).
+- **Names**: the bosses of rounds 1-4 and most enemies are named by their pictures (the web pages
+  with the cast answered 403/404 on 2026-11-22).
+- **Sections no table reaches** (`18 1c 1e 1f 21 31`): whether anything reaches them.
+- **Check**: section `0d`'s column 11 and section `13`'s last column (§5).
+- **Sound**: the page plays music and effects together (not told apart).
+- **Known codes**: 60 read but not measured; "Infinite power" not measured; the item kinds `$27`,
+  `$74`, `$76` named by their pictures only (the run never takes them).
+- **xrom art** (logo, cover, font) and a bio check: Konami is already on xrom.
+- **4611M**, the current TASVideos publication, does not sync in FCEUX (§1); the page uses 1575M.

@@ -17,7 +17,8 @@
      "sections": [
       1
      ],
-     "part": 0
+     "part": 0,
+     "unseen": []
     },
     {
      "id": "m02",
@@ -30,7 +31,8 @@
      "sections": [
       2
      ],
-     "part": 1
+     "part": 1,
+     "unseen": []
     },
     {
      "id": "m05",
@@ -43,7 +45,8 @@
      "sections": [
       7
      ],
-     "part": 2
+     "part": 2,
+     "unseen": []
     },
     {
      "id": "m03",
@@ -57,7 +60,8 @@
       3,
       5
      ],
-     "part": 3
+     "part": 3,
+     "unseen": []
     },
     {
      "id": "m06",
@@ -70,7 +74,8 @@
      "sections": [
       8
      ],
-     "part": 4
+     "part": 4,
+     "unseen": []
     }
    ],
    "links": [
@@ -157,7 +162,8 @@
      "sections": [
       9
      ],
-     "part": 5
+     "part": 5,
+     "unseen": []
     },
     {
      "id": "m08",
@@ -170,7 +176,8 @@
      "sections": [
       10
      ],
-     "part": 6
+     "part": 6,
+     "unseen": []
     },
     {
      "id": "m0b",
@@ -183,7 +190,8 @@
      "sections": [
       13
      ],
-     "part": 7
+     "part": 7,
+     "unseen": []
     },
     {
      "id": "m09",
@@ -198,7 +206,8 @@
       36,
       38
      ],
-     "part": 8
+     "part": 8,
+     "unseen": []
     },
     {
      "id": "m21",
@@ -211,7 +220,8 @@
      "sections": [
       40
      ],
-     "part": 8
+     "part": 8,
+     "unseen": []
     },
     {
      "id": "m0c",
@@ -224,7 +234,8 @@
      "sections": [
       14
      ],
-     "part": 9
+     "part": 9,
+     "unseen": []
     }
    ],
    "links": [
@@ -339,7 +350,8 @@
      "sections": [
       15
      ],
-     "part": 10
+     "part": 10,
+     "unseen": []
     },
     {
      "id": "m0e",
@@ -352,7 +364,8 @@
      "sections": [
       16
      ],
-     "part": 11
+     "part": 11,
+     "unseen": []
     },
     {
      "id": "m11",
@@ -365,7 +378,8 @@
      "sections": [
       19
      ],
-     "part": 12
+     "part": 12,
+     "unseen": []
     },
     {
      "id": "m0f",
@@ -378,7 +392,8 @@
      "sections": [
       17
      ],
-     "part": 13
+     "part": 13,
+     "unseen": []
     },
     {
      "id": "m22",
@@ -391,7 +406,8 @@
      "sections": [
       41
      ],
-     "part": 13
+     "part": 13,
+     "unseen": []
     },
     {
      "id": "m23",
@@ -404,7 +420,8 @@
      "sections": [
       42
      ],
-     "part": 13
+     "part": 13,
+     "unseen": []
     },
     {
      "id": "m12",
@@ -417,7 +434,8 @@
      "sections": [
       20
      ],
-     "part": 14
+     "part": 14,
+     "unseen": []
     }
    ],
    "links": [
@@ -518,7 +536,8 @@
      "sections": [
       21
      ],
-     "part": 15
+     "part": 15,
+     "unseen": []
     },
     {
      "id": "m14",
@@ -531,7 +550,8 @@
      "sections": [
       22
      ],
-     "part": 16
+     "part": 16,
+     "unseen": []
     },
     {
      "id": "m17",
@@ -544,7 +564,8 @@
      "sections": [
       25
      ],
-     "part": 17
+     "part": 17,
+     "unseen": []
     },
     {
      "id": "m15",
@@ -557,7 +578,16 @@
      "sections": [
       23
      ],
-     "part": 18
+     "part": 18,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 2352,
+       "w": 256,
+       "h": 48,
+       "why": "below the lowest the camera goes: the field is 192 lines, the screen 240"
+      }
+     ]
     },
     {
      "id": "m18",
@@ -570,7 +600,8 @@
      "sections": [
       26
      ],
-     "part": 19
+     "part": 19,
+     "unseen": []
     }
    ],
    "links": [
@@ -633,7 +664,8 @@
      "sections": [
       27
      ],
-     "part": 20
+     "part": 20,
+     "unseen": []
     },
     {
      "id": "m26",
@@ -646,7 +678,8 @@
      "sections": [
       47
      ],
-     "part": 20
+     "part": 20,
+     "unseen": []
     },
     {
      "id": "m27",
@@ -659,7 +692,8 @@
      "sections": [
       48
      ],
-     "part": 20
+     "part": 20,
+     "unseen": []
     },
     {
      "id": "m29",
@@ -672,7 +706,8 @@
      "sections": [
       50
      ],
-     "part": 20
+     "part": 20,
+     "unseen": []
     }
    ],
    "links": [
@@ -737,7 +772,8 @@
      "sections": [
       29
      ],
-     "part": 21
+     "part": 21,
+     "unseen": []
     },
     {
      "id": "m1c",
@@ -750,7 +786,8 @@
      "sections": [
       43
      ],
-     "part": 21
+     "part": 21,
+     "unseen": []
     },
     {
      "id": "m1d",
@@ -763,7 +800,16 @@
      "sections": [
       44
      ],
-     "part": 21
+     "part": 21,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 912,
+       "w": 256,
+       "h": 48,
+       "why": "below the lowest the camera goes: the field is 192 lines, the screen 240"
+      }
+     ]
     },
     {
      "id": "m24",
@@ -776,7 +822,8 @@
      "sections": [
       45
      ],
-     "part": 21
+     "part": 21,
+     "unseen": []
     },
     {
      "id": "m25",
@@ -789,7 +836,16 @@
      "sections": [
       46
      ],
-     "part": 21
+     "part": 21,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 672,
+       "w": 256,
+       "h": 48,
+       "why": "below the lowest the camera goes: the field is 192 lines, the screen 240"
+      }
+     ]
     },
     {
      "id": "m20",
@@ -802,7 +858,16 @@
      "sections": [
       34
      ],
-     "part": 22
+     "part": 22,
+     "unseen": [
+      {
+       "x": 0,
+       "y": 192,
+       "w": 256,
+       "h": 48,
+       "why": "below the lowest the camera goes: the field is 192 lines, the screen 240"
+      }
+     ]
     }
    ],
    "links": [
