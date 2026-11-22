@@ -1,9 +1,10 @@
 /**
  * The hacks as Game Genie codes (STATUS §10-§11): first the known ones (fceux/KNOWN-CODES.md, from
  * GameHacking.org), each decoded here and its patch read in the disassembly, then our own. Every set
- * is tried by src/experiments/hack-try.ts on the run; `$C000-$FFFF` is the fixed bank 7, so a code
- * there takes only where it is meant; a code at `$8000-$BFFF` is checked over the whole run by
- * src/experiments/addr-reads.ts (its compare byte must be its own bank's alone at that address).
+ * is tried by src/experiments/hack-try.ts; `$C000-$FFFF` is the fixed bank 7, so a code there takes
+ * only where it is meant; a code at `$8000-$BFFF` has its compare byte in one bank only (bank 2 for
+ * all of these, src/known-codes.ts) and is checked over the whole run by
+ * src/experiments/addr-reads.ts.
  */
 import { decode, type Code } from './game-genie.ts';
 
@@ -19,47 +20,38 @@ export interface Set {
 
 export const SETS: Record<string, Set> = {
   // --- The known codes (GameHacking.org, fceux/KNOWN-CODES.md), as they are. ---
-  // Infinite energy (Galoob): the hearts are sprites of the page `$0200` (`$D131,X` the last one's
-  // place); a hit (`$D07A`) finds the last heart still shown and hides it, `LDA #$F8 / STA $0200,Y`
-  // — the code makes it `LDA #$18`, the heart stays on its row.
-  energy: { codes: G('AOEITEEN'), by: 'Galoob' },
-  // Infinite lives (Ramdemann): a life lost is `LDA $05A0,Y / SBC #$01 / STA $05A0,Y` at `$D211`;
-  // `STA` → `NOP $05A0,Y` (`$0C`), the count stays.
-  lives: { codes: G('GAOITXOO'), by: 'Ramdemann' },
-  // Mega-jump (Galoob): a jump starts with the speed `LDA #$06 / STA $0560,X` at `$C9AE`: 6 → 10.
-  megaJump: { codes: G('ZEXKNPTE'), by: 'Galoob' },
-  // Jump in midair (Abystus): `$CC44 LDA #$01 / STA $54,X` (in the air) → `LDA #$00`, and `$C9A8`.
-  airJump: { codes: G('AAKGSGPA', 'SXXKEOZA'), by: 'Abystus' },
-  // Walk through walls (Mezmorize): the wall tests at `$EE0E` and `$EE3E` (`BEQ` → `BNE`).
-  walls: { codes: G('EIEVVTEY', 'EIUVVTEY'), by: 'Mezmorize' },
-  // Slow motion (Mezmorize): the NMI's task counters at `$C0AE` (`BNE` → `BEQ` at `$C0B2`).
-  slow: { codes: G('ENUGZAEI'), by: 'Mezmorize' },
-  // Select shows a debug mode (Mezmorize): `$8992` of bank 2.
-  debug: { codes: G('PEOAXOGA'), by: 'Mezmorize' },
-  // No enemies (Mezmorize): the spawner's walk at `$8094` of bank 4 (`BEQ` → `BNE`).
-  noEnemies: { codes: G('ESOAGAEY'), by: 'Mezmorize' },
-  // Boss one-hit kill (Letzter_wunsch): four codes.
-  bossOneHit: { codes: G('GEKTTIAA', 'VVKVASTU', 'TUKVGSVV', 'SXKVPISA'), by: 'Letzter_wunsch' },
-  // Hit anywhere (Abystus): three codes.
-  hitAnywhere: { codes: G('GXSNNPEL', 'ASVYVPEP', 'EYOEETEL'), by: 'Abystus' },
-  // X-ray vision (Mezmorize): the items under the crates seen through them; the alt code is bank 6's
-  // alone (the first one's compare is in banks 4 and 6, STATUS §10).
-  xray: { codes: G('ENSEXLEI'), by: 'Mezmorize' },
-  // Invincibility (VisitntX): `$80DA` of bank 5.
-  invincible: { codes: G('ESSEZAEY'), by: 'VisitntX' },
+  // Infinite hearts (Galoob): a hit is `LDA $03D4,X / BEQ / DEC $03D4,X` at `$B09E` of bank 2 (the
+  // slot's hit points, Chip's slot 0); `DEC` → `LDA $03D4,Y`, the count stays.
+  energy: { codes: G('OUXLLEVS'), by: 'Galoob' },
+  // The same byte made `CMP $03D4,X` (VisitntX) and `LDA $03D4,X` (Letzter_wunsch).
+  energyCmp: { codes: G('SSXLLEVS'), by: 'VisitntX' },
+  energyLda: { codes: G('SUXLLEVS'), by: 'Letzter_wunsch' },
+  // Infinite lives (Fender_178): a life lost is `DEC $A7,X` at `$AEC4` of bank 2; → `LAX $A7,Y`.
+  lives: { codes: G('NXKZKTVI'), by: 'Fender_178' },
+  // Infinite lives on all stages (Ramdemann): `$AEC4`, `$B0A8` (bank 2) and `$D5C1`.
+  livesAll: { codes: G('SXKZKTVI', 'SXXUAAVI', 'OUKIPSOO'), by: 'Ramdemann' },
+  // Invincibility (Ugetab): `$A89F LDA $03C8,Y / BEQ $A8C6` (bank 2), a hit's damage; `BEQ` → `BNE`.
+  invincible: { codes: G('ESXZXAEY'), by: 'Ugetab' },
+  // Jump twice as high (Cyperium): the fall `LDA $035C,X / ADC #$06 / STA $035C,X` at `$B06D` of
+  // bank 2 (the y speed); 6 → 3, half the pull.
+  highJump: { codes: G('LANLPATA'), by: 'Cyperium' },
+  // Jump in mid-air (Cyperium, the alt): three bytes of `$B080-$B086` (bank 2).
+  airJump: { codes: G('GUELAEEK', 'PEELZAAZ', 'PEELTAPO'), by: 'Cyperium' },
+  // Hover while A is held (Cyperium): `$AB96` of bank 2.
+  hover: { codes: G('AEOZVUYZ'), by: 'Cyperium' },
+  // Walk through walls (Mezmorize): the test `$C83A LDA $0308,X / BNE $C8AA` → `BEQ`.
+  walls: { codes: G('EYUKSAEI'), by: 'Mezmorize' },
+  // One-hit kill (Letzter_wunsch): a hit takes `$03C8,Y` from `$03D4,X` (`$EE4B-$EE51`); the codes
+  // make it `NOP / LDA #$00`: every hit leaves 0.
+  oneHit: { codes: G('XTKVVVON', 'OZKVNVEK', 'AASTETLA'), by: 'Letzter_wunsch' },
+  // Beat a level automatically (nolberto82): `$D2E2` and `$F5EE`.
+  beatLevel: { codes: G('ENVIZZAL', 'LEVNTITA'), by: 'nolberto82' },
 };
 
 // --- Our own (STATUS §11). ---
 /**
- * Runs faster: a step sets the speed `$0540:$0530` (px:fraction a frame) to 1.CC (`$C909 LDA #$CC /
- * STA $0530,X`, `$C90E LDA #$01 / STA $0540,X`, src/who-writes.ts 250 254 4f0 4f0 → `$F21E-$F238`
- * adds it to the x `$04F0:$0470` each frame). The whole part 1 → 2 or 3: 2.8 or 3.8 px a frame.
+ * Start on any stage: a new game sets the branch bits `$E4`, the scene `$71` and the stage `$72` with
+ * `$F580 LDA #$00 / STA $E4 / STA $71 / STA $72`; the value at `$F581` (compare `$00`) is the stage
+ * (src/experiments/stage-start.ts: each of 1-8 loads its stage's first area).
  */
-SETS.run2 = { codes: [P(0xc90f, 0x02, 0x01)], by: 'ours' };
-SETS.run3 = { codes: [P(0xc90f, 0x03, 0x01)], by: 'ours' };
-
-/**
- * Start on any zone (hybrid's template `?AEKLTA?`, found again here: STATUS §7). The game's start
- * sets the zone with `$C60A LDA #$00 / STA $31`; the value at `$C60B` is the zone.
- */
-for (let z = 1; z <= 10; z++) SETS[`zone${z}`] = { codes: [P(0xc60b, z, 0x00)], by: 'hybrid' };
+for (let n = 1; n <= 8; n++) SETS[`stage${n + 1}`] = { codes: [P(0xf581, n, 0x00)], by: 'ours' };

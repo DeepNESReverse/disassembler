@@ -174,8 +174,8 @@ movie frame f.
   reached), `$06`, `$0D`, `$20`, `$21` (22 entries), `$22`, `$23`, `$2E`, `$32`, `$35`, `$36`, `$3E`
   are spawned but draw nothing (debt: what they do).
 - Names (`src/kind-names.ts`) read off the pictures; duplicates and the per-stage hearts are folded:
-  **94 rows** — Chip ×2, 10 bosses, 28 enemies, 18 hazards, 3 things to pick up and throw (the star,
-  the red ball, a crate lifted off the map), 25 shots, 9 others.
+  **94 rows** — Chip ×2, 10 bosses, 25 enemies, 13 hazards, 3 things to pick up and throw (the star,
+  the red ball, a crate lifted off the map), 26 shots, 15 others.
 - `src/objects-preview.ts` → `objects.webp`, the chapter's card (21 kinds).
 
 ## 9. The items on the maps (`src/items.ts` → `out/levels/items.json`, the page's layer)
@@ -184,3 +184,45 @@ movie frame f.
   at 936, 81); the run meets both (frames 2 471 and 35 934) and takes neither. **The crates are blocks
   of the map**, put there by the block list (§4); lifted, a crate becomes an object (`hA602`, `h8F8F`,
   `h92E0`). What a crate gives is not in the lists (debt).
+
+## 10. The known codes (`fceux/KNOWN-CODES.md`, `src/known-codes.ts`, `src/experiments/hack-try.ts`)
+
+- **Gathered** from GameHacking.org's page for this cartridge (https://gamehacking.org/game/29238,
+  CRC32 `FC5783A7` = our PRG+CHR's): 63 entries (55 Game Genie codes, the rest RAM values), read in
+  the app's browser pane. The page's notes were not opened; the Galoob book scans, TASVideos'
+  resources, Data Crystal and TCRF were not read (debt).
+- **Against the cartridge** (`src/known-codes.ts`, `runs/known-codes.txt`): all 55 Game Genie codes
+  have their compare byte at their address in exactly one bank — the fixed bank for `$C000-$FFFF`,
+  bank 2 for every one at `$8000-$BFFF` — so none takes anywhere but where it is meant.
+- **Measured** on the headless NES (`src/experiments/hack-try.ts <set> …`; hearts `$03D4` — the slots'
+  hit points, Chip's slot 0 — lives `$A7`; the run's hits are on frames 1 211 and 2 367, `$03D4`
+  3 → 2 → 1, each followed by 64 frames of blinking, `$D8`):
+
+  | code | by | patch | measured |
+  |---|---|---|---|
+  | SUXLLEVS | Letzter_wunsch | bank 2 `$B0A3 DEC $03D4,X` → `LDA $03D4,X` | run 1 150-2 500: the game 3 → 2 → 1 hearts, with it 3 and 3 lives |
+  | OUXLLEVS | Galoob | the same byte → `LDA $03D4,Y` | 3 hearts kept, but the lives go 3 → 2 → 1: Y reads a 0, the `BNE` after it falls through to the death's `DEC $A7,X` at `$B0A8` — **works differently** |
+  | SSXLLEVS | VisitntX | the same byte → `CMP $03D4,X` | as Galoob's: a life lost at every hit |
+  | NXKZKTVI | Fender_178 | bank 2 `$AEC4 DEC $A7,X` | one heart left (`--poke 3d4:1`), the hit on 1 211: lives 3 → 2 with it too — the death by hearts is `$B0A8`, not `$AEC4` |
+  | SXKZKTVI SXXUAAVI OUKIPSOO | Ramdemann | `$AEC4`, `$B0A8` (bank 2), `$D5C1` | the same death: lives stay 3 |
+  | ESXZXAEY | Ugetab | bank 2 `$A8A2 BEQ` → `BNE` (a hit's damage `$03C8,Y`) | run 1 150-1 300: 3 hearts and no knock-back for 2; the run then parts (Chip falls into a pit on ~2 000) |
+  | LANLPATA | Cyperium | bank 2 `$B070 ADC #$06` → `#$03` (the pull on the y speed `$035C`) | stage 1's start, A held 30 frames: up 124 px for 67, 55 frames in the air for 40 |
+  | GUELAEEK PEELZAAZ PEELTAPO | Cyperium | bank 2 `$B080-$B086` | A tapped three times: the jumps add up, up 100 px |
+  | EYUKSAEI | Mezmorize | `$C83D BNE` → `BEQ` | Right held at stage 1's start: through the wall at x 58 to 104 — and through the floor: a life lost on frame ~480 (left out of the cheats) |
+  | XTKVVVON OZKVNVEK AASTETLA | Letzter_wunsch | `$EE4B-$EE51`: a hit leaves 0 | stage 2's boss falls by frame 8 100 (STAGE CLEAR, `$40` = 5), in the game on 9 341; the cook of stage 1 falls on the same frame either way |
+
+- The other 45 known codes are bank-checked only (`runs/known-codes.txt`), not measured.
+
+## 11. Our own hacks (`src/hack-sets.ts`, `cheats.json`, `fceux/GAME-GENIE.md`, `src/hacks.ts`)
+
+- **Start on any stage**: a new game sets the branch bits `$E4`, the scene `$71` and the stage `$72`
+  with `$F580 LDA #$00 / STA $E4 / STA $71 / STA $72` (`src/who-writes.ts 180 300 72 72`: frame 214,
+  `$F586`). The value at `$F581` (compare `$00`) is the stage: `src/experiments/stage-start.ts 0 … 8`
+  loads each stage's own first area after its story scene (`runs/stage-start/`: `$BD9D` then `$BA32`
+  for stage 2 … `$BE33` then `$BC71` for stage 9). GameHacking.org's "Level Modifier" is `$0072` held
+  in RAM; this is the Genie form.
+- `src/cheats.ts` → `cheats.json`: 14 cheats, 20 codes, ROM `62298489…`; every code is in
+  `fceux/GAME-GENIE.md` (the build fails otherwise).
+- `src/hacks.ts <dir>` → the Hacks chapter: 6 hacks, 4 clips (hearts, invincible, jumps ×3 side by
+  side, one-hit on stage 2's boss) and eight stills of the stage starts. The clips are not yet seen
+  by the user.

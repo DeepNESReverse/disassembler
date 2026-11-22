@@ -1,18 +1,19 @@
 /**
  * A hack set (src/hack-sets.ts) tried on the run: the game and the game with the set, from movie
- * frame `from` to `to`, side by side every `every` frames — the RAM cells given (hex) and Chip's
- * place. Pads: the run's own, or a script `n:buttons,…` from `from` on (buttons: A 1, B 2, Select 4,
- * Start 8, Up 16, Down 32, Left 64, Right 128).
- *   node --experimental-strip-types --no-warnings src/experiments/hack-try.ts <set> <from> <to> [--every n] [--pads n:b,…] [--cells a,b,…] [--zone z]
- * `--zone z`: start zone z from the title (src/experiments/zone-start.ts) instead of the run's zones;
- * `from`/`to` count from the power-on as always.
- * `--poke a:v,…` (hex): RAM written once at `from` (e.g. hearts taken away: `20c:f8,210:f8`).
- * `obj`: the live slots 6-15 (`$04D0` bit 7, STATUS §7).
- * Hearts: the page's `$0208/$020C/$0210` at `$18` (shown) or `$F8` (lost), STATUS §10.
+ * frame `from` to `to`, side by side every `every` frames — Chip's hearts `$03D4`, lives `$A7`, the
+ * live slots, his place (the camera + slot 0's place on the screen, STATUS §6), and the RAM cells
+ * given (hex). Pads: the run's own, or a script `n:buttons,…` from `from` on (buttons: A 1, B 2,
+ * Select 4, Start 8, Up 16, Down 32, Left 64, Right 128).
+ *   node --experimental-strip-types --no-warnings src/experiments/hack-try.ts <set> <from> <to> [--every n] [--pads n:b,…] [--cells a,b,…] [--stage n] [--poke a:v,…]
+ * `--stage n`: start stage n (0-8) from the title (src/experiments/stage-start.ts) instead of the
+ * run's; `from`/`to` count from the power-on as always. `--poke a:v,…` (hex): RAM written once at
+ * `from` (e.g. one heart left: `3d4:1`).
  */
 import { Run } from '../run.ts';
 import { gameGenie } from '../game-genie.ts';
 import { SETS } from '../hack-sets.ts';
+import { startStage } from './stage-start.ts';
+import { ramCamera } from '../camera.ts';
 
 const args = process.argv.slice(2);
 const opt = (k: string) => (args.includes(k) ? args[args.indexOf(k) + 1] : undefined);
@@ -21,23 +22,20 @@ const from = Number(fromS);
 const to = Number(toS);
 const every = Number(opt('--every') ?? 10);
 const cells = (opt('--cells') ?? '').split(',').filter(Boolean).map((h) => parseInt(h, 16));
-const zone = opt('--zone');
+const stage = opt('--stage');
 const script = opt('--pads');
 const pokes = (opt('--poke') ?? '').split(',').filter(Boolean).map((p) => p.split(':').map((h) => parseInt(h, 16)));
 
 function make(on: boolean): Run {
-  const run = new Run();
-  const codes = [...(zone !== undefined ? [{ address: 0xc60b, value: Number(zone), compare: 0 }] : []), ...(on ? SETS[set].codes ?? [] : [])];
-  if (zone !== undefined) for (let f = 85; f < run.pads.length; f++) run.pads[f] = 0;
+  const run = stage !== undefined ? startStage(Number(stage), false).run : new Run();
   if (script) {
     let f = from + 1;
     for (const part of script.split(',')) {
       const [n, b] = part.split(':').map(Number);
-      for (let i = 0; i < n; i++, f++) run.pads[f] = b;
+      for (let i = 0; i < n; i++, f++) run.pads[f - 1] = b;
     }
   }
-  run.to(Math.min(from, 84));
-  if (codes.length) gameGenie(run.m, codes);
+  if (on && SETS[set].codes) gameGenie(run.m, SETS[set].codes!);
   for (const [a, v] of (on ? SETS[set].ram : undefined) ?? []) run.m.pins.set(a, v);
   return run;
 }
@@ -49,12 +47,12 @@ for (const r of runs) {
 }
 const show = (r: Run) => {
   const m = r.m.ram;
-  const hearts = [0x208, 0x20c, 0x210].filter((a) => m[a] === 0x18).length;
-  const x = (m[0x500] << 8) | m[0x4f0];
-  const y = m[0x520] * 240 + m[0x510];
+  const cam = ramCamera(m);
+  const x = cam.x + ((((m[0x320] << 8) | m[0x314]) << 16) >> 16);
+  const y = cam.y + ((((m[0x308] << 8) | m[0x2fc]) << 16) >> 16);
   let objs = 0;
-  for (let s = 6; s < 16; s++) if (m[0x4d0 + s] & 0x80) objs++;
-  return `${hearts}♥ ${objs} obj x ${x} y ${y} ` + cells.map((a) => `${a.toString(16)}:${m[a].toString(16).padStart(2, '0')}`).join(' ');
+  for (let s = 1; s < 12; s++) if (m[0x2f0 + s] & 0x0f) objs++;
+  return `${m[0x3d4]}♥ ${m[0xa7]} lives $40 ${m[0x40]} ${objs} obj x ${x} y ${y} ` + cells.map((a) => `${a.toString(16)}:${m[a].toString(16).padStart(2, '0')}`).join(' ');
 };
 for (let f = from; f <= to; f += every) {
   for (const r of runs) r.to(f);

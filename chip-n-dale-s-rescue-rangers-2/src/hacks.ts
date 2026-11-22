@@ -1,12 +1,12 @@
 /**
  * The hacks for xrom.dev (its Hacks chapter): cheats.json's cheats, each with what it gives, what the
  * game does without it, and a short clip of it at work — the headless NES from a frame of the run (or
- * a zone started from the title), the cheats on, the pads scripted — so a visitor sees at once what
+ * a stage started from the title), the cheats on, the pads scripted — so a visitor sees at once what
  * a code does (STATUS §10-§11).
- *   node --experimental-strip-types --no-warnings src/hacks.ts <dir> [ids|none]   (e.g. ~/xrom/public/hacks/chip-n-dale-s-rescue-rangers)
+ *   node --experimental-strip-types --no-warnings src/hacks.ts <dir> [ids|none]   (e.g. ~/xrom/public/hacks/chip-n-dale-s-rescue-rangers-2)
  *
  * Out: <dir>/hacks.json and per clip <id>.mp4 (H.264, the NES picture ×2 by nearest pixels, no sound,
- * 60 fps) with <id>.png, its poster; the zone starts as stills. The clips go through the player's
+ * 60 fps) with <id>.png, its poster; the stage starts as stills. The clips go through the player's
  * own Cheats (alien-3/src/play/cheats.ts) with the codes of cheats.json: what is shown is what the
  * codes do. RoboCop 3's src/hacks.ts is the model.
  */
@@ -17,6 +17,8 @@ import { encodePng } from '../libs/nes/src/png.ts';
 import { WIDTH } from '../libs/nes/src/ppu.ts';
 import { Cheats, type CheatFile } from '../../alien-3/src/play/cheats.ts';
 import { Run } from './run.ts';
+import { startStage } from './experiments/stage-start.ts';
+import { LEVELS } from './maps.ts';
 
 const out = resolve(process.argv[2] ?? 'out/hacks');
 mkdirSync(out, { recursive: true });
@@ -30,6 +32,8 @@ type Pads = [number, number][];
 interface Clip {
   /** The cheats on (with their needs, as the player turns them on). */
   cheats: string[];
+  /** A stage (0-8) started from the title instead of the run (src/experiments/stage-start.ts). */
+  stage?: number;
   /** The run's frame the clip starts from, the pads from there, and which frames are shown. */
   from: number;
   pads: Pads;
@@ -63,129 +67,82 @@ interface Hack {
   fceuxOnly?: string;
 }
 
-/** A zone's start: the title's Start is taken on frame 85; Chip stands at x 24 from frame 240. */
-const ZONE0 = 84;
+/** Stage 1 from the title (src/experiments/stage-start.ts): its first area loads on frame 376. */
+const STAGE1 = 376;
 const HACKS: Hack[] = [
   {
     id: 'start',
-    of: ['zone-a', 'zone-b', 'zone-c', 'zone-d', 'zone-e', 'zone-f', 'zone-g', 'zone-h', 'zone-i', 'zone-j'],
-    name: 'Start in any zone',
-    gives: 'A new game begins in the zone you pick — the three the map lets you skip (A, C, E) too. After it the map takes you on as in the game.',
-    game: 'Always zone 0 first, then the map.',
+    of: ['stage-2', 'stage-3', 'stage-4', 'stage-5', 'stage-6', 'stage-7', 'stage-8', 'stage-9'],
+    name: 'Start on any stage',
+    gives: 'A new game begins with the stage you pick, its story scene first. The stages after it follow as in the game.',
+    game: 'Always the diner first.',
   },
   {
     id: 'energy',
     of: ['energy'],
-    name: 'Infinite energy',
+    name: 'Infinite hearts',
     gives: 'A hit never takes a heart away: Chip keeps all three.',
     game: 'Three hearts; each hit takes one, and with none left Chip loses a life.',
-    // The run's own hits on the wires of zone 0, frames 2 042 and 2 242: the game drops to one heart.
-    clip: { cheats: ['energy'], from: 1990, pads: [[400, -1]], show: [2010, 2290], poster: 2260, band: [0, 240], compare: true, labelsBelow: true },
+    // The run's own hit in the diner's kitchen, frame 1 211: the game drops to two hearts.
+    clip: { cheats: ['energy'], from: 1150, pads: [[300, -1]], show: [1180, 1290], poster: 1240, band: [0, 240], compare: true, labelsBelow: true },
   },
   {
     id: 'invincible',
     of: ['invincible'],
-    name: 'Invincible after the first hit',
-    gives: 'After the first hit Chip blinks for good, and while he blinks nothing hurts him.',
-    game: 'After a hit he blinks for a second (60 frames), then can be hurt again.',
-    clip: { cheats: ['invincible'], from: 1990, pads: [[400, -1]], show: [2030, 2300], poster: 2280, band: [0, 240], compare: true, labelsBelow: true },
+    name: 'Invincible',
+    gives: 'Hits do Chip no harm: he is not knocked back and keeps his hearts. A pit still takes a life.',
+    game: 'A hit knocks him back and takes a heart.',
+    clip: { cheats: ['invincible'], from: 1150, pads: [[300, -1]], show: [1180, 1290], poster: 1240, band: [0, 240], compare: true, labelsBelow: true },
   },
   {
     id: 'lives',
     of: ['lives'],
     name: 'Infinite lives',
-    gives: 'A life lost is not counted: the lives never run down.',
+    gives: 'A life lost is not counted, whether the hearts ran out or Chip fell.',
     game: 'Each life lost is one fewer; with none left the game asks to continue.',
   },
   {
     id: 'jump',
-    of: ['mega-jump', 'air-jump'],
+    of: ['high-jump', 'air-jump'],
     name: 'Higher jumps',
-    gives: 'The mega-jump goes 2.2 times as high (146 px for 67); with the other code A in the air jumps again.',
+    gives: 'Jump twice as high: half the pull, 124 px for 67. Or jump again in mid-air with A.',
     game: 'One jump, 67 px, and no other till he lands.',
-    // Zone 0's start: A held 20 frames, let go 10, held 20 again.
+    // Stage 1's start: A held 24 frames, let go 6, held 24 again.
     clip: {
       cheats: [],
-      from: ZONE0,
-      pads: [[156, 0], [20, 1], [10, 0], [20, 1], [80, 0]],
-      show: [236, 330],
-      poster: 262,
+      stage: 0,
+      from: STAGE1 + 40,
+      pads: [[30, 0], [24, 1], [6, 0], [24, 1], [80, 0]],
+      show: [STAGE1 + 60, STAGE1 + 150],
+      poster: STAGE1 + 95,
       band: [0, 240],
       cols: [0, 96],
-      variants: [[], ['mega-jump'], ['air-jump']],
+      variants: [[], ['high-jump'], ['air-jump']],
       side: true,
-      labels: ['the game', 'mega', 'midair'],
+      labels: ['the game', 'high', 'mid-air'],
     },
   },
   {
-    id: 'walls',
-    of: ['walls'],
-    name: 'Walk through walls',
-    gives: 'Walls and crates no longer stop Chip: he walks on through them.',
-    game: 'A wall or a stack of crates stops him; he has to jump or lift a crate.',
-    // Zone 0's start, Right held: the game stops him at the crates at x 216.
-    clip: { cheats: ['walls'], from: ZONE0, pads: [[156, 0], [300, 128]], show: [300, 470], poster: 440, band: [96, 144], compare: true },
-  },
-  {
-    id: 'run',
-    of: ['run-2', 'run-3'],
-    name: 'Runs faster',
-    gives: 'Chip runs 2.8 or 3.8 px a frame — half as fast again, or twice as fast — the camera keeping up.',
-    game: 'He runs 1.8 px a frame.',
-    // Zone 0's start, Right held; cut before the camera starts to follow the fastest one.
-    clip: {
-      cheats: [],
-      from: ZONE0,
-      pads: [[156, 0], [200, 128]],
-      show: [240, 284],
-      poster: 280,
-      band: [136, 72],
-      variants: [[], ['run-2'], ['run-3']],
-      labels: ['the game', '×1.5', '×2'],
-    },
-  },
-  {
-    id: 'slow',
-    of: ['slow'],
-    name: 'Slow motion',
-    gives: 'The whole game runs at half speed: Chip, the enemies, the camera.',
-    game: 'Full speed.',
-    clip: { cheats: ['slow'], from: ZONE0, pads: [[156, 0], [300, 128]], show: [240, 360], poster: 340, band: [96, 144], compare: true },
-  },
-  {
-    id: 'no-enemies',
-    of: ['no-enemies'],
-    name: 'No enemies',
-    gives: 'The zones place nothing: no enemies, no apples, nothing under the crates.',
-    game: 'Each zone’s list places its enemies and things as the camera comes near.',
-    // The run's own pads on zone 0's street: the mechanical bulldogs and mice come; with the code none.
-    clip: { cheats: ['no-enemies'], from: 280, pads: [[400, -1]], show: [300, 560], poster: 470, band: [0, 240], compare: true, labelsBelow: true },
-  },
-  {
-    id: 'boss-one-hit',
-    of: ['boss-one-hit'],
-    name: 'Bosses fall at one hit',
-    gives: 'One hit finishes a boss.',
-    game: 'Five hits, each followed by a second when the boss cannot be hurt.',
-    // Zone 0's boss in the run: the game's fifth hit on frame 4 249; with the codes the first ends it.
-    clip: { cheats: ['boss-one-hit'], from: 3990, pads: [[400, -1]], show: [4000, 4290], poster: 4240, band: [0, 240], compare: true, labelsBelow: true },
+    id: 'one-hit',
+    of: ['one-hit'],
+    name: 'One hit kills',
+    gives: 'Every hit leaves nothing: an enemy or a boss falls at the first.',
+    game: 'Bosses take several hits; stage 2’s boss falls on frame 9 341 of the run.',
+    // Stage 2's boss in the run: with the codes it falls by frame 8 100.
+    clip: { cheats: ['one-hit'], from: 7614, pads: [[900, -1]], show: [7900, 8160], poster: 8120, band: [0, 240], compare: true, labelsBelow: true },
   },
 ];
 
-/** The page's groups: the zones, Chip's own, the zones' things. */
+/** The page's groups: the stages, Chip's own, the rest. */
 const GROUP_OF: Record<string, string> = {
-  start: 'Zones',
+  start: 'Stages',
   energy: 'Chip',
   invincible: 'Chip',
   lives: 'Chip',
   jump: 'Chip',
-  walls: 'Chip',
-  run: 'Chip',
-  slow: 'Other',
-  'no-enemies': 'Other',
-  'boss-one-hit': 'Other',
+  'one-hit': 'Other',
 };
-const GROUPS = ['Zones', 'Chip', 'Other'];
+const GROUPS = ['Stages', 'Chip', 'Other'];
 
 const byId = new Map(file.cheats.map((c) => [c.id, c]));
 const withNeeds = (ids: string[]) => {
@@ -201,12 +158,12 @@ const withNeeds = (ids: string[]) => {
 
 /**
  * The frames of a clip: the run to `from`, the cheats on, the pads, the NES pictures. A clip from a
- * zone's start (`from` 84, before the title's Start is taken) has its pads from there scripted.
+ * stage started from the title (`stage`) has its pads from `from` on scripted.
  */
 function frames(c: Clip, each: (f: number, px: Uint32Array) => void) {
-  const run = new Run();
+  const run = c.stage !== undefined ? startStage(c.stage, false).run : new Run();
   let f = c.from + 1;
-  for (const [n, b] of c.pads) for (let i = 0; i < n; i++, f++) if (b >= 0) run.pads[f] = b;
+  for (const [n, b] of c.pads) for (let i = 0; i < n; i++, f++) if (b >= 0) run.pads[f - 1] = b;
   run.to(c.from);
   new Cheats(run.m as never).set(withNeeds(c.cheats).map((id) => byId.get(id)!));
   for (let g = c.from + 1; g <= c.show[1]; g++) {
@@ -315,15 +272,16 @@ for (const h of HACKS) {
   rows.push(row);
 }
 
-/** Each zone's start as its code begins it: the title's own presses of the run, then nothing. */
-const ZONE_STILLS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'].map((z) => [`zone-${z}`, `zone ${z.toUpperCase()}`] as const);
+/** Each stage's start as its code begins it: the title's presses of the run, Start to pass the story scene, then nothing. */
+const STAGE_STILLS = [2, 3, 4, 5, 6, 7, 8, 9].map((n) => [`stage-${n}`, `stage ${n}, ${LEVELS[n - 1].label.replace(/^Stage \d+ — /, '')}`, n - 1] as const);
 if (!only || only.includes('start')) {
-  for (const [id] of ZONE_STILLS)
-    frames({ cheats: [id], from: 84, pads: [[600, 0]], show: [290, 290], poster: 290, band: [0, 240] }, (_f, px) =>
-      writeFileSync(resolve(out, `${id}.png`), encodePng(px.subarray(0, 240 * 256), 256, 240, 1)),
-    );
+  for (const [id, , n] of STAGE_STILLS) {
+    const s = startStage(n, false);
+    s.run.to(s.play + 40);
+    writeFileSync(resolve(out, `${id}.png`), encodePng(s.run.m.ppu.pixels.subarray(0, 240 * 256), 256, 240, 1));
+  }
 }
-Object.assign(rows.find((r) => r.id === 'start')!, { stills: ZONE_STILLS.map(([id, label]) => ({ src: `${id}.png`, label, width: 256, height: 240 })) });
+Object.assign(rows.find((r) => r.id === 'start')!, { stills: STAGE_STILLS.map(([id, label]) => ({ src: `${id}.png`, label, width: 256, height: 240 })) });
 
 writeFileSync(
   resolve(out, 'hacks.json'),

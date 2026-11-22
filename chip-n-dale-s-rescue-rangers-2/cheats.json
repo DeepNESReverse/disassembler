@@ -1,0 +1,138 @@
+{
+  "game": "Chip ’n Dale Rescue Rangers 2",
+  "for": "the USA cartridge",
+  "roms": [
+    "62298489faf7a482af33be307631d7ff5d9003f6"
+  ],
+  "source": "chip-n-dale-s-rescue-rangers-2/STATUS.md §10-§11, fceux/GAME-GENIE.md",
+  "cheats": [
+    {
+      "id": "energy",
+      "name": "Infinite hearts",
+      "note": "a hit never takes a heart away (Letzter_wunsch’s code, §10)",
+      "genie": [
+        "SUXLLEVS"
+      ]
+    },
+    {
+      "id": "invincible",
+      "name": "Invincible",
+      "note": "hits do no harm; pits and falls still do (Ugetab’s code, §10)",
+      "genie": [
+        "ESXZXAEY"
+      ]
+    },
+    {
+      "id": "lives",
+      "name": "Infinite lives",
+      "note": "a life lost is not counted, whatever took it (Ramdemann’s codes, §10)",
+      "genie": [
+        "SXKZKTVI",
+        "SXXUAAVI",
+        "OUKIPSOO"
+      ]
+    },
+    {
+      "id": "high-jump",
+      "name": "Jump twice as high",
+      "pick": "jump",
+      "note": "half the pull: 124 px for 67 (Cyperium’s code, §10)",
+      "genie": [
+        "LANLPATA"
+      ]
+    },
+    {
+      "id": "air-jump",
+      "name": "Jump in mid-air",
+      "pick": "jump",
+      "note": "A in the air jumps again (Cyperium’s codes, §10)",
+      "genie": [
+        "GUELAEEK",
+        "PEELZAAZ",
+        "PEELTAPO"
+      ]
+    },
+    {
+      "id": "one-hit",
+      "name": "One hit kills",
+      "note": "every hit leaves nothing: enemies and bosses fall at once (Letzter_wunsch’s codes, §10)",
+      "genie": [
+        "XTKVVVON",
+        "OZKVNVEK",
+        "AASTETLA"
+      ]
+    },
+    {
+      "id": "stage-2",
+      "name": "Start on stage 2",
+      "pick": "start",
+      "note": "a new game begins with stage 2, the pipes (ours, §11)",
+      "genie": [
+        "PEEYPIAA"
+      ]
+    },
+    {
+      "id": "stage-3",
+      "name": "Start on stage 3",
+      "pick": "start",
+      "note": "a new game begins with stage 3, the ship (ours, §11)",
+      "genie": [
+        "ZEEYPIAA"
+      ]
+    },
+    {
+      "id": "stage-4",
+      "name": "Start on stage 4",
+      "pick": "start",
+      "note": "a new game begins with stage 4, the warehouse (ours, §11)",
+      "genie": [
+        "LEEYPIAA"
+      ]
+    },
+    {
+      "id": "stage-5",
+      "name": "Start on stage 5",
+      "pick": "start",
+      "note": "a new game begins with stage 5, the mansion (ours, §11)",
+      "genie": [
+        "GEEYPIAA"
+      ]
+    },
+    {
+      "id": "stage-6",
+      "name": "Start on stage 6",
+      "pick": "start",
+      "note": "a new game begins with stage 6, the clock tower (ours, §11)",
+      "genie": [
+        "IEEYPIAA"
+      ]
+    },
+    {
+      "id": "stage-7",
+      "name": "Start on stage 7",
+      "pick": "start",
+      "note": "a new game begins with stage 7, the mine (ours, §11)",
+      "genie": [
+        "TEEYPIAA"
+      ]
+    },
+    {
+      "id": "stage-8",
+      "name": "Start on stage 8",
+      "pick": "start",
+      "note": "a new game begins with stage 8, the future city (ours, §11)",
+      "genie": [
+        "YEEYPIAA"
+      ]
+    },
+    {
+      "id": "stage-9",
+      "name": "Start on stage 9",
+      "pick": "start",
+      "note": "a new game begins with stage 9, Fat Cat’s fortress (ours, §11)",
+      "genie": [
+        "AEEYPIAE"
+      ]
+    }
+  ]
+}
