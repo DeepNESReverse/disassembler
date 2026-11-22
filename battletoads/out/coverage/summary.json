@@ -1,0 +1,76 @@
+{
+ "frames": 78031,
+ "listingInstructions": 24820,
+ "ran": 20558,
+ "percent": 82.83,
+ "ranOutsideListingCode": 9,
+ "ranFromRam": 107,
+ "banks": [
+  {
+   "bank": 0,
+   "code": 13465,
+   "ran": 11060,
+   "percent": 82.1,
+   "ranOutside": 0
+  },
+  {
+   "bank": 1,
+   "code": 508,
+   "ran": 471,
+   "percent": 92.7,
+   "ranOutside": 0
+  },
+  {
+   "bank": 2,
+   "code": 1973,
+   "ran": 1808,
+   "percent": 91.6,
+   "ranOutside": 0
+  },
+  {
+   "bank": 3,
+   "code": 1821,
+   "ran": 1715,
+   "percent": 94.2,
+   "ranOutside": 0
+  },
+  {
+   "bank": 4,
+   "code": 137,
+   "ran": 91,
+   "percent": 66.4,
+   "ranOutside": 0
+  },
+  {
+   "bank": 5,
+   "code": 1957,
+   "ran": 1793,
+   "percent": 91.6,
+   "ranOutside": 0
+  },
+  {
+   "bank": 6,
+   "code": 4191,
+   "ran": 3002,
+   "percent": 71.6,
+   "ranOutside": 0
+  },
+  {
+   "bank": 7,
+   "code": 768,
+   "ran": 618,
+   "percent": 80.5,
+   "ranOutside": 9
+  }
+ ],
+ "functions": 624,
+ "functionsRan": 553,
+ "functionsNeverRan": 71,
+ "placeholderFunctions": 232,
+ "placeholderFunctionsRan": 187,
+ "runsAsData": 4,
+ "neverRanBlocks": 430,
+ "ramTouched": 2048,
+ "ramUnnamed": 739,
+ "ramNeverTouched": 0
+}

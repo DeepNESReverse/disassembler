@@ -1,0 +1,394 @@
+{
+ "source": "/Users/alex.m/battletoads_mega_hack copy/battletoads-tools-next/public/levels-v2",
+ "levels": [
+  {
+   "n": 1,
+   "level": 1,
+   "id": 1,
+   "room": null,
+   "label": "Level 1 — Ragnarok’s Canyon",
+   "w": 2048,
+   "h": 352,
+   "pieces": [
+    {
+     "file": "level01/map.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 352
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "level": 2,
+   "id": 2,
+   "room": null,
+   "label": "Level 2 — Wookie Hole",
+   "w": 256,
+   "h": 7152,
+   "pieces": [
+    {
+     "file": "level02/map.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 7152
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "level": 3,
+   "id": 3,
+   "room": null,
+   "label": "Level 3 — Turbo Tunnel",
+   "w": 65024,
+   "h": 224,
+   "pieces": [
+    {
+     "file": "level03/map-0.png",
+     "x": 0,
+     "y": 0,
+     "w": 8192,
+     "h": 224
+    },
+    {
+     "file": "level03/map-1.png",
+     "x": 8192,
+     "y": 0,
+     "w": 8192,
+     "h": 224
+    },
+    {
+     "file": "level03/map-2.png",
+     "x": 16384,
+     "y": 0,
+     "w": 8192,
+     "h": 224
+    },
+    {
+     "file": "level03/map-3.png",
+     "x": 24576,
+     "y": 0,
+     "w": 8192,
+     "h": 224
+    },
+    {
+     "file": "level03/map-4.png",
+     "x": 32768,
+     "y": 0,
+     "w": 8192,
+     "h": 224
+    },
+    {
+     "file": "level03/map-5.png",
+     "x": 40960,
+     "y": 0,
+     "w": 8192,
+     "h": 224
+    },
+    {
+     "file": "level03/map-6.png",
+     "x": 49152,
+     "y": 0,
+     "w": 8192,
+     "h": 224
+    },
+    {
+     "file": "level03/map-7.png",
+     "x": 57344,
+     "y": 0,
+     "w": 7680,
+     "h": 224
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "level": 4,
+   "id": 4,
+   "room": null,
+   "label": "Level 4 — Arctic Caverns",
+   "w": 832,
+   "h": 2752,
+   "pieces": [
+    {
+     "file": "level04/map.png",
+     "x": 0,
+     "y": 0,
+     "w": 832,
+     "h": 2752
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "level": 5,
+   "id": 12,
+   "room": null,
+   "label": "Level 5 — Surf City",
+   "w": 23040,
+   "h": 256,
+   "pieces": [
+    {
+     "file": "level05/map-0.png",
+     "x": 0,
+     "y": 0,
+     "w": 8192,
+     "h": 256
+    },
+    {
+     "file": "level05/map-1.png",
+     "x": 8192,
+     "y": 0,
+     "w": 8192,
+     "h": 256
+    },
+    {
+     "file": "level05/map-2.png",
+     "x": 16384,
+     "y": 0,
+     "w": 6656,
+     "h": 256
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "level": 6,
+   "id": 8,
+   "room": 1,
+   "label": "Level 6 — Karnath’s Lair, room 1",
+   "w": 512,
+   "h": 768,
+   "pieces": [
+    {
+     "file": "level06/room1/map.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 768
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "level": 6,
+   "id": 8,
+   "room": 2,
+   "label": "Level 6 — Karnath’s Lair, room 2",
+   "w": 512,
+   "h": 768,
+   "pieces": [
+    {
+     "file": "level06/room2/map.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 768
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "level": 6,
+   "id": 8,
+   "room": 3,
+   "label": "Level 6 — Karnath’s Lair, room 3",
+   "w": 512,
+   "h": 768,
+   "pieces": [
+    {
+     "file": "level06/room3/map.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 768
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "level": 6,
+   "id": 8,
+   "room": 4,
+   "label": "Level 6 — Karnath’s Lair, room 4",
+   "w": 512,
+   "h": 768,
+   "pieces": [
+    {
+     "file": "level06/room4/map.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 768
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "level": 7,
+   "id": 6,
+   "room": null,
+   "label": "Level 7 — Volkmire’s Inferno",
+   "w": 65280,
+   "h": 224,
+   "pieces": [
+    {
+     "file": "level07/map-0.png",
+     "x": 0,
+     "y": 0,
+     "w": 8192,
+     "h": 224
+    },
+    {
+     "file": "level07/map-1.png",
+     "x": 8192,
+     "y": 0,
+     "w": 8192,
+     "h": 224
+    },
+    {
+     "file": "level07/map-2.png",
+     "x": 16384,
+     "y": 0,
+     "w": 8192,
+     "h": 224
+    },
+    {
+     "file": "level07/map-3.png",
+     "x": 24576,
+     "y": 0,
+     "w": 8192,
+     "h": 224
+    },
+    {
+     "file": "level07/map-4.png",
+     "x": 32768,
+     "y": 0,
+     "w": 8192,
+     "h": 224
+    },
+    {
+     "file": "level07/map-5.png",
+     "x": 40960,
+     "y": 0,
+     "w": 8192,
+     "h": 224
+    },
+    {
+     "file": "level07/map-6.png",
+     "x": 49152,
+     "y": 0,
+     "w": 8192,
+     "h": 224
+    },
+    {
+     "file": "level07/map-7.png",
+     "x": 57344,
+     "y": 0,
+     "w": 7936,
+     "h": 224
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "level": 8,
+   "id": 7,
+   "room": null,
+   "label": "Level 8 — Intruder Excluder",
+   "w": 288,
+   "h": 4320,
+   "pieces": [
+    {
+     "file": "level08/map.png",
+     "x": 0,
+     "y": 0,
+     "w": 288,
+     "h": 4320
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "level": 9,
+   "id": 11,
+   "room": null,
+   "label": "Level 9 — Terra Tubes",
+   "w": 1536,
+   "h": 2112,
+   "pieces": [
+    {
+     "file": "level09/map.png",
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 2112
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "level": 10,
+   "id": 9,
+   "room": null,
+   "label": "Level 10 — Rat Race",
+   "w": 288,
+   "h": 13560,
+   "pieces": [
+    {
+     "file": "level10/map-0.png",
+     "x": 0,
+     "y": 0,
+     "w": 288,
+     "h": 8192
+    },
+    {
+     "file": "level10/map-1.png",
+     "x": 0,
+     "y": 8192,
+     "w": 288,
+     "h": 5368
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "level": 11,
+   "id": 10,
+   "room": null,
+   "label": "Level 11 — Clinger Winger",
+   "w": 1792,
+   "h": 1536,
+   "pieces": [
+    {
+     "file": "level11/map.png",
+     "x": 0,
+     "y": 0,
+     "w": 1792,
+     "h": 1536
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "level": 12,
+   "id": 5,
+   "room": null,
+   "label": "Level 12 — The Revolution",
+   "w": 256,
+   "h": 6144,
+   "pieces": [
+    {
+     "file": "level12/map.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 6144
+    }
+   ]
+  }
+ ]
+}

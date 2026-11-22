@@ -4,7 +4,8 @@
  * and the levels (`$0010`) it ran on; the bytes that were operands; every JSR/JMP (indirect)
  * target with its callers; and every RAM read and write with the code that made it (the count,
  * the OR and AND of the values written, the last value, the levels, the first frame) — what the
- * workshop's `custom_scripts/ram_profiler.lua` gathers in FCEUX, here over the run in step with it.
+ * workshop's `custom_scripts/ram_profiler.lua` gathers in FCEUX, here over the run in step with it —
+ * and the writes to the PPU, sound and mapper registers by site.
  *
  *   node --experimental-strip-types --no-warnings src/profile.ts [--until F]   → runs/profile/*.json
  *
@@ -104,8 +105,16 @@ m.hooks.read = (a, v) => {
   if (pcNow < 0x2000 && a >= (pcNow & 0x7ff) && a < (pcNow & 0x7ff) + len) return;
   touch(reads, a, v);
 };
+/** Writes to the PPU, the sound chip and the mapper ($2000-$4017, $8000-$FFFF) by site: the count per register. */
+const io = new Map<number, Map<number, number>>();
 m.hooks.write = (a, v) => {
-  if (a >= 0x2000) return;
+  if (a >= 0x2000) {
+    const reg = a < 0x4000 ? 0x2000 | (a & 7) : a;
+    let per = io.get(site);
+    if (!per) io.set(site, (per = new Map()));
+    per.set(reg, (per.get(reg) ?? 0) + 1);
+    return;
+  }
   touch(writes, a & 0x7ff, v);
 };
 // NMI and IRQ entries: the vectors' targets, as sites.
@@ -141,6 +150,7 @@ writeFileSync(
     calls: sets(calls),
     jumps: sets(jumps),
     interrupts: [...interrupts],
+    io: [...io].map(([k, per]) => [k, [...per]]),
   }),
 );
 writeFileSync(

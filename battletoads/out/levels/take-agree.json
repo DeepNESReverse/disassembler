@@ -1,0 +1,92 @@
+[
+ {
+  "map": "Level 1 — Ragnarok’s Canyon",
+  "frames": 4393,
+  "shown": 3787,
+  "meanAgree": 87
+ },
+ {
+  "map": "Level 2 — Wookie Hole",
+  "frames": 7499,
+  "shown": 7377,
+  "meanAgree": 80.4
+ },
+ {
+  "map": "Level 3 — Turbo Tunnel",
+  "frames": 2136,
+  "shown": 1732,
+  "meanAgree": 62.7
+ },
+ {
+  "map": "Level 4 — Arctic Caverns",
+  "frames": 4771,
+  "shown": 4728,
+  "meanAgree": 86.1
+ },
+ {
+  "map": "Level 5 — Surf City",
+  "frames": 6819,
+  "shown": 6547,
+  "meanAgree": 95.6
+ },
+ {
+  "map": "Level 6 — Karnath’s Lair, room 1",
+  "frames": 1995,
+  "shown": 1953,
+  "meanAgree": 75.6
+ },
+ {
+  "map": "Level 6 — Karnath’s Lair, room 2",
+  "frames": 3163,
+  "shown": 3157,
+  "meanAgree": 81.1
+ },
+ {
+  "map": "Level 6 — Karnath’s Lair, room 3",
+  "frames": 3066,
+  "shown": 3056,
+  "meanAgree": 81.5
+ },
+ {
+  "map": "Level 6 — Karnath’s Lair, room 4",
+  "frames": 1935,
+  "shown": 1928,
+  "meanAgree": 80.8
+ },
+ {
+  "map": "Level 7 — Volkmire’s Inferno",
+  "frames": 11522,
+  "shown": 11479,
+  "meanAgree": 64.1
+ },
+ {
+  "map": "Level 8 — Intruder Excluder",
+  "frames": 2971,
+  "shown": 2921,
+  "meanAgree": 90.5
+ },
+ {
+  "map": "Level 9 — Terra Tubes",
+  "frames": 9313,
+  "shown": 9251,
+  "meanAgree": 96.3
+ },
+ {
+  "map": "Level 10 — Rat Race",
+  "frames": 1924,
+  "shown": 1880,
+  "meanAgree": 81.3
+ },
+ {
+  "map": "Level 11 — Clinger Winger",
+  "frames": 6650,
+  "shown": 6562,
+  "meanAgree": 88.2
+ },
+ {
+  "map": "Level 12 — The Revolution",
+  "frames": 7519,
+  "shown": 6081,
+  "meanAgree": 59.8
+ }
+]

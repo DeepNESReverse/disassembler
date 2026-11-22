@@ -1,0 +1,63 @@
+[
+ {
+  "at": "BANK7:8781",
+  "to": "BANK7:8783",
+  "bytes": 3,
+  "instructions": 1,
+  "listing": "data",
+  "near": "byte_7000_8781+0",
+  "firstFrame": 26940,
+  "levels": [
+   "Karnath"
+  ],
+  "writes": [
+   "$0015"
+  ],
+  "calledFrom": []
+ },
+ {
+  "at": "BANK7:878B",
+  "to": "BANK7:8795",
+  "bytes": 11,
+  "instructions": 4,
+  "listing": "data",
+  "near": "byte_7000_8781+10",
+  "firstFrame": 26940,
+  "levels": [
+   "Karnath"
+  ],
+  "writes": [
+   "$0016",
+   "$0015"
+  ],
+  "calledFrom": []
+ },
+ {
+  "at": "BANK7:8798",
+  "to": "BANK7:879A",
+  "bytes": 3,
+  "instructions": 1,
+  "listing": "data",
+  "near": "byte_7000_8793+5",
+  "firstFrame": 26940,
+  "levels": [
+   "Karnath"
+  ],
+  "writes": [],
+  "calledFrom": []
+ },
+ {
+  "at": "BANK7:87C4",
+  "to": "BANK7:87CB",
+  "bytes": 8,
+  "instructions": 3,
+  "listing": "data",
+  "near": "loc_7000_87BD+7",
+  "firstFrame": 26940,
+  "levels": [
+   "Karnath"
+  ],
+  "writes": [],
+  "calledFrom": []
+ }
+]
