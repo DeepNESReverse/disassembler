@@ -1,28 +1,29 @@
 /**
- * Aglar and MESHUGGAH's TAS packed for the maps' page, from this NES's replay of it (in step with
+ * McBobX's best-ending TAS packed for the maps' page, from this NES's replay of it (in step with
  * FCEUX, STATUS §3):
  *   node --experimental-strip-types --no-warnings src/take-pack.ts
  *
  * Per movie frame, the state the page draws the game's frame from (layout: take-pack-layout.ts): the
  * page level, shown, the field's place on the map, PPUCTRL and PPUMASK (line 140), the field's first
  * line, the field's scroll by lines, the sprite memory, the palette, the two nametables and the 8 KB
- * of CHR-RAM (the game copies its tiles there, level.ts bgChr); and the frame's sound-chip writes
+ * of CHR-RAM (the game unpacks its tiles there, STATUS §4); and the frame's sound-chip writes
  * (owner 0: music and effects are not told apart yet, STATUS debt).
  *
- * The place: the camera (src/camera.ts) at the field's first line (the line after the status bar's
- * sprite-0 split). Shown: the level is in play (level.ts levelOf), the background is on and the
- * frame's tiles agree with the map there on more than half of the field.
+ * The place: the camera (src/camera.ts) at the field's first line (line 51: the status bar, then
+ * the split's three blank lines). Shown: the level is in play (level.ts inPlay), the background is
+ * on and the frame's tiles agree with the map there on more than half of the field.
  *
  * Out: out/levels/take.bin.gz — "DTTK", u32 frames, u16 state size, then per frame: u16 count,
  * count × (u16 index, u8 value) changed since the frame before; u16 writes, writes × (u8 register −
- * $4000 | owner, u8 value). And out/levels/tas.json: Scrooge's way per page level (`$0730:$0720` his
- * x across the grid, the camera's y + `$0650`… see STATUS §6).
+ * $4000 | owner, u8 value). And out/levels/tas.json: Scrooge's way per page level (`$97:$96` his
+ * x across the grid, `$9A:$99` 2 px above his feet in the cartridge's 256-high rooms, less 16 px per
+ * room row of the camera on the map: STATUS §6).
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { Run } from './run.ts';
-import { level, levelOf, tileAt, LEVELS } from './level.ts';
-import { cameraOf } from './camera.ts';
+import { inPlay, level, mapTile, LEVELS } from './level.ts';
+import { cameraOf, FIELD_TOP } from './camera.ts';
 import { CHR, LAST, MAP, NT, OAM, PAL, RUNS, SCROLL, SIZE } from './take-pack-layout.ts';
 
 const run = new Run();
@@ -52,11 +53,13 @@ ppu.scanline = (line) => {
   }
 };
 
-/** The field's first line: the first after the status bar whose scroll is not the bar's (0, line). */
+/** The field's first line: the split blanks lines 48-50 (camera.ts), the field starts at 51. */
+let topOff = 0;
 function fieldTop(): number {
-  for (let l = 40; l < 60; l++) if ((m.lineX[l] & 511) !== (m.lineX[0] & 511) || m.lineY[l] % 240 !== (m.lineY[0] + l) % 240) return l;
-  return 47;
+  if (!(m.lineMask[FIELD_TOP] & 0x08) && m.lineMask[140] & 0x08) topOff++;
+  return FIELD_TOP;
 }
+
 
 /** The field's scroll runs from its first line: where a line's nametable x or (y − line) changes. */
 function bands(top: number) {
@@ -81,7 +84,7 @@ function matching(l: number, x: number, y: number, top: number): number {
   let all = 0;
   for (let sy = top + 4; sy < 236; sy += 16) {
     for (let sx = 4; sx < 256; sx += 16) {
-      const t = tileAt(lvs[l], (x + sx) >> 3, (y + sy) >> 3);
+      const t = mapTile(lvs[l], (x + sx) >> 3, (y + sy) >> 3);
       if (!t) continue;
       const px = (m.lineX[sy] + sx) & 511;
       const py = m.lineY[sy] % 240;
@@ -112,14 +115,12 @@ const prev = new Uint8Array(SIZE);
 const shownCount = new Map<number, number>();
 const trails = new Map<number, [number, number, number][][]>();
 let lastPt: [number, number, number] | null = null;
-let lastLevel = -1;
 let shownFrames = 0;
 for (let f = 0; f <= total; f++) {
   writes.length = 0;
   if (f > 0) run.to(f);
   const r = m.ram;
-  const l = levelOf(r, lastLevel);
-  if (l >= 0) lastLevel = l;
+  const l = inPlay(r) ? r[0xc8] : -1;
   const top = fieldTop();
   let shown = 0;
   let at = { x: 0, y: 0 };
@@ -153,8 +154,9 @@ for (let f = 0; f <= total; f++) {
   shownFrames++;
   const n = l + 1;
   shownCount.set(n, (shownCount.get(n) ?? 0) + 1);
-  // Scrooge (slot 0): x `$0730:$0720` across the grid, his feet at screen line `$0640`.
-  const pt: [number, number, number] = [r[0x730] * 256 + r[0x720], at.y - top + r[0x640], f];
+  // Scrooge: x `$97:$96` across the grid, `$9A:$99` 2 px above his feet in the cartridge's world of
+  // 256-high rooms, drawn 16 px higher per room row of the camera (`$1B`) on the map (STATUS §6).
+  const pt: [number, number, number] = [r[0x97] * 256 + r[0x96], r[0x9a] * 256 + r[0x99] + 2 - 16 * r[0x1b], f];
   if (!trails.has(n)) trails.set(n, []);
   const segs = trails.get(n)!;
   if (!lastPt || f - lastPt[2] > 2 || Math.abs(pt[0] - lastPt[0]) > 24 || Math.abs(pt[1] - lastPt[1]) > 24) segs.push([]);
@@ -169,7 +171,8 @@ const paths: Record<number, { segments: [number, number, number][][]; frames: nu
 for (const [n, segs] of trails) paths[n] = { segments: segs.filter((g) => g.length > 1), frames: shownCount.get(n) ?? 0 };
 writeFileSync(
   'out/levels/tas.json',
-  JSON.stringify({ source: "Aglar and MESHUGGAH's TAS (TASVideos 2441M), replayed on the headless NES in step with FCEUX", levels: paths }) + '\n',
+  JSON.stringify({ source: "McBobX's best-ending TAS (TASVideos 7098M), replayed on the headless NES in step with FCEUX", levels: paths }) + '\n',
 );
+console.log(`field top: ${topOff} frames in play with line ${FIELD_TOP} blank`);
 console.log(`${total} frames, ${shownFrames} with the field shown; ${(raw.length / 1e6).toFixed(1)} MB raw -> out/levels/take.bin.gz`);
 for (const [k, c] of [...shownCount].sort((p, q) => p[0] - q[0])) console.log(`   level ${k}: ${c} frames shown, ${paths[k]?.segments.length ?? 0} path segments`);

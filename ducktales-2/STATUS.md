@@ -130,3 +130,28 @@ again** (8 288 `$0577`, 8 682, 31 998 `$0067`, 36 486 `$0028`, 40 262 `$0067`, 4
   `$CDA7-$CDBF` puts one block (`$4A`, its tiles from `$55-$5B`) into the column buffer: a block the
   game redraws over the map's (what Scrooge breaks, or a block that moves, §7). Everything else on
   screen is the cartridge's map.
+
+## 6. The run on the maps (`src/take-pack.ts`, `src/maps.ts`, `src/play/`, port 4374)
+
+- `src/maps.ts` → `out/levels/maps.json`: the page's levels are the seven in the game's order (`$C8`
+  0-6), each the level's whole grid (`out/levels/<n>.png`).
+- `src/take-pack.ts` → `out/levels/take.bin.gz`, `tas.json` (DuckTales's packer and layout): per movie
+  frame the page level, the field's place on the map (the camera of §5 at line 51), PPUCTRL and
+  PPUMASK, the field's scroll by lines, the sprite memory, the palette, the two nametables and the
+  8 KB of CHR-RAM (the game's own unpacked tiles: no ROM is needed to draw a frame), and the frame's
+  sound-chip writes. A frame is shown on the map when the level is in play (§5), the background is on
+  and more than half of the field's tiles agree with the map there: **40 082 of 48 079 frames**
+  (Niagara 7 176, Bermuda 6 152, Egypt 5 730, Mu 8 049, Scotland 6 742, the underground 4 466, the ship
+  1 767). Line 51 is never blank on a frame in play (the packer counts: 0).
+- **Scrooge's place** (the route, `src/experiments` one-off in node over frames 751-42 000): `$97:$96`
+  is his x across the grid (his sprites' middle: screen x 128 ± 2 with the camera `$18:$17` 128 behind),
+  `$9A:$99` his y in the cartridge's world of 256-high rooms, 2 px above his sprites' bottom line
+  (frames 751, 2 000, 9 000, 17 000: `$99` 191, the sprites end on line 193 with the camera at a room's
+  top). **Objects keep the 256-high rooms**: on screen an object is at its world y less the camera's
+  world y (`$1B:$1A`), so on the map (240-high rooms) it lies 16 px higher per room row of the camera:
+  map y = world y − 16 × `$1B` (frame 6 000, mid-way down a vertical scroll: the map's row 2 offset 57
+  is where his sprites end, `$99` = 41 in row 2: 553 − 16 = 537 = 2 × 240 + 57).
+- `src/play/server.ts` (port 4374, launch.json `maps-ducktales-2`) serves the shared page
+  (`libs/maps-run` at `c155ca6`, as DuckTales) with `src/play/player.js` (DuckTales's: the field from
+  line 51 drawn as the PPU draws it). Checked in the browser at 2× on Niagara's start (frame 751): the
+  window's tiles sit on the map's, the route runs along Scrooge's feet.

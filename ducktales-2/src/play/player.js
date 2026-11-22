@@ -1,4 +1,4 @@
-// DuckTales' run for the shared maps page (src/maps-run → libs/maps-run): Aglar and MESHUGGAH's TAS
+// DuckTales 2's run for the shared maps page (src/maps-run → libs/maps-run): McBobX's best-ending TAS
 // over the maps. The run is packed by src/take-pack.ts from this NES's replay of the movie (in step
 // with FCEUX, STATUS §3): per frame the page level, the field's place on the map (the camera,
 // src/camera.ts), the PPU's control and mask, the field's first line, its scroll by lines, the sprite
@@ -16,8 +16,8 @@ const PUBLIC = !!window.TAKE_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
 /** The page's levels (src/maps.ts → maps.json). */
 const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
-/** The tallest field (it starts at line 46 or 47, under the status bar): the window's height. */
-const TOP = 46, H = LAST + 1 - TOP;
+/** The field (from line 51: the status bar, then the split's three blank lines): the window's height. */
+const TOP = 51, H = LAST + 1 - TOP;
 
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
@@ -160,12 +160,12 @@ const run = {
 
 /** What the lands' lists place to strike, open or pick up (src/items.ts): where each lies, when the
  *  run uses it up; `hidden` ones go to the "never seen" layer. */
-const ITEMS = (await (await fetch(LEVELS + 'items.json')).json()).items;
+const ITEMS = await fetch(LEVELS + 'items.json').then((r) => (r.ok ? r.json() : { items: [] })).then((j) => j.items);
 
 let page = null;
 
 page = mountRunPage({
-  title: 'DuckTales',
+  title: 'DuckTales 2',
   css: '.isp{position:absolute;image-rendering:pixelated;pointer-events:none}.isp.glow{filter:drop-shadow(0 0 2px #ffcf3a) drop-shadow(0 0 4px #ffcf3a)}.isp.hid{filter:drop-shadow(0 0 2px #d070ff) drop-shadow(0 0 4px #d070ff)}.item{position:absolute;border:3px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #0008,0 0 14px #ffcf3a;pointer-events:none}.item.hid{border-color:#d070ff;box-shadow:0 0 0 3px #0008,0 0 14px #d070ff}.item b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#ffcf3a;color:#000;font:bold 12px system-ui;padding:0 5px;border-radius:3px}.item.off{border-style:dashed;opacity:.8}',
   layersBelow: '<div id="itemLayer"></div>',
   headerHtml:
@@ -181,9 +181,9 @@ page = mountRunPage({
   run,
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
-  runName: 'Aglar and MESHUGGAH’s TAS',
-  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by Aglar and MESHUGGAH (TASVideos 2441M), played in FCEUX and replayed here frame for frame: Scrooge&#39;s way' },
-  runTitle: 'Aglar and MESHUGGAH&#39;s TAS as the game plays it: the camera window shows the game&#39;s frame (the field under the status bar as the PPU draws it, from our replay of the movie)',
+  runName: 'McBobX’s best-ending TAS',
+  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'Best-ending TAS by McBobX (TASVideos 7098M), played in FCEUX and replayed here frame for frame: Scrooge&#39;s way' },
+  runTitle: 'McBobX&#39;s best-ending TAS as the game plays it: the camera window shows the game&#39;s frame (the field under the status bar as the PPU draws it, from our replay of the movie)',
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   onMouse: (x, y) => {
     const el = document.getElementById('pos');

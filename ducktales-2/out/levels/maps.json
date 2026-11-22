@@ -1,0 +1,60 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "level": 0,
+   "label": "Niagara",
+   "src": "0.png",
+   "w": 2048,
+   "h": 1440
+  },
+  {
+   "n": 2,
+   "level": 1,
+   "label": "The Bermuda Triangle",
+   "src": "1.png",
+   "w": 2048,
+   "h": 1440
+  },
+  {
+   "n": 3,
+   "level": 2,
+   "label": "Egypt",
+   "src": "2.png",
+   "w": 2048,
+   "h": 1440
+  },
+  {
+   "n": 4,
+   "level": 3,
+   "label": "Mu",
+   "src": "3.png",
+   "w": 2048,
+   "h": 1440
+  },
+  {
+   "n": 5,
+   "level": 4,
+   "label": "Scotland",
+   "src": "4.png",
+   "w": 2048,
+   "h": 1440
+  },
+  {
+   "n": 6,
+   "level": 5,
+   "label": "Scotland: the secret underground",
+   "src": "5.png",
+   "w": 2048,
+   "h": 1440
+  },
+  {
+   "n": 7,
+   "level": 6,
+   "label": "The ship (the last level)",
+   "src": "6.png",
+   "w": 2048,
+   "h": 1440
+  }
+ ]
+}
