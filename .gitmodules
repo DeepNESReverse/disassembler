@@ -172,3 +172,9 @@
 [submodule "jackie-chan-s-action-kung-fu/libs/maps-run"]
 	path = jackie-chan-s-action-kung-fu/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "mighty-final-fight/libs/nes"]
+	path = mighty-final-fight/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "mighty-final-fight/libs/maps-run"]
+	path = mighty-final-fight/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run

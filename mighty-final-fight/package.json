@@ -1,0 +1,9 @@
+{
+  "name": "mighty-final-fight-levels",
+  "private": true,
+  "type": "module",
+  "description": "Mighty Final Fight (USA): every round drawn whole from the cartridge, with a TAS over it.",
+  "scripts": {
+    "setup": "npm --prefix libs/nes ci && ln -sfn libs/nes/node_modules node_modules"
+  }
+}
