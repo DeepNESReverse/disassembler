@@ -1,0 +1,191 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "zone": 0,
+   "label": "Zone 0 — the street, the wires and the laboratory",
+   "src": "0.png",
+   "w": 1792,
+   "h": 1440,
+   "pieces": [
+    {
+     "zone": 0,
+     "x": 0,
+     "y": 0,
+     "w": 1792,
+     "h": 1440
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "zone": 1,
+   "label": "Zone A — the tree",
+   "src": "A.png",
+   "w": 768,
+   "h": 1920,
+   "pieces": [
+    {
+     "zone": 1,
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 1920
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "zone": 2,
+   "label": "Zone B — the kitchen",
+   "src": "B.png",
+   "w": 2048,
+   "h": 720,
+   "pieces": [
+    {
+     "zone": 2,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "zone": 3,
+   "label": "Zone C — the library",
+   "src": "C.png",
+   "w": 2048,
+   "h": 720,
+   "pieces": [
+    {
+     "zone": 3,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "zone": 4,
+   "label": "Zone D — the toy shop",
+   "src": "D.png",
+   "w": 2048,
+   "h": 960,
+   "pieces": [
+    {
+     "zone": 4,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 960
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "zone": 5,
+   "label": "Zone E — out in the open",
+   "src": "E.png",
+   "w": 2048,
+   "h": 720,
+   "pieces": [
+    {
+     "zone": 5,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "zone": 6,
+   "label": "Zone F — the shaft",
+   "src": "F.png",
+   "w": 2048,
+   "h": 1200,
+   "pieces": [
+    {
+     "zone": 6,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "zone": 7,
+   "label": "Zone G — the casino",
+   "src": "G.png",
+   "w": 2048,
+   "h": 960,
+   "pieces": [
+    {
+     "zone": 7,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 960
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "zone": 8,
+   "label": "Zone H — the pipes",
+   "src": "H.png",
+   "w": 2048,
+   "h": 1200,
+   "pieces": [
+    {
+     "zone": 8,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "zone": 9,
+   "label": "Zone I — the shop of phones and cans",
+   "src": "I.png",
+   "w": 2048,
+   "h": 720,
+   "pieces": [
+    {
+     "zone": 9,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "zone": 10,
+   "label": "Zone J — Fat Cat’s factory",
+   "src": "J.png",
+   "w": 2048,
+   "h": 960,
+   "pieces": [
+    {
+     "zone": 10,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 960
+    }
+   ]
+  }
+ ]
+}

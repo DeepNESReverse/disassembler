@@ -12,3 +12,5 @@ fceux/hack/*/
 out/levels/take.bin.gz
 out/levels/tas.json
 out/hacks/
+out/public/
+out/previews/

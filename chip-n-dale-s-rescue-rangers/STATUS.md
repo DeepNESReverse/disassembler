@@ -145,3 +145,28 @@ the game as FCEUX had it after movie frame f.
   `$E89F-$E8B7` redraws a single block from the tables at `$BAE0-$BFDF`
   (`src/experiments/rom-readers.ts 14380 14420 bae0 bfdf`): a crate or a flower taken leaves the
   empty block behind; the maps show the cartridge's own blocks.
+
+## 6. The run on the maps (`src/take-pack.ts`, `src/maps.ts`, `src/play/`, port 4352)
+
+- `src/maps.ts` → `out/levels/maps.json`: the page's levels are the 11 zones in the game's order,
+  each the zone's whole grid (`out/levels/<zone>.png`).
+- `src/take-pack.ts` → `out/levels/take.bin.gz`, `tas.json`: per movie frame the page level, the
+  frame's place on the map (the camera, `src/camera.ts`), the PPU's state at line 140, the CHR banks
+  line by line, the sprite memory, the palette, the nametables and the frame's sound-chip writes. A
+  frame is shown on the map when the zone is in play (`inPlay`), its start has loaded the palette
+  and more than half of the frame's tiles agree with the map there: **28 866 of 35 721 frames**
+  (zone 0 4 363, B 3 658, D 4 164, F 2 219, G 3 933, H 2 643, I 4 179, J 3 707).
+- **Chip's place** (the route): `$0500:$04F0` is his x across the zone's grid and `$0520` × 240 +
+  `$0510` his y down it (`src/experiments/cells-over.ts 150 400 25 …`: `$04F0` grows by 45 px every
+  25 frames as he walks right from x 65 at the start, `$0500` counts the screens 0, 1, 2; `$0520` is
+  5 on zone 0's bottom row, `$0510` = `$B4`, the street's floor line). On the page the route runs
+  under his sprite in the camera window (checked by eye at 1× on zone 0's street, frame ~480).
+- `src/play/server.ts` (port 4352, launch.json `maps-chip-n-dale-s-rescue-rangers`) serves the shared
+  page (`libs/maps-run`, at `c155ca6` — the commit every other game here uses; it is not on the
+  xrom-maps-run remote yet, so the submodule was fetched from TMNT II's clone) with
+  `src/play/player.js`: the whole frame (240 lines, no status bar) drawn as the PPU draws it.
+- `src/public.ts <dir>` → the static folder for xrom (no ROM: 92 of 128 CHR banks, the run packed
+  to 511 KB, the route to 8 KB); `src/previews.ts <dir>` → `run.mp4`/`run.png` (Chip on the wires,
+  frames 2 000-2 300) and `maps.webp` (zone 0's wires over its street).
+- **Not done yet** (debt): the sound's writes are not told apart as music and effects (the page's
+  two switches play the same); zones A, C and E have no run.
