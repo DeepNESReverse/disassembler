@@ -1,5 +1,5 @@
 /**
- * A set's held RAM cells as GAME-GENIE.md writes them (`07E0:A5 …`), STATUS §12.
+ * A set's held RAM cells as GAME-GENIE.md writes them (`07E0:A5 …`), STATUS §9.
  *   node --experimental-strip-types --no-warnings src/experiments/ram-cells.ts <set> …
  */
 import { SETS } from '../hack-sets.ts';

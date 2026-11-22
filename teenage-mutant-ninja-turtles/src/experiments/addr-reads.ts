@@ -1,7 +1,7 @@
 /**
  * Every CPU read of the cartridge addresses given over the whole run (power-on to the end), by the
  * 8 KB bank at the address then and the value read: does a Game Genie code's address ever come up
- * in another bank with the same byte (STATUS §12)?
+ * in another bank with the same byte (STATUS §9)?
  *   node --experimental-strip-types --no-warnings src/experiments/addr-reads.ts <address hex> …
  */
 import { Run } from '../run.ts';

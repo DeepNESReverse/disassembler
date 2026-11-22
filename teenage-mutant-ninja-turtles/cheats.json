@@ -1,0 +1,191 @@
+{
+  "game": "Teenage Mutant Ninja Turtles",
+  "for": "the USA cartridge",
+  "roms": [
+    "b239c2d48e84ca676dee4461d4d6a1f77f34255d"
+  ],
+  "source": "teenage-mutant-ninja-turtles/STATUS.md §9-§10, fceux/GAME-GENIE.md",
+  "cheats": [
+    {
+      "id": "no-damage",
+      "name": "Don’t take most damage",
+      "note": "a hit takes nothing from the turtle’s health (Galoob’s code, §9)",
+      "genie": [
+        "GXSOUAST"
+      ]
+    },
+    {
+      "id": "one-hit",
+      "name": "Enemies die at one hit",
+      "note": "the first hit ends any enemy (Abystus’s code, §9)",
+      "genie": [
+        "AOXPSPEY"
+      ]
+    },
+    {
+      "id": "frozen",
+      "name": "Enemies frozen",
+      "note": "enemies and their shots stand where they are (Mezmorize’s code, §9)",
+      "genie": [
+        "EIEVEYEY"
+      ]
+    },
+    {
+      "id": "missiles-20",
+      "name": "20 missiles a pick-up",
+      "note": "the Party Wagon’s missiles: 20 for 10 (Galoob’s code, §9)",
+      "genie": [
+        "GPUOLNZA"
+      ]
+    },
+    {
+      "id": "rope-2",
+      "name": "Double rope",
+      "note": "a rope pick-up gives 6 for 3 (Galoob’s code, §9)",
+      "genie": [
+        "TAKOPYLA"
+      ]
+    },
+    {
+      "id": "rope-keep",
+      "name": "Never lose rope",
+      "note": "a rope used is not counted (Galoob’s code, §9)",
+      "genie": [
+        "SXVXTLVG"
+      ]
+    },
+    {
+      "id": "sub-weapons",
+      "name": "Infinite sub-weapons",
+      "note": "a shuriken, boomerang or scroll thrown is not counted (Ramdemann’s codes, §9)",
+      "genie": [
+        "AAEYUTPA",
+        "SZNVZAVI"
+      ]
+    },
+    {
+      "id": "weapons-50",
+      "name": "50 weapons a pick-up",
+      "note": "a new kind of weapon comes with 50 (Galoob’s code; the same kind again adds 20, §9)",
+      "genie": [
+        "ZUNOATGP"
+      ]
+    },
+    {
+      "id": "dam-time",
+      "name": "Infinite time underwater",
+      "note": "the dam’s clock stands (Ramdemann’s code, §9)",
+      "genie": [
+        "SZSXXPVG"
+      ]
+    },
+    {
+      "id": "one-bomb",
+      "name": "One bomb in the dam",
+      "note": "the first bomb defused counts for all eight (Ramdemann’s code, §9)",
+      "genie": [
+        "NYKUUZPE"
+      ]
+    },
+    {
+      "id": "shredder",
+      "name": "Shredder does nothing",
+      "note": "the last fight’s Shredder stands still (Ramdemann’s code, §9)",
+      "genie": [
+        "EYNUKLEI"
+      ]
+    },
+    {
+      "id": "walk-3",
+      "name": "Walks faster",
+      "pick": "walk",
+      "note": "3.25 px a frame for 2.25 in the interiors (§10)",
+      "genie": [
+        "LANXYYZA",
+        "KNEZPNSN"
+      ]
+    },
+    {
+      "id": "walk-4",
+      "name": "Walks twice as fast",
+      "pick": "walk",
+      "note": "4.25 px a frame for 2.25 in the interiors (§10)",
+      "genie": [
+        "GANXYYZA",
+        "UNEZPNSN"
+      ]
+    },
+    {
+      "id": "area-1",
+      "name": "Area 1",
+      "pick": "area",
+      "note": "the area held at 1 (Rune’s RAM code `0048:00`): a new game starts there and every area cleared starts it again (§9)",
+      "ram": [
+        {
+          "address": "$0048",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "area-2",
+      "name": "Area 2",
+      "pick": "area",
+      "note": "the area held at 2 (Rune’s RAM code `0048:01`): a new game starts there and every area cleared starts it again (§9)",
+      "ram": [
+        {
+          "address": "$0048",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "area-3",
+      "name": "Area 3",
+      "pick": "area",
+      "note": "the area held at 3 (Rune’s RAM code `0048:02`): a new game starts there and every area cleared starts it again (§9)",
+      "ram": [
+        {
+          "address": "$0048",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "area-4",
+      "name": "Area 4",
+      "pick": "area",
+      "note": "the area held at 4 (Rune’s RAM code `0048:03`): a new game starts there and every area cleared starts it again (§9)",
+      "ram": [
+        {
+          "address": "$0048",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "area-5",
+      "name": "Area 5",
+      "pick": "area",
+      "note": "the area held at 5 (Rune’s RAM code `0048:04`): a new game starts there and every area cleared starts it again (§9)",
+      "ram": [
+        {
+          "address": "$0048",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "area-6",
+      "name": "Area 6",
+      "pick": "area",
+      "note": "the area held at 6 (Rune’s RAM code `0048:05`): a new game starts there and every area cleared starts it again (§9)",
+      "ram": [
+        {
+          "address": "$0048",
+          "value": 5
+        }
+      ]
+    }
+  ]
+}

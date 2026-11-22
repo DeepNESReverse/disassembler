@@ -1,5 +1,5 @@
 /**
- * What Game Genie codes do (STATUS §12): each code's address, value and compare, and the byte the
+ * What Game Genie codes do (STATUS §9): each code's address, value and compare, and the byte the
  * fixed bank (`$C000-$FFFF`, banks 14/15) has there — to read codes from outside against the cartridge.
  *   node --experimental-strip-types --no-warnings src/experiments/genie-decode.ts <code> …
  */

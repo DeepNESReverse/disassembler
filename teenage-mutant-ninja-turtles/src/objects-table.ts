@@ -56,6 +56,7 @@ m.hooks.exec = (p) => {
 };
 const kinds = new Map<number, Kind>();
 export const HERO = 0x100;
+const HERO_FRAME = 1200;
 const slotKind = new Int16Array(16).fill(-1);
 const write = m.hooks.write;
 m.hooks.write = (a, v) => {
@@ -96,10 +97,17 @@ function snap() {
       if (owner[s] !== x) continue;
       const o = 0x200 + s * 4;
       if (ram[o] >= 0xef) continue;
+      // The status bar's icons are drawn by the same routine with `$0C` left as it was: a sprite
+      // counts only near the slot's own place (x `$0480,X`, y `$0460,X`).
+      if (Math.abs(ram[o + 3] - ram[0x480 + x]) > 48 || Math.abs(ram[o] - ram[0x460 + x]) > 64) continue;
       sprites.push([ram[o], ram[o + 1], ram[o + 2], ram[o + 3]]);
     }
-    // The look with the most sprites (a whole pose, not one cut by the screen's edge or flicker).
-    if (sprites.length && (!e.look || sprites.length > e.look.sprites.length))
+    // The look with the most sprites (a whole pose, not one cut by the screen's edge or flicker), at
+    // most 12 (more is a slot drawn with another's sprites left near it); the turtle's at HERO_FRAME,
+    // walking in area 1's first sewer (its other looks: the overhead map's turtle, the Party Wagon,
+    // swimming in the dam).
+    const fits = k === HERO ? run.frame === HERO_FRAME : sprites.length <= 12;
+    if (sprites.length && fits && (!e.look || sprites.length > e.look.sprites.length))
       e.look = { sprites, palette: [...ppu.palette.slice(16, 32)], banks: [ram[0x27], ram[0x28]], frame: run.frame, slot: x };
   }
 }

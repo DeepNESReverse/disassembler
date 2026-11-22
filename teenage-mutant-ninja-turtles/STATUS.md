@@ -182,3 +182,103 @@ drawer `$C0C3` takes y from `$0460,X` and x from `$0480,X`) and the camera (`$50
   the hero 8 px on, he walked on in the two frames); frame 48 728 (area 5's interior 2 to 6: the
   record leads to 5, and `$E747` makes it 6 when `$5D` equals `$55` — the sewer that leads to the
   Technodrome).
+
+## 8. The objects (`src/objects-table.ts`, `src/kind-names.ts`)
+
+- **Slots.** 16 slots, the fields in arrays `$0400 + $10·field + slot` (`src/who-writes.ts 2657 2658
+  400 5ff`: a new enemy's slot 5 is cleared at `$EF48` field by field — `$0405`, `$0445`, `$0455`,
+  `$0515`, `$0435`, `$0465`, … — then filled). Slot 0 is the turtle, slot 1 its blow or thrown weapon.
+  y is `$0460,X` and x `$0480,X` (the sprite drawer `$C0C3`: `$0200,X` = y + `$0460`, `$0203,X` = x +
+  `$0480`), the health `$0560,X` (the known RAM codes `0565`, `0566-056F`), the sprite list `$0400,X`,
+  drawn when `$0450,X` bit 1 is set.
+- **The spawner** (bank 6 `$81EF-$82E5`, found by `who-writes` at the frame slot 5 is born, 2 658): a
+  map's list (`$82EB[$48]` → `[$5D]`, then by `$0614`) of 3-byte records, y, x and a kind byte
+  (frame 2 658: `D0 60 9B` at PRG `$19E9A`). The kind byte goes to `$0540,X`; below `$10` it is the
+  kind `$0440,X` itself, else its low 3 bits pick the kind from `$86E9[$0604]` (`$0604`: the map's
+  sprite set). The health comes from `$8749`/`$883D` by the kind.
+- **The dam's eight bombs** are made by `$B9A3-$B9DC` (bank 4) from 5-byte templates at `$B9E5`
+  (kind, `$0570`, `$0560`, `$0450`, `$0420`): the bomb is kind `$09`, its `$0560` its bit in the
+  defused mask `$7D` (`$01` … `$80`; `$7D` steps 1, `$81`, `$89`, `$8B`, `$8F`, `$9F`, `$BF`, `$FF` in
+  the capture, frames 9 299-14 806).
+- **The table** (`objects-table.ts`, the whole run): a kind is `$0440,X`; a sprite belongs to the slot
+  in `$0C` when the drawer (`$C0F2-$C1B0`) writes it, and lies within 48 × 64 px of the slot's place
+  (the status bar's icons are drawn by the same routine with `$0C` left over); the page is taken as
+  the NMI sends it (`$4014`), in play only (`$34` = 6 and the map's background CHR in `$28`), with the
+  look of the most sprites up to 12. **101 kinds** in the run (+ the turtle, drawn on frame 1 200):
+  33 enemies, 8 bosses, 22 shots, 18 hazards, 6 pick-ups, 10 effects, 3 others. The bosses by their
+  spawn bytes: `$B0` → kind `$70` (frame 1 400, area 1's first sewer: Bebop), `$B9` → `$71` (4 240,
+  area 1's last room: Rocksteady), `$C2` → `$72` (29 007, area 3), `$CB` → `$74` (45 187, area 4's
+  room `$11`, the robot drawn as background), `$D4` → `$75`/`$76` (49 214, the Technodrome),
+  `$DD` → `$79` (58 777, Shredder).
+- Slot 1 (kind `$00`) also holds April, tied up in area 1's last room (frame 4 241).
+- The names (`kind-names.ts`) say what the pictures show; Bebop, Rocksteady, Shredder, the Foot
+  soldier and the Technodrome are the cartoon's names for what the pictures plainly are.
+
+## 9. The known codes (fceux/KNOWN-CODES.md, `src/known-codes.ts`, `src/experiments/hack-try.ts`)
+
+GameHacking.org's page for the USA cartridge (read in the app's browser pane, 2026-11-22): 72 codes,
+56 Game Genie codes among them. `known-codes.ts` decodes each and finds the 16 KB banks whose byte at
+the address is the compare: **every 8-letter code's compare byte is in exactly one bank** but
+`SXEZISVK` ($A585, banks 3 and 4) and `APVLNAEI` ($B867, banks 4 and 5); none misses this
+cartridge. Tried on the run from a frame of it (`hack-try.ts <set> <from> <to>`, the game beside the
+game with the set, `src/hack-sets.ts`):
+
+| Set | Codes | Result |
+| --- | --- | --- |
+| noDamage (Galoob) | `GXSOUAST` | works: frames 600-1 530, the health `$7A` stays `$80` (the game: `$6C` at 750, `$46` at 1 500) |
+| oneHit (Abystus) | `AOXPSPEY` | works: frames 1 380-1 520 the enemies fall at the first blow (score 4 300 for 300 at 1 525) |
+| frozen (Mezmorize) | `EIEVEYEY` | works: the enemies' places stop changing but by the camera's moves |
+| missiles20 (Galoob) | `GPUOLNZA` | works: frame 20 573's pick-up, `$BF` = `$14` (the game `$0A`) |
+| rope2 (Galoob) | `TAKOPYLA` | works: frame 31 265's pick-up, `$A7` = 6 (the game 3) |
+| ropeKeep (Galoob) | `SXVXTLVG` | works: frame 32 959's rope used, `$A7` stays 3 (the game 2) |
+| subWeapons (Ramdemann) | `AAEYUTPA` `SZNVZAVI` | works: frames 25 200-25 300 `$AB` stays `$13` (the game `$11`) |
+| weapons50 (Galoob) | `ZUNOATGP` | works differently: frame 36 530's pick-up of the same kind of weapon adds 20 both ways (`$AB` 5 → `$19`); the code patches `$96F7 LDA #$14`, the path of a NEW kind (`$96EC CMP $0073,Y / BEQ $96FB`) |
+| damTime (Ramdemann) | `SZSXXPVG` | works: the dam's clock `$BB` stays `$8C` (the game `$85` by 9 800) |
+| oneBomb (Ramdemann) | `NYKUUZPE` | works: from 9 100 (before the bombs are made), the first bomb defused (9 299) sets `$7D` = `$FF` (the game 1) |
+| shredder (Ramdemann) | `EYNUKLEI` | works: frame 59 080 on, his x `$0485` stays `$60` (the game moves him to `$72`, `$80`) |
+| technodrome (Ramdemann) | `EAKVLYEI` | not shown by the run: its sewer (2) is the Technodrome's anyway (`$55` = 2) |
+| pizzaFull (Galoob) | `AEOOGTZA` | the patch read (`$969B BCC` past the full health); the run takes whole pizzas only |
+| area (Rune, RAM) | `0048:0n` | works: held from frame 100, a new game begins in area n + 1, the six stills in out/hacks |
+
+Not tried: the rest of KNOWN-CODES.md (the auto-attacks, lava, colours, scores, sound, the intro and
+ending codes, "no enemies", "hit anywhere").
+
+## 10. Our own hacks (`src/hack-sets.ts`, `cheats.json`, `src/hacks.ts`)
+
+- **Walks faster** (`walk3`: `LANXYYZA` `KNEZPNSN`; `walk4`: `GANXYYZA` `UNEZPNSN`). In an interior
+  the turtle's speed `$04E0:$04F0` (px:fraction a frame) comes from the table at `$A77D` (bank 4,
+  `$A764-$A77C`, `src/who-reads.ts 1100 1104 12770 12790`): by the direction (1 right, 2 left; + 2
+  rolling, `$0540` bit 4) `02.40` and `FD.C0`, 2.25 px. The whole parts → 3 / `FC` or 4 / `FB`. The
+  compare bytes are bank 4's alone at those addresses. Measured from frame 3 345, Right held: 24 px in
+  30 frames, 46 with `walk4`.
+- `cheats.json`: 19 cheats (the known codes that work, ours, the six areas), by the PRG+CHR SHA-1.
+- `src/hacks.ts out/hacks` → the Hacks chapter: 7 clips (no-damage, one-hit, frozen, sub-weapons,
+  dam-time, shredder, walk), the six areas' starts as stills; checked by eye (the walk clip's first
+  try stood the turtle on a ladder: moved to area 1's last room, where the camera stands).
+
+## 11. On the local xrom (not committed there)
+
+`~/xrom`: `src/content/games.ts` (the entry before TMNT III: Run, Maps, Hacks, Objects), a RELEASES
+row in `src/components/site/model.ts`, `public/maps/teenage-mutant-ninja-turtles` (`src/public.ts`,
+then `scripts/repack-maps-png.mjs`), `public/art/teenage-mutant-ninja-turtles` (`previews.ts`,
+`objects-preview.ts`, `scripts/tile-media.mjs`), `public/hacks/teenage-mutant-ninja-turtles`.
+Checked on :4100: the game's page, the run playing on the public maps page (no console errors), the
+Hacks chapter's groups and its first clip, the Objects table. `tsc` clean; eslint clean on the two
+files; prettier: the new entry is clean (the file's other warnings are other games').
+
+## Debt
+
+- **The last 300 frames** (from 58 999, the fight with Shredder) part from FCEUX by a few object cells
+  (`$0635`, then slot fields at 59 043): not looked into. Frames 21 266 and 55 791 differ by a cell
+  for one frame.
+- **Music and effects** are not told apart in the packed run (owner 0): the sound driver's slots not
+  read.
+- **The game's art** for xrom (logo, cover, font, `scripts/game-art.mjs` recipe) is not made; the
+  entry has none.
+- The spots the game rewrites (§5: area 3's interior 6 row 60, area 4's boss room, area 5's overhead
+  spot, area 6's interior 0 column 69): which objects of the background they are.
+- Objects never met by the run (the lists' kinds the TAS passes by) are not drawn; the lists are not
+  decoded whole (`$82EB`).
+- Known codes not tried (§9), and a level select by Game Genie (the area is set by the new game's
+  fill of `$30-$DF`, `$C6D2`, then `$D332`).
+- `fceux/movie_capture.play.txt` (28 MB) for the `recordings` release: at the user's word.

@@ -1,5 +1,5 @@
 /**
- * The hacks as Game Genie codes and held RAM (STATUS §12-§13): first the known ones
+ * The hacks as Game Genie codes and held RAM (STATUS §9-§10): first the known ones
  * (fceux/KNOWN-CODES.md, from GameHacking.org), each decoded and its patch read in the disassembly,
  * then our own. Every set is tried by src/experiments/hack-try.ts on the run. MMC1, 16 KB banks:
  * `$C000-$FFFF` is the fixed bank 7; a code at `$8000-$BFFF` takes where its compare byte is
@@ -61,3 +61,15 @@ export const SETS: Record<string, Set> = {
   // none) and `$FE02 ADC #$01` → `#$00`.
   subWeapons: { codes: G('AAEYUTPA', 'SZNVZAVI'), by: 'Ramdemann' },
 };
+
+// --- Our own (STATUS §10). ---
+/**
+ * Walks faster: in an interior the turtle's speed (`$04E0:$04F0`, px:fraction a frame) is taken
+ * from the table at `$A77D` (bank 4, `$A764-$A77C`) by the direction (1 right, 2 left; + 2 rolling):
+ * `02.40` right, `FD.C0` left — 2.25 px a frame. The whole parts → 3 and `FC` (3.25 px, ×1.44), or
+ * 4 and `FB` (4.25 px, ×1.9). The compare bytes are bank 4's alone at those addresses
+ * (src/known-codes.ts banksOf).
+ */
+const P = (address: number, value: number, compare: number): Code => ({ address, value, compare });
+SETS.walk3 = { codes: [P(0xa77f, 0x03, 0x02), P(0xa781, 0xfc, 0xfd)], by: 'ours' };
+SETS.walk4 = { codes: [P(0xa77f, 0x04, 0x02), P(0xa781, 0xfb, 0xfd)], by: 'ours' };

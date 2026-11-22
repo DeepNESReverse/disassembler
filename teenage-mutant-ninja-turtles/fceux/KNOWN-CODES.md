@@ -4,7 +4,7 @@ Source: GameHacking.org, https://gamehacking.org/game/31123 ("Teenage Mutant Nin
 256K, CRC32 `EE921D8E`, NES-U2-USA — the GoodNES `(U) [!]` dump, our cartridge's PRG+CHR), read in
 the app's browser pane on 2026-11-22. The codes credited to Galoob are the official Game Genie code
 book's. Each code's title is the source's own words; the result of applying it on our cartridge is
-in STATUS.md §12 (works / works differently / doesn't match), with the experiment.
+in STATUS.md §9 (works / works differently / doesn't match), with the experiment.
 
 "Standard" codes are RAM writes (`address:value`, a held cell in FCEUX's cheats), or ROM patches when
 the address is `$8000+` (no compare byte).
