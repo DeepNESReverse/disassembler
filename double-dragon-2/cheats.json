@@ -1,0 +1,144 @@
+{
+  "game": "Double Dragon II: The Revenge",
+  "for": "the USA cartridge, Rev 1",
+  "roms": [
+    "5bf8f3d23f0819e23b9bcc9f1dfafd3b6106c4f2"
+  ],
+  "source": "double-dragon-2/STATUS.md §8, fceux/GAME-GENIE.md",
+  "cheats": [
+    {
+      "id": "lives",
+      "name": "Infinite lives",
+      "note": "no life is taken for energy gone, a fall or water (Mezmorize’s and Galoob’s codes, §8)",
+      "genie": [
+        "SUOANXVS",
+        "SZXAYKVS",
+        "SZVESUVS"
+      ]
+    },
+    {
+      "id": "lives-8",
+      "name": "Start with 8 lives",
+      "note": "8 for 4 (Galoob’s code, §8)",
+      "genie": [
+        "AASVETGE"
+      ]
+    },
+    {
+      "id": "invulnerable",
+      "name": "Invulnerable",
+      "note": "Billy’s energy never drops (Mezmorize’s code, §8)",
+      "genie": [
+        "AEXXOITA"
+      ]
+    },
+    {
+      "id": "health",
+      "name": "Infinite health",
+      "note": "the energy bar stays full (Ramdemann’s codes, §8)",
+      "genie": [
+        "NNSZKTGE",
+        "NNSZUVTO"
+      ]
+    },
+    {
+      "id": "one-hit",
+      "name": "One hit kills",
+      "note": "the enemies are born with 1 energy for 17 (nolberto82’s codes, §8)",
+      "genie": [
+        "OXUPGLOU",
+        "PEUPIULZ",
+        "PAVXAILP",
+        "PAOEOVYY"
+      ]
+    },
+    {
+      "id": "far-jump",
+      "name": "Jump much further",
+      "note": "4 px a frame across for 2 (BigBossman’s code, §8)",
+      "genie": [
+        "NYUPNTAT"
+      ]
+    },
+    {
+      "id": "supreme",
+      "name": "Supreme Master without the menu",
+      "note": "the difficulty starts at Supreme Master, the one with mission 9 (§8)",
+      "genie": [
+        "ZAVTNIPA"
+      ]
+    },
+    {
+      "id": "mission-2",
+      "name": "Start on mission 2",
+      "pick": "start",
+      "note": "a new game begins on mission 2, at the heliport (drgonzo7’s code, §8)",
+      "genie": [
+        "PAUTXTAA"
+      ]
+    },
+    {
+      "id": "mission-3",
+      "name": "Start on mission 3",
+      "pick": "start",
+      "note": "a new game begins on mission 3, battle in the chopper (drgonzo7’s code, §8)",
+      "genie": [
+        "ZAUTXTAA"
+      ]
+    },
+    {
+      "id": "mission-4",
+      "name": "Start on mission 4",
+      "pick": "start",
+      "note": "a new game begins on mission 4, undersea base (Galoob’s code, §8)",
+      "genie": [
+        "LAUTXTAA"
+      ]
+    },
+    {
+      "id": "mission-5",
+      "name": "Start on mission 5",
+      "pick": "start",
+      "note": "a new game begins on mission 5, forest of death (Galoob’s code, §8)",
+      "genie": [
+        "IAUTXTAA"
+      ]
+    },
+    {
+      "id": "mission-6",
+      "name": "Start on mission 6",
+      "pick": "start",
+      "note": "a new game begins on mission 6, mansion of terror (Galoob’s code, §8)",
+      "genie": [
+        "TAUTXTAA"
+      ]
+    },
+    {
+      "id": "mission-7",
+      "name": "Start on mission 7",
+      "pick": "start",
+      "note": "a new game begins on mission 7, trap room (ours, §8)",
+      "genie": [
+        "YAUTXTAA"
+      ]
+    },
+    {
+      "id": "mission-8",
+      "name": "Start on mission 8",
+      "pick": "start",
+      "note": "a new game begins on mission 8, the double illusion (drgonzo7’s code, §8)",
+      "genie": [
+        "GAUTXTAE"
+      ]
+    },
+    {
+      "id": "mission-9",
+      "name": "Start on mission 9",
+      "pick": "start",
+      "note": "a new game begins on mission 9, final confrontation (ours, §8)",
+      "genie": [
+        "IAUTXTAE"
+      ]
+    }
+  ]
+}

@@ -199,3 +199,67 @@ and the nametable's tile and attribute quarter there are compared with the area'
   boss is not read from the cartridge yet (debt).
 - The background patches of §5 (doors, torches, traps, cogs: PRG `$1A800-$1BBFF`) are drawn into the
   nametable, not sprites; they are not in the table yet (debt).
+
+## 8. Hacks (`src/hack-sets.ts` → `src/cheats.ts` → `cheats.json`, `fceux/GAME-GENIE.md`, `src/hacks.ts`)
+
+- **The known codes** (`fceux/KNOWN-CODES.md`): GameHacking.org's two USA pages, read in the app's
+  browser pane (scripts get Cloudflare's 403): Rev 1's (10 entries) and the first release's (128, the
+  Galoob book's among them). `src/known-codes.ts` decodes every Game Genie code: of the 8-letter ones,
+  every compare byte is on Rev 1 in the same bank as on PRG0 but one (nolberto82's "Platforms in House
+  of Terror Stay Visible", `ESKUYIAP` at `$B5CF`: in no bank of either); the 6-letter ones have no
+  compare and are not taken (they patch every bank at their address).
+- **Measured on the run** (`src/experiments/hack-try.ts`, 2026-11-22):
+
+  | set | codes | by | measure: the game / with it |
+  | --- | --- | --- | --- |
+  | lives | SUOANXVS SZXAYKVS SZVESUVS | Mezmorize, Galoob | lives `$0432` on frame 5 600 (after the run's fall on 5 387): 3 / 4 |
+  | lives8 | AASVETGE | Galoob | `$0432` after the title: 4 / 8 |
+  | invulnerable | AEXXOITA | Mezmorize | the lowest energy `$041E`, frames 309-2 500: `$7B` / `$7F` |
+  | health | NNSZKTGE NNSZUVTO | Ramdemann | the same: `$7B` / `$7F` |
+  | oneHit | OXUPGLOU PEUPIULZ PAVXAILP PAOEOVYY | nolberto82 | the first wave's enemy born with energy `$0420`: `$11` / `$01` |
+  | farJump | NYUPNTAT | BigBossman | Billy's largest x step a frame, frames 320-1 600: 2 / 4 px |
+  | supreme | ZAVTNIPA (`$ED67` 1 → 2) | ours | the difficulty `$0435` after the title with no Select: 1 / 2 |
+  | mission2-9 | `$EE32` = the first area | drgonzo7, Galoob, ours | `$0422` on frame 330: 0 / 1, 2, 3, 5, 6, 7, 12, 13 |
+
+  The lives: a life is taken by `DEC $0432,X` at three places — energy gone (`$8A97`, bank 4), a fall
+  (`$8427`, bank 12: both of the run's deaths, `who-writes.ts 5380 5390 432`) and water (`$8B6D`); the
+  Rev 1 page's "Infinite Lives" alone covers the first only (with it the run still loses its life on
+  frame 5 387), so the set is it with Galoob's other two.
+- **The missions** (`$EE31 LDA #$00 / STA $0422` at a new game): the value is the area to start in. The
+  known codes give missions 2, 3 and 8 (drgonzo7) and 4-6 (Galoob); Galoob's "mission 7" (`PAUTXTAE`,
+  area 9) starts in its third room, ours (`YAUTXTAA`) in its first (area 7); mission 9 (`IAUTXTAE`,
+  area 13) is ours, drgonzo7's "final boss" (`TAUTXTAE`) being area 14. The stills (`hacks.ts`, frame
+  760 with the codes on from power-on and no pad after the title) show each mission's first room.
+- **The compare bytes over the whole run** (`hack-try.ts`, `reads`: every CPU read of each code's
+  address at `$8000-$BFFF` over 33 521 frames, with the bank and byte): no read of another bank ever
+  has the code's compare byte — `$8A97` reads `C8/BD/FF/03` in banks 12/10/0/8 (the code's `DE` in bank
+  4 is never read: no life is lost to energy in the run); `$8427` `DE` in bank 12 only (×2, the two
+  falls); `$ADA9` `06` in bank 5 only; `$AED3/$AED4` `1E/04` in bank 5 only; `$93B4/$93B5`, `$8E19`
+  `B1/2B/7F` in bank 12 only; `$A568` (`13`, bank 9) never read in bank 9, the others' bytes differ.
+- **Clips** (`src/hacks.ts` → `~/xrom/public/hacks/double-dragon-2`): infinite lives (the run's fall
+  off the roof, the counter), invulnerable (the run's blows on mission 4, energy `$7F` → `$69` in the
+  game), one hit kills (the run's first fight), far jump (mission 1's start, Right then Right + A + B:
+  a jump is A and B together, `$AD` rises to 45 px). Slow down / speed up (`NNEVOIAE`, `EEEVOIAA`) change
+  `$F1` but the run's pads then miss the game: not measured, not shown (debt).
+
+## 9. On the local xrom
+
+- `~/xrom/src/content/games.ts`: `double-dragon-2` with Run, Maps, Hacks and Objects chapters; a
+  RELEASES row in `src/components/site/model.ts` (2026-11-22). Files: `public/maps/double-dragon-2`
+  (`src/public.ts`, then `scripts/repack-maps-png.mjs`: 24 pictures with a palette, 208 KB → 90 KB),
+  `public/art/double-dragon-2` (`src/previews.ts`, `src/objects-preview.ts`, `scripts/tile-media.mjs`),
+  `public/hacks/double-dragon-2` (`src/hacks.ts`). Checked in the browser on :4100: the four chapters
+  open, the run plays on the maps, the hacks' clips and the mission stills show, the objects table has
+  22 rows with pictures. Not committed (the user's word).
+
+## Debt
+
+- **The background patches** (PRG `$1A800-$1BBFF`: doors that open, torches, traps, cogs, §5) are not
+  decoded; they are not in the objects table.
+- **Three kinds never drawn in the run** (`$19`, `$1A`, `$1C` in slots 4-6) have no picture.
+- **The bosses**: which enemy kind closes each mission is not read from the scripts' commands yet (only
+  the waves, commands `$00`/`$09`, are decoded); the table names by look.
+- **The sound** is not split into music and effects on the page (owner 0).
+- **Area 5's tank**: 31 920 points where the event-page compare does not place the tank's tiles (§5).
+- **Slow down / speed up** codes not measured (§8); no own speed hack.
+- Mission 1's card is never shown in the run (the TAS presses Start through it): its name is not read.
