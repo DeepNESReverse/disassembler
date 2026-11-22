@@ -1,0 +1,9 @@
+{
+  "name": "tiny-toon-adventures",
+  "private": true,
+  "type": "module",
+  "description": "Tiny Toon Adventures (USA): every stage drawn whole from the cartridge, with a TAS over it.",
+  "scripts": {
+    "setup": "npm --prefix libs/nes ci && ln -sfn libs/nes/node_modules node_modules"
+  }
+}

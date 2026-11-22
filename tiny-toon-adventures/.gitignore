@@ -1,0 +1,17 @@
+*.nes
+runs/
+node_modules
+fceux/*.play.txt
+fceux/*.log
+fceux/*.old
+fceux/timing/
+fceux/trace*/
+fceux/hack/*.play.txt*
+fceux/hack/*.log
+fceux/hack/*/
+out/levels/take.bin.gz
+out/levels/tas.json
+out/hacks/
+out/public/
+out/previews/
+runs-capture.log
