@@ -1,0 +1,1111 @@
+{
+ "words": {
+  "intro": "Everything the run meets, kind by kind, read from the cartridge and drawn as the game draws it. A part’s spawn list (bank 8) puts its entries into the enemy slots as the camera reaches them, each with a type from its kind’s record; waves and throwers fill the slots too. The id is the type an object is born as, or, for a wave’s enemy born as type 0, the sprite set it is given.",
+  "place": "sent in the run",
+  "where": "round",
+  "groups": {
+   "hero": "The three heroes: the character byte `$34` picks Cody (0), Guy (1, the run’s) or Haggar (2).",
+   "boss": "The rounds’ bosses.",
+   "enemy": "The enemies.",
+   "food": "Things to pick up: food gives energy back, or experience when the energy is full.",
+   "gear": "What is thrown, rolled and broken.",
+   "other": "The rest."
+  }
+ },
+ "objects": [
+  {
+   "kind": 2,
+   "id": "hero 2",
+   "name": "Haggar (character 2)",
+   "group": "hero",
+   "item": false,
+   "worth": null,
+   "count": 0,
+   "sections": [],
+   "note": "not played in the run: `$34` = 2 put in on the select screen (frame 312), drawn on frame 560",
+   "img": "kinds/h02.png",
+   "w": 24,
+   "h": 40
+  },
+  {
+   "kind": 0,
+   "id": "hero 0",
+   "name": "Cody (character 0)",
+   "group": "hero",
+   "item": false,
+   "worth": null,
+   "count": 0,
+   "sections": [],
+   "note": "not played in the run: `$34` = 0 put in on the select screen (frame 312), drawn on frame 560",
+   "img": "kinds/h00.png",
+   "w": 17,
+   "h": 31
+  },
+  {
+   "kind": 1,
+   "id": "hero 01",
+   "name": "Guy (character 1, the run’s)",
+   "group": "hero",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "the hero’s slot; first on frame 506, drawn from frame 8994",
+   "img": "kinds/h01.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 105,
+   "id": "$5E",
+   "name": "a thing to pick up in round 4’s lift (set $69)",
+   "group": "food",
+   "item": true,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "slots 12; first on frame 18889, drawn from frame 18889",
+   "img": "kinds/i5e.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": 16,
+   "id": "$60",
+   "name": "apple: +32 energy (24 experience when full)",
+   "group": "food",
+   "item": true,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "note": "slots 11, 12, 13; first on frame 3126, drawn from frame 3126",
+   "img": "kinds/i60.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 16,
+   "id": "$61",
+   "name": "roast meat: fills the energy (32 experience when full)",
+   "group": "food",
+   "item": true,
+   "worth": null,
+   "count": 7,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "slots 6, 10, 11, 13; first on frame 3030, drawn from frame 15411",
+   "img": "kinds/i61.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 6,
+   "id": "$06",
+   "name": "thrown knife (rounds 4-5)",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    4,
+    5
+   ],
+   "note": "slots 11, 13; first on frame 20961, drawn from frame 20961",
+   "img": "kinds/t06.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 32,
+   "id": "$20",
+   "name": "woman in purple",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    2
+   ],
+   "note": "slots 11, 12; first on frame 7374, drawn from frame 7414",
+   "img": "kinds/t20.png",
+   "w": 24,
+   "h": 40
+  },
+  {
+   "kind": 33,
+   "id": "$21",
+   "name": "punk with a headband",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "slots 12; first on frame 639, drawn from frame 639",
+   "img": "kinds/t21.png",
+   "w": 16,
+   "h": 40
+  },
+  {
+   "kind": 34,
+   "id": "$22",
+   "name": "thug in purple trousers",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "slots 12; first on frame 1380, drawn from frame 1390",
+   "img": "kinds/t22.png",
+   "w": 18,
+   "h": 40
+  },
+  {
+   "kind": 36,
+   "id": "$24",
+   "name": "hooded knife man",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "slots 13; first on frame 9166, drawn from frame 9211",
+   "img": "kinds/t24.png",
+   "w": 26,
+   "h": 48
+  },
+  {
+   "kind": 37,
+   "id": "$25",
+   "name": "big shirtless brute",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "slots 13; first on frame 8021, drawn from frame 8024",
+   "img": "kinds/t25.png",
+   "w": 24,
+   "h": 48
+  },
+  {
+   "kind": 39,
+   "id": "$27",
+   "name": "punk with a headband, in blue",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "slots 12; first on frame 12979, drawn from frame 13032",
+   "img": "kinds/t27.png",
+   "w": 28,
+   "h": 40
+  },
+  {
+   "kind": 40,
+   "id": "$28",
+   "name": "thug in purple trousers (set $28)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "slots 12; first on frame 14449, drawn from frame 14459",
+   "img": "kinds/t28.png",
+   "w": 18,
+   "h": 40
+  },
+  {
+   "kind": 41,
+   "id": "$29",
+   "name": "brawler in a jacket",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    3,
+    4
+   ],
+   "note": "slots 12, 13; first on frame 12916, drawn from frame 12918",
+   "img": "kinds/t29.png",
+   "w": 24,
+   "h": 48
+  },
+  {
+   "kind": 43,
+   "id": "$2B",
+   "name": "big shirtless brute, in blue",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "slots 13; first on frame 13419, drawn from frame 13422",
+   "img": "kinds/t2b.png",
+   "w": 24,
+   "h": 48
+  },
+  {
+   "kind": 48,
+   "id": "$30",
+   "name": "woman in purple (set $30)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "slots 12; first on frame 8136, drawn from frame 8156",
+   "img": "kinds/t30.png",
+   "w": 24,
+   "h": 40
+  },
+  {
+   "kind": 49,
+   "id": "$31",
+   "name": "punk with a headband (set $31)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    1,
+    5
+   ],
+   "note": "slots 12, 13; first on frame 3443, drawn from frame 23903",
+   "img": "kinds/t31.png",
+   "w": 28,
+   "h": 40
+  },
+  {
+   "kind": 50,
+   "id": "$32",
+   "name": "thug in purple trousers (set $32)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "slots 13; first on frame 5639, drawn from frame 5649",
+   "img": "kinds/t32.png",
+   "w": 18,
+   "h": 40
+  },
+  {
+   "kind": 51,
+   "id": "$33",
+   "name": "brawler in a jacket, kicking",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    2,
+    3,
+    4
+   ],
+   "note": "slots 11, 12, 13; first on frame 6666, drawn from frame 6770",
+   "img": "kinds/t33.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 52,
+   "id": "$34",
+   "name": "hooded knife man, in blue",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    3,
+    4,
+    5
+   ],
+   "note": "slots 10, 12, 13; first on frame 13766, drawn from frame 13840",
+   "img": "kinds/t34.png",
+   "w": 26,
+   "h": 48
+  },
+  {
+   "kind": 53,
+   "id": "$35",
+   "name": "big shirtless brute, in red",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    5
+   ],
+   "note": "slots 12, 13; first on frame 24861, drawn from frame 26107",
+   "img": "kinds/t35.png",
+   "w": 40,
+   "h": 48
+  },
+  {
+   "kind": 55,
+   "id": "$37",
+   "name": "leaping woman in blue",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "slots 13; first on frame 15788, drawn from frame 15868",
+   "img": "kinds/t37.png",
+   "w": 27,
+   "h": 40
+  },
+  {
+   "kind": 56,
+   "id": "$38",
+   "name": "leaping woman, grey-haired",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    3,
+    5
+   ],
+   "note": "slots 13; first on frame 14422, drawn from frame 14510",
+   "img": "kinds/t38.png",
+   "w": 27,
+   "h": 40
+  },
+  {
+   "kind": 61,
+   "id": "$3D",
+   "name": "hooded knife man rolling",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "slots 12; first on frame 15815, drawn from frame 15900",
+   "img": "kinds/t3d.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 62,
+   "id": "$3E",
+   "name": "hooded knife man rolling, in pink",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "slots 12; first on frame 19951, drawn from frame 20036",
+   "img": "kinds/t3e.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 64,
+   "id": "$40",
+   "name": "punk with a headband (type $40)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "slots 12; first on frame 2040, drawn from frame 2060",
+   "img": "kinds/t40.png",
+   "w": 28,
+   "h": 40
+  },
+  {
+   "kind": 66,
+   "id": "$42",
+   "name": "t42",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "slots 13; first on frame 18128, drawn from frame 18130",
+   "img": "kinds/t42.png",
+   "w": 28,
+   "h": 32
+  },
+  {
+   "kind": 67,
+   "id": "$43",
+   "name": "thug carrying a rock",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    1,
+    5
+   ],
+   "note": "slots 13; first on frame 607, drawn from frame 612",
+   "img": "kinds/t43.png",
+   "w": 27,
+   "h": 32
+  },
+  {
+   "kind": 69,
+   "id": "$45",
+   "name": "thug in purple trousers (type $45)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "slots 12; first on frame 6699, drawn from frame 6712",
+   "img": "kinds/t45.png",
+   "w": 18,
+   "h": 40
+  },
+  {
+   "kind": 71,
+   "id": "$47",
+   "name": "punk with a headband, in blue (type $47)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "slots 13; first on frame 6056, drawn from frame 6297",
+   "img": "kinds/t47.png",
+   "w": 28,
+   "h": 40
+  },
+  {
+   "kind": 73,
+   "id": "$49",
+   "name": "thug in purple trousers (type $49)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "slots 13; first on frame 1868, drawn from frame 1868",
+   "img": "kinds/t49.png",
+   "w": 18,
+   "h": 40
+  },
+  {
+   "kind": 74,
+   "id": "$4A",
+   "name": "thug in purple trousers (type $4A)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "slots 13; first on frame 7331, drawn from frame 7331",
+   "img": "kinds/t4a.png",
+   "w": 18,
+   "h": 40
+  },
+  {
+   "kind": 75,
+   "id": "$4B",
+   "name": "thug in blue trousers (type $4B)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    4
+   ],
+   "note": "slots 13; first on frame 17430, drawn from frame 17430",
+   "img": "kinds/t4b.png",
+   "w": 18,
+   "h": 40
+  },
+  {
+   "kind": 86,
+   "id": "$56",
+   "name": "soldier in green",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    1,
+    2
+   ],
+   "note": "slots 12, 13; first on frame 1298, drawn from frame 1513",
+   "img": "kinds/t56.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 89,
+   "id": "$59",
+   "name": "big shirtless brute (type $59)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "slots 13; first on frame 3384, drawn from frame 3669",
+   "img": "kinds/t59.png",
+   "w": 40,
+   "h": 48
+  },
+  {
+   "kind": 92,
+   "id": "$5C",
+   "name": "hooded knife man (type $5C)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "slots 12; first on frame 5674, drawn from frame 5912",
+   "img": "kinds/t5c.png",
+   "w": 26,
+   "h": 48
+  },
+  {
+   "kind": 94,
+   "id": "$5E",
+   "name": "hooded knife man (type $5E)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "slots 12; first on frame 13487, drawn from frame 13591",
+   "img": "kinds/t5e.png",
+   "w": 26,
+   "h": 48
+  },
+  {
+   "kind": 98,
+   "id": "$62",
+   "name": "the lift’s floor sign",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "slots 7; first on frame 18934, drawn from frame 18934",
+   "img": "kinds/t62.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": 99,
+   "id": "$63",
+   "name": "the lift’s lights",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 14,
+   "sections": [
+    4
+   ],
+   "note": "slots 6, 8, 9, 10, 11; first on frame 18934, drawn from frame 18934",
+   "img": "kinds/t63.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "kind": 104,
+   "id": "$68",
+   "name": "Damnd, before the fight (the end of round 1-2)",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "slots 13; first on frame 3915, drawn from frame 3921",
+   "img": "kinds/t68.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 114,
+   "id": "$72",
+   "name": "oil drum (the bonus stages)",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 40,
+   "sections": [
+    2,
+    4
+   ],
+   "note": "slots 12, 13; first on frame 11222, drawn from frame 11288",
+   "img": "kinds/t72.png",
+   "w": 16,
+   "h": 42
+  },
+  {
+   "kind": 116,
+   "id": "$74",
+   "name": "Belger, the last boss",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "slots 12; first on frame 28666, drawn from frame 28901",
+   "img": "kinds/t74.png",
+   "w": 40,
+   "h": 40
+  },
+  {
+   "kind": 128,
+   "id": "$80",
+   "name": "Damnd, round 1’s boss",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "slots 12; first on frame 4467, drawn from frame 4624",
+   "img": "kinds/t80.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 129,
+   "id": "$81",
+   "name": "Sodom, round 2’s boss",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "slots 12; first on frame 9901, drawn from frame 9939",
+   "img": "kinds/t81.png",
+   "w": 30,
+   "h": 50
+  },
+  {
+   "kind": 131,
+   "id": "$83",
+   "name": "Sodom in red, round 4’s boss (again in round 5)",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    4,
+    5
+   ],
+   "note": "slots 12; first on frame 20726, drawn from frame 20731",
+   "img": "kinds/t83.png",
+   "w": 30,
+   "h": 50
+  },
+  {
+   "kind": 144,
+   "id": "$90",
+   "name": "Wong Who, round 3’s boss (again in round 5)",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    3,
+    5
+   ],
+   "note": "slots 12; first on frame 16292, drawn from frame 16382",
+   "img": "kinds/t90.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 145,
+   "id": "$91",
+   "name": "rolling barrel",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 15,
+   "sections": [
+    1,
+    2,
+    3
+   ],
+   "note": "slots 11, 12; first on frame 2959, drawn from frame 3029",
+   "img": "kinds/t91.png",
+   "w": 16,
+   "h": 42
+  },
+  {
+   "kind": 32,
+   "id": "$20",
+   "name": "woman in purple (a wave’s)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    2,
+    3
+   ],
+   "note": "slots 13; first on frame 7675, drawn from frame 7703",
+   "img": "kinds/w20.png",
+   "w": 24,
+   "h": 40
+  },
+  {
+   "kind": 33,
+   "id": "$21",
+   "name": "punk with a headband (a wave’s)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "slots 12, 13; first on frame 1145, drawn from frame 8440",
+   "img": "kinds/w21.png",
+   "w": 28,
+   "h": 40
+  },
+  {
+   "kind": 34,
+   "id": "$22",
+   "name": "thug in purple trousers (a wave’s)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    1,
+    2,
+    4
+   ],
+   "note": "slots 12; first on frame 1678, drawn from frame 1705",
+   "img": "kinds/w22.png",
+   "w": 17,
+   "h": 40
+  },
+  {
+   "kind": 35,
+   "id": "$23",
+   "name": "soldier in purple (a wave’s)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "slots 13; first on frame 2275, drawn from frame 2313",
+   "img": "kinds/w23.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 36,
+   "id": "$24",
+   "name": "hooded knife man (a wave’s)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "slots 13; first on frame 13177, drawn from frame 13214",
+   "img": "kinds/w24.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 39,
+   "id": "$27",
+   "name": "punk with a headband, in blue (a wave’s)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "slots 12; first on frame 3686, drawn from frame 3701",
+   "img": "kinds/w27.png",
+   "w": 16,
+   "h": 40
+  },
+  {
+   "kind": 40,
+   "id": "$28",
+   "name": "thug in purple trousers (set $28, a wave’s)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "slots 12; first on frame 13103, drawn from frame 13130",
+   "img": "kinds/w28.png",
+   "w": 17,
+   "h": 40
+  },
+  {
+   "kind": 41,
+   "id": "$29",
+   "name": "brawler in a jacket (a wave’s)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "slots 13; first on frame 17743, drawn from frame 17897",
+   "img": "kinds/w29.png",
+   "w": 24,
+   "h": 48
+  },
+  {
+   "kind": 46,
+   "id": "$2E",
+   "name": "thrown knife",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 19,
+   "sections": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "slots 10, 11, 12; first on frame 5919, drawn from frame 5923",
+   "img": "kinds/w2e.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 48,
+   "id": "$30",
+   "name": "woman in purple (set $30, a wave’s)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    3,
+    5
+   ],
+   "note": "slots 12, 13; first on frame 14985, drawn from frame 24629",
+   "img": "kinds/w30.png",
+   "w": 24,
+   "h": 40
+  },
+  {
+   "kind": 49,
+   "id": "$31",
+   "name": "punk with a headband (set $31, a wave’s)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    5
+   ],
+   "note": "slots 12, 13; first on frame 24151, drawn from frame 24171",
+   "img": "kinds/w31.png",
+   "w": 28,
+   "h": 40
+  },
+  {
+   "kind": 50,
+   "id": "$32",
+   "name": "thug in purple trousers (set $32, a wave’s)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    2,
+    3,
+    5
+   ],
+   "note": "slots 12, 13; first on frame 6443, drawn from frame 6467",
+   "img": "kinds/w32.png",
+   "w": 18,
+   "h": 40
+  },
+  {
+   "kind": 51,
+   "id": "$33",
+   "name": "brawler in a jacket (set $33, a wave’s)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "slots 12; first on frame 18374, drawn from frame 18405",
+   "img": "kinds/w33.png",
+   "w": 18,
+   "h": 48
+  },
+  {
+   "kind": 53,
+   "id": "$35",
+   "name": "big shirtless brute, in red (a wave’s)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    5
+   ],
+   "note": "slots 12, 13; first on frame 24121, drawn from frame 24167",
+   "img": "kinds/w35.png",
+   "w": 40,
+   "h": 48
+  },
+  {
+   "kind": 59,
+   "id": "$3B",
+   "name": "brawler in blue (type $3B, a wave’s)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    4
+   ],
+   "note": "slots 5; first on frame 19077, drawn from frame 19078",
+   "img": "kinds/w3b.png",
+   "w": 27,
+   "h": 48
+  },
+  {
+   "kind": 62,
+   "id": "$3E",
+   "name": "hooded knife man rolling (a wave’s)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    4
+   ],
+   "note": "slots 11; first on frame 19047, drawn from frame 19052",
+   "img": "kinds/w3e.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 107,
+   "id": "$6B",
+   "name": "big shirtless brute (set $6B, round 4’s lift)",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "slots 13; first on frame 18716, drawn from frame 18767",
+   "img": "kinds/w6b.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 111,
+   "id": "$6F",
+   "name": "GO sign",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 21,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "slots 12, 13; first on frame 1233, drawn from frame 1233",
+   "img": "kinds/w6f.png",
+   "w": 24,
+   "h": 16
+  }
+ ]
+}

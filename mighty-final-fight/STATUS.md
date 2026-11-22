@@ -133,5 +133,86 @@ The maps show the cartridge's map without them.
   other values are frames where an enemy stands near).
 - `src/play/server.ts` serves the page on port 4383 (`launch.json` "maps-mighty-final-fight").
 
+## 6. The objects (`src/objects.ts`, `src/objects-table.ts` → `out/levels/kinds.json`, `src/kind-names.ts`)
+
+- **Sixteen slots, each field 16 bytes**: `$0300 + slot` the state (bit 7 alive), `$0320` the animation
+  set the slot is drawn from, `$0330` a copy, `$0360/$0380` x, `$03C0` y, `$0480` the spawn list's
+  entry, `$0490` energy, `$0560` flags, `$0570/$0580/$0590` the animation's frame, number and timer
+  (`src/experiments/slot-table.ts 1000 32`: slot 0 the hero, slots 12-13 two enemies; the spawner
+  `$80E4` writes `$0300` and `$0310`, `$0320` and `$0330` alike, so the fields are 16 apart).
+- **The sprite drawer** `$EA58`-`$EB8A` draws slot X: `$0320,X` picks the PRG bank pair at `$EB93 + set`,
+  `$0580,X` the animation in it (`$8000/$8080`), whose frames point at `$8100/$8200` (pieces) and
+  `$B100/$B200` (offsets). The sprite CHR banks that go with a page are the ones the mapper holds after
+  the frame (`src/experiments/slot-picture.ts 4624 12`: round 1's boss whole with those, torn with line
+  140's; `src/experiments/oam-owners.ts 4624`: the owners of all 34 sprites).
+- **The spawn lists** (`src/objects.ts`, `src/experiments/list-pointers.ts`): `$80E4` (bank 8) puts entry
+  Y of the part's list into the free slot from 13 down when the camera reaches the entry's x (`$80C2`).
+  The list is five arrays in bank 8 — x high, x low, y high, y low, kind — at `$74`, `$72`, `$78`,
+  `$76`, `$7A`, the last entry x = `$FFFF`; 3-9 entries a part (`$8294`-`$8441`). The kind k picks a
+  4-byte record at `$8442 + 4k` (its byte 1 goes to `$0320`: the object's type; byte 2 to `$0580`) and
+  one at `$85E6 + 4k` (`$0490` energy, `$04F0`, `$05B0`). `src/experiments/kind-reads.ts 6000`: only
+  `$8132`-`$8147` read the records, once for each of the 15 list births before frame 6 000.
+- **A type and its set** (`src/experiments/birth-types.ts`: a birth is a write to `$0300 + slot` that sets
+  bit 7, its type the last value written to `$0320 + slot` before it): the list's types are born from
+  `$8177`; types `$40`-`$5E`, `$37`, `$38`, `$3D`, `$3E` are then drawn with another type's set (a second
+  look of a `$2x/$3x` character: `$40` → `$21`, `$43`/`$49` → `$22`, `$56` → `$23`, …). The lift's
+  objects (`$62`, `$63`), the rolling barrels (`$91`, from the thrower type `$94` the list puts in rounds
+  1-2, 2-2 and 3-2) and the bonus stages' drums (`$72`, 40) are born from `$F2B7`. 91 births are type 0:
+  a wave's enemy, given its set after the birth (`w` + the set in the table); a type-0 birth in a slot
+  that holds a life is that object up again (710 such writes, from a dozen places).
+- **The table**: 66 kinds with a picture each (the drawer's own sprites, on the frame with most of them
+  in play): the three heroes, 6 bosses, 45 enemies (types and waves), 3 things to pick up, 4 thrown or
+  broken things, the lift's sign and lights and the GO sign. Left out: 7 kinds never drawn (the thrower
+  `$94`, the scene objects `$61`, `$64`, `$65`) and the boss fight's lock `$6E` (a list entry with y = 1 in
+  every boss part, drawn as no pixel). Names by look; the bosses (Damnd, Sodom, Wong Who, Sodom in red,
+  Belger) by their Final Fight names, which their pictures match. Damnd comes twice: type `$68` at the end
+  of round 1-2 (the scene of patches 1-2, §4), type `$80` in the fight of round 1-3.
+
+## 7. The heroes, their levels and the food
+
+- **The character is `$34`**: 0 Cody, 1 Guy, 2 Haggar (`src/experiments/hero-poke.ts`: `$34` set on the
+  select screen at frame 312, the TAS played on to 700: the stills show Cody in jeans with EXP 000/033,
+  Guy with 000/027, Haggar with 000/125 and a level bar of four; the TAS presses Down once on the select
+  screen, frame 310, and `$34` goes 0 → 1, `src/experiments/frame-diff.ts 309 314`). The hero's slot
+  keeps set 0 for all three: the character picks the sprites' banks.
+- **Level `$6B`, experience `$6C/$6D` (BCD)** (`src/experiments/value-cells.ts`: the one cell that holds
+  the status bar's EXP on six stills is `$6C`; `cell-trace.ts 480 29217 6b 6c 6d 3a`: Guy reaches level
+  5 on frame 15 628 and the bar shows ---/--- from then).
+- **The experience a blow gives** (`$8A31`-`$8ACD`, bank 12): `$FC10 + $A7` (the hero's blow), its two
+  BCD digits added; a level-up when the sum reaches the character's next threshold (the routine per
+  character at `$89F2`, `$8A08`, `$8A1E` from the jump table `$8ACE`):
+
+  | character | thresholds (`lo/hi` tables) | levels | energy per level (`$3A`, `$8BB0`/`$8BB6`/`$8BBC`) |
+  | --- | --- | --- | --- |
+  | Cody | 33, 54, 90, 147, 250 (`$8AD4/$8AD9`) | 0-5 | 64, 72, 80, 88, 96, 104 |
+  | Guy | 27, 45, 74, 122, 210 (`$8ADE/$8AE3`) | 0-5 | 48, 56, 64, 72, 80, 88 |
+  | Haggar | 125, 193, 370 (`$8AE8/$8AEB`) | 0-3 | 80, 88, 96, 104 |
+
+  A level-up fills the energy to the new level's (`$8AA2`-`$8AB4`); the energy bar is 8, 6 and 10 tiles
+  wide (`$9B18`, bank 0: `$3A` = `$40/$30/$50` + 8 × level). `src/experiments/cell-writes.ts 3a 480`:
+  `$3A` 30 → 38 → 40 → 48 → 50 → 58 at Guy's five level-ups, all from `$8AB4`.
+- **What a level opens**:
+  - **the damage of every blow**: per character and level a 35-byte table by the blow `$A7` (`$8638`-`$8683`,
+    reached through `$87B6/$87BC` (Cody), `$87C2/$87C8` (Guy), `$87CE/$87D2` (Haggar) by level): Cody's at
+    `$87D6`, `$87F9`, `$881C`, `$883F`, `$8862`, `$8885`; Guy's levels 0 and 1 share `$88A8`, then `$88CB`,
+    `$88EE`, `$8911`, `$8934`; Haggar's `$8957`, `$897A`, `$899D`, `$89C0`;
+  - **the special move**: holding toward the way the hero faces and pressing B (`$14 & $0F` = the facing
+    `$31`, `$16 & $F0` = `$40`) starts the character's move `$FCCE + character` — for Cody and Guy from
+    level 3, for Haggar from level 1 (`$D331`-`$D372`);
+  - **the speed of a thrown enemy** (bank 12 `$975C`, `$9986`: `$9A33/$9A39` by level → `$0420/$0430` of
+    the slot: 3.62, 3.91, 4.09, 4.53, 5.22, 5.66 px a frame);
+  - **a count of frames by level** in the hero's code (bank 0 `$913F`: 20, 18, 16, 14, 12, 10 at `$9147`).
+- **Things to pick up** are sets `$10`-`$13` and `$69` (`$9E9F`, bank 3: no more than two at once). Eating
+  (`$8B77`-`$8BA9`): if the energy is below the level's, it gains `$FCC0 + (animation & $0F)` — the apple
+  (`$60`) 32, the roast meat (`$61`) 127, i.e. full (two more, `$62` +48 and `$63` +16, are in the table
+  but in no list of the run), up to the level's energy; at full energy the hero gets experience instead,
+  `$FC10 + ($FCD1 + animation − $60)`: 24, 32, 16, 8. The run's food lies in the lists of rounds 4-3, 5-2
+  and 5-3 (kinds `$02`, `$03`) and comes out of the barrels; the TAS never eats (`cell-writes.ts 3a`:
+  no write but the level-ups and two blows taken). **Not proved by play**: putting the hero on the food
+  (`src/experiments/food-try.ts 19861 72 168`, walking over it and pressing B) did not pick it up — debt.
+- **Weapons**: what is thrown at the hero — knives (`$2E` from the hooded men, `$06` in rounds 4-5), the
+  rolling barrels (`$91`), and the bonus stages' oil drums (`$72`) to break; the run shows no weapon the
+  hero picks up.
+
 ## Debt
 
