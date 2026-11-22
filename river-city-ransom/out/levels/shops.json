@@ -1,0 +1,4308 @@
+[
+ {
+  "shop": 0,
+  "name": "Grotto Book Store",
+  "areas": [
+   2
+  ],
+  "menus": [
+   [
+    {
+     "n": 48,
+     "name": "Stone Hands",
+     "price": 2695,
+     "bytes": [
+      149,
+      38,
+      0,
+      144,
+      9,
+      44,
+      0,
+      0
+     ],
+     "type": 144,
+     "mask": 0,
+     "raises": [],
+     "other": 0
+    },
+    {
+     "n": 49,
+     "name": "Dragon Feet",
+     "price": 2695,
+     "bytes": [
+      149,
+      38,
+      0,
+      144,
+      9,
+      44,
+      0,
+      0
+     ],
+     "type": 144,
+     "mask": 0,
+     "raises": [],
+     "other": 0
+    },
+    {
+     "n": 51,
+     "name": "Acro Circus",
+     "price": 2695,
+     "bytes": [
+      149,
+      38,
+      0,
+      144,
+      9,
+      44,
+      0,
+      0
+     ],
+     "type": 144,
+     "mask": 0,
+     "raises": [],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "Grotto Mall"
+  ]
+ },
+ {
+  "shop": 1,
+  "name": "Water- front Books",
+  "areas": [
+   6
+  ],
+  "menus": [
+   [
+    {
+     "n": 54,
+     "name": "Scandal Rag",
+     "price": 450,
+     "bytes": [
+      80,
+      4,
+      0,
+      192,
+      9,
+      33,
+      5,
+      0,
+      2,
+      3
+     ],
+     "type": 192,
+     "mask": 1280,
+     "raises": [
+      {
+       "stat": "DEFENSE",
+       "by": 2
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 3
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 55,
+     "name": "Comic Times",
+     "price": 650,
+     "bytes": [
+      80,
+      6,
+      0,
+      192,
+      9,
+      45,
+      37,
+      0,
+      2,
+      1,
+      4
+     ],
+     "type": 192,
+     "mask": 9472,
+     "raises": [
+      {
+       "stat": "WEAPON",
+       "by": 2
+      },
+      {
+       "stat": "DEFENSE",
+       "by": 1
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 4
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 56,
+     "name": "Mystic Seer",
+     "price": 1500,
+     "bytes": [
+      0,
+      21,
+      0,
+      192,
+      9,
+      46,
+      9,
+      0,
+      2,
+      13
+     ],
+     "type": 192,
+     "mask": 2304,
+     "raises": [
+      {
+       "stat": "AGILITY",
+       "by": 2
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 13
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 57,
+     "name": "Nuclear Spy",
+     "price": 995,
+     "bytes": [
+      149,
+      9,
+      0,
+      128,
+      9,
+      45,
+      3,
+      0,
+      4,
+      5
+     ],
+     "type": 128,
+     "mask": 768,
+     "raises": [
+      {
+       "stat": "STRENGTH",
+       "by": 4
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 5
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 58,
+     "name": "Indian Lore",
+     "price": 2875,
+     "bytes": [
+      117,
+      40,
+      0,
+      193,
+      47,
+      48,
+      1,
+      0,
+      30
+     ],
+     "type": 193,
+     "mask": 256,
+     "raises": [
+      {
+       "stat": "WILL POWER",
+       "by": 30
+      }
+     ],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "Waterfront Mall"
+  ]
+ },
+ {
+  "shop": 2,
+  "name": "Flat- irons Books",
+  "areas": [
+   17
+  ],
+  "menus": [
+   [
+    {
+     "n": 48,
+     "name": "Stone Hands",
+     "price": 2695,
+     "bytes": [
+      149,
+      38,
+      0,
+      144,
+      9,
+      44,
+      0,
+      0
+     ],
+     "type": 144,
+     "mask": 0,
+     "raises": [],
+     "other": 0
+    },
+    {
+     "n": 49,
+     "name": "Dragon Feet",
+     "price": 2695,
+     "bytes": [
+      149,
+      38,
+      0,
+      144,
+      9,
+      44,
+      0,
+      0
+     ],
+     "type": 144,
+     "mask": 0,
+     "raises": [],
+     "other": 0
+    },
+    {
+     "n": 53,
+     "name": "Fatal Steps",
+     "price": 3750,
+     "bytes": [
+      80,
+      55,
+      0,
+      144,
+      9,
+      44,
+      0,
+      0
+     ],
+     "type": 144,
+     "mask": 0,
+     "raises": [],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "Flatirons Mall"
+  ]
+ },
+ {
+  "shop": 3,
+  "name": "Oak Hill Book Store",
+  "areas": [
+   24
+  ],
+  "menus": [
+   [
+    {
+     "n": 48,
+     "name": "Stone Hands",
+     "price": 2695,
+     "bytes": [
+      149,
+      38,
+      0,
+      144,
+      9,
+      44,
+      0,
+      0
+     ],
+     "type": 144,
+     "mask": 0,
+     "raises": [],
+     "other": 0
+    },
+    {
+     "n": 49,
+     "name": "Dragon Feet",
+     "price": 2695,
+     "bytes": [
+      149,
+      38,
+      0,
+      144,
+      9,
+      44,
+      0,
+      0
+     ],
+     "type": 144,
+     "mask": 0,
+     "raises": [],
+     "other": 0
+    },
+    {
+     "n": 50,
+     "name": "Grand Slam",
+     "price": 5750,
+     "bytes": [
+      80,
+      87,
+      0,
+      144,
+      9,
+      44,
+      0,
+      0
+     ],
+     "type": 144,
+     "mask": 0,
+     "raises": [],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "OAK Hill Mall"
+  ]
+ },
+ {
+  "shop": 4,
+  "name": "Read All About IT",
+  "areas": [
+   25
+  ],
+  "menus": [
+   [
+    {
+     "n": 48,
+     "name": "Stone Hands",
+     "price": 2695,
+     "bytes": [
+      149,
+      38,
+      0,
+      144,
+      9,
+      44,
+      0,
+      0
+     ],
+     "type": 144,
+     "mask": 0,
+     "raises": [],
+     "other": 0
+    },
+    {
+     "n": 49,
+     "name": "Dragon Feet",
+     "price": 2695,
+     "bytes": [
+      149,
+      38,
+      0,
+      144,
+      9,
+      44,
+      0,
+      0
+     ],
+     "type": 144,
+     "mask": 0,
+     "raises": [],
+     "other": 0
+    },
+    {
+     "n": 52,
+     "name": "Javelin Man",
+     "price": 7825,
+     "bytes": [
+      37,
+      120,
+      0,
+      144,
+      9,
+      44,
+      0,
+      0
+     ],
+     "type": 144,
+     "mask": 0,
+     "raises": [],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "OAK Hill Mall"
+  ]
+ },
+ {
+  "shop": 5,
+  "name": "Rise & Shine Cafe",
+  "areas": [
+   2
+  ],
+  "menus": [
+   [
+    {
+     "n": 90,
+     "name": "Coffee",
+     "price": 95,
+     "bytes": [
+      149,
+      0,
+      0,
+      0,
+      1,
+      255,
+      1,
+      128,
+      2,
+      16
+     ],
+     "type": 0,
+     "mask": 384,
+     "raises": [
+      {
+       "stat": "WILL POWER",
+       "by": 2
+      },
+      {
+       "stat": "STAMINA",
+       "by": 16
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 91,
+     "name": "Tea",
+     "price": 95,
+     "bytes": [
+      149,
+      0,
+      0,
+      0,
+      1,
+      255,
+      1,
+      0,
+      4
+     ],
+     "type": 0,
+     "mask": 256,
+     "raises": [
+      {
+       "stat": "WILL POWER",
+       "by": 4
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 92,
+     "name": "Hot Cocoa",
+     "price": 125,
+     "bytes": [
+      37,
+      1,
+      0,
+      0,
+      1,
+      255,
+      4,
+      128,
+      1,
+      24
+     ],
+     "type": 0,
+     "mask": 1152,
+     "raises": [
+      {
+       "stat": "DEFENSE",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 24
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 93,
+     "name": "Pancakes",
+     "price": 330,
+     "bytes": [
+      48,
+      3,
+      0,
+      0,
+      0,
+      255,
+      0,
+      128,
+      32
+     ],
+     "type": 0,
+     "mask": 128,
+     "raises": [
+      {
+       "stat": "STAMINA",
+       "by": 32
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 94,
+     "name": "Waffles",
+     "price": 410,
+     "bytes": [
+      16,
+      4,
+      0,
+      0,
+      0,
+      255,
+      10,
+      128,
+      1,
+      1,
+      32
+     ],
+     "type": 0,
+     "mask": 2688,
+     "raises": [
+      {
+       "stat": "AGILITY",
+       "by": 1
+      },
+      {
+       "stat": "STRENGTH",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 32
+      }
+     ],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "Grotto Mall"
+  ]
+ },
+ {
+  "shop": 6,
+  "name": "The Roman Cow",
+  "areas": [
+   17
+  ],
+  "menus": [
+   [
+    {
+     "n": 95,
+     "name": "Ice Cream",
+     "price": 350,
+     "bytes": [
+      80,
+      3,
+      0,
+      0,
+      0,
+      255,
+      8,
+      128,
+      2,
+      16
+     ],
+     "type": 0,
+     "mask": 2176,
+     "raises": [
+      {
+       "stat": "AGILITY",
+       "by": 2
+      },
+      {
+       "stat": "STAMINA",
+       "by": 16
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 96,
+     "name": "Roman Shake",
+     "price": 425,
+     "bytes": [
+      37,
+      4,
+      0,
+      0,
+      1,
+      255,
+      32,
+      128,
+      2,
+      24
+     ],
+     "type": 0,
+     "mask": 8320,
+     "raises": [
+      {
+       "stat": "WEAPON",
+       "by": 2
+      },
+      {
+       "stat": "STAMINA",
+       "by": 24
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 97,
+     "name": "Cola Float",
+     "price": 475,
+     "bytes": [
+      117,
+      4,
+      0,
+      0,
+      1,
+      255,
+      4,
+      128,
+      2,
+      32
+     ],
+     "type": 0,
+     "mask": 1152,
+     "raises": [
+      {
+       "stat": "DEFENSE",
+       "by": 2
+      },
+      {
+       "stat": "STAMINA",
+       "by": 32
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 98,
+     "name": "Nero Pizza",
+     "price": 625,
+     "bytes": [
+      37,
+      6,
+      0,
+      0,
+      0,
+      255,
+      0,
+      128,
+      50
+     ],
+     "type": 0,
+     "mask": 128,
+     "raises": [
+      {
+       "stat": "STAMINA",
+       "by": 50
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 99,
+     "name": "Lasagna",
+     "price": 625,
+     "bytes": [
+      37,
+      6,
+      0,
+      0,
+      0,
+      255,
+      0,
+      128,
+      48
+     ],
+     "type": 0,
+     "mask": 128,
+     "raises": [
+      {
+       "stat": "STAMINA",
+       "by": 48
+      }
+     ],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "Flatirons Mall"
+  ]
+ },
+ {
+  "shop": 7,
+  "name": "The Tea Bag",
+  "areas": [
+   24
+  ],
+  "menus": [
+   [
+    {
+     "n": 100,
+     "name": "Fresh Juice",
+     "price": 185,
+     "bytes": [
+      133,
+      1,
+      0,
+      0,
+      1,
+      255,
+      1,
+      128,
+      2,
+      16
+     ],
+     "type": 0,
+     "mask": 384,
+     "raises": [
+      {
+       "stat": "WILL POWER",
+       "by": 2
+      },
+      {
+       "stat": "STAMINA",
+       "by": 16
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 101,
+     "name": "Lemon Tea",
+     "price": 235,
+     "bytes": [
+      53,
+      2,
+      0,
+      0,
+      1,
+      255,
+      1,
+      0,
+      4
+     ],
+     "type": 0,
+     "mask": 256,
+     "raises": [
+      {
+       "stat": "WILL POWER",
+       "by": 4
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 102,
+     "name": "Herbal Tea",
+     "price": 235,
+     "bytes": [
+      53,
+      2,
+      0,
+      0,
+      1,
+      255,
+      2,
+      128,
+      1,
+      16
+     ],
+     "type": 0,
+     "mask": 640,
+     "raises": [
+      {
+       "stat": "STRENGTH",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 16
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 103,
+     "name": "Carrot Cake",
+     "price": 415,
+     "bytes": [
+      21,
+      4,
+      0,
+      0,
+      0,
+      255,
+      32,
+      128,
+      2,
+      24
+     ],
+     "type": 0,
+     "mask": 8320,
+     "raises": [
+      {
+       "stat": "WEAPON",
+       "by": 2
+      },
+      {
+       "stat": "STAMINA",
+       "by": 24
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 104,
+     "name": "Pound Cake",
+     "price": 415,
+     "bytes": [
+      21,
+      4,
+      0,
+      0,
+      0,
+      255,
+      192,
+      128,
+      1,
+      1,
+      28
+     ],
+     "type": 0,
+     "mask": 49280,
+     "raises": [
+      {
+       "stat": "PUNCH",
+       "by": 1
+      },
+      {
+       "stat": "KICK",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 28
+      }
+     ],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "OAK Hill Mall"
+  ]
+ },
+ {
+  "shop": 8,
+  "name": "Metro Bakery",
+  "areas": [
+   2
+  ],
+  "menus": [
+   [
+    {
+     "n": 1,
+     "name": "Donut",
+     "price": 80,
+     "bytes": [
+      128,
+      0,
+      0,
+      128,
+      0,
+      255,
+      1,
+      0,
+      6
+     ],
+     "type": 128,
+     "mask": 256,
+     "raises": [
+      {
+       "stat": "WILL POWER",
+       "by": 6
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 2,
+     "name": "Muffin",
+     "price": 90,
+     "bytes": [
+      144,
+      0,
+      0,
+      128,
+      0,
+      255,
+      8,
+      128,
+      1,
+      6
+     ],
+     "type": 128,
+     "mask": 2176,
+     "raises": [
+      {
+       "stat": "AGILITY",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 6
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 3,
+     "name": "Bagel",
+     "price": 90,
+     "bytes": [
+      144,
+      0,
+      0,
+      192,
+      0,
+      255,
+      4,
+      128,
+      1,
+      6
+     ],
+     "type": 192,
+     "mask": 1152,
+     "raises": [
+      {
+       "stat": "DEFENSE",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 6
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 4,
+     "name": "Honey Bun",
+     "price": 90,
+     "bytes": [
+      144,
+      0,
+      0,
+      192,
+      0,
+      255,
+      2,
+      128,
+      1,
+      6
+     ],
+     "type": 192,
+     "mask": 640,
+     "raises": [
+      {
+       "stat": "STRENGTH",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 6
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 5,
+     "name": "Croissant",
+     "price": 100,
+     "bytes": [
+      0,
+      1,
+      0,
+      192,
+      0,
+      255,
+      0,
+      128,
+      8
+     ],
+     "type": 192,
+     "mask": 128,
+     "raises": [
+      {
+       "stat": "STAMINA",
+       "by": 8
+      }
+     ],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "Grotto Mall"
+  ]
+ },
+ {
+  "shop": 9,
+  "name": "Kate's Cookies",
+  "areas": [
+   24
+  ],
+  "menus": [
+   [
+    {
+     "n": 6,
+     "name": "Sugar",
+     "price": 100,
+     "bytes": [
+      0,
+      1,
+      0,
+      192,
+      0,
+      255,
+      1,
+      128,
+      1,
+      6
+     ],
+     "type": 192,
+     "mask": 384,
+     "raises": [
+      {
+       "stat": "WILL POWER",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 6
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 7,
+     "name": "Toll House",
+     "price": 100,
+     "bytes": [
+      0,
+      1,
+      0,
+      192,
+      0,
+      255,
+      4,
+      128,
+      1,
+      6
+     ],
+     "type": 192,
+     "mask": 1152,
+     "raises": [
+      {
+       "stat": "DEFENSE",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 6
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 8,
+     "name": "Maple Pecan",
+     "price": 100,
+     "bytes": [
+      0,
+      1,
+      0,
+      192,
+      0,
+      255,
+      2,
+      128,
+      1,
+      6
+     ],
+     "type": 192,
+     "mask": 640,
+     "raises": [
+      {
+       "stat": "STRENGTH",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 6
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 9,
+     "name": "Oatmeal",
+     "price": 100,
+     "bytes": [
+      0,
+      1,
+      0,
+      192,
+      0,
+      255,
+      128,
+      128,
+      1,
+      6
+     ],
+     "type": 192,
+     "mask": 32896,
+     "raises": [
+      {
+       "stat": "PUNCH",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 6
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 10,
+     "name": "Brownie",
+     "price": 100,
+     "bytes": [
+      0,
+      1,
+      0,
+      192,
+      0,
+      255,
+      32,
+      128,
+      1,
+      6
+     ],
+     "type": 192,
+     "mask": 8320,
+     "raises": [
+      {
+       "stat": "WEAPON",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 6
+      }
+     ],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "OAK Hill Mall"
+  ]
+ },
+ {
+  "shop": 10,
+  "name": "Sushi Bar",
+  "areas": [
+   2
+  ],
+  "menus": [
+   [
+    {
+     "n": 105,
+     "name": "Egg",
+     "price": 225,
+     "bytes": [
+      37,
+      2,
+      0,
+      0,
+      0,
+      255,
+      128,
+      128,
+      1,
+      10
+     ],
+     "type": 0,
+     "mask": 32896,
+     "raises": [
+      {
+       "stat": "PUNCH",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 10
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 106,
+     "name": "Octopus",
+     "price": 225,
+     "bytes": [
+      37,
+      2,
+      0,
+      0,
+      0,
+      255,
+      32,
+      128,
+      1,
+      8
+     ],
+     "type": 0,
+     "mask": 8320,
+     "raises": [
+      {
+       "stat": "WEAPON",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 8
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 107,
+     "name": "Squid",
+     "price": 225,
+     "bytes": [
+      37,
+      2,
+      0,
+      0,
+      0,
+      255,
+      16,
+      128,
+      2,
+      4
+     ],
+     "type": 0,
+     "mask": 4224,
+     "raises": [
+      {
+       "stat": "THROW POWER",
+       "by": 2
+      },
+      {
+       "stat": "STAMINA",
+       "by": 4
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 108,
+     "name": "Conger Eel",
+     "price": 375,
+     "bytes": [
+      117,
+      3,
+      0,
+      0,
+      0,
+      255,
+      4,
+      128,
+      2,
+      16
+     ],
+     "type": 0,
+     "mask": 1152,
+     "raises": [
+      {
+       "stat": "DEFENSE",
+       "by": 2
+      },
+      {
+       "stat": "STAMINA",
+       "by": 16
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 109,
+     "name": "Prawn",
+     "price": 600,
+     "bytes": [
+      0,
+      6,
+      0,
+      0,
+      0,
+      255,
+      2,
+      128,
+      2,
+      32
+     ],
+     "type": 0,
+     "mask": 640,
+     "raises": [
+      {
+       "stat": "STRENGTH",
+       "by": 2
+      },
+      {
+       "stat": "STAMINA",
+       "by": 32
+      }
+     ],
+     "other": 0
+    }
+   ],
+   [
+    {
+     "n": 110,
+     "name": "Salmon",
+     "price": 825,
+     "bytes": [
+      37,
+      8,
+      0,
+      0,
+      0,
+      255,
+      129,
+      128,
+      1,
+      2,
+      40
+     ],
+     "type": 0,
+     "mask": 33152,
+     "raises": [
+      {
+       "stat": "PUNCH",
+       "by": 1
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 2
+      },
+      {
+       "stat": "STAMINA",
+       "by": 40
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 111,
+     "name": "Ark Shell",
+     "price": 900,
+     "bytes": [
+      0,
+      9,
+      0,
+      0,
+      0,
+      255,
+      33,
+      128,
+      1,
+      2,
+      50
+     ],
+     "type": 0,
+     "mask": 8576,
+     "raises": [
+      {
+       "stat": "WEAPON",
+       "by": 1
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 2
+      },
+      {
+       "stat": "STAMINA",
+       "by": 50
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 112,
+     "name": "Sea Urchin",
+     "price": 1150,
+     "bytes": [
+      80,
+      17,
+      0,
+      0,
+      0,
+      255,
+      17,
+      128,
+      2,
+      2,
+      64
+     ],
+     "type": 0,
+     "mask": 4480,
+     "raises": [
+      {
+       "stat": "THROW POWER",
+       "by": 2
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 2
+      },
+      {
+       "stat": "STAMINA",
+       "by": 64
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 113,
+     "name": "Halibut",
+     "price": 1850,
+     "bytes": [
+      80,
+      24,
+      0,
+      0,
+      0,
+      255,
+      5,
+      128,
+      3,
+      7,
+      80
+     ],
+     "type": 0,
+     "mask": 1408,
+     "raises": [
+      {
+       "stat": "DEFENSE",
+       "by": 3
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 7
+      },
+      {
+       "stat": "STAMINA",
+       "by": 80
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 114,
+     "name": "Swordfish",
+     "price": 2875,
+     "bytes": [
+      117,
+      40,
+      0,
+      0,
+      0,
+      255,
+      147,
+      128,
+      4,
+      4,
+      4,
+      5,
+      90
+     ],
+     "type": 0,
+     "mask": 37760,
+     "raises": [
+      {
+       "stat": "PUNCH",
+       "by": 4
+      },
+      {
+       "stat": "THROW POWER",
+       "by": 4
+      },
+      {
+       "stat": "STRENGTH",
+       "by": 4
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 5
+      },
+      {
+       "stat": "STAMINA",
+       "by": 90
+      }
+     ],
+     "other": 0
+    }
+   ],
+   [
+    {
+     "n": 115,
+     "name": "Salad Roll",
+     "price": 200,
+     "bytes": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      255,
+      0,
+      128,
+      20
+     ],
+     "type": 0,
+     "mask": 128,
+     "raises": [
+      {
+       "stat": "STAMINA",
+       "by": 20
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 116,
+     "name": "Tuna Roll",
+     "price": 375,
+     "bytes": [
+      117,
+      3,
+      0,
+      0,
+      0,
+      255,
+      0,
+      128,
+      32
+     ],
+     "type": 0,
+     "mask": 128,
+     "raises": [
+      {
+       "stat": "STAMINA",
+       "by": 32
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 117,
+     "name": "Shrimp Roll",
+     "price": 625,
+     "bytes": [
+      37,
+      6,
+      0,
+      0,
+      0,
+      255,
+      0,
+      128,
+      50
+     ],
+     "type": 0,
+     "mask": 128,
+     "raises": [
+      {
+       "stat": "STAMINA",
+       "by": 50
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 118,
+     "name": "Mixed Roll",
+     "price": 1050,
+     "bytes": [
+      80,
+      16,
+      0,
+      0,
+      0,
+      255,
+      0,
+      128,
+      80
+     ],
+     "type": 0,
+     "mask": 128,
+     "raises": [
+      {
+       "stat": "STAMINA",
+       "by": 80
+      }
+     ],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "Grotto Mall"
+  ]
+ },
+ {
+  "shop": 11,
+  "name": "Mao's Place",
+  "areas": [
+   6
+  ],
+  "menus": [
+   [
+    {
+     "n": 119,
+     "name": "Egg Roll",
+     "price": 350,
+     "bytes": [
+      80,
+      3,
+      0,
+      0,
+      0,
+      255,
+      4,
+      128,
+      3,
+      24
+     ],
+     "type": 0,
+     "mask": 1152,
+     "raises": [
+      {
+       "stat": "DEFENSE",
+       "by": 3
+      },
+      {
+       "stat": "STAMINA",
+       "by": 24
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 120,
+     "name": "Fried Rice",
+     "price": 595,
+     "bytes": [
+      149,
+      5,
+      0,
+      0,
+      0,
+      255,
+      16,
+      128,
+      1,
+      40
+     ],
+     "type": 0,
+     "mask": 4224,
+     "raises": [
+      {
+       "stat": "THROW POWER",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 40
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 121,
+     "name": "Garlic Pork",
+     "price": 575,
+     "bytes": [
+      117,
+      5,
+      0,
+      0,
+      0,
+      255,
+      32,
+      128,
+      1,
+      32
+     ],
+     "type": 0,
+     "mask": 8320,
+     "raises": [
+      {
+       "stat": "WEAPON",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 32
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 122,
+     "name": "Pepper Beef",
+     "price": 595,
+     "bytes": [
+      149,
+      5,
+      0,
+      0,
+      0,
+      255,
+      0,
+      128,
+      52
+     ],
+     "type": 0,
+     "mask": 128,
+     "raises": [
+      {
+       "stat": "STAMINA",
+       "by": 52
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 123,
+     "name": "Chow Mein",
+     "price": 595,
+     "bytes": [
+      149,
+      5,
+      0,
+      0,
+      0,
+      255,
+      64,
+      128,
+      1,
+      40
+     ],
+     "type": 0,
+     "mask": 16512,
+     "raises": [
+      {
+       "stat": "KICK",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 40
+      }
+     ],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "Waterfront Mall"
+  ]
+ },
+ {
+  "shop": 12,
+  "name": "Happy Feet Shoes",
+  "areas": [
+   18
+  ],
+  "menus": [
+   [
+    {
+     "n": 33,
+     "name": "Sneakers",
+     "price": 2800,
+     "bytes": [
+      0,
+      40,
+      0,
+      160,
+      6,
+      255,
+      72,
+      0,
+      10,
+      20
+     ],
+     "type": 160,
+     "mask": 18432,
+     "raises": [
+      {
+       "stat": "KICK",
+       "by": 10
+      },
+      {
+       "stat": "AGILITY",
+       "by": 20
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 34,
+     "name": "Boat Shoes",
+     "price": 3795,
+     "bytes": [
+      149,
+      55,
+      0,
+      160,
+      6,
+      255,
+      72,
+      0,
+      10,
+      30
+     ],
+     "type": 160,
+     "mask": 18432,
+     "raises": [
+      {
+       "stat": "KICK",
+       "by": 10
+      },
+      {
+       "stat": "AGILITY",
+       "by": 30
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 35,
+     "name": "Loafers",
+     "price": 4550,
+     "bytes": [
+      80,
+      69,
+      0,
+      160,
+      6,
+      255,
+      72,
+      0,
+      30,
+      15
+     ],
+     "type": 160,
+     "mask": 18432,
+     "raises": [
+      {
+       "stat": "KICK",
+       "by": 30
+      },
+      {
+       "stat": "AGILITY",
+       "by": 15
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 36,
+     "name": "Army Boots",
+     "price": 5875,
+     "bytes": [
+      117,
+      88,
+      0,
+      160,
+      6,
+      255,
+      72,
+      0,
+      40,
+      20
+     ],
+     "type": 160,
+     "mask": 18432,
+     "raises": [
+      {
+       "stat": "KICK",
+       "by": 40
+      },
+      {
+       "stat": "AGILITY",
+       "by": 20
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 37,
+     "name": "Texas Boots",
+     "price": 9995,
+     "bytes": [
+      149,
+      153,
+      0,
+      160,
+      6,
+      255,
+      72,
+      0,
+      60,
+      60
+     ],
+     "type": 160,
+     "mask": 18432,
+     "raises": [
+      {
+       "stat": "KICK",
+       "by": 60
+      },
+      {
+       "stat": "AGILITY",
+       "by": 60
+      }
+     ],
+     "other": 0
+    }
+   ],
+   [
+    {
+     "n": 38,
+     "name": "Slippers",
+     "price": 495,
+     "bytes": [
+      149,
+      4,
+      0,
+      160,
+      6,
+      38,
+      72,
+      0,
+      2,
+      2
+     ],
+     "type": 160,
+     "mask": 18432,
+     "raises": [
+      {
+       "stat": "KICK",
+       "by": 2
+      },
+      {
+       "stat": "AGILITY",
+       "by": 2
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 42,
+     "name": "Insoles",
+     "price": 820,
+     "bytes": [
+      32,
+      8,
+      0,
+      128,
+      10,
+      255,
+      2,
+      0,
+      7
+     ],
+     "type": 128,
+     "mask": 512,
+     "raises": [
+      {
+       "stat": "STRENGTH",
+       "by": 7
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 39,
+     "name": "Thongs",
+     "price": 975,
+     "bytes": [
+      117,
+      9,
+      0,
+      160,
+      6,
+      36,
+      72,
+      0,
+      4,
+      3
+     ],
+     "type": 160,
+     "mask": 18432,
+     "raises": [
+      {
+       "stat": "KICK",
+       "by": 4
+      },
+      {
+       "stat": "AGILITY",
+       "by": 3
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 40,
+     "name": "Sandals",
+     "price": 1995,
+     "bytes": [
+      149,
+      25,
+      0,
+      160,
+      6,
+      37,
+      72,
+      0,
+      7,
+      13
+     ],
+     "type": 160,
+     "mask": 18432,
+     "raises": [
+      {
+       "stat": "KICK",
+       "by": 7
+      },
+      {
+       "stat": "AGILITY",
+       "by": 13
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 41,
+     "name": "Mod Boots",
+     "price": 5975,
+     "bytes": [
+      117,
+      89,
+      0,
+      160,
+      6,
+      255,
+      72,
+      0,
+      20,
+      40
+     ],
+     "type": 160,
+     "mask": 18432,
+     "raises": [
+      {
+       "stat": "KICK",
+       "by": 20
+      },
+      {
+       "stat": "AGILITY",
+       "by": 40
+      }
+     ],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "Flatirons Mall"
+  ]
+ },
+ {
+  "shop": 13,
+  "name": "Toys Galore",
+  "areas": [
+   18
+  ],
+  "menus": [
+   [
+    {
+     "n": 43,
+     "name": "Maze Craze",
+     "price": 5275,
+     "bytes": [
+      117,
+      82,
+      0,
+      192,
+      8,
+      40,
+      65,
+      128,
+      1,
+      40,
+      99
+     ],
+     "type": 192,
+     "mask": 16768,
+     "raises": [
+      {
+       "stat": "KICK",
+       "by": 1
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 40
+      },
+      {
+       "stat": "STAMINA",
+       "by": 99
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 44,
+     "name": "Decathlete",
+     "price": 5750,
+     "bytes": [
+      80,
+      87,
+      0,
+      192,
+      8,
+      40,
+      3,
+      128,
+      3,
+      43,
+      99
+     ],
+     "type": 192,
+     "mask": 896,
+     "raises": [
+      {
+       "stat": "STRENGTH",
+       "by": 3
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 43
+      },
+      {
+       "stat": "STAMINA",
+       "by": 99
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 45,
+     "name": "Hyper Ball",
+     "price": 5750,
+     "bytes": [
+      80,
+      87,
+      0,
+      192,
+      8,
+      40,
+      49,
+      128,
+      4,
+      4,
+      38,
+      99
+     ],
+     "type": 192,
+     "mask": 12672,
+     "raises": [
+      {
+       "stat": "WEAPON",
+       "by": 4
+      },
+      {
+       "stat": "THROW POWER",
+       "by": 4
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 38
+      },
+      {
+       "stat": "STAMINA",
+       "by": 99
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 46,
+     "name": "Techno Belt",
+     "price": 2725,
+     "bytes": [
+      37,
+      39,
+      0,
+      192,
+      10,
+      42,
+      2,
+      128,
+      18,
+      80
+     ],
+     "type": 192,
+     "mask": 640,
+     "raises": [
+      {
+       "stat": "STRENGTH",
+       "by": 18
+      },
+      {
+       "stat": "STAMINA",
+       "by": 80
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 47,
+     "name": "Teddy Bear",
+     "price": 2800,
+     "bytes": [
+      0,
+      40,
+      0,
+      192,
+      43,
+      255,
+      2,
+      128,
+      20,
+      80
+     ],
+     "type": 192,
+     "mask": 640,
+     "raises": [
+      {
+       "stat": "STRENGTH",
+       "by": 20
+      },
+      {
+       "stat": "STAMINA",
+       "by": 80
+      }
+     ],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "Flatirons Mall"
+  ]
+ },
+ {
+  "shop": 14,
+  "name": "Jones' Pharmacy",
+  "areas": [
+   6
+  ],
+  "menus": [
+   [
+    {
+     "n": 20,
+     "name": "Vita-mints",
+     "price": 210,
+     "bytes": [
+      16,
+      2,
+      0,
+      192,
+      0,
+      255,
+      1,
+      128,
+      1,
+      8
+     ],
+     "type": 192,
+     "mask": 384,
+     "raises": [
+      {
+       "stat": "WILL POWER",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 8
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 21,
+     "name": "Digestol",
+     "price": 495,
+     "bytes": [
+      149,
+      4,
+      0,
+      192,
+      1,
+      255,
+      1,
+      128,
+      2,
+      24
+     ],
+     "type": 192,
+     "mask": 384,
+     "raises": [
+      {
+       "stat": "WILL POWER",
+       "by": 2
+      },
+      {
+       "stat": "STAMINA",
+       "by": 24
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 22,
+     "name": "Recharge!",
+     "price": 975,
+     "bytes": [
+      117,
+      9,
+      0,
+      192,
+      1,
+      255,
+      3,
+      128,
+      1,
+      2,
+      56
+     ],
+     "type": 192,
+     "mask": 896,
+     "raises": [
+      {
+       "stat": "STRENGTH",
+       "by": 1
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 2
+      },
+      {
+       "stat": "STAMINA",
+       "by": 56
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 23,
+     "name": "Karma Jolt",
+     "price": 1525,
+     "bytes": [
+      37,
+      21,
+      0,
+      192,
+      1,
+      255,
+      16,
+      128,
+      3,
+      99
+     ],
+     "type": 192,
+     "mask": 4224,
+     "raises": [
+      {
+       "stat": "THROW POWER",
+       "by": 3
+      },
+      {
+       "stat": "STAMINA",
+       "by": 99
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 24,
+     "name": "Omni Elixir",
+     "price": 1995,
+     "bytes": [
+      149,
+      25,
+      0,
+      194,
+      1,
+      32,
+      129,
+      128,
+      2,
+      8,
+      80
+     ],
+     "type": 194,
+     "mask": 33152,
+     "raises": [
+      {
+       "stat": "PUNCH",
+       "by": 2
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 8
+      },
+      {
+       "stat": "STAMINA",
+       "by": 80
+      }
+     ],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "Waterfront Mall"
+  ]
+ },
+ {
+  "shop": 15,
+  "name": "Cedar street Drugs",
+  "areas": [
+   25
+  ],
+  "menus": [
+   [
+    {
+     "n": 20,
+     "name": "Vita-mints",
+     "price": 210,
+     "bytes": [
+      16,
+      2,
+      0,
+      192,
+      0,
+      255,
+      1,
+      128,
+      1,
+      8
+     ],
+     "type": 192,
+     "mask": 384,
+     "raises": [
+      {
+       "stat": "WILL POWER",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 8
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 25,
+     "name": "Date Saver",
+     "price": 795,
+     "bytes": [
+      149,
+      7,
+      0,
+      192,
+      4,
+      255,
+      1,
+      128,
+      3,
+      40
+     ],
+     "type": 192,
+     "mask": 384,
+     "raises": [
+      {
+       "stat": "WILL POWER",
+       "by": 3
+      },
+      {
+       "stat": "STAMINA",
+       "by": 40
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 26,
+     "name": "Love Potion",
+     "price": 995,
+     "bytes": [
+      149,
+      9,
+      0,
+      192,
+      1,
+      255,
+      0,
+      128,
+      80
+     ],
+     "type": 192,
+     "mask": 128,
+     "raises": [
+      {
+       "stat": "STAMINA",
+       "by": 80
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 27,
+     "name": "Antedote {f5}{f6}",
+     "price": 1000,
+     "bytes": [
+      0,
+      16,
+      0,
+      192,
+      1,
+      255,
+      3,
+      128,
+      1,
+      3,
+      48
+     ],
+     "type": 192,
+     "mask": 896,
+     "raises": [
+      {
+       "stat": "STRENGTH",
+       "by": 1
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 3
+      },
+      {
+       "stat": "STAMINA",
+       "by": 48
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 23,
+     "name": "Karma Jolt",
+     "price": 1525,
+     "bytes": [
+      37,
+      21,
+      0,
+      192,
+      1,
+      255,
+      16,
+      128,
+      3,
+      99
+     ],
+     "type": 192,
+     "mask": 4224,
+     "raises": [
+      {
+       "stat": "THROW POWER",
+       "by": 3
+      },
+      {
+       "stat": "STAMINA",
+       "by": 99
+      }
+     ],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "OAK Hill Mall"
+  ]
+ },
+ {
+  "shop": 16,
+  "name": "CD Cellar",
+  "areas": [
+   18
+  ],
+  "menus": [
+   [
+    {
+     "n": 28,
+     "name": "R & B",
+     "price": 995,
+     "bytes": [
+      149,
+      9,
+      0,
+      192,
+      5,
+      35,
+      2,
+      128,
+      3,
+      56
+     ],
+     "type": 192,
+     "mask": 640,
+     "raises": [
+      {
+       "stat": "STRENGTH",
+       "by": 3
+      },
+      {
+       "stat": "STAMINA",
+       "by": 56
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 29,
+     "name": "Rock",
+     "price": 995,
+     "bytes": [
+      149,
+      9,
+      0,
+      192,
+      5,
+      34,
+      128,
+      128,
+      4,
+      48
+     ],
+     "type": 192,
+     "mask": 32896,
+     "raises": [
+      {
+       "stat": "PUNCH",
+       "by": 4
+      },
+      {
+       "stat": "STAMINA",
+       "by": 48
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 30,
+     "name": "Pop",
+     "price": 995,
+     "bytes": [
+      149,
+      9,
+      0,
+      192,
+      5,
+      34,
+      4,
+      128,
+      4,
+      48
+     ],
+     "type": 192,
+     "mask": 1152,
+     "raises": [
+      {
+       "stat": "DEFENSE",
+       "by": 4
+      },
+      {
+       "stat": "STAMINA",
+       "by": 48
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 31,
+     "name": "Soul",
+     "price": 995,
+     "bytes": [
+      149,
+      9,
+      0,
+      192,
+      5,
+      34,
+      8,
+      128,
+      4,
+      48
+     ],
+     "type": 192,
+     "mask": 2176,
+     "raises": [
+      {
+       "stat": "AGILITY",
+       "by": 4
+      },
+      {
+       "stat": "STAMINA",
+       "by": 48
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 32,
+     "name": "Classical",
+     "price": 995,
+     "bytes": [
+      149,
+      9,
+      0,
+      192,
+      5,
+      34,
+      1,
+      128,
+      4,
+      48
+     ],
+     "type": 192,
+     "mask": 384,
+     "raises": [
+      {
+       "stat": "WILL POWER",
+       "by": 4
+      },
+      {
+       "stat": "STAMINA",
+       "by": 48
+      }
+     ],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "Flatirons Mall"
+  ]
+ },
+ {
+  "shop": 17,
+  "name": "Merv's Burger Joint",
+  "areas": [
+   6
+  ],
+  "menus": [
+   [
+    {
+     "n": 68,
+     "name": "Merv Burger",
+     "price": 200,
+     "bytes": [
+      0,
+      2,
+      0,
+      192,
+      0,
+      255,
+      32,
+      128,
+      1,
+      8
+     ],
+     "type": 192,
+     "mask": 8320,
+     "raises": [
+      {
+       "stat": "WEAPON",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 8
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 69,
+     "name": "Cheese Merv",
+     "price": 225,
+     "bytes": [
+      37,
+      2,
+      0,
+      192,
+      0,
+      255,
+      16,
+      128,
+      1,
+      10
+     ],
+     "type": 192,
+     "mask": 4224,
+     "raises": [
+      {
+       "stat": "THROW POWER",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 10
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 70,
+     "name": "Fish Merv",
+     "price": 250,
+     "bytes": [
+      80,
+      2,
+      0,
+      192,
+      0,
+      255,
+      8,
+      128,
+      1,
+      12
+     ],
+     "type": 192,
+     "mask": 2176,
+     "raises": [
+      {
+       "stat": "AGILITY",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 12
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 71,
+     "name": "Mondo Merv",
+     "price": 345,
+     "bytes": [
+      69,
+      3,
+      0,
+      192,
+      0,
+      255,
+      1,
+      128,
+      2,
+      16
+     ],
+     "type": 192,
+     "mask": 384,
+     "raises": [
+      {
+       "stat": "WILL POWER",
+       "by": 2
+      },
+      {
+       "stat": "STAMINA",
+       "by": 16
+      }
+     ],
+     "other": 0
+    }
+   ],
+   [
+    {
+     "n": 72,
+     "name": "Milk",
+     "price": 85,
+     "bytes": [
+      133,
+      0,
+      0,
+      192,
+      1,
+      255,
+      0,
+      128,
+      10
+     ],
+     "type": 192,
+     "mask": 128,
+     "raises": [
+      {
+       "stat": "STAMINA",
+       "by": 10
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 73,
+     "name": "Iced Tea",
+     "price": 95,
+     "bytes": [
+      149,
+      0,
+      0,
+      192,
+      1,
+      255,
+      1,
+      0,
+      2
+     ],
+     "type": 192,
+     "mask": 256,
+     "raises": [
+      {
+       "stat": "WILL POWER",
+       "by": 2
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 74,
+     "name": "Soda",
+     "price": 110,
+     "bytes": [
+      16,
+      1,
+      0,
+      192,
+      1,
+      255,
+      32,
+      128,
+      1,
+      8
+     ],
+     "type": 192,
+     "mask": 8320,
+     "raises": [
+      {
+       "stat": "WEAPON",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 8
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 75,
+     "name": "Merv Malt",
+     "price": 200,
+     "bytes": [
+      0,
+      2,
+      0,
+      192,
+      1,
+      255,
+      4,
+      128,
+      1,
+      10
+     ],
+     "type": 192,
+     "mask": 1152,
+     "raises": [
+      {
+       "stat": "DEFENSE",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 10
+      }
+     ],
+     "other": 0
+    }
+   ],
+   [
+    {
+     "n": 76,
+     "name": "Merv Fries",
+     "price": 150,
+     "bytes": [
+      80,
+      1,
+      0,
+      192,
+      0,
+      255,
+      0,
+      128,
+      14
+     ],
+     "type": 192,
+     "mask": 128,
+     "raises": [
+      {
+       "stat": "STAMINA",
+       "by": 14
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 77,
+     "name": "Merv Rings",
+     "price": 150,
+     "bytes": [
+      80,
+      1,
+      0,
+      192,
+      0,
+      255,
+      2,
+      128,
+      1,
+      12
+     ],
+     "type": 192,
+     "mask": 640,
+     "raises": [
+      {
+       "stat": "STRENGTH",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 12
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 78,
+     "name": "Apple Pie",
+     "price": 200,
+     "bytes": [
+      0,
+      2,
+      0,
+      192,
+      0,
+      255,
+      8,
+      128,
+      1,
+      10
+     ],
+     "type": 192,
+     "mask": 2176,
+     "raises": [
+      {
+       "stat": "AGILITY",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 10
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 79,
+     "name": "Spicy Chili",
+     "price": 275,
+     "bytes": [
+      117,
+      2,
+      0,
+      192,
+      0,
+      255,
+      4,
+      128,
+      1,
+      16
+     ],
+     "type": 192,
+     "mask": 1152,
+     "raises": [
+      {
+       "stat": "DEFENSE",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 16
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 80,
+     "name": "Smile",
+     "price": 0,
+     "bytes": [
+      0,
+      0,
+      0,
+      0,
+      29,
+      255,
+      0,
+      0
+     ],
+     "type": 0,
+     "mask": 0,
+     "raises": [],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "Waterfront Mall"
+  ]
+ },
+ {
+  "shop": 18,
+  "name": "Hack's Chicken Shack",
+  "areas": [
+   25
+  ],
+  "menus": [
+   [
+    {
+     "n": 81,
+     "name": "Chickwich",
+     "price": 210,
+     "bytes": [
+      16,
+      2,
+      0,
+      192,
+      0,
+      255,
+      32,
+      128,
+      1,
+      8
+     ],
+     "type": 192,
+     "mask": 8320,
+     "raises": [
+      {
+       "stat": "WEAPON",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 8
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 82,
+     "name": "Dark Meat",
+     "price": 265,
+     "bytes": [
+      101,
+      2,
+      0,
+      192,
+      0,
+      255,
+      16,
+      128,
+      1,
+      10
+     ],
+     "type": 192,
+     "mask": 4224,
+     "raises": [
+      {
+       "stat": "THROW POWER",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 10
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 83,
+     "name": "White Meat",
+     "price": 325,
+     "bytes": [
+      37,
+      3,
+      0,
+      192,
+      0,
+      255,
+      8,
+      128,
+      1,
+      12
+     ],
+     "type": 192,
+     "mask": 2176,
+     "raises": [
+      {
+       "stat": "AGILITY",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 12
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 84,
+     "name": "Combination",
+     "price": 400,
+     "bytes": [
+      0,
+      4,
+      0,
+      192,
+      0,
+      255,
+      1,
+      128,
+      2,
+      16
+     ],
+     "type": 192,
+     "mask": 384,
+     "raises": [
+      {
+       "stat": "WILL POWER",
+       "by": 2
+      },
+      {
+       "stat": "STAMINA",
+       "by": 16
+      }
+     ],
+     "other": 0
+    }
+   ],
+   [
+    {
+     "n": 72,
+     "name": "Milk",
+     "price": 85,
+     "bytes": [
+      133,
+      0,
+      0,
+      192,
+      1,
+      255,
+      0,
+      128,
+      10
+     ],
+     "type": 192,
+     "mask": 128,
+     "raises": [
+      {
+       "stat": "STAMINA",
+       "by": 10
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 73,
+     "name": "Iced Tea",
+     "price": 95,
+     "bytes": [
+      149,
+      0,
+      0,
+      192,
+      1,
+      255,
+      1,
+      0,
+      2
+     ],
+     "type": 192,
+     "mask": 256,
+     "raises": [
+      {
+       "stat": "WILL POWER",
+       "by": 2
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 74,
+     "name": "Soda",
+     "price": 110,
+     "bytes": [
+      16,
+      1,
+      0,
+      192,
+      1,
+      255,
+      32,
+      128,
+      1,
+      8
+     ],
+     "type": 192,
+     "mask": 8320,
+     "raises": [
+      {
+       "stat": "WEAPON",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 8
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 85,
+     "name": "Lemonade",
+     "price": 185,
+     "bytes": [
+      133,
+      1,
+      0,
+      192,
+      1,
+      255,
+      4,
+      128,
+      1,
+      10
+     ],
+     "type": 192,
+     "mask": 1152,
+     "raises": [
+      {
+       "stat": "DEFENSE",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 10
+      }
+     ],
+     "other": 0
+    }
+   ],
+   [
+    {
+     "n": 86,
+     "name": "Gravy",
+     "price": 150,
+     "bytes": [
+      80,
+      1,
+      0,
+      192,
+      1,
+      255,
+      0,
+      128,
+      14
+     ],
+     "type": 192,
+     "mask": 128,
+     "raises": [
+      {
+       "stat": "STAMINA",
+       "by": 14
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 87,
+     "name": "Biscuits",
+     "price": 150,
+     "bytes": [
+      80,
+      1,
+      0,
+      192,
+      0,
+      255,
+      2,
+      128,
+      1,
+      12
+     ],
+     "type": 192,
+     "mask": 640,
+     "raises": [
+      {
+       "stat": "STRENGTH",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 12
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 88,
+     "name": "Corn Cobber",
+     "price": 225,
+     "bytes": [
+      37,
+      2,
+      0,
+      192,
+      0,
+      255,
+      8,
+      128,
+      1,
+      10
+     ],
+     "type": 192,
+     "mask": 2176,
+     "raises": [
+      {
+       "stat": "AGILITY",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 10
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 89,
+     "name": "Cole Slaw",
+     "price": 285,
+     "bytes": [
+      133,
+      2,
+      0,
+      192,
+      0,
+      255,
+      4,
+      128,
+      1,
+      16
+     ],
+     "type": 192,
+     "mask": 1152,
+     "raises": [
+      {
+       "stat": "DEFENSE",
+       "by": 1
+      },
+      {
+       "stat": "STAMINA",
+       "by": 16
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 80,
+     "name": "Smile",
+     "price": 0,
+     "bytes": [
+      0,
+      0,
+      0,
+      0,
+      29,
+      255,
+      0,
+      0
+     ],
+     "type": 0,
+     "mask": 0,
+     "raises": [],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "OAK Hill Mall"
+  ]
+ },
+ {
+  "shop": 19,
+  "name": "Amy's Sweet tooth",
+  "areas": [
+   17
+  ],
+  "menus": [
+   [
+    {
+     "n": 11,
+     "name": "Mint Gum",
+     "price": 95,
+     "bytes": [
+      149,
+      0,
+      0,
+      192,
+      12,
+      255,
+      3,
+      0,
+      1,
+      1
+     ],
+     "type": 192,
+     "mask": 768,
+     "raises": [
+      {
+       "stat": "STRENGTH",
+       "by": 1
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 1
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 12,
+     "name": "Lolly Pop",
+     "price": 95,
+     "bytes": [
+      149,
+      0,
+      0,
+      192,
+      3,
+      255,
+      17,
+      0,
+      1,
+      1
+     ],
+     "type": 192,
+     "mask": 4352,
+     "raises": [
+      {
+       "stat": "THROW POWER",
+       "by": 1
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 1
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 13,
+     "name": "Jaw Breaker",
+     "price": 95,
+     "bytes": [
+      149,
+      0,
+      0,
+      192,
+      0,
+      255,
+      33,
+      0,
+      1,
+      1
+     ],
+     "type": 192,
+     "mask": 8448,
+     "raises": [
+      {
+       "stat": "WEAPON",
+       "by": 1
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 1
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 14,
+     "name": "Rock Candy",
+     "price": 95,
+     "bytes": [
+      149,
+      0,
+      0,
+      192,
+      0,
+      255,
+      129,
+      0,
+      1,
+      1
+     ],
+     "type": 192,
+     "mask": 33024,
+     "raises": [
+      {
+       "stat": "PUNCH",
+       "by": 1
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 1
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 15,
+     "name": "Fudge Bar",
+     "price": 95,
+     "bytes": [
+      149,
+      0,
+      0,
+      193,
+      0,
+      255,
+      65,
+      0,
+      1,
+      1
+     ],
+     "type": 193,
+     "mask": 16640,
+     "raises": [
+      {
+       "stat": "KICK",
+       "by": 1
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 1
+      }
+     ],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "Flatirons Mall"
+  ]
+ },
+ {
+  "shop": 20,
+  "name": "Chez Walle's",
+  "areas": [
+   6
+  ],
+  "menus": [
+   [
+    {
+     "n": 16,
+     "name": "Salad Paris",
+     "price": 235,
+     "bytes": [
+      53,
+      2,
+      0,
+      0,
+      0,
+      255,
+      0,
+      128,
+      10
+     ],
+     "type": 0,
+     "mask": 128,
+     "raises": [
+      {
+       "stat": "STAMINA",
+       "by": 10
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 17,
+     "name": "Onion Soup",
+     "price": 350,
+     "bytes": [
+      80,
+      3,
+      0,
+      0,
+      0,
+      255,
+      0,
+      128,
+      12
+     ],
+     "type": 0,
+     "mask": 128,
+     "raises": [
+      {
+       "stat": "STAMINA",
+       "by": 12
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 18,
+     "name": "Cornish Hen",
+     "price": 2775,
+     "bytes": [
+      117,
+      39,
+      0,
+      0,
+      0,
+      255,
+      17,
+      0,
+      4,
+      25
+     ],
+     "type": 0,
+     "mask": 4352,
+     "raises": [
+      {
+       "stat": "THROW POWER",
+       "by": 4
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 25
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 19,
+     "name": "Veal Walle",
+     "price": 3600,
+     "bytes": [
+      0,
+      54,
+      0,
+      0,
+      0,
+      255,
+      3,
+      128,
+      5,
+      28,
+      99
+     ],
+     "type": 0,
+     "mask": 896,
+     "raises": [
+      {
+       "stat": "STRENGTH",
+       "by": 5
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 28
+      },
+      {
+       "stat": "STAMINA",
+       "by": 99
+      }
+     ],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "Waterfront Mall"
+  ]
+ },
+ {
+  "shop": 21,
+  "name": "Butcher Shop",
+  "areas": [
+   18
+  ],
+  "menus": [
+   [
+    {
+     "n": 64,
+     "name": "Sirloin",
+     "price": 495,
+     "bytes": [
+      149,
+      4,
+      0,
+      192,
+      11,
+      51,
+      144,
+      0,
+      2,
+      3
+     ],
+     "type": 192,
+     "mask": 36864,
+     "raises": [
+      {
+       "stat": "PUNCH",
+       "by": 2
+      },
+      {
+       "stat": "THROW POWER",
+       "by": 3
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 65,
+     "name": "Rib-eye",
+     "price": 595,
+     "bytes": [
+      149,
+      5,
+      0,
+      192,
+      11,
+      51,
+      136,
+      0,
+      1,
+      4
+     ],
+     "type": 192,
+     "mask": 34816,
+     "raises": [
+      {
+       "stat": "PUNCH",
+       "by": 1
+      },
+      {
+       "stat": "AGILITY",
+       "by": 4
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 66,
+     "name": "T-bone",
+     "price": 695,
+     "bytes": [
+      149,
+      6,
+      0,
+      192,
+      11,
+      51,
+      132,
+      0,
+      3,
+      3
+     ],
+     "type": 192,
+     "mask": 33792,
+     "raises": [
+      {
+       "stat": "PUNCH",
+       "by": 3
+      },
+      {
+       "stat": "DEFENSE",
+       "by": 3
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 67,
+     "name": "Lamb Leg",
+     "price": 1195,
+     "bytes": [
+      149,
+      17,
+      0,
+      192,
+      11,
+      51,
+      129,
+      0,
+      2,
+      63
+     ],
+     "type": 192,
+     "mask": 33024,
+     "raises": [
+      {
+       "stat": "PUNCH",
+       "by": 2
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 63
+      }
+     ],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "Flatirons Mall"
+  ]
+ },
+ {
+  "shop": 22,
+  "name": "Pop's Health Club",
+  "areas": [
+   26
+  ],
+  "menus": [
+   [
+    {
+     "n": 124,
+     "name": "Sauna",
+     "price": 350,
+     "bytes": [
+      80,
+      3,
+      0,
+      0,
+      31,
+      255,
+      1,
+      128,
+      15,
+      30
+     ],
+     "type": 0,
+     "mask": 384,
+     "raises": [
+      {
+       "stat": "WILL POWER",
+       "by": 15
+      },
+      {
+       "stat": "STAMINA",
+       "by": 30
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 125,
+     "name": "No Thanks",
+     "price": 1544933,
+     "bytes": [
+      205,
+      232,
+      237,
+      225,
+      226,
+      231,
+      224,
+      5,
+      204,
+      218,
+      226
+     ],
+     "type": 225,
+     "mask": 57349,
+     "raises": [
+      {
+       "stat": "PUNCH",
+       "by": 76
+      },
+      {
+       "stat": "KICK",
+       "by": 90
+      },
+      {
+       "stat": "WEAPON",
+       "by": 98
+      }
+     ],
+     "other": 5
+    }
+   ]
+  ],
+  "places": [
+   "Burb Village"
+  ]
+ },
+ {
+  "shop": 23,
+  "name": "Merlin's Mystery Shop",
+  "areas": [
+   14
+  ],
+  "menus": [
+   [
+    {
+     "n": 59,
+     "name": "Excaliber",
+     "price": 10000,
+     "bytes": [
+      0,
+      0,
+      1,
+      130,
+      10,
+      24,
+      33,
+      128,
+      30,
+      63,
+      99
+     ],
+     "type": 130,
+     "mask": 8576,
+     "raises": [
+      {
+       "stat": "WEAPON",
+       "by": 30
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 63
+      },
+      {
+       "stat": "STAMINA",
+       "by": 99
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 60,
+     "name": "Zeus' Wand",
+     "price": 20000,
+     "bytes": [
+      0,
+      0,
+      2,
+      130,
+      10,
+      25,
+      19,
+      128,
+      63,
+      63,
+      63,
+      99
+     ],
+     "type": 130,
+     "mask": 4992,
+     "raises": [
+      {
+       "stat": "THROW POWER",
+       "by": 63
+      },
+      {
+       "stat": "STRENGTH",
+       "by": 63
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 63
+      },
+      {
+       "stat": "STAMINA",
+       "by": 99
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 61,
+     "name": "Rodan Wing",
+     "price": 10000,
+     "bytes": [
+      0,
+      0,
+      1,
+      130,
+      10,
+      26,
+      5,
+      128,
+      30,
+      63,
+      99
+     ],
+     "type": 130,
+     "mask": 1408,
+     "raises": [
+      {
+       "stat": "DEFENSE",
+       "by": 30
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 63
+      },
+      {
+       "stat": "STAMINA",
+       "by": 99
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 62,
+     "name": "Gold Medal",
+     "price": 10000,
+     "bytes": [
+      0,
+      0,
+      1,
+      130,
+      10,
+      27,
+      129,
+      128,
+      30,
+      63,
+      99
+     ],
+     "type": 130,
+     "mask": 33152,
+     "raises": [
+      {
+       "stat": "PUNCH",
+       "by": 30
+      },
+      {
+       "stat": "WILL POWER",
+       "by": 63
+      },
+      {
+       "stat": "STAMINA",
+       "by": 99
+      }
+     ],
+     "other": 0
+    },
+    {
+     "n": 63,
+     "name": "Isis Scroll",
+     "price": 2000,
+     "bytes": [
+      0,
+      32,
+      0,
+      130,
+      10,
+      50,
+      16,
+      0,
+      20
+     ],
+     "type": 130,
+     "mask": 4096,
+     "raises": [
+      {
+       "stat": "THROW POWER",
+       "by": 20
+      }
+     ],
+     "other": 0
+    }
+   ]
+  ],
+  "places": [
+   "Armstrong Thru-way"
+  ]
+ }
+]

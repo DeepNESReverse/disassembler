@@ -1,12 +1,13 @@
 {
  "words": {
-  "intro": "Everyone and everything the run meets, read from the cartridge and drawn as the game draws it. Two enemy slots: each enemy is a gang (nine, each with nine names, the table at $BD20) and a member, or a boss (from 9 on: the boss names after the gangs’ in the same table). The id is the gang or boss byte ($04F5 + slot); for the things lying in the street, the look ($CB + slot).",
+  "intro": "Everyone and everything the run meets, read from the cartridge and drawn as the game draws it, and every shop of the town with its goods. Two enemy slots: each enemy is a gang (nine, each with nine names, the table at $BD20) and a member, or a boss (from 9 on: the boss names after the gangs’ in the same table). The id is the gang or boss byte ($04F5 + slot); for the things lying in the street, the look ($CB + slot); for a shop, its number. Worth is what beating one pays (the table at $EC2A, checked on all 27 beatings of the speedrun); a shop’s goods list each price and what it raises (the item records at $A4F9).",
   "place": "in the run",
   "where": "area",
   "groups": {
    "boss": "The bosses, by the names the game gives them.",
    "enemy": "The gangs: one picture a gang (its members look alike), the members the run fights named.",
    "gear": "The street’s weapons: what lies about, is picked up and thrown.",
+   "item": "The shops: each name as the game writes it, its goods with their prices and what each raises.",
    "other": "Other characters in the enemy slots."
   }
  },
@@ -33,7 +34,7 @@
    "name": "ROCKO",
    "group": "boss",
    "item": false,
-   "worth": null,
+   "worth": 3,
    "count": 1,
    "sections": [
     11
@@ -49,7 +50,7 @@
    "name": "TURK",
    "group": "boss",
    "item": false,
-   "worth": null,
+   "worth": 2.5,
    "count": 1,
    "sections": [
     15
@@ -65,7 +66,7 @@
    "name": "MOJO",
    "group": "boss",
    "item": false,
-   "worth": null,
+   "worth": 2.5,
    "count": 1,
    "sections": [
     16
@@ -81,7 +82,7 @@
    "name": "BLADE",
    "group": "boss",
    "item": false,
-   "worth": null,
+   "worth": 3.5,
    "count": 1,
    "sections": [
     4
@@ -97,7 +98,7 @@
    "name": "THOR",
    "group": "boss",
    "item": false,
-   "worth": null,
+   "worth": 3.75,
    "count": 1,
    "sections": [
     22
@@ -113,7 +114,7 @@
    "name": "IVAN",
    "group": "boss",
    "item": false,
-   "worth": null,
+   "worth": 8.75,
    "count": 1,
    "sections": [
     28
@@ -129,7 +130,7 @@
    "name": "OTIS",
    "group": "boss",
    "item": false,
-   "worth": null,
+   "worth": 4,
    "count": 1,
    "sections": [
     29
@@ -145,7 +146,7 @@
    "name": "RANDY",
    "group": "boss",
    "item": false,
-   "worth": null,
+   "worth": 18,
    "count": 1,
    "sections": [
     32
@@ -161,7 +162,7 @@
    "name": "ANDY",
    "group": "boss",
    "item": false,
-   "worth": null,
+   "worth": 18,
    "count": 1,
    "sections": [
     32
@@ -177,7 +178,7 @@
    "name": "the GENERIC DUDES",
    "group": "enemy",
    "item": false,
-   "worth": null,
+   "worth": 0.5,
    "count": 8,
    "sections": [
     0,
@@ -195,7 +196,7 @@
    "name": "the FRAT GUYS",
    "group": "enemy",
    "item": false,
-   "worth": null,
+   "worth": 0.55,
    "count": 8,
    "sections": [
     3,
@@ -213,7 +214,7 @@
    "name": "the HOME BOYS",
    "group": "enemy",
    "item": false,
-   "worth": null,
+   "worth": 0.75,
    "count": 11,
    "sections": [
     9,
@@ -232,7 +233,7 @@
    "name": "the SQUIDS",
    "group": "enemy",
    "item": false,
-   "worth": null,
+   "worth": 1,
    "count": 17,
    "sections": [
     13,
@@ -252,7 +253,7 @@
    "name": "the MOB",
    "group": "enemy",
    "item": false,
-   "worth": null,
+   "worth": 0.9,
    "count": 6,
    "sections": [
     14,
@@ -271,7 +272,7 @@
    "name": "the JOCKS",
    "group": "enemy",
    "item": false,
-   "worth": null,
+   "worth": 0.6,
    "count": 4,
    "sections": [
     3,
@@ -288,7 +289,7 @@
    "name": "the INTERNATIONALS",
    "group": "enemy",
    "item": false,
-   "worth": null,
+   "worth": 1.1,
    "count": 9,
    "sections": [
     27,
@@ -306,7 +307,7 @@
    "name": "the PLAGUE",
    "group": "enemy",
    "item": false,
-   "worth": null,
+   "worth": 1.25,
    "count": 4,
    "sections": [
     29,
@@ -631,6 +632,390 @@
    "img": "kinds/b19.png",
    "w": 16,
    "h": 32
+  },
+  {
+   "kind": 0,
+   "id": "$00",
+   "name": "Grotto Book Store",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    2
+   ],
+   "note": "Grotto Mall: Stone Hands $26.95 (raises no stat (a book of techniques: type $90)); Dragon Feet $26.95 (raises no stat (a book of techniques: type $90)); Acro Circus $26.95 (raises no stat (a book of techniques: type $90))",
+   "img": "kinds/shop-00.png",
+   "w": 48,
+   "h": 28
+  },
+  {
+   "kind": 1,
+   "id": "$01",
+   "name": "Water- front Books",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    6
+   ],
+   "note": "Waterfront Mall: Scandal Rag $4.50 (defense +2, will power +3); Comic Times $6.50 (weapon +2, defense +1, will power +4); Mystic Seer $15.00 (agility +2, will power +13); Nuclear Spy $9.95 (strength +4, will power +5); Indian Lore $28.75 (will power +30)",
+   "img": "kinds/shop-01.png",
+   "w": 48,
+   "h": 28
+  },
+  {
+   "kind": 2,
+   "id": "$02",
+   "name": "Flat- irons Books",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    17
+   ],
+   "note": "Flatirons Mall: Stone Hands $26.95 (raises no stat (a book of techniques: type $90)); Dragon Feet $26.95 (raises no stat (a book of techniques: type $90)); Fatal Steps $37.50 (raises no stat (a book of techniques: type $90))",
+   "img": "kinds/shop-02.png",
+   "w": 40,
+   "h": 28
+  },
+  {
+   "kind": 3,
+   "id": "$03",
+   "name": "Oak Hill Book Store",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    24
+   ],
+   "note": "OAK Hill Mall: Stone Hands $26.95 (raises no stat (a book of techniques: type $90)); Dragon Feet $26.95 (raises no stat (a book of techniques: type $90)); Grand Slam $57.50 (raises no stat (a book of techniques: type $90))",
+   "img": "kinds/shop-03.png",
+   "w": 64,
+   "h": 28
+  },
+  {
+   "kind": 4,
+   "id": "$04",
+   "name": "Read All About IT",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    25
+   ],
+   "note": "OAK Hill Mall: Stone Hands $26.95 (raises no stat (a book of techniques: type $90)); Dragon Feet $26.95 (raises no stat (a book of techniques: type $90)); Javelin Man $78.25 (raises no stat (a book of techniques: type $90))",
+   "img": "kinds/shop-04.png",
+   "w": 64,
+   "h": 18
+  },
+  {
+   "kind": 5,
+   "id": "$05",
+   "name": "Rise & Shine Cafe",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    2
+   ],
+   "note": "Grotto Mall: Coffee $0.95 (will power +2, stamina +16); Tea $0.95 (will power +4); Hot Cocoa $1.25 (defense +1, stamina +24); Pancakes $3.30 (stamina +32); Waffles $4.10 (agility +1, strength +1, stamina +32)",
+   "img": "kinds/shop-05.png",
+   "w": 48,
+   "h": 28
+  },
+  {
+   "kind": 6,
+   "id": "$06",
+   "name": "The Roman Cow",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    17
+   ],
+   "note": "Flatirons Mall: Ice Cream $3.50 (agility +2, stamina +16); Roman Shake $4.25 (weapon +2, stamina +24); Cola Float $4.75 (defense +2, stamina +32); Nero Pizza $6.25 (stamina +50); Lasagna $6.25 (stamina +48)",
+   "img": "kinds/shop-06.png",
+   "w": 40,
+   "h": 28
+  },
+  {
+   "kind": 7,
+   "id": "$07",
+   "name": "The Tea Bag",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    24
+   ],
+   "note": "OAK Hill Mall: Fresh Juice $1.85 (will power +2, stamina +16); Lemon Tea $2.35 (will power +4); Herbal Tea $2.35 (strength +1, stamina +16); Carrot Cake $4.15 (weapon +2, stamina +24); Pound Cake $4.15 (punch +1, kick +1, stamina +28)",
+   "img": "kinds/shop-07.png",
+   "w": 56,
+   "h": 18
+  },
+  {
+   "kind": 8,
+   "id": "$08",
+   "name": "Metro Bakery",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    2
+   ],
+   "note": "Grotto Mall: Donut $0.80 (will power +6); Muffin $0.90 (agility +1, stamina +6); Bagel $0.90 (defense +1, stamina +6); Honey Bun $0.90 (strength +1, stamina +6); Croissant $1.00 (stamina +8)",
+   "img": "kinds/shop-08.png",
+   "w": 48,
+   "h": 18
+  },
+  {
+   "kind": 9,
+   "id": "$09",
+   "name": "Kate's Cookies",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    24
+   ],
+   "note": "OAK Hill Mall: Sugar $1.00 (will power +1, stamina +6); Toll House $1.00 (defense +1, stamina +6); Maple Pecan $1.00 (strength +1, stamina +6); Oatmeal $1.00 (punch +1, stamina +6); Brownie $1.00 (weapon +1, stamina +6)",
+   "img": "kinds/shop-09.png",
+   "w": 56,
+   "h": 18
+  },
+  {
+   "kind": 10,
+   "id": "$0A",
+   "name": "Sushi Bar",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    2
+   ],
+   "note": "Grotto Mall: Egg $2.25 (punch +1, stamina +10); Octopus $2.25 (weapon +1, stamina +8); Squid $2.25 (throw +2, stamina +4); Conger Eel $3.75 (defense +2, stamina +16); Prawn $6.00 (strength +2, stamina +32); Salmon $8.25 (punch +1, will power +2, stamina +40); Ark Shell $9.00 (weapon +1, will power +2, stamina +50); Sea Urchin $11.50 (throw +2, will power +2, stamina +64); Halibut $18.50 (defense +3, will power +7, stamina +80); Swordfish $28.75 (punch +4, throw +4, strength +4, will power +5, stamina +90); Salad Roll $2.00 (stamina +20); Tuna Roll $3.75 (stamina +32); Shrimp Roll $6.25 (stamina +50); Mixed Roll $10.50 (stamina +80)",
+   "img": "kinds/shop-0a.png",
+   "w": 40,
+   "h": 18
+  },
+  {
+   "kind": 11,
+   "id": "$0B",
+   "name": "Mao's Place",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    6
+   ],
+   "note": "Waterfront Mall: Egg Roll $3.50 (defense +3, stamina +24); Fried Rice $5.95 (throw +1, stamina +40); Garlic Pork $5.75 (weapon +1, stamina +32); Pepper Beef $5.95 (stamina +52); Chow Mein $5.95 (kick +1, stamina +40)",
+   "img": "kinds/shop-0b.png",
+   "w": 40,
+   "h": 18
+  },
+  {
+   "kind": 12,
+   "id": "$0C",
+   "name": "Happy Feet Shoes",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    18
+   ],
+   "note": "Flatirons Mall: Sneakers $28.00 (kick +10, agility +20); Boat Shoes $37.95 (kick +10, agility +30); Loafers $45.50 (kick +30, agility +15); Army Boots $58.75 (kick +40, agility +20); Texas Boots $99.95 (kick +60, agility +60); Slippers $4.95 (kick +2, agility +2); Insoles $8.20 (strength +7); Thongs $9.75 (kick +4, agility +3); Sandals $19.95 (kick +7, agility +13); Mod Boots $59.75 (kick +20, agility +40)",
+   "img": "kinds/shop-0c.png",
+   "w": 40,
+   "h": 28
+  },
+  {
+   "kind": 13,
+   "id": "$0D",
+   "name": "Toys Galore",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    18
+   ],
+   "note": "Flatirons Mall: Maze Craze $52.75 (kick +1, will power +40, stamina +99); Decathlete $57.50 (strength +3, will power +43, stamina +99); Hyper Ball $57.50 (weapon +4, throw +4, will power +38, stamina +99); Techno Belt $27.25 (strength +18, stamina +80); Teddy Bear $28.00 (strength +20, stamina +80)",
+   "img": "kinds/shop-0d.png",
+   "w": 48,
+   "h": 18
+  },
+  {
+   "kind": 14,
+   "id": "$0E",
+   "name": "Jones' Pharmacy",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    6
+   ],
+   "note": "Waterfront Mall: Vita-mints $2.10 (will power +1, stamina +8); Digestol $4.95 (will power +2, stamina +24); Recharge! $9.75 (strength +1, will power +2, stamina +56); Karma Jolt $15.25 (throw +3, stamina +99); Omni Elixir $19.95 (punch +2, will power +8, stamina +80)",
+   "img": "kinds/shop-0e.png",
+   "w": 64,
+   "h": 18
+  },
+  {
+   "kind": 15,
+   "id": "$0F",
+   "name": "Cedar street Drugs",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    25
+   ],
+   "note": "OAK Hill Mall: Vita-mints $2.10 (will power +1, stamina +8); Date Saver $7.95 (will power +3, stamina +40); Love Potion $9.95 (stamina +80); Antedote {f5}{f6} $10.00 (strength +1, will power +3, stamina +48); Karma Jolt $15.25 (throw +3, stamina +99)",
+   "img": "kinds/shop-0f.png",
+   "w": 48,
+   "h": 28
+  },
+  {
+   "kind": 16,
+   "id": "$10",
+   "name": "CD Cellar",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    18
+   ],
+   "note": "Flatirons Mall: R & B $9.95 (strength +3, stamina +56); Rock $9.95 (punch +4, stamina +48); Pop $9.95 (defense +4, stamina +48); Soul $9.95 (agility +4, stamina +48); Classical $9.95 (will power +4, stamina +48)",
+   "img": "kinds/shop-10.png",
+   "w": 48,
+   "h": 18
+  },
+  {
+   "kind": 17,
+   "id": "$11",
+   "name": "Merv's Burger Joint",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    6
+   ],
+   "note": "Waterfront Mall: Merv Burger $2.00 (weapon +1, stamina +8); Cheese Merv $2.25 (throw +1, stamina +10); Fish Merv $2.50 (agility +1, stamina +12); Mondo Merv $3.45 (will power +2, stamina +16); Milk $0.85 (stamina +10); Iced Tea $0.95 (will power +2); Soda $1.10 (weapon +1, stamina +8); Merv Malt $2.00 (defense +1, stamina +10); Merv Fries $1.50 (stamina +14); Merv Rings $1.50 (strength +1, stamina +12); Apple Pie $2.00 (agility +1, stamina +10); Spicy Chili $2.75 (defense +1, stamina +16)",
+   "img": "kinds/shop-11.png",
+   "w": 48,
+   "h": 28
+  },
+  {
+   "kind": 18,
+   "id": "$12",
+   "name": "Hack's Chicken Shack",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    25
+   ],
+   "note": "OAK Hill Mall: Chickwich $2.10 (weapon +1, stamina +8); Dark Meat $2.65 (throw +1, stamina +10); White Meat $3.25 (agility +1, stamina +12); Combination $4.00 (will power +2, stamina +16); Milk $0.85 (stamina +10); Iced Tea $0.95 (will power +2); Soda $1.10 (weapon +1, stamina +8); Lemonade $1.85 (defense +1, stamina +10); Gravy $1.50 (stamina +14); Biscuits $1.50 (strength +1, stamina +12); Corn Cobber $2.25 (agility +1, stamina +10); Cole Slaw $2.85 (defense +1, stamina +16)",
+   "img": "kinds/shop-12.png",
+   "w": 56,
+   "h": 28
+  },
+  {
+   "kind": 19,
+   "id": "$13",
+   "name": "Amy's Sweet tooth",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    17
+   ],
+   "note": "Flatirons Mall: Mint Gum $0.95 (strength +1, will power +1); Lolly Pop $0.95 (throw +1, will power +1); Jaw Breaker $0.95 (weapon +1, will power +1); Rock Candy $0.95 (punch +1, will power +1); Fudge Bar $0.95 (kick +1, will power +1)",
+   "img": "kinds/shop-13.png",
+   "w": 40,
+   "h": 28
+  },
+  {
+   "kind": 20,
+   "id": "$14",
+   "name": "Chez Walle's",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    6
+   ],
+   "note": "Waterfront Mall: Salad Paris $2.35 (stamina +10); Onion Soup $3.50 (stamina +12); Cornish Hen $27.75 (throw +4, will power +25); Veal Walle $36.00 (strength +5, will power +28, stamina +99)",
+   "img": "kinds/shop-14.png",
+   "w": 56,
+   "h": 18
+  },
+  {
+   "kind": 21,
+   "id": "$15",
+   "name": "Butcher Shop",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    18
+   ],
+   "note": "Flatirons Mall: Sirloin $4.95 (punch +2, throw +3); Rib-eye $5.95 (punch +1, agility +4); T-bone $6.95 (punch +3, defense +3); Lamb Leg $11.95 (punch +2, will power +63)",
+   "img": "kinds/shop-15.png",
+   "w": 56,
+   "h": 18
+  },
+  {
+   "kind": 22,
+   "id": "$16",
+   "name": "Pop's Health Club",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    26
+   ],
+   "note": "Burb Village: Sauna $3.50 (will power +15, stamina +30)",
+   "img": "kinds/shop-16.png",
+   "w": 48,
+   "h": 28
+  },
+  {
+   "kind": 23,
+   "id": "$17",
+   "name": "Merlin's Mystery Shop",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    14
+   ],
+   "note": "Armstrong Thru-way: Excaliber $100.00 (weapon +30, will power +63, stamina +99); Zeus' Wand $200.00 (throw +63, strength +63, will power +63, stamina +99); Rodan Wing $100.00 (defense +30, will power +63, stamina +99); Gold Medal $100.00 (punch +30, will power +63, stamina +99); Isis Scroll $20.00 (throw +20)",
+   "img": "kinds/shop-17.png",
+   "w": 64,
+   "h": 28
   }
  ]
 }

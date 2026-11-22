@@ -183,3 +183,48 @@ a284,9c69 2c,2d,2a,2b,46,42`: every area change of the run).
   shoe shop (frame 7 755) on.
 - `kinds.json`: 31 rows (10 bosses and the id `$17`, 8 gangs with the members met, 9 things, 4 people);
   `src/objects-preview.ts` → the chapter's card.
+
+## 8. The shops, the goods, the stats and the money (`src/items.ts` → `out/levels/shops.json`, `shops.txt`; `src/shops-table.ts`)
+
+Found from the run's one purchase (Boat Shoes at Happy Feet Shoes, Flatirons Mall: the shop entered on
+frame 7 755, the goods' page 8 343, used from the belongings on 8 635) by following the shop number
+`$0686` (`src/experiments/ram-reads.ts 7740 8440 686 686 w`), the item number `$068F` (`ram-reads.ts 7740
+8640 68f 68f w`: `$98DF`) and the stat cells it changed (`ram-reads.ts 8340 8890 4a0 4bf w`: `$9310`
+writes `$04A3` +10 and `$04AF` +30), then reading the code (`src/dis.ts`, PRG bank 2 at $8000).
+
+- **The shop** is an exit record with bit 7 (§6); byte 1 → `$0686`. 24 shops, 0-`$17`. The name:
+  `$9C3C` + the word at `$9C0C + 2 × shop` (`$9BB4`-`$9BE2`), `$06` a new line (the shoe shop's
+  "Happy / Feet / Shoes" as the run's frame 7 780 shows it).
+- **The goods**: `$A3F5 + 2 × shop` points at the shop's menus (`$98C1`-`$98DF`: the cursor `$068A`
+  picks a byte → `$068F`); a menu is item numbers, then `$7E` (leave) or `$7F` (main menu) and `$FF`;
+  a shop's menus run to the next shop's pointer. The shoe shop: `$21`-`$25` (Sneakers … Texas Boots) and
+  a second page `$26`, `$2A`, `$27`-`$29`; the run's Boat Shoes is item `$22` (`$068F` = `$22`).
+- **An item** (`$98F5`): `$A4F9 + 2 × item` points at its record: the name up to `$05` (`$9945`), the
+  price, 3 bytes BCD cents, dollars, hundreds (`$9905` → `$06F5-$06F7`; `$996D` compares the money
+  `$04C7-$04C9`, player 2's `$04CA-$04CC`), a type byte and two more, a 16-bit mask (`$9240` against
+  `$9259`: bit 15 the first stat … bit 6 the tenth), and one amount a set bit (`$92A6`-`$9310`: added to
+  the stat at `$9377 + 2 n` = `$049F + 4 n`, player 2's one byte on, capped at `$936D + n`: 63, 127 for
+  stamina and max power). Boat Shoes: `95 37 00 a0 06 ff 48 00 0a 1e` = $37.95, kick +10 and agility +30
+  — the two cells the run's `$9310` raised by 10 and 30.
+- **The stats' names** are the strings `$20`-`$29` of `$9F46`'s table (and again at PRG `$F41B`, "… is up
+  by"): PUNCH, KICK, WEAPON, THROW POWER, AGILITY, DEFENSE, STRENGTH, WILL POWER, STAMINA, MAX POWER —
+  the cells' order.
+- **All 24 shops decoded** (`items.ts` → `out/levels/shops.txt`): book stores (Grotto, Waterfront,
+  Flatirons, Oak Hill, Read All About IT) sell the six technique books (Stone Hands, Dragon Feet, Grand
+  Slam, Acro Circus, Javelin Man, Fatal Steps: type `$90`, no stat in the mask) and Waterfront Books four
+  papers; cafés, bakeries, the sushi bar, Mao's Place, Merv's Burger Joint, Hack's Chicken Shack, Amy's
+  Sweet tooth and Chez Walle's sell food (stamina and a stat or two); Jones' Pharmacy and Cedar street
+  Drugs medicine; Happy Feet Shoes nine pairs (kick and agility, Texas Boots +60/+60 for $99.95); Toys
+  Galore, the CD Cellar, the Butcher Shop, Pop's Health Club (the sauna: will power +15, stamina +30) and
+  Merlin's Mystery Shop (Excaliber, Zeus' Wand, Rodan Wing, Gold Medal, $100-$200; Isis Scroll $20).
+  Merv's "Smile" ($0.00) and the club's "No Thanks" are menu lines, not goods.
+- **What a beaten enemy pays** (`src/experiments/money-check.ts`): `$EB9D` is called with the gang or
+  boss number and adds the BCD cents and dollars at `$EC2A + 2 n` (`$EBDC`) — 27 of 27 beatings in the
+  run pay exactly that: Cowboys $1.20, Squids $1.00, Generic Dudes $0.50, Plague $1.25, Jocks $0.60, Home
+  Boys $0.75, Mob $0.90, Internationals $1.10, Frat Guys $0.55; Moose $2.25, Mojo and Turk $2.50, Rocko
+  $3.00, Benny, Clyde and Blade $3.50, Thor $3.75, Otis $4.00, Ivan $8.75, Tex $9.50, Randy and Andy
+  $18.00, Simon $0.00. The run starts with $20.00 (frame 456) and loses half to its death (frame 9 340:
+  $0.30 → $0.15).
+- **On the page**: the Objects chapter has a row a shop (`shops-table.ts`: its name drawn with the game's
+  letters — the text bytes are the font's tile numbers `$C0`-`$FF`, the background's last 1 KB bank — and
+  its goods, prices and raises in the note); the gangs' and bosses' rows carry what beating one pays.

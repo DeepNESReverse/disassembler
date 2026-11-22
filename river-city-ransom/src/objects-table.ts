@@ -20,6 +20,11 @@ import { Run } from './run.ts';
 import { characterName, gangName } from './objects.ts';
 import { placeName } from './world.ts';
 import { THING_NAMES, BOSS_NOTES } from './kind-names.ts';
+import { PRG } from './level.ts';
+
+/** What beating gang or boss n pays (STATUS §8: `$EB9D` adds the BCD cents, dollars at `$EC2A + 2 n`). */
+const bcd = (v: number) => (v >> 4) * 10 + (v & 15);
+export const pays = (n: number) => (bcd(PRG[0x1ec2a + 2 * n]) + 100 * bcd(PRG[0x1ec2b + 2 * n])) / 100;
 
 interface Best { frame: number; score: number; pixels: Uint32Array; w: number; h: number }
 interface Kind {
@@ -186,7 +191,7 @@ for (const k of [...kinds.values()].sort((a, b) => order[a.group] - order[b.grou
     name: k.name,
     group: k.group,
     item: false,
-    worth: null,
+    worth: (k.group === 'enemy' || k.group === 'boss') && k.id <= 0x16 ? pays(k.id) : null,
     count: k.count,
     sections: areas.sort((a, b) => a - b),
     note:
@@ -202,13 +207,14 @@ for (const k of [...kinds.values()].sort((a, b) => order[a.group] - order[b.grou
 }
 const words = {
   intro:
-    'Everyone and everything the run meets, read from the cartridge and drawn as the game draws it. Two enemy slots: each enemy is a gang (nine, each with nine names, the table at $BD20) and a member, or a boss (from 9 on: the boss names after the gangs’ in the same table). The id is the gang or boss byte ($04F5 + slot); for the things lying in the street, the look ($CB + slot).',
+    'Everyone and everything the run meets, read from the cartridge and drawn as the game draws it, and every shop of the town with its goods. Two enemy slots: each enemy is a gang (nine, each with nine names, the table at $BD20) and a member, or a boss (from 9 on: the boss names after the gangs’ in the same table). The id is the gang or boss byte ($04F5 + slot); for the things lying in the street, the look ($CB + slot); for a shop, its number. Worth is what beating one pays (the table at $EC2A, checked on all 27 beatings of the speedrun); a shop’s goods list each price and what it raises (the item records at $A4F9).',
   place: 'in the run',
   where: 'area',
   groups: {
     boss: 'The bosses, by the names the game gives them.',
     enemy: 'The gangs: one picture a gang (its members look alike), the members the run fights named.',
     gear: 'The street’s weapons: what lies about, is picked up and thrown.',
+    item: 'The shops: each name as the game writes it, its goods with their prices and what each raises.',
     other: 'Other characters in the enemy slots.',
   },
 };
