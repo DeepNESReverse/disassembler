@@ -64,5 +64,54 @@ plays the movie here unchanged: `sync.ts --off 0 --at240` compares every RAM cel
 stack page at line 240 of every frame with the capture: **0 of 29 215 frames differ**. No seed had to
 be put in. From here `new Run(); run.to(f)` is the machine as FCEUX had it after movie frame f.
 
+## 4. Where a part lies in the cartridge (`src/level.ts`, `src/render.ts` → `out/levels/part-<nn>.png`)
+
+Found by following the nametable writes back to the ROM (`src/vram-origins.ts`, `src/who-writes.ts`): the
+NMI copies a column list from `$0780` (`$C201`, PPUCTRL's +32 step); the column is built at
+`$E4DF`-`$E6AA` in the fixed bank from tables in the round's bank (`taint.ts`: the tiles come from PRG
+`$03B00-$03EFF` in round 1). `src/level.ts`'s header has each step with its address; in short:
+
+- **The camera** is `$2D:$FC` (`src/experiments/wrap-cells.ts fc`: `$2D` steps up on each of the 35
+  frames `$FC` wraps; `src/experiments/cell-trace.ts`: `$FC` is copied to `$7D` for the NMI's `$2005`).
+- **The round's bank** at `$A000`: `$C1F8 + round` = 1, 5, 7, 9, 13 (`$C1DF`, `$22` = the round).
+- **A part's header**, 48 bytes at `$AE60 + 48 × part`: bytes 0-7 the screens left to right, byte 8 =
+  flags `$20` | the last screen's index (`$2C`: the camera stops there), bytes 24-25 the background's
+  two 2 KB CHR banks (`$E8/$E9`: `src/experiments/part-ranges.ts` shows those cells take the header's
+  values in each part), bytes 28-43 the background palette.
+- **A screen** is 5 × 8 blocks of 32 × 32 px at `$AF00 + 64 × screen`; **a block** four metatiles at
+  `$B700 + 4 × block`; **a metatile** four tiles from `$BB00/$BC00/$BD00/$BE00 + metatile` and a palette
+  quarter from `$BF00 + metatile`.
+- **The playfield** is nametable rows 4-23 (screen lines 32-191) under a 32-px status bar, with 48 px of
+  status bar below. The column's first tile is then set to 0 (`$E5F6`): the blocks' top tile row is
+  never drawn (`drawnTile`).
+- The 15 parts (`src/render.ts`): 4, 4, 2 / 4, 5, 2 / 4, 4, 1 / 4, 1, 3 / 4, 4, 3 screens.
+- **Palettes** (`src/experiments/part-palettes.ts`, header against the PPU on a frame of each part): the
+  same in 7 parts; in 7 one colour differs (a colour the game cycles: round 1-1's sign `$15`/`$05`);
+  round 1-3's header palette is all `$0F` — the warehouse's is put in by other code (PRG `$02E00`,
+  `PAL=1 src/vram-origins.ts 4104 4300`). The maps are drawn with the PPU's palette on a frame of each
+  part (`render.ts LOOK`).
+- **A new part is built a column a frame while the background palette is all black**
+  (`src/experiments/transition.ts 2540 2640`: 18-ish nametable cells a frame from 2 549 to 2 581, the
+  palette `$0F` until 2 588), and the round's card (the map of Metro City, `$98` = `$FF`) is a picture
+  of its own (bank 4's tiles, `$C241`).
+- **Round 2-2 has a band scrolled apart**: the IRQ at line 109 starts the street at the camera's x;
+  the river and the skyline above it stand at x = 0 (`src/experiments/transition.ts`'s neighbour:
+  the lines' x at frame 8 180 are 0 down to line 108, 203 from 109). That band shows the same ring of
+  columns as the street.
+
+### The maps against the game (`src/check.ts 10`, `TAG=1`)
+
+On every 10th frame of play from 480 to 29 216, every field line sampled at two points of every tile and
+the nametable's tile and attribute quarter compared with the map's (a band's lines through the ring of
+columns under the camera): **33.4 million points; 0 quarters differ; 10 176 tiles differ, all of them
+from bank 0's scene patches** (TAG: PRG `$01800-$019FF`). 4 594 more at the camera's edges (the column
+just uncovered, written a frame after it shows).
+
+The scene patches (`$987A`, bank 0): patch Y's nametable list at `$989A/$989E + Y` (`$98A2`, `$98DA`,
+`$9918`, `$9927`) is copied into the NMI's buffer. `src/experiments/scene-patches.ts` lists the run's
+calls: patch 0 on frame 2 609 (round 1-2, camera 0: the door at the left of the cinema street), patches 1
+and 2 on 4 031 and 4 033 (round 1-2's end, camera 768), patch 3 on 16 223 (round 3-2's end, camera 768).
+The maps show the cartridge's map without them.
+
 ## Debt
 
