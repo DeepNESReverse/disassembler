@@ -1,7 +1,7 @@
 /**
  * The Objects chapter's card on xrom.dev (after Chip 'n Dale's): the table's characters and things
  * worth a look, once each, as the table has them (out/levels/kinds.json, src/objects-table.ts) —
- * the enemies, the last boss and the silhouette, the flames and a burst — in a grid on the
+ * the three players, Hiruko, the enemies, the bosses, a mummy and the woman on the throne — in a grid on the
  * site's dark, seven to a row, ×2 with the pixels kept sharp → <dir>/objects.webp (960 × 544).
  *   node --experimental-strip-types --no-warnings src/objects-preview.ts <dir>
  */
@@ -11,8 +11,8 @@ import { resolve } from 'node:path';
 
 const out = resolve(process.argv[2] ?? 'out/art');
 const PICK = [
-  'kinds/e02.png', 'kinds/e03.png', 'kinds/e04.png', 'kinds/e06.png', 'kinds/e07.png', 'kinds/e08.png', 'kinds/e09.png',
-  'kinds/e0a.png', 'kinds/e0c.png', 'kinds/e0f.png', 'kinds/e11.png', 'kinds/e1e.png', 'kinds/t16.png', 'kinds/t14.png',
+  'kinds/h00.png', 'kinds/h03.png', 'kinds/h02.png', 'kinds/e04.png', 'kinds/e05.png', 'kinds/e06.png', 'kinds/e07.png',
+  'kinds/e09.png', 'kinds/e08.png', 'kinds/e0a.png', 'kinds/e0d.png', 'kinds/e0e.png', 'kinds/e1a.png', 'kinds/e19.png',
 ];
 const kinds = JSON.parse(readFileSync('out/levels/kinds.json', 'utf8')).objects as { img: string }[];
 const missing = PICK.filter((p) => !kinds.some((k) => k.img === p));

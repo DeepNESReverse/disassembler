@@ -1,0 +1,216 @@
+{
+  "game": "Double Dragon III: The Sacred Stones",
+  "for": "the USA cartridge",
+  "roms": [
+    "15a70240cb7d6d029e67e6aa6c66f5987da68101"
+  ],
+  "source": "double-dragon-3/STATUS.md §8, fceux/GAME-GENIE.md",
+  "cheats": [
+    {
+      "id": "invincible",
+      "name": "Invincible",
+      "note": "the player’s energy never drops (MasterGrand’s code, §8)",
+      "genie": [
+        "PAXEAENY"
+      ]
+    },
+    {
+      "id": "health-255",
+      "name": "Billy and Jimmy start with 255 energy",
+      "note": "255 for 84 (drgonzo7’s code, §8)",
+      "genie": [
+        "NNEPXGGS"
+      ]
+    },
+    {
+      "id": "weapons-99",
+      "name": "99 special weapons",
+      "note": "Billy, Jimmy and Chin start with 99 uses of their weapon for 5 (gedowski’s code, §8)",
+      "genie": [
+        "LVOPKGIA"
+      ]
+    },
+    {
+      "id": "specials",
+      "name": "Special weapons never run out",
+      "note": "the nunchuks, the claw and the shuriken are not spent (Galoob’s code, §8)",
+      "genie": [
+        "AAELIGPA",
+        "GZXUPUVS"
+      ]
+    },
+    {
+      "id": "enemies-die",
+      "name": "Enemies die by themselves",
+      "note": "the enemies fall soon after they come (nolberto82’s code, §8)",
+      "genie": [
+        "OXKZVIEU",
+        "SXNLOPSP",
+        "VXKZNIGA"
+      ]
+    },
+    {
+      "id": "all-characters",
+      "name": "Every character from the start",
+      "note": "Jimmy, Ranzou and Chin can be picked with Select at once (Retrocheats’s code, §8)",
+      "genie": [
+        "OXULXGES",
+        "SNULUKYE",
+        "SEULKKSX",
+        "OXULNKPE",
+        "EEUUEKAZ",
+        "SSUUXGXI",
+        "AEKNPPIA"
+      ]
+    },
+    {
+      "id": "debug",
+      "name": "The developers’ debug keys",
+      "note": "in the pause, Start held: A ends the area, B opens every character, Left fills the energy (nolberto82’s code, §8)",
+      "genie": [
+        "YEVNPTGT"
+      ]
+    },
+    {
+      "id": "claw-forever",
+      "name": "Chin’s iron claw never runs out",
+      "note": "held RAM $06E2 = 5 (ours, §8)",
+      "ram": [
+        {
+          "address": "$06E2",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": "area-1",
+      "name": "Start in America — the street and the building",
+      "pick": "start",
+      "note": "a new game begins in area 1 (ours, §8)",
+      "genie": [
+        "PAXVALAA"
+      ]
+    },
+    {
+      "id": "area-2",
+      "name": "Start in America — the warehouse",
+      "pick": "start",
+      "note": "a new game begins in area 2 (ours, §8)",
+      "genie": [
+        "ZAXVALAA"
+      ]
+    },
+    {
+      "id": "area-3",
+      "name": "Start in China — the forest and the wall",
+      "pick": "start",
+      "note": "a new game begins in area 3 (hybrid’s code, §8)",
+      "genie": [
+        "PEOYATAA",
+        "LAXVALAA"
+      ]
+    },
+    {
+      "id": "area-4",
+      "name": "Start in China — Chin’s room",
+      "pick": "start",
+      "note": "a new game begins in area 4 (ours, §8)",
+      "genie": [
+        "GAXVALAA"
+      ]
+    },
+    {
+      "id": "area-5",
+      "name": "Start in Japan — the white wall",
+      "pick": "start",
+      "note": "a new game begins in area 5 (hybrid’s code, §8)",
+      "genie": [
+        "ZEOYATAA",
+        "IAXVALAA"
+      ]
+    },
+    {
+      "id": "area-6",
+      "name": "Start in Japan — the house’s front",
+      "pick": "start",
+      "note": "a new game begins in area 6 (ours, §8)",
+      "genie": [
+        "TAXVALAA"
+      ]
+    },
+    {
+      "id": "area-7",
+      "name": "Start in Japan — Ranzou’s hall",
+      "pick": "start",
+      "note": "a new game begins in area 7 (ours, §8)",
+      "genie": [
+        "YAXVALAA"
+      ]
+    },
+    {
+      "id": "area-8",
+      "name": "Start in Italy — the Colosseum",
+      "pick": "start",
+      "note": "a new game begins in area 8 (hybrid’s code, §8)",
+      "genie": [
+        "LEOYATAA",
+        "AAXVALAE"
+      ]
+    },
+    {
+      "id": "area-9",
+      "name": "Start in Italy — the hall of statues",
+      "pick": "start",
+      "note": "a new game begins in area 9 (ours, §8)",
+      "genie": [
+        "PAXVALAE"
+      ]
+    },
+    {
+      "id": "area-10",
+      "name": "Start in Egypt — the desert",
+      "pick": "start",
+      "note": "a new game begins in area 10 (hybrid’s code, §8)",
+      "genie": [
+        "GEOYATAA",
+        "ZAXVALAE"
+      ]
+    },
+    {
+      "id": "area-11",
+      "name": "Start in Egypt — inside the pyramid",
+      "pick": "start",
+      "note": "a new game begins in area 11 (ours, §8)",
+      "genie": [
+        "LAXVALAE"
+      ]
+    },
+    {
+      "id": "area-12",
+      "name": "Start in Egypt — the room of torches",
+      "pick": "start",
+      "note": "a new game begins in area 12 (ours, §8)",
+      "genie": [
+        "GAXVALAE"
+      ]
+    },
+    {
+      "id": "area-13",
+      "name": "Start in Egypt — the hall of golden statues",
+      "pick": "start",
+      "note": "a new game begins in area 13 (ours, §8)",
+      "genie": [
+        "IAXVALAE"
+      ]
+    },
+    {
+      "id": "area-14",
+      "name": "Start in Egypt — the throne room",
+      "pick": "start",
+      "note": "a new game begins in area 14 (ours, §8)",
+      "genie": [
+        "TAXVALAE"
+      ]
+    }
+  ]
+}

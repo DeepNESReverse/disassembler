@@ -43,12 +43,15 @@ export const SETS: Record<string, Set> = {
 
 // --- Our own. ---
 /**
- * Start in any area (STATUS §8): hybrid's codes put the mission in `$F690` and the area in `$E328`
- * (`$E327 LDA #$00 / STA $F3`); the same two codes with any area of §2 and its mission start there —
- * the bosses' rooms among them (Chin's, area 4; Ranzou's, 7; the throne room, 14).
+ * Start in any area (STATUS §8): the game's start puts the first area in `$F3` with `$E327 LDA #$00`
+ * (`$E266`/`$E268` clear `$F3` and the mission `$F4` before); `$E328` = the area starts there. hybrid's
+ * four codes do this for China, Japan, Italy and Egypt's first areas (3, 5, 8, 10), with a second code
+ * on `$F690` — the area-0 entry of a table by area read at `$F61B` (`$B5`, GameHacking.org's "Stage On
+ * Map Modifier") —; the mission cell `$F4` stays 0 with them (hack-try.ts). Ours: the other areas, the
+ * bosses' rooms among them (Chin's, area 4; Ranzou's, 7; the throne room, 14), one code each.
  */
 export const MISSION_OF = [0, 0, 0, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4];
-for (let area = 1; area < 15; area++) SETS[`area${area}`] = { codes: [P(0xf690, MISSION_OF[area], 0x00), P(0xe328, area, 0x00)], by: [3, 5, 8, 10].includes(area) ? 'hybrid' : 'ours' };
+for (const area of [1, 2, 4, 6, 7, 9, 11, 12, 13, 14]) SETS[`area${area}`] = { codes: [P(0xe328, area, 0x00)], by: 'ours' };
 /**
  * Chin's iron claw never runs out: the weapon counts are `$06DF + character` (0 Billy, 1 Jimmy, 2 Ranzou,
  * 3 Chin: the run's Chin spends `$06E2`, STATUS §7); GameHacking.org's "Infinite Iron Claws For Chen"

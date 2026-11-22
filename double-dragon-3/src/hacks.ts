@@ -3,7 +3,7 @@
  * game does without it, and a short clip of it at work — the headless NES from a frame of the run (or
  * a mission started from the title), the cheats on, the pads scripted — so a visitor sees at once what
  * a code does (STATUS §8).
- *   node --experimental-strip-types --no-warnings src/hacks.ts <dir> [ids|none]   (e.g. ~/xrom/public/hacks/double-dragon-2)
+ *   node --experimental-strip-types --no-warnings src/hacks.ts <dir> [ids|none]   (e.g. ~/xrom/public/hacks/double-dragon-3)
  *
  * Out: <dir>/hacks.json and per clip <id>.mp4 (H.264, the NES picture ×2 by nearest pixels, no sound,
  * 60 fps) with <id>.png, its poster; the mission starts as stills. The clips go through the player's
@@ -62,73 +62,92 @@ interface Hack {
   fceuxOnly?: string;
 }
 
-/** Mission 1's start: the title's presses of the run end on frame 300; Billy walks in from frame 330. */
-const M1 = 330;
-const R = 0x80;
-const AB = 0x03;
+/** fm2Pads' bits (run.ts): R 128, L 64, D 32, U 16, Start 8, Select 4, B 2, A 1. */
+const START = 8;
+const SELECT = 4;
+const A = 1;
 const HACKS: Hack[] = [
   {
     id: 'start',
-    of: ['mission-2', 'mission-3', 'mission-4', 'mission-5', 'mission-6', 'mission-7', 'mission-8', 'mission-9'],
-    name: 'Start on any mission',
-    gives: 'A new game begins on the mission you pick, 2 to 9. Mission 9 is reached only on Supreme Master: put that code on too.',
-    game: 'Always mission 1 first.',
+    of: Array.from({ length: 14 }, (_, i) => `area-${i + 1}`),
+    name: 'Start in any area',
+    gives: 'A new game begins in the area you pick: any of the fifteen, the bosses’ rooms among them — Chin’s, Ranzou’s, the throne room. China’s, Japan’s, Italy’s and Egypt’s first areas are hybrid’s codes; the others are ours, the same code with another area.',
+    game: 'Always the dojo first, then America.',
   },
   {
-    id: 'supreme',
-    of: ['supreme'],
-    name: 'Supreme Master without the menu',
-    gives: 'The difficulty starts at Supreme Master, the only one that goes on to mission 9 and the real ending.',
-    game: 'Warrior until Select is pressed on the title.',
-  },
-  {
-    id: 'lives',
-    of: ['lives', 'lives-8'],
-    name: 'Infinite lives',
-    gives: 'No life is taken — not when the energy runs out, not for a fall, not in water. Or start with 8 lives for 4.',
-    game: 'Four lives; each one lost is one fewer.',
-    // The run's own fall off the roof (mission 2, frame 5 387): the game's counter drops to 3, with it stays 4.
-    clip: { cheats: ['lives'], from: 5300, pads: [[300, -1]], show: [5330, 5460], poster: 5440, band: [0, 240], compare: true },
-  },
-  {
-    id: 'invulnerable',
-    of: ['invulnerable', 'health'],
-    name: 'Invulnerable',
-    gives: 'Billy’s energy never drops: blows land, the bar stays full.',
+    id: 'invincible',
+    of: ['invincible', 'health-255'],
+    name: 'Invincible',
+    gives: 'The player’s energy never drops: the blows land and the bar stays full. Or start Billy and Jimmy with 255 energy for 84.',
     game: 'Each blow takes energy from the bar under the field.',
-    // The run's blows on mission 4 (frames 14 362, 14 450, 14 603: the game's energy $7F → $69).
-    clip: { cheats: ['invulnerable'], from: 14300, pads: [[400, -1]], show: [14330, 14640], poster: 14620, band: [0, 240], compare: true },
+    // Billy stands still among the street's first enemies (no pad from frame 2 750): the game's $045D
+    // 84 → 55 by frame 3 500, with it 84 (hack-try.ts).
+    clip: { cheats: ['invincible'], from: 2750, pads: [[760, 0]], show: [2900, 3350], poster: 3300, band: [0, 240], compare: true },
   },
   {
-    id: 'one-hit',
-    of: ['one-hit'],
-    name: 'One hit kills',
-    gives: 'Every enemy comes with 1 energy for 17: one blow and he is down for good.',
-    game: 'An enemy takes several blows.',
-    // The run's first fight on mission 1.
-    clip: { cheats: ['one-hit'], from: 300, pads: [[400, -1]], show: [330, 560], poster: 470, band: [0, 240], compare: true },
+    id: 'specials',
+    of: ['specials', 'weapons-99'],
+    name: 'Special weapons never run out',
+    gives: 'The nunchuks, the iron claw and the shuriken are not spent: the count under the field stays. Or start with 99 of them for 5.',
+    game: 'Five uses (twenty shuriken for Ranzou), then bare hands.',
+    // The run's own nunchuks in the warehouse (frames 6 013-6 500: the game's 5 → 0).
+    clip: { cheats: ['specials'], from: 5900, pads: [[700, -1]], show: [5990, 6520], poster: 6510, band: [0, 240], compare: true },
   },
   {
-    id: 'far-jump',
-    of: ['far-jump'],
-    name: 'Jump much further',
-    gives: 'A jump carries Billy 4 px a frame across for 2: twice as far.',
-    game: '2 px a frame across.',
-    // Mission 1's start: Right, then Right + A + B (a jump), Right held.
-    clip: { cheats: ['far-jump'], from: M1, pads: [[20, R], [4, R | AB], [80, R]], show: [348, 420], poster: 380, band: [0, 186], compare: true },
+    id: 'enemies-die',
+    of: ['enemies-die'],
+    name: 'Enemies die by themselves',
+    gives: 'The enemies fall soon after they come, with no blow.',
+    game: 'Each enemy takes several blows.',
+    // Billy stands still on the street (no pad from frame 2 750): the game's enemies stay, with it 8 fall
+    // by frame 3 700, on 2 863 and 2 969
+    // the first two (deaths-with.ts).
+    clip: { cheats: ['enemies-die'], from: 2750, pads: [[400, 0]], show: [2800, 3010], poster: 2885, band: [0, 240], compare: true },
+  },
+  {
+    id: 'all-characters',
+    of: ['all-characters'],
+    name: 'Every character from the start',
+    gives: 'Jimmy, Ranzou and Chin are on the PLAYER SELECT screen (Select) from the first area: play any of them.',
+    game: 'Billy alone until Chin joins at the end of China and Ranzou at the end of Japan; Jimmy is player 2’s.',
+    // The codes change the game's start, so they are on from the power-on; the run's own pads to the
+    // street, then Select there opens the PLAYER SELECT screen.
+    clip: { cheats: ['all-characters'], from: 0, pads: [[2699, -1], [2, SELECT], [120, 0]], show: [2700, 2815], poster: 2810, band: [0, 240], compare: true },
+  },
+  {
+    id: 'debug',
+    of: ['debug'],
+    name: 'The developers’ debug keys',
+    gives: 'Keys the developers left in the cartridge answer in the pause: hold Start and press A to end the area, B to open every character. The code reaches them.',
+    game: 'The keys are there but closed: a byte of the cartridge’s own header and a RAM cell must allow them first.',
+    // Start on the street (the pause), Start held with A, Start again: the game goes on; with it the
+    // area ends and the warehouse comes.
+    clip: { cheats: ['debug'], from: 2995, pads: [[5, 0], [6, START], [1, START | A], [4, START], [8, 0], [2, START], [400, 0]], show: [2996, 3380], poster: 3370, band: [0, 240], compare: true },
+  },
+  {
+    id: 'claw-forever',
+    of: ['claw-forever'],
+    name: 'Chin’s iron claw never runs out',
+    gives: 'Chin keeps his five claws however many he throws.',
+    game: 'Five, then bare hands.',
+    fceuxOnly: 'A held RAM cell ($06E2 = 5), not a Game Genie code: FCEUX’s Cheats window (address 06E2, value 05) or the player here.',
+    // The run's Chin spends his claws in Japan (frames 18 020-18 601: 5 → 0); the clip is the last three
+    // (18 533, 18 585, 18 601), after Ranzou's words.
+    clip: { cheats: ['claw-forever'], from: 17950, pads: [[700, -1]], show: [18470, 18630], poster: 18620, band: [0, 240], compare: true },
   },
 ];
 
-/** The page's groups: the missions, Billy's own, the enemies. */
+/** The page's groups. */
 const GROUP_OF: Record<string, string> = {
-  start: 'Missions',
-  supreme: 'Missions',
-  lives: 'Billy',
-  invulnerable: 'Billy',
-  'far-jump': 'Billy',
-  'one-hit': 'Enemies',
+  start: 'Areas',
+  invincible: 'The player',
+  specials: 'The player',
+  'all-characters': 'The player',
+  'enemies-die': 'Enemies',
+  'claw-forever': 'Lua scripts',
+  debug: 'Other',
 };
-const GROUPS = ['Missions', 'Billy', 'Enemies', 'Other'];
+const GROUPS = ['Areas', 'The player', 'Enemies', 'Lua scripts', 'Other'];
 
 const byId = new Map(file.cheats.map((c) => [c.id, c]));
 const withNeeds = (ids: string[]) => {
@@ -258,12 +277,15 @@ for (const h of HACKS) {
   rows.push(row);
 }
 
-/** Each mission's start as its code begins it: the title's own presses of the run, then nothing (Supreme Master on for 9). */
-const STILLS = [2, 3, 4, 5, 6, 7, 8, 9].map((n) => [`mission-${n}`, `mission ${n}`] as const);
-const STILL_AT = Number(process.env.STILL_AT ?? 760);
+/** Each area's start as its code begins it: the run's own presses to the game's start (frame 1 240), then nothing. */
+const AREA_NAMES = ['', 'the street', 'the warehouse', 'China', 'Chin’s room', 'Japan', 'the house', 'Ranzou’s hall', 'Italy', 'the statues', 'Egypt', 'the pyramid', 'the torches', 'the golden statues', 'the throne room'];
+const STILLS = Array.from({ length: 14 }, (_, i) => [`area-${i + 1}`, `${i + 1}: ${AREA_NAMES[i + 1]}`] as const);
+const STILL_AT = Number(process.env.STILL_AT ?? 1500);
+/** Area 6 started with no pad: Billy stands on the floor's spikes and the game is over by frame 1 500 (black, GAME OVER on 1 650): its still is taken on 1 275. */
+const STILL_OF: Record<string, number> = { 'area-6': Number(process.env.STILL_6 ?? 1275) };
 if (!only || only.includes('start')) {
-  for (const [id] of STILLS)
-    frames({ cheats: id === 'mission-9' ? [id, 'supreme'] : [id], from: 0, pads: [[300, -1], [900, 0]], show: [STILL_AT, STILL_AT], poster: STILL_AT, band: [0, 240] }, (_f, px) =>
+  for (const [id] of STILLS.filter(([i]) => !process.env.ONLY_STILL || i === process.env.ONLY_STILL))
+    frames({ cheats: [id], from: 0, pads: [[1240, -1], [900, 0]], show: [STILL_OF[id] ?? STILL_AT, STILL_OF[id] ?? STILL_AT], poster: STILL_OF[id] ?? STILL_AT, band: [0, 240] }, (_f, px) =>
       writeFileSync(resolve(out, `${id}.png`), encodePng(px.subarray(0, 240 * 256), 256, 240, 1)),
     );
 }
@@ -275,7 +297,7 @@ writeFileSync(
     {
       game: file.game,
       for: file.for,
-      fceux: 'FCEUX: Tools › Cheats… → type a code into the Game Genie field → Add, for every code. For the USA cartridge, Rev 1 (PRG1).',
+      fceux: 'FCEUX: Tools › Cheats… → type a code into the Game Genie field → Add, for every code. For the USA cartridge.',
       hacks: [...rows].sort((p, q) => GROUPS.indexOf(String(p.group)) - GROUPS.indexOf(String(q.group))),
     },
     null,
