@@ -5,7 +5,7 @@
  * every code written must be in GAME-GENIE.md, or this fails.
  *   node --experimental-strip-types --no-warnings src/cheats.ts
  *
- * The cartridge is told by the SHA-1 of its PRG and CHR (no header; DuckTales has no CHR ROM): the
+ * The cartridge is told by the SHA-1 of its PRG and CHR (no header; DuckTales 2 has no CHR ROM): the
  * codes are for the USA one.
  */
 import { createHash } from 'node:crypto';
@@ -20,16 +20,19 @@ const sha1 = createHash('sha1').update(body).digest('hex');
 
 const genie = (...sets: string[]) => sets.flatMap((s) => SETS[s].codes ?? []).map(encode);
 export const CHEATS: { id: string; name: string; pick?: string; needs?: string[]; note: string; genie: string[] }[] = [
-  { id: 'hp', name: 'Infinite hit points', note: 'a hit never takes a dot of HP away (Galoob’s code, §10)', genie: genie('hp') },
-  { id: 'lives', name: 'Infinite lives', note: 'a life lost is not counted (Galoob’s code, §10)', genie: genie('lives') },
-  { id: 'lives-9', name: 'Start with 9 lives', note: 'a new game counts 8 lives in reserve for 2 (Galoob’s code, §10)', genie: genie('lives9') },
-  { id: 'fast-2', name: 'Move 2× faster', pick: 'fast', note: '2.5 px a frame for 1.5 (nolberto82’s code, §10)', genie: genie('fast2') },
-  { id: 'fast-4', name: 'Move 4× faster', pick: 'fast', note: 'about 4.5 px a frame for 1.5 (nolberto82’s code, §10)', genie: genie('fast4') },
-  { id: 'jump-5', name: 'Higher jump', pick: 'jump', note: 'the jump starts at 5.BB px a frame for 4.BB: 83 px high for 59 (§11)', genie: genie('jump5') },
-  { id: 'jump-6', name: 'Much higher jump', pick: 'jump', note: 'the jump starts at 6.BB px a frame: 108 px high for 59 (§11)', genie: genie('jump6') },
+  { id: 'energy', name: 'Infinite energy', note: 'a hit takes nothing off the energy (VisitntX’s code, §10)', genie: genie('energy') },
+  { id: 'damage-less', name: 'Take less damage', pick: 'damage', note: 'half a dot a hit (Galoob’s code, §10)', genie: genie('dmgLess') },
+  { id: 'damage-little', name: 'Take very little damage', pick: 'damage', note: 'a quarter of a dot a hit (Galoob’s code, §10)', genie: genie('dmgLittle') },
+  { id: 'damage-more', name: 'Take more damage', pick: 'damage', note: 'two dots a hit (Galoob’s code, §10)', genie: genie('dmgMore') },
+  { id: 'invincible', name: 'Invincibility', note: 'the blink after a hit never ends: nothing hurts (VisitntX’s code, §10)', genie: genie('invincible') },
+  { id: 'lives', name: 'Infinite lives', note: 'a life lost is not counted (VisitntX’s code, §10)', genie: genie('lives') },
+  { id: 'lives-9', name: 'Start with 9 lives', note: 'a new game counts 8 in reserve for 2 (Galoob’s code, §10)', genie: genie('lives9') },
+  { id: 'energy-full', name: 'Start with full energy', note: 'five dots from the start for three (Galoob’s code, §10)', genie: genie('energyFull') },
+  { id: 'moon-jump', name: 'Moon jump', note: 'a second press goes on rising (Cyperium’s code, §10)', genie: genie('moonJump') },
+  { id: 'roof', name: 'Jump through the roof', note: 'higher jumps (Cyperium’s code, §10)', genie: genie('roof') },
   { id: 'air-jump', name: 'Jump in midair', note: 'A in the air jumps again (nolberto82’s codes, §10)', genie: genie('airJump') },
-  { id: 'freeze-time', name: 'Freeze the timer', note: 'the level’s time never runs down (Galoob’s code, §10)', genie: genie('freezeTime') },
-  { id: 'slow', name: 'Slow motion', note: 'the game runs at half speed (Mezmorize’s code, §10)', genie: genie('slow') },
+  { id: 'all-pieces', name: 'All seven map pieces', note: 'the new game starts with every piece of the treasure map (§11)', genie: genie('allPieces') },
+  { id: 'show-hidden', name: 'Hidden treasures show at once', note: 'the diamonds and chests hidden in the levels come out without a strike (§11)', genie: genie('showHidden') },
 ];
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -37,10 +40,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const missing = CHEATS.flatMap((c) => c.genie).filter((code) => !doc.includes(code));
   if (missing.length) throw new Error(`not in fceux/GAME-GENIE.md: ${missing.join(' ')}`);
   const file = {
-    game: 'DuckTales',
+    game: 'DuckTales 2',
     for: 'the USA cartridge',
     roms: [sha1],
-    source: 'ducktales/STATUS.md §10-§11, fceux/GAME-GENIE.md',
+    source: 'ducktales-2/STATUS.md §10-§11, fceux/GAME-GENIE.md',
     cheats: CHEATS,
   };
   writeFileSync('cheats.json', JSON.stringify(file, null, 2) + '\n');

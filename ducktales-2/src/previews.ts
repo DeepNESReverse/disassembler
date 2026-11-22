@@ -1,10 +1,11 @@
 /**
- * The pictures of xrom.dev's chapter cards (after Battletoads & Double Dragon's), from the TAS on this
+ * The pictures of xrom.dev's chapter cards (after DuckTales's), from the TAS on this
  * NES (in step with FCEUX, STATUS §3):
- *   run.mp4 and its poster run.png — Scrooge's pogo across the Moon (movie frames 18 000-18 300), the
- *     game's own frames, lines 0-239 (the status bar and the field), ×2 by nearest pixels, no sound;
- *   maps.webp — the Amazon's two bottom room rows (out/levels/0.png), the jungle and the caves under it.
- *   node --experimental-strip-types --no-warnings src/previews.ts <dir>   (~/xrom/public/art/ducktales)
+ *   run.mp4 and its poster run.png — Scrooge's pogo breaking a row of blocks in Mu (movie frames
+ *     27 190-27 490), the game's own frames, lines 0-239 (the status bar and the field), ×2 by nearest
+ *     pixels, no sound;
+ *   maps.webp — Niagara's waterfalls (out/levels/0.png, room rows 1-2 from x 256).
+ *   node --experimental-strip-types --no-warnings src/previews.ts <dir>   (~/xrom/public/art/ducktales-2)
  */
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -16,7 +17,7 @@ import { Run } from './run.ts';
 const out = resolve(process.argv[2] ?? 'out/previews');
 mkdirSync(out, { recursive: true });
 
-const FROM = Number(process.env.FROM ?? 18000), TO = FROM + 300, TOP = 0, LINES = 240, S = 2, COVER = Number(process.env.COVER ?? 18150);
+const FROM = Number(process.env.FROM ?? 27190), TO = FROM + 300, TOP = 0, LINES = 240, S = 2, COVER = Number(process.env.COVER ?? 27330);
 const run = new Run();
 run.to(FROM - 1);
 const parts: Buffer[] = [];
@@ -42,10 +43,10 @@ const ff = spawnSync(
 );
 if (ff.status) throw new Error(`ffmpeg: ${ff.stderr}`);
 
-// The Amazon's bottom two room rows, the first 1 120 px: 1 120 × 480.
+// Niagara's room rows 1-2 from x 256: 1 120 × 480.
 const im = spawnSync('ffmpeg', [
   '-y', '-loglevel', 'error', '-i', resolve('out/levels/0.png'),
-  '-filter_complex', '[0]crop=1120:480:0:1200',
+  '-filter_complex', '[0]crop=1120:480:256:240',
   '-c:v', 'libwebp', '-lossless', '0', '-quality', '82', resolve(out, 'maps.webp'),
 ]);
 if (im.status) throw new Error(`ffmpeg: ${im.stderr}`);

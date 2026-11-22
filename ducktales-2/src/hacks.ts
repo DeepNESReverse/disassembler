@@ -2,7 +2,7 @@
  * The hacks for xrom.dev (its Hacks chapter): cheats.json's cheats, each with what it gives, what the
  * game does without it, and a short clip of it at work — the headless NES from a frame of the run,
  * the cheats on, the pads scripted — so a visitor sees at once what a code does (STATUS §10-§11).
- *   node --experimental-strip-types --no-warnings src/hacks.ts <dir> [ids|none]   (e.g. ~/xrom/public/hacks/ducktales)
+ *   node --experimental-strip-types --no-warnings src/hacks.ts <dir> [ids|none]   (e.g. ~/xrom/public/hacks/ducktales-2)
  *
  * Out: <dir>/hacks.json and per clip <id>.mp4 (H.264, the NES picture ×2 by nearest pixels, no sound,
  * 60 fps) with <id>.png, its poster. The clips go through the player's
@@ -62,101 +62,98 @@ interface Hack {
   fceuxOnly?: string;
 }
 
-/** Transylvania's start: Scrooge lands at x 128 with the camera at 0 by movie frame 5 240. */
-const TRANS = 5200;
+/** Niagara: the run's first hit, frame 7 100 (energy `$30` → `$20`), the second at 7 402. */
+const HIT = 7060;
+/** Niagara's start: Scrooge stands at x 332, the run's pads replaced from frame 595. */
+const JUMP = 595;
 const HACKS: Hack[] = [
   {
-    id: 'hp',
-    of: ['hp'],
-    name: 'Infinite hit points',
-    gives: 'A hit never takes a dot of HP away: Scrooge keeps all three.',
-    game: 'Three dots of HP; each hit takes one, and with none left Scrooge loses a life.',
-    // The run's own hit on the Moon, frame 18 634: the game drops to two dots.
-    clip: { cheats: ['hp'], from: 18590, pads: [[200, -1]], show: [18610, 18720], poster: 18698, band: [0, 240], compare: true, labelsBelow: true },
+    id: 'energy',
+    of: ['energy'],
+    name: 'Infinite energy',
+    gives: 'A hit takes nothing off the energy: the dots stay full.',
+    game: 'Three dots of energy (five later on); each hit takes one, and with none left Scrooge loses a life.',
+    clip: { cheats: ['energy'], from: HIT, pads: [[200, -1]], show: [7085, 7160], poster: 7120, band: [0, 240], compare: true, labelsBelow: true },
+  },
+  {
+    id: 'damage',
+    of: ['damage-less', 'damage-little', 'damage-more'],
+    name: 'Less or more damage',
+    gives: 'A hit takes half a dot, a quarter of one, or two dots.',
+    game: 'A hit takes one dot.',
+    clip: {
+      cheats: [],
+      from: HIT,
+      pads: [[200, -1]],
+      show: [7085, 7140],
+      poster: 7120,
+      band: [0, 48],
+      variants: [[], ['damage-less'], ['damage-more']],
+      labels: ['the game', 'less', 'more'],
+    },
+  },
+  {
+    id: 'invincible',
+    of: ['invincible'],
+    name: 'Invincibility',
+    gives: 'The blink after a hit never ends: nothing hurts Scrooge.',
+    game: 'After a hit Scrooge blinks for a little more than a second and cannot be hurt; then he can again.',
+    clip: { cheats: ['invincible'], from: HIT, pads: [[400, -1]], show: [7380, 7440], poster: 7425, band: [0, 240], compare: true, labelsBelow: true },
   },
   {
     id: 'lives',
-    of: ['lives', 'lives-9'],
-    name: 'Lives',
-    gives: 'Infinite lives: a life lost is not counted. Or a new game that starts with 9.',
-    game: 'A new game starts with 2 lives in reserve; each life lost is one fewer.',
+    of: ['lives', 'lives-9', 'energy-full'],
+    name: 'Lives and energy',
+    gives: 'Infinite lives: a life lost is not counted. Or a new game that starts with 9 lives, or with five dots of energy.',
+    game: 'A new game starts with 2 lives in reserve and three dots of energy.',
   },
   {
-    id: 'fast',
-    of: ['fast-2', 'fast-4'],
-    name: 'Move faster',
-    gives: 'Scrooge walks twice or four times as fast.',
-    game: 'He walks 1.5 px a frame.',
-    // Transylvania's start, Left held from where he lands: the camera stands at the level's left edge.
+    id: 'jumps',
+    of: ['moon-jump', 'roof', 'air-jump'],
+    name: 'Jumps',
+    gives: 'The moon jump rises on with a second press, the roof code jumps higher, and the midair jump jumps again in the air.',
+    game: 'One jump, and no other till Scrooge lands.',
     clip: {
       cheats: [],
-      from: TRANS,
-      pads: [[40, 0], [80, 64]],
-      show: [5240, 5300],
-      poster: 5270,
-      band: [120, 120],
-      variants: [[], ['fast-2'], ['fast-4']],
-      labels: ['the game', '×2', '×4'],
-    },
-  },
-  {
-    id: 'jump',
-    of: ['jump-5', 'jump-6'],
-    name: 'Higher jumps',
-    gives: 'Scrooge’s jump goes up 83 or 108 px for 59.',
-    game: 'A jump goes 59 px up.',
-    // The Amazon: the run's own pads to frame 230, then A held 25 frames (the codes on from frame 100,
-    // before Scrooge's start sets the jump's speed).
-    clip: {
-      cheats: [],
-      from: 100,
-      pads: [[130, -1], [25, 1], [60, 0]],
-      show: [232, 290],
-      poster: 258,
-      band: [48, 192],
-      cols: [64, 128],
-      variants: [[], ['jump-5'], ['jump-6']],
+      from: JUMP,
+      pads: [[20, A], [8, 0], [20, A], [8, 0], [20, A], [60, 0]],
+      show: [600, 690],
+      poster: 642,
+      band: [51, 189],
+      cols: [72, 112],
+      variants: [[], ['moon-jump'], ['roof'], ['air-jump']],
       side: true,
-      labels: ['the game', 'higher', 'highest'],
+      labels: ['game', 'moon', 'roof', 'midair'],
     },
   },
   {
-    id: 'air-jump',
-    of: ['air-jump'],
-    name: 'Jump in midair',
-    gives: 'A pressed again in the air jumps again.',
-    game: 'One jump, and no other till he lands.',
-    clip: { cheats: ['air-jump'], from: 228, pads: [[14, 1], [10, 0], [14, 1], [50, 0]], show: [230, 300], poster: 280, band: [48, 192], cols: [48, 160], compare: false, variants: [[], ['air-jump']], side: true, labels: ['the game', 'with it'] },
+    id: 'show-hidden',
+    of: ['show-hidden'],
+    name: 'Hidden treasures show at once',
+    gives: 'The diamonds and chests hidden in the levels come out by themselves as the camera comes near.',
+    game: 'A hidden treasure is never drawn until the cane or the pogo strikes its spot.',
+    clip: { cheats: ['show-hidden'], from: 700, pads: [[200, -1]], show: [800, 860], poster: 845, band: [51, 189], compare: true },
   },
   {
-    id: 'freeze-time',
-    of: ['freeze-time'],
-    name: 'Freeze the timer',
-    gives: 'The level’s time never runs down.',
-    game: 'Each level gives some time; it counts down a second at a time, and at zero Scrooge loses a life.',
-    clip: { cheats: ['freeze-time'], from: 290, pads: [[300, -1]], show: [300, 480], poster: 470, band: [0, 48], compare: true },
-  },
-  {
-    id: 'slow',
-    of: ['slow'],
-    name: 'Slow motion',
-    gives: 'The whole game runs at half speed: Scrooge, the enemies, the camera.',
-    game: 'Full speed.',
-    clip: { cheats: ['slow'], from: TRANS, pads: [[40, 0], [120, 64]], show: [5240, 5330], poster: 5300, band: [120, 120], compare: true },
+    id: 'all-pieces',
+    of: ['all-pieces'],
+    name: 'All seven map pieces',
+    gives: 'A new game starts with every piece of the treasure map, the game’s own check for the secret underground of Scotland passing at once.',
+    game: 'The game starts with one piece; the others lie in a big chest in each level, and one more comes in Scotland.',
   },
 ];
 
-/** The page's groups: Scrooge's own, the game. */
+/** The page's groups: Scrooge's own, the treasures. */
 const GROUP_OF: Record<string, string> = {
-  hp: 'Scrooge',
+  energy: 'Scrooge',
+  damage: 'Scrooge',
+  invincible: 'Scrooge',
   lives: 'Scrooge',
-  fast: 'Scrooge',
-  jump: 'Scrooge',
-  'air-jump': 'Scrooge',
-  'freeze-time': 'Other',
-  slow: 'Other',
+  jumps: 'Scrooge',
+  'show-hidden': 'The treasures',
+  'all-pieces': 'The treasures',
 };
-const GROUPS = ['Scrooge', 'Other'];
+const GROUPS = ['Scrooge', 'The treasures'];
 
 const byId = new Map(file.cheats.map((c) => [c.id, c]));
 const withNeeds = (ids: string[]) => {

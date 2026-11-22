@@ -186,7 +186,7 @@ again** (8 288 `$0577`, 8 682, 31 998 `$0067`, 36 486 `$0028`, 40 262 `$0067`, 4
   place is the object's minus the camera, `$D0EA-$D10D`). So a sprite belongs to the slot in `$B1` when
   the drawer is entered inside the loop; Scrooge is drawn from `$E8B5` before it
   (`src/experiments/draw-calls.ts 751`). Every object has a kind byte (sent ones too), the table's id.
-- 106 kinds drawn by the run (Scrooge with 117 looks), 4 more by putting the kind in a slot on a frame
+- 106 kinds drawn by the run (Scrooge with 117 looks), 7 more by putting the kind in a slot on a frame
   of its level (`$21`, `$32`, `$5D`, `$6A`, `$85`, `$8F`, `$91`); 13 kinds the lists place are never
   drawn: `$22-$26`, `$28` (senders), `$36-$39`, `$3B` (hidden, below), `$5E` (the bosses' sender), `$95`.
 - **What sends what** (`src/experiments/senders.ts`, every `$F356` over the run with the slot in `$B1`):
@@ -234,3 +234,85 @@ again** (8 288 `$0577`, 8 682, 31 998 `$0067`, 36 486 `$0028`, 40 262 `$0067`, 4
   39, Bermuda 45, Egypt 60, Mu 308, Scotland 42, the underground 38, the ship 45).
 - Checked on the page (port 4374, Niagara at 1×): the chests stand on the ledges, the hidden diamonds
   on the floors.
+
+## 10. The known codes (`fceux/KNOWN-CODES.md`, `src/known-codes.ts`, `src/experiments/hack-try.ts`)
+
+- **Gathered** from GameHacking.org's page for this cartridge (https://gamehacking.org/game/29476,
+  CRC32 `73C7FCF4` = our PRG's): 31 entries, read in the app's browser pane. The page's notes, the
+  Galoob book scans, TASVideos' resources, Data Crystal and TCRF were not read (debt).
+- **Against the cartridge** (`src/known-codes.ts`): all 27 Game Genie codes patch the fixed bank and
+  each one's compare byte is there: they take only where they are meant.
+- **Measured** on the headless NES (`src/experiments/hack-try.ts <set> …`, the game beside the game
+  with the code; energy `$CF`, `$10` a dot, its most `$D0`; lives `$CE`; the blink `$AF`):
+
+  | code | by | patch | measured |
+  |---|---|---|---|
+  | SZONTZSA | VisitntX | the hit's `$F21E STA $CF` → `LDA` | Niagara, the run's hit at 7 100: the game `$30` → `$20`, with it `$30` (and at 7 402 again) |
+  | GAONPXAA / ZAONPXAA / APONPXAA | Galoob | the hit's `SBC #$08` at `$F218` → 4 / 2 / 16 | the run's two hits (7 100, 7 402): the game `$30` → `$10`; with them `$20` / `$28` / `$00` after the first |
+  | ESOTVAEY | VisitntX | the blink `$E894 LDA $AF / BEQ` → `BNE` | from 7 070: `$AF` is `$FF` throughout, the energy stays `$30` through both hits |
+  | SGXGZGVG / GZXGZGVG | VisitntX / Galoob | a life lost `$C422 DEC $CE` → `CMP` / `BIT` | the run's death in Mu (29 240): the game 2 → 1, with them 2 |
+  | AAEKAPZA / IAEKAPZA / AAEKAPZE | Galoob | the new game's `$C107 LDA #$02 / STA $CE` → 0 / 5 / 8 | the run from frame 1: lives 2 at 460; with them 0 / 5 / 8 |
+  | AONKPAAL / ASNKPAAL | Galoob | the new game's `$C0F8 LDA #$30 / STA $D0` → `$10` / `$50` | energy at 460 `$30/$30`; with them `$10/$10` / `$50/$50` |
+  | SXXTVLVG | Cyperium | `$EBA6 DEC $A0` → `LDA` | Niagara from 595, A 20 frames on and 8 off three times: the second jump goes on rising (y 810 at 640 for the game's 844) |
+  | AEOVELLA | Cyperium | `$EB98` | the same pads: higher jumps (y 796 at 680 for 821) |
+  | PXVVPOVP ZKVVGOGK ENVVIPNP XOVVTPXT | nolberto82 | `$E1E9-$E1EE` | the same pads: a jump in midair at 630 (y 820 for 833, then 814 for 844) |
+
+- **Bank-checked only** (debt): "Walk On Endless Pits", "Walk Through Walls", the three money codes,
+  "Skip Intro Screens"; the RAM codes (Ugetab's all items `$D2-$D5`, all equipment `$D1` = `$0B`, the
+  land money `$0306`, Rune's level select `$C8` — which §2 proves on its own: the map's pick).
+
+## 11. Our own hacks (`src/hack-sets.ts`, `cheats.json`, `fceux/GAME-GENIE.md`, `src/hacks.ts`)
+
+- **All seven map pieces from the start** (`YNNKIAAK`): the new game's `$C0FC LDA #$40 / STA $CB` → `#$7F`
+  (bits 0-6, §8). With it the run's `$CB` is `$7F` at frame 300 and still at 8 420 (the run parts from
+  the movie by then: Scrooge stays in Niagara). The game's own check for all the pieces is `$DA6B LDA
+  $CB / CMP #$7F / BEQ`; the map's "we've gotten N pieces" line is left out with `$CB` = `$7F` (frame
+  8 300 with `$CB` poked: the map goes straight to "where to, Uncle Scrooge?").
+- **The hidden treasures show at once** (`XTSENPAV`): the hidden things' sub-type that waits for a strike
+  (`$895A LDA $048E,X / BNE $8960 / $895F RTS`, §8) gets `NOP` for its `RTS`: they turn at once. No other
+  bank holds `$60` at `$895F` (banks 0-5: `$C0 $86 $03 $29 $48 $08`). Over Niagara's first 3 000 frames
+  the game turns one hidden thing (a small diamond `$2C`), with the code a diamond `$2B` at 817, the red
+  diamond `$2A` at 829 and more chests.
+- `src/cheats.ts` → `cheats.json`: 13 cheats, 16 codes, ROM `f85da3a5…` (the PRG's SHA-1: no CHR ROM);
+  every code is in `fceux/GAME-GENIE.md` (the build fails otherwise).
+- `src/hacks.ts <dir>` → the Hacks chapter: 7 hacks, 5 clips (infinite energy beside the game at the
+  run's hit 7 100; less and more damage on the status bar; invincibility at the second hit 7 402; the
+  three jump codes side by side from Niagara's start; the hidden treasures coming out at 817-829). The
+  clips are not yet seen by the user.
+
+## 12. On the local xrom (not pushed)
+
+- `~/xrom/src/content/games.ts`: the game with Run, Maps, Hacks and Objects chapters (credit: McBobX,
+  TASVideos 7098M), `art` (the logo off the title screen by `~/xrom-art-prep` recipe `ducktales-2.json`,
+  committed there; the cover, the hero and the font by `src/xrom-art.ts` from the run: the map's
+  letters and the status bar's digits, no Q, X or Z in the cartridge's text); a `RELEASES` row
+  (2026-11-22) in `src/components/site/model.ts`. Capcom's bio was already there.
+- Files: `public/maps/ducktales-2` (`src/public.ts`, then `repack-maps-png.mjs`; the run packed to
+  708 KB), `public/art/ducktales-2` (`src/previews.ts`: Scrooge's pogo breaking Mu's blocks for the run's
+  card, Niagara's falls for the maps'; `src/objects-preview.ts`, `src/xrom-art.ts`, `tile-media.mjs`),
+  `public/hacks/ducktales-2` (`src/hacks.ts`).
+- Checked on :4100 (2026-11-22): the game page with its four cards, Run playing with the route and the
+  camera window, Hacks with the clips and the groups, the Objects table. tsc and eslint have nothing on
+  the changed files; the entry is prettier-clean.
+
+## Debt (2026-11-22)
+
+- **The item shop**: the cartridge has an "ITEM SHOP" screen (bank 3 near `$B7C0`, the game's text:
+  CAKE, GOOD MOJO DOLL, SAFE, CONTINUE, GLOBE, EXIT). The run never goes there, and Select, Start, B and
+  the cursor on the world map after Niagara did not open it (`src/experiments/pads-try.ts 8420 …`); in
+  play a "POWER ITEM / SELECT ITEM" menu came up when the run parted from the movie (frame 8 420 with
+  `YNNKIAAK`). Where the shop is reached, its prices and what each thing does are not found yet.
+- **The CHR's unpacking** (`$D093-$D0AE`) is not decoded: the maps take each level's pattern table from
+  the PPU (§4).
+- **Music and effects apart** on the maps page: the sound's writes are not tagged by the driver's slot.
+- **Names**: many are "a guess from the picture" (`src/kind-names.ts`); what `$3B`'s `$52` is, what the
+  arrow blocks, the trapdoor and the pump do, are not followed.
+- **The rooms' hidden bottom 16 px** (§4): drawn by no column, not shown on the maps.
+- **`$CA` bit 6 and `$CB` bit 5**: Egypt's big chest `$6F` (left by the run) and `$D914`'s grant in
+  Scotland are read, not followed through.
+- **Known codes**: six bank-checked only (§10); the RAM codes not measured; the notes on GameHacking.org,
+  the Galoob book, TCRF, Data Crystal not read.
+- **The "never seen" layer** is the game's own hidden things, the map-piece chests and the breakable
+  blocks, not a camera search: rooms of the grid the run never shows are not marked (`run-seen.ts`).
+- **xrom**: no title animation (`art.title`), no share image for the maps; the hack clips are not yet
+  seen by the user.

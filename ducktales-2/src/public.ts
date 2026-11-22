@@ -1,6 +1,6 @@
 /**
- * The maps for xrom.dev: a folder of static files with no ROM in it (after Battletoads & Double Dragon's).
- *   node --experimental-strip-types --no-warnings src/public.ts <dir>   (~/xrom/public/maps/ducktales)
+ * The maps for xrom.dev: a folder of static files with no ROM in it (after DuckTales's).
+ *   node --experimental-strip-types --no-warnings src/public.ts <dir>   (~/xrom/public/maps/ducktales-2)
  *
  * The page is the shared maps page bundled with the run (src/play/player.js → one module, player.js).
  * The game keeps its tiles in CHR-RAM, which the take carries frame by frame (src/take-pack.ts), so
@@ -16,7 +16,7 @@ import { createRequire } from 'node:module';
 import { NT, OAM, PAL, SIZE } from './take-pack-layout.ts';
 
 const repo = resolve(import.meta.dirname, '..');
-const out = resolve(process.argv[2] ?? resolve(repo, 'out/public/ducktales'));
+const out = resolve(process.argv[2] ?? resolve(repo, 'out/public/ducktales-2'));
 const levels = resolve(repo, 'out/levels');
 mkdirSync(resolve(out, 'maps-run'), { recursive: true });
 
@@ -74,7 +74,7 @@ await esbuild.build({
 });
 writeFileSync(
   resolve(out, 'index.html'),
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>DuckTales — maps</title></head>
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>DuckTales 2 — maps</title></head>
 <body><script>window.TAKE_PACK='take.pack.gz'</script><script type="module" src="player.js"></script></body></html>
 `,
 );

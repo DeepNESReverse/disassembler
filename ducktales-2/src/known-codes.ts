@@ -1,7 +1,7 @@
 /**
  * Every Game Genie code of fceux/KNOWN-CODES.md decoded and set against the cartridge (STATUS §10):
  * the address, the value, the compare byte, and the 16 KB PRG banks whose byte at that address is
- * the compare (8 letters) — the code takes there only. `$C000-$FFFF` is the fixed bank 7 (MMC1,
+ * the compare (8 letters) — the code takes there only. `$C000-$FFFF` is the fixed bank 7 (UxROM,
  * 16 KB mode), `$8000-$BFFF` any of banks 0-6. A 6-letter code has no compare: it takes in every
  * bank there.
  *   node --experimental-strip-types --no-warnings src/known-codes.ts

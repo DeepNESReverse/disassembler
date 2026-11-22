@@ -1,7 +1,7 @@
 /**
- * The Objects chapter's card on xrom.dev (after Chip 'n Dale's): the table's characters and things
+ * The Objects chapter's card on xrom.dev (after DuckTales's): the table's characters and things
  * worth a look, once each, as the table has them (out/levels/kinds.json, src/objects-table.ts) —
- * Scrooge, the five bosses, the enemies, Launchpad, the chests, the diamonds and the ice cream — in a grid on the
+ * Scrooge, six bosses, the enemies, Launchpad and Gyro, a chest, a big chest, a map piece and the diamonds — in a grid on the
  * site's dark, seven to a row, ×2 with the pixels kept sharp → <dir>/objects.webp (960 × 544).
  *   node --experimental-strip-types --no-warnings src/objects-preview.ts <dir>
  */
@@ -11,9 +11,9 @@ import { resolve } from 'node:path';
 
 const out = resolve(process.argv[2] ?? 'out/art');
 const PICK = [
-  'kinds/hero.png', 'kinds/50.png', 'kinds/51.png', 'kinds/52.png', 'kinds/53.png', 'kinds/54.png', 'kinds/h3a.png',
-  'kinds/0a.png', 'kinds/01.png', 'kinds/02.png', 'kinds/1e.png', 'kinds/21.png', 'kinds/29.png', 'kinds/46.png',
-  'kinds/0c.png', 'kinds/27.png', 'kinds/08.png', 'kinds/2c.png', 'kinds/28.png', 'kinds/h13.png', 'kinds/1c.png',
+  'kinds/hero.png', 'kinds/5f.png', 'kinds/60.png', 'kinds/61.png', 'kinds/62.png', 'kinds/63.png', 'kinds/65.png',
+  'kinds/4c.png', 'kinds/4d.png', 'kinds/4f.png', 'kinds/51.png', 'kinds/53.png', 'kinds/55.png', 'kinds/5a.png',
+  'kinds/40.png', 'kinds/41.png', 'kinds/66.png', 'kinds/6e.png', 'kinds/2f.png', 'kinds/2a.png', 'kinds/2b.png',
 ];
 const kinds = JSON.parse(readFileSync('out/levels/kinds.json', 'utf8')).objects as { img: string }[];
 const missing = PICK.filter((p) => !kinds.some((k) => k.img === p));

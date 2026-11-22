@@ -1,0 +1,120 @@
+{
+  "game": "DuckTales 2",
+  "for": "the USA cartridge",
+  "roms": [
+    "f85da3a5a252567f3905b112830b0f1c297cf34c"
+  ],
+  "source": "ducktales-2/STATUS.md §10-§11, fceux/GAME-GENIE.md",
+  "cheats": [
+    {
+      "id": "energy",
+      "name": "Infinite energy",
+      "note": "a hit takes nothing off the energy (VisitntX’s code, §10)",
+      "genie": [
+        "SZONTZSA"
+      ]
+    },
+    {
+      "id": "damage-less",
+      "name": "Take less damage",
+      "pick": "damage",
+      "note": "half a dot a hit (Galoob’s code, §10)",
+      "genie": [
+        "GAONPXAA"
+      ]
+    },
+    {
+      "id": "damage-little",
+      "name": "Take very little damage",
+      "pick": "damage",
+      "note": "a quarter of a dot a hit (Galoob’s code, §10)",
+      "genie": [
+        "ZAONPXAA"
+      ]
+    },
+    {
+      "id": "damage-more",
+      "name": "Take more damage",
+      "pick": "damage",
+      "note": "two dots a hit (Galoob’s code, §10)",
+      "genie": [
+        "APONPXAA"
+      ]
+    },
+    {
+      "id": "invincible",
+      "name": "Invincibility",
+      "note": "the blink after a hit never ends: nothing hurts (VisitntX’s code, §10)",
+      "genie": [
+        "ESOTVAEY"
+      ]
+    },
+    {
+      "id": "lives",
+      "name": "Infinite lives",
+      "note": "a life lost is not counted (VisitntX’s code, §10)",
+      "genie": [
+        "SGXGZGVG"
+      ]
+    },
+    {
+      "id": "lives-9",
+      "name": "Start with 9 lives",
+      "note": "a new game counts 8 in reserve for 2 (Galoob’s code, §10)",
+      "genie": [
+        "AAEKAPZE"
+      ]
+    },
+    {
+      "id": "energy-full",
+      "name": "Start with full energy",
+      "note": "five dots from the start for three (Galoob’s code, §10)",
+      "genie": [
+        "ASNKPAAL"
+      ]
+    },
+    {
+      "id": "moon-jump",
+      "name": "Moon jump",
+      "note": "a second press goes on rising (Cyperium’s code, §10)",
+      "genie": [
+        "SXXTVLVG"
+      ]
+    },
+    {
+      "id": "roof",
+      "name": "Jump through the roof",
+      "note": "higher jumps (Cyperium’s code, §10)",
+      "genie": [
+        "AEOVELLA"
+      ]
+    },
+    {
+      "id": "air-jump",
+      "name": "Jump in midair",
+      "note": "A in the air jumps again (nolberto82’s codes, §10)",
+      "genie": [
+        "PXVVPOVP",
+        "ZKVVGOGK",
+        "ENVVIPNP",
+        "XOVVTPXT"
+      ]
+    },
+    {
+      "id": "all-pieces",
+      "name": "All seven map pieces",
+      "note": "the new game starts with every piece of the treasure map (§11)",
+      "genie": [
+        "YNNKIAAK"
+      ]
+    },
+    {
+      "id": "show-hidden",
+      "name": "Hidden treasures show at once",
+      "note": "the diamonds and chests hidden in the levels come out without a strike (§11)",
+      "genie": [
+        "XTSENPAV"
+      ]
+    }
+  ]
+}
