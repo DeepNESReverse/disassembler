@@ -196,12 +196,12 @@ page = mountRunPage({
   layersBelow: '<div id="itemLayer"></div>',
   headerHtml: iconToggle({
     id: 'itemBox',
-    icon: `<img src="${LEVELS}kinds/0b.png" alt="">`,
+    icon: `<img src="${LEVELS}kinds/1f.png" alt="">`,
     label: 'items',
     colour: '#ffcf3a',
     count: 'itemN',
     checked: false,
-    title: 'What the zones&#39; lists place to pick up — apples, flowers, stars, acorns, the big red crates, the red ball — as the game draws each, where it lies; numbered in the order Aglar&#39;s run takes them (a dashed ring: one the run leaves). The small crates are part of the map',
+    title: 'What the stages&#39; spawn lists place to pick up — the stars — as the game draws each, where it lies; numbered in the order feos&#39;s run takes them (a dashed ring: one the run leaves). The crates are part of the map',
   }),
   onPick: () => showItems(),
   onZoom: () => showItems(),
@@ -237,7 +237,7 @@ function showItems() {
       const cx = it.x + it.w / 2;
       const cy = it.y + it.h / 2;
       const id = it.kind.toString(16).toUpperCase().padStart(2, '0');
-      const title = `${it.name} ($${id}), entry ${it.entry} of the zone&#39;s list, at x ${it.x}, y ${it.y}${it.taken !== null ? `, taken on frame ${it.taken}` : ', left by the run'}`;
+      const title = `${it.name} ($${id}), entry ${it.entry} of the area&#39;s list, at x ${it.x}, y ${it.y}${it.taken !== null ? `, taken on frame ${it.taken}` : ', left by the run'}`;
       return pic + `<div class="item${it.n ? '' : ' off'}" style="left:${cx * z - ring / 2}px;top:${cy * z - ring / 2}px;width:${ring}px;height:${ring}px" title="${title}">${it.n ? `<b>${it.n}</b>` : ''}</div>`;
     })
     .join('');

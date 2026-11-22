@@ -1,7 +1,7 @@
 /**
  * The Objects chapter's card on xrom.dev (after TMNT II's): the table's characters and things
  * worth a look, once each, as the table has them (out/levels/kinds.json, src/objects-table.ts) —
- * Chip, the bosses, the enemies, the apple, the crates and what lies in them — in a grid on the
+ * Chip, six bosses, the enemies and the mine cart — in a grid on the
  * site's dark, seven to a row, ×2 with the pixels kept sharp → <dir>/objects.webp (960 × 544).
  *   node --experimental-strip-types --no-warnings src/objects-preview.ts <dir>
  */
@@ -11,9 +11,9 @@ import { resolve } from 'node:path';
 
 const out = resolve(process.argv[2] ?? 'out/art');
 const PICK = [
-  'kinds/hero.png', 'kinds/43.png', 'kinds/44.png', 'kinds/49.png', 'kinds/h63.png', 'kinds/22.png', 'kinds/00.png',
-  'kinds/01.png', 'kinds/1f.png', 'kinds/26.png', 'kinds/28.png', 'kinds/29.png', 'kinds/2a.png', 'kinds/1c.png',
-  'kinds/09.png', 'kinds/10.png', 'kinds/0b.png', 'kinds/0c.png', 'kinds/0d.png', 'kinds/53.png', 'kinds/03.png',
+  'kinds/hb670.png', 'kinds/1b.png', 'kinds/3f.png', 'kinds/40.png', 'kinds/41.png', 'kinds/43.png', 'kinds/44.png',
+  'kinds/24.png', 'kinds/25.png', 'kinds/28.png', 'kinds/2a.png', 'kinds/2c.png', 'kinds/2d.png', 'kinds/2f.png',
+  'kinds/30.png', 'kinds/31.png', 'kinds/34.png', 'kinds/37.png', 'kinds/39.png', 'kinds/3c.png', 'kinds/12.png',
 ];
 const kinds = JSON.parse(readFileSync('out/levels/kinds.json', 'utf8')).objects as { img: string }[];
 const missing = PICK.filter((p) => !kinds.some((k) => k.img === p));

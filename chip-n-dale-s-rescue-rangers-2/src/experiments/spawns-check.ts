@@ -1,35 +1,44 @@
 /**
- * The zones' lists (src/objects.ts) against the run: every time a slot 6-15 takes an entry (its
- * `$0590,X` turns to entry e) in the FCEUX capture, the slot's x, y and handler on that frame are
- * set beside entry e's place and its kind's record.
- *   node --experimental-strip-types --no-warnings src/experiments/spawns-check.ts
+ * The areas' spawn lists (src/objects.ts) against the run: every call of `$A2EA` (an entry handed to
+ * the spawner) with its column `$95`, row `$96`, kind `$97` must be an entry of the list of the area
+ * last loaded (`$D903`), and the slot the handler takes (`$F013`, `$EFEE` found it, X) is noted.
+ *   node --experimental-strip-types --no-warnings src/experiments/spawns-check.ts [to]
  */
-import { readCapture } from '../capture.ts';
-import { spawns } from '../objects.ts';
-import { ZONES, ZONE_NAMES } from '../level.ts';
+import { writeFileSync } from 'node:fs';
+import { Run } from '../run.ts';
+import { spawns, type Spawn } from '../objects.ts';
 
-const lists = Array.from({ length: ZONES }, (_, z) => spawns(z));
-const prev = new Uint8Array(16).fill(0xff);
-const stat = new Map<string, { n: number; place: number; handler: number }>();
-let shown = 0;
-for (const c of readCapture()) {
-  const r = c.ram;
-  const z = r[0x31];
-  for (let s = 6; s < 16; s++) {
-    const e = r[0x590 + s];
-    if (z < ZONES && e !== 0xff && e !== prev[s]) {
-      const want = lists[z].find((x) => x.i === e);
-      const k = ZONE_NAMES[z];
-      const v = stat.get(k) ?? { n: 0, place: 0, handler: 0 };
-      v.n++;
-      const x = (r[0x500 + s] << 8) | r[0x4f0 + s];
-      const y = r[0x520 + s] * 240 + r[0x510 + s];
-      if (want && want.x === x && want.y === y) v.place++;
-      else if (shown++ < 8) console.log(`frame ${c.frame} zone ${k} slot ${s} entry ${e}: ${x},${y} list ${want?.x},${want?.y}`);
-      if (want && want.handler === r[0x4e0 + s]) v.handler++;
-      stat.set(k, v);
-    }
-    prev[s] = e;
-  }
-}
-for (const [k, v] of stat) console.log(`zone ${k}: ${v.n} entries taken into slots, ${v.place} at the list's place, ${v.handler} with its kind's handler`);
+const run = new Run();
+const to = Number(process.argv[2] ?? run.pads.length - 1);
+const cpu = run.m.nes.cpu as unknown as { a: number; x: number; y: number; p: number };
+let header = 0;
+const lists = new Map<number, Spawn[]>();
+let calls = 0;
+let found = 0;
+const missing: string[] = [];
+const kinds = new Map<number, number>();
+let pending: { kind: number; entry: number } | null = null;
+const log: { frame: number; header: number; entry: number; kind: number; slot: number }[] = [];
+const exec = run.m.hooks.exec;
+run.m.hooks.exec = (pc) => {
+  exec?.(pc);
+  const r = run.m.ram;
+  if (pc === 0xd903) header = cpu.a | (cpu.y << 8);
+  else if (pc === 0xa2ea && run.m.prgOffset(pc) >> 14 === 3) {
+    calls++;
+    if (!lists.has(header)) lists.set(header, spawns(header));
+    const e = lists.get(header)!.find((s) => s.col === r[0x95] && s.row === r[0x96] && s.kind === r[0x97]);
+    if (e) found++;
+    else if (missing.length < 20) missing.push(`frame ${run.frame + 1} header $${header.toString(16)} col ${r[0x95]} row ${r[0x96]} kind $${r[0x97].toString(16)}`);
+    kinds.set(r[0x97], (kinds.get(r[0x97]) ?? 0) + 1);
+    pending = { kind: r[0x97], entry: e ? e.entry : -1 };
+  } else if (pc === 0xf013 && pending) {
+    log.push({ frame: run.frame + 1, header, entry: pending.entry, kind: pending.kind, slot: cpu.p & 1 ? -1 : cpu.x });
+    pending = null;
+  } else if (pc === 0xa2ea + 0x79) pending = null;
+};
+run.to(to);
+console.log(`$A2EA called ${calls} times; ${found} are entries of the area's list`);
+for (const m of missing) console.log(`   not in the list: ${m}`);
+console.log(`kinds: ${[...kinds].sort((a, b) => a[0] - b[0]).map(([k, n]) => `$${k.toString(16)}×${n}`).join(' ')}`);
+writeFileSync('runs/spawns.json', JSON.stringify(log) + '\n');

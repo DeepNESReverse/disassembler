@@ -146,3 +146,41 @@ movie frame f.
 - `src/play/server.ts` (port 4353, launch.json `maps-chip-n-dale-s-rescue-rangers-2`) serves the
   shared page (`libs/maps-run` at `c155ca6`, cloned from part 1's) with `src/play/player.js`. Seen in
   the app's browser: stage 1 with the route and the camera window playing.
+
+## 7. What the areas place (`src/objects.ts`)
+
+- **The spawn list** (the header's bytes 15-16, `$79/$7A`, PRG bank 3): three bytes an entry —
+  column, row, kind, in 16-px units across the area's grid; a first byte with bit 7 is a row entry
+  (`$CCF1-$CD1D`, read when the row builder builds that row), one without a column entry
+  (`$CBD7-$CBF9`, when the column builder builds that column), `$FF` the end. Each goes to `$A2EA`
+  (bank 3) as `$95/$96/$97`: kind `$19` sets the sprite CHR bank `$1E` to the row byte, `$1A` loads
+  sprite colours (`$DA2D`), any other runs the handler at `$A363 + 2 kind` (`$A300-$A360`), which
+  takes a free slot (`$EFEE`: `$02F0,X` low nibble 0) with its place on the screen (`$F010-$F05E`;
+  the slot keeps the handler's address at `$0284/$0290` and its bank | `$80` at `$02F0`).
+- **Against the run** (`src/experiments/spawns-check.ts`): `$A2EA` is called 277 times, and all 277
+  are entries of the list of the area last loaded, at the entry's own column, row and kind
+  (`runs/spawns.json` has the slot each took). 70 kinds in the lists, `$01-$46`.
+
+## 8. The objects table (`src/objects-table.ts` → `out/levels/kinds-raw.json`, `src/kinds.ts` → `kinds.json`)
+
+- The sprite drawer `$F191` draws slot `$33` and writes its sprites at `$F24B-$F25E`: a sprite belongs
+  to the slot `$33` names when its tile is written. A slot is keyed by the kind of the list entry
+  that filled it (`$A2EA`, then `$F013` with the slot in X), or by the handler it was given when
+  another object filled it (`h` + the address). The page is taken as the NMI sends it (`$4014` = 6).
+- **Chip is `hB670`**: every area re-creates slot 0 with the handler `$B670` (621 looks, every stage).
+  The hearts at the bottom left are sprites too, a handler of each stage's (`$B860`, `$BB25`, …).
+- The run draws 54 of the lists' kinds and 77 things sent by others. **Fifteen kinds of the lists are
+  never drawn** in the run: `$01`, `$02`, `$03`, `$0E` are never met (no list entry of theirs is
+  reached), `$06`, `$0D`, `$20`, `$21` (22 entries), `$22`, `$23`, `$2E`, `$32`, `$35`, `$36`, `$3E`
+  are spawned but draw nothing (debt: what they do).
+- Names (`src/kind-names.ts`) read off the pictures; duplicates and the per-stage hearts are folded:
+  **94 rows** — Chip ×2, 10 bosses, 28 enemies, 18 hazards, 3 things to pick up and throw (the star,
+  the red ball, a crate lifted off the map), 25 shots, 9 others.
+- `src/objects-preview.ts` → `objects.webp`, the chapter's card (21 kinds).
+
+## 9. The items on the maps (`src/items.ts` → `out/levels/items.json`, the page's layer)
+
+- The lists' only things to pick up are two stars (`$1F`: stage 1 at 1 992, 1 489 of its map; stage 8
+  at 936, 81); the run meets both (frames 2 471 and 35 934) and takes neither. **The crates are blocks
+  of the map**, put there by the block list (§4); lifted, a crate becomes an object (`hA602`, `h8F8F`,
+  `h92E0`). What a crate gives is not in the lists (debt).

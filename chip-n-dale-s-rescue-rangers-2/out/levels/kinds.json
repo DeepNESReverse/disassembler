@@ -1,0 +1,1545 @@
+{
+ "words": {
+  "intro": "Everything the stages place, kind by kind, read from the cartridge and drawn as the game draws it. The id is the kind byte of the area’s spawn list (PRG bank 3): three bytes an entry, its place and its kind, handed to the spawner when the camera builds that column or row. Things sent by other things have no kind of their own and are named by their handler. Fifteen kinds of the lists are never drawn in the run; the stages are counted as the maps page counts them.",
+  "place": "in the lists",
+  "where": "stage",
+  "groups": {
+   "hero": "Chip",
+   "boss": "Bosses",
+   "enemy": "Enemies",
+   "gear": "To pick up and throw",
+   "hazard": "Hazards",
+   "shot": "Shots and thrown things",
+   "other": "Other"
+  }
+ },
+ "objects": [
+  {
+   "kind": -46705,
+   "id": "handler $B670",
+   "name": "Chip",
+   "group": "hero",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "note": "slot 0, re-created by every area with the handler $B670; Dale is not in this one-player run",
+   "img": "kinds/hb670.png",
+   "w": 25,
+   "h": 24
+  },
+  {
+   "kind": -43852,
+   "id": "handler $AB4B",
+   "name": "Chip with a pickaxe",
+   "group": "hero",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    7
+   ],
+   "note": "the mine (stage 7), handler $AB4B",
+   "img": "kinds/hab4b.png",
+   "w": 25,
+   "h": 32
+  },
+  {
+   "kind": 27,
+   "id": "$1B",
+   "name": "the cook",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "stage 1, in the room $BA00 (the run meets the room again in stage 9, frame 41 286)",
+   "img": "kinds/1b.png",
+   "w": 40,
+   "h": 32
+  },
+  {
+   "kind": 63,
+   "id": "$3F",
+   "name": "the dog on a pogo stick",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "stage 1, in the room $BA19 after the cook",
+   "img": "kinds/3f.png",
+   "w": 34,
+   "h": 68
+  },
+  {
+   "kind": 69,
+   "id": "$45",
+   "name": "the crane’s driver",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "stage 8’s crane room $BC58, which lies on stage 1’s grid",
+   "img": "kinds/45.png",
+   "w": 33,
+   "h": 16
+  },
+  {
+   "kind": 64,
+   "id": "$40",
+   "name": "the caped cat",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "stage 2",
+   "img": "kinds/40.png",
+   "w": 48,
+   "h": 40
+  },
+  {
+   "kind": 65,
+   "id": "$41",
+   "name": "the dog with the fish",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "stage 3",
+   "img": "kinds/41.png",
+   "w": 48,
+   "h": 55
+  },
+  {
+   "kind": 66,
+   "id": "$42",
+   "name": "the flames of the mansion’s boss",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "stage 5: the boss itself is drawn in the background ($BB5E)",
+   "img": "kinds/42.png",
+   "w": 18,
+   "h": 47
+  },
+  {
+   "kind": 68,
+   "id": "$44",
+   "name": "the bird on the ball",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    6
+   ],
+   "note": "stage 6, the clock tower",
+   "img": "kinds/44.png",
+   "w": 40,
+   "h": 56
+  },
+  {
+   "kind": 67,
+   "id": "$43",
+   "name": "the magician cat",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    7
+   ],
+   "note": "stage 7",
+   "img": "kinds/43.png",
+   "w": 49,
+   "h": 54
+  },
+  {
+   "kind": 70,
+   "id": "$46",
+   "name": "the robot’s fire",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    9
+   ],
+   "note": "stage 9: the robot itself is drawn in the background ($BCEE)",
+   "img": "kinds/46.png",
+   "w": 16,
+   "h": 15
+  },
+  {
+   "kind": -35543,
+   "id": "handler $8AD6",
+   "name": "the bird with the egg",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    9
+   ],
+   "note": "stage 9, sent by another object",
+   "img": "kinds/h8ad6.png",
+   "w": 32,
+   "h": 46
+  },
+  {
+   "kind": 36,
+   "id": "$24",
+   "name": "mouse with a knife",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    1,
+    9
+   ],
+   "note": "handler $0000",
+   "img": "kinds/24.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 37,
+   "id": "$25",
+   "name": "mouse with a fork",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    1
+   ],
+   "note": "handler $0000",
+   "img": "kinds/25.png",
+   "w": 37,
+   "h": 40
+  },
+  {
+   "kind": 38,
+   "id": "$26",
+   "name": "mouse behind a crate",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    1
+   ],
+   "note": "handler $0000",
+   "img": "kinds/26.png",
+   "w": 19,
+   "h": 32
+  },
+  {
+   "kind": 39,
+   "id": "$27",
+   "name": "shrimp in a cup",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    1
+   ],
+   "note": "handler $0000",
+   "img": "kinds/27.png",
+   "w": 16,
+   "h": 26
+  },
+  {
+   "kind": -42074,
+   "id": "handler $A459",
+   "name": "green bird",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1
+   ],
+   "note": "sent by another object",
+   "img": "kinds/ha459.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 40,
+   "id": "$28",
+   "name": "green bat",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 7,
+   "sections": [
+    2,
+    7
+   ],
+   "note": "handler $0000",
+   "img": "kinds/28.png",
+   "w": 40,
+   "h": 26
+  },
+  {
+   "kind": 41,
+   "id": "$29",
+   "name": "green bat",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    2
+   ],
+   "note": "a kind of its own",
+   "img": "kinds/29.png",
+   "w": 40,
+   "h": 26
+  },
+  {
+   "kind": 42,
+   "id": "$2A",
+   "name": "pink sea horse",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    2
+   ],
+   "note": "handler $0000",
+   "img": "kinds/2a.png",
+   "w": 32,
+   "h": 40
+  },
+  {
+   "kind": 43,
+   "id": "$2B",
+   "name": "crate that walks",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    2,
+    7
+   ],
+   "note": "handler $0000",
+   "img": "kinds/2b.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 44,
+   "id": "$2C",
+   "name": "sailor in a bucket",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 12,
+   "sections": [
+    3
+   ],
+   "note": "handler $0000",
+   "img": "kinds/2c.png",
+   "w": 31,
+   "h": 40
+  },
+  {
+   "kind": 57,
+   "id": "$39",
+   "name": "hedgehog",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 13,
+   "sections": [
+    3,
+    7
+   ],
+   "note": "the commonest enemy: 13 in the lists",
+   "img": "kinds/39.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 60,
+   "id": "$3C",
+   "name": "wasp",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    3,
+    7
+   ],
+   "note": "handler $0000",
+   "img": "kinds/3c.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 61,
+   "id": "$3D",
+   "name": "wasp",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 7,
+   "sections": [
+    3,
+    7
+   ],
+   "note": "a kind of its own",
+   "img": "kinds/3d.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 48,
+   "id": "$30",
+   "name": "penguin",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    4
+   ],
+   "note": "handler $0000",
+   "img": "kinds/30.png",
+   "w": 25,
+   "h": 38
+  },
+  {
+   "kind": 49,
+   "id": "$31",
+   "name": "rat on a board",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    4
+   ],
+   "note": "handler $0000",
+   "img": "kinds/31.png",
+   "w": 37,
+   "h": 32
+  },
+  {
+   "kind": 45,
+   "id": "$2D",
+   "name": "walking candle",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    5
+   ],
+   "note": "handler $0000",
+   "img": "kinds/2d.png",
+   "w": 16,
+   "h": 40
+  },
+  {
+   "kind": 47,
+   "id": "$2F",
+   "name": "three ghosts",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    5
+   ],
+   "note": "handler $0000",
+   "img": "kinds/2f.png",
+   "w": 48,
+   "h": 63
+  },
+  {
+   "kind": -34504,
+   "id": "handler $86C7",
+   "name": "three ghosts",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    5
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h86c7.png",
+   "w": 48,
+   "h": 63
+  },
+  {
+   "kind": 51,
+   "id": "$33",
+   "name": "mole with a can",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    6,
+    8
+   ],
+   "note": "handler $0000",
+   "img": "kinds/33.png",
+   "w": 40,
+   "h": 24
+  },
+  {
+   "kind": 56,
+   "id": "$38",
+   "name": "burning mechanic",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    6,
+    8
+   ],
+   "note": "handler $0000",
+   "img": "kinds/38.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 18,
+   "id": "$12",
+   "name": "mine cart",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    7
+   ],
+   "note": "handler $0000",
+   "img": "kinds/12.png",
+   "w": 48,
+   "h": 32
+  },
+  {
+   "kind": 52,
+   "id": "$34",
+   "name": "robot dog",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    8,
+    9
+   ],
+   "note": "handler $0000",
+   "img": "kinds/34.png",
+   "w": 40,
+   "h": 33
+  },
+  {
+   "kind": 55,
+   "id": "$37",
+   "name": "rat with a slingshot",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 7,
+   "sections": [
+    8,
+    9
+   ],
+   "note": "handler $0000",
+   "img": "kinds/37.png",
+   "w": 48,
+   "h": 25
+  },
+  {
+   "kind": 58,
+   "id": "$3A",
+   "name": "winged lizard",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    9
+   ],
+   "note": "handler $0000",
+   "img": "kinds/3a.png",
+   "w": 34,
+   "h": 32
+  },
+  {
+   "kind": -40538,
+   "id": "handler $9E59",
+   "name": "blue bird",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    9
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h9e59.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 31,
+   "id": "$1F",
+   "name": "star",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    1,
+    8
+   ],
+   "note": "handler $0000",
+   "img": "kinds/1f.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -45674,
+   "id": "handler $B269",
+   "name": "red ball",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1
+   ],
+   "note": "to throw; sent by another object",
+   "img": "kinds/hb269.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -42499,
+   "id": "handler $A602",
+   "name": "crate",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": null,
+   "sections": [
+    8,
+    9
+   ],
+   "note": "a crate lifted off the map, to throw ($A602; $8F8F, $92E0 the same picture)",
+   "img": "kinds/ha602.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -41979,
+   "id": "handler $A3FA",
+   "name": "chain",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1
+   ],
+   "note": "sent by another object",
+   "img": "kinds/ha3fa.png",
+   "w": 8,
+   "h": 160
+  },
+  {
+   "kind": 10,
+   "id": "$0A",
+   "name": "tap",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "handler $0000",
+   "img": "kinds/0a.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 11,
+   "id": "$0B",
+   "name": "tap",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "a kind of its own",
+   "img": "kinds/0b.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -43139,
+   "id": "handler $A882",
+   "name": "tap",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    2
+   ],
+   "note": "sent by another object",
+   "img": "kinds/ha882.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 7,
+   "id": "$07",
+   "name": "stamp",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    3,
+    8
+   ],
+   "note": "handler $0000",
+   "img": "kinds/07.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 12,
+   "id": "$0C",
+   "name": "tap",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "a kind of its own",
+   "img": "kinds/0c.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -43664,
+   "id": "handler $AA8F",
+   "name": "blue cloud",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    5
+   ],
+   "note": "sent by another object",
+   "img": "kinds/haa8f.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 4,
+   "id": "$04",
+   "name": "chain of balls",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    7
+   ],
+   "note": "handler $0000",
+   "img": "kinds/04.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 19,
+   "id": "$13",
+   "name": "rolling boulder",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    7
+   ],
+   "note": "handler $0000",
+   "img": "kinds/13.png",
+   "w": 24,
+   "h": 24
+  },
+  {
+   "kind": 20,
+   "id": "$14",
+   "name": "press",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    8
+   ],
+   "note": "handler $0000",
+   "img": "kinds/14.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 23,
+   "id": "$17",
+   "name": "magnet",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    8
+   ],
+   "note": "handler $0000",
+   "img": "kinds/17.png",
+   "w": 17,
+   "h": 31
+  },
+  {
+   "kind": 24,
+   "id": "$18",
+   "name": "pipe cannon",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    9
+   ],
+   "note": "handler $0000",
+   "img": "kinds/18.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 59,
+   "id": "$3B",
+   "name": "pole",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    9
+   ],
+   "note": "handler $0000",
+   "img": "kinds/3b.png",
+   "w": 8,
+   "h": 48
+  },
+  {
+   "kind": -33338,
+   "id": "handler $8239",
+   "name": "fork",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h8239.png",
+   "w": 32,
+   "h": 8
+  },
+  {
+   "kind": -33600,
+   "id": "handler $833F",
+   "name": "knife",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h833f.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": -36696,
+   "id": "handler $8F57",
+   "name": "blue fish",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h8f57.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": -39388,
+   "id": "handler $99DB",
+   "name": "green sprout",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h99db.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": -39453,
+   "id": "handler $9A1C",
+   "name": "web",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h9a1c.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": -39634,
+   "id": "handler $9AD1",
+   "name": "robot head",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h9ad1.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -41489,
+   "id": "handler $A210",
+   "name": "pie",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1
+   ],
+   "note": "the cook’s",
+   "img": "kinds/ha210.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -37134,
+   "id": "handler $910D",
+   "name": "splash of ice",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    2
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h910d.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -34815,
+   "id": "handler $87FE",
+   "name": "blue fish",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    3
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h87fe.png",
+   "w": 24,
+   "h": 8
+  },
+  {
+   "kind": -36066,
+   "id": "handler $8CE1",
+   "name": "sparks",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    3,
+    7
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h8ce1.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "kind": -37627,
+   "id": "handler $92FA",
+   "name": "red fish",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    3
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h92fa.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": -37940,
+   "id": "handler $9433",
+   "name": "ball of yarn",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    5
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h9433.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -38211,
+   "id": "handler $9542",
+   "name": "flame",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    5
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h9542.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -35285,
+   "id": "handler $89D4",
+   "name": "wrench",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    6,
+    8
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h89d4.png",
+   "w": 12,
+   "h": 16
+  },
+  {
+   "kind": -39012,
+   "id": "handler $9863",
+   "name": "cogwheel",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    6
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h9863.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -38473,
+   "id": "handler $9648",
+   "name": "tile",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    7
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h9648.png",
+   "w": 15,
+   "h": 9
+  },
+  {
+   "kind": -44226,
+   "id": "handler $ACC1",
+   "name": "grey ball",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    7
+   ],
+   "note": "sent by another object",
+   "img": "kinds/hacc1.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -35904,
+   "id": "handler $8C3F",
+   "name": "pellet",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    8,
+    9
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h8c3f.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "kind": -40306,
+   "id": "handler $9D71",
+   "name": "wrench",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    9
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h9d71.png",
+   "w": 11,
+   "h": 16
+  },
+  {
+   "kind": -40600,
+   "id": "handler $9E97",
+   "name": "spark",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    9
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h9e97.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -40705,
+   "id": "handler $9F00",
+   "name": "flame",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    9
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h9f00.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "kind": -40786,
+   "id": "handler $9F51",
+   "name": "energy ball",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    9
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h9f51.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -41089,
+   "id": "handler $A080",
+   "name": "fireball",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    9
+   ],
+   "note": "sent by another object",
+   "img": "kinds/ha080.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": -41168,
+   "id": "handler $A0CF",
+   "name": "red bar",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    9
+   ],
+   "note": "sent by another object",
+   "img": "kinds/ha0cf.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": -41216,
+   "id": "handler $A0FF",
+   "name": "beam",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    9
+   ],
+   "note": "sent by another object",
+   "img": "kinds/ha0ff.png",
+   "w": 32,
+   "h": 8
+  },
+  {
+   "kind": -44827,
+   "id": "handler $AF1A",
+   "name": "green ball",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    9
+   ],
+   "note": "sent by another object",
+   "img": "kinds/haf1a.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 8,
+   "id": "$08",
+   "name": "brick",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    1
+   ],
+   "note": "handler $0000",
+   "img": "kinds/08.png",
+   "w": 16,
+   "h": 8
+  },
+  {
+   "kind": 9,
+   "id": "$09",
+   "name": "peg",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "handler $0000",
+   "img": "kinds/09.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 30,
+   "id": "$1E",
+   "name": "gravy boat",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "handler $0000",
+   "img": "kinds/1e.png",
+   "w": 40,
+   "h": 18
+  },
+  {
+   "kind": -47201,
+   "id": "handler $B860",
+   "name": "the hearts",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    1
+   ],
+   "note": "C and Chip’s hearts at the bottom left are sprites, drawn by a handler of each stage’s ($B860, $BB25, $BCCB, $F6B4 …)",
+   "img": "kinds/hb860.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 29,
+   "id": "$1D",
+   "name": "big red chest",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "handler $0000",
+   "img": "kinds/1d.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": -43211,
+   "id": "handler $A8CA",
+   "name": "splinter",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    4
+   ],
+   "note": "sent by another object",
+   "img": "kinds/ha8ca.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "kind": 5,
+   "id": "$05",
+   "name": "ring",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    5
+   ],
+   "note": "to hang from",
+   "img": "kinds/05.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 15,
+   "id": "$0F",
+   "name": "ceiling hook",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    6
+   ],
+   "note": "handler $0000",
+   "img": "kinds/0f.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 16,
+   "id": "$10",
+   "name": "ceiling hook",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    6
+   ],
+   "note": "a kind of its own",
+   "img": "kinds/10.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 17,
+   "id": "$11",
+   "name": "ceiling hook",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    6
+   ],
+   "note": "a kind of its own",
+   "img": "kinds/11.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 21,
+   "id": "$15",
+   "name": "row of rollers",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    8
+   ],
+   "note": "handler $0000",
+   "img": "kinds/15.png",
+   "w": 32,
+   "h": 8
+  },
+  {
+   "kind": 22,
+   "id": "$16",
+   "name": "lever",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    9
+   ],
+   "note": "handler $0000",
+   "img": "kinds/16.png",
+   "w": 18,
+   "h": 15
+  },
+  {
+   "kind": -40298,
+   "id": "handler $9D69",
+   "name": "target",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    9
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h9d69.png",
+   "w": 32,
+   "h": 24
+  },
+  {
+   "kind": -40775,
+   "id": "handler $9F46",
+   "name": "DANGER",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    9
+   ],
+   "note": "the arrow before the robot",
+   "img": "kinds/h9f46.png",
+   "w": 32,
+   "h": 25
+  },
+  {
+   "kind": -40946,
+   "id": "handler $9FF1",
+   "name": "explosion",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": null,
+   "sections": [
+    9
+   ],
+   "note": "sent by another object",
+   "img": "kinds/h9ff1.png",
+   "w": 16,
+   "h": 16
+  }
+ ]
+}
