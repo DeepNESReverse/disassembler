@@ -1,0 +1,211 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "label": "Mission 1 — the city",
+   "src": "1.png",
+   "w": 1024,
+   "h": 672,
+   "pieces": [
+    {
+     "area": 0,
+     "x": 0,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 1024,
+     "h": 672
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "label": "Mission 2 — at the heliport",
+   "src": "2.png",
+   "w": 896,
+   "h": 432,
+   "pieces": [
+    {
+     "area": 1,
+     "x": 0,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 896,
+     "h": 432
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "label": "Mission 3 — battle in the chopper",
+   "src": "3.png",
+   "w": 256,
+   "h": 192,
+   "pieces": [
+    {
+     "area": 2,
+     "x": 0,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 256,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "label": "Mission 4 — undersea base",
+   "src": "4.png",
+   "w": 1296,
+   "h": 672,
+   "pieces": [
+    {
+     "area": 3,
+     "x": 0,
+     "y": 0,
+     "sx": 0,
+     "sy": 240,
+     "w": 1024,
+     "h": 672
+    },
+    {
+     "area": 4,
+     "x": 1040,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 256,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "label": "Mission 5 — forest of death",
+   "src": "5.png",
+   "w": 1024,
+   "h": 408,
+   "pieces": [
+    {
+     "area": 5,
+     "x": 0,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 1024,
+     "h": 408
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "label": "Mission 6 — mansion of terror",
+   "src": "6.png",
+   "w": 728,
+   "h": 192,
+   "pieces": [
+    {
+     "area": 6,
+     "x": 0,
+     "y": 0,
+     "sx": 40,
+     "sy": 0,
+     "w": 728,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "label": "Mission 7 — trap room",
+   "src": "7.png",
+   "w": 1344,
+   "h": 192,
+   "pieces": [
+    {
+     "area": 7,
+     "x": 0,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 256,
+     "h": 192
+    },
+    {
+     "area": 8,
+     "x": 272,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 256,
+     "h": 192
+    },
+    {
+     "area": 9,
+     "x": 544,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 256,
+     "h": 192
+    },
+    {
+     "area": 10,
+     "x": 816,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 256,
+     "h": 192
+    },
+    {
+     "area": 11,
+     "x": 1088,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 256,
+     "h": 192
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "label": "Mission 8 — the double illusion",
+   "src": "8.png",
+   "w": 1024,
+   "h": 432,
+   "pieces": [
+    {
+     "area": 12,
+     "x": 0,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 1024,
+     "h": 432
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "label": "Mission 9 — final confrontation",
+   "src": "9.png",
+   "w": 768,
+   "h": 192,
+   "pieces": [
+    {
+     "area": 14,
+     "x": 0,
+     "y": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 768,
+     "h": 192
+    }
+   ]
+  }
+ ]
+}

@@ -82,3 +82,89 @@ at FCEUX's dots, the DMC stalls, sprite 0 as FCEUX's old PPU draws it, the open 
   `$04E5`, `$04EA`, `$0327`, `$031D`, `$03C6`). All 14 area changes fall on the same frames.
 - So `new Run(); run.to(f)` is the game as FCEUX had it after movie frame f, and every later experiment,
   still and clip starts from a frame of the run.
+
+## 4. Where an area lies in the cartridge (`src/level.ts`, `src/special.ts`)
+
+Found by following the field's nametable writes back to the ROM (`src/vram-origins.ts`,
+`src/experiments/nt-writes.ts`, `src/experiments/column-origin.ts 1150 1274 281a`: the column the camera
+uncovers on frame 1274 comes byte by byte from PRG banks 0-1), then reading the code that does it
+(`src/dis.ts`).
+
+- **The ring.** Horizontal mirroring (the capture's only `$A000` write is 1): the field is a ring
+  256 px wide and two nametables (`$2000`, `$2800`) tall; a new column is 24 tiles, written through
+  the NMI's buffer at `$04B1` (`$C6E5`-`$C7C8`). The status bar is the field's lines 186/187 on (an
+  MMC3 split), rewritten 32 bytes a frame in the ring's rows 24-29.
+- **The camera.** x `$D0:$D1`; y `$D2:$D3` counts **up** (0 at an area's floor): the field's line l
+  shows the plane's y = (240 − y + l) mod 480 (`src/camera.ts`; found from the PPU's per-line scroll,
+  machine.ts `lineX`/`lineY`, over the run: the plane y is 240 − y on every in-play frame).
+- **The screen list** (`$C8AD`-`$C932`): page row = (`$DA:$DB` + 239) / 240 (`$C8FE`), page = row × 4 +
+  the x high byte; `$C933 + 2 × area` points at the area's list (bytes from `$C951`), one screen number
+  a 256 × 240 page, four a row, row 0 the bottom.
+- **The screen record** (`$C997`: 10 bytes at `$C9D8 + 10 n`): 0-1 a table of 30 row pointers (the tile
+  rows top down), 2-3 the attribute table (64 bytes, the PPU's layout), 4 → `$048F`, 5-8 the four 1 KB
+  background CHR banks (R2-R5 at `$1000`, `$FEB4`), 9 the PRG bank pair (`$FF1D`: 2n at `$8000`, 2n + 1
+  at `$A000`). A row is 32 tile bytes; screens share rows (`src/experiments/row-order.ts`: the
+  nametable against rows top down agrees 720 of 720 on nine of twelve frames; against bottom up, never).
+- **Special screens** (record byte 9 ≥ 6: screens 0, `$15`, `$24`-`$27`, …): areas 2, 4 and 7-11 are one
+  of these. `$CD30`-`$CF30` unpack a command stream straight into the nametables with rendering off,
+  read through `$2007` from CHR-ROM (R0/R1 = byte 9 / + 2, `$FEED`) — `src/special.ts` has the five
+  commands. Against the game (frames 9 400 … 26 000): every attribute byte of the `$2800` page agrees
+  (64/64), and the field's tiles.
+- **Event pages** (`src/experiments/extra-columns.ts`): an event script calls `$CF31` then `$CF3C` once
+  a frame, which draws one more column with the x high byte at 4: the list's entry 9. Twice in the
+  run: area 1, frame 6 247 (screen `$0A`, the chopper flying in and hovering over the roof) and area 5,
+  frame 18 869 (screen `$1E`, the tank: `column-origin.ts 18860 18894 2001`). Entries 8-9 of those two
+  lists are these, not a third page row.
+- Areas 13 and 14 share one list (`$C994`): 13 is the first page of 14 (mission 9 is one map).
+
+## 5. The maps against the game, every 10th frame of the TAS (`src/check.ts 10`, `TAG=1`)
+
+On every 10th frame in play, every field line is sampled at two points of each tile (x + 1, x + 6),
+and the nametable's tile and attribute quarter there are compared with the area's (2026-11-22):
+
+| area | frames | points | tiles differ | quarters differ | at the ring's edges | from the event page |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 464 | 5 120 208 | 3 936 | 0 | 72 904 | – |
+| 1 | 427 | 4 348 500 | 95 936 | 82 548 | 30 416 | 95 648 |
+| 2 | 133 | 1 439 640 | 10 912 | 0 | 0 | – |
+| 3 | 413 | 4 572 252 | 20 424 | 96 | 3 936 | – |
+| 4 | 51 | 569 160 | 1 008 | 0 | 0 | – |
+| 5 | 516 | 5 527 098 | 47 232 | 2 240 | 149 708 | 915 131 |
+| 6 | 232 | 2 516 022 | 27 104 | 0 | 18 994 | – |
+| 7 | 31 | 312 480 | 4 032 | 0 | 0 | – |
+| 8 | 87 | 970 920 | 6 048 | 0 | 2 080 | – |
+| 9 | 78 | 870 480 | 62 144 | 0 | 0 | – |
+| 10 | 87 | 970 920 | 6 160 | 0 | 2 080 | – |
+| 11 | 233 | 2 600 280 | 0 | 0 | 0 | – |
+| 12 | 398 | 4 294 182 | 0 | 0 | 1 368 | – |
+| 13 | 44 | 446 400 | 0 | 0 | 0 | – |
+| 14 | 96 | 1 025 418 | 4 128 | 0 | 1 990 | – |
+
+- **The edges**: the column or row the camera has just uncovered is written (tiles, then attributes) a
+  frame or two after it shows; counted apart (within 16 px of the left/right, 8 lines of the top/bottom).
+- **The rest, tagged** (`TAG=1`: every nametable write followed back to the ROM by `src/taint.ts`): of
+  the interior tile differences, all but area 1's and 5's come from PRG `$1A800-$1BBFF` (bank 13): the
+  background patches the game draws over the map — the doors that open (areas 0, 3: `runs/compare/02390`,
+  `11490`), the torches (6), the traps and cogs (7-10), the doppelganger's field (14) — STATUS §8 lists
+  them as objects. Area 1: 86 408 not from the ROM (the chopper flying off, frames 8 680-9 268, the
+  screen scrolled by the event, not the camera) and 8 192 blank tiles written when the roof's band is
+  cleared; area 5: 31 920 tiles of the tank's rows (banks 2-3) where the event-page compare does not
+  place them (left in debt) and 10 304 not from the ROM.
+- Area 1's quarters (82 548): the event page's attributes are not compared (its tiles are).
+
+## 6. The page's maps (`src/seen.ts`, `src/maps.ts`, `src/take-pack.ts`, `src/play/`)
+
+- **What the run shows** (`seen.ts`): on every in-play frame (the status bar's split, more than half of
+  the field the map's), each tile under the field is marked; the maps are cut to that box and a tile
+  never shown is left clear — the lists hold filler pages (screen 1 in area 0, screen 0 in areas 3, 5,
+  6, 12) the camera never reaches.
+- **One map a mission** (`maps.ts`), its areas left to right: 1 (area 0), 2 (1), 3 (2), 4 (3, 4), 5
+  (5), 6 (6), 7 (7-11), 8 (12), 9 (14, with 13 on its first page). Area 5's tank is drawn in place of
+  its upper row's last page, area 1's chopper over the roof's sky.
+- **The run** (`take-pack.ts`): 32 639 of 33 522 frames lie on the maps. Billy's route: x `$77:$80`,
+  the feet's map y = the map's height + 1 − (depth `$92` + height `$AD:$B6`) — the lowest sprite near
+  him ends on screen line 241 − (depth + height − camera y) on 221 of 434 sampled frames, ±1 on 97 more
+  (TASVideos' submission named `$77`, `$92`, `$AD` as the player's X, Y, Z: checked here, the high
+  bytes `$80`, `$B6` found by the same fit).
+- Page on port 4362 (`.claude/launch.json` "maps-double-dragon-2"); checked in the browser: mission 1
+  and 2 play with the frame on the map without a seam.
