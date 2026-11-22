@@ -1,22 +1,25 @@
 /**
- * A zone of Chip 'n Dale Rescue Rangers as the cartridge holds it (STATUS §4).
+ * An area of Chip 'n Dale Rescue Rangers 2 as the cartridge holds it (STATUS §4).
  *
- * - Per zone `z` (the cell `$31`, 0-10 = zones 0, A … J), tables in the fixed bank:
- *   `$E287/$E296` the screen grid (`$32`), `$E2A5/$E2B4` a flag per grid cell (`$34`),
- *   `$E21E` the grid's width - 1 (`$2C`), `$E1F1` the tile set (`$36`, a 16 KB PRG bank),
- *   `$E200` the first grid cell (`$22`), `$E24B` the first palette, `$E23C` the background's CHR
- *   bank (`$1B`, low 5 bits: 4 KB at PPU $1000).
- * - A grid cell holds a screen number (0 = none). Screen `s` is 64 bytes at `$7FC0 + 64 s` in PRG
- *   bank 0 (tile sets 0-5) or 1 (6) (`$E01B`, `$E06B`): 8 × 8 macro numbers, rows top down; the
- *   eighth row is half shown (a screen is 240 px).
- * - Macro `m`: 4 block numbers at `$B6E0 + 4 m` of the tile set's bank (top-left, top-right,
- *   bottom-left, bottom-right; `$DFAA`, `$E04F`).
- * - Block `b`: tiles `$BAE0/$BBE0/$BCE0/$BDE0 + b` (top-left, top-right, bottom-left, bottom-right),
- *   and `$BEE0 + b`: the palette in the low two bits (`$DFD8-$DFE5` → the attribute byte `$10`),
- *   the block's kind in the high nibble (`$DFAD-$DFD3` → `$11/$12`).
- * - A flag's low five bits, when not 0, are a transition (`$E590`): its entry in the tables at
- *   `$E662 + X` (the grid cell it leads to), `$E6C2` (background CHR), `$E6DA` (palette) … Entry
- *   `$18` reads one past the 24-byte tables (the boss rooms).
+ * - **The header** (25 bytes in PRG bank 2, read by `$D903`):
+ *   0 background CHR (`$1D`, 4 KB at PPU $0000), 1 sprite CHR (`$1E`, PPU $1000), 2 the first grid
+ *   column/16 (`$AE/$AF/$13/$14`), 3 the first grid row (`$B2/$B3/$19/$1A`), 4 `$0314`, 5 `$02FC`,
+ *   6 flags (`$74`), 7-8 the screen grid (`$7B/$7C`, bank 3), 9-10 `$7D/$7E` (bank 3), 11-12 the
+ *   block set (`$80/$81`, bank 3), 13-14 the block list (`$77/$78`, bank 3), 15-16 the spawn list
+ *   (`$79/$7A`, bank 3), 17 the MMC1 control (`$C27C`: mirroring), 18 `$2C` (to `$0600` on
+ *   start), 19 the music (`$CE20`), 20 `$7F`, 21 `$98`, 22-23 the background palette (bank 3,
+ *   16 bytes to `$05AE`), 24 the sprite colours (`$DA0B`: bank 3 `$B460 + n` to the places
+ *   `$DA3F` lists).
+ * - **The grid** (`$CA31`): 8 × 8 bytes, a screen number + 1 per cell (0 = none), the cell for
+ *   column x (16 px) and row y (16 px) is `(x >> 4 & 7) | (y >> 4 & 7) << 3`.
+ * - **A screen** `s`: `$8000 + s` and `$8100 + s` of PRG bank 0 are its address, the high byte's two
+ *   top bits its 16 KB bank (`$CA66-$CA7F`); 16 × 15 block numbers, rows top down (`$C99B`,
+ *   `$CB91`).
+ * - **A block** `b` of the set at `base`: its tiles at `base + b` (top-left), `+$100` (top-right),
+ *   `+$200` (bottom-left), `+$300` (bottom-right) (`$CA1A`, `$CC21`, `$CC44`); its palette in the
+ *   two bits `2 (b & 3)` of `base + $400 + (b >> 2)` (`$CA86`).
+ * - **The block list** (`$77`): two bytes each, a column x and `v`: block `$F0 | v >> 4` goes in row
+ *   `v & 15` of that column when the column is built (`$CBA7-$CBCD`).
  */
 import { parseRom } from '../libs/nes/src/nes.ts';
 import { romFile } from './rom.ts';
@@ -29,122 +32,122 @@ export const fixed = (a: number) => prg[0x1c000 + (a - 0xc000)];
 /** A byte at CPU `a` ($8000-$BFFF) with 16 KB bank `bank` there. */
 export const banked = (bank: number, a: number) => prg[bank * 0x4000 + (a - 0x8000)];
 
-export const ZONE_NAMES = ['0', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
-export const ZONES = 11;
+/** The first area header and the bonus game's (`$D8DE`); the play areas lie between, 25 bytes each. */
+export const FIRST_HEADER = 0xb9b5;
+export const BONUS_HEADER = 0xbd07;
+export const HEADER_SIZE = 25;
 
-export interface Transition {
-  /** The flag's low five bits. */
-  x: number;
-  /** The grid cell it leads to (`$22`). */
-  to: number;
-  palette: number;
-  /** The background's 4 KB CHR bank (`$1B & $1F`). */
+export interface Area {
+  header: number;
+  bytes: number[];
   bgChr: number;
-}
-
-export interface Zone {
-  z: number;
-  name: string;
-  /** Grid width in screens. */
-  cols: number;
-  rows: number;
-  /** Screen number per grid cell (0 = none). */
-  grid: number[];
-  /** The flag byte per grid cell. */
-  flags: number[];
-  /** The tile set: the PRG bank of the macros and blocks. */
+  sprChr: number;
+  startCol: number;
+  startRow: number;
+  flags: number;
+  grid: number;
+  gridB: number;
   set: number;
-  /** The PRG bank of the screens. */
-  screenBank: number;
-  start: number;
-  palette: number;
-  bgChr: number;
+  blockList: number;
+  spawnList: number;
+  control: number;
+  music: number;
+  palette: number[];
+  /** Screen numbers by cell (−1 = none), 8 × 8. */
+  cells: number[];
 }
 
-const word = (lo: number, hi: number, z: number) => fixed(lo + z) | (fixed(hi + z) << 8);
-
-export function transition(x: number): Transition {
-  return { x, to: fixed(0xe662 + x), palette: fixed(0xe6da + x), bgChr: fixed(0xe6c2 + x) & 0x1f };
+/** The background palette (16 colours) an area's header loads (`$D9B2-$D9CB`, `$D9DA-$D9EF`). */
+function bgPalette(bytes: number[]): number[] {
+  const p: number[] = [];
+  const at = bytes[22] | (bytes[23] << 8);
+  for (let i = 0; i < 16; i++) p.push(banked(3, at + i));
+  if (bytes[21] & 0x80) for (let i = 0; i < 16; i += 4) p[i] = 0x14;
+  return p;
 }
 
-export function zone(z: number): Zone {
-  const g = word(0xe287, 0xe296, z);
-  const f = word(0xe2a5, 0xe2b4, z);
-  const cols = fixed(0xe21e + z) + 1;
-  const n = word(0xe287, 0xe296, z + 1) - g;
-  const grid = Array.from({ length: n }, (_, i) => fixed(g + i));
-  const flags = Array.from({ length: n }, (_, i) => fixed(f + i));
-  const set = fixed(0xe1f1 + z);
+export function area(header: number): Area {
+  const bytes = Array.from({ length: HEADER_SIZE }, (_, i) => banked(2, header + i));
+  const grid = bytes[7] | (bytes[8] << 8);
+  const cells = Array.from({ length: 64 }, (_, i) => banked(3, grid + i) - 1);
   return {
-    z,
-    name: ZONE_NAMES[z],
-    cols,
-    rows: Math.ceil(n / cols),
+    header,
+    bytes,
+    bgChr: bytes[0],
+    sprChr: bytes[1],
+    startCol: bytes[2],
+    startRow: bytes[3],
+    flags: bytes[6],
     grid,
-    flags,
-    set,
-    screenBank: set < 6 ? 0 : 1,
-    start: fixed(0xe200 + z),
-    palette: fixed(0xe24b + z),
-    bgChr: fixed(0xe23c + z) & 0x1f,
+    gridB: bytes[9] | (bytes[10] << 8),
+    set: bytes[11] | (bytes[12] << 8),
+    blockList: bytes[13] | (bytes[14] << 8),
+    spawnList: bytes[15] | (bytes[16] << 8),
+    control: bytes[17],
+    music: bytes[19],
+    palette: bgPalette(bytes),
+    cells,
   };
 }
 
-/** The 4 block numbers of macro `m` in tile set `set`. */
-export const macro = (set: number, m: number) => [0, 1, 2, 3].map((i) => banked(set, 0xb6e0 + 4 * m + i));
+/** Where screen `s`'s 240 block numbers are: its 16 KB bank and address. */
+export function screenAt(s: number): { bank: number; addr: number } {
+  const lo = banked(0, 0x8000 + s);
+  const hi = banked(0, 0x8100 + s);
+  return { bank: (hi >> 6) & 3, addr: lo | (((hi & 0x3f) | 0x80) << 8) };
+}
 
-/** Block `b`'s four tiles (TL, TR, BL, BR), its palette and its kind. */
+/** The block number at column `c` (0-15), row `r` (0-14) of screen `s`. */
+export function screenBlock(s: number, c: number, r: number): number {
+  const { bank, addr } = screenAt(s);
+  return banked(bank, addr + r * 16 + c);
+}
+
+/** Block `b`'s four tiles (TL, TR, BL, BR) and palette in the set at `set` (bank 3). */
 export function block(set: number, b: number) {
-  const tiles = [0xbae0, 0xbbe0, 0xbce0, 0xbde0].map((t) => banked(set, t + b));
-  const attr = banked(set, 0xbee0 + b);
-  return { tiles, palette: attr & 3, kind: attr >> 4, attr };
+  const tiles = [0, 0x100, 0x200, 0x300].map((o) => banked(3, set + o + b));
+  const palette = (banked(3, set + 0x400 + (b >> 2)) >> (2 * (b & 3))) & 3;
+  return { tiles, palette };
 }
 
-/** The 64 macro numbers of screen `s`. */
-export const screen = (zn: Zone, s: number) =>
-  Array.from({ length: 64 }, (_, i) => banked(zn.screenBank, 0x7fc0 + 64 * s + i));
-
-/**
- * The tile at tile column `tx`, row `ty` of the grid cell `cell` (32 × 30 tiles a screen), with its
- * palette, or undefined where the cell is empty.
- */
-export function tileOf(zn: Zone, cell: number, tx: number, ty: number) {
-  const s = zn.grid[cell];
-  if (!s) return undefined;
-  const m = banked(zn.screenBank, 0x7fc0 + 64 * s + (ty >> 2) * 8 + (tx >> 2));
-  const b = banked(zn.set, 0xb6e0 + 4 * m + ((ty >> 1) & 1) * 2 + ((tx >> 1) & 1));
-  const t = banked(zn.set, [0xbae0, 0xbbe0, 0xbce0, 0xbde0][(ty & 1) * 2 + (tx & 1)] + b);
-  const attr = banked(zn.set, 0xbee0 + b);
-  // The palette is the low two bits ($DFD8-$DFE5 shift them into the attribute byte `$10`); the
-  // high nibble goes to `$11/$12`, the blocks' kinds (src/experiments/attr-probe.ts).
-  return { tile: t, palette: attr & 3, block: b, kind: attr >> 4 };
-}
-
-/** The tile at world tile (wx, wy) of the zone's grid (a screen is 32 × 30 tiles). */
-export function tileAt(zn: Zone, wx: number, wy: number) {
-  const cx = Math.floor(wx / 32);
-  const cy = Math.floor(wy / 30);
-  if (cx < 0 || cy < 0 || cx >= zn.cols || cy >= zn.rows) return undefined;
-  return tileOf(zn, cy * zn.cols + cx, wx - cx * 32, wy - cy * 30);
-}
-
-/** The transitions of a zone's flags, by grid cell. */
-export function transitionsOf(zn: Zone): Map<number, Transition> {
-  const out = new Map<number, Transition>();
-  zn.flags.forEach((f, i) => {
-    if (f & 0x1f) out.set(i, transition(f & 0x1f));
-  });
+/** The block list's entries (column, row, block), while the columns grow. */
+export function blockList(a: Area): { col: number; row: number; block: number }[] {
+  const out: { col: number; row: number; block: number }[] = [];
+  let p = a.blockList;
+  let last = -1;
+  for (let i = 0; i < 256; i++) {
+    const col = banked(3, p);
+    if (col < last || col === 0xff) break;
+    const v = banked(3, p + 1);
+    out.push({ col, row: v & 15, block: 0xf0 | (v >> 4) });
+    last = col;
+    p += 2;
+  }
   return out;
 }
 
-/**
- * Whether the game is in a zone's play: `$31` a zone whose bit in the cleared set `$38/$39` is not
- * yet set (STATUS §2). After zone G is cleared `$31` is G again for a scene with Gadget
- * (frames 21 948-22 891), and after J for the ending.
- */
-export function inPlay(ram: Uint8Array): boolean {
-  const z = ram[0x31];
-  if (z >= ZONES) return false;
-  const cleared = ram[0x38] | (ram[0x39] << 8);
-  return (cleared & (1 << z)) === 0;
+/** The grid's used extent: columns and rows of cells that hold a screen. */
+export function extent(a: Area) {
+  let c0 = 8;
+  let c1 = -1;
+  let r0 = 8;
+  let r1 = -1;
+  for (let i = 0; i < 64; i++) {
+    if (a.cells[i] < 0) continue;
+    const c = i & 7;
+    const r = i >> 3;
+    c0 = Math.min(c0, c);
+    c1 = Math.max(c1, c);
+    r0 = Math.min(r0, r);
+    r1 = Math.max(r1, r);
+  }
+  return { c0, c1, r0, r1 };
 }
+
+/** Every play area's header, in the cartridge's order (`$B9B5` up to the bonus game), and the three after it the stage lists name. */
+export const AREA_HEADERS: number[] = [
+  ...Array.from({ length: (BONUS_HEADER - FIRST_HEADER) / HEADER_SIZE }, (_, i) => FIRST_HEADER + i * HEADER_SIZE),
+  0xbd20,
+  0xbd39,
+  0xbd52,
+];

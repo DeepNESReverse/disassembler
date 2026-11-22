@@ -1,7 +1,7 @@
 /**
  * The maps' page on 127.0.0.1 (after TMNT II's src/play/server.ts).
  *
- *   node --experimental-strip-types src/play/server.ts [--port 4352]
+ *   node --experimental-strip-types src/play/server.ts [--port 4353]
  *
  * GET / the page (src/play/index.html); /levels/… the maps and the packed run (out/levels);
  * /rom the cartridge;
@@ -15,7 +15,7 @@ import { stripTypeScriptTypes } from 'node:module';
 import { romFile } from '../rom.ts';
 
 const args = process.argv.slice(2);
-const port = Number(args.includes('--port') ? args[args.indexOf('--port') + 1] : 4352);
+const port = Number(args.includes('--port') ? args[args.indexOf('--port') + 1] : 4353);
 const repo = resolve(import.meta.dirname, '../..');
 const xrom = resolve(repo, 'libs/nes');
 
@@ -59,4 +59,4 @@ createServer((req, res) => {
     return file(res, resolve(xrom, 'node_modules/@xromdev'), p.slice('/xrom-libs/nes/node_modules/@xromdev'.length));
   if (p.startsWith('/libs/')) return file(res, repo, p);
   send(res, 404, 'not found');
-}).listen(port, '127.0.0.1', () => console.log(`Chip 'n Dale maps: http://127.0.0.1:${port}/`));
+}).listen(port, '127.0.0.1', () => console.log(`Chip 'n Dale 2 maps: http://127.0.0.1:${port}/`));

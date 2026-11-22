@@ -1,10 +1,10 @@
 /**
- * Aglar's TAS packed for the maps' page, from this NES's replay of it (in step with FCEUX, STATUS §3).
+ * feos's TAS packed for the maps' page, from this NES's replay of it (in step with FCEUX, STATUS §3).
  *   node --experimental-strip-types --no-warnings src/take-pack.ts
  *
  * Per movie frame f, the state the page draws the game's frame from (layout: take-pack-layout.ts):
  *   0 the page level (maps.ts; 0 off a map)   1 shown: 1 while the frame is the map at the place
- *   below   2-3 x, 4-5 y: where the frame's top-left lies on the zone's map, int16   6 PPUCTRL
+ *   below   2-3 x, 4-5 y: where the frame's top-left lies on the page level's map, int16   6 PPUCTRL
  *   7 PPUMASK (line 140)   8-9 the nametable x (0-511), 10-11 y (0-479) at line 0, from line 140's
  *   scroll   12 the number of CHR bank runs   13 the field's first line (0)   16-87 the runs: 9 bytes
  *   each, the first line and the 1 KB CHR bank in each slot $0000-$1FFF   88-91 x, y (int16) on the
@@ -13,22 +13,23 @@
  *   x u16, y at line 0 u16)
  * and the frame's sound-chip writes (owner 0: music and effects are not told apart yet, STATUS debt).
  *
- * The place: the camera (src/camera.ts). Shown: the zone is in play (level.ts inPlay), its start has
- * loaded its palette (`$E0F8`), rendering is on and the frame's tiles agree with the map there on
- * more than half of the screen.
+ * The place: the camera (src/camera.ts) less the page level's cut (maps.ts cropOf). Shown: the game
+ * plays (`$40` = 4) a play area (the last `$D903` header, looks.ts isPlayArea), rendering is on and
+ * the frame's tiles agree with the area's on more than half of the screen.
  *
  * Out: out/levels/take.bin.gz — "T2TK", u32 frames, u16 state size, then per frame: u16 count,
  * count × (u16 index, u8 value) changed since the frame before; u16 writes, writes × (u8 register
  * - $4000 | owner, u8 value). And out/levels/tas.json, Chip's path per page level: segments of
- * [x, y, frame] (`$0500:$04F0` across the zone's grid, `$0520` × 240 + `$0510` down it, STATUS §6),
- * cut where it jumps.
+ * [x, y, frame] (slot 0's place on the screen, `$0320:$0314` and `$0308:$02FC`, plus the RAM's
+ * camera, STATUS §6), cut where it jumps.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { Run } from './run.ts';
-import { inPlay, tileAt, zone, ZONES, type Zone } from './level.ts';
-import { cameraOf } from './camera.ts';
-import { LEVELS, pageOf } from './maps.ts';
+import { area, block, screenBlock, type Area } from './level.ts';
+import { cameraOf, ramCamera } from './camera.ts';
+import { LEVELS, cropOf, pageOf } from './maps.ts';
+import { isPlayArea } from './looks.ts';
 import { BANKS, MAP, NT, OAM, PAL, RUNS, SCROLL, SIZE } from './take-pack-layout.ts';
 
 const run = new Run();
@@ -39,11 +40,12 @@ const mapper = m.nes.mapper as unknown as { chrAt(a: number): number };
 
 const state = new Uint8Array(SIZE);
 const writes: number[] = [];
-let ready = -1;
+let header = -1;
+const cpu = m.nes.cpu as unknown as { a: number; y: number };
 const exec = m.hooks.exec;
 m.hooks.exec = (p) => {
   exec?.(p);
-  if (p === 0xe0f8) ready = m.ram[0x31];
+  if (p === 0xd903) header = cpu.a | (cpu.y << 8);
 };
 const write = m.hooks.write;
 m.hooks.write = (a, v) => {
@@ -95,13 +97,22 @@ function bands() {
   state[SCROLL] = n;
 }
 
-/** How many of the screen's tiles (every other one) are the map's with the frame at map (x, y). */
-function matching(zn: Zone, x: number, y: number): number {
+/** The decoded tile at world tile (tx, ty) of an area (no block list: it only has to agree mostly). */
+function tileAt(a: Area, tx: number, ty: number) {
+  if (tx < 0 || ty < 0 || tx >= 256 || ty >= 240) return undefined;
+  const cell = Math.floor(ty / 30) * 8 + Math.floor(tx / 32);
+  if (a.cells[cell] < 0) return undefined;
+  const b = screenBlock(a.cells[cell], (tx % 32) >> 1, (ty % 30) >> 1);
+  return { tile: block(a.set, b).tiles[(tx & 1) | ((ty & 1) << 1)] };
+}
+
+/** How many of the screen's tiles (every other one) are the area's with the frame at world (x, y). */
+function matching(a: Area, x: number, y: number): number {
   let ok = 0;
   let all = 0;
   for (let sy = 4; sy < 236; sy += 16) {
     for (let sx = 4; sx < 256; sx += 16) {
-      const t = tileAt(zn, (x + sx) >> 3, (y + sy) >> 3);
+      const t = tileAt(a, (x + sx) >> 3, (y + sy) >> 3);
       if (!t) continue;
       const px = (m.lineX[sy] + sx) & 511;
       const py = m.lineY[sy] % 480;
@@ -113,7 +124,9 @@ function matching(zn: Zone, x: number, y: number): number {
   return all ? ok / all : 0;
 }
 
-const zones = Array.from({ length: ZONES }, (_, z) => zone(z));
+const areas = new Map<number, Area>();
+const areaOf = (h: number) => (areas.has(h) ? areas.get(h)! : areas.set(h, area(h)).get(h)!);
+const crops = LEVELS.map((l) => cropOf(l.grid));
 const total = run.pads.length;
 const chunks: Buffer[] = [];
 let chunk = Buffer.alloc(1 << 20);
@@ -142,9 +155,9 @@ for (let f = 0; f <= total; f++) {
   writes.length = 0;
   if (f > 0) run.to(f);
   const r = m.ram;
-  const z = r[0x31];
-  const play = z < ZONES && inPlay(r) && ready === z;
-  const n = play ? pageOf(z) : 0;
+  const play = r[0x40] === 4 && isPlayArea(header);
+  const a = play ? areaOf(header) : null;
+  const n = a ? pageOf(a.grid) : 0;
   state[0] = n;
   state[12] = runs;
   const planeX = m.lineX[140];
@@ -155,11 +168,11 @@ for (let f = 0; f <= total; f++) {
   cur.set(state);
   let shown = 0;
   let at = { x: 0, y: 0 };
-  if (n && state[7] & 0x08) {
-    const cam = cameraOf(m, zones[z]);
-    if (cam && matching(zones[z], cam.x, cam.y) > 0.5) {
+  if (a && n && state[7] & 0x08) {
+    const cam = cameraOf(m);
+    if (matching(a, cam.x, cam.y) > 0.5) {
       shown = 1;
-      at = cam;
+      at = { x: cam.x - crops[n - 1].ox, y: cam.y - crops[n - 1].oy };
     }
   }
   cur[1] = shown;
@@ -176,7 +189,9 @@ for (let f = 0; f <= total; f++) {
   } else {
     shownFrames++;
     shownCount.set(n, (shownCount.get(n) ?? 0) + 1);
-    const pt: [number, number, number] = [(r[0x500] << 8) | r[0x4f0], r[0x520] * 240 + r[0x510], f];
+    const rc = ramCamera(r);
+    const sxy = (lo: number, hi: number) => ((r[hi] << 8) | r[lo]) << 16 >> 16;
+    const pt: [number, number, number] = [rc.x + sxy(0x314, 0x320) - crops[n - 1].ox, rc.y + sxy(0x2fc, 0x308) - crops[n - 1].oy, f];
     if (!trails.has(n)) trails.set(n, []);
     const segs = trails.get(n)!;
     if (!lastPt || n !== lastN || f - lastPt[2] > 2 || Math.abs(pt[0] - lastPt[0]) > 24 || Math.abs(pt[1] - lastPt[1]) > 24) segs.push([]);
@@ -195,7 +210,7 @@ const paths: Record<number, { segments: [number, number, number][][]; frames: nu
 for (const [n, segs] of trails) paths[n] = { segments: segs.filter((g) => g.length > 1), frames: shownCount.get(n) ?? 0 };
 writeFileSync(
   'out/levels/tas.json',
-  JSON.stringify({ source: "Aglar's TAS (TASVideos 1816M, fceux/feos-chipndale2-1player.fm2), replayed on the headless NES in step with FCEUX", levels: paths }) + '\n',
+  JSON.stringify({ source: "feos's TAS (TASVideos 2044M, fceux/feos-chipndale2-1player.fm2), replayed on the headless NES in step with FCEUX", levels: paths }) + '\n',
 );
 console.log(`${total} frames, ${shownFrames} shown on the maps; ${(raw.length / 1e6).toFixed(1)} MB raw → out/levels/take.bin.gz`);
 for (const [n, k] of [...shownCount].sort((p, q) => p[0] - q[0])) console.log(`   page level ${n} (${LEVELS[n - 1].label}): ${k} frames shown`);

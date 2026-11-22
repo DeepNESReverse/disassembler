@@ -1,102 +1,122 @@
 /**
- * The look (background palette number and CHR bank) of every grid cell, as the run shows it, with
- * the cells the run never shows filled in from their neighbours (STATUS §5) -> out/levels/looks.json.
+ * Which area header owns each cell of a stage's grid (STATUS §5) -> out/levels/looks.json: the cell is
+ * drawn with that area's block set, background CHR and palette.
  *
- * The game changes the look only at a zone's start (`$E0F8`: palette `$E24B,X`, CHR `$E23C,X`) and at
- * a transition (`$E5E9`: palette `$E6DA,X`, CHR `$E6C2,X`); between them the camera scrolls with the
- * look it has. So each cell takes the look the camera had most often while showing it (`$22`, and
- * `$22 + 1` / `$22 + cols` when scrolled). A cell never shown takes the look of the nearest cell that
- * has one: the transition targets' own (level.ts) first, then the run's, by breadth-first search over
- * neighbouring screens of the same row first, then of the same column.
+ * - Played areas: the cells the run's camera shows while the area plays (`$40` = 4, the area the last
+ *   `$D903` header; at least 64 × 64 px of the cell in view), kept only where they join the area's
+ *   start cell (the boss fights `$BB5E` and `$BCEE` draw the boss in the background, and their
+ *   scroll then is not the camera: cells 0,0 … 1,1 are not theirs).
+ * - Areas the run never plays (`$BA96`, `$BB2C`, `$BB45`, `$BD20`, `$BD39`, `$BD52`): their start
+ *   cell, if nobody owns it.
+ * - The rest of a grid's screens: from the neighbours, rows first, then columns — only from areas
+ *   with the grid's first area's block set (a boss room's look, block set `$9980` or another, is not
+ *   spread: the crane's room `$BC58` would paint screen 0 of grid `$9E6A` with its blocks); what is
+ *   left takes the first area's look.
  *   node --experimental-strip-types --no-warnings src/looks.ts
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { Run } from './run.ts';
-import { zone, ZONES, transitionsOf, type Zone } from './level.ts';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readCapture } from './capture.ts';
+import { AREA_HEADERS, area } from './level.ts';
 
-export interface Look {
-  palette: number;
-  bgChr: number;
+export type Owners = Record<string, Record<number, number>>;
+export const readOwners = (): Owners => JSON.parse(readFileSync(new URL('../out/levels/looks.json', import.meta.url), 'utf8'));
+
+/** The run's area loads (src/experiments/header-loads.ts → runs/header-loads.txt). */
+export function headerLoads(): { frame: number; header: number }[] {
+  return readFileSync(new URL('../runs/header-loads.txt', import.meta.url), 'utf8')
+    .trim()
+    .split('\n')
+    .map((l) => {
+      const m = /frame (\d+): header \$([0-9a-f]+)/.exec(l)!;
+      return { frame: Number(m[1]), header: parseInt(m[2], 16) };
+    });
 }
+
+/** A play area (not a story scene `$BD6B+` nor the bonus game `$BD07`). */
+export const isPlayArea = (h: number) => AREA_HEADERS.includes(h);
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const run = new Run();
-  const m = run.m;
-  let palette = -1;
-  const cpu = m.nes.cpu as unknown as { a: number };
-  const exec = m.hooks.exec;
-  m.hooks.exec = (pc) => {
-    exec?.(pc);
-    if (pc === 0xc2f7) palette = cpu.a;
-  };
-  const counts = new Map<string, Map<string, number>>();
-  const add = (z: number, cell: number, look: string) => {
-    const k = `${z}:${cell}`;
-    if (!counts.has(k)) counts.set(k, new Map());
-    counts.get(k)!.set(look, (counts.get(k)!.get(look) ?? 0) + 1);
-  };
-  const zones = Array.from({ length: ZONES }, (_, z) => zone(z));
-  const end = run.pads.length - 1;
-  for (let f = run.frame + 1; f <= end; f++) {
-    run.to(f);
-    const z = m.ram[0x31];
-    if (z >= ZONES || palette < 0) continue;
-    const zn = zones[z];
-    const c = m.ram[0x22];
-    if (c >= zn.grid.length) continue;
-    const mp = m.nes.mapper as unknown as { chr1: number };
-    const look = `${palette}/${mp.chr1 & 0x1f}`;
-    add(z, c, look);
-    if (m.ram[0xfc]) add(z, c + 1, look);
-    if (m.ram[0xfa]) add(z, c + zn.cols, look);
+  const loads = headerLoads();
+  const seen = new Map<number, Map<number, number>>();
+  let li = -1;
+  for (const c of readCapture()) {
+    while (li + 1 < loads.length && loads[li + 1].frame <= c.frame) li++;
+    if (li < 0 || c.ram[0x40] !== 4 || !isPlayArea(loads[li].header)) continue;
+    const h = loads[li].header;
+    if (!seen.has(h)) seen.set(h, new Map());
+    const cells = seen.get(h)!;
+    const x = c.ram[0x13] * 256 + c.ram[0x10];
+    const y = c.ram[0x19] * 240 + c.ram[0x16];
+    for (let cy = Math.floor(y / 240); cy * 240 < y + 240 && cy < 8; cy++)
+      for (let cx = Math.floor(x / 256); cx * 256 < x + 256 && cx < 8; cx++) {
+        const w = Math.min(x + 256, cx * 256 + 256) - Math.max(x, cx * 256);
+        const hh = Math.min(y + 240, cy * 240 + 240) - Math.max(y, cy * 240);
+        if (w >= 64 && hh >= 64) cells.set(cy * 8 + cx, (cells.get(cy * 8 + cx) ?? 0) + 1);
+      }
   }
-  const out: Record<number, Record<number, Look>> = {};
-  const seen: Record<number, number[]> = {};
-  for (const zn of zones) {
-    const looks = new Map<number, Look>();
-    for (const [k, v] of counts) {
-      const [z, cell] = k.split(':').map(Number);
-      if (z !== zn.z || !zn.grid[cell]) continue;
-      const [best] = [...v].sort((a, b) => b[1] - a[1])[0];
-      const [p, ch] = best.split('/').map(Number);
-      looks.set(cell, { palette: p, bgChr: ch });
-    }
-    seen[zn.z] = [...looks.keys()].sort((a, b) => a - b);
-    out[zn.z] = Object.fromEntries(fillLooks(zn, looks));
-  }
-  mkdirSync('out/levels', { recursive: true });
-  writeFileSync('out/levels/looks.json', JSON.stringify({ looks: out, seen }, null, 1));
-  for (const zn of zones) console.log(`zone ${zn.name}: ${seen[zn.z].length} of ${zn.grid.filter(Boolean).length} screens shown by the run`);
-}
-
-/** Fill in the cells without a look: the zone start's and the transition targets' own, then BFS. */
-export function fillLooks(zn: Zone, known: Map<number, Look>): Map<number, Look> {
-  const looks = new Map(known);
-  const seed = (cell: number, look: Look) => {
-    if (zn.grid[cell] && !looks.has(cell)) looks.set(cell, look);
-  };
-  seed(zn.start, { palette: zn.palette, bgChr: zn.bgChr });
-  for (const t of transitionsOf(zn).values()) if (t.x <= 0x18) seed(t.to, { palette: t.palette, bgChr: t.bgChr });
-  // Along the rows as far as it goes, then one step along the columns, and again.
-  const grow = (vertical: boolean) => {
-    let any = false;
-    for (let i = 0; i < zn.grid.length; i++) {
-      if (!zn.grid[i] || looks.has(i)) continue;
-      const x = i % zn.cols;
-      const near = vertical ? [i - zn.cols, i + zn.cols] : [x > 0 ? i - 1 : -1, x < zn.cols - 1 ? i + 1 : -1];
-      const from = near.find((j) => j >= 0 && j < zn.grid.length && zn.grid[j] && looks.has(j));
-      if (from !== undefined) {
-        looks.set(i, looks.get(from)!);
-        any = true;
+  const owners: Owners = {};
+  const count: Record<string, Record<number, number>> = {};
+  for (const h of AREA_HEADERS) {
+    const a = area(h);
+    const g = a.grid.toString(16);
+    owners[g] ??= {};
+    count[g] ??= {};
+    const start = a.startRow * 8 + a.startCol;
+    const mine = seen.get(h);
+    if (!mine) continue;
+    // Only the cells joined to the start through cells this area showed.
+    const keep = new Set<number>([start]);
+    const todo = [start];
+    while (todo.length) {
+      const c = todo.pop()!;
+      for (const n of [c - 1, c + 1, c - 8, c + 8]) {
+        if (n < 0 || n >= 64 || (Math.abs(n - c) === 1 && n >> 3 !== c >> 3)) continue;
+        if (keep.has(n) || !mine.has(n) || a.cells[n] < 0) continue;
+        keep.add(n);
+        todo.push(n);
       }
     }
-    return any;
-  };
-  for (;;) {
-    while (grow(false));
-    if (!grow(true)) break;
+    for (const c of keep) {
+      if (a.cells[c] < 0) continue;
+      const k = mine.get(c) ?? 0;
+      if ((count[g][c] ?? -1) < k) {
+        owners[g][c] = h;
+        count[g][c] = k;
+      }
+    }
   }
-  // Whatever is still alone (a screen with no neighbour) takes the zone's start look.
-  for (let i = 0; i < zn.grid.length; i++) if (zn.grid[i] && !looks.has(i)) looks.set(i, { palette: zn.palette, bgChr: zn.bgChr });
-  return looks;
+  for (const h of AREA_HEADERS) {
+    if (seen.has(h)) continue;
+    const a = area(h);
+    const g = a.grid.toString(16);
+    const start = a.startRow * 8 + a.startCol;
+    if (owners[g][start] === undefined && a.cells[start] >= 0) owners[g][start] = h;
+  }
+  // The rest from the neighbours: rows first, then columns, until nothing changes.
+  for (const h of AREA_HEADERS) {
+    const a = area(h);
+    const o = owners[a.grid.toString(16)];
+    const first = AREA_HEADERS.find((k) => area(k).grid === a.grid)!;
+    const set = area(first).set;
+    for (let changed = true; changed; ) {
+      changed = false;
+      for (const d of [1, -1, 8, -8])
+        for (let c = 0; c < 64; c++) {
+          if (a.cells[c] < 0 || o[c] !== undefined) continue;
+          const n = c - d;
+          if (n < 0 || n >= 64 || (Math.abs(d) === 1 && n >> 3 !== c >> 3) || o[n] === undefined) continue;
+          if (area(o[n]).set !== set) continue;
+          o[c] = o[n];
+          changed = true;
+        }
+    }
+    for (let c = 0; c < 64; c++) if (a.cells[c] >= 0 && o[c] === undefined) o[c] = first;
+  }
+  mkdirSync('out/levels', { recursive: true });
+  writeFileSync('out/levels/looks.json', JSON.stringify(owners) + '\n');
+  for (const [g, o] of Object.entries(owners)) {
+    const by = new Map<number, number[]>();
+    for (const [c, h] of Object.entries(o)) by.set(h, [...(by.get(h) ?? []), Number(c)]);
+    console.log(`grid $${g}: ${[...by].map(([h, cs]) => `$${h.toString(16)} ${cs.map((c) => `${c & 7},${c >> 3}`).join(' ')}`).join(' | ')}`);
+  }
 }

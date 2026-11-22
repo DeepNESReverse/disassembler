@@ -1,0 +1,175 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "grid": 40554,
+   "label": "Stage 1 — the diner and its kitchen",
+   "src": "1.png",
+   "w": 2048,
+   "h": 1920,
+   "ox": 0,
+   "oy": 0,
+   "pieces": [
+    {
+     "grid": 40554,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 1920
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "grid": 40618,
+   "label": "Stage 2 — the pipes",
+   "src": "2.png",
+   "w": 2048,
+   "h": 1920,
+   "ox": 0,
+   "oy": 0,
+   "pieces": [
+    {
+     "grid": 40618,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 1920
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "grid": 40682,
+   "label": "Stage 3 — the ship",
+   "src": "3.png",
+   "w": 2048,
+   "h": 960,
+   "ox": 0,
+   "oy": 960,
+   "pieces": [
+    {
+     "grid": 40682,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 960
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "grid": 40874,
+   "label": "Stage 4 — the warehouse",
+   "src": "4.png",
+   "w": 1536,
+   "h": 1440,
+   "ox": 0,
+   "oy": 480,
+   "pieces": [
+    {
+     "grid": 40874,
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 1440
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "grid": 40810,
+   "label": "Stage 5 — the mansion",
+   "src": "5.png",
+   "w": 2048,
+   "h": 1920,
+   "ox": 0,
+   "oy": 0,
+   "pieces": [
+    {
+     "grid": 40810,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 1920
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "grid": 40746,
+   "label": "Stage 6 — the clock tower",
+   "src": "6.png",
+   "w": 2048,
+   "h": 1920,
+   "ox": 0,
+   "oy": 0,
+   "pieces": [
+    {
+     "grid": 40746,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 1920
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "grid": 40938,
+   "label": "Stage 7 — the mine",
+   "src": "7.png",
+   "w": 2048,
+   "h": 1920,
+   "ox": 0,
+   "oy": 0,
+   "pieces": [
+    {
+     "grid": 40938,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 1920
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "grid": 41002,
+   "label": "Stage 8 — the future city",
+   "src": "8.png",
+   "w": 1792,
+   "h": 1200,
+   "ox": 0,
+   "oy": 720,
+   "pieces": [
+    {
+     "grid": 41002,
+     "x": 0,
+     "y": 0,
+     "w": 1792,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "grid": 41066,
+   "label": "Stage 9 — Fat Cat’s fortress",
+   "src": "9.png",
+   "w": 2048,
+   "h": 1920,
+   "ox": 0,
+   "oy": 0,
+   "pieces": [
+    {
+     "grid": 41066,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 1920
+    }
+   ]
+  }
+ ]
+}

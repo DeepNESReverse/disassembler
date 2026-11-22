@@ -68,3 +68,81 @@ movie frame f.
   (`src/experiments/engine-compare.ts`). Everything below is found again on this cartridge.
 - Stills of every state change + 90 frames and every 1 500th frame:
   `AFTER=90 EVERY=1500 src/experiments/run-stills.ts` (`runs/stills/`).
+
+## 4. Where an area lies in the cartridge (`src/level.ts`)
+
+- **The game's state** `$40` = 3 loads an area; the stage `$0072` (the count of stages cleared) and
+  the part `$0073` pick an entry of the stage lists: `$D8B2-$D8CD` reads `$DA46 + $DAAC[$72] + 2 $73`.
+  An entry below `$8000` is a story scene (`$71` = it, the scene's header at `$DAC7 + 2 $71`); one
+  above is an area header, loaded by `$D903` (`$D8D5`). The bonus game's header is `$BD07` (`$D8DE`).
+  `src/experiments/header-loads.ts` (`runs/header-loads.txt`) lists every header the run loads, with
+  the stage and part: 61 loads, the stage lists branching (stage 8 goes from part 1 to part 3).
+- **The header** (25 bytes, PRG bank 2, `$D903-$D9F1`): background CHR (`$1D`, NMI `$C046 → $C298`:
+  4 KB at PPU `$0000`, the background's since `$2000` = `$08`), sprite CHR (`$1E`), the first grid
+  column and row (`$13/$19`), flags `$74`, the screen grid (`$7B/$7C`), the block set (`$80/$81`), the
+  block list (`$77/$78`), the spawn list (`$79/$7A`), the MMC1 control (`$C27C`: `$1E` vertical,
+  `$1F` horizontal mirroring), the music (`$CE20`), the background palette (16 bytes of bank 3 to
+  `$05AE`) and the sprite colours (`$DA0B`). Field by field in `src/level.ts`.
+- **The play areas** are 34 headers from `$B9B5` to the bonus game's, 25 bytes apart, and `$BD20`,
+  `$BD39`, `$BD52` (`src/experiments/areas.ts`). **A stage's areas share one grid**: nine grids for 37
+  areas, which differ in their first cell, block set, CHR and palette (`$B9B5`, `$B9CE`, `$B9E7`,
+  `$BA00`, `$BA19` and the eighth stage's crane room `$BC58` all lie on grid `$9E6A`).
+- **The screen builder** (found by `src/vram-origins.ts 5397 5470` and
+  `src/experiments/rom-readers.ts 5397 5470`): `$CA31` takes a place in 16-px units (`$0A` across,
+  `$0C` down: 16 a grid row, block rows 0-14), the grid's cell `(x >> 4 & 7) | (y >> 4 & 7) << 3`
+  holds a screen number + 1 (0 = none); `$CA66-$CA7F` find screen s at bank 0's `$8000 + s` /
+  `$8100 + s` (the high byte's top two bits are its 16 KB bank); a screen is 16 × 15 block numbers.
+  A block's four tiles are at the set's `+0`, `+$100`, `+$200`, `+$300` (`$CA1A`, `$CC21`, `$CC44`),
+  its palette two bits of `set + $400 + (b >> 2)` (`$CA86`).
+- **The block list** (`$77`, bank 3, two bytes an entry) puts blocks `$F0-$FF` (the crates and other
+  things to lift) on the screens: an entry below `$80` is a column (16 px) whose row `v & 15` gets
+  block `$F0 | v >> 4` when the column builder `$CBA7-$CBCD` builds it — in the grid row the camera
+  is on then; an entry `$80 | row` is laid by the row builder `$CCB5-$CCD7` in the column of the
+  camera's screen, at `v & 15`. So where an entry lands depends on the way the camera went:
+  `src/experiments/list-places.ts` records every placement of the run (`out/levels/list-places.json`,
+  22 areas, 20-131 places each) and the maps use them; an area the run never plays gets its column
+  entries in its first row.
+- **The spawn list** (`$79`, three bytes an entry) is read the same way (`$CBD7`, `$CCF1`) and handed
+  to `$A2EA` (§7).
+
+## 5. The areas against the game, every 10th frame of the run (`src/check.ts 10`)
+
+- **The camera**: x = `$13` × 256 + `$10`, y = `$19` × 240 + `$16` (the NMI writes `$10/$16` to `$2005`,
+  `$C2E5`; `src/experiments/cells-over.ts 23620 25220 100 10 13 16 19`: in the clock tower `$16`
+  runs below `$F0` and `$19` counts the screens up — screens are 240 px high), set to the first
+  line's scroll as in part 1 (`src/camera.ts`).
+- **The check** (`runs/check-10.txt`): every frame the game plays an area (`$40` = 4, the last `$D903`
+  header) every tile wholly in view, tile and palette at two points, against the decoded area with
+  the block list where the run laid it:
+
+  | areas | tiles differ | who wrote them |
+  |---|---|---|
+  | `$B9B5`, `$BA00`, `$BA19`, `$BA64`, `$BAAF`, `$BAE1`, `$BBF4`, `$BC3F` (8 areas) | 0 | — |
+  | the other 12 played areas | 8-3 136 of 49 000-204 000 each | `$C384` (the NMI's copy of the block buffer `$05CE`): crates lifted, blocks the game redraws |
+  | `$BC58` (the crane) | 3 405 of 193 200 | `$C384`: the chain's two tiles swapping |
+  | `$BB5E` (the mansion's boss), `$BCEE` (the robot) | all | `$C3C4`: the boss is drawn in the background, and the scroll is the boss's, not the camera's |
+
+- **The looks** (`src/looks.ts` → `out/levels/looks.json`): each cell of a grid is drawn with the
+  area whose camera showed it in the run (cells joined to the area's first cell), an unplayed area's
+  first cell with that area, the rest from the neighbours (a boss room's look is not spread). The
+  background palette changes only when an area loads (`$05AE-$05BD` over the capture: but for the
+  mansion's lightning, 18 188-18 691, and the robot's fade), so the header's palette is the area's.
+- `src/render.ts` → `out/levels/<n>.png`: the nine grids cut to the cells with a screen (`src/maps.ts`).
+
+## 6. The run on the maps (`src/take-pack.ts`, `src/maps.ts`, `src/play/`, port 4353)
+
+- `src/maps.ts` → `out/levels/maps.json`: the page's levels are the nine grids in the run's order; the
+  names are read off the maps (the game shows none).
+- `src/take-pack.ts` → `out/levels/take.bin.gz`, `tas.json`: as part 1's, the place being the camera
+  less the level's cut. A frame is shown while the game plays a play area and more than half of its
+  tiles agree with the area: **33 060 of 54 918 frames** (stage 1 7 099, 2 3 792, 3 3 351, 4 1 528,
+  5 2 363, 6 4 053, 7 4 281, 8 2 562, 9 4 031); the two bosses drawn in the background are left off.
+- **The objects' slots** (`src/experiments/oam-writers.ts 600 601`: the sprite drawer `$F191-$F25E`):
+  12, arrays 12 bytes apart from `$02FC` — `$02FC/$0308` the y on the screen (low/high), `$0314/$0320`
+  the x, `$032C` the animation, `$0338` its frame, `$0344` the attributes. Slot 0 is Chip (the header's
+  bytes 4 and 5 are his first x and y): his place on the map is the camera plus `$0320:$0314`,
+  `$0308:$02FC` (`src/experiments/cells-over.ts 400 1400 100 314 320 2fc 308`: x stays `$7E` while the
+  camera scrolls).
+- `src/play/server.ts` (port 4353, launch.json `maps-chip-n-dale-s-rescue-rangers-2`) serves the
+  shared page (`libs/maps-run` at `c155ca6`, cloned from part 1's) with `src/play/player.js`. Seen in
+  the app's browser: stage 1 with the route and the camera window playing.

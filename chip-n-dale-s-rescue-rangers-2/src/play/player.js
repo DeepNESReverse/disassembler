@@ -1,11 +1,11 @@
-// Chip 'n Dale Rescue Rangers' run for the shared maps page (src/maps-run → libs/maps-run):
-// Aglar's TAS over the zone maps. The run is packed by src/take-pack.ts from this NES's replay of the
+// Chip 'n Dale Rescue Rangers 2's run for the shared maps page (src/maps-run → libs/maps-run):
+// feos's TAS over the stage maps. The run is packed by src/take-pack.ts from this NES's replay of the
 // movie (in step with FCEUX, STATUS §3): per frame the page level, the frame's place on the map, the
 // PPU's control and mask, the scroll by lines, the CHR banks line by line, the sprite memory, the
 // palette and the four nametables, and the sound chip's writes. The whole frame (240 lines: the game
 // has no status bar) is drawn as the PPU draws it and laid on the map.
 //
-// The page's levels are src/maps.ts's zones in the game's order.
+// The page's levels are src/maps.ts's stage grids in the game's order.
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
@@ -17,7 +17,7 @@ const PUBLIC = !!window.CART_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
 /** The page's levels (src/maps.ts → maps.json). */
 const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
-/** The things to pick up the zones' lists place (src/items.ts): where each lies, when the run takes it. */
+/** The things to pick up the stages' lists place (src/items.ts): where each lies, when the run takes it. */
 const ITEMS = (await (await fetch(LEVELS + 'items.json')).json()).items;
 
 let image, px;
@@ -106,8 +106,7 @@ const run = {
     const ctrl = state[6], mask = state[7];
     const backdrop = rgb(pal(0));
     const bgTable = (ctrl & 0x10) << 8;
-    // The lines above the field's first (state[13]) are drawn before the field's IRQ — on the street
-    // 48-58, black under the status bar: left clear, the map showing through.
+    // The lines above the field's first (state[13], 0 here: the game has no status bar).
     const first = state[13] || TOP;
     for (let y = 0; y < H; y++) {
       const line = TOP + y;
@@ -178,8 +177,8 @@ const run = {
 let page = null;
 
 page = mountRunPage({
-  title: 'Chip \u2019n Dale Rescue Rangers',
-  levelWord: 'zone',
+  title: 'Chip \u2019n Dale Rescue Rangers 2',
+  levelWord: 'stage',
   levels: MAPS.map((l) => ({ n: l.n, label: l.label })),
   image: (n) => LEVELS + MAPS[n - 1].src,
   field: { w: W, h: H },
@@ -187,9 +186,9 @@ page = mountRunPage({
   run,
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
-  runName: 'Aglar\u2019s TAS',
-  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by Aglar (TASVideos 1816M), played in FCEUX and replayed here frame for frame: Chip&#39;s way' },
-  runTitle: 'Aglar&#39;s TAS as the game plays it: the camera window shows the game&#39;s frame (as the PPU draws it, from our replay of the movie)',
+  runName: 'feos\u2019s TAS',
+  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by feos (TASVideos 2044M), played in FCEUX and replayed here frame for frame: Chip&#39;s way' },
+  runTitle: 'feos&#39;s TAS as the game plays it: the camera window shows the game&#39;s frame (as the PPU draws it, from our replay of the movie)',
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
   effectsTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
