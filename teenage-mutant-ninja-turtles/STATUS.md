@@ -120,28 +120,31 @@ background CHR in `$28`), each field line (8-191) whose world row starts a tile 
 nametable the PPU drew it from (machine.ts lineX/lineY), at two points near each tile's corners, and
 compared with the decoded map at the world place (camera.ts: `$4F/$50` x, `$51/$52` y, the line - 4,
 moved by however far the drawn scroll is from the camera — the NMI writes the scroll before the
-frame's work moves the camera). Result per map the run shows:
+frame's work moves the camera). Result per map the run shows (`runs/check-all-2.txt`, all fixes
+below in):
 
 ```
-top-1    501 frames,   5 differ,  2 732 of   340 115 tiles   in-1-1  550 frames, 0 differ
-in-1-3   428 frames,   0 differ                              in-1-5 1110 frames, 0 differ
-top-2    305 frames,   0 differ                              in-2-0 1435 frames, 3 differ, 46 tiles
+top-1    501 frames,   5 differ,  2 732 of   340 115 tiles   in-1-1   550 frames, 0 differ
+in-1-3   428 frames,   0 differ                              in-1-5  1110 frames, 0 differ
+top-2    305 frames,   0 differ                              in-2-0  1435 frames, 3 differ, 46 tiles
 in-2-1  3139 frames,  13 differ,  6 298 of 2 089 050 tiles   (the dam)
-top-3   2224 frames,   6 differ,     77 tiles                in-3-0  696 frames, 4 differ
-in-3-5  1012 frames,   0 differ                              in-3-6 1746 frames, 221 differ (row 60)
-top-4   1313 frames,   9 differ,     86 tiles                in-4-1 … in-4-16: 0 differ (8 maps)
-in-4-17 1337 frames, 879 differ (one 4 × 2-tile spot)        top-5   111 frames, 50 differ (one spot)
-in-5-2   432 frames,   0 differ                              in-6-0 1253 frames, 62 differ
-in-6-1   916 frames,   6 differ                              in-6-2, in-6-3: 0 differ
+top-3   2224 frames,   6 differ,     77 tiles                in-3-0   696 frames, 4 differ
+in-3-5  1012 frames,   0 differ                              in-3-6  1746 frames, 221 differ (row 60)
+top-4   1313 frames,   9 differ,     86 tiles                in-4-0  2059 frames, 202 differ, 8 979 tiles (row 18)
+in-4-1, -2, -5, -7, -8, -11, -14, -16: 0 differ              in-4-17  639 frames, 390 differ (one 4 × 2-tile spot)
+top-5    111 frames,  50 differ (one 4 × 2-tile spot)        in-5-2   432 frames, 0 differ
+in-6-0  1253 frames,  62 differ (column 69)                  in-6-1   916 frames, 6 differ
+in-6-2, in-6-3: 0 differ
 ```
 
 - The frames that differ whole are the ones where the screen is being built anew (the fill
   routines `$C9E5`/`$C9C8` write those tiles: the area's first frames, a fade).
-- Row 60 of area 3's interior 6, a 4 × 2-tile spot of area 4's interior `$11` and of area 5's overhead
-  map, column 69 of area 6's interior 0: tiles the game rewrites as the run goes (`CA94`, the buffer's
-  writer, or `$C2F7`), all inside one spot each: things in the background that change (debt: which).
+- Row 60 of area 3's interior 6, row 18 (x tiles 136-143) of area 4's interior 0, a 4 × 2-tile spot
+  of area 4's interior `$11` and of area 5's overhead map, column 69 of area 6's interior 0: tiles the
+  game rewrites as the run goes (`CA94`, the buffer's writer, or `$C2F7`), all inside one spot each:
+  things in the background that change (debt: which).
 - Area 4's interior 0 uses tile set 0 (the sewers' of area 1): `$D375` takes `$5D` itself when it is
-  0. With set 3 every frame differed; with set 0, as above.
+  0. With set 3 every frame differed (1 228 422 of 1 375 992 tiles); with set 0, as above.
 - Area 5's room 6 is the fight with the Technodrome: its background is drawn by code (`$C9E5` rows of
   tiles), not from map data (its set, 12, is area 4's boss room's). The page shows a frame of the run
   there (`src/code-drawn.ts`, frame 49 800, background only) and the check leaves it out.
@@ -266,6 +269,15 @@ Checked on :4100: the game's page, the run playing on the public maps page (no c
 Hacks chapter's groups and its first clip, the Objects table. `tsc` clean; eslint clean on the two
 files; prettier: the new entry is clean (the file's other warnings are other games').
 
+The game's art (`scripts/game-art.mjs`, recipe `teenage-mutant-ninja-turtles`): the legal screen at
+frame 100 reads "TM AND © 1989 KONAMI INDUSTRY CO., LTD." and "ULTRA GAMES …" (the year and the
+developer on the page); Start as the TAS presses it (frames 2-7, 17 on) reaches the title, Start again
+the first overhead map (cover and hero). The font: the legal screen's letters, A-Z from tile `$10`,
+1-9 from `$01` (`$00` is the space: no 0), the full stop `$0B`, from the background's 4 KB CHR bank
+`$0F` (`src/shots.ts` and a nametable read at frame 100). The tool's logo came out empty (its frame
+169 has nothing in the box); `logo.png` is cut from this repo's NES on the same presses
+(`runs/art2/title.png`, `src/shots.ts`), the backdrop made clear.
+
 ## Debt
 
 - **The last 300 frames** (from 58 999, the fight with Shredder) part from FCEUX by a few object cells
@@ -273,10 +285,14 @@ files; prettier: the new entry is clean (the file's other warnings are other gam
   for one frame.
 - **Music and effects** are not told apart in the packed run (owner 0): the sound driver's slots not
   read.
-- **The game's art** for xrom (logo, cover, font, `scripts/game-art.mjs` recipe) is not made; the
-  entry has none.
-- The spots the game rewrites (§5: area 3's interior 6 row 60, area 4's boss room, area 5's overhead
-  spot, area 6's interior 0 column 69): which objects of the background they are.
+- **xrom-libs' PPU and a Y scroll past 239.** `ppu.ts` keeps the vertical place as a row 0-479 and
+  clamps a coarse Y of 30-31 to 29 (`rowOf`), so a game that scrolls to `$F0-$FF` (TMNT does, §3) is
+  drawn from the wrong nametable; this repo's `machine.ts` (`loopyY`) works round it, xrom-libs is not
+  changed (other sessions use it today). The game-art tool's empty logo may be the same thing: not
+  checked.
+- The spots the game rewrites (§5: area 3's interior 6 row 60, area 4's interior 0 row 18, its boss
+  room, area 5's overhead spot, area 6's interior 0 column 69): which objects of the background they
+  are.
 - Objects never met by the run (the lists' kinds the TAS passes by) are not drawn; the lists are not
   decoded whole (`$82EB`).
 - Known codes not tried (§9), and a level select by Game Genie (the area is set by the new game's
