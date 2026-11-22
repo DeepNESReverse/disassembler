@@ -88,6 +88,18 @@
 [submodule "teenage-mutant-ninja-turtles-2/libs/maps-run"]
 	path = teenage-mutant-ninja-turtles-2/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "battletoads-double-dragon/libs/nes"]
+	path = battletoads-double-dragon/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "battletoads-double-dragon/libs/maps-run"]
+	path = battletoads-double-dragon/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "battletoads/libs/nes"]
+	path = battletoads/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "battletoads/libs/maps-run"]
+	path = battletoads/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run
 [submodule "chip-n-dale-s-rescue-rangers/libs/nes"]
 	path = chip-n-dale-s-rescue-rangers/libs/nes
 	url = https://github.com/DeepNESReverse/xrom-nes
