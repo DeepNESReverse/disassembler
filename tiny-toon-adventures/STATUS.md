@@ -268,7 +268,7 @@ tiles**; 0 differences in 13 sections; the rest:
   house with ENTER and EXIT doors and Hamton's talk, then 75 carrots → 2 lives, 15 left, and section
   `06` (`runs/ham-sheet.png`). The run's own 35 carrots there give 1 life, 5 left. Hamton's talk
   ("HOW MANY CARROTS DO YOU HAVE?") lasts 713 frames whatever is pressed (step 7, frames 2 932-3 645 of
-  `runs/hamA.ts`); then one carrot every 3 frames. On the maps' "never seen" layer (§7).
+  `src/experiments/hamton-time.ts`); then one carrot every 3 frames. On the maps' "never seen" layer (§7).
 - **The random numbers** `$07D7/$07D8` come from the main loop's spin `$21` and the frame counter
   `$1B` (`$D0DF`); the run's sync holds anyway (§3).
 
@@ -290,7 +290,7 @@ Measured on the run (`hack-try.ts`, the game beside the game with it):
   with it.
 - **Stage select** (nolberto82, 12345 `PAXKUTAA`): `$25` = 1 from the title; the new game shows the
   cartridge's "STAGE SELECT" screen; Down/Up step `$53` (3 Downs → 3, 3 Ups → `$15`), A starts there
-  (`runs/ss2.ts`).
+  (`src/experiments/stage-select-try.ts`).
 - **Mega jump** (Retrocheats `ELXOTSEG SZVOYVOU`): the run's jump at 1 012 reaches y 45 for 57.
 - **Start completes the part** (Abystus `GENIVPPE GKNSEOIK`): Start at 1 003 → "STAGE 1-1 CLEAR".
 - **Have heart** (Helder `07E4:01`): the walk into the mice: the heart is taken and given back, Buster
