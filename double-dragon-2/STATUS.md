@@ -203,11 +203,12 @@ and the nametable's tile and attribute quarter there are compared with the area'
 ## 8. Hacks (`src/hack-sets.ts` → `src/cheats.ts` → `cheats.json`, `fceux/GAME-GENIE.md`, `src/hacks.ts`)
 
 - **The known codes** (`fceux/KNOWN-CODES.md`): GameHacking.org's two USA pages, read in the app's
-  browser pane (scripts get Cloudflare's 403): Rev 1's (10 entries) and the first release's (128, the
-  Galoob book's among them). `src/known-codes.ts` decodes every Game Genie code: of the 8-letter ones,
-  every compare byte is on Rev 1 in the same bank as on PRG0 but one (nolberto82's "Platforms in House
-  of Terror Stay Visible", `ESKUYIAP` at `$B5CF`: in no bank of either); the 6-letter ones have no
-  compare and are not taken (they patch every bank at their address).
+  browser pane (scripts get Cloudflare's 403): Rev 1's (10 entries) and the first release's (124, the
+  Galoob book's among them). `src/known-codes.ts` decodes all 132 Game Genie codes: every 8-letter
+  code's compare byte lies on Rev 1 in the same banks as on PRG0, and in some bank, but two —
+  nolberto82's "Platforms in House of Terror Stay Visible" (`ESKUYIAP`, `$B5CF`) and gedowski's "Weapon
+  Mod" (`OXVXKEPX`, `$A8EC`), whose compare is in no bank of either; the 6-letter ones have no compare
+  and are not taken (they patch every bank at their address).
 - **Measured on the run** (`src/experiments/hack-try.ts`, 2026-11-22):
 
   | set | codes | by | measure: the game / with it |
