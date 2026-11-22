@@ -1,0 +1,50 @@
+{
+  "game": "Darkwing Duck",
+  "for": "the USA cartridge",
+  "roms": [
+    "5aad6d1022c7ea13f69056a5a64fcf4c7bb737a6"
+  ],
+  "source": "darkwing-duck/STATUS.md §10, fceux/GAME-GENIE.md",
+  "cheats": [
+    {
+      "id": "health",
+      "name": "Infinite health",
+      "note": "a hit never empties a quarter of the heart (VisitntX’s code, §10)",
+      "genie": [
+        "SXNYUOSE"
+      ]
+    },
+    {
+      "id": "lives",
+      "name": "Infinite lives",
+      "note": "a life lost is not counted (Galoob’s code, §10)",
+      "genie": [
+        "GZOGSUVK"
+      ]
+    },
+    {
+      "id": "lives-9",
+      "name": "Start with 9 lives",
+      "note": "a new game’s lives digit `$78` for `$73` (Galoob’s code, §10)",
+      "genie": [
+        "AYSKXPLN"
+      ]
+    },
+    {
+      "id": "high-jump",
+      "name": "High jump",
+      "note": "the jump’s first speed 6 for 4 (Letzter_wunsch’s code, §10)",
+      "genie": [
+        "TEKGULGA"
+      ]
+    },
+    {
+      "id": "boss-one-hit",
+      "name": "One hit kills a boss",
+      "note": "a boss falls at the first shot (Retrocheats’ code, §10)",
+      "genie": [
+        "PAVUILAP"
+      ]
+    }
+  ]
+}

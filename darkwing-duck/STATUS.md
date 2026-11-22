@@ -223,3 +223,65 @@ again** (26 262 `$0080`, 26 334 `$0097`, 26 624 `$0026`, 31 478 `$00E4`; `runs/s
 - The lists place **81 things to pick up and 14 GO signs**: diamonds 11, bonuses 10, 1UPs 13,
   first-aid kits 15, gas canisters 13, arrow gas 5, heavy gas 6, thunder gas 8. The run takes 18
   (a slot holding the entry going away within 24 px of Darkwing).
+
+## 10. The known codes and the hacks (`fceux/KNOWN-CODES.md`, `src/known-codes.ts`, `src/hack-sets.ts`, `cheats.json`, `src/hacks.ts`)
+
+- **Gathered** from GameHacking.org's page for this cartridge (https://gamehacking.org/game/29323,
+  CRC32 `5DCE2EEA` = our PRG+CHR's): 44 entries, 50 Game Genie codes and 12 RAM values, read in the
+  app's browser pane. The "Info/Note" texts come through a window the site serves behind its bot
+  check: not read.
+- **Against the cartridge** (`src/known-codes.ts`, `runs/known-codes.txt`): every one of the 50 codes
+  has its compare byte at its address in some bank; 45 in one bank only, 5 in more (`$98E2` banks 2
+  and 4, `$8071` 4 and 5, `$80D3` 3 and 6, and the two 6-letter ones with no compare).
+- **What the RAM codes name**, read in the code they patch: the heart is four sprite tiles
+  `$05B2-$05B8` (`80 80 81 81` full; a hit `$F9EA` turns `$05B4` to `$82`, then `$05B8`, `$05B6`,
+  `$05B2`), the lives a digit tile `$05E6` (`$70` + n; `$CB15 DEC $05E6`; a new game's `$C95A #$73`),
+  the gas the digit tiles `$60:$61` (`$05BE/$05C0` on the screen), the gas kind `$54`.
+- **Measured** on the headless NES (`src/experiments/hack-try.ts`):
+  - `SXNYUOSE` (VisitntX, infinite health) and `AVVNSOOG` (Galoob): the run's hit at frame 1 490
+    leaves the heart `80 80 81 81` (the game's `80 82 81 81`); Darkwing is knocked back the same.
+  - `GZOGSUVK` (Galoob, infinite lives): with the heart emptied by hand at 4 200, the run's hit kills
+    Darkwing; the game's lives go 4 → 3 at 4 470, with the code they stay 4.
+  - `TEKGULGA` (Letzter_wunsch, high jump: `$CBC2 LDA #$04 / STA $0560`, the jump's first speed 4 →
+    6), from frame 1 330 standing with A held 30 frames (`--late`): the game's jump 50 px (y 180 →
+    130), with the code Darkwing goes past a ledge 72 px up and stands on it.
+  - `PAVUILAP` (Retrocheats, one hit kills a boss, bank 1 `$B36D` 16 → 1): the Liquidator falls after
+    the first shot (frame ~4 940, the hit count `$EE` 3), the game's after 16 (`$EE` = `$10`, 5 060).
+  - `IYEAKPAY` (Galoob, more gas): `$8904` is the gas set when it was empty (`$88FF`); the run's
+    pickups (frame 2 369) are the same with it — not shown.
+  - The others are not measured (debt).
+- **cheats.json** (`src/cheats.ts`, every code in `fceux/GAME-GENIE.md`): infinite health, infinite
+  lives, 9 lives to begin with, the high jump, one hit kills a boss — the known codes, credited.
+- **Clips** (`src/hacks.ts` → `~/xrom/public/hacks/darkwing-duck`): the health (the game above, the
+  code below, the hit at 1 490), the high jump (side by side), one hit kills the Liquidator.
+- **Our own hacks: none yet** (debt). `$69` is the stages cleared as bits (`capture-rare-cells.ts`:
+  `$04`, `$05`, `$07`, `$17`, `$37` as the Sewers, the Bridge, the City, the Woods, the Harbour are
+  cleared) and `$38` their count: the start of a stage select.
+
+## 11. On the local xrom (not committed)
+
+- `src/content/games.ts`: the game after Double Dragon II with Run, Maps, Hacks and Objects, the art
+  (`~/xrom-art-prep/out/darkwing-duck` for the cover, hero and logo; `src/xrom-art.ts` the font);
+  a `RELEASES` row in `src/components/site/model.ts`. Developer Capcom has a bio already.
+- `src/public.ts` → `public/maps/darkwing-duck` (104 of 128 CHR banks of 1 KB kept, no PRG; the take
+  590 KB, the route 8 KB), `scripts/repack-maps-png.mjs`; `src/previews.ts` and
+  `src/objects-preview.ts` → `public/art/darkwing-duck` (run.mp4 on the Bridge's hooks, maps.webp the
+  Bridge's top row, objects.webp 21 kinds), `scripts/tile-media.mjs`; `src/hacks.ts` →
+  `public/hacks/darkwing-duck`.
+- Seen in the app's browser on :4100: the game's page with its four cards, the Maps chapter (the
+  Sewers with the route and the items), the Objects table (the hero, the bosses …), the Hacks (the
+  clips play, two groups). `tsc --noEmit` passes; ESLint and Prettier find nothing in the new entry.
+
+## Debt (2026-11-22)
+
+- Our own hacks (§10): a stage select through `$69`/`$38`, the GO missions, more of the known codes
+  measured (44 of 50 are not); the clips are not seen by the user.
+- The GO signs (`$1B-$1D`, `$59-$63`, picture `$37`): when the game shows them and where they lead (the
+  bonus missions; GameHacking.org's "Infinite Time In Bonus Stage" names `$05F4`) — not followed.
+  The teleport table's entries 16-41 and kind `$65` likewise.
+- GameHacking.org's notes, TASVideos' resource page, Data Crystal, TCRF (bot check): not read.
+- The sound in the take is not told apart into music and effects; the palette's cycling (`$988E`) is
+  not on the maps; no "never seen" layer.
+- Stage names are by what the maps show and their bosses; the user may rename.
+- The maps page server (port 4366) was started by hand with Bash (the preview servers' limit was
+  full) and left running.
