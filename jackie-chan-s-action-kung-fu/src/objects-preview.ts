@@ -1,7 +1,7 @@
 /**
  * The Objects chapter's card on xrom.dev (after TMNT's): the table's characters and things
  * worth a look, once each, as the table has them (out/levels/kinds.json, src/objects-table.ts) —
- * Buster, the bosses, Montana Max, the girl, the enemies, the key and the things in the way — in a grid on the
+ * Jackie, the bosses, the master and his sister, the enemies, a frog and the items — in a grid on the
  * site's dark, seven to a row, ×2 with the pixels kept sharp → <dir>/objects.webp (960 × 544).
  *   node --experimental-strip-types --no-warnings src/objects-preview.ts <dir>
  */
@@ -11,9 +11,9 @@ import { resolve } from 'node:path';
 
 const out = resolve(process.argv[2] ?? 'out/art');
 const PICK = [
-  'kinds/hero-0.png', 'kinds/0c.png', 'kinds/0d.png', 'kinds/0e.png', 'kinds/0f.png', 'kinds/10.png', 'kinds/21.png',
-  'kinds/3a.png', 'kinds/36.png', 'kinds/48.png', 'kinds/4e.png', 'kinds/55.png', 'kinds/5b.png', 'kinds/3c.png',
-  'kinds/1b.png', 'kinds/17.png', 'kinds/77.png', 'kinds/76.png', 'kinds/74.png', 'kinds/98.png', 'kinds/hero-3.png',
+  'kinds/hero.png', 'kinds/06.png', 'kinds/0c.png', 'kinds/0d.png', 'kinds/18.png', 'kinds/19.png', 'kinds/20.png',
+  'kinds/23.png', 'kinds/26.png', 'kinds/1d.png', 'kinds/57.png', 'kinds/41.png', 'kinds/3f.png', 'kinds/3a.png',
+  'kinds/7a.png', 'kinds/72.png', 'kinds/27.png', 'kinds/51.png', 'kinds/67.png', 'kinds/3b.png', 'kinds/7f.png',
 ];
 const kinds = JSON.parse(readFileSync('out/levels/kinds.json', 'utf8')).objects as { img: string }[];
 const missing = PICK.filter((p) => !kinds.some((k) => k.img === p));

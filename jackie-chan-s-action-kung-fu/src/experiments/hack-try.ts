@@ -4,8 +4,9 @@
  * given (the cells in hex). Pads: the run's own, or a script `n:buttons,…` from `from` on (buttons: A 1, B 2, Select 4,
  * Start 8, Up 16, Down 32, Left 64, Right 128).
  *   node --experimental-strip-types --no-warnings src/experiments/hack-try.ts <set> <from> <to> [--every n] [--pads n:b,…] [--cells a,b,…]
- * Shown: lives `$07E0`, carrots `$07E1`, power `$07E3`, heart `$07E4`, the clock `$07E8-$07E6`, the
- * character `$2B`, the part `$53`, the section `$063A`, the player's place.
+ * Shown: lives `$5C`, life `$0702` (0-6), the special move `$0706` and its uses `$0705`, the red orbs
+ * `$0704`, continues `$0701`, the area `$C5`, the boss's life `$39`, Jackie's place (camera `$7A:$5F`
+ * + `$0610`, `$0620`) and his state `$0600`.
  */
 import { gameGenie } from '../game-genie.ts';
 import { SETS } from '../hack-sets.ts';
@@ -38,7 +39,7 @@ function make(on: boolean): Run {
 const runs = [make(false), make(true)];
 const show = (r: Run) => {
   const m = r.m.ram;
-  return `lives ${m[0x7e0]} carrots ${m[0x7e1]} pow ${m[0x7e3].toString(16)} heart ${m[0x7e4]} time ${m[0x7e8]}${m[0x7e7]}${m[0x7e6]} char ${m[0x2b]} part ${m[0x53].toString(16)} sec ${m[0x63a].toString(16)} x ${m[0x61] | (m[0x62] << 8)} y ${m[0x69] | (m[0x6a] << 8)} ` +
+  return `lives ${m[0x5c]} life ${m[0x702]} special ${m[0x706]}×${m[0x705]} orbs ${m[0x704]} cont ${m[0x701]} area ${m[0xc5].toString(16)} boss ${m[0x39]} x ${((m[0x7a] << 24) >> 16) + m[0x5f] + m[0x610]} y ${m[0x620]} st ${m[0x600].toString(16)} ` +
     cells.map((a) => `${a.toString(16)}:${m[a].toString(16).padStart(2, '0')}`).join(' ');
 };
 for (let f = from; f <= to; f += every) {

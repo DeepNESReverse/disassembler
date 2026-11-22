@@ -1,0 +1,3077 @@
+{
+ "kinds": [
+  {
+   "kind": 0,
+   "id": "00",
+   "seen": 90,
+   "parts": [
+    1,
+    2,
+    5,
+    7,
+    8,
+    10,
+    12,
+    14,
+    15,
+    16,
+    20,
+    22,
+    30,
+    32
+   ],
+   "carries": [
+    0
+   ],
+   "slots": [
+    1,
+    2
+   ],
+   "first": 100,
+   "look": {
+    "frame": 100,
+    "slot": 1,
+    "sprites": 2,
+    "picture": 101
+   },
+   "img": "kinds/00.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 1,
+   "id": "01",
+   "seen": 1,
+   "parts": [
+    31,
+    32
+   ],
+   "carries": [
+    0,
+    11
+   ],
+   "slots": [
+    7
+   ],
+   "first": 58339,
+   "look": {
+    "frame": 58341,
+    "slot": 7,
+    "sprites": 5,
+    "picture": 110
+   },
+   "img": "kinds/01.png",
+   "w": 40,
+   "h": 16
+  },
+  {
+   "kind": 2,
+   "id": "02",
+   "seen": 2,
+   "parts": [
+    4,
+    7
+   ],
+   "carries": [
+    6,
+    14
+   ],
+   "slots": [
+    15
+   ],
+   "first": 6372,
+   "look": {
+    "frame": 6385,
+    "slot": 15,
+    "sprites": 6,
+    "picture": 45
+   },
+   "img": "kinds/02.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 3,
+   "id": "03",
+   "seen": 2,
+   "parts": [
+    2,
+    5
+   ],
+   "carries": [
+    10,
+    11
+   ],
+   "slots": [
+    13,
+    15
+   ],
+   "first": 2258,
+   "look": {
+    "frame": 2266,
+    "slot": 13,
+    "sprites": 9,
+    "picture": 9
+   },
+   "img": "kinds/03.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 4,
+   "id": "04",
+   "seen": 7,
+   "parts": [
+    2,
+    15,
+    28
+   ],
+   "carries": [
+    3,
+    4,
+    21,
+    23,
+    25
+   ],
+   "slots": [
+    13,
+    14,
+    15
+   ],
+   "first": 1231,
+   "look": {
+    "frame": 1247,
+    "slot": 15,
+    "sprites": 9,
+    "picture": 7
+   },
+   "img": "kinds/04.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 6,
+   "id": "06",
+   "seen": 4,
+   "parts": [
+    2,
+    18
+   ],
+   "carries": [
+    4,
+    14
+   ],
+   "slots": [
+    14,
+    15
+   ],
+   "first": 3182,
+   "look": {
+    "frame": 3214,
+    "slot": 15,
+    "sprites": 16,
+    "picture": 59
+   },
+   "img": "kinds/06.png",
+   "w": 64,
+   "h": 62
+  },
+  {
+   "kind": 8,
+   "id": "08",
+   "seen": 3,
+   "parts": [
+    30
+   ],
+   "carries": [
+    3,
+    4,
+    5
+   ],
+   "slots": [
+    14
+   ],
+   "first": 53264,
+   "look": null,
+   "img": null
+  },
+  {
+   "kind": 9,
+   "id": "09",
+   "seen": 1,
+   "parts": [
+    30
+   ],
+   "carries": [
+    6
+   ],
+   "slots": [
+    15
+   ],
+   "first": 57955,
+   "look": null,
+   "img": null
+  },
+  {
+   "kind": 10,
+   "id": "0A",
+   "seen": 1,
+   "parts": [
+    30
+   ],
+   "carries": [
+    13
+   ],
+   "slots": [
+    13
+   ],
+   "first": 54729,
+   "look": {
+    "frame": 54797,
+    "slot": 13,
+    "sprites": 11,
+    "picture": 61
+   },
+   "img": "kinds/0a.png",
+   "w": 40,
+   "h": 64
+  },
+  {
+   "kind": 11,
+   "id": "0B",
+   "seen": 19,
+   "parts": [
+    15
+   ],
+   "carries": [
+    8,
+    9,
+    18,
+    21,
+    25,
+    26
+   ],
+   "slots": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 26335,
+   "look": {
+    "frame": 26358,
+    "slot": 14,
+    "sprites": 5,
+    "picture": 5
+   },
+   "img": "kinds/0b.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 12,
+   "id": "0C",
+   "seen": 7,
+   "parts": [
+    5,
+    24,
+    26
+   ],
+   "carries": [
+    3,
+    9,
+    17,
+    19,
+    25
+   ],
+   "slots": [
+    13,
+    14,
+    15
+   ],
+   "first": 8148,
+   "look": {
+    "frame": 8175,
+    "slot": 15,
+    "sprites": 11,
+    "picture": 108
+   },
+   "img": "kinds/0c.png",
+   "w": 24,
+   "h": 80
+  },
+  {
+   "kind": 13,
+   "id": "0D",
+   "seen": 3,
+   "parts": [
+    4,
+    17
+   ],
+   "carries": [
+    9,
+    12,
+    13
+   ],
+   "slots": [
+    14,
+    15
+   ],
+   "first": 5856,
+   "look": {
+    "frame": 5914,
+    "slot": 15,
+    "sprites": 11,
+    "picture": 92
+   },
+   "img": "kinds/0d.png",
+   "w": 40,
+   "h": 48
+  },
+  {
+   "kind": 14,
+   "id": "0E",
+   "seen": 3,
+   "parts": [
+    3,
+    26,
+    28
+   ],
+   "carries": [
+    12,
+    26
+   ],
+   "slots": [
+    13,
+    14,
+    15
+   ],
+   "first": 4857,
+   "look": {
+    "frame": 4922,
+    "slot": 13,
+    "sprites": 10,
+    "picture": 25
+   },
+   "img": "kinds/0e.png",
+   "w": 33,
+   "h": 48
+  },
+  {
+   "kind": 15,
+   "id": "0F",
+   "seen": 3,
+   "parts": [
+    4,
+    11
+   ],
+   "carries": [
+    10,
+    22,
+    23
+   ],
+   "slots": [
+    14,
+    15
+   ],
+   "first": 5359,
+   "look": {
+    "frame": 5369,
+    "slot": 14,
+    "sprites": 9,
+    "picture": 114
+   },
+   "img": "kinds/0f.png",
+   "w": 40,
+   "h": 33
+  },
+  {
+   "kind": 16,
+   "id": "10",
+   "seen": 3,
+   "parts": [
+    4,
+    11
+   ],
+   "carries": [
+    0,
+    2
+   ],
+   "slots": [
+    7
+   ],
+   "first": 5423,
+   "look": {
+    "frame": 5423,
+    "slot": 7,
+    "sprites": 3,
+    "picture": 106
+   },
+   "img": "kinds/10.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 17,
+   "id": "11",
+   "seen": 9,
+   "parts": [
+    5,
+    11,
+    26,
+    28
+   ],
+   "carries": [
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "slots": [
+    14,
+    15
+   ],
+   "first": 6618,
+   "look": {
+    "frame": 6625,
+    "slot": 15,
+    "sprites": 3,
+    "picture": 100
+   },
+   "img": "kinds/11.png",
+   "w": 24,
+   "h": 23
+  },
+  {
+   "kind": 18,
+   "id": "12",
+   "seen": 10,
+   "parts": [
+    3,
+    7,
+    15
+   ],
+   "carries": [
+    3,
+    4,
+    5,
+    8,
+    11,
+    14
+   ],
+   "slots": [
+    11,
+    13,
+    14,
+    15
+   ],
+   "first": 4340,
+   "look": {
+    "frame": 4347,
+    "slot": 15,
+    "sprites": 3,
+    "picture": 104
+   },
+   "img": "kinds/12.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 19,
+   "id": "13",
+   "seen": 3,
+   "parts": [
+    10
+   ],
+   "carries": [
+    2
+   ],
+   "slots": [
+    7
+   ],
+   "first": 13103,
+   "look": {
+    "frame": 13103,
+    "slot": 7,
+    "sprites": 2,
+    "picture": 16
+   },
+   "img": "kinds/13.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 20,
+   "id": "14",
+   "seen": 10,
+   "parts": [
+    3,
+    4,
+    26,
+    28
+   ],
+   "carries": [
+    0,
+    4,
+    5,
+    6,
+    11,
+    16,
+    22
+   ],
+   "slots": [
+    7,
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 4223,
+   "look": {
+    "frame": 4226,
+    "slot": 15,
+    "sprites": 4,
+    "picture": 44
+   },
+   "img": "kinds/14.png",
+   "w": 26,
+   "h": 32
+  },
+  {
+   "kind": 21,
+   "id": "15",
+   "seen": 2,
+   "parts": [
+    11
+   ],
+   "carries": [
+    3
+   ],
+   "slots": [
+    15
+   ],
+   "first": 18465,
+   "look": {
+    "frame": 18487,
+    "slot": 15,
+    "sprites": 10,
+    "picture": 152
+   },
+   "img": "kinds/15.png",
+   "w": 24,
+   "h": 64
+  },
+  {
+   "kind": 23,
+   "id": "17",
+   "seen": 9,
+   "parts": [
+    10
+   ],
+   "carries": [
+    12,
+    14,
+    15,
+    16,
+    18,
+    19
+   ],
+   "slots": [
+    13,
+    14,
+    15
+   ],
+   "first": 12689,
+   "look": {
+    "frame": 12692,
+    "slot": 15,
+    "sprites": 3,
+    "picture": 158
+   },
+   "img": "kinds/17.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 24,
+   "id": "18",
+   "seen": 3,
+   "parts": [
+    10
+   ],
+   "carries": [
+    7,
+    17,
+    21
+   ],
+   "slots": [
+    13,
+    14,
+    15
+   ],
+   "first": 13010,
+   "look": {
+    "frame": 13103,
+    "slot": 15,
+    "sprites": 10,
+    "picture": 167
+   },
+   "img": "kinds/18.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 25,
+   "id": "19",
+   "seen": 7,
+   "parts": [
+    11,
+    26
+   ],
+   "carries": [
+    4,
+    10,
+    11,
+    24
+   ],
+   "slots": [
+    15
+   ],
+   "first": 18740,
+   "look": {
+    "frame": 21224,
+    "slot": 15,
+    "sprites": 10,
+    "picture": 168
+   },
+   "img": "kinds/19.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 26,
+   "id": "1A",
+   "seen": 5,
+   "parts": [
+    15
+   ],
+   "carries": [
+    32,
+    34
+   ],
+   "slots": [
+    9,
+    12,
+    15
+   ],
+   "first": 30698,
+   "look": {
+    "frame": 30709,
+    "slot": 12,
+    "sprites": 8,
+    "picture": 1
+   },
+   "img": "kinds/1a.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 27,
+   "id": "1B",
+   "seen": 1,
+   "parts": [
+    11
+   ],
+   "carries": [
+    7
+   ],
+   "slots": [
+    7
+   ],
+   "first": 21224,
+   "look": {
+    "frame": 21226,
+    "slot": 7,
+    "sprites": 2,
+    "picture": 21
+   },
+   "img": "kinds/1b.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 28,
+   "id": "1C",
+   "seen": 6,
+   "parts": [
+    11
+   ],
+   "carries": [
+    0
+   ],
+   "slots": [
+    8,
+    9,
+    10
+   ],
+   "first": 18519,
+   "look": {
+    "frame": 18519,
+    "slot": 8,
+    "sprites": 2,
+    "picture": 83
+   },
+   "img": "kinds/1c.png",
+   "w": 8,
+   "h": 32
+  },
+  {
+   "kind": 29,
+   "id": "1D",
+   "seen": 6,
+   "parts": [
+    15
+   ],
+   "carries": [
+    11,
+    16,
+    17
+   ],
+   "slots": [
+    14,
+    15
+   ],
+   "first": 27126,
+   "look": {
+    "frame": 27190,
+    "slot": 14,
+    "sprites": 10,
+    "picture": 176
+   },
+   "img": "kinds/1d.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 30,
+   "id": "1E",
+   "seen": 2,
+   "parts": [
+    14
+   ],
+   "carries": [
+    4,
+    5
+   ],
+   "slots": [
+    13,
+    15
+   ],
+   "first": 22885,
+   "look": {
+    "frame": 23014,
+    "slot": 13,
+    "sprites": 10,
+    "picture": 79
+   },
+   "img": "kinds/1e.png",
+   "w": 48,
+   "h": 32
+  },
+  {
+   "kind": 31,
+   "id": "1F",
+   "seen": 6,
+   "parts": [
+    18,
+    19
+   ],
+   "carries": [
+    0,
+    18
+   ],
+   "slots": [
+    7
+   ],
+   "first": 34772,
+   "look": {
+    "frame": 34772,
+    "slot": 7,
+    "sprites": 6,
+    "picture": 14
+   },
+   "img": "kinds/1f.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 32,
+   "id": "20",
+   "seen": 6,
+   "parts": [
+    18,
+    19
+   ],
+   "carries": [
+    15,
+    16,
+    19
+   ],
+   "slots": [
+    13,
+    14,
+    15
+   ],
+   "first": 34680,
+   "look": {
+    "frame": 34772,
+    "slot": 14,
+    "sprites": 10,
+    "picture": 62
+   },
+   "img": "kinds/20.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 33,
+   "id": "21",
+   "seen": 2,
+   "parts": [
+    32
+   ],
+   "carries": [
+    0
+   ],
+   "slots": [
+    12
+   ],
+   "first": 58999,
+   "look": {
+    "frame": 59004,
+    "slot": 12,
+    "sprites": 4,
+    "picture": 105
+   },
+   "img": "kinds/21.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 34,
+   "id": "22",
+   "seen": 12,
+   "parts": [
+    22,
+    24
+   ],
+   "carries": [
+    3,
+    6,
+    7,
+    8,
+    11,
+    14,
+    16
+   ],
+   "slots": [
+    13,
+    14,
+    15
+   ],
+   "first": 36978,
+   "look": {
+    "frame": 36994,
+    "slot": 15,
+    "sprites": 8,
+    "picture": 1
+   },
+   "img": "kinds/22.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 35,
+   "id": "23",
+   "seen": 3,
+   "parts": [
+    24
+   ],
+   "carries": [
+    7,
+    10,
+    11
+   ],
+   "slots": [
+    14,
+    15
+   ],
+   "first": 41910,
+   "look": {
+    "frame": 42331,
+    "slot": 15,
+    "sprites": 12,
+    "picture": 76
+   },
+   "img": "kinds/23.png",
+   "w": 33,
+   "h": 64
+  },
+  {
+   "kind": 37,
+   "id": "25",
+   "seen": 8,
+   "parts": [
+    5,
+    24
+   ],
+   "carries": [
+    5,
+    12,
+    13,
+    21,
+    26
+   ],
+   "slots": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 8340,
+   "look": {
+    "frame": 8403,
+    "slot": 14,
+    "sprites": 2,
+    "picture": 35
+   },
+   "img": "kinds/25.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 38,
+   "id": "26",
+   "seen": 10,
+   "parts": [
+    24,
+    29
+   ],
+   "carries": [
+    8,
+    9,
+    11,
+    15,
+    18,
+    19
+   ],
+   "slots": [
+    13,
+    14,
+    15
+   ],
+   "first": 41862,
+   "look": {
+    "frame": 41924,
+    "slot": 15,
+    "sprites": 12,
+    "picture": 3
+   },
+   "img": "kinds/26.png",
+   "w": 24,
+   "h": 64
+  },
+  {
+   "kind": 39,
+   "id": "27",
+   "seen": 3,
+   "parts": [
+    30
+   ],
+   "carries": [
+    7,
+    8,
+    9
+   ],
+   "slots": [
+    15
+   ],
+   "first": 52926,
+   "look": {
+    "frame": 52937,
+    "slot": 15,
+    "sprites": 20,
+    "picture": 38
+   },
+   "img": "kinds/27.png",
+   "w": 31,
+   "h": 80
+  },
+  {
+   "kind": 40,
+   "id": "28",
+   "seen": 11,
+   "parts": [
+    30
+   ],
+   "carries": [
+    0,
+    11
+   ],
+   "slots": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "first": 53148,
+   "look": {
+    "frame": 53149,
+    "slot": 7,
+    "sprites": 2,
+    "picture": 95
+   },
+   "img": "kinds/28.png",
+   "w": 15,
+   "h": 16
+  },
+  {
+   "kind": 41,
+   "id": "29",
+   "seen": 1,
+   "parts": [
+    19,
+    20
+   ],
+   "carries": [
+    3
+   ],
+   "slots": [
+    15
+   ],
+   "first": 36340,
+   "look": {
+    "frame": 36357,
+    "slot": 15,
+    "sprites": 5,
+    "picture": 111
+   },
+   "img": "kinds/29.png",
+   "w": 40,
+   "h": 16
+  },
+  {
+   "kind": 42,
+   "id": "2A",
+   "seen": 1,
+   "parts": [
+    5
+   ],
+   "carries": [
+    21
+   ],
+   "slots": [
+    15
+   ],
+   "first": 8244,
+   "look": {
+    "frame": 8276,
+    "slot": 15,
+    "sprites": 1,
+    "picture": 66
+   },
+   "img": "kinds/2a.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 43,
+   "id": "2B",
+   "seen": 1,
+   "parts": [
+    5
+   ],
+   "carries": [
+    22
+   ],
+   "slots": [
+    15
+   ],
+   "first": 9151,
+   "look": {
+    "frame": 9182,
+    "slot": 15,
+    "sprites": 1,
+    "picture": 67
+   },
+   "img": "kinds/2b.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 44,
+   "id": "2C",
+   "seen": 1,
+   "parts": [
+    5
+   ],
+   "carries": [
+    8
+   ],
+   "slots": [
+    14
+   ],
+   "first": 9274,
+   "look": {
+    "frame": 9305,
+    "slot": 14,
+    "sprites": 1,
+    "picture": 68
+   },
+   "img": "kinds/2c.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 46,
+   "id": "2E",
+   "seen": 7,
+   "parts": [
+    4
+   ],
+   "carries": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    12
+   ],
+   "slots": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 5242,
+   "look": {
+    "frame": 5263,
+    "slot": 15,
+    "sprites": 6,
+    "picture": 255
+   },
+   "img": "kinds/2e.png",
+   "w": 52,
+   "h": 16
+  },
+  {
+   "kind": 48,
+   "id": "30",
+   "seen": 67,
+   "parts": [
+    10
+   ],
+   "carries": [
+    255
+   ],
+   "slots": [
+    14,
+    15
+   ],
+   "first": 15324,
+   "look": {
+    "frame": 15325,
+    "slot": 15,
+    "sprites": 2,
+    "picture": 51
+   },
+   "img": "kinds/30.png",
+   "w": 49,
+   "h": 16
+  },
+  {
+   "kind": 52,
+   "id": "34",
+   "seen": 25,
+   "parts": [
+    11,
+    17,
+    18,
+    19,
+    28
+   ],
+   "carries": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    17,
+    19,
+    20,
+    21,
+    23
+   ],
+   "slots": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 20008,
+   "look": {
+    "frame": 20017,
+    "slot": 15,
+    "sprites": 4,
+    "picture": 144
+   },
+   "img": "kinds/34.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 54,
+   "id": "36",
+   "seen": 18,
+   "parts": [
+    5,
+    28
+   ],
+   "carries": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    15,
+    18,
+    20,
+    24
+   ],
+   "slots": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 7092,
+   "look": null,
+   "img": null
+  },
+  {
+   "kind": 57,
+   "id": "39",
+   "seen": 87,
+   "parts": [
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    14,
+    15,
+    17,
+    18,
+    19,
+    22,
+    24,
+    26,
+    28,
+    29,
+    30
+   ],
+   "carries": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22,
+    23,
+    24,
+    26,
+    29
+   ],
+   "slots": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 4967,
+   "look": {
+    "frame": 4974,
+    "slot": 13,
+    "sprites": 6,
+    "picture": 117
+   },
+   "img": "kinds/39.png",
+   "w": 39,
+   "h": 34
+  },
+  {
+   "kind": 58,
+   "id": "3A",
+   "seen": 12,
+   "parts": [
+    2,
+    4,
+    10,
+    11,
+    15,
+    18,
+    22,
+    24,
+    29
+   ],
+   "carries": [
+    5,
+    6,
+    7
+   ],
+   "slots": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 2509,
+   "look": {
+    "frame": 2621,
+    "slot": 14,
+    "sprites": 2,
+    "picture": 120
+   },
+   "img": "kinds/3a.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 59,
+   "id": "3B",
+   "seen": 2,
+   "parts": [
+    1,
+    30,
+    31
+   ],
+   "carries": [
+    2,
+    17
+   ],
+   "slots": [
+    15
+   ],
+   "first": 288,
+   "look": {
+    "frame": 298,
+    "slot": 15,
+    "sprites": 6,
+    "picture": 65
+   },
+   "img": "kinds/3b.png",
+   "w": 17,
+   "h": 48
+  },
+  {
+   "kind": 60,
+   "id": "3C",
+   "seen": 3,
+   "parts": [
+    32
+   ],
+   "carries": [
+    0
+   ],
+   "slots": [
+    9,
+    10,
+    11
+   ],
+   "first": 58694,
+   "look": {
+    "frame": 58700,
+    "slot": 9,
+    "sprites": 2,
+    "picture": 108
+   },
+   "img": "kinds/3c.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 63,
+   "id": "3F",
+   "seen": 86,
+   "parts": [
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    14,
+    15,
+    17,
+    18,
+    19,
+    22,
+    24,
+    26,
+    28,
+    29,
+    30
+   ],
+   "carries": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22,
+    23,
+    24,
+    26,
+    29
+   ],
+   "slots": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 4992,
+   "look": {
+    "frame": 4992,
+    "slot": 13,
+    "sprites": 2,
+    "picture": 91
+   },
+   "img": "kinds/3f.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 64,
+   "id": "40",
+   "seen": 1,
+   "parts": [
+    29
+   ],
+   "carries": [
+    7
+   ],
+   "slots": [
+    15
+   ],
+   "first": 51377,
+   "look": {
+    "frame": 51399,
+    "slot": 15,
+    "sprites": 20,
+    "picture": 128
+   },
+   "img": "kinds/40.png",
+   "w": 64,
+   "h": 48
+  },
+  {
+   "kind": 65,
+   "id": "41",
+   "seen": 4,
+   "parts": [
+    2,
+    10,
+    11,
+    17
+   ],
+   "carries": [
+    2,
+    7,
+    14
+   ],
+   "slots": [
+    7
+   ],
+   "first": 1106,
+   "look": {
+    "frame": 1106,
+    "slot": 7,
+    "sprites": 2,
+    "picture": 95
+   },
+   "img": "kinds/41.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 66,
+   "id": "42",
+   "seen": 8,
+   "parts": [
+    5,
+    10,
+    11,
+    15,
+    22,
+    24,
+    30
+   ],
+   "carries": [
+    2,
+    3,
+    6,
+    11,
+    15,
+    17,
+    18
+   ],
+   "slots": [
+    7
+   ],
+   "first": 7230,
+   "look": {
+    "frame": 7230,
+    "slot": 7,
+    "sprites": 2,
+    "picture": 96
+   },
+   "img": "kinds/42.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 68,
+   "id": "44",
+   "seen": 1,
+   "parts": [
+    18
+   ],
+   "carries": [
+    18
+   ],
+   "slots": [
+    7
+   ],
+   "first": 34996,
+   "look": {
+    "frame": 34996,
+    "slot": 7,
+    "sprites": 2,
+    "picture": 98
+   },
+   "img": "kinds/44.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 70,
+   "id": "46",
+   "seen": 2,
+   "parts": [
+    4,
+    7
+   ],
+   "carries": [
+    0
+   ],
+   "slots": [
+    7
+   ],
+   "first": 6455,
+   "look": {
+    "frame": 10280,
+    "slot": 7,
+    "sprites": 1,
+    "picture": 4
+   },
+   "img": "kinds/46.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 71,
+   "id": "47",
+   "seen": 1,
+   "parts": [
+    32
+   ],
+   "carries": [
+    0
+   ],
+   "slots": [
+    13
+   ],
+   "first": 58629,
+   "look": {
+    "frame": 58630,
+    "slot": 13,
+    "sprites": 6,
+    "picture": 18
+   },
+   "img": "kinds/47.png",
+   "w": 32,
+   "h": 56
+  },
+  {
+   "kind": 73,
+   "id": "49",
+   "seen": 5,
+   "parts": [
+    15
+   ],
+   "carries": [
+    10,
+    13,
+    24
+   ],
+   "slots": [
+    13,
+    14,
+    15
+   ],
+   "first": 27020,
+   "look": {
+    "frame": 28978,
+    "slot": 15,
+    "sprites": 3,
+    "picture": 101
+   },
+   "img": "kinds/49.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 75,
+   "id": "4B",
+   "seen": 1,
+   "parts": [
+    32
+   ],
+   "carries": [
+    0
+   ],
+   "slots": [
+    14
+   ],
+   "first": 58629,
+   "look": {
+    "frame": 58732,
+    "slot": 14,
+    "sprites": 6,
+    "picture": 8
+   },
+   "img": "kinds/4b.png",
+   "w": 8,
+   "h": 96
+  },
+  {
+   "kind": 76,
+   "id": "4C",
+   "seen": 1,
+   "parts": [
+    7
+   ],
+   "carries": [
+    2
+   ],
+   "slots": [
+    13
+   ],
+   "first": 10440,
+   "look": {
+    "frame": 10458,
+    "slot": 13,
+    "sprites": 5,
+    "picture": 13
+   },
+   "img": "kinds/4c.png",
+   "w": 40,
+   "h": 16
+  },
+  {
+   "kind": 77,
+   "id": "4D",
+   "seen": 1,
+   "parts": [
+    8
+   ],
+   "carries": [
+    0
+   ],
+   "slots": [
+    14
+   ],
+   "first": 11250,
+   "look": {
+    "frame": 11334,
+    "slot": 14,
+    "sprites": 5,
+    "picture": 144
+   },
+   "img": "kinds/4d.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 78,
+   "id": "4E",
+   "seen": 1,
+   "parts": [
+    8
+   ],
+   "carries": [
+    0
+   ],
+   "slots": [
+    10
+   ],
+   "first": 11250,
+   "look": {
+    "frame": 11334,
+    "slot": 10,
+    "sprites": 4,
+    "picture": 147
+   },
+   "img": "kinds/4e.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 79,
+   "id": "4F",
+   "seen": 6,
+   "parts": [
+    15
+   ],
+   "carries": [
+    0,
+    3
+   ],
+   "slots": [
+    7
+   ],
+   "first": 27199,
+   "look": {
+    "frame": 27202,
+    "slot": 7,
+    "sprites": 2,
+    "picture": 56
+   },
+   "img": "kinds/4f.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 80,
+   "id": "50",
+   "seen": 2,
+   "parts": [
+    14
+   ],
+   "carries": [
+    11,
+    16
+   ],
+   "slots": [
+    14,
+    15
+   ],
+   "first": 22784,
+   "look": {
+    "frame": 22797,
+    "slot": 15,
+    "sprites": 9,
+    "picture": 82
+   },
+   "img": "kinds/50.png",
+   "w": 40,
+   "h": 32
+  },
+  {
+   "kind": 81,
+   "id": "51",
+   "seen": 8,
+   "parts": [
+    14,
+    22,
+    28
+   ],
+   "carries": [
+    8,
+    11,
+    12,
+    13,
+    14,
+    16,
+    21,
+    22
+   ],
+   "slots": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 23497,
+   "look": {
+    "frame": 23514,
+    "slot": 15,
+    "sprites": 10,
+    "picture": 59
+   },
+   "img": "kinds/51.png",
+   "w": 48,
+   "h": 32
+  },
+  {
+   "kind": 82,
+   "id": "52",
+   "seen": 3,
+   "parts": [
+    14
+   ],
+   "carries": [
+    13,
+    14,
+    15
+   ],
+   "slots": [
+    14,
+    15
+   ],
+   "first": 24788,
+   "look": {
+    "frame": 24802,
+    "slot": 15,
+    "sprites": 10,
+    "picture": 60
+   },
+   "img": "kinds/52.png",
+   "w": 48,
+   "h": 32
+  },
+  {
+   "kind": 83,
+   "id": "53",
+   "seen": 2,
+   "parts": [
+    14
+   ],
+   "carries": [
+    7
+   ],
+   "slots": [
+    14,
+    15
+   ],
+   "first": 23871,
+   "look": {
+    "frame": 23891,
+    "slot": 15,
+    "sprites": 10,
+    "picture": 59
+   },
+   "img": "kinds/53.png",
+   "w": 48,
+   "h": 32
+  },
+  {
+   "kind": 84,
+   "id": "54",
+   "seen": 3,
+   "parts": [
+    14
+   ],
+   "carries": [
+    3,
+    9
+   ],
+   "slots": [
+    11,
+    14
+   ],
+   "first": 23438,
+   "look": {
+    "frame": 23453,
+    "slot": 14,
+    "sprites": 10,
+    "picture": 59
+   },
+   "img": "kinds/54.png",
+   "w": 48,
+   "h": 32
+  },
+  {
+   "kind": 85,
+   "id": "55",
+   "seen": 8,
+   "parts": [
+    14,
+    22
+   ],
+   "carries": [
+    13,
+    17,
+    18,
+    19,
+    20
+   ],
+   "slots": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 23951,
+   "look": {
+    "frame": 24041,
+    "slot": 14,
+    "sprites": 8,
+    "picture": 9
+   },
+   "img": "kinds/55.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 86,
+   "id": "56",
+   "seen": 1,
+   "parts": [
+    14
+   ],
+   "carries": [
+    23
+   ],
+   "slots": [
+    15
+   ],
+   "first": 23051,
+   "look": {
+    "frame": 23071,
+    "slot": 15,
+    "sprites": 10,
+    "picture": 59
+   },
+   "img": "kinds/56.png",
+   "w": 48,
+   "h": 32
+  },
+  {
+   "kind": 87,
+   "id": "57",
+   "seen": 8,
+   "parts": [
+    3,
+    10,
+    11,
+    15,
+    18,
+    22,
+    26
+   ],
+   "carries": [
+    2,
+    3,
+    5,
+    7,
+    15,
+    18
+   ],
+   "slots": [
+    13,
+    14,
+    15
+   ],
+   "first": 4404,
+   "look": {
+    "frame": 4476,
+    "slot": 13,
+    "sprites": 3,
+    "picture": 81
+   },
+   "img": "kinds/57.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 88,
+   "id": "58",
+   "seen": 7,
+   "parts": [
+    2,
+    4,
+    5,
+    22,
+    24,
+    28,
+    30
+   ],
+   "carries": [
+    7,
+    9,
+    12,
+    13,
+    16,
+    23,
+    24
+   ],
+   "slots": [
+    13,
+    14,
+    15
+   ],
+   "first": 2397,
+   "look": {
+    "frame": 2469,
+    "slot": 15,
+    "sprites": 3,
+    "picture": 81
+   },
+   "img": "kinds/58.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 89,
+   "id": "59",
+   "seen": 2,
+   "parts": [
+    7,
+    24
+   ],
+   "carries": [
+    3,
+    17
+   ],
+   "slots": [
+    14
+   ],
+   "first": 10275,
+   "look": {
+    "frame": 10347,
+    "slot": 14,
+    "sprites": 3,
+    "picture": 81
+   },
+   "img": "kinds/59.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 90,
+   "id": "5A",
+   "seen": 7,
+   "parts": [
+    2,
+    5,
+    10,
+    11,
+    17,
+    30
+   ],
+   "carries": [
+    2,
+    6,
+    7,
+    10,
+    11,
+    14
+   ],
+   "slots": [
+    13,
+    14,
+    15
+   ],
+   "first": 1012,
+   "look": {
+    "frame": 1084,
+    "slot": 15,
+    "sprites": 3,
+    "picture": 81
+   },
+   "img": "kinds/5a.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 91,
+   "id": "5B",
+   "seen": 16,
+   "parts": [
+    12,
+    16,
+    22,
+    30
+   ],
+   "carries": [
+    0,
+    11,
+    18
+   ],
+   "slots": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "first": 22415,
+   "look": {
+    "frame": 22421,
+    "slot": 8,
+    "sprites": 6,
+    "picture": 117
+   },
+   "img": "kinds/5b.png",
+   "w": 39,
+   "h": 34
+  },
+  {
+   "kind": 92,
+   "id": "5C",
+   "seen": 8,
+   "parts": [
+    29
+   ],
+   "carries": [
+    3,
+    4,
+    8,
+    9,
+    10,
+    13
+   ],
+   "slots": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 50641,
+   "look": {
+    "frame": 50648,
+    "slot": 15,
+    "sprites": 2,
+    "picture": 7
+   },
+   "img": "kinds/5c.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 93,
+   "id": "5D",
+   "seen": 1,
+   "parts": [
+    12
+   ],
+   "carries": [
+    3
+   ],
+   "slots": [
+    15
+   ],
+   "first": 21542,
+   "look": {
+    "frame": 21779,
+    "slot": 15,
+    "sprites": 17,
+    "picture": 98
+   },
+   "img": "kinds/5d.png",
+   "w": 32,
+   "h": 120
+  },
+  {
+   "kind": 94,
+   "id": "5E",
+   "seen": 1,
+   "parts": [
+    29
+   ],
+   "carries": [
+    11
+   ],
+   "slots": [
+    15
+   ],
+   "first": 50315,
+   "look": {
+    "frame": 50406,
+    "slot": 15,
+    "sprites": 6,
+    "picture": 36
+   },
+   "img": "kinds/5e.png",
+   "w": 44,
+   "h": 32
+  },
+  {
+   "kind": 95,
+   "id": "5F",
+   "seen": 6,
+   "parts": [
+    29
+   ],
+   "carries": [
+    4,
+    5,
+    6,
+    8
+   ],
+   "slots": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 49879,
+   "look": {
+    "frame": 49970,
+    "slot": 14,
+    "sprites": 6,
+    "picture": 36
+   },
+   "img": "kinds/5f.png",
+   "w": 44,
+   "h": 32
+  },
+  {
+   "kind": 96,
+   "id": "60",
+   "seen": 11,
+   "parts": [
+    4,
+    11,
+    15,
+    24
+   ],
+   "carries": [
+    4,
+    6,
+    12,
+    13,
+    14,
+    15
+   ],
+   "slots": [
+    13,
+    14,
+    15
+   ],
+   "first": 6192,
+   "look": {
+    "frame": 6207,
+    "slot": 13,
+    "sprites": 4,
+    "picture": 126
+   },
+   "img": "kinds/60.png",
+   "w": 17,
+   "h": 32
+  },
+  {
+   "kind": 97,
+   "id": "61",
+   "seen": 26,
+   "parts": [
+    4,
+    5,
+    15,
+    24,
+    26,
+    28
+   ],
+   "carries": [
+    4,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    14,
+    16,
+    17,
+    20,
+    22,
+    23,
+    26,
+    27,
+    28,
+    31,
+    33,
+    35
+   ],
+   "slots": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 6037,
+   "look": {
+    "frame": 6049,
+    "slot": 12,
+    "sprites": 4,
+    "picture": 3
+   },
+   "img": "kinds/61.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 98,
+   "id": "62",
+   "seen": 3,
+   "parts": [
+    10,
+    28
+   ],
+   "carries": [
+    8,
+    18
+   ],
+   "slots": [
+    15
+   ],
+   "first": 14703,
+   "look": {
+    "frame": 14712,
+    "slot": 15,
+    "sprites": 6,
+    "picture": 140
+   },
+   "img": "kinds/62.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 99,
+   "id": "63",
+   "seen": 12,
+   "parts": [
+    10,
+    28
+   ],
+   "carries": [
+    0
+   ],
+   "slots": [
+    11,
+    12,
+    13,
+    14
+   ],
+   "first": 14704,
+   "look": {
+    "frame": 14715,
+    "slot": 14,
+    "sprites": 6,
+    "picture": 138
+   },
+   "img": "kinds/63.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 100,
+   "id": "64",
+   "seen": 11,
+   "parts": [
+    2,
+    10,
+    15,
+    24,
+    29
+   ],
+   "carries": [
+    6,
+    9,
+    11,
+    15,
+    20,
+    25,
+    38,
+    39
+   ],
+   "slots": [
+    10,
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 2274,
+   "look": {
+    "frame": 2289,
+    "slot": 12,
+    "sprites": 4,
+    "picture": 0
+   },
+   "img": "kinds/64.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 101,
+   "id": "65",
+   "seen": 3,
+   "parts": [
+    10
+   ],
+   "carries": [
+    4,
+    20,
+    22
+   ],
+   "slots": [
+    13,
+    14,
+    15
+   ],
+   "first": 13516,
+   "look": {
+    "frame": 13538,
+    "slot": 15,
+    "sprites": 10,
+    "picture": 152
+   },
+   "img": "kinds/65.png",
+   "w": 24,
+   "h": 64
+  },
+  {
+   "kind": 102,
+   "id": "66",
+   "seen": 16,
+   "parts": [
+    2,
+    10,
+    15
+   ],
+   "carries": [
+    7,
+    8,
+    9,
+    10,
+    18,
+    19,
+    20,
+    36,
+    37
+   ],
+   "slots": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 2164,
+   "look": {
+    "frame": 2174,
+    "slot": 15,
+    "sprites": 4,
+    "picture": 0
+   },
+   "img": "kinds/66.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 103,
+   "id": "67",
+   "seen": 23,
+   "parts": [
+    2,
+    14,
+    22
+   ],
+   "carries": [
+    2,
+    4,
+    6,
+    10,
+    12,
+    13,
+    15,
+    17
+   ],
+   "slots": [
+    10,
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 1316,
+   "look": {
+    "frame": 1325,
+    "slot": 14,
+    "sprites": 5,
+    "picture": 51
+   },
+   "img": "kinds/67.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 105,
+   "id": "69",
+   "seen": 1,
+   "parts": [
+    32
+   ],
+   "carries": [
+    3
+   ],
+   "slots": [
+    15
+   ],
+   "first": 58500,
+   "look": {
+    "frame": 58508,
+    "slot": 15,
+    "sprites": 8,
+    "picture": 152
+   },
+   "img": "kinds/69.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 107,
+   "id": "6B",
+   "seen": 10,
+   "parts": [
+    15
+   ],
+   "carries": [
+    22
+   ],
+   "slots": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 26734,
+   "look": {
+    "frame": 26741,
+    "slot": 14,
+    "sprites": 1,
+    "picture": 43
+   },
+   "img": "kinds/6b.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 108,
+   "id": "6C",
+   "seen": 1,
+   "parts": [
+    8,
+    9
+   ],
+   "carries": [
+    2
+   ],
+   "slots": [
+    15
+   ],
+   "first": 10873,
+   "look": {
+    "frame": 10914,
+    "slot": 15,
+    "sprites": 7,
+    "picture": 74
+   },
+   "img": "kinds/6c.png",
+   "w": 52,
+   "h": 64
+  },
+  {
+   "kind": 109,
+   "id": "6D",
+   "seen": 6,
+   "parts": [
+    8
+   ],
+   "carries": [
+    0
+   ],
+   "slots": [
+    7,
+    8,
+    9,
+    11,
+    12,
+    13
+   ],
+   "first": 11333,
+   "look": {
+    "frame": 11334,
+    "slot": 9,
+    "sprites": 2,
+    "picture": 70
+   },
+   "img": "kinds/6d.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 112,
+   "id": "70",
+   "seen": 12,
+   "parts": [
+    15
+   ],
+   "carries": [
+    4,
+    30
+   ],
+   "slots": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "first": 26153,
+   "look": {
+    "frame": 26171,
+    "slot": 15,
+    "sprites": 5,
+    "picture": 52
+   },
+   "img": "kinds/70.png",
+   "w": 40,
+   "h": 16
+  },
+  {
+   "kind": 113,
+   "id": "71",
+   "seen": 3,
+   "parts": [
+    3,
+    15
+   ],
+   "carries": [
+    9,
+    10,
+    29
+   ],
+   "slots": [
+    12,
+    14
+   ],
+   "first": 4431,
+   "look": {
+    "frame": 4437,
+    "slot": 12,
+    "sprites": 2,
+    "picture": 94
+   },
+   "img": "kinds/71.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 114,
+   "id": "72",
+   "seen": 1,
+   "parts": [
+    30
+   ],
+   "carries": [
+    19
+   ],
+   "slots": [
+    15
+   ],
+   "first": 55581,
+   "look": {
+    "frame": 55881,
+    "slot": 15,
+    "sprites": 11,
+    "picture": 17
+   },
+   "img": "kinds/72.png",
+   "w": 40,
+   "h": 48
+  },
+  {
+   "kind": 115,
+   "id": "73",
+   "seen": 3,
+   "parts": [
+    12
+   ],
+   "carries": [
+    0
+   ],
+   "slots": [
+    9,
+    10,
+    11
+   ],
+   "first": 22035,
+   "look": {
+    "frame": 22036,
+    "slot": 9,
+    "sprites": 4,
+    "picture": 138
+   },
+   "img": "kinds/73.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 116,
+   "id": "74",
+   "seen": 2,
+   "parts": [
+    22,
+    30
+   ],
+   "carries": [
+    18,
+    20
+   ],
+   "slots": [
+    15
+   ],
+   "first": 39666,
+   "look": null,
+   "img": null
+  },
+  {
+   "kind": 117,
+   "id": "75",
+   "seen": 2,
+   "parts": [
+    22
+   ],
+   "carries": [
+    21
+   ],
+   "slots": [
+    14
+   ],
+   "first": 39816,
+   "look": {
+    "frame": 39951,
+    "slot": 14,
+    "sprites": 24,
+    "picture": 11
+   },
+   "img": "kinds/75.png",
+   "w": 52,
+   "h": 112
+  },
+  {
+   "kind": 118,
+   "id": "76",
+   "seen": 1,
+   "parts": [
+    22
+   ],
+   "carries": [
+    22
+   ],
+   "slots": [
+    15
+   ],
+   "first": 39778,
+   "look": {
+    "frame": 39796,
+    "slot": 15,
+    "sprites": 10,
+    "picture": 102
+   },
+   "img": "kinds/76.png",
+   "w": 40,
+   "h": 32
+  },
+  {
+   "kind": 119,
+   "id": "77",
+   "seen": 1,
+   "parts": [
+    12
+   ],
+   "carries": [
+    4
+   ],
+   "slots": [
+    13
+   ],
+   "first": 21585,
+   "look": {
+    "frame": 22160,
+    "slot": 13,
+    "sprites": 7,
+    "picture": 126
+   },
+   "img": "kinds/77.png",
+   "w": 42,
+   "h": 33
+  },
+  {
+   "kind": 120,
+   "id": "78",
+   "seen": 1,
+   "parts": [
+    12
+   ],
+   "carries": [
+    2
+   ],
+   "slots": [
+    14
+   ],
+   "first": 21563,
+   "look": {
+    "frame": 21778,
+    "slot": 14,
+    "sprites": 4,
+    "picture": 81
+   },
+   "img": "kinds/78.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 121,
+   "id": "79",
+   "seen": 1,
+   "parts": [
+    12
+   ],
+   "carries": [
+    0
+   ],
+   "slots": [
+    12
+   ],
+   "first": 22160,
+   "look": {
+    "frame": 22161,
+    "slot": 12,
+    "sprites": 16,
+    "picture": 97
+   },
+   "img": "kinds/79.png",
+   "w": 32,
+   "h": 120
+  },
+  {
+   "kind": 122,
+   "id": "7A",
+   "seen": 1,
+   "parts": [
+    16
+   ],
+   "carries": [
+    2
+   ],
+   "slots": [
+    15
+   ],
+   "first": 32369,
+   "look": {
+    "frame": 32543,
+    "slot": 15,
+    "sprites": 24,
+    "picture": 48
+   },
+   "img": "kinds/7a.png",
+   "w": 64,
+   "h": 64
+  },
+  {
+   "kind": 125,
+   "id": "7D",
+   "seen": 4,
+   "parts": [
+    29
+   ],
+   "carries": [
+    3,
+    7,
+    9,
+    10
+   ],
+   "slots": [
+    14,
+    15
+   ],
+   "first": 49818,
+   "look": {
+    "frame": 49909,
+    "slot": 15,
+    "sprites": 6,
+    "picture": 36
+   },
+   "img": "kinds/7d.png",
+   "w": 44,
+   "h": 32
+  },
+  {
+   "kind": 127,
+   "id": "7F",
+   "seen": 1,
+   "parts": [
+    30
+   ],
+   "carries": [
+    16
+   ],
+   "slots": [
+    14
+   ],
+   "first": 57965,
+   "look": {
+    "frame": 58017,
+    "slot": 14,
+    "sprites": 9,
+    "picture": 29
+   },
+   "img": "kinds/7f.png",
+   "w": 26,
+   "h": 48
+  },
+  {
+   "kind": 255,
+   "id": "FF",
+   "seen": 17,
+   "parts": [
+    12,
+    15,
+    20,
+    22,
+    30,
+    32
+   ],
+   "carries": [
+    0
+   ],
+   "slots": [
+    2
+   ],
+   "first": 21889,
+   "look": {
+    "frame": 21889,
+    "slot": 2,
+    "sprites": 3,
+    "picture": 68
+   },
+   "img": "kinds/ff.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 256,
+   "id": "hero",
+   "seen": 1,
+   "parts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "carries": [
+    0
+   ],
+   "slots": [
+    0
+   ],
+   "first": 100,
+   "look": {
+    "frame": 167,
+    "slot": 0,
+    "sprites": 15,
+    "picture": 60
+   },
+   "img": "kinds/hero.png",
+   "w": 53,
+   "h": 48
+  }
+ ]
+}

@@ -1,0 +1,1716 @@
+{
+ "words": {
+  "intro": "Every kind of thing the run meets, read from the cartridge and drawn as the game draws it. The id is the kind byte $0650,X of the object’s slot (16 slots; the spawner at $F4C9 sets it, and it picks the kind’s record at bank 8’s $8003); Jackie is slot 0. The count is how many times a slot took the kind in the run; the stages are where. Names say what the picture shows; the items what their pickup does.",
+  "place": "in the run",
+  "where": "stage",
+  "groups": {
+   "hero": "Jackie.",
+   "boss": "The bosses at the stages’ ends, where the boss’s life bar runs.",
+   "enemy": "The fighters and creatures of each stage.",
+   "shot": "What they throw and shoot.",
+   "hazard": "Things in the way: spiked balls, fire, falling icicles.",
+   "item": "What Jackie takes: the special moves, the jade orbs, the bells.",
+   "gear": "The frogs that give the special moves and the bowls.",
+   "family": "The old master and Jackie’s sister.",
+   "platform": "What Jackie stands on: turtles, clouds, logs, falling stones.",
+   "effect": "Sparkles, puffs and smoke.",
+   "other": "The rest."
+  }
+ },
+ "objects": [
+  {
+   "kind": 0,
+   "id": "$00",
+   "name": "the sparkle of Jackie’s blow",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": 90,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "seen in areas $01, $02, $05, $07, $08, $0A, $0C, $0E, $0F, $10, $14, $16, $1E, $20",
+   "img": "kinds/00.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 1,
+   "id": "$01",
+   "name": "a cloud Jackie rides (the last stage)",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $1F, $20",
+   "img": "kinds/01.png",
+   "w": 40,
+   "h": 16
+  },
+  {
+   "kind": 2,
+   "id": "$02",
+   "name": "a monk boy in pink",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    1
+   ],
+   "note": "seen in areas $04, $07",
+   "img": "kinds/02.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 3,
+   "id": "$03",
+   "name": "a bare-chested fighter",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    1
+   ],
+   "note": "seen in areas $02, $05",
+   "img": "kinds/03.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 4,
+   "id": "$04",
+   "name": "a fighter in purple",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 7,
+   "sections": [
+    1,
+    3,
+    5
+   ],
+   "note": "seen in areas $02, $0F, $1C",
+   "img": "kinds/04.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 6,
+   "id": "$06",
+   "name": "a leaping tiger",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    1,
+    4
+   ],
+   "note": "seen in areas $02, $12",
+   "img": "kinds/06.png",
+   "w": 64,
+   "h": 62
+  },
+  {
+   "kind": 10,
+   "id": "$0A",
+   "name": "the old master on his cloud",
+   "group": "family",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $1E",
+   "img": "kinds/0a.png",
+   "w": 40,
+   "h": 64
+  },
+  {
+   "kind": 11,
+   "id": "$0B",
+   "name": "a hawk",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 19,
+   "sections": [
+    3
+   ],
+   "note": "seen in areas $0F",
+   "img": "kinds/0b.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 12,
+   "id": "$0C",
+   "name": "a ninja with a sword",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 7,
+   "sections": [
+    1,
+    5
+   ],
+   "note": "seen in areas $05, $18, $1A",
+   "img": "kinds/0c.png",
+   "w": 24,
+   "h": 80
+  },
+  {
+   "kind": 13,
+   "id": "$0D",
+   "name": "a masked fighter with a fan",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    1,
+    4
+   ],
+   "note": "seen in areas $04, $11",
+   "img": "kinds/0d.png",
+   "w": 40,
+   "h": 48
+  },
+  {
+   "kind": 14,
+   "id": "$0E",
+   "name": "a jar a snake comes out of",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    1,
+    5
+   ],
+   "note": "seen in areas $03, $1A, $1C",
+   "img": "kinds/0e.png",
+   "w": 33,
+   "h": 48
+  },
+  {
+   "kind": 15,
+   "id": "$0F",
+   "name": "a straw hat thrown",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    1,
+    2
+   ],
+   "note": "seen in areas $04, $0B",
+   "img": "kinds/0f.png",
+   "w": 40,
+   "h": 33
+  },
+  {
+   "kind": 16,
+   "id": "$10",
+   "name": "an arrow",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    1,
+    2
+   ],
+   "note": "seen in areas $04, $0B",
+   "img": "kinds/10.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 17,
+   "id": "$11",
+   "name": "a small fish",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    1,
+    2,
+    5
+   ],
+   "note": "seen in areas $05, $0B, $1A, $1C",
+   "img": "kinds/11.png",
+   "w": 24,
+   "h": 23
+  },
+  {
+   "kind": 18,
+   "id": "$12",
+   "name": "a leaping fish",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 10,
+   "sections": [
+    1,
+    3
+   ],
+   "note": "seen in areas $03, $07, $0F",
+   "img": "kinds/12.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 19,
+   "id": "$13",
+   "name": "a fireball",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    2
+   ],
+   "note": "seen in areas $0A",
+   "img": "kinds/13.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 20,
+   "id": "$14",
+   "name": "a bamboo pole that swings out",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 10,
+   "sections": [
+    1,
+    5
+   ],
+   "note": "seen in areas $03, $04, $1A, $1C",
+   "img": "kinds/14.png",
+   "w": 26,
+   "h": 32
+  },
+  {
+   "kind": 21,
+   "id": "$15",
+   "name": "a monk with a staff",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    2
+   ],
+   "note": "seen in areas $0B",
+   "img": "kinds/15.png",
+   "w": 24,
+   "h": 64
+  },
+  {
+   "kind": 23,
+   "id": "$17",
+   "name": "a red bird",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    2
+   ],
+   "note": "seen in areas $0A",
+   "img": "kinds/17.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 24,
+   "id": "$18",
+   "name": "a fire-breathing fighter",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    2
+   ],
+   "note": "seen in areas $0A",
+   "img": "kinds/18.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 25,
+   "id": "$19",
+   "name": "a blue ghost",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 7,
+   "sections": [
+    2,
+    5
+   ],
+   "note": "seen in areas $0B, $1A",
+   "img": "kinds/19.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 26,
+   "id": "$1A",
+   "name": "a spiked ball",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    3
+   ],
+   "note": "seen in areas $0F",
+   "img": "kinds/1a.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 27,
+   "id": "$1B",
+   "name": "a dart",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "seen in areas $0B",
+   "img": "kinds/1b.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 28,
+   "id": "$1C",
+   "name": "a falling icicle",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    2
+   ],
+   "note": "seen in areas $0B",
+   "img": "kinds/1c.png",
+   "w": 8,
+   "h": 32
+  },
+  {
+   "kind": 29,
+   "id": "$1D",
+   "name": "a green kappa",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    3
+   ],
+   "note": "seen in areas $0F",
+   "img": "kinds/1d.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 30,
+   "id": "$1E",
+   "name": "a crab",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    3
+   ],
+   "note": "seen in areas $0E",
+   "img": "kinds/1e.png",
+   "w": 48,
+   "h": 32
+  },
+  {
+   "kind": 31,
+   "id": "$1F",
+   "name": "a snowball",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    4
+   ],
+   "note": "seen in areas $12, $13",
+   "img": "kinds/1f.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 32,
+   "id": "$20",
+   "name": "a yeti",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    4
+   ],
+   "note": "seen in areas $12, $13",
+   "img": "kinds/20.png",
+   "w": 32,
+   "h": 48
+  },
+  {
+   "kind": 33,
+   "id": "$21",
+   "name": "a red crescent blade",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $20",
+   "img": "kinds/21.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 34,
+   "id": "$22",
+   "name": "a spiked pink orb",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 12,
+   "sections": [
+    4,
+    5
+   ],
+   "note": "seen in areas $16, $18",
+   "img": "kinds/22.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 35,
+   "id": "$23",
+   "name": "a red demon with a torch",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $18",
+   "img": "kinds/23.png",
+   "w": 33,
+   "h": 64
+  },
+  {
+   "kind": 37,
+   "id": "$25",
+   "name": "a red moth",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    1,
+    5
+   ],
+   "note": "seen in areas $05, $18",
+   "img": "kinds/25.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 38,
+   "id": "$26",
+   "name": "a stone statue that comes alive",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 10,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $18, $1D",
+   "img": "kinds/26.png",
+   "w": 24,
+   "h": 64
+  },
+  {
+   "kind": 39,
+   "id": "$27",
+   "name": "a skeletal dragon (area $1E)",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $1E",
+   "img": "kinds/27.png",
+   "w": 31,
+   "h": 80
+  },
+  {
+   "kind": 40,
+   "id": "$28",
+   "name": "a star",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": 11,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $1E",
+   "img": "kinds/28.png",
+   "w": 15,
+   "h": 16
+  },
+  {
+   "kind": 41,
+   "id": "$29",
+   "name": "a small cloud",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "seen in areas $13, $14",
+   "img": "kinds/29.png",
+   "w": 40,
+   "h": 16
+  },
+  {
+   "kind": 42,
+   "id": "$2A",
+   "name": "kind $2A (area $05, one sprite)",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "seen in areas $05",
+   "img": "kinds/2a.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 43,
+   "id": "$2B",
+   "name": "kind $2B (area $05, one sprite)",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "seen in areas $05",
+   "img": "kinds/2b.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 44,
+   "id": "$2C",
+   "name": "kind $2C (area $05, one sprite)",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "seen in areas $05",
+   "img": "kinds/2c.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 46,
+   "id": "$2E",
+   "name": "stones that fall when stood on",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 7,
+   "sections": [
+    1
+   ],
+   "note": "seen in areas $04",
+   "img": "kinds/2e.png",
+   "w": 52,
+   "h": 16
+  },
+  {
+   "kind": 48,
+   "id": "$30",
+   "name": "lava sparks",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 67,
+   "sections": [
+    2
+   ],
+   "note": "seen in areas $0A",
+   "img": "kinds/30.png",
+   "w": 49,
+   "h": 16
+  },
+  {
+   "kind": 52,
+   "id": "$34",
+   "name": "a skull bat",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 25,
+   "sections": [
+    2,
+    4,
+    5
+   ],
+   "note": "seen in areas $0B, $11, $12, $13, $1C",
+   "img": "kinds/34.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 57,
+   "id": "$39",
+   "name": "the puff of a beaten enemy",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": 87,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "seen in areas $03, $04, $05, $07, $0A, $0B, $0E, $0F, $11, $12, $13, $16, $18, $1A, $1C, $1D, $1E",
+   "img": "kinds/39.png",
+   "w": 39,
+   "h": 34
+  },
+  {
+   "kind": 58,
+   "id": "$3A",
+   "name": "a bell: rung while it carries 5-7 it opens a bonus stage ($DDBA)",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 12,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "seen in areas $02, $04, $0A, $0B, $0F, $12, $16, $18, $1D",
+   "img": "kinds/3a.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 59,
+   "id": "$3B",
+   "name": "the old master",
+   "group": "family",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    1,
+    5
+   ],
+   "note": "seen in areas $01, $1E, $1F",
+   "img": "kinds/3b.png",
+   "w": 17,
+   "h": 48
+  },
+  {
+   "kind": 60,
+   "id": "$3C",
+   "name": "a red ball (the last boss)",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $20",
+   "img": "kinds/3c.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 63,
+   "id": "$3F",
+   "name": "a jade orb: +1 to $0704; the 30th fills the five balls $0703 and the life",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 86,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "seen in areas $03, $04, $05, $07, $0A, $0B, $0E, $0F, $11, $12, $13, $16, $18, $1A, $1C, $1D, $1E",
+   "img": "kinds/3f.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 64,
+   "id": "$40",
+   "name": "a skull machine (area $1D)",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $1D",
+   "img": "kinds/40.png",
+   "w": 64,
+   "h": 48
+  },
+  {
+   "kind": 65,
+   "id": "$41",
+   "name": "the Tornado Attack: 7 uses ($DFD4)",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    1,
+    2,
+    4
+   ],
+   "note": "seen in areas $02, $0A, $0B, $11",
+   "img": "kinds/41.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 66,
+   "id": "$42",
+   "name": "the 180° Spin Kick: 9 uses ($DFD5)",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "seen in areas $05, $0A, $0B, $0F, $16, $18, $1E",
+   "img": "kinds/42.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 68,
+   "id": "$44",
+   "name": "the Sky Attack: 7 uses ($DFD7)",
+   "group": "item",
+   "item": true,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "seen in areas $12",
+   "img": "kinds/44.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 70,
+   "id": "$46",
+   "name": "a seed",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    1
+   ],
+   "note": "seen in areas $04, $07",
+   "img": "kinds/46.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 71,
+   "id": "$47",
+   "name": "the last boss’s whip",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $20",
+   "img": "kinds/47.png",
+   "w": 32,
+   "h": 56
+  },
+  {
+   "kind": 73,
+   "id": "$49",
+   "name": "a fish",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    3
+   ],
+   "note": "seen in areas $0F",
+   "img": "kinds/49.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 75,
+   "id": "$4B",
+   "name": "the last boss’s thread",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $20",
+   "img": "kinds/4b.png",
+   "w": 8,
+   "h": 96
+  },
+  {
+   "kind": 76,
+   "id": "$4C",
+   "name": "a log",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "seen in areas $07",
+   "img": "kinds/4c.png",
+   "w": 40,
+   "h": 16
+  },
+  {
+   "kind": 77,
+   "id": "$4D",
+   "name": "the giant’s left hand (stage 1)",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "seen in areas $08",
+   "img": "kinds/4d.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 78,
+   "id": "$4E",
+   "name": "the giant’s right hand (stage 1)",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "seen in areas $08",
+   "img": "kinds/4e.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 79,
+   "id": "$4F",
+   "name": "a green worm",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    3
+   ],
+   "note": "seen in areas $0F",
+   "img": "kinds/4f.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 80,
+   "id": "$50",
+   "name": "a giant turtle",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    3
+   ],
+   "note": "seen in areas $0E",
+   "img": "kinds/50.png",
+   "w": 40,
+   "h": 32
+  },
+  {
+   "kind": 81,
+   "id": "$51",
+   "name": "a giant turtle",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    3,
+    4,
+    5
+   ],
+   "note": "seen in areas $0E, $16, $1C",
+   "img": "kinds/51.png",
+   "w": 48,
+   "h": 32
+  },
+  {
+   "kind": 82,
+   "id": "$52",
+   "name": "a giant turtle",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    3
+   ],
+   "note": "seen in areas $0E",
+   "img": "kinds/52.png",
+   "w": 48,
+   "h": 32
+  },
+  {
+   "kind": 83,
+   "id": "$53",
+   "name": "a giant turtle",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    3
+   ],
+   "note": "seen in areas $0E",
+   "img": "kinds/53.png",
+   "w": 48,
+   "h": 32
+  },
+  {
+   "kind": 84,
+   "id": "$54",
+   "name": "a giant turtle",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    3
+   ],
+   "note": "seen in areas $0E",
+   "img": "kinds/54.png",
+   "w": 48,
+   "h": 32
+  },
+  {
+   "kind": 85,
+   "id": "$55",
+   "name": "a giant turtle, its head in",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    3,
+    4
+   ],
+   "note": "seen in areas $0E, $16",
+   "img": "kinds/55.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 86,
+   "id": "$56",
+   "name": "a giant turtle",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "seen in areas $0E",
+   "img": "kinds/56.png",
+   "w": 48,
+   "h": 32
+  },
+  {
+   "kind": 87,
+   "id": "$57",
+   "name": "a frog: kicked, it gives a special move or a bowl ($B880)",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "seen in areas $03, $0A, $0B, $0F, $12, $16, $1A",
+   "img": "kinds/57.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 88,
+   "id": "$58",
+   "name": "a frog: kicked, it always gives an energy bowl ($B880)",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 7,
+   "sections": [
+    1,
+    4,
+    5
+   ],
+   "note": "seen in areas $02, $04, $05, $16, $18, $1C, $1E",
+   "img": "kinds/58.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 89,
+   "id": "$59",
+   "name": "a frog: kicked, it gives a special move ($B880)",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    1,
+    5
+   ],
+   "note": "seen in areas $07, $18",
+   "img": "kinds/59.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 90,
+   "id": "$5A",
+   "name": "a frog: kicked, it gives a special move ($B880)",
+   "group": "gear",
+   "item": false,
+   "worth": null,
+   "count": 7,
+   "sections": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "note": "seen in areas $02, $05, $0A, $0B, $11, $1E",
+   "img": "kinds/5a.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 91,
+   "id": "$5B",
+   "name": "smoke",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": 16,
+   "sections": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "seen in areas $0C, $10, $16, $1E",
+   "img": "kinds/5b.png",
+   "w": 39,
+   "h": 34
+  },
+  {
+   "kind": 92,
+   "id": "$5C",
+   "name": "a red spiked ball",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $1D",
+   "img": "kinds/5c.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 93,
+   "id": "$5D",
+   "name": "the stage 2 boss’s pole",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "seen in areas $0C",
+   "img": "kinds/5d.png",
+   "w": 32,
+   "h": 120
+  },
+  {
+   "kind": 94,
+   "id": "$5E",
+   "name": "a ring of fire",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $1D",
+   "img": "kinds/5e.png",
+   "w": 44,
+   "h": 32
+  },
+  {
+   "kind": 95,
+   "id": "$5F",
+   "name": "a ring of fire",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $1D",
+   "img": "kinds/5f.png",
+   "w": 44,
+   "h": 32
+  },
+  {
+   "kind": 96,
+   "id": "$60",
+   "name": "a green cone shell",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 11,
+   "sections": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "note": "seen in areas $04, $0B, $0F, $18",
+   "img": "kinds/60.png",
+   "w": 17,
+   "h": 32
+  },
+  {
+   "kind": 97,
+   "id": "$61",
+   "name": "a spiked ball",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 26,
+   "sections": [
+    1,
+    3,
+    5
+   ],
+   "note": "seen in areas $04, $05, $0F, $18, $1A, $1C",
+   "img": "kinds/61.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 98,
+   "id": "$62",
+   "name": "a fire",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    2,
+    5
+   ],
+   "note": "seen in areas $0A, $1C",
+   "img": "kinds/62.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 99,
+   "id": "$63",
+   "name": "a fire",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 12,
+   "sections": [
+    2,
+    5
+   ],
+   "note": "seen in areas $0A, $1C",
+   "img": "kinds/63.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 100,
+   "id": "$64",
+   "name": "a chain of stones",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 11,
+   "sections": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "note": "seen in areas $02, $0A, $0F, $18, $1D",
+   "img": "kinds/64.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 101,
+   "id": "$65",
+   "name": "a monk with a staff",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    2
+   ],
+   "note": "seen in areas $0A",
+   "img": "kinds/65.png",
+   "w": 24,
+   "h": 64
+  },
+  {
+   "kind": 102,
+   "id": "$66",
+   "name": "a chain of stones",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 16,
+   "sections": [
+    1,
+    2,
+    3
+   ],
+   "note": "seen in areas $02, $0A, $0F",
+   "img": "kinds/66.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 103,
+   "id": "$67",
+   "name": "a red bird with green wings",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 23,
+   "sections": [
+    1,
+    3,
+    4
+   ],
+   "note": "seen in areas $02, $0E, $16",
+   "img": "kinds/67.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 105,
+   "id": "$69",
+   "name": "the last boss’s orb",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $20",
+   "img": "kinds/69.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 107,
+   "id": "$6B",
+   "name": "kind $6B (area $0F, one sprite)",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 10,
+   "sections": [
+    3
+   ],
+   "note": "seen in areas $0F",
+   "img": "kinds/6b.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 108,
+   "id": "$6C",
+   "name": "the giant’s face (stage 1)",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "seen in areas $08, $09",
+   "img": "kinds/6c.png",
+   "w": 52,
+   "h": 64
+  },
+  {
+   "kind": 109,
+   "id": "$6D",
+   "name": "the giant’s ball",
+   "group": "shot",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    1
+   ],
+   "note": "seen in areas $08",
+   "img": "kinds/6d.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 112,
+   "id": "$70",
+   "name": "a log",
+   "group": "platform",
+   "item": false,
+   "worth": null,
+   "count": 12,
+   "sections": [
+    3
+   ],
+   "note": "seen in areas $0F",
+   "img": "kinds/70.png",
+   "w": 40,
+   "h": 16
+  },
+  {
+   "kind": 113,
+   "id": "$71",
+   "name": "a snake",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    1,
+    3
+   ],
+   "note": "seen in areas $03, $0F",
+   "img": "kinds/71.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 114,
+   "id": "$72",
+   "name": "a green ogre (area $1E)",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $1E",
+   "img": "kinds/72.png",
+   "w": 40,
+   "h": 48
+  },
+  {
+   "kind": 115,
+   "id": "$73",
+   "name": "a red lantern",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    2
+   ],
+   "note": "seen in areas $0C",
+   "img": "kinds/73.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 117,
+   "id": "$75",
+   "name": "the stage 4 boss’s tentacle",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    4
+   ],
+   "note": "seen in areas $16",
+   "img": "kinds/75.png",
+   "w": 52,
+   "h": 112
+  },
+  {
+   "kind": 118,
+   "id": "$76",
+   "name": "the stage 4 boss’s eye",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    4
+   ],
+   "note": "seen in areas $16",
+   "img": "kinds/76.png",
+   "w": 40,
+   "h": 32
+  },
+  {
+   "kind": 119,
+   "id": "$77",
+   "name": "the stage 2 boss’s arm",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "seen in areas $0C",
+   "img": "kinds/77.png",
+   "w": 42,
+   "h": 33
+  },
+  {
+   "kind": 120,
+   "id": "$78",
+   "name": "the stage 2 boss’s face",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "seen in areas $0C",
+   "img": "kinds/78.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 121,
+   "id": "$79",
+   "name": "the stage 2 boss’s pole",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    2
+   ],
+   "note": "seen in areas $0C",
+   "img": "kinds/79.png",
+   "w": 32,
+   "h": 120
+  },
+  {
+   "kind": 122,
+   "id": "$7A",
+   "name": "the green dragon (stage 3)",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    3
+   ],
+   "note": "seen in areas $10",
+   "img": "kinds/7a.png",
+   "w": 64,
+   "h": 64
+  },
+  {
+   "kind": 125,
+   "id": "$7D",
+   "name": "rings of fire",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $1D",
+   "img": "kinds/7d.png",
+   "w": 44,
+   "h": 32
+  },
+  {
+   "kind": 127,
+   "id": "$7F",
+   "name": "Jackie’s sister",
+   "group": "family",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    5
+   ],
+   "note": "seen in areas $1E",
+   "img": "kinds/7f.png",
+   "w": 26,
+   "h": 48
+  },
+  {
+   "kind": 255,
+   "id": "$FF",
+   "name": "a flash",
+   "group": "effect",
+   "item": false,
+   "worth": null,
+   "count": 17,
+   "sections": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "seen in areas $0C, $0F, $14, $16, $1E, $20",
+   "img": "kinds/ff.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 256,
+   "id": "slot 0",
+   "name": "Jackie (slot 0)",
+   "group": "hero",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "Jackie, in every area",
+   "img": "kinds/hero.png",
+   "w": 53,
+   "h": 48
+  }
+ ]
+}

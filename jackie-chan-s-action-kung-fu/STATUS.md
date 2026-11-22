@@ -125,3 +125,54 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
 - The page (`src/play/server.ts`, port 4385, launch.json `maps-jackie-chan-s-action-kung-fu`) is the
   shared maps-run page; checked in the browser on 2026-11-22: the camera window's frame sits on the
   map without a seam in area 2 at ×1, the route follows Jackie's jumps.
+
+## 7. What a player never sees; the bonus stages (`src/maps.ts`, `src/experiments/bonus-*.ts`)
+
+- The "never seen" layer: per piece, the 32-px blocks the camera's field never covered during the
+  TAS (`out/levels/seen.json`, take-pack.ts), the pieces the run never enters, and the bonus stages.
+  Pieces the TAS never enters: area `$17` (stage 4, a pink tentacle; the TAS goes from `$16` to
+  `$18`), area `$21` (cherry trees, 3 pages), the bonus stages.
+- **The bonus stages are reached from a bell.** The pickup routine `$DD0E` stores the taken
+  object's `$05B0` in the area's list `$073A-$073F`; for a bell (kind `$3A`, `$DDBA`) a `$05B0` of
+  5, 6 or 7 picks the 1st, 2nd or 3rd set bit of the area's mask `$DFDE + $C5`, the bonus stage is
+  `$2A` + that bit (`$E0`), and the game mode `$71` becomes 4 (`$FC5E`: the starfield `$29`, then
+  the stage; after it, mode 5 `$FCBE` shows the score screen `$2F` and returns to `$E0`'s area).
+  The masks give: areas 0, 1, 4, `$16` → `$2B`; 2, `$12`, `$1D` → `$2A`; `$0A` → `$2D`, `$2E`;
+  `$0B` → `$2E`; `$0F` → `$2B`, `$2D`, `$2E`; `$18` → `$2D`. Entry `$10` (`$2C`) has no header.
+  The run takes no bell into a bonus stage (`$71` is only 1, 2, 3 over the run: `cells-track 71`).
+- `src/experiments/bonus-try.ts <stage>`: from frame 2000 of the run, `$71` = 4 and `$E0` = the
+  stage, right held: the starfield, then "WELCOME SPECIAL STAGE" (`runs/bonus-2a/`), the stage's
+  header loaded (`$75` = `$92C5` for `$2A`), a timer counting down. Each stage's layout was then
+  checked by `bonus-check.ts`: **`$2D` 100 % of 498 046 tiles**, `$2E` 92.5 % (the ball breaks the
+  coloured blocks). The two that scroll (`$2A` clouds, `$2B` pipes) say 16 pages but match best
+  read as 2 and 1 pages looped (95.6 %, 86.6 %): drawn that long (`level.ts LOOP_PAGES`), the
+  loop in the debt.
+
+## 8. The objects (`src/objects-table.ts`, `src/kind-names.ts`, `src/objects-preview.ts`)
+
+- 16 slots, arrays at `$05B0 + $10·field` (`$0600` flags, `$0610` x, `$0620` y, `$0630` frame,
+  `$0640` sprite set, `$0650` kind, `$05B0` what it carries). The spawner `$F4C9` sets the kind from
+  `$11` at `$F5CE`, the same number picking the kind's record in bank 8 (`$8003 + 2k`, `$F540`);
+  a kicked frog's drop is a new slot (`$B7F5`). Slot 0 is Jackie.
+- `objects-table.ts 2` (every 2nd frame, `runs/objects.log`): the drawer `$C353` (X = the slot)
+  owns the sprites it writes to `$0200`; the page is taken at the `$4014` DMA, with the CHR shadows
+  `$07E0-$07E5`. **105 kinds** (+ Jackie), 101 drawn (`$08`, `$09`, `$36`, `$74` never drawn);
+  `out/levels/kinds.json` names and groups them (bosses: the kinds met where `$39` runs, areas `$08`,
+  `$0C`, `$10`, `$16`, `$1E`, `$20`, `cells-track 39,c5`).
+
+## 9. The items: frogs, special moves, bowls, orbs, bells (`$DD0E`)
+
+- **Frogs** (kinds `$57`-`$5A`) drop an item when kicked (`$B7F5`): `$B880 + 8·(kind − $57) +
+  ($33 & 7)` (bank 9; `$33` random): `$57`: 42 3D 43 44 3D 42 41 3D; `$58`: eight `$3D`; `$59`: 44 42
+  43 43 42 44 43 42; `$5A`: 43 42 43 42 43 42 41 43.
+- **Special moves** (kinds `$41`-`$44`, `$DD75`): `$0706` = kind − `$40`, its uses `$0705` =
+  `$DFD3 + n`: `$41` 7, `$42` 9, `$43` 7, `$44` 7 (`$DFD4-$DFD7`); a use is `$CAD8 DEC $0705`. The
+  names are the Galoob code book's for those four bytes (fceux/KNOWN-CODES.md): `$DFD4` Tornado
+  Attack, `$DFD5` 180° Spin Kick, `$DFD6` 360° Spin Kick, `$DFD7` Sky Attack. The run takes `$41`
+  (7 uses at frame 1169) and `$42` (9 at 7364) (`cells-track 705,706`).
+- **The energy bowl** (kind `$3D`, `$CA61`): life `$0702` + 2, at most 6 (`$CA7C`). The TAS is never
+  hurt: `$0702` stays 6.
+- **Jade orbs** (kind `$3F`, `$CB89`): `$0704` + 1; at 30 it goes back to 0 (`$CBAA`), the five
+  balls `$0703` go up 5 (`$CA0E`, at most 5) and life is refilled (`$CA5D`, + 6). The run reaches 25.
+- **Bells** (kind `$3A`): §7. The other kinds `$3B`, `$3C`, `$3E`, `$40` of the table at `$DD99` do
+  nothing when taken (`$DDB9 RTS`).
