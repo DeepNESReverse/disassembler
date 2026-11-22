@@ -289,4 +289,20 @@ the game as FCEUX had it after movie frame f.
 - **The `$0E` "acorn in a crate"** is drawn grey (flashing) — another picture may suit it; `$3D/$3E`
   (zone E) were never drawn.
 - **The big red crates' handlers `$55-$5C`**: what each gives is not read.
-- **xrom art** (logo, cover, title animation) not made: the game page shows no art yet.
+- **xrom**: no title animation (`art.title`), no share image for the maps; the Capcom bio is unchecked.
+
+## 12. On the local xrom (not pushed)
+
+- `~/xrom/src/content/games.ts`: the game with Run, Maps, Hacks and Objects chapters (credit: Aglar,
+  TASVideos 1816M), `art` (logo, cover and heroes from `~/xrom-art-prep/out/chip-n-dale`, the recipe
+  `chip-n-dale.json`; the font from the cartridge by `src/xrom-art.ts`: the "ZONE x CLEAR!" card's
+  tiles, digits `$80-$89`, A-Z `$8A-$A3`, `!` `$A9` in CHR bank `$1D`, ink colour 1); a `RELEASES` row
+  (2026-11-22) in `src/components/site/model.ts`; Capcom's bio in `src/components/site/bios.ts`
+  (two Wikipedia sources, `checked: false`).
+- Files: `public/maps/chip-n-dale-s-rescue-rangers` (`src/public.ts`, then `repack-maps-png.mjs`),
+  `public/art/chip-n-dale-s-rescue-rangers` (`src/previews.ts`, `src/objects-preview.ts`,
+  `src/xrom-art.ts`, `tile-media.mjs`), `public/hacks/chip-n-dale-s-rescue-rangers` (`src/hacks.ts`).
+- Checked on :4100 (2026-11-22): the game page with its four cards, Run playing with the route and
+  the camera window, Maps, the Objects table (zones counted 1-11 by the table: its intro says which
+  is which), Hacks with the clips and the zone stills, `/studios/capcom`. Prettier, eslint and tsc
+  have nothing on the changed lines.

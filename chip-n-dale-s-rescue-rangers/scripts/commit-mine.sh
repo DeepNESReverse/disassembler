@@ -22,8 +22,16 @@ git update-index --add --cacheinfo 100644,$(git hash-object -w "$gm"),.gitmodule
 # README: HEAD's, plus this game's row if HEAD lacks it.
 rd=$(mktemp -t cnd-rd)
 git show HEAD:README.md > "$rd"
-if ! grep -q "\`$G/\`" "$rd"; then
-  row=$(grep "\`$G/\`" README.md)
+row=$(grep "\`$G/\`" README.md)
+if grep -q "\`$G/\`" "$rd"; then
+  python3 - "$rd" "$row" "$G" <<'Q'
+import sys
+p, row, g = sys.argv[1:4]
+lines = open(p).read().split('\n')
+lines = [row if f'`{g}/`' in l else l for l in lines]
+open(p, 'w').write('\n'.join(lines))
+Q
+else
   python3 - "$rd" "$row" <<'P'
 import sys
 p, row = sys.argv[1], sys.argv[2]

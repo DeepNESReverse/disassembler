@@ -19,7 +19,7 @@ One folder per game:
 | [`teenage-mutant-ninja-turtles-3/`](teenage-mutant-ninja-turtles-3) | Geesk, GJJJGJJJ and aiqiyou's two-player TAS captured in FCEUX and played on the headless NES in step with it; the levels next. |
 | [`teenage-mutant-ninja-turtles-2/`](teenage-mutant-ninja-turtles-2) | Baxter's one-player TAS converted from FCEU's old `.fcm`, captured in FCEUX and played on the headless NES in step with it; the levels next. |
 | [`battletoads-double-dragon/`](battletoads-double-dragon) | Lobsterzelda and feos's two-player TAS played on the headless NES in step with FCEUX (its sprite-0 waits, open bus and mid-line scroll as FCEUX has them); the levels next. |
-| [`chip-n-dale-s-rescue-rangers/`](chip-n-dale-s-rescue-rangers) | Aglar's one-player TAS captured in FCEUX and played on the headless NES in step with it, cycle for cycle; the zones next. |
+| [`chip-n-dale-s-rescue-rangers/`](chip-n-dale-s-rescue-rangers) | All eleven zones drawn from the cartridge and checked frame by frame, Aglar's TAS played over them in step with FCEUX, every kind of object and what lies under the crates, the known Game Genie codes checked and our own. |
 
 ## Getting it
 
