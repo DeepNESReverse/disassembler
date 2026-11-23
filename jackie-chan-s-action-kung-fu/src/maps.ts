@@ -9,8 +9,9 @@
  * last screen in one section shows Jackie where the next section's first shows him), so the next
  * section lies with its first camera place on the last one of the section before. The next area (after
  * the stage card) goes against the edge of the one before that Jackie leaves it by (the edge nearest
- * his last place, within EDGE px): two side-scrolling areas side by side, tops level; else lined up
- * with his place on leaving and on entering. A step that leaves by no edge, or whose piece would lie
+ * his last place, within EDGE px), side by side with the floors meeting (`floorAt`); where an edge
+ * has no floor, two side-scrolling areas tops level, else lined up with his place on leaving and on
+ * entering. A step that leaves by no edge, or whose piece would lie
  * over one already placed, becomes a link (the place left → the place entered) and its piece goes
  * below the rest. A layout the game uses several times in a row of sections (the river's connecting
  * shaft, area `$0F`) is placed for each use, the same picture. Pieces the run never enters go in a
@@ -23,7 +24,7 @@
  *   node --experimental-strip-types --no-warnings src/maps.ts   → out/levels/maps.json
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { pieces as levelPieces, type Header, type Piece as LevelPiece } from './level.ts';
+import { decodeMap, pieces as levelPieces, type Header, type Piece as LevelPiece } from './level.ts';
 import { distinctPieces } from './render.ts';
 
 export interface Piece {
@@ -119,6 +120,32 @@ export function knownId(id: string): string | null {
   return null;
 }
 
+/**
+ * The floor at a piece's left or right edge, in its pixels: in each of the 4 tile columns nearest
+ * the edge, the top of the run of solid tiles (a tile ≥ the header's `$B3`, the collision test at
+ * `$F943`) that reaches the map's bottom; the value most columns give. null where the bottom is not
+ * solid (a pit, water) in any of them.
+ */
+const floors = new Map<string, number | null>();
+function floorAt(id: string, edge: 'left' | 'right'): number | null {
+  const key = `${id} ${edge}`;
+  if (floors.has(key)) return floors.get(key)!;
+  const h = ALL.get(id)!.piece.h;
+  const m = decodeMap(h, h.lastPage + 1, h.vertical);
+  const counts = new Map<number, number>();
+  for (let k = 0; k < 4; k++) {
+    const tx = edge === 'left' ? k : m.w - 1 - k;
+    let ty = m.h - 1;
+    if (m.tiles[ty * m.w + tx] < h.solid) continue;
+    while (ty > 0 && m.tiles[(ty - 1) * m.w + tx] >= h.solid) ty--;
+    counts.set(ty * 8, (counts.get(ty * 8) ?? 0) + 1);
+  }
+  const best = [...counts].sort((p, q) => q[1] - p[1])[0];
+  const y = best ? best[0] : null;
+  floors.set(key, y);
+  return y;
+}
+
 type Rect = { x: number; y: number; w: number; h: number };
 const overlaps = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
@@ -156,8 +183,12 @@ function layStage(stage: number): PageLevel {
       const dist = { right: A.w - ex, left: ex, top: ey, bottom: A.h - ey };
       const edge = (Object.entries(dist) as [keyof typeof dist, number][]).filter(([, d]) => d <= EDGE).sort((p, q) => p[1] - q[1])[0]?.[0];
       const level = !ALL.get(a.id)!.piece.h.vertical && !ALL.get(v.id)!.piece.h.vertical;
-      if (edge === 'right') r = { x: A.x + A.w, y: level ? A.y : A.y + ey - ny, ...s };
-      else if (edge === 'left') r = { x: A.x - s.w, y: level ? A.y : A.y + ey - ny, ...s };
+      // Side by side, the floors meet: the floor at A's edge and at B's opposite edge (`floorAt`).
+      const fa = floorAt(a.id, edge === 'right' ? 'right' : 'left');
+      const fb = floorAt(v.id, edge === 'right' ? 'left' : 'right');
+      const side = fa !== null && fb !== null ? A.y + fa - fb : level ? A.y : A.y + ey - ny;
+      if (edge === 'right') r = { x: A.x + A.w, y: side, ...s };
+      else if (edge === 'left') r = { x: A.x - s.w, y: side, ...s };
       else if (edge === 'top') r = { x: A.x + ex - nx, y: A.y - s.h, ...s };
       else if (edge === 'bottom') r = { x: A.x + ex - nx, y: A.y + A.h, ...s };
       if (r && [...placed.values()].some((q) => overlaps(q, r!))) r = null;

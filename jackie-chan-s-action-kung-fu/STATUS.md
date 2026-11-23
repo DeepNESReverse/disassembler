@@ -126,7 +126,12 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
     him at 84,29; 16 → 16-1, 1f → 1f-1 alike). So the next section is laid with its first camera
     place on the last one of the section before.
   - The next area (after the stage card) goes against the edge Jackie left by (his last place within
-    160 px of it): two side-scrolling areas side by side, tops level; else lined up with his places.
+    160 px of it). Side by side the floors meet (2026-11-23, the user saw area 1's ground and area 2's
+    16 px apart): at each edge, in the 4 nearest tile columns, the top of the solid run (tiles ≥ the
+    header's `$B3`, `$F943`) that reaches the map's bottom; e.g. area 2 sits 16 px above area 1, 1c
+    96 px above 1b. Where an edge's bottom is not solid (05's spikes, water) two side-scrolling areas
+    keep their tops level; else they are lined up with Jackie's places. Every side-by-side seam was
+    looked at in crops (17 seams).
   - Where that would lie over a map already placed, or no edge was left by, the step is a link (a blue
     line on the page, with the names) and the map goes below. Stages 1 and 2 glue with no link; stage 3
     5 links (the sky ride turns back over itself), stage 4 2, stage 5 2. The river's shaft (17-1) is
