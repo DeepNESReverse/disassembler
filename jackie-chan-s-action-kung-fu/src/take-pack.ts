@@ -13,8 +13,8 @@
  *   line, x u16, y at line 0 u16)
  * and the frame's sound-chip writes (owner 0: music and effects are not told apart yet, STATUS debt).
  *
- * The place: the piece whose layout the RAM holds (check.ts `pieceOf`) and line 0's world place in
- * it: horizontal, the camera `$7A:$5F` moved to the scroll line 0 was drawn with, and the nametable
+ * The place: the piece on screen (`pieceOf`, as visits.ts tells it) where maps.ts glued it, and line
+ * 0's world place in it: horizontal, the camera `$7A:$5F` moved to the scroll line 0 was drawn with, and the nametable
  * row; vertical, the camera `$7B:$63` of the frame before (STATUS §5). Shown: rendering on and the
  * frame's tiles agree with the map there on more than half of the field.
  *
@@ -27,9 +27,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { Run } from './run.ts';
-import { decodeMap, pieces, type MapData, type Piece as LevelPiece } from './level.ts';
-import { LEVELS, placeOf, size } from './maps.ts';
-import { distinctPieces } from './render.ts';
+import { decodeMap, entryOfArea, header, pieces, SECTION_AREAS, type MapData, type Piece as LevelPiece } from './level.ts';
+import { knownId, LEVELS, placeOf, size } from './maps.ts';
 import { BANKS, FIELD_TOP, MAP, NT, OAM, PAL, RUNS, SCROLL, SIZE } from './take-pack-layout.ts';
 
 const run = new Run();
@@ -112,13 +111,21 @@ function matching(zn: MapData, x: number, y: number): number {
 const near = (d: number, n: number) => ((((d % n) + n + n / 2) % n) - n / 2);
 
 const all = pieces();
-/** The drawn piece a layout is shown on (restart areas reuse an earlier one: distinctPieces). */
-const drawnAs = new Map<string, string>();
-for (const { piece, sameAs } of distinctPieces()) drawnAs.set(piece.id, sameAs ?? piece.id);
+const h2 = (n: number) => n.toString(16).padStart(2, '0');
+/**
+ * The piece on screen, as src/experiments/visits.ts tells it (the page's gluing is made from that):
+ * the area `$C5` whose header the loader's pointer `$75/$76` holds, in play (`$71` = 2), and its
+ * section `$0732` (an id past the area's list is its last section's: maps.ts `knownId`).
+ */
 function pieceOf(r: Uint8Array): LevelPiece | null {
-  const layout = r[0x21] | (r[0x22] << 8);
-  const blocks = r[0x7f] | (r[0x80] << 8);
-  return all.find((p) => p.h.bank === r[0x87] && p.h.layout === layout && p.h.blocks === blocks) ?? null;
+  if (r[0x71] !== 2) return null;
+  const c5 = r[0xc5];
+  const e = entryOfArea(c5);
+  const h = header(e);
+  if (h.at < 0x8000 || (r[0x75] | (r[0x76] << 8)) !== h.at) return null;
+  const k = SECTION_AREAS.has(c5) ? r[0x732] : 0;
+  const id = knownId(`${h2(e)}${k ? `-${k}` : ''}`);
+  return all.find((p) => p.id === id) ?? null;
 }
 const maps = new Map<string, MapData>();
 const mapOf = (p: LevelPiece) => {
@@ -158,7 +165,7 @@ for (let f = 0; f <= total; f++) {
   if (f > 0) run.to(f);
   const r = m.ram;
   const piece = pieceOf(r);
-  const id = piece ? drawnAs.get(piece.id)! : null;
+  const id = piece ? piece.id : null;
   const place = id ? placeOf(id) : null;
   const n = place ? place.n : 0;
   state[0] = n;

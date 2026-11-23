@@ -208,7 +208,7 @@ page = mountRunPage({
       label: 'names',
       colour: '#cfd4de',
       checked: true,
-      title: 'Which area each map is: the stage, and the area cell $C5 as the cartridge numbers it (a part: a section the game switches to midway)',
+      title: 'Which area each map is: the stage, and the area cell $C5 as the cartridge numbers it (a part: a section the game switches to midway); and, as blue lines, the steps of the run where one map could not be glued to the next',
     }),
   onPick: () => showLayers(),
   onZoom: () => showLayers(),
@@ -224,7 +224,17 @@ function showLayers() {
   const lv = MAPS[page.cur - 1];
   const pass = document.getElementById('passLayer');
   const cap = document.getElementById('capLayer');
-  pass.innerHTML = '';
+  // The steps of the run that could not be glued (maps.ts): a line from where Jackie leaves a map to
+  // the yellow dot where the next one takes him in; shown with the names.
+  if (document.getElementById('capBox').checked && lv.links.length) {
+    const arcs = lv.links.map((l) => {
+      const x1 = l.from.x * z, y1 = l.from.y * z, x2 = l.to.x * z, y2 = l.to.y * z;
+      const mx = (x1 + x2) / 2 + (y2 - y1) * 0.15, my = (y1 + y2) / 2 - (x2 - x1) * 0.15;
+      const d = `M${x1},${y1} Q${mx},${my} ${x2},${y2}`;
+      return `<path class="lnb" d="${d}"/><path class="ln" d="${d}"><title>${l.from.piece} → ${l.to.piece}</title></path><circle class="out" cx="${x2}" cy="${y2}" r="4"/>`;
+    });
+    pass.innerHTML = `<svg width="${lv.w * z}" height="${lv.h * z}">${arcs.join('')}</svg>`;
+  } else pass.innerHTML = '';
   const hid = document.getElementById('hidLayer');
   const unseen = lv.pieces.flatMap((p) => p.unseen.map((u) => ({ ...u, x: p.x + u.x, y: p.y + u.y })));
   document.getElementById('hidN').textContent = `(${unseen.length})`;

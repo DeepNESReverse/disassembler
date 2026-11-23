@@ -1,0 +1,69 @@
+/**
+ * The pieces the run goes through, in order (STATUS §6), for gluing a stage's maps together: per
+ * stay in a piece, its first and last frame, Jackie's place in the piece's pixels and the camera's
+ * top-left on entering and on leaving. The piece is the area `$C5` whose header the loader's
+ * pointer `$75/$76` still holds (not the stage card's), and in an area with sections the section
+ * `$0732` (STATUS §4). Jackie's place: horizontal, the camera `$7A:$5F` + his screen x `$0610`, y
+ * `$0620`; vertical, x `$0610`, the camera `$7B:$63` + `$0620`. Stays under 10 frames are dropped.
+ *   node --experimental-strip-types --no-warnings src/experiments/visits.ts   → out/levels/visits.json
+ */
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { entryOfArea, header, sections, SECTION_AREAS } from '../level.ts';
+import { Run } from '../run.ts';
+
+export interface Visit {
+  id: string;
+  c5: number;
+  from: number;
+  to: number;
+  enter: [number, number];
+  exit: [number, number];
+  /** The camera's top-left in the piece on entering and on leaving. */
+  camIn: [number, number];
+  camOut: [number, number];
+  /** The camera's furthest right (x + 256) and bottom (y + 192) in the piece. */
+  reach: [number, number];
+}
+
+const run = new Run();
+const m = run.m;
+const r = m.ram;
+const h2 = (n: number) => n.toString(16).padStart(2, '0');
+function pieceId(): { id: string; c5: number; vertical: boolean } | null {
+  const c5 = r[0xc5];
+  if (r[0x71] !== 2 || r[0x72] !== 3) return null;
+  const e = entryOfArea(c5);
+  const h = header(e);
+  if ((r[0x75] | (r[0x76] << 8)) !== h.at || h.at < 0x8000) return null;
+  const k = SECTION_AREAS.has(c5) ? r[0x732] : 0;
+  // The piece's own orientation (its header's), not `$AB`'s, which turns later than the layout.
+  const list = sections(h, c5);
+  const vertical = k ? list[Math.min(k, list.length) - 1].vertical : h.vertical;
+  return { id: `${h2(e)}${k ? `-${k}` : ''}`, c5, vertical };
+}
+const visits: Visit[] = [];
+let cur: Visit | null = null;
+for (let f = 41; f < run.pads.length; f++) {
+  run.to(f);
+  const p = pieceId();
+  if (!p) continue;
+  const x = p.vertical ? r[0x610] : ((r[0x7a] << 24) >> 16) + r[0x5f] + r[0x610];
+  const y = p.vertical ? r[0x7b] * 256 + r[0x63] + r[0x620] : r[0x620];
+  const cam: [number, number] = p.vertical ? [0, r[0x7b] * 256 + r[0x63]] : [((r[0x7a] << 24) >> 16) + r[0x5f], 0];
+  if (!cur || cur.id !== p.id) {
+    if (cur && cur.to - cur.from >= 10) visits.push(cur);
+    cur = { id: p.id, c5: p.c5, from: f, to: f, enter: [x, y], exit: [x, y], camIn: cam, camOut: cam, reach: [0, 0] };
+  }
+  // The first frames after a section switch can still hold the old camera (1f-1's first frame has
+  // area $16's x 4608): the place on entering is taken 3 frames in.
+  if (f - cur.from === 3) (cur.enter = [x, y]), (cur.camIn = cam);
+  cur.to = f;
+  cur.exit = [x, y];
+  cur.camOut = cam;
+  cur.reach = [Math.max(cur.reach[0], cam[0] + 256), Math.max(cur.reach[1], cam[1] + 192)];
+}
+if (cur && cur.to - cur.from >= 10) visits.push(cur);
+mkdirSync('out/levels', { recursive: true });
+writeFileSync('out/levels/visits.json', JSON.stringify(visits, null, 1) + '\n');
+for (const v of visits)
+  console.log(`${v.id} ($${h2(v.c5)}): ${v.from}-${v.to}, in at ${v.enter.join(',')} (camera ${v.camIn.join(',')}), out at ${v.exit.join(',')} (camera ${v.camOut.join(',')}), reach ${v.reach.join(',')}`);

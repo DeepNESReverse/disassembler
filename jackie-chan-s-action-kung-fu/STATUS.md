@@ -114,13 +114,29 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
 
 - `maps.ts`: one page level per stage as the game counts them (`$9B5D` compares `$C5` with `$03`,
   `$0A`, `$0E`, `$11`, `$18`: stages 1-5 are areas 1-9, `$0A`-`$0D`, `$0E`-`$10`, `$11`-`$17`,
-  `$18`-`$21`), then the bonus stages; each piece left to right in the game's order, a new row past
-  5 200 px. The screens between areas (title, the stage card `$22`, the starfield `$29`, the score
-  `$2F`, `$30`) are not drawn.
+  `$18`-`$21`), then the bonus stages. The screens between areas (title, the stage card `$22`, the
+  starfield `$29`, the score `$2F`, `$30`) are not drawn.
+- **A stage's maps are glued as the run goes through them** (2026-11-23). `src/experiments/visits.ts`
+  → `out/levels/visits.json`: the run's 61 stays in a piece (area `$C5` whose header `$75/$76` holds,
+  section `$0732`), each with Jackie's place and the camera on entering (3 frames in: 1f-1's first
+  frames still hold area `$16`'s camera) and on leaving. `$0732` counts on past an area's last section
+  without a new layout (16-13, 17-11, 27-3 are 16-12, 17-10, 27-2 still).
+  - A section switch keeps the screen: Jackie stands on the last screen of a section where he stands
+    on the next section's first (0b → 0b-1: camera 510,0 with Jackie at screen 80,34; camera 0,0 with
+    him at 84,29; 16 → 16-1, 1f → 1f-1 alike). So the next section is laid with its first camera
+    place on the last one of the section before.
+  - The next area (after the stage card) goes against the edge Jackie left by (his last place within
+    160 px of it): two side-scrolling areas side by side, tops level; else lined up with his places.
+  - Where that would lie over a map already placed, or no edge was left by, the step is a link (a blue
+    line on the page, with the names) and the map goes below. Stages 1 and 2 glue with no link; stage 3
+    5 links (the sky ride turns back over itself), stage 4 2, stage 5 2. The river's shaft (17-1) is
+    laid at each of its five uses.
+  - Area 8's camera reaching x 765 (512 drawn) is the shake after the boss: it flips between 257 and
+    509, and a third page matches 163 of 768 tiles (`runs/wide09.ts`): area 8 has two pages.
 - `take-pack.ts` (Tiny Toon's, the place from this game's cells): per movie frame the frame's state
   (nametables, CHR banks by line, sprites, palette, scroll by line) and the sound-chip writes;
-  **55 211 of 59 427 frames** are laid on the maps (stage 1 11 646, 2 7 423, 3 10 560, 4 7 549,
-  5 18 033). Jackie's path is slot 0's `$0610/$0620` on the field's place. `out/levels/seen.json`:
+  **54 690 of 59 427 frames** are laid on the glued maps (stage 1 11 476, 2 7 351, 3 10 494, 4 7 452,
+  5 17 917; 2026-11-23, the piece told as visits.ts tells it). Jackie's path is slot 0's `$0610/$0620` on the field's place. `out/levels/seen.json`:
   the 32-px blocks the camera's field covered.
 - The page (`src/play/server.ts`, port 4385, launch.json `maps-jackie-chan-s-action-kung-fu`) is the
   shared maps-run page; checked in the browser on 2026-11-22: the camera window's frame sits on the
@@ -247,8 +263,8 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   each page; the + 16 of `vertical-match.ts`); the vertical pieces' check is by matching, not by line.
 - **The two scrolling bonus stages** (`$2A`, `$2B`): how the game loops their layout (drawn 2 and 1
   pages, 95.6 % / 86.6 % matched).
-- **Sections are separate pieces**: the sky ride (area `$0E`, 13 pieces) and the river (area `$0F`)
-  are not glued into one road; the page shows them side by side.
+- **The sky ride's turns**: area `$0E`'s sections turn back over each other, so 5 of its steps are
+  links, not glued (§6).
 - **The spawn lists** (`$8A/$8B`, `$AC/$AD` of the header are likely them): not decoded; the objects
   table is read off the run, so kinds the run never meets (e.g. the bowl `$3D`, area `$17`'s) are not
   in it.

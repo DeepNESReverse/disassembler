@@ -2,9 +2,20 @@
  * The maps the page shows (its levels), in the game's order (STATUS §6): one page level per stage,
  * the stages as the game counts them (`$9B5D`: areas below `$0A`, `$0E`, `$11`, `$18` and the rest),
  * then the bonus stages (`$2A`-`$2E`, STATUS §7). A piece is one layout drawn whole
- * (out/levels/<id>.png, src/render.ts): an area or one of its sections, laid left to right in the
- * game's order, a new row past LIMIT px. Areas that only reuse an earlier layout (the restart areas
- * `$23`-`$28`) are not drawn twice.
+ * (out/levels/<id>.png, src/render.ts): an area or one of its sections.
+ *
+ * **A stage's pieces are glued as the run goes through them** (out/levels/visits.json,
+ * src/experiments/visits.ts): the first at the origin. A section switch keeps the screen (the camera's
+ * last screen in one section shows Jackie where the next section's first shows him), so the next
+ * section lies with its first camera place on the last one of the section before. The next area (after
+ * the stage card) goes against the edge of the one before that Jackie leaves it by (the edge nearest
+ * his last place, within EDGE px): two side-scrolling areas side by side, tops level; else lined up
+ * with his place on leaving and on entering. A step that leaves by no edge, or whose piece would lie
+ * over one already placed, becomes a link (the place left → the place entered) and its piece goes
+ * below the rest. A layout the game uses several times in a row of sections (the river's connecting
+ * shaft, area `$0F`) is placed for each use, the same picture. Pieces the run never enters go in a
+ * row at the bottom. Areas that only reuse an earlier layout (the restart areas `$23`-`$28`) are not
+ * drawn.
  *
  * What a player never sees (`unseen`): the pieces the run never shows (from out/levels/seen.json,
  * written by take-pack.ts: the camera's field over the run, in 32-px blocks), whole pieces the run
@@ -12,7 +23,7 @@
  *   node --experimental-strip-types --no-warnings src/maps.ts   → out/levels/maps.json
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { type Header, type Piece as LevelPiece } from './level.ts';
+import { pieces as levelPieces, type Header, type Piece as LevelPiece } from './level.ts';
 import { distinctPieces } from './render.ts';
 
 export interface Piece {
@@ -29,17 +40,32 @@ export interface Piece {
   /** What a player never sees there (STATUS §7), in the piece's pixels. */
   unseen: { x: number; y: number; w: number; h: number; why: string }[];
 }
+export interface Link {
+  from: { piece: string; x: number; y: number };
+  to: { piece: string; x: number; y: number };
+}
 export interface PageLevel {
   n: number;
   label: string;
   w: number;
   h: number;
   pieces: Piece[];
-  links: never[];
+  links: Link[];
+}
+interface Visit {
+  id: string;
+  c5: number;
+  from: number;
+  to: number;
+  enter: [number, number];
+  exit: [number, number];
+  camIn: [number, number];
+  camOut: [number, number];
 }
 
 const GAP = 48;
-const LIMIT = 5200;
+/** How near an edge Jackie's last place must be for the next piece to be glued there. */
+const EDGE = 160;
 const h2 = (n: number) => n.toString(16).padStart(2, '0');
 
 /** The stage an area is in (`$9B5D`), 1-5; 6 the bonus stages; 0 the screens between (not drawn). */
@@ -54,6 +80,7 @@ export const size = (h: Header) => ({ w: h.vertical ? 256 : 256 * (h.lastPage + 
 
 /** The 32-px blocks the run's camera showed, per piece (take-pack.ts). */
 const SEEN: Record<string, string[]> = existsSync('out/levels/seen.json') ? JSON.parse(readFileSync('out/levels/seen.json', 'utf8')) : {};
+const VISITS: Visit[] = existsSync('out/levels/visits.json') ? JSON.parse(readFileSync('out/levels/visits.json', 'utf8')) : [];
 
 function unseenOf(p: LevelPiece, w: number, h: number): Piece['unseen'] {
   const stage = stageOf(p.c5);
@@ -75,46 +102,104 @@ function unseenOf(p: LevelPiece, w: number, h: number): Piece['unseen'] {
   return out;
 }
 
-export const LEVELS: PageLevel[] = [];
+/** Every piece by id (sections included, also those that reuse a layout), and its picture. */
+const ALL = new Map<string, { piece: LevelPiece; src: string }>();
 {
-  const byStage = new Map<number, LevelPiece[]>();
-  for (const { piece, sameAs } of distinctPieces()) {
-    if (sameAs) continue;
-    const s = stageOf(piece.c5);
-    if (!s) continue;
-    if (!byStage.has(s)) byStage.set(s, []);
-    byStage.get(s)!.push(piece);
-  }
-  for (const [stage, list] of [...byStage].sort((a, b) => a[0] - b[0])) {
-    const pieces: Piece[] = [];
-    let x = 0;
-    let y = 0;
-    let shelf = 0;
-    for (const p of list) {
-      const { w, h } = size(p.h);
-      if (x > 0 && x + w > LIMIT) {
-        y += shelf + GAP;
-        x = 0;
-        shelf = 0;
-      }
-      const label = `${STAGE_NAMES[stage]} — area $${h2(p.c5)}${p.section ? ` part ${p.section + 1}` : ''}`;
-      pieces.push({ id: p.id, label, src: `${p.id}.png`, x, y, w, h, c5: p.c5, section: p.section, vertical: p.h.vertical, unseen: unseenOf(p, w, h) });
-      x += w + GAP;
-      shelf = Math.max(shelf, h);
-    }
-    const w = Math.max(...pieces.map((q) => q.x + q.w));
-    LEVELS.push({ n: LEVELS.length + 1, label: STAGE_NAMES[stage], w, h: y + shelf, pieces, links: [] });
-  }
+  const drawn = new Map(distinctPieces().map(({ piece, sameAs }) => [piece.id, sameAs ?? piece.id]));
+  for (const p of levelPieces()) ALL.set(p.id, { piece: p, src: `${drawn.get(p.id) ?? p.id}.png` });
+}
+/**
+ * The piece a stay is in: `$0732` counts on past an area's last section without a new layout
+ * (16-13, 17-11, 27-3 of visits.json), so an id past the list is the last section's.
+ */
+export function knownId(id: string): string | null {
+  if (ALL.has(id)) return id;
+  const [e, k] = id.split('-');
+  for (let j = Number(k) - 1; j >= 0 && k; j--) if (ALL.has(j ? `${e}-${j}` : e)) return j ? `${e}-${j}` : e;
+  return null;
 }
 
-/** The page level and the piece with that id. */
+type Rect = { x: number; y: number; w: number; h: number };
+const overlaps = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+function layStage(stage: number): PageLevel {
+  const ids = [...ALL.values()].filter(({ piece }) => stageOf(piece.c5) === stage).map(({ piece }) => piece.id);
+  const chain: Visit[] = [];
+  for (const v of VISITS) {
+    const id = knownId(v.id);
+    if (!id || !ids.includes(id)) continue;
+    const last = chain[chain.length - 1];
+    if (last && last.id === id) (last.exit = v.exit), (last.camOut = v.camOut), (last.to = v.to);
+    else chain.push({ ...v, id });
+  }
+  const placed = new Map<string, Rect>();
+  const links: Link[] = [];
+  const bottom = () => Math.max(0, ...[...placed.values()].map((r) => r.y + r.h));
+  const left = () => Math.min(0, ...[...placed.values()].map((r) => r.x));
+  const sizeOf = (id: string) => size(ALL.get(id)!.piece.h);
+  chain.forEach((v, i) => {
+    if (placed.has(v.id)) return;
+    const s = sizeOf(v.id);
+    if (i === 0) return void placed.set(v.id, { x: 0, y: 0, ...s });
+    const a = chain[i - 1];
+    const A = placed.get(a.id)!;
+    const [ex, ey] = a.exit;
+    const [nx, ny] = v.enter;
+    let r: Rect | null = null;
+    if (a.c5 === v.c5) {
+      // A section switch keeps the screen: the last screen of A is the first of B (Jackie at the same
+      // place on it, visits.json), so B lies with its first camera on A's last; it may cover that
+      // one screen of A, nothing else.
+      r = { x: A.x + a.camOut[0] - v.camIn[0], y: A.y + a.camOut[1] - v.camIn[1], ...s };
+      if ([...placed].some(([id, q]) => id !== a.id && overlaps(q, r!))) r = null;
+    } else {
+      const dist = { right: A.w - ex, left: ex, top: ey, bottom: A.h - ey };
+      const edge = (Object.entries(dist) as [keyof typeof dist, number][]).filter(([, d]) => d <= EDGE).sort((p, q) => p[1] - q[1])[0]?.[0];
+      const level = !ALL.get(a.id)!.piece.h.vertical && !ALL.get(v.id)!.piece.h.vertical;
+      if (edge === 'right') r = { x: A.x + A.w, y: level ? A.y : A.y + ey - ny, ...s };
+      else if (edge === 'left') r = { x: A.x - s.w, y: level ? A.y : A.y + ey - ny, ...s };
+      else if (edge === 'top') r = { x: A.x + ex - nx, y: A.y - s.h, ...s };
+      else if (edge === 'bottom') r = { x: A.x + ex - nx, y: A.y + A.h, ...s };
+      if (r && [...placed.values()].some((q) => overlaps(q, r!))) r = null;
+    }
+    if (!r) {
+      r = { x: left(), y: bottom() + GAP, ...s };
+      links.push({ from: { piece: a.id, x: A.x + ex, y: A.y + ey }, to: { piece: v.id, x: r.x + nx, y: r.y + ny } });
+    }
+    placed.set(v.id, r);
+  });
+  // The pieces the run never enters: a row at the bottom.
+  let x = left();
+  const y = bottom() + GAP;
+  for (const id of ids) {
+    if (placed.has(id) || ALL.get(id)!.src !== `${id}.png`) continue;
+    const s = sizeOf(id);
+    placed.set(id, { x, y, ...s });
+    x += s.w + GAP;
+  }
+  const x0 = Math.min(...[...placed.values()].map((r) => r.x));
+  const y0 = Math.min(...[...placed.values()].map((r) => r.y));
+  const list: Piece[] = [...placed].map(([id, r]) => {
+    const { piece: p, src } = ALL.get(id)!;
+    const label = `${STAGE_NAMES[stage]} — area $${h2(p.c5)}${p.section ? ` part ${p.section + 1}` : ''}`;
+    return { id, label, src, x: r.x - x0, y: r.y - y0, w: r.w, h: r.h, c5: p.c5, section: p.section, vertical: p.h.vertical, unseen: unseenOf(p, r.w, r.h) };
+  });
+  for (const l of links) (l.from.x -= x0), (l.from.y -= y0), (l.to.x -= x0), (l.to.y -= y0);
+  return { n: 0, label: STAGE_NAMES[stage], w: Math.max(...list.map((q) => q.x + q.w)), h: Math.max(...list.map((q) => q.y + q.h)), pieces: list, links };
+}
+
+export const LEVELS: PageLevel[] = [1, 2, 3, 4, 5, 6].map((stage, i) => ({ ...layStage(stage), n: i + 1 }));
+
+/** The page level and the piece with that id (a stay's id past an area's last section: `knownId`). */
 export function placeOf(id: string): { n: number; piece: Piece } | null {
-  for (const l of LEVELS) for (const piece of l.pieces) if (piece.id === id) return { n: l.n, piece };
+  const k = knownId(id);
+  for (const l of LEVELS) for (const piece of l.pieces) if (piece.id === k) return { n: l.n, piece };
   return null;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   mkdirSync('out/levels', { recursive: true });
   writeFileSync('out/levels/maps.json', JSON.stringify({ levels: LEVELS }, null, 1) + '\n');
-  for (const l of LEVELS) console.log(`${l.n} ${l.label}: ${l.w} × ${l.h}, ${l.pieces.length} maps (${l.pieces.map((p) => p.id).join(', ')}), ${l.pieces.reduce((n, p) => n + p.unseen.length, 0)} unseen boxes`);
+  for (const l of LEVELS)
+    console.log(`${l.n} ${l.label}: ${l.w} × ${l.h}, ${l.pieces.length} maps, ${l.links.length} links (${l.links.map((k) => `${k.from.piece}→${k.to.piece}`).join(' ')}), ${l.pieces.reduce((n, p) => n + p.unseen.length, 0)} unseen boxes`);
 }
