@@ -190,7 +190,7 @@ page = mountRunPage({
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
   effectsTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
-  css: '.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}#passLayer svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}#passLayer .ln{fill:none;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:.9}#passLayer .lnb{fill:none;stroke:#000;stroke-width:5;vector-effect:non-scaling-stroke;opacity:.5}#passLayer .door{fill:#3ad1ff33;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .goal{fill:#ffcf3a44;stroke:#ffcf3a;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .out{fill:#ffcf3a;stroke:#000;stroke-width:1.5;vector-effect:non-scaling-stroke}#passLayer .num{font:bold 13px system-ui;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px}#hidLayer div{position:absolute;pointer-events:none;border:2px dashed #d070ff;background:repeating-linear-gradient(45deg,#d070ff55 0 6px,#0000 6px 12px)}',
+  css: '.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}#passLayer svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}#passLayer .ln{fill:none;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:.9}#passLayer .lnb{fill:none;stroke:#000;stroke-width:5;vector-effect:non-scaling-stroke;opacity:.5}#passLayer .door{fill:#3ad1ff33;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .goal{fill:#ffcf3a44;stroke:#ffcf3a;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .out{fill:#ffcf3a;stroke:#000;stroke-width:1.5;vector-effect:non-scaling-stroke}#passLayer .num{font:bold 13px system-ui;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px}#hidLayer div{position:absolute;pointer-events:none;border:2px dashed #d070ff;background:repeating-linear-gradient(45deg,#d070ff55 0 6px,#0000 6px 12px)}#pieces img.sel{outline:2px solid #4cc9f0;opacity:.75;z-index:1}#pieces img.moved{outline:1px dashed #4cc9f0}',
   layersAbove: '<div id="hidLayer"></div><div id="passLayer"></div><div id="capLayer"></div>',
   headerHtml:
     iconToggle({
@@ -209,7 +209,17 @@ page = mountRunPage({
       colour: '#cfd4de',
       checked: true,
       title: 'Which area each map is: the stage, and the area cell $C5 as the cartridge numbers it (a part: a section the game switches to midway); and, as blue lines, the steps of the run where one map could not be glued to the next',
-    }),
+    }) +
+    // The workshop's seam editor (not on the site), after Cliffhanger's.
+    (PUBLIC
+      ? ''
+      : iconToggle({
+          id: 'seamBox',
+          label: 'seams',
+          colour: '#4cc9f0',
+          title: 'Set the seams by eye: click a map, move it with the arrows (8 px; with Shift 1 px) — the maps glued after it move along — then Save',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/><path d="M9 12h6M13 10l2 2-2 2"/></svg>',
+        }) + '<span id="seamUi" hidden><span id="seamInfo" class="legend"></span> <button id="seamSave">Save</button> <button id="seamUndo">Reset this map</button></span>'),
   onPick: () => showLayers(),
   onZoom: () => showLayers(),
   onMouse: (x, y) => {
@@ -255,3 +265,103 @@ function showLayers() {
 document.getElementById('capBox').onchange = showLayers;
 document.getElementById('hidBox').onchange = showLayers;
 showLayers();
+
+// ---------------------------------------------------------------- the seams, set by eye (workshop)
+// After Cliffhanger's editor. A map of the stage moves by the arrows; the maps glued after it (maps.ts
+// `gluedTo`, followed on) move along. Save sends every map's shift (the ones set before included) to
+// the server: data/joins-user.json, maps.ts lays the stages anew, the run is re-packed in the
+// background (src/play/server.ts).
+if (!PUBLIC) {
+  const box = document.getElementById('seamBox');
+  const ui = document.getElementById('seamUi');
+  const info = document.getElementById('seamInfo');
+  /** Every map's shift by the user, by id: as maps.json has them, plus what is moved here. */
+  const user = {};
+  for (const l of MAPS) for (const p of l.pieces) if (p.user) user[p.id] = { ...p.user };
+  const moved = new Set();
+  let sel = -1;
+  const imgs = () => [...document.querySelectorAll('#pieces img')];
+  const lv = () => MAPS[page.cur - 1];
+  /** The map and every map glued after it, on and on. */
+  const withGlued = (id) => {
+    const out = new Set([id]);
+    for (let grew = true; grew; ) {
+      grew = false;
+      for (const p of lv().pieces) if (p.gluedTo && out.has(p.gluedTo) && !out.has(p.id)) out.add(p.id), (grew = true);
+    }
+    return out;
+  };
+  const show = () => {
+    imgs().forEach((im, i) => {
+      im.classList.toggle('sel', box.checked && i === sel);
+      im.classList.toggle('moved', box.checked && !!user[lv().pieces[i]?.id]);
+    });
+    if (!box.checked) return void (info.textContent = '');
+    if (sel < 0) return void (info.textContent = 'click a map');
+    const p = lv().pieces[sel];
+    const u = user[p.id] ?? { dx: 0, dy: 0 };
+    info.textContent = `${p.label} (${p.id}): moved ${u.dx}, ${u.dy}${moved.size ? ` — ${moved.size} not saved` : ''}`;
+  };
+  box.onchange = () => {
+    ui.hidden = !box.checked;
+    sel = -1;
+    show();
+  };
+  document.getElementById('stage').addEventListener('click', (e) => {
+    if (!box.checked) return;
+    const r = document.getElementById('stage').getBoundingClientRect();
+    const x = (e.clientX - r.left) / page.z, y = (e.clientY - r.top) / page.z;
+    // The topmost map under the click: the later one where two overlap.
+    const list = imgs();
+    sel = -1;
+    for (let i = list.length - 1; i >= 0; i--) {
+      const im = list[i];
+      const px = +im.dataset.x, py = +im.dataset.y, w = +im.dataset.w, h = lv().pieces[i].h;
+      if (x >= px && x < px + w && y >= py && y < py + h) {
+        sel = i;
+        break;
+      }
+    }
+    show();
+  });
+  const move = (ddx, ddy) => {
+    const p = lv().pieces[sel];
+    const u = (user[p.id] ??= { dx: 0, dy: 0 });
+    u.dx += ddx;
+    u.dy += ddy;
+    moved.add(p.id);
+    const group = withGlued(p.id);
+    const list = imgs();
+    lv().pieces.forEach((q, i) => {
+      if (!group.has(q.id)) return;
+      list[i].dataset.x = +list[i].dataset.x + ddx;
+      list[i].dataset.y = +list[i].dataset.y + ddy;
+    });
+    page.zoomed();
+    show();
+  };
+  addEventListener('keydown', (e) => {
+    if (!box.checked || sel < 0 || !e.key.startsWith('Arrow')) return;
+    e.preventDefault();
+    const step = e.shiftKey ? 1 : 8;
+    move(e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0, e.key === 'ArrowUp' ? -step : e.key === 'ArrowDown' ? step : 0);
+  });
+  document.getElementById('seamUndo').onclick = () => {
+    if (sel < 0) return;
+    const u = user[lv().pieces[sel].id];
+    if (u) move(-u.dx, -u.dy);
+  };
+  document.getElementById('seamSave').onclick = async () => {
+    const out = {};
+    for (const [id, u] of Object.entries(user)) if (u.dx || u.dy) out[id] = u;
+    info.textContent = 'saving…';
+    const r = await fetch('/joins', { method: 'POST', body: JSON.stringify(out) });
+    if (!r.ok) return void (info.textContent = `not saved: ${await r.text()}`);
+    info.textContent = 'saved: the maps are laid anew; the run is being re-packed (about 4 minutes), then reload';
+    moved.clear();
+    const wait = setInterval(async () => {
+      const s = await (await fetch('/joins/state')).json();
+      if (!s.packing) clearInterval(wait), location.reload();
+    }, 5000);
+  };
+}

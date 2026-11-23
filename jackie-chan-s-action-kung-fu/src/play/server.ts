@@ -7,9 +7,15 @@
  * /rom the cartridge;
  * /src/… this repo's modules; /xrom-libs/nes/… the palette and @xromdev/apu; /chr the cartridge's
  * pattern tables, read in place (the ROM is never copied).
+ *
+ * POST /joins (after Cliffhanger's): the seams set by eye on the page ({ "<piece id>": { dx, dy } })
+ * into data/joins-user.json; src/maps.ts lays the stages anew at once (the maps move), then
+ * src/take-pack.ts re-packs the run in the background (about 4 minutes; the run's frames and route
+ * follow when it is done: runs/take-pack-joins.log). GET /joins/state: whether that re-pack runs.
  */
 import { createServer, type ServerResponse } from 'node:http';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, openSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import { extname, resolve, sep } from 'node:path';
 import { stripTypeScriptTypes } from 'node:module';
 import { romFile } from '../rom.ts';
@@ -43,8 +49,50 @@ function file(res: ServerResponse, root: string, rel: string) {
   return send(res, 200, readFileSync(path), TYPES[ext] ?? 'application/octet-stream');
 }
 
+const node = (script: string) => [process.execPath, ['--experimental-strip-types', '--no-warnings', script]] as const;
+let packing: ChildProcess | null = null;
+let packAgain = false;
+/** Re-pack the run for the moved maps; one at a time, the last save wins. */
+function repack() {
+  if (packing) return void (packAgain = true);
+  mkdirSync(resolve(repo, 'runs'), { recursive: true });
+  const log = openSync(resolve(repo, 'runs/take-pack-joins.log'), 'w');
+  const [cmd, a] = node('src/take-pack.ts');
+  packing = spawn(cmd, a, { cwd: repo, stdio: ['ignore', log, log] });
+  packing.on('exit', () => {
+    packing = null;
+    // take-pack.ts writes seen.json: lay the stages once more for the never-seen boxes.
+    const [c2, a2] = node('src/maps.ts');
+    try {
+      execFileSync(c2, a2, { cwd: repo });
+    } catch {}
+    if (packAgain) (packAgain = false), repack();
+  });
+}
+
 createServer((req, res) => {
   const p = new URL(req.url ?? '/', 'http://localhost').pathname;
+  if (p === '/joins' && req.method === 'POST') {
+    let body = '';
+    req.on('data', (c) => (body += c));
+    req.on('end', () => {
+      try {
+        const joins = JSON.parse(body) as Record<string, { dx: number; dy: number }>;
+        for (const [k, v] of Object.entries(joins))
+          if (!/^[0-9a-f]{2}(-\d+)?$/.test(k) || !Number.isFinite(v.dx) || !Number.isFinite(v.dy)) throw new Error(`bad join ${k}`);
+        mkdirSync(resolve(repo, 'data'), { recursive: true });
+        writeFileSync(resolve(repo, 'data/joins-user.json'), JSON.stringify(joins, null, 1) + '\n');
+        const [cmd, a] = node('src/maps.ts');
+        const out = execFileSync(cmd, a, { cwd: repo, encoding: 'utf8' });
+        repack();
+        send(res, 200, out + 'the run is being re-packed (about 4 minutes)\n');
+      } catch (e) {
+        send(res, 400, String(e));
+      }
+    });
+    return;
+  }
+  if (p === '/joins/state') return send(res, 200, JSON.stringify({ packing: !!packing }), TYPES['.json']);
   if (p === '/' || p === '/index.html') return file(res, resolve(repo, 'src/play'), '/index.html');
   if (p.startsWith('/levels/')) return file(res, resolve(repo, 'out/levels'), p.slice('/levels'.length));
   // The cartridge, read in place, on 127.0.0.1 only.
@@ -59,4 +107,4 @@ createServer((req, res) => {
     return file(res, resolve(xrom, 'node_modules/@xromdev'), p.slice('/xrom-libs/nes/node_modules/@xromdev'.length));
   if (p.startsWith('/libs/')) return file(res, repo, p);
   send(res, 404, 'not found');
-}).listen(port, '127.0.0.1', () => console.log(`Tiny Toon Adventures maps: http://127.0.0.1:${port}/`));
+}).listen(port, '127.0.0.1', () => console.log(`Jackie Chan's Action Kung Fu maps: http://127.0.0.1:${port}/`));

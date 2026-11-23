@@ -40,6 +40,10 @@ export interface Piece {
   vertical: boolean;
   /** What a player never sees there (STATUS §7), in the piece's pixels. */
   unseen: { x: number; y: number; w: number; h: number; why: string }[];
+  /** The piece it is glued to (moving that one moves this one), null when laid on its own. */
+  gluedTo: string | null;
+  /** The user's shift of it, set by eye on the page (data/joins-user.json). */
+  user: { dx: number; dy: number } | null;
 }
 export interface Link {
   from: { piece: string; x: number; y: number };
@@ -82,6 +86,14 @@ export const size = (h: Header) => ({ w: h.vertical ? 256 : 256 * (h.lastPage + 
 /** The 32-px blocks the run's camera showed, per piece (take-pack.ts). */
 const SEEN: Record<string, string[]> = existsSync('out/levels/seen.json') ? JSON.parse(readFileSync('out/levels/seen.json', 'utf8')) : {};
 const VISITS: Visit[] = existsSync('out/levels/visits.json') ? JSON.parse(readFileSync('out/levels/visits.json', 'utf8')) : [];
+/**
+ * The seams set by eye on the workshop's page (its "seams" switch, src/play/player.js → POST /joins):
+ * per piece id, the shift { dx, dy } added to where the gluing put it. A piece glued to a shifted one
+ * moves with it; a shifted piece is kept where the user put it even over another.
+ */
+export const USER_JOINS: Record<string, { dx: number; dy: number }> = existsSync('data/joins-user.json')
+  ? JSON.parse(readFileSync('data/joins-user.json', 'utf8'))
+  : {};
 
 function unseenOf(p: LevelPiece, w: number, h: number): Piece['unseen'] {
   const stage = stageOf(p.c5);
@@ -153,14 +165,19 @@ function layStage(stage: number): PageLevel {
     else chain.push({ ...v, id });
   }
   const placed = new Map<string, Rect>();
+  const gluedTo = new Map<string, string>();
   const links: Link[] = [];
+  const shift = (id: string, r: Rect): Rect => {
+    const u = USER_JOINS[id];
+    return u ? { ...r, x: r.x + u.dx, y: r.y + u.dy } : r;
+  };
   const bottom = () => Math.max(0, ...[...placed.values()].map((r) => r.y + r.h));
   const left = () => Math.min(0, ...[...placed.values()].map((r) => r.x));
   const sizeOf = (id: string) => size(ALL.get(id)!.piece.h);
   chain.forEach((v, i) => {
     if (placed.has(v.id)) return;
     const s = sizeOf(v.id);
-    if (i === 0) return void placed.set(v.id, { x: 0, y: 0, ...s });
+    if (i === 0) return void placed.set(v.id, shift(v.id, { x: 0, y: 0, ...s }));
     const a = chain[i - 1];
     const A = placed.get(a.id)!;
     const [ex, ey] = a.exit;
@@ -171,7 +188,7 @@ function layStage(stage: number): PageLevel {
       // place on it, visits.json), so B lies with its first camera on A's last; it may cover that
       // one screen of A, nothing else.
       r = { x: A.x + a.camOut[0] - v.camIn[0], y: A.y + a.camOut[1] - v.camIn[1], ...s };
-      if ([...placed].some(([id, q]) => id !== a.id && overlaps(q, r!))) r = null;
+      if (!USER_JOINS[v.id] && [...placed].some(([id, q]) => id !== a.id && overlaps(q, r!))) r = null;
     } else {
       const dist = { right: A.w - ex, left: ex, top: ey, bottom: A.h - ey };
       const edge = (Object.entries(dist) as [keyof typeof dist, number][]).filter(([, d]) => d <= EDGE).sort((p, q) => p[1] - q[1])[0]?.[0];
@@ -184,13 +201,15 @@ function layStage(stage: number): PageLevel {
       else if (edge === 'left') r = { x: A.x - s.w, y: side, ...s };
       else if (edge === 'top') r = { x: A.x + ex - nx, y: A.y - s.h, ...s };
       else if (edge === 'bottom') r = { x: A.x + ex - nx, y: A.y + A.h, ...s };
-      if (r && [...placed.values()].some((q) => overlaps(q, r!))) r = null;
+      if (r && !USER_JOINS[v.id] && [...placed.values()].some((q) => overlaps(q, r!))) r = null;
     }
+    if (r) gluedTo.set(v.id, a.id);
     if (!r) {
       r = { x: left(), y: bottom() + GAP, ...s };
-      links.push({ from: { piece: a.id, x: A.x + ex, y: A.y + ey }, to: { piece: v.id, x: r.x + nx, y: r.y + ny } });
+      const u = USER_JOINS[v.id];
+      links.push({ from: { piece: a.id, x: A.x + ex, y: A.y + ey }, to: { piece: v.id, x: r.x + (u?.dx ?? 0) + nx, y: r.y + (u?.dy ?? 0) + ny } });
     }
-    placed.set(v.id, r);
+    placed.set(v.id, shift(v.id, r));
   });
   // The pieces the run never enters: a row at the bottom.
   let x = left();
@@ -198,7 +217,7 @@ function layStage(stage: number): PageLevel {
   for (const id of ids) {
     if (placed.has(id) || ALL.get(id)!.src !== `${id}.png`) continue;
     const s = sizeOf(id);
-    placed.set(id, { x, y, ...s });
+    placed.set(id, shift(id, { x, y, ...s }));
     x += s.w + GAP;
   }
   const x0 = Math.min(...[...placed.values()].map((r) => r.x));
@@ -206,7 +225,7 @@ function layStage(stage: number): PageLevel {
   const list: Piece[] = [...placed].map(([id, r]) => {
     const { piece: p, src } = ALL.get(id)!;
     const label = `${STAGE_NAMES[stage]} — area $${h2(p.c5)}${p.section ? ` part ${p.section + 1}` : ''}`;
-    return { id, label, src, x: r.x - x0, y: r.y - y0, w: r.w, h: r.h, c5: p.c5, section: p.section, vertical: p.h.vertical, unseen: unseenOf(p, r.w, r.h) };
+    return { id, label, src, x: r.x - x0, y: r.y - y0, w: r.w, h: r.h, c5: p.c5, section: p.section, vertical: p.h.vertical, unseen: unseenOf(p, r.w, r.h), gluedTo: gluedTo.get(id) ?? null, user: USER_JOINS[id] ?? null };
   });
   for (const l of links) (l.from.x -= x0), (l.from.y -= y0), (l.to.x -= x0), (l.to.y -= y0);
   return { n: 0, label: STAGE_NAMES[stage], w: Math.max(...list.map((q) => q.x + q.w)), h: Math.max(...list.map((q) => q.y + q.h)), pieces: list, links };

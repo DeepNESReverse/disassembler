@@ -17,7 +17,9 @@
      "c5": 1,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": null,
+     "user": null
     },
     {
      "id": "03",
@@ -30,7 +32,9 @@
      "c5": 2,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "01",
+     "user": null
     },
     {
      "id": "04",
@@ -43,7 +47,9 @@
      "c5": 3,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "03",
+     "user": null
     },
     {
      "id": "05",
@@ -56,7 +62,9 @@
      "c5": 4,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "04",
+     "user": null
     },
     {
      "id": "06",
@@ -69,7 +77,9 @@
      "c5": 5,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "05",
+     "user": null
     },
     {
      "id": "07",
@@ -97,7 +107,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "06",
+     "user": null
     },
     {
      "id": "08",
@@ -110,7 +122,9 @@
      "c5": 7,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "07",
+     "user": null
     },
     {
      "id": "09",
@@ -123,7 +137,9 @@
      "c5": 8,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "08",
+     "user": null
     },
     {
      "id": "0a",
@@ -151,7 +167,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "09",
+     "user": null
     }
    ],
    "links": []
@@ -173,7 +191,9 @@
      "c5": 10,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": null,
+     "user": null
     },
     {
      "id": "0b-1",
@@ -208,7 +228,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "0b",
+     "user": null
     },
     {
      "id": "0b-2",
@@ -221,7 +243,9 @@
      "c5": 10,
      "section": 2,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "0b-1",
+     "user": null
     },
     {
      "id": "0b-3",
@@ -508,7 +532,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "0b-2",
+     "user": null
     },
     {
      "id": "15",
@@ -521,7 +547,9 @@
      "c5": 11,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "0b-3",
+     "user": null
     },
     {
      "id": "2a",
@@ -534,7 +562,9 @@
      "c5": 12,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "15",
+     "user": null
     }
    ],
    "links": []
@@ -556,7 +586,9 @@
      "c5": 14,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": null,
+     "user": null
     },
     {
      "id": "16-1",
@@ -577,7 +609,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "16",
+     "user": null
     },
     {
      "id": "16-2",
@@ -590,7 +624,9 @@
      "c5": 14,
      "section": 2,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "16-1",
+     "user": null
     },
     {
      "id": "16-3",
@@ -618,7 +654,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": null,
+     "user": null
     },
     {
      "id": "16-4",
@@ -631,7 +669,9 @@
      "c5": 14,
      "section": 4,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "16-3",
+     "user": null
     },
     {
      "id": "16-5",
@@ -659,7 +699,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": null,
+     "user": null
     },
     {
      "id": "16-6",
@@ -672,7 +714,9 @@
      "c5": 14,
      "section": 6,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "16-5",
+     "user": null
     },
     {
      "id": "16-7",
@@ -700,7 +744,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "16-6",
+     "user": null
     },
     {
      "id": "16-8",
@@ -713,7 +759,9 @@
      "c5": 14,
      "section": 8,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": null,
+     "user": null
     },
     {
      "id": "16-9",
@@ -741,7 +789,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": null,
+     "user": null
     },
     {
      "id": "16-10",
@@ -754,7 +804,9 @@
      "c5": 14,
      "section": 10,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "16-9",
+     "user": null
     },
     {
      "id": "16-11",
@@ -782,7 +834,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "16-10",
+     "user": null
     },
     {
      "id": "16-12",
@@ -795,7 +849,9 @@
      "c5": 14,
      "section": 12,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": null,
+     "user": null
     },
     {
      "id": "17",
@@ -808,7 +864,9 @@
      "c5": 15,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "16-12",
+     "user": null
     },
     {
      "id": "17-1",
@@ -836,7 +894,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "17",
+     "user": null
     },
     {
      "id": "17-2",
@@ -849,7 +909,9 @@
      "c5": 15,
      "section": 2,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "17-1",
+     "user": null
     },
     {
      "id": "17-3",
@@ -877,7 +939,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "17-2",
+     "user": null
     },
     {
      "id": "17-4",
@@ -890,7 +954,9 @@
      "c5": 15,
      "section": 4,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "17-3",
+     "user": null
     },
     {
      "id": "17-5",
@@ -918,7 +984,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "17-4",
+     "user": null
     },
     {
      "id": "17-6",
@@ -931,7 +999,9 @@
      "c5": 15,
      "section": 6,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "17-5",
+     "user": null
     },
     {
      "id": "17-7",
@@ -959,7 +1029,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "17-6",
+     "user": null
     },
     {
      "id": "17-8",
@@ -972,7 +1044,9 @@
      "c5": 15,
      "section": 8,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "17-7",
+     "user": null
     },
     {
      "id": "17-9",
@@ -1000,7 +1074,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "17-8",
+     "user": null
     },
     {
      "id": "17-10",
@@ -1013,7 +1089,9 @@
      "c5": 15,
      "section": 10,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "17-9",
+     "user": null
     },
     {
      "id": "18",
@@ -1026,7 +1104,9 @@
      "c5": 16,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "17-10",
+     "user": null
     }
    ],
    "links": [
@@ -1109,7 +1189,9 @@
      "c5": 17,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": null,
+     "user": null
     },
     {
      "id": "1b",
@@ -1122,7 +1204,9 @@
      "c5": 18,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "1a",
+     "user": null
     },
     {
      "id": "1c",
@@ -1135,7 +1219,9 @@
      "c5": 19,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "1b",
+     "user": null
     },
     {
      "id": "1d",
@@ -1163,7 +1249,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "1c",
+     "user": null
     },
     {
      "id": "1f",
@@ -1176,7 +1264,9 @@
      "c5": 22,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": null,
+     "user": null
     },
     {
      "id": "1f-1",
@@ -1204,7 +1294,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "1f",
+     "user": null
     },
     {
      "id": "1f-2",
@@ -1217,7 +1309,9 @@
      "c5": 22,
      "section": 2,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": null,
+     "user": null
     },
     {
      "id": "23",
@@ -1238,7 +1332,9 @@
        "h": 512,
        "why": "area $17: the TAS never enters it"
       }
-     ]
+     ],
+     "gluedTo": null,
+     "user": null
     }
    ],
    "links": [
@@ -1285,7 +1381,9 @@
      "c5": 24,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": null,
+     "user": null
     },
     {
      "id": "21",
@@ -1313,7 +1411,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "20",
+     "user": null
     },
     {
      "id": "24",
@@ -1326,7 +1426,9 @@
      "c5": 26,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": null,
+     "user": null
     },
     {
      "id": "25",
@@ -1354,7 +1456,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "24",
+     "user": null
     },
     {
      "id": "26",
@@ -1367,7 +1471,9 @@
      "c5": 28,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": null,
+     "user": null
     },
     {
      "id": "27",
@@ -1395,7 +1501,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "26",
+     "user": null
     },
     {
      "id": "27-1",
@@ -1408,7 +1516,9 @@
      "c5": 29,
      "section": 1,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "27",
+     "user": null
     },
     {
      "id": "27-2",
@@ -1436,7 +1546,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "27-1",
+     "user": null
     },
     {
      "id": "28",
@@ -1449,7 +1561,9 @@
      "c5": 30,
      "section": 0,
      "vertical": false,
-     "unseen": []
+     "unseen": [],
+     "gluedTo": "27-2",
+     "user": null
     },
     {
      "id": "29",
@@ -1477,7 +1591,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "28",
+     "user": null
     },
     {
      "id": "0c",
@@ -1617,7 +1733,9 @@
        "h": 32,
        "why": "never in the camera’s field during the TAS"
       }
-     ]
+     ],
+     "gluedTo": "29",
+     "user": null
     },
     {
      "id": "0d",
@@ -1638,7 +1756,9 @@
        "h": 192,
        "why": "area $21: the TAS never enters it"
       }
-     ]
+     ],
+     "gluedTo": null,
+     "user": null
     }
    ],
    "links": [
@@ -1693,7 +1813,9 @@
        "h": 256,
        "why": "bonus stage $2a: entered only from a bell (an item of kind 5-7, $DDBA); the TAS takes none"
       }
-     ]
+     ],
+     "gluedTo": null,
+     "user": null
     },
     {
      "id": "0f",
@@ -1714,7 +1836,9 @@
        "h": 256,
        "why": "bonus stage $2b: entered only from a bell (an item of kind 5-7, $DDBA); the TAS takes none"
       }
-     ]
+     ],
+     "gluedTo": null,
+     "user": null
     },
     {
      "id": "11",
@@ -1735,7 +1859,9 @@
        "h": 256,
        "why": "bonus stage $2d: entered only from a bell (an item of kind 5-7, $DDBA); the TAS takes none"
       }
-     ]
+     ],
+     "gluedTo": null,
+     "user": null
     },
     {
      "id": "12",
@@ -1756,7 +1882,9 @@
        "h": 256,
        "why": "bonus stage $2e: entered only from a bell (an item of kind 5-7, $DDBA); the TAS takes none"
       }
-     ]
+     ],
+     "gluedTo": null,
+     "user": null
     }
    ],
    "links": []

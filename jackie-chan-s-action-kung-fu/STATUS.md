@@ -150,6 +150,22 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   shared maps-run page; checked in the browser on 2026-11-22: the camera window's frame sits on the
   map without a seam in area 2 at ×1, the route follows Jackie's jumps.
 
+- **The background banks per column** (2026-11-23; the user saw broken tiles at area 2's end). An
+  area can switch its background CHR midway: `$C7` (header byte 28) with bit 7 steps R0 through a
+  list (the waterfalls' 6/8/A); an event (`$9E3A`: `$C7` = 1, 2, 4…) applies one entry of the table
+  at bank 2's `$9F82` once (`$9F4B STA $07E0,Y`): at frame 3 784, area 2's temple gate, `$C7` = 2 puts
+  `$0C` in R0. take-pack.ts counts, per piece and 32-px column (row, vertical), the R0,R1 the game
+  draws it with (`out/levels/chr-columns.json`); render.ts draws each column with those, the header's
+  where the run never was. Area 2's gate is now drawn as the game shows it (frame 3 990).
+- **The seams by hand** (2026-11-23, after Cliffhanger's editor): on the workshop's page (:4385, not
+  on xrom) the "seams" switch, a click picks a map, the arrows move it (8 px, Shift 1 px) with the
+  maps glued after it (maps.json `gluedTo`); Save posts to the server's `/joins`:
+  `data/joins-user.json` ({ "<piece id>": { dx, dy } }), maps.ts lays the stages anew at once, and
+  take-pack.ts re-packs the run in the background; the page reloads when it is done. maps.ts adds a
+  map's shift where the gluing put it, and keeps a shifted map where the user put it even over
+  another. Tried in the browser: area 2 moved 16 px down took 04, 05, 06 along; reset; an empty save
+  wrote `{}` and re-packed.
+
 ## 7. What a player never sees; the bonus stages (`src/maps.ts`, `src/experiments/bonus-*.ts`)
 
 - The "never seen" layer: per piece, the 32-px blocks the camera's field never covered during the

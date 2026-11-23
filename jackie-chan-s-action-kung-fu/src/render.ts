@@ -3,7 +3,7 @@
  * area table, with the header's background CHR (R0, R1) and palette.
  *   node --experimental-strip-types --no-warnings src/render.ts [entry hex …]   (none: every one)
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
 import { NES_RGB } from '../libs/nes/src/palette.ts';
 import { chr, decodeMap, header, pieces, type Header, type MapData } from './level.ts';
@@ -12,7 +12,17 @@ import { chr, decodeMap, header, pieces, type Header, type MapData } from './lev
 export const bgTileOffset = (t: number, r0: number, r1: number) =>
   ((t < 0x80 ? r0 : r1) & 0xfe) * 0x400 + (t & 0x7f) * 16;
 
-export function draw(m: MapData, palette: number[], r0: number, r1: number) {
+/**
+ * The background banks per 32-px column (a vertical piece: per row) the game drew a piece with in the
+ * run (take-pack.ts → out/levels/chr-columns.json). An area can switch R0/R1 midway (`$C7`, set by an
+ * event at `$9E3A`, applied at `$9F4B` from the table at `$9F82`: area 2's temple gate turns R0 from the
+ * waterfall's 6/8/A to `$0C`, STATUS §4); where the run never was, the header's.
+ */
+const CHR_COLUMNS: Record<string, ([number, number] | null)[]> = existsSync('out/levels/chr-columns.json')
+  ? JSON.parse(readFileSync('out/levels/chr-columns.json', 'utf8'))
+  : {};
+
+export function draw(m: MapData, palette: number[], r0: number, r1: number, columns: ([number, number] | null)[] = [], vertical = false) {
   const w = m.w * 8;
   const h = m.h * 8;
   const px = new Uint32Array(w * h);
@@ -20,7 +30,8 @@ export function draw(m: MapData, palette: number[], r0: number, r1: number) {
     for (let tx = 0; tx < m.w; tx++) {
       const t = m.tiles[ty * m.w + tx];
       const g = m.pal[(ty >> 1) * (m.w / 2) + (tx >> 1)];
-      const base = bgTileOffset(t, r0, r1);
+      const c = columns[vertical ? ty >> 2 : tx >> 2];
+      const base = bgTileOffset(t, c ? c[0] : r0, c ? c[1] : r1);
       for (let r = 0; r < 8; r++) {
         const lo = chr[base + r];
         const hi = chr[base + r + 8];
@@ -34,9 +45,9 @@ export function draw(m: MapData, palette: number[], r0: number, r1: number) {
 }
 
 /** A piece drawn: `pages` defaults to the header's last page + 1, stacked when it is vertical. */
-export function renderHeader(h: Header, pages?: number) {
+export function renderHeader(h: Header, pages?: number, id?: string) {
   const m = decodeMap(h, pages ?? h.lastPage + 1, h.vertical);
-  return { header: h, m, ...draw(m, h.palette, h.r0, h.r1) };
+  return { header: h, m, ...draw(m, h.palette, h.r0, h.r1, (id && CHR_COLUMNS[id]) || [], h.vertical) };
 }
 export const renderEntry = (entry: number, pages?: number) => renderHeader(header(entry), pages);
 
@@ -61,7 +72,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       console.log(`piece ${p.id} (area $${p.c5.toString(16)}): the layout of ${sameAs}`);
       continue;
     }
-    const { header: h, w, h: height, px } = renderHeader(p.h);
+    const { header: h, w, h: height, px } = renderHeader(p.h, undefined, p.id);
     writeFileSync(`out/levels/${p.id}.png`, encodePng(px, w, height, 1));
     console.log(`piece ${p.id} (area $${p.c5.toString(16)}): bank ${h.bank} layout $${h.layout.toString(16)} ${h.vertical ? 'vertical' : 'horizontal'} pages ${h.lastPage + 1} ${w}×${height}`);
   }
