@@ -23,7 +23,9 @@
   "reach": [
    769,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "03",
@@ -49,6 +51,14 @@
   "reach": [
    4864,
    192
+  ],
+  "firstStand": [
+   776,
+   96
+  ],
+  "lastStand": [
+   1807,
+   96
   ]
  },
  {
@@ -75,6 +85,14 @@
   "reach": [
    1536,
    192
+  ],
+  "firstStand": [
+   317,
+   86
+  ],
+  "lastStand": [
+   1282,
+   136
   ]
  },
  {
@@ -101,7 +119,9 @@
   "reach": [
    2304,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "06",
@@ -127,6 +147,14 @@
   "reach": [
    5119,
    192
+  ],
+  "firstStand": [
+   828,
+   144
+  ],
+  "lastStand": [
+   828,
+   145
   ]
  },
  {
@@ -153,7 +181,9 @@
   "reach": [
    256,
    704
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "08",
@@ -179,7 +209,9 @@
   "reach": [
    1024,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "09",
@@ -205,7 +237,9 @@
   "reach": [
    765,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "0a",
@@ -231,7 +265,9 @@
   "reach": [
    256,
    448
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "0b",
@@ -257,6 +293,14 @@
   "reach": [
    766,
    192
+  ],
+  "firstStand": [
+   83,
+   87
+  ],
+  "lastStand": [
+   83,
+   87
   ]
  },
  {
@@ -283,7 +327,9 @@
   "reach": [
    256,
    684
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "0b-2",
@@ -309,6 +355,14 @@
   "reach": [
    4351,
    192
+  ],
+  "firstStand": [
+   978,
+   54
+  ],
+  "lastStand": [
+   2339,
+   54
   ]
  },
  {
@@ -335,6 +389,14 @@
   "reach": [
    256,
    2240
+  ],
+  "firstStand": [
+   50,
+   1392
+  ],
+  "lastStand": [
+   50,
+   1392
   ]
  },
  {
@@ -361,6 +423,14 @@
   "reach": [
    4608,
    192
+  ],
+  "firstStand": [
+   83,
+   151
+  ],
+  "lastStand": [
+   4005,
+   141
   ]
  },
  {
@@ -387,7 +457,9 @@
   "reach": [
    513,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "16",
@@ -413,6 +485,14 @@
   "reach": [
    767,
    192
+  ],
+  "firstStand": [
+   83,
+   119
+  ],
+  "lastStand": [
+   83,
+   119
   ]
  },
  {
@@ -439,7 +519,9 @@
   "reach": [
    256,
    450
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "16-2",
@@ -465,7 +547,9 @@
   "reach": [
    768,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "16-3",
@@ -491,7 +575,9 @@
   "reach": [
    256,
    448
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "16-4",
@@ -517,7 +603,9 @@
   "reach": [
    767,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "16-5",
@@ -543,7 +631,9 @@
   "reach": [
    256,
    448
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "16-6",
@@ -569,7 +659,9 @@
   "reach": [
    768,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "16-7",
@@ -595,7 +687,9 @@
   "reach": [
    256,
    448
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "16-8",
@@ -621,7 +715,9 @@
   "reach": [
    767,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "16-9",
@@ -647,7 +743,9 @@
   "reach": [
    256,
    448
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "16-10",
@@ -673,7 +771,9 @@
   "reach": [
    768,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "16-11",
@@ -699,7 +799,9 @@
   "reach": [
    256,
    448
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "16-12",
@@ -725,7 +827,9 @@
   "reach": [
    766,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "16-13",
@@ -751,7 +855,9 @@
   "reach": [
    768,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "17",
@@ -777,6 +883,14 @@
   "reach": [
    1791,
    192
+  ],
+  "firstStand": [
+   1290,
+   158
+  ],
+  "lastStand": [
+   1290,
+   158
   ]
  },
  {
@@ -803,7 +917,9 @@
   "reach": [
    256,
    428
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "17-2",
@@ -829,6 +945,14 @@
   "reach": [
    1790,
    192
+  ],
+  "firstStand": [
+   359,
+   153
+  ],
+  "lastStand": [
+   939,
+   153
   ]
  },
  {
@@ -855,7 +979,9 @@
   "reach": [
    256,
    428
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "17-4",
@@ -881,6 +1007,14 @@
   "reach": [
    2815,
    192
+  ],
+  "firstStand": [
+   487,
+   153
+  ],
+  "lastStand": [
+   2122,
+   153
   ]
  },
  {
@@ -907,7 +1041,9 @@
   "reach": [
    256,
    428
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "17-6",
@@ -933,6 +1069,14 @@
   "reach": [
    3327,
    192
+  ],
+  "firstStand": [
+   554,
+   153
+  ],
+  "lastStand": [
+   554,
+   153
   ]
  },
  {
@@ -959,7 +1103,9 @@
   "reach": [
    256,
    428
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "17-8",
@@ -985,7 +1131,9 @@
   "reach": [
    2301,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "17-9",
@@ -1011,7 +1159,9 @@
   "reach": [
    256,
    428
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "17-10",
@@ -1037,6 +1187,14 @@
   "reach": [
    1791,
    192
+  ],
+  "firstStand": [
+   683,
+   153
+  ],
+  "lastStand": [
+   1291,
+   153
   ]
  },
  {
@@ -1063,7 +1221,9 @@
   "reach": [
    1793,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "18",
@@ -1089,6 +1249,14 @@
   "reach": [
    513,
    192
+  ],
+  "firstStand": [
+   193,
+   144
+  ],
+  "lastStand": [
+   469,
+   144
   ]
  },
  {
@@ -1115,7 +1283,9 @@
   "reach": [
    1536,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "1b",
@@ -1141,6 +1311,14 @@
   "reach": [
    2049,
    192
+  ],
+  "firstStand": [
+   832,
+   53
+  ],
+  "lastStand": [
+   1097,
+   118
   ]
  },
  {
@@ -1167,7 +1345,9 @@
   "reach": [
    1023,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "1d",
@@ -1193,7 +1373,9 @@
   "reach": [
    256,
    704
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "1f",
@@ -1219,7 +1401,9 @@
   "reach": [
    4863,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "1f-1",
@@ -1245,7 +1429,9 @@
   "reach": [
    256,
    448
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "1f-2",
@@ -1271,7 +1457,9 @@
   "reach": [
    512,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "20",
@@ -1297,6 +1485,14 @@
   "reach": [
    4351,
    192
+  ],
+  "firstStand": [
+   646,
+   150
+  ],
+  "lastStand": [
+   3454,
+   71
   ]
  },
  {
@@ -1323,6 +1519,14 @@
   "reach": [
    256,
    704
+  ],
+  "firstStand": [
+   114,
+   384
+  ],
+  "lastStand": [
+   64,
+   261
   ]
  },
  {
@@ -1349,6 +1553,14 @@
   "reach": [
    2303,
    192
+  ],
+  "firstStand": [
+   735,
+   54
+  ],
+  "lastStand": [
+   2053,
+   144
   ]
  },
  {
@@ -1375,7 +1587,9 @@
   "reach": [
    256,
    448
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "26",
@@ -1401,6 +1615,14 @@
   "reach": [
    6144,
    192
+  ],
+  "firstStand": [
+   3977,
+   16
+  ],
+  "lastStand": [
+   3977,
+   16
   ]
  },
  {
@@ -1427,6 +1649,14 @@
   "reach": [
    256,
    1984
+  ],
+  "firstStand": [
+   69,
+   1840
+  ],
+  "lastStand": [
+   154,
+   308
   ]
  },
  {
@@ -1453,6 +1683,14 @@
   "reach": [
    1791,
    192
+  ],
+  "firstStand": [
+   261,
+   119
+  ],
+  "lastStand": [
+   310,
+   150
   ]
  },
  {
@@ -1479,7 +1717,9 @@
   "reach": [
    256,
    1216
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "27-3",
@@ -1505,7 +1745,9 @@
   "reach": [
    256,
    192
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "28",
@@ -1531,6 +1773,14 @@
   "reach": [
    4607,
    192
+  ],
+  "firstStand": [
+   765,
+   102
+  ],
+  "lastStand": [
+   4067,
+   151
   ]
  },
  {
@@ -1557,7 +1807,9 @@
   "reach": [
    256,
    451
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  },
  {
   "id": "0c",
@@ -1583,6 +1835,8 @@
   "reach": [
    256,
    430
-  ]
+  ],
+  "firstStand": null,
+  "lastStand": null
  }
 ]

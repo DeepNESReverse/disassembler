@@ -126,12 +126,15 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
     him at 84,29; 16 → 16-1, 1f → 1f-1 alike). So the next section is laid with its first camera
     place on the last one of the section before.
   - The next area (after the stage card) goes against the edge Jackie left by (his last place within
-    160 px of it). Side by side the floors meet (2026-11-23, the user saw area 1's ground and area 2's
-    16 px apart): at each edge, in the 4 nearest tile columns, the top of the solid run (tiles ≥ the
-    header's `$B3`, `$F943`) that reaches the map's bottom; e.g. area 2 sits 16 px above area 1, 1c
-    96 px above 1b. Where an edge's bottom is not solid (05's spikes, water) two side-scrolling areas
-    keep their tops level; else they are lined up with Jackie's places. Every side-by-side seam was
-    looked at in crops (17 seams).
+    160 px of it). Side by side the floors meet at the seam (2026-11-23; the user saw areas 1|2 and
+    3|4 out of step): in A's last tile column and B's first, the first solid tile (≥ the header's
+    `$B3`, `$F943`) from 16 px above Jackie's feet `$0620` where he leaves A and where he comes into
+    B, down; where that column has nothing solid below him, the column under him. Two rules tried
+    first and dropped: the top of the solid run reaching the map's bottom (none at 04|05's spikes,
+    and a wall of crates at 05's end), and where Jackie stands still (the TAS hardly ever does). All 17
+    side-by-side seams were looked at in crops: the floors meet at 01|03, 03|04, 04|05, 05|06, 07|08,
+    08|09, 09|0a, 0b-3|15, 15|2a, 16-12|17, 17-10|18, 1a|1b, 1b|1c; 06|07 meets the platform at 06's
+    edge Jackie jumps from.
   - Where that would lie over a map already placed, or no edge was left by, the step is a link (a blue
     line on the page, with the names) and the map goes below. Stages 1 and 2 glue with no link; stage 3
     5 links (the sky ride turns back over itself), stage 4 2, stage 5 2. The river's shaft (17-1) is

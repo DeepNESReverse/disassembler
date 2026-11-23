@@ -9,8 +9,8 @@
  * last screen in one section shows Jackie where the next section's first shows him), so the next
  * section lies with its first camera place on the last one of the section before. The next area (after
  * the stage card) goes against the edge of the one before that Jackie leaves it by (the edge nearest
- * his last place, within EDGE px), side by side with the floors meeting (`floorAt`); where an edge
- * has no floor, two side-scrolling areas tops level, else lined up with his place on leaving and on
+ * his last place, within EDGE px), side by side with their floors meeting (`floorAt`); where one
+ * has none, two side-scrolling areas tops level, else lined up with his place on leaving and on
  * entering. A step that leaves by no edge, or whose piece would lie
  * over one already placed, becomes a link (the place left → the place entered) and its piece goes
  * below the rest. A layout the game uses several times in a row of sections (the river's connecting
@@ -121,29 +121,22 @@ export function knownId(id: string): string | null {
 }
 
 /**
- * The floor at a piece's left or right edge, in its pixels: in each of the 4 tile columns nearest
- * the edge, the top of the run of solid tiles (a tile ≥ the header's `$B3`, the collision test at
- * `$F943`) that reaches the map's bottom; the value most columns give. null where the bottom is not
- * solid (a pit, water) in any of them.
+ * The floor at the seam, in the piece's pixels: in the piece's edge column (its last one when Jackie
+ * leaves by the right, its first when he comes in from the left), the first solid tile (≥ the
+ * header's `$B3`, the collision test at `$F943`) from 16 px above his feet (`$0620`) where he leaves
+ * or enters, down: what he would land on there. Where that column has nothing solid below him (a pit,
+ * spikes), the column under Jackie himself. null when neither has.
  */
-const floors = new Map<string, number | null>();
-function floorAt(id: string, edge: 'left' | 'right'): number | null {
-  const key = `${id} ${edge}`;
-  if (floors.has(key)) return floors.get(key)!;
+const maps = new Map<string, ReturnType<typeof decodeMap>>();
+function floorAt(id: string, edge: 'left' | 'right', at: [number, number]): number | null {
   const h = ALL.get(id)!.piece.h;
-  const m = decodeMap(h, h.lastPage + 1, h.vertical);
-  const counts = new Map<number, number>();
-  for (let k = 0; k < 4; k++) {
-    const tx = edge === 'left' ? k : m.w - 1 - k;
-    let ty = m.h - 1;
-    if (m.tiles[ty * m.w + tx] < h.solid) continue;
-    while (ty > 0 && m.tiles[(ty - 1) * m.w + tx] >= h.solid) ty--;
-    counts.set(ty * 8, (counts.get(ty * 8) ?? 0) + 1);
-  }
-  const best = [...counts].sort((p, q) => q[1] - p[1])[0];
-  const y = best ? best[0] : null;
-  floors.set(key, y);
-  return y;
+  if (!maps.has(id)) maps.set(id, decodeMap(h, h.lastPage + 1, h.vertical));
+  const m = maps.get(id)!;
+  const down = (tx: number) => {
+    for (let ty = Math.max(0, (at[1] - 16) >> 3); ty < m.h; ty++) if (m.tiles[ty * m.w + tx] >= h.solid) return ty * 8;
+    return null;
+  };
+  return down(edge === 'left' ? 0 : m.w - 1) ?? down(Math.max(0, Math.min(m.w - 1, at[0] >> 3)));
 }
 
 type Rect = { x: number; y: number; w: number; h: number };
@@ -184,8 +177,8 @@ function layStage(stage: number): PageLevel {
       const edge = (Object.entries(dist) as [keyof typeof dist, number][]).filter(([, d]) => d <= EDGE).sort((p, q) => p[1] - q[1])[0]?.[0];
       const level = !ALL.get(a.id)!.piece.h.vertical && !ALL.get(v.id)!.piece.h.vertical;
       // Side by side, the floors meet: the floor at A's edge and at B's opposite edge (`floorAt`).
-      const fa = floorAt(a.id, edge === 'right' ? 'right' : 'left');
-      const fb = floorAt(v.id, edge === 'right' ? 'left' : 'right');
+      const fa = floorAt(a.id, edge === 'left' ? 'left' : 'right', a.exit);
+      const fb = floorAt(v.id, edge === 'left' ? 'right' : 'left', v.enter);
       const side = fa !== null && fb !== null ? A.y + fa - fb : level ? A.y : A.y + ey - ny;
       if (edge === 'right') r = { x: A.x + A.w, y: side, ...s };
       else if (edge === 'left') r = { x: A.x - s.w, y: side, ...s };
