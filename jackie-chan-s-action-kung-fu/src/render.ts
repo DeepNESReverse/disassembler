@@ -18,11 +18,23 @@ export const bgTileOffset = (t: number, r0: number, r1: number) =>
  * event at `$9E3A`, applied at `$9F4B` from the table at `$9F82`: area 2's temple gate turns R0 from the
  * waterfall's 6/8/A to `$0C`, STATUS §4); where the run never was, the header's.
  */
-const CHR_COLUMNS: Record<string, ([number, number] | null)[]> = existsSync('out/levels/chr-columns.json')
+const CHR_COLUMNS: Record<string, (number[] | null)[]> = existsSync('out/levels/chr-columns.json')
   ? JSON.parse(readFileSync('out/levels/chr-columns.json', 'utf8'))
   : {};
 
-export function draw(m: MapData, palette: number[], r0: number, r1: number, columns: ([number, number] | null)[] = [], vertical = false) {
+/**
+ * Whether the colours the run showed over a column are the place's own, not a moment's: a dark
+ * screen (every colour of the map's groups `$0F`: area $20's lights out, a fade) or the header's colours turned round
+ * within their groups (a palette cycling, area $24's torches) keep the header's.
+ */
+function keepsColours(seen: number[], own: number[]) {
+  // (The first group, the status bar's, stays lit when the rest go dark.)
+  if (seen.every((v, i) => i < 4 || i % 4 === 0 || v === 0x0f)) return false;
+  const group = (p: number[], g: number) => p.slice(g * 4 + 1, g * 4 + 4).sort((a, b) => a - b).join();
+  return ![0, 1, 2, 3].every((g) => group(seen, g) === group(own, g));
+}
+
+export function draw(m: MapData, palette: number[], r0: number, r1: number, columns: (number[] | null)[] = [], vertical = false) {
   const w = m.w * 8;
   const h = m.h * 8;
   const px = new Uint32Array(w * h);
@@ -32,12 +44,14 @@ export function draw(m: MapData, palette: number[], r0: number, r1: number, colu
       const g = m.pal[(ty >> 1) * (m.w / 2) + (tx >> 1)];
       const c = columns[vertical ? ty >> 2 : tx >> 2];
       const base = bgTileOffset(t, c ? c[0] : r0, c ? c[1] : r1);
+      // The colours the game showed there (area 2's end turns green by the palette, not the map).
+      const pl = c && c.length >= 18 && keepsColours(c.slice(2), palette) ? c.slice(2) : palette;
       for (let r = 0; r < 8; r++) {
         const lo = chr[base + r];
         const hi = chr[base + r + 8];
         for (let c = 0; c < 8; c++) {
           const v = ((lo >> (7 - c)) & 1) | (((hi >> (7 - c)) & 1) << 1);
-          px[(ty * 8 + r) * w + tx * 8 + c] = NES_RGB[(v ? palette[g * 4 + v] : palette[0]) & 0x3f];
+          px[(ty * 8 + r) * w + tx * 8 + c] = NES_RGB[(v ? pl[g * 4 + v] : pl[0]) & 0x3f];
         }
       }
     }

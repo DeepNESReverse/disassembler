@@ -157,6 +157,14 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   `$0C` in R0. take-pack.ts counts, per piece and 32-px column (row, vertical), the R0,R1 the game
   draws it with (`out/levels/chr-columns.json`); render.ts draws each column with those, the header's
   where the run never was. Area 2's gate is now drawn as the game shows it (frame 3 990).
+  The background palette is kept per column the same way (the PPU's 16 colours at line 140): area 2
+  turns from snow (white, red rims, grey-boxed clouds) to grass from column 90 (x 2 880) and again
+  at its gate, the header's palette knowing only the snow. `src/experiments/palette-columns.ts`
+  lists every column whose colours differ from its header: real ones (area 2's grass, 1f-1's night
+  sky, the sky ride's clouds, 27-1's blue pillars, bosses drawn in the background lit in colour
+  during the fight: 09/0a, 1f-2) were each held against the game's frame; two kinds of moment are
+  left out (render.ts `keepsColours`): a dark screen (area $20's lights out, every map colour `$0F`)
+  and the header's colours turned round within their groups (area $24's cycling).
 - **The seams by hand** (2026-11-23, after Cliffhanger's editor): on the workshop's page (:4385, not
   on xrom) the "seams" switch, a click picks a map, the arrows move it (8 px, Shift 1 px) with the
   maps glued after it (maps.json `gluedTo`); Save posts to the server's `/joins`:

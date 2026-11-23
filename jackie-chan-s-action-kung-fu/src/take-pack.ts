@@ -23,8 +23,8 @@
  * - $4000 | owner, u8 value). out/levels/tas.json, Jackie's path per page level: segments of
  * [x, y, frame] (object slot 0: screen x `$0610`, y `$0620`, + the field's place), cut where it
  * jumps. out/levels/seen.json: per piece, the 32-px blocks the camera's field covered (`#`) or not.
- * out/levels/chr-columns.json: per piece, per 32-px column (row), the background banks R0,R1 the
- * game drew it with most (render.ts draws the maps with them). out/levels/take-places.json: from
+ * out/levels/chr-columns.json: per piece, per 32-px column (row), the background banks R0,R1 and
+ * the 16 background colours the game drew it with most (render.ts draws the maps with them). out/levels/take-places.json: from
  * which frame the field lies on which map, and where each map stood when packed (a seam moved on the
  * page after moves the frame and the path along at once: src/play/player.js, server.ts).
  */
@@ -200,9 +200,10 @@ for (let f = 0; f <= total; f++) {
       for (let by = Math.max(0, w.y >> 5); by <= Math.min((ph >> 5) - 1, (w.y + 191) >> 5); by++)
         for (let bx = Math.max(0, w.x >> 5); bx <= Math.min(bw - 1, (w.x + 255) >> 5); bx++) g[by * bw + bx] = 1;
       // The background banks the game draws this stretch with: R0/R1's shadows `$07E0/$07E1`
-      // (switched midway by `$C7`: `$9F3D`, STATUS §4), counted per 32-px column (a vertical
-      // piece: per row) the field covers.
-      const key = `${r[0x7e0]},${r[0x7e1]}`;
+      // (switched midway by `$C7`: `$9F3D`, STATUS §4), and its background palette (the PPU's 16
+      // entries; area 2's end turns the snow's white and red to green), counted per 32-px column
+      // (a vertical piece: per row) the field covers.
+      const key = [r[0x7e0], r[0x7e1], ...state.subarray(PAL, PAL + 16)].join(',');
       if (!chrSeen.has(id!)) chrSeen.set(id!, []);
       const cs = chrSeen.get(id!)!;
       const [lo, hi] = piece.h.vertical ? [w.y >> 5, (w.y + 191) >> 5] : [w.x >> 5, (w.x + 255) >> 5];
@@ -259,10 +260,11 @@ for (const [id, g] of seen) {
   seenOut[id] = Array.from({ length: g.length / bw }, (_, by) => Array.from(g.subarray(by * bw, by * bw + bw), (v) => (v ? '#' : '.')).join(''));
 }
 writeFileSync('out/levels/seen.json', JSON.stringify(seenOut, null, 1) + '\n');
-// Per piece, per 32-px column (row), the R0,R1 seen most there; null where the field never was.
-const chrOut: Record<string, ([number, number] | null)[]> = {};
+// Per piece, per 32-px column (row), the R0,R1 and the 16 background colours seen most there; null
+// where the field never was.
+const chrOut: Record<string, (number[] | null)[]> = {};
 for (const [id, cs] of chrSeen)
-  chrOut[id] = Array.from(cs, (c) => (c ? (Object.entries(c).sort((p, q) => q[1] - p[1])[0][0].split(',').map(Number) as [number, number]) : null));
+  chrOut[id] = Array.from(cs, (c) => (c ? (Object.entries(c).sort((p, q) => q[1] - p[1])[0][0].split(',').map(Number) as number[]) : null));
 writeFileSync('out/levels/chr-columns.json', JSON.stringify(chrOut) + '\n');
 writeFileSync('out/levels/take-places.json', JSON.stringify({ places: placedAt, runs: placeRuns }) + '\n');
 console.log(`${total} frames, ${shownFrames} shown on the maps; ${(raw.length / 1e6).toFixed(1)} MB raw → out/levels/take.bin.gz`);
