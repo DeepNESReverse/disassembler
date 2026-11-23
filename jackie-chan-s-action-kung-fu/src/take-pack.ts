@@ -24,7 +24,9 @@
  * [x, y, frame] (object slot 0: screen x `$0610`, y `$0620`, + the field's place), cut where it
  * jumps. out/levels/seen.json: per piece, the 32-px blocks the camera's field covered (`#`) or not.
  * out/levels/chr-columns.json: per piece, per 32-px column (row), the background banks R0,R1 the
- * game drew it with most (render.ts draws the maps with them).
+ * game drew it with most (render.ts draws the maps with them). out/levels/take-places.json: from
+ * which frame the field lies on which map, and where each map stood when packed (a seam moved on the
+ * page after moves the frame and the path along at once: src/play/player.js, server.ts).
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
@@ -157,6 +159,9 @@ const shownCount = new Map<number, number>();
 const trails = new Map<number, [number, number, number][][]>();
 const seen = new Map<string, Uint8Array>();
 const chrSeen = new Map<string, Record<string, number>[]>();
+const placeRuns: [number, string | null][] = [];
+const placedAt: Record<string, [number, number, number]> = {};
+let lastPid: string | null | undefined;
 let lastPt: [number, number, number] | null = null;
 let lastN = 0;
 let shownFrames = 0;
@@ -208,6 +213,11 @@ for (let f = 0; f <= total; f++) {
     }
   }
   cur[1] = shown;
+  // The map the frame lies on, in runs of frames, and where that map stood when packed: the page
+  // moves the frame and the path along with a map moved after (out/levels/take-places.json).
+  const pid = shown && place ? place.piece.id : null;
+  if (pid && !placedAt[pid]) placedAt[pid] = [place!.n, place!.piece.x, place!.piece.y];
+  if (pid !== lastPid) placeRuns.push([f, pid]), (lastPid = pid);
   put16(2, at.x), put16(4, at.y), put16(MAP, at.x), put16(MAP + 2, at.y);
   const diff: number[] = [];
   for (let i = 0; i < SIZE; i++) if (cur[i] !== prev[i]) diff.push(i);
@@ -254,5 +264,6 @@ const chrOut: Record<string, ([number, number] | null)[]> = {};
 for (const [id, cs] of chrSeen)
   chrOut[id] = Array.from(cs, (c) => (c ? (Object.entries(c).sort((p, q) => q[1] - p[1])[0][0].split(',').map(Number) as [number, number]) : null));
 writeFileSync('out/levels/chr-columns.json', JSON.stringify(chrOut) + '\n');
+writeFileSync('out/levels/take-places.json', JSON.stringify({ places: placedAt, runs: placeRuns }) + '\n');
 console.log(`${total} frames, ${shownFrames} shown on the maps; ${(raw.length / 1e6).toFixed(1)} MB raw → out/levels/take.bin.gz`);
 for (const [k, c] of [...shownCount].sort((p, q) => p[0] - q[0])) console.log(`   page level ${k} (${LEVELS[k - 1].label}): ${c} frames shown`);

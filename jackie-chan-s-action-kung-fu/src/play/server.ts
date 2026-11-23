@@ -12,6 +12,8 @@
  * into data/joins-user.json; src/maps.ts lays the stages anew at once (the maps move), then
  * src/take-pack.ts re-packs the run in the background (about 4 minutes; the run's frames and route
  * follow when it is done: runs/take-pack-joins.log). GET /joins/state: whether that re-pack runs.
+ * Till then the frames and the path follow the moved maps by take-places.json: GET /levels/tas.json
+ * is served shifted, the page shifts the frame (player.js).
  */
 import { createServer, type ServerResponse } from 'node:http';
 import { existsSync, mkdirSync, openSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -70,6 +72,30 @@ function repack() {
   });
 }
 
+/**
+ * Where each map stands now (maps.json) less where it stood when the run was packed
+ * (take-places.json), for the map a frame lies on: a seam saved since moves the run's frames and
+ * path along without waiting for the re-pack.
+ */
+function placeShift() {
+  const at = (f: string) => JSON.parse(readFileSync(resolve(repo, 'out/levels', f), 'utf8'));
+  if (!existsSync(resolve(repo, 'out/levels/take-places.json'))) return () => [0, 0];
+  const { places, runs } = at('take-places.json') as { places: Record<string, [number, number, number]>; runs: [number, string | null][] };
+  const now = new Map<string, [number, number]>();
+  for (const l of at('maps.json').levels) for (const p of l.pieces) now.set(p.id, [p.x, p.y]);
+  return (f: number): [number, number] => {
+    let lo = 0, hi = runs.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (runs[mid][0] <= f) lo = mid;
+      else hi = mid - 1;
+    }
+    const id = runs[lo]?.[1];
+    const was = id && places[id], is = id && now.get(id);
+    return was && is ? [is[0] - was[1], is[1] - was[2]] : [0, 0];
+  };
+}
+
 createServer((req, res) => {
   const p = new URL(req.url ?? '/', 'http://localhost').pathname;
   if (p === '/joins' && req.method === 'POST') {
@@ -94,6 +120,16 @@ createServer((req, res) => {
   }
   if (p === '/joins/state') return send(res, 200, JSON.stringify({ packing: !!packing }), TYPES['.json']);
   if (p === '/' || p === '/index.html') return file(res, resolve(repo, 'src/play'), '/index.html');
+  if (p === '/levels/tas.json' && existsSync(resolve(repo, 'out/levels/tas.json'))) {
+    const tas = JSON.parse(readFileSync(resolve(repo, 'out/levels/tas.json'), 'utf8'));
+    const by = placeShift();
+    for (const l of Object.values(tas.levels) as { segments: number[][][] }[])
+      for (const seg of l.segments) for (const pt of seg) {
+        const [dx, dy] = by(pt[2]);
+        (pt[0] += dx), (pt[1] += dy);
+      }
+    return send(res, 200, JSON.stringify(tas), TYPES['.json']);
+  }
   if (p.startsWith('/levels/')) return file(res, resolve(repo, 'out/levels'), p.slice('/levels'.length));
   // The cartridge, read in place, on 127.0.0.1 only.
   if (p === '/rom') return send(res, 200, romFile(), 'application/octet-stream');

@@ -4,14 +4,14 @@
    "n": 1,
    "label": "Stage 1",
    "w": 16640,
-   "h": 944,
+   "h": 880,
    "pieces": [
     {
      "id": "01",
      "label": "Stage 1 — area $01",
      "src": "01.png",
      "x": 0,
-     "y": 736,
+     "y": 672,
      "w": 768,
      "h": 192,
      "c5": 1,
@@ -26,7 +26,7 @@
      "label": "Stage 1 — area $02",
      "src": "03.png",
      "x": 768,
-     "y": 720,
+     "y": 656,
      "w": 4864,
      "h": 192,
      "c5": 2,
@@ -41,7 +41,7 @@
      "label": "Stage 1 — area $03",
      "src": "04.png",
      "x": 5632,
-     "y": 752,
+     "y": 672,
      "w": 1536,
      "h": 192,
      "c5": 3,
@@ -49,14 +49,17 @@
      "vertical": false,
      "unseen": [],
      "gluedTo": "03",
-     "user": null
+     "user": {
+      "dx": 0,
+      "dy": -16
+     }
     },
     {
      "id": "05",
      "label": "Stage 1 — area $04",
      "src": "05.png",
      "x": 7168,
-     "y": 720,
+     "y": 656,
      "w": 2304,
      "h": 192,
      "c5": 4,
@@ -64,14 +67,17 @@
      "vertical": false,
      "unseen": [],
      "gluedTo": "04",
-     "user": null
+     "user": {
+      "dx": 0,
+      "dy": 16
+     }
     },
     {
      "id": "06",
      "label": "Stage 1 — area $05",
      "src": "06.png",
      "x": 9472,
-     "y": 688,
+     "y": 624,
      "w": 5120,
      "h": 192,
      "c5": 5,
@@ -109,7 +115,10 @@
       }
      ],
      "gluedTo": "06",
-     "user": null
+     "user": {
+      "dx": 0,
+      "dy": 64
+     }
     },
     {
      "id": "08",

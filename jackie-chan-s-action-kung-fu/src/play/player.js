@@ -18,6 +18,31 @@ const PUBLIC = !!window.CART_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
 /** The page's levels (src/maps.ts → maps.json). */
 const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
+/**
+ * From which frame the field lies on which map, and where each map stood when the run was packed
+ * (src/take-pack.ts): a map moved since (the seams, saved or still being moved here) takes its frames
+ * along at once. The site's run is packed after its maps: none there.
+ */
+const PLACES = await fetch(LEVELS + 'take-places.json', PUBLIC ? {} : { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null), () => null);
+function followMap(f, at) {
+  if (!PLACES) return at;
+  const runs = PLACES.runs;
+  let lo = 0, hi = runs.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (runs[mid][0] <= f) lo = mid;
+    else hi = mid - 1;
+  }
+  const id = runs[lo]?.[1], was = id && PLACES.places[id];
+  if (!was) return at;
+  const pieces = MAPS[was[0] - 1]?.pieces ?? [];
+  const i = pieces.findIndex((p) => p.id === id);
+  if (i < 0) return at;
+  // The level shown: where its map lies on the page now (moved here, not saved yet, included).
+  const im = page?.cur === was[0] ? document.querySelectorAll('#pieces img')[i] : null;
+  const x = im ? +im.dataset.x : pieces[i].x, y = im ? +im.dataset.y : pieces[i].y;
+  return { x: at.x + x - was[1], y: at.y + y - was[2] };
+}
 
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
@@ -160,7 +185,7 @@ const run = {
     }
     ctx.putImageData(image, 0, 0);
     // Where the field lies on the scene's map: the camera (src/take-pack.ts).
-    run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
+    run.last = followMap(f, { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) });
     return run.last;
   },
   writesOf(f, each) {
@@ -190,7 +215,7 @@ page = mountRunPage({
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
   effectsTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
-  css: '.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}#passLayer svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}#passLayer .ln{fill:none;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:.9}#passLayer .lnb{fill:none;stroke:#000;stroke-width:5;vector-effect:non-scaling-stroke;opacity:.5}#passLayer .door{fill:#3ad1ff33;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .goal{fill:#ffcf3a44;stroke:#ffcf3a;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .out{fill:#ffcf3a;stroke:#000;stroke-width:1.5;vector-effect:non-scaling-stroke}#passLayer .num{font:bold 13px system-ui;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px}#hidLayer div{position:absolute;pointer-events:none;border:2px dashed #d070ff;background:repeating-linear-gradient(45deg,#d070ff55 0 6px,#0000 6px 12px)}#pieces img.sel{outline:2px solid #4cc9f0;opacity:.75;z-index:1}#pieces img.moved{outline:1px dashed #4cc9f0}',
+  css: '#areaTicks{position:absolute;pointer-events:none}#areaTicks i{position:absolute;top:0;width:2px;margin-left:-1px;background:#e6e9ef;opacity:.55;border-radius:1px}#areaTicks b{position:absolute;transform:translateX(-50%);font:600 10px/1 system-ui,sans-serif;color:#cfc8dc;pointer-events:auto;cursor:pointer;padding:1px 2px;border-radius:3px;white-space:nowrap}#areaTicks b:hover{background:#b48cff;color:#160b26}.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}#passLayer svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}#passLayer .ln{fill:none;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:.9}#passLayer .lnb{fill:none;stroke:#000;stroke-width:5;vector-effect:non-scaling-stroke;opacity:.5}#passLayer .door{fill:#3ad1ff33;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .goal{fill:#ffcf3a44;stroke:#ffcf3a;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .out{fill:#ffcf3a;stroke:#000;stroke-width:1.5;vector-effect:non-scaling-stroke}#passLayer .num{font:bold 13px system-ui;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px}#hidLayer div{position:absolute;pointer-events:none;border:2px dashed #d070ff;background:repeating-linear-gradient(45deg,#d070ff55 0 6px,#0000 6px 12px)}#pieces img.sel{outline:2px solid #4cc9f0;opacity:.75;z-index:1}#pieces img.moved{outline:1px dashed #4cc9f0}',
   layersAbove: '<div id="hidLayer"></div><div id="passLayer"></div><div id="capLayer"></div>',
   headerHtml:
     iconToggle({
@@ -357,11 +382,68 @@ if (!PUBLIC) {
     info.textContent = 'saving…';
     const r = await fetch('/joins', { method: 'POST', body: JSON.stringify(out) });
     if (!r.ok) return void (info.textContent = `not saved: ${await r.text()}`);
-    info.textContent = 'saved: the maps are laid anew; the run is being re-packed (about 4 minutes), then reload';
+    // The maps are laid anew; the frames and the path follow them by take-places.json (the run's
+    // re-pack in the background only makes that exact again).
     moved.clear();
-    const wait = setInterval(async () => {
-      const s = await (await fetch('/joins/state')).json();
-      if (!s.packing) clearInterval(wait), location.reload();
-    }, 5000);
+    location.reload();
   };
 }
+
+// ---------------------------------------------------------------- the areas on the run's slider
+// After Cliffhanger's sections. The slider runs over the stage the run is on: a mark where the run
+// comes into an area (take-places.json: the map each frame lies on), the area's number under it; a
+// click on the number takes the run there.
+function areaTicks() {
+  const seek = document.getElementById('tkSeek');
+  if (!seek || !PLACES) return;
+  let lay = document.getElementById('areaTicks');
+  if (!lay) {
+    lay = document.createElement('div');
+    lay.id = 'areaTicks';
+    seek.parentElement.style.position = 'relative';
+    seek.parentElement.append(lay);
+    new ResizeObserver(() => areaTicks()).observe(seek);
+    // The page sets the slider's ends to the stage the run is on.
+    new MutationObserver(() => areaTicks()).observe(seek, { attributes: true, attributeFilter: ['min', 'max'] });
+  }
+  const min = +seek.min, max = +seek.max;
+  const pieces = MAPS[page?.cur - 1]?.pieces ?? [];
+  if (!page || !(max > min) || seek.offsetParent === null) return void (lay.hidden = true);
+  lay.hidden = false;
+  // Where a value sits on the track: the thumb's centre runs from half a thumb in at each end.
+  const THUMB = 16;
+  Object.assign(lay.style, { left: seek.offsetLeft + 'px', top: seek.offsetTop + 'px', width: seek.offsetWidth + 'px', height: seek.offsetHeight + 'px' });
+  const at = (v) => THUMB / 2 + ((v - min) / (max - min)) * (seek.offsetWidth - THUMB);
+  lay.textContent = '';
+  let prev = null, lastLabel = -1e9;
+  for (const [f, id] of PLACES.runs) {
+    // The screens between areas (no map) do not part an area from itself.
+    if (!id || id === prev) continue;
+    prev = id;
+    if (f < min || f > max) continue;
+    const p = pieces.find((q) => q.id === id);
+    if (!p) continue;
+    const x = at(f);
+    const line = document.createElement('i');
+    Object.assign(line.style, { left: x + 'px', height: seek.offsetHeight + 'px' });
+    lay.append(line);
+    // A number where there is room for it (the sky ride goes back and forth).
+    if (x - lastLabel < 22) continue;
+    lastLabel = x;
+    const label = document.createElement('b');
+    label.textContent = p.label.replace(/^.*area \$?/, '');
+    label.title = `${p.label} from ${clockOf(f - min)}`;
+    Object.assign(label.style, { left: x + 'px', top: seek.offsetHeight + 1 + 'px' });
+    label.onclick = () => {
+      seek.value = String(f);
+      seek.dispatchEvent(new Event('input'));
+    };
+    lay.append(label);
+  }
+}
+/** m:ss of a count of frames, as the page's clock. */
+function clockOf(n) {
+  const t = Math.max(0, Math.round(n / 60.0988));
+  return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+}
+areaTicks();

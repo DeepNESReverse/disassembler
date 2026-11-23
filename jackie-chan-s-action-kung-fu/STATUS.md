@@ -161,7 +161,13 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   on xrom) the "seams" switch, a click picks a map, the arrows move it (8 px, Shift 1 px) with the
   maps glued after it (maps.json `gluedTo`); Save posts to the server's `/joins`:
   `data/joins-user.json` ({ "<piece id>": { dx, dy } }), maps.ts lays the stages anew at once, and
-  take-pack.ts re-packs the run in the background; the page reloads when it is done. maps.ts adds a
+  take-pack.ts re-packs the run in the background. The page reloads at once: the run's frames and
+  path keep where the maps stood when packed (the first save left the game's frame 64 px off moved
+  area $06 for the 4 minutes of the re-pack), so take-pack.ts writes `out/levels/take-places.json`
+  (from which frame the field lies on which map, and where that map stood); the page moves the frame
+  by the map's shift since (also while a map is moved and not saved), the server serves `tas.json`
+  shifted the same way. The run's slider has a mark where the run comes into each area, the area's
+  number under it, a click takes the run there (after Cliffhanger's sections). maps.ts adds a
   map's shift where the gluing put it, and keeps a shifted map where the user put it even over
   another. Tried in the browser: area 2 moved 16 px down took 04, 05, 06 along; reset; an empty save
   wrote `{}` and re-packed.
