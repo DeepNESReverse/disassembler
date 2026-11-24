@@ -178,6 +178,7 @@ const placeRuns: [number, string | null][] = [];
 const placedAt: Record<string, [number, number, number]> = {};
 let lastPid: string | null | undefined;
 let lastPt: [number, number, number] | null = null;
+let lastAt = { x: 0, y: 0 };
 let lastN = 0;
 let shownFrames = 0;
 
@@ -246,6 +247,10 @@ for (let f = 0; f <= total; f++) {
   const pid = shown && place ? place.piece.id : null;
   if (pid && !placedAt[pid]) placedAt[pid] = [place!.n, place!.piece.x, place!.piece.y];
   if (pid !== lastPid) placeRuns.push([f, pid]), (lastPid = pid);
+  // Off the maps (a fade between areas, a story screen) the field keeps the last place it had on
+  // them: the page draws the game's frame there, however it got to the frame (played or sought).
+  if (shown) lastAt = at;
+  else at = lastAt;
   put16(2, at.x), put16(4, at.y), put16(MAP, at.x), put16(MAP + 2, at.y);
   const diff: number[] = [];
   for (let i = 0; i < SIZE; i++) if (cur[i] !== prev[i]) diff.push(i);

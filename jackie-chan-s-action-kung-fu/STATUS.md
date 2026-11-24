@@ -165,9 +165,12 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   game shakes the screen up (area $0A part 2's quakes scroll to y 237-239: taken as 237, no tile
   matched and stage 2 went dark in 1-s stretches at 0:23-0:33; `fieldY`,
   src/experiments/dark-frames.ts). The frames left off the maps inside a stage (the 30-35-frame fade
-  at each change of area, stage 1's screen at frames 708-881) are drawn as the game shows them at the
-  last place (they were a black box); the page's frames still dark (2026-11-24, every 5th frame of
-  every stage) are the game's own: the fades' black palette, area $20's dark rooms. Jackie's path is slot 0's `$0610/$0620` on the field's place. `out/levels/seen.json`:
+  at each change of area, stage 1's screen at frames 708-881) keep the last place the field had on
+  the maps (take-pack.ts writes it into the take, so a seek lands there too) and are drawn as the
+  game shows them. A background the game leaves black over 85 % (or not drawn: rendering off mid-
+  fade) is drawn clear, the map showing through, the sprites over it: the fades, stage 1's walk off
+  after the boss, area $20's dark rooms. Checked 2026-11-24 on every frame of every stage: no frame
+  left more than 85 % black. Jackie's path is slot 0's `$0610/$0620` on the field's place. `out/levels/seen.json`:
   the 32-px blocks the camera's field covered.
 - The page (`src/play/server.ts`, port 4385, launch.json `maps-jackie-chan-s-action-kung-fu`) is the
   shared maps-run page; checked in the browser on 2026-11-22: the camera window's frame sits on the

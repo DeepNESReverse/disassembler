@@ -51,7 +51,8 @@ function followMap(f, at) {
     if (runs[mid][0] <= f) lo = mid;
     else hi = mid - 1;
   }
-  const id = runs[lo]?.[1], was = id && PLACES.places[id];
+  // A frame off the maps keeps the place of the map before it (take-pack.ts keeps it there).
+  const id = runs[lo]?.[1] ?? runs[lo - 1]?.[1], was = id && PLACES.places[id];
   if (!was) return at;
   const pieces = MAPS[was[0] - 1]?.pieces ?? [];
   const i = pieces.findIndex((p) => p.id === id);
@@ -139,13 +140,13 @@ const run = {
   last: { x: 0, y: 0 },
   draw(f, ctx) {
     if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
-    // Off the map (a fade between areas, stage 1's story screen) the window keeps its place and shows
-    // what the game shows there — it was a black box, which looked like a picture gone.
-    const off = !state[1];
+    // Off the map (a fade between areas, stage 1's story screen) the window keeps the last place it
+    // had on the maps (take-pack.ts) and shows what the game shows there — it was a black box.
     const ctrl = state[6], mask = state[7];
     const backdrop = rgb(pal(0));
     const bgTable = (ctrl & 0x10) << 8;
     const first = Math.max(state[13], TOP);
+    let bgLit = 0, bgAll = 0;
     for (let y = 0; y < H; y++) {
       const line = TOP + y;
       if (line < first) { px.fill(0, y * W, (y + 1) * W); bgOpaque.fill(0, y * W, (y + 1) * W); continue; }
@@ -165,8 +166,15 @@ const run = {
         const c = ((chrAt(bank, a) >> b) & 1) | (((chrAt(bank, a + 8) >> b) & 1) << 1);
         bgOpaque[i] = c ? 1 : 0;
         px[i] = c ? rgb(pal(p * 4 + c)) : backdrop;
+        bgAll++;
+        if (px[i] & 0xffffff) bgLit++;
       }
     }
+    // A background the game leaves black, or all but a few dim pixels (a fade between areas, stage
+    // 1's walk off after the boss, area $20's dark rooms): the map shows through its black, the
+    // sprites over it, rather than a black box. A dark place of a lit frame (stage 2's caves) stays.
+    // (No background drawn at all — the game's rendering off mid-fade — counts as black.)
+    if (bgLit <= bgAll * 0.15) for (let i = 0; i < px.length; i++) if (!(px[i] & 0xffffff)) px[i] = 0;
     // Sprites from the sprite memory: the first eight on a line, earlier ones over later ones.
     if (mask & 0x10) {
       const tall = (ctrl & 0x20) !== 0, height = tall ? 16 : 8;
@@ -199,7 +207,6 @@ const run = {
       }
     }
     ctx.putImageData(image, 0, 0);
-    if (off) return run.last;
     // Where the field lies on the scene's map: the camera (src/take-pack.ts).
     run.last = followMap(f, { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) });
     return run.last;
