@@ -45,7 +45,7 @@ for (const f of frames) {
   const camX = ((r[0x7a] << 24) >> 16) + r[0x5f];
   const top = Math.max(0, zn.h * 8 - 192), y0 = m.lineY[0] % 240, off = (v: number) => (v < 0 ? -v : v > top ? v - top : 0);
   const w = p.h.vertical ? { x: 0, y: verticalTop(r, m.lineY[0]) } : { x: camX + near(m.lineX[0] - camX, 256), y: off(y0 - 240) < off(y0) ? y0 - 240 : y0 };
-  const bottom = p.h.vertical ? 100 : 192;
+  const bottom = Number(process.env.BOTTOM ?? (p.h.vertical ? 100 : 192));
   let best = { s: -1, dx: 0, dy: 0 };
   for (let dy = -64; dy <= 64; dy += 8) for (let dx = -64; dx <= 64; dx += 8) {
     const s = matching(zn, w.x + dx, w.y + dy, bottom);

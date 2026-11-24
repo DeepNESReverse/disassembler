@@ -170,7 +170,13 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   game shows them. A background the game leaves black over 85 % (or not drawn: rendering off mid-
   fade) is drawn clear, the map showing through, the sprites over it: the fades, stage 1's walk off
   after the boss, area $20's dark rooms. Checked 2026-11-24 on every frame of every stage: no frame
-  left more than 85 % black. Jackie's path is slot 0's `$0610/$0620` on the field's place. `out/levels/seen.json`:
+  left more than 85 % black.
+- Stage 4's end (2026-11-24): area $16 part 3 (`1f-2`, the arena by day after the boss) lies on part 2's
+  (`1f-1`) bottom screen, 32 px left: the statue's tiles are the same there (298 of 395,
+  scratchpad align; `data/joins-user.json` `1f-2` −32, +239). The gluing put it at part 2's last
+  camera, the top: after the boss the game pans the sky up to `$63` 0 over a fixed floor band
+  (line 191 from the other nametable), then switches to part 3 at camera 0; that place overlapped
+  area $16 and part 3 went to a link. Stage 4 now has no link. Jackie's path is slot 0's `$0610/$0620` on the field's place. `out/levels/seen.json`:
   the 32-px blocks the camera's field covered.
 - The page (`src/play/server.ts`, port 4385, launch.json `maps-jackie-chan-s-action-kung-fu`) is the
   shared maps-run page; checked in the browser on 2026-11-22: the camera window's frame sits on the
