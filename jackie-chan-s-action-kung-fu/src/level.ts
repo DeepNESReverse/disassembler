@@ -140,16 +140,28 @@ export const foldedRows = (pages: number, k = 0) => {
  * before's scroll, a line or so off the camera); without it, the camera's.
  */
 /**
- * Vertical pieces whose field is their bottom page all the time, whatever the camera says (by id):
- * area $16 part 2, the boss's arena, on area $16's last screen (part 3 begins with that screen, tile
- * for tile). `$7B:$63` stays 0:0 through the fight with the bottom page on show (the nametable's 240
- * lines hold it there); after it the game scrolls the page down under a fixed floor band (line 191
- * from the other nametable) — the statue sinking into the ground, Jackie standing — and the camera
- * counts that scroll, 240 → 1: read as the camera it was a lift up the arena's empty top page.
+ * Vertical pieces whose field stays put whatever the camera says (by id: 'bottom' for the bottom
+ * page, or a y), the scroll being an effect, not a move:
+ * - area $16 part 2 (`1f-1`), the boss's arena, on area $16's last screen (part 3 begins with that
+ *   screen, tile for tile). `$7B:$63` stays 0:0 through the fight with the bottom page on show (the
+ *   nametable's 240 lines hold it there); after it the game scrolls the page down under a fixed floor
+ *   band (line 191 from the other nametable) — the statue sinking into the ground, Jackie standing —
+ *   and the camera counts that scroll, 240 → 1: read as the camera it was a lift up the arena's
+ *   empty top page.
+ * - area $20 (`0c`), the last boss, fought falling: the sky's top page goes round under Jackie (the
+ *   camera 0 → ~170 and back, again and again) — read as the camera the fight rode up and down the
+ *   sky. After the boss (past the TAS's end, src/experiments/fall-try.ts 59427 --stay) the camera
+ *   goes on down the whole sky to its bottom (3:3) and area $21's garden follows.
  */
-export const ARENAS = new Set(['1f-1']);
-/** An arena's field top: its bottom page (see ARENAS). */
-export const arenaTop = (h: Header) => 8 * foldedRows(h.lastPage + 1, h.foldFrom) - 192;
+export const ARENAS = new Map<string, 'bottom' | number>([
+  ['1f-1', 'bottom'],
+  ['0c', 0],
+]);
+/** An arena's field top (see ARENAS). */
+export const arenaTop = (id: string, h: Header) => {
+  const at = ARENAS.get(id)!;
+  return at === 'bottom' ? 8 * foldedRows(h.lastPage + 1, h.foldFrom) - 192 : at;
+};
 export const verticalTop = (ram: Uint8Array, lineY0?: number) => {
   const cam = ram[0x7b] * 240 + ram[0x63];
   if (lineY0 === undefined) return cam;

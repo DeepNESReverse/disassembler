@@ -910,15 +910,15 @@
   {
    "n": 5,
    "label": "Stage 5",
-   "w": 19440,
-   "h": 3552,
+   "w": 19196,
+   "h": 3712,
    "pieces": [
     {
      "id": "20",
      "label": "Stage 5 — area $18",
      "src": "20.png",
      "x": 0,
-     "y": 3120,
+     "y": 3520,
      "w": 4352,
      "h": 192,
      "c5": 24,
@@ -933,7 +933,7 @@
      "label": "Stage 5 — area $19",
      "src": "21.png",
      "x": 4099,
-     "y": 2608,
+     "y": 3040,
      "w": 256,
      "h": 672,
      "c5": 25,
@@ -943,7 +943,7 @@
      "gluedTo": "20",
      "user": {
       "dx": 8,
-      "dy": -704
+      "dy": -672
      }
     },
     {
@@ -951,7 +951,7 @@
      "label": "Stage 5 — area $1a",
      "src": "24.png",
      "x": 4355,
-     "y": 2544,
+     "y": 2976,
      "w": 2304,
      "h": 192,
      "c5": 26,
@@ -965,7 +965,7 @@
      "id": "25",
      "label": "Stage 5 — area $1b",
      "src": "25.png",
-     "x": 6396,
+     "x": 6403,
      "y": 2736,
      "w": 256,
      "h": 432,
@@ -974,13 +974,16 @@
      "vertical": true,
      "unseen": [],
      "gluedTo": "24",
-     "user": null
+     "user": {
+      "dx": 7,
+      "dy": -432
+     }
     },
     {
      "id": "26",
      "label": "Stage 5 — area $1c",
      "src": "26.png",
-     "x": 6652,
+     "x": 6659,
      "y": 2704,
      "w": 6144,
      "h": 192,
@@ -995,7 +998,7 @@
      "id": "27",
      "label": "Stage 5 — area $1d",
      "src": "27.png",
-     "x": 12796,
+     "x": 12803,
      "y": 1024,
      "w": 256,
      "h": 1872,
@@ -1010,7 +1013,7 @@
      "id": "27-1",
      "label": "Stage 5 — area $1d part 2",
      "src": "27-1.png",
-     "x": 12790,
+     "x": 12797,
      "y": 1024,
      "w": 1792,
      "h": 192,
@@ -1025,7 +1028,7 @@
      "id": "27-2",
      "label": "Stage 5 — area $1d part 3",
      "src": "27-2.png",
-     "x": 14325,
+     "x": 14332,
      "y": 64,
      "w": 256,
      "h": 1152,
@@ -1040,7 +1043,7 @@
      "id": "28",
      "label": "Stage 5 — area $1e",
      "src": "28.png",
-     "x": 14581,
+     "x": 14588,
      "y": 0,
      "w": 4608,
      "h": 192,
@@ -1055,8 +1058,8 @@
      "id": "29",
      "label": "Stage 5 — area $1f",
      "src": "29.png",
-     "x": 18928,
-     "y": 192,
+     "x": 18940,
+     "y": 0,
      "w": 256,
      "h": 432,
      "c5": 31,
@@ -1064,20 +1067,79 @@
      "vertical": true,
      "unseen": [],
      "gluedTo": "28",
-     "user": null
+     "user": {
+      "dx": 5,
+      "dy": -192
+     }
     },
     {
      "id": "0c",
      "label": "Stage 5 — area $20",
      "src": "0c.png",
-     "x": 19184,
-     "y": 369,
+     "x": 18940,
+     "y": 456,
      "w": 256,
      "h": 912,
      "c5": 32,
      "section": 0,
      "vertical": true,
      "unseen": [
+      {
+       "x": 0,
+       "y": 192,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 224,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 256,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 288,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 320,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 352,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 384,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
+      {
+       "x": 0,
+       "y": 416,
+       "w": 256,
+       "h": 32,
+       "why": "never in the camera’s field during the TAS"
+      },
       {
        "x": 0,
        "y": 448,
@@ -1178,14 +1240,17 @@
       }
      ],
      "gluedTo": "29",
-     "user": null
+     "user": {
+      "dx": -256,
+      "dy": 255
+     }
     },
     {
      "id": "0d",
      "label": "Stage 5 — area $21",
      "src": "0d.png",
-     "x": 0,
-     "y": 3360,
+     "x": 18428,
+     "y": 1368,
      "w": 768,
      "h": 192,
      "c5": 33,
@@ -1201,7 +1266,10 @@
       }
      ],
      "gluedTo": null,
-     "user": null
+     "user": {
+      "dx": 18428,
+      "dy": -2392
+     }
     }
    ],
    "links": []

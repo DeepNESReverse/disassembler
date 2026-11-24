@@ -218,12 +218,12 @@ for (let f = 0; f <= total; f++) {
         }
       if (best.s > 0.5) w = { x: best.x, y: best.y };
     }
-    // An arena (level.ts ARENAS: area $16 part 2, the boss): its bottom page all the time, the fight
+    // An arena (level.ts ARENAS: area $16 part 2, the boss; area $20, the last boss): its one place all the time, the fight
     // and the statue sinking after it (the camera counting that scroll had the frame ride a lift up
     // the arena's empty top page). The statue is the boss, drawn moving: the map's matches it little
     // (0.57), so the place is taken as it is.
     const bossScreen = ARENAS.has(piece.id);
-    if (bossScreen) w = { x: 0, y: arenaTop(piece.h) };
+    if (bossScreen) w = { x: 0, y: arenaTop(piece.id, piece.h) };
     if (bossScreen || matching(mapOf(piece), w.x, w.y, bottom) > 0.5) {
       shown = 1;
       at = { x: place.piece.x + w.x, y: place.piece.y + w.y };

@@ -1806,23 +1806,23 @@
   "to": 59426,
   "enter": [
    76,
-   154
+   130
   ],
   "exit": [
    55,
-   185
+   129
   ],
   "camIn": [
    0,
-   24
+   0
   ],
   "camOut": [
    0,
-   56
+   0
   ],
   "reach": [
    256,
-   430
+   192
   ],
   "firstStand": null,
   "lastStand": null

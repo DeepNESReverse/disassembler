@@ -66,9 +66,9 @@ for (let f = 41; f < run.pads.length; f++) {
   if (!p) continue;
   const x = p.vertical ? r[0x610] : ((r[0x7a] << 24) >> 16) + r[0x5f] + r[0x610];
   // A vertical piece's world: 240-px pages, the field's top line at verticalTop (level.ts FOLD_FROM).
-  // An arena (level.ts ARENAS): its bottom page whatever the camera says.
+  // An arena (level.ts ARENAS): its one place whatever the camera says.
   const arena = ARENAS.has(p.id) ? all.find((q) => q.id === p.id) : undefined;
-  const top = arena ? arenaTop(arena.h) : verticalTop(r);
+  const top = arena ? arenaTop(p.id, arena.h) : verticalTop(r);
   const y = p.vertical ? top + r[0x620] : r[0x620];
   const cam: [number, number] = p.vertical ? [0, top] : [((r[0x7a] << 24) >> 16) + r[0x5f], 0];
   if (!cur || cur.id !== p.id) {

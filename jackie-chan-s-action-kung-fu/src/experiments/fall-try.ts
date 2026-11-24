@@ -5,7 +5,7 @@
  * $17 takes it back down to $16 (`$DB6B DEC $C5`). From movie frame `from` (in $16) Jackie is put
  * past the bottom, then the pads given (`n:buttons,…`, as hack-try.ts; none after); per `every`
  * frames the area, Jackie's place and life, the camera, the game mode; pictures to runs/fall/.
- *   node --experimental-strip-types --no-warnings src/experiments/fall-try.ts <from> <frames> [--every n] [--pads n:b,…]
+ *   node --experimental-strip-types --no-warnings src/experiments/fall-try.ts <from> <frames> [--every n] [--pads n:b,…] [--stay]
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../../libs/nes/src/png.ts';
@@ -27,7 +27,8 @@ const m = run.m as unknown as { ram: Uint8Array; frame(b?: number): void; ppu: {
 const r = m.ram;
 const h2 = (n: number) => n.toString(16).padStart(2, '0');
 console.log(`from ${from}: area $${h2(r[0xc5])} life ${r[0x702]} jackie ${r[0x610]},${r[0x620]} $BE ${r[0xbe]}`);
-r[0x620] = Math.max(r[0xbe], r[0x620]);
+// `--stay`: no drop, the game left to go on (e.g. past the movie's end: the ending).
+if (!args.includes('--stay')) r[0x620] = Math.max(r[0xbe], r[0x620]);
 const dir = process.env.DIR ?? 'runs/fall';
 mkdirSync(dir, { recursive: true });
 let lastArea = r[0xc5];

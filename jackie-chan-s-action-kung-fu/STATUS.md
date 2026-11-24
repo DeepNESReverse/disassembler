@@ -190,6 +190,14 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   TAS never falls, so $C5 skips $17 (§2). The leg stands under the clouds, right of area $14
   (`data/joins-user.json`). The web had nothing on it (TCRF and StrategyWiki refuse bots; TASVideos
   4632M's notes and HG101 say nothing of it).
+- The game's end (2026-11-24): in area $1F (`29`) Jackie jumps on a small cloud and rides it down past
+  the balcony and off to the right; area $20 (`0c`, 256 × 912) is the last boss fought falling: the
+  sky's top page goes round under him (the camera 0 → ~170 and back), so its field stays at the top
+  (level.ts `ARENAS`), not riding up and down the sky. The TAS ends on the last hit. Past it
+  (src/experiments/fall-try.ts 59427 3000 --stay): the camera goes on down the whole sky, the sea and
+  the shore at its bottom (3:3), then area $21 (`0d`, the cherry garden): the ending, its camera
+  from 2:0 panning left to 0:7 (the master, then the girl, night). `0d` lies under the sky, its right
+  screen under the sky's (`data/joins-user.json`; `0c` under `29` is the user's).
 - The seams editor: a map moved past the stage's top or left edge grows the stage that way (the
   page's maps.json moves with every arrow, `page.relayout`); it went off the page before.
   the 32-px blocks the camera's field covered.
