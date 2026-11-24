@@ -1077,172 +1077,17 @@
      "label": "Stage 5 — area $20",
      "src": "0c.png",
      "x": 18940,
-     "y": 456,
+     "y": 432,
      "w": 256,
      "h": 912,
      "c5": 32,
      "section": 0,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 192,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 224,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 256,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 288,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 320,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 352,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 384,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 416,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 448,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 480,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 512,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 544,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 576,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 608,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 640,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 672,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 704,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 736,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 768,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 800,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 832,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 864,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "29",
      "user": {
       "dx": -256,
-      "dy": 255
+      "dy": 231
      }
     },
     {
@@ -1250,25 +1095,17 @@
      "label": "Stage 5 — area $21",
      "src": "0d.png",
      "x": 18428,
-     "y": 1368,
+     "y": 1152,
      "w": 768,
      "h": 192,
      "c5": 33,
      "section": 0,
      "vertical": false,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 0,
-       "w": 768,
-       "h": 192,
-       "why": "area $21: the TAS never enters it"
-      }
-     ],
+     "unseen": [],
      "gluedTo": null,
      "user": {
       "dx": 18428,
-      "dy": -2392
+      "dy": -2608
      }
     }
    ],

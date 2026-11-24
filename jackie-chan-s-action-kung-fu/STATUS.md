@@ -198,6 +198,14 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   the shore at its bottom (3:3), then area $21 (`0d`, the cherry garden): the ending, its camera
   from 2:0 panning left to 0:7 (the master, then the girl, night). `0d` lies under the sky, its right
   screen under the sky's (`data/joins-user.json`; `0c` under `29` is the user's).
+- **The ending is in the take** (2026-11-24): take-pack.ts plays on past the TAS's last frame with no
+  pad for `ENDING_FRAMES` (10 045, level.ts) — the sky's last turn at frame 59599 (`ARENA_UNTIL`:
+  then the field falls with the camera), the fall to the shore, the garden (+385), the credits (area
+  `$22`, game mode 7, +3345: a scene of each stage over the names, "PRESENTED BY HUDSON"), to the frame
+  before the title comes back (+10046, then the demos). 69 472 frames, 61 148 on the maps; stage 5
+  runs to the end, no never-seen box left on it. The credits' frames are off the maps: take-pack.ts
+  keeps them stage 5's (`$1` = 2, the spans in take-places.json) and the page draws them at the
+  field's last place with lines 40-231 (the names are under the picture, past the field's 192).
 - The seams editor: a map moved past the stage's top or left edge grows the stage that way (the
   page's maps.json moves with every arrow, `page.relayout`); it went off the page before.
   the 32-px blocks the camera's field covered.

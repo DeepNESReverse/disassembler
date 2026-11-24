@@ -157,6 +157,16 @@ export const ARENAS = new Map<string, 'bottom' | number>([
   ['1f-1', 'bottom'],
   ['0c', 0],
 ]);
+/**
+ * An arena's last movie frame as one (by id): area $20's sky goes round for the last time 172 frames
+ * past the TAS's end (src/experiments/fall-try.ts 59427 390 --every 1 --stay: the camera wraps
+ * 232 → 0 every 30 frames, the last at +172); from frame 59599 it falls for real, down to 3:3, and
+ * the field with it.
+ */
+export const ARENA_UNTIL: Record<string, number> = { '0c': 59598 };
+/** The game played on past the TAS's last frame with no pad: the fall after the last boss, the
+ * garden (area $21) and the credits, 10 045 frames, to the frame before the title comes back. */
+export const ENDING_FRAMES = 10045;
 /** An arena's field top (see ARENAS). */
 export const arenaTop = (id: string, h: Header) => {
   const at = ARENAS.get(id)!;

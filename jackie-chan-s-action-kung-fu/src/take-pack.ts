@@ -31,7 +31,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { Run } from './run.ts';
-import { arenaTop, ARENAS, decodeMap, entryOfArea, header, pieces, SECTION_AREAS, verticalTop, type MapData, type Piece as LevelPiece } from './level.ts';
+import { ARENA_UNTIL, arenaTop, ARENAS, decodeMap, ENDING_FRAMES, entryOfArea, header, pieces, SECTION_AREAS, verticalTop, type MapData, type Piece as LevelPiece } from './level.ts';
 import { knownId, LEVELS, placeOf, size } from './maps.ts';
 import { BANKS, FIELD_TOP, MAP, NT, OAM, PAL, RUNS, SCROLL, SIZE } from './take-pack-layout.ts';
 
@@ -152,7 +152,9 @@ const mapOf = (p: LevelPiece) => {
   return maps.get(p.id)!;
 };
 
-const total = run.pads.length;
+// The TAS, then the ending played on with no pad (level.ts ENDING_FRAMES): the fall, the garden, the credits.
+const movieEnd = run.pads.length;
+const total = movieEnd + ENDING_FRAMES;
 const chunks: Buffer[] = [];
 let chunk = Buffer.alloc(1 << 20);
 let used = 0;
@@ -180,6 +182,8 @@ let lastPid: string | null | undefined;
 let lastPt: [number, number, number] | null = null;
 let lastAt = { x: 0, y: 0 };
 let lastN = 0;
+/** Per page level, its first and last frame on the page (the page's spans: player.js). */
+const spanOf: Record<number, [number, number, number]> = {};
 let shownFrames = 0;
 
 const put16 = (i: number, v: number) => ((cur[i] = v & 255), (cur[i + 1] = (v >> 8) & 255));
@@ -222,7 +226,7 @@ for (let f = 0; f <= total; f++) {
     // and the statue sinking after it (the camera counting that scroll had the frame ride a lift up
     // the arena's empty top page). The statue is the boss, drawn moving: the map's matches it little
     // (0.57), so the place is taken as it is.
-    const bossScreen = ARENAS.has(piece.id);
+    const bossScreen = ARENAS.has(piece.id) && f <= (ARENA_UNTIL[piece.id] ?? Infinity);
     if (bossScreen) w = { x: 0, y: arenaTop(piece.id, piece.h) };
     if (bossScreen || matching(mapOf(piece), w.x, w.y, bottom) > 0.5) {
       shown = 1;
@@ -248,6 +252,13 @@ for (let f = 0; f <= total; f++) {
     }
   }
   cur[1] = shown;
+  // The ending's frames off the maps (the credits) stay the last stage's, flagged 2, so the page
+  // plays them on that stage (at the field's last place) rather than skipping them as a card.
+  if (!shown && f > movieEnd && lastN) (cur[0] = lastN), (cur[1] = 2);
+  if (f > 0 && cur[0] && cur[1]) {
+    spanOf[cur[0]] ??= [cur[0], f, f];
+    spanOf[cur[0]][2] = f;
+  }
   // The map the frame lies on, in runs of frames, and where that map stood when packed: the page
   // moves the frame and the path along with a map moved after (out/levels/take-places.json).
   const pid = shown && place ? place.piece.id : null;
@@ -305,6 +316,6 @@ for (const [id, cs] of chrSeen)
   chrOut[id] = Array.from(cs, (c) => (c ? (Object.entries(c).sort((p, q) => q[1] - p[1])[0][0].split(',').map(Number) as number[]) : null));
 writeFileSync('out/levels/chr-columns.json', JSON.stringify(chrOut) + '\n');
 // `last`: the take's last frame, where the last run of places ends (the page's spans before the run loads).
-writeFileSync('out/levels/take-places.json', JSON.stringify({ places: placedAt, runs: placeRuns, last: total }) + '\n');
+writeFileSync('out/levels/take-places.json', JSON.stringify({ places: placedAt, runs: placeRuns, last: total, spans: Object.values(spanOf).sort((p, q) => p[1] - q[1]) }) + '\n');
 console.log(`${total} frames, ${shownFrames} shown on the maps; ${(raw.length / 1e6).toFixed(1)} MB raw → out/levels/take.bin.gz`);
 for (const [k, c] of [...shownCount].sort((p, q) => p[0] - q[0])) console.log(`   page level ${k} (${LEVELS[k - 1].label}): ${c} frames shown`);

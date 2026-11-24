@@ -27,12 +27,13 @@ const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
 const seamHooks = {};
 const PLACES = await fetch(LEVELS + 'take-places.json', PUBLIC ? {} : { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null), () => null);
 /**
- * The run's spans as the adapter's load works them out — a stage from the first frame shown on its
+ * The run's spans: take-pack.ts writes them into take-places.json (the ending's credits, off the maps,
+ * are the last stage's); else, as the adapter's load works them out — a stage from the first frame shown on its
  * maps to the last — from take-places.json alone (a frame is shown exactly when it lies on a map
  * there): the page gets them before the run is loaded, so the slider and its area marks are there
  * before the run is first played.
  */
-const SPANS = PLACES && (() => {
+const SPANS = PLACES?.spans ?? (PLACES && (() => {
   const first = new Map(), last = new Map();
   PLACES.runs.forEach(([f, id], i) => {
     if (!id) return;
@@ -41,7 +42,7 @@ const SPANS = PLACES && (() => {
     last.set(n, PLACES.runs[i + 1] ? PLACES.runs[i + 1][0] - 1 : (PLACES.last ?? f));
   });
   return [...first].map(([n, a]) => [n, a, last.get(n)]).sort((p, q) => p[1] - q[1]);
-})();
+})());
 function followMap(f, at) {
   if (!PLACES) return at;
   const runs = PLACES.runs;
@@ -145,10 +146,13 @@ const run = {
     const ctrl = state[6], mask = state[7];
     const backdrop = rgb(pal(0));
     const bgTable = (ctrl & 0x10) << 8;
-    const first = Math.max(state[13], TOP);
+    // The credits (the ending's frames off the maps, take-pack.ts flags them 2) write the names under
+    // the picture, lines 200-225, below the field's 192: their window shows lines 40-231 instead.
+    const fieldTop = state[1] === 2 ? TOP + 40 : TOP;
+    const first = Math.max(state[13], fieldTop);
     let bgLit = 0, bgAll = 0;
     for (let y = 0; y < H; y++) {
-      const line = TOP + y;
+      const line = fieldTop + y;
       if (line < first) { px.fill(0, y * W, (y + 1) * W); bgOpaque.fill(0, y * W, (y + 1) * W); continue; }
       const bank = runOf(line);
       const [planeX, planeY] = scrollOf(line);
@@ -179,7 +183,7 @@ const run = {
     if (mask & 0x10) {
       const tall = (ctrl & 0x20) !== 0, height = tall ? 16 : 8;
       for (let y = 0; y < H; y++) {
-        const line = TOP + y;
+        const line = fieldTop + y;
         if (line < first) continue;
         const bank = runOf(line);
         const found = [];
