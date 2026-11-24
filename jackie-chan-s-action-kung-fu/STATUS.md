@@ -171,18 +171,18 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   fade) is drawn clear, the map showing through, the sprites over it: the fades, stage 1's walk off
   after the boss, area $20's dark rooms. Checked 2026-11-24 on every frame of every stage: no frame
   left more than 85 % black.
-- Stage 4's end (2026-11-24): after the boss the game pans up area $16 part 2 (`1f-1`) to its top
-  over a fixed floor band (line 191 from the other nametable), then switches to part 3 (`1f-2`, the
-  arena by day) at camera 0, Jackie in place: part 3 lies on part 2's top, the user's way ("the hero
-  rides up"). A section switch may now cover the area's other sections (part 3 covers part 1's last
-  screen, as part 2 does); before, part 3 went to a link. Its statue's tiles also meet part 2's
-  bottom 32 px left (298 of 395, src/experiments/align-pieces.ts) — the same arena, not the run's
-  way. The fight itself lies on part 2's bottom page: the camera stays 0:0 through it (the bottom
-  page shows on the nametable's same lines), so take-pack.ts takes that screen as the bottom
-  (`bossScreen`); it lay in the sky at the top. A general "the page that matches best" was tried
-  first: it moved 2 of the fight's frames (the moving statue matches the map's little) and 63 of
-  stage 5's last area wrongly. Area $17 (`23`, the statue's leg, 256 × 432 like the arena), never
-  entered by the run, stands right of part 2 under part 3 (`data/joins-user.json`).
+- Stage 4's end (2026-11-24): Jackie walks the clouds of area $16 (`1f`) to the statue, the boss
+  wakes there, and after it he walks on right into the cave. Part 3 (`1f-2`) begins with area $16's
+  last screen tile for tile (371 of 371, src/experiments/align-pieces.ts) and adds the cave's screen:
+  it lies there (`data/joins-user.json` `1f-2` +1: the camera ends at 4607). Part 2 (`1f-1`, the
+  arena, 256 × 432) lies with its bottom page on that same screen: the fight is shown there with the
+  camera at 0:0, and after the fight the game scrolls the page down under a fixed floor band (line
+  191 from the other nametable) — the statue sinks into the ground, Jackie standing; the camera
+  counts that scroll (240 → 1). Read as the camera it was a lift up the arena's empty top page, and
+  part 3 was glued at its top. level.ts `ARENAS`: such a piece's field is its bottom page throughout
+  (take-pack.ts, visits.ts); its top page is marked never seen. A section switch may cover the
+  area's other sections. Area $17 (`23`, the statue's leg, 256 × 432 like the arena), never entered
+  by the run, stands right of the cave, bottoms even (`data/joins-user.json`).
 - The seams editor: a map moved past the stage's top or left edge grows the stage that way (the
   page's maps.json moves with every arrow, `page.relayout`); it went off the page before.
   the 32-px blocks the camera's field covered.

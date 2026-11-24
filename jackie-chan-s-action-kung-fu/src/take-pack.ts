@@ -31,7 +31,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { Run } from './run.ts';
-import { decodeMap, entryOfArea, header, pieces, SECTION_AREAS, verticalTop, type MapData, type Piece as LevelPiece } from './level.ts';
+import { arenaTop, ARENAS, decodeMap, entryOfArea, header, pieces, SECTION_AREAS, verticalTop, type MapData, type Piece as LevelPiece } from './level.ts';
 import { knownId, LEVELS, placeOf, size } from './maps.ts';
 import { BANKS, FIELD_TOP, MAP, NT, OAM, PAL, RUNS, SCROLL, SIZE } from './take-pack-layout.ts';
 
@@ -218,13 +218,12 @@ for (let f = 0; f <= total; f++) {
         }
       if (best.s > 0.5) w = { x: best.x, y: best.y };
     }
-    // Area $16 part 2, the boss: the nametable holds 240 lines, so the bottom page shows on the
-    // same lines as the top, and the camera `$7B:$63` stays 0:0 through the fight with the statue's
-    // screen, the bottom page, on show (the fight lay in the sky at the top); then the game pans up
-    // to the top, the camera counting. The statue is the boss, drawn moving: the map's matches it
-    // little (0.57), so the place is taken as it is.
-    const bossScreen = piece.id === '1f-1' && r[0x7b] === 0 && r[0x63] === 0;
-    if (bossScreen) w = { x: 0, y: size(piece.h).h - 192 };
+    // An arena (level.ts ARENAS: area $16 part 2, the boss): its bottom page all the time, the fight
+    // and the statue sinking after it (the camera counting that scroll had the frame ride a lift up
+    // the arena's empty top page). The statue is the boss, drawn moving: the map's matches it little
+    // (0.57), so the place is taken as it is.
+    const bossScreen = ARENAS.has(piece.id);
+    if (bossScreen) w = { x: 0, y: arenaTop(piece.h) };
     if (bossScreen || matching(mapOf(piece), w.x, w.y, bottom) > 0.5) {
       shown = 1;
       at = { x: place.piece.x + w.x, y: place.piece.y + w.y };

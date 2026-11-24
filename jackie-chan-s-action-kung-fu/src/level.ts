@@ -139,6 +139,17 @@ export const foldedRows = (pages: number, k = 0) => {
  * moved to the scroll the PPU drew line 0 with (`lineY0`: the picture is drawn with the frame
  * before's scroll, a line or so off the camera); without it, the camera's.
  */
+/**
+ * Vertical pieces whose field is their bottom page all the time, whatever the camera says (by id):
+ * area $16 part 2, the boss's arena, on area $16's last screen (part 3 begins with that screen, tile
+ * for tile). `$7B:$63` stays 0:0 through the fight with the bottom page on show (the nametable's 240
+ * lines hold it there); after it the game scrolls the page down under a fixed floor band (line 191
+ * from the other nametable) — the statue sinking into the ground, Jackie standing — and the camera
+ * counts that scroll, 240 → 1: read as the camera it was a lift up the arena's empty top page.
+ */
+export const ARENAS = new Set(['1f-1']);
+/** An arena's field top: its bottom page (see ARENAS). */
+export const arenaTop = (h: Header) => 8 * foldedRows(h.lastPage + 1, h.foldFrom) - 192;
 export const verticalTop = (ram: Uint8Array, lineY0?: number) => {
   const cam = ram[0x7b] * 240 + ram[0x63];
   if (lineY0 === undefined) return cam;
