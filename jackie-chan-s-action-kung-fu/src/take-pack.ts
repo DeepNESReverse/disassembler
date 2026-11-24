@@ -269,6 +269,7 @@ const chrOut: Record<string, (number[] | null)[]> = {};
 for (const [id, cs] of chrSeen)
   chrOut[id] = Array.from(cs, (c) => (c ? (Object.entries(c).sort((p, q) => q[1] - p[1])[0][0].split(',').map(Number) as number[]) : null));
 writeFileSync('out/levels/chr-columns.json', JSON.stringify(chrOut) + '\n');
-writeFileSync('out/levels/take-places.json', JSON.stringify({ places: placedAt, runs: placeRuns }) + '\n');
+// `last`: the take's last frame, where the last run of places ends (the page's spans before the run loads).
+writeFileSync('out/levels/take-places.json', JSON.stringify({ places: placedAt, runs: placeRuns, last: total }) + '\n');
 console.log(`${total} frames, ${shownFrames} shown on the maps; ${(raw.length / 1e6).toFixed(1)} MB raw → out/levels/take.bin.gz`);
 for (const [k, c] of [...shownCount].sort((p, q) => p[0] - q[0])) console.log(`   page level ${k} (${LEVELS[k - 1].label}): ${c} frames shown`);

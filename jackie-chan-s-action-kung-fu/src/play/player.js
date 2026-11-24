@@ -26,6 +26,22 @@ const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
 /** The seam editor's hooks into the page's zoom and level switch (set further down, workshop only). */
 const seamHooks = {};
 const PLACES = await fetch(LEVELS + 'take-places.json', PUBLIC ? {} : { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null), () => null);
+/**
+ * The run's spans as the adapter's load works them out — a stage from the first frame shown on its
+ * maps to the last — from take-places.json alone (a frame is shown exactly when it lies on a map
+ * there): the page gets them before the run is loaded, so the slider and its area marks are there
+ * before the run is first played.
+ */
+const SPANS = PLACES && (() => {
+  const first = new Map(), last = new Map();
+  PLACES.runs.forEach(([f, id], i) => {
+    if (!id) return;
+    const n = PLACES.places[id][0];
+    if (!first.has(n)) first.set(n, Math.max(1, f));
+    last.set(n, PLACES.runs[i + 1] ? PLACES.runs[i + 1][0] - 1 : (PLACES.last ?? f));
+  });
+  return [...first].map(([n, a]) => [n, a, last.get(n)]).sort((p, q) => p[1] - q[1]);
+})();
 function followMap(f, at) {
   if (!PLACES) return at;
   const runs = PLACES.runs;
@@ -209,6 +225,7 @@ page = mountRunPage({
   field: { w: W, h: H },
   zoom: 'fitw',
   run,
+  spans: SPANS ?? undefined,
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
   runName: 'DreamYao’s TAS',
