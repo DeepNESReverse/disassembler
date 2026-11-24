@@ -181,8 +181,15 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   counts that scroll (240 → 1). Read as the camera it was a lift up the arena's empty top page, and
   part 3 was glued at its top. level.ts `ARENAS`: such a piece's field is its bottom page throughout
   (take-pack.ts, visits.ts); its top page is marked never seen. A section switch may cover the
-  area's other sections. Area $17 (`23`, the statue's leg, 256 × 432 like the arena), never entered
-  by the run, stands right of the cave, bottoms even (`data/joins-user.json`).
+  area's other sections. Area $17 (`23`, the leg) is where a fall off area $16's clouds goes:
+  `$DB37` (Jackie's `$0620` past `$BE`, off the bottom) in area $16 with life `$0702` left does
+  `$DB8E INC $C5` (with none, `$CFD5` with 6: a death); in $17 Jackie falls down the sky, a giant foot
+  comes up and kicks him back up, life − 1, and falling out of it (`$DB6B DEC $C5`) puts him at area
+  $16's start (src/experiments/fall-try.ts 38000 600: from frame 38000 put past the bottom, $17 at
+  +1, back in $16 at +165 with camera 0:0, life 6 → 5). Area $0E has a fall of its own (`$DB4E`). The
+  TAS never falls, so $C5 skips $17 (§2). The leg stands under the clouds, right of area $14
+  (`data/joins-user.json`). The web had nothing on it (TCRF and StrategyWiki refuse bots; TASVideos
+  4632M's notes and HG101 say nothing of it).
 - The seams editor: a map moved past the stage's top or left edge grows the stage that way (the
   page's maps.json moves with every arrow, `page.relayout`); it went off the page before.
   the 32-px blocks the camera's field covered.
