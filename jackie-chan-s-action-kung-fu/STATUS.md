@@ -185,7 +185,9 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   way (or the stage's edge) and on its corners against the nearest map there, tops or bottoms even; all with the
   maps glued after it (maps.json `gluedTo`); Save posts to the server's `/joins`:
   `data/joins-user.json` ({ "<piece id>": { dx, dy } }), maps.ts lays the stages anew at once, and
-  take-pack.ts re-packs the run in the background. The page reloads at once: the run's frames and
+  take-pack.ts re-packs the run in the background. The page takes the new maps.json in place, no reload
+  (run-page.js `relayout`, `reloadTrail`: the stage, zoom, scroll, the run's frame and the map picked
+  stay; the stage is also kept in the address, `#level=n`). The run's frames and
   path keep where the maps stood when packed (the first save left the game's frame 64 px off moved
   area $06 for the 4 minutes of the re-pack), so take-pack.ts writes `out/levels/take-places.json`
   (from which frame the field lies on which map, and where that map stood); the page moves the frame

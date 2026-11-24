@@ -487,32 +487,22 @@ if (!PUBLIC) {
     info.textContent = 'saving…';
     const r = await fetch('/joins', { method: 'POST', body: JSON.stringify(out) });
     if (!r.ok) return void (info.textContent = `not saved: ${await r.text()}`);
-    // The maps are laid anew; the frames and the path follow them by take-places.json (the run's
-    // re-pack in the background only makes that exact again).
+    // The maps are laid anew on the server (maps.json); the page takes them in place, no reload: the
+    // stage, the zoom, the scroll, the run where it stands and the map picked stay. The frames and
+    // the path follow the moved maps by take-places.json (the run's re-pack in the background only
+    // makes that exact again).
+    const keep = lv().pieces[sel]?.id;
+    const fresh = (await (await fetch(LEVELS + 'maps.json', { cache: 'no-store' })).json()).levels;
+    MAPS.splice(0, MAPS.length, ...fresh);
+    for (const id of Object.keys(user)) delete user[id];
+    for (const l of MAPS) for (const p of l.pieces) if (p.user) user[p.id] = { ...p.user };
     moved.clear();
-    // Back after the reload as it was: the stage (#level), the zoom, the scroll, the seams on, the map picked.
-    const wrap = document.getElementById('wrap');
-    try {
-      sessionStorage.setItem('seamView', JSON.stringify({ level: page.cur, zoom: document.querySelector('[data-z].on')?.dataset.z ?? page.z, left: wrap.scrollLeft, top: wrap.scrollTop, sel: lv().pieces[sel]?.id ?? null }));
-    } catch {}
-    history.replaceState(null, '', `#level=${page.cur}`);
-    location.reload();
-  };
-  let back = null;
-  try {
-    back = JSON.parse(sessionStorage.getItem('seamView'));
-    sessionStorage.removeItem('seamView');
-  } catch {}
-  if (back && back.level === page.cur) {
-    box.checked = true;
-    box.onchange();
-    if (typeof back.zoom === 'string') document.querySelector(`[data-z="${back.zoom}"]`)?.click();
-    else page.setZoom(back.zoom);
-    sel = lv().pieces.findIndex((p) => p.id === back.sel);
+    page.relayout();
+    await page.reloadTrail();
+    sel = lv().pieces.findIndex((p) => p.id === keep);
     show();
-    // After the header's first fit (a ResizeObserver's, a moment later).
-    setTimeout(() => document.getElementById('wrap').scrollTo(back.left, back.top), 150);
-  }
+    info.textContent += ' — saved';
+  };
 }
 
 // ---------------------------------------------------------------- the areas on the run's slider
