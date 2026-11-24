@@ -8,7 +8,7 @@
  *   node --experimental-strip-types --no-warnings src/experiments/visits.ts   → out/levels/visits.json
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { decodeMap, entryOfArea, header, pieces, sections, SECTION_AREAS } from '../level.ts';
+import { decodeMap, entryOfArea, header, pieces, sections, SECTION_AREAS, verticalTop } from '../level.ts';
 import { Run } from '../run.ts';
 
 export interface Visit {
@@ -65,8 +65,9 @@ for (let f = 41; f < run.pads.length; f++) {
   const p = pieceId();
   if (!p) continue;
   const x = p.vertical ? r[0x610] : ((r[0x7a] << 24) >> 16) + r[0x5f] + r[0x610];
-  const y = p.vertical ? r[0x7b] * 256 + r[0x63] + r[0x620] : r[0x620];
-  const cam: [number, number] = p.vertical ? [0, r[0x7b] * 256 + r[0x63]] : [((r[0x7a] << 24) >> 16) + r[0x5f], 0];
+  // A vertical piece's world: 240-px pages, the field's top line at verticalTop (level.ts FOLD_FROM).
+  const y = p.vertical ? verticalTop(r) + r[0x620] : r[0x620];
+  const cam: [number, number] = p.vertical ? [0, verticalTop(r)] : [((r[0x7a] << 24) >> 16) + r[0x5f], 0];
   if (!cur || cur.id !== p.id) {
     if (cur && cur.to - cur.from >= 10) visits.push(cur);
     cur = { id: p.id, c5: p.c5, from: f, to: f, enter: [x, y], exit: [x, y], camIn: cam, camOut: cam, reach: [0, 0], firstStand: null, lastStand: null };

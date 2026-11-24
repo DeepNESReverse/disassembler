@@ -6,14 +6,14 @@
  * The piece on screen is the one whose layout the RAM holds (`pieceOf`). With
  * the picture on (PPUMASK bit 3), each field line (0-191) whose world row starts a tile is looked up
  * in the nametable the PPU drew it from (machine.ts lineX/lineY) at two points near a tile's corners
- * and compared with the decoded map (level.ts) at the camera (`$7A:$5F` x, `$7B:$63` y, 256-px pages) + the
+ * and compared with the decoded map (level.ts) at the camera (`$7A:$5F` x; `$7B:$63` y, 240-px pages) + the
  * screen place. The scroll a line is drawn with may be a frame from the camera cells, so the line's
  * world place is the camera moved by however far the scroll is from it (`near`). A mismatch is
  * tagged with the instruction that last wrote the nametable byte (the NMI's copy of the `$0300`
  * buffer at `$E0EB`/`$BCAD` traced back to the instruction that filled the buffer byte).
  */
 import { runNear } from './state-cache.ts';
-import { decodeMap, pieces, type Header, type MapData, type Piece } from './level.ts';
+import { decodeMap, pieces, verticalTop, type Header, type MapData, type Piece } from './level.ts';
 
 const step = Number(process.argv[2] || 1);
 const BOTTOM = Number(process.env.BOTTOM ?? 192);
@@ -90,11 +90,10 @@ const stats = new Map<string, Stat>();
 const hx = (n: number) => (n < 0 ? '-' : n.toString(16).toUpperCase());
 for (let f = Number(process.env.FROM ?? 40); f < Number(process.env.TO ?? run.pads.length); f += step) {
   run.to(f - 1);
-  // A vertical area's picture is drawn with the camera as the frame before left it: the nametable
-  // row a world row lands in changes when the camera crosses a 256-px page, so the line's world y is
-  // that camera's + the line, not anything read back from the scroll (STATUS §5).
-  const prevY = m.ram[0x7b] * 256 + m.ram[0x63];
   run.to(f);
+  // A vertical area: the field's top line at the game's world y (240-px pages, level.ts FOLD_FROM),
+  // the map folded the same way (decodeMap), each line that + the line (STATUS §5).
+  const topY = verticalTop(m.ram, m.lineY[0]);
   const piece = pieceOf(m.ram);
   if (!piece) continue;
   const h = piece.h;
@@ -106,12 +105,12 @@ for (let f = Number(process.env.FROM ?? 40); f < Number(process.env.TO ?? run.pa
   if (!s) stats.set(key, (s = { frames: 0, tiles: 0, bad: 0, badFrames: 0, kinds: new Map(), spots: new Map(), examples: [] }));
   s.frames++;
   const camX = h.vertical ? 0 : ((m.ram[0x7a] << 24) >> 16) + m.ram[0x5f];
-  const camY = h.vertical ? m.ram[0x7b] * 256 + m.ram[0x63] : 0;
+  const camY = h.vertical ? topY : 0;
   let badHere = 0;
   for (let line = 0; line + 8 <= BOTTOM; line++) {
     const wx = camX + near(m.lineX[line] - camX, 256);
     const y0 = camY + line;
-    const wy = h.vertical ? prevY + line : m.lineY[line] % 240;
+    const wy = h.vertical ? topY + line : m.lineY[line] % 240;
     if (wy % 8 || wy < 0) continue;
     let same = true;
     for (let k = 1; k < 8 && same; k++) same = m.lineX[line + k] === m.lineX[line] && m.lineY[line + k] % 240 === (m.lineY[line] + k) % 240;

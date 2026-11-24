@@ -55,6 +55,8 @@ export interface Header {
   paletteIndex: number;
   palette: number[];
   raw: number[];
+  /** A vertical piece: the first of a layout page's 32 tile rows the game shows (`FOLD_FROM`). */
+  foldFrom?: number;
 }
 
 /** Bank 7 is at `$8000` when the palette is copied (`$9423`). */
@@ -104,15 +106,46 @@ export interface MapData {
   tiles: Uint8Array;
   /** The palette group per 16 × 16 cell. */
   pal: Uint8Array;
-  /** The block number per 32 × 32 cell. */
+  /** The block number per 32 × 32 cell (of the layout as stored: a vertical piece's unfolded). */
   blockAt: Uint16Array;
 }
 
 /**
+ * How the game shows a vertical piece (src/experiments/vertical-fold.ts, runs/vertical-fold.txt):
+ * a layout page is 8 rows of 32-px blocks, 32 tile rows, but the nametable's page is 30 rows and the
+ * camera `$7B:$63` counts 240-px pages (`$63` runs 0-239). World row w (the field's line l lies at
+ * y = `$7B`·240 + `$63` + l, give or take the line the picture lags: `verticalTop`) shows the layout's row floor(w / 30)·32 + k + w mod 30: each page
+ * shows 30 of its rows from row k on, the other two are never on screen. k is 0 (rows 30-31 left
+ * out: 07, 0a, 16-x, 17-x, 1d, 21, 25, 27, 27-2, 29 at 82-100 % of the field's tiles), 4 in area
+ * $0A's climb (0b-3: 87 % against 56 % with k 0; check.ts: none of its 736 tiles differ on frame
+ * 15 300, later the rising lava `$B6D4-$B6E9` draws over the field's lower rows).
+ */
+export const FOLD_FROM: Record<string, number> = { '0b-3': 4 };
+/** The layout row a vertical piece's world row shows (see FOLD_FROM). */
+export const foldRow = (w: number, k = 0) => Math.floor(w / 30) * 32 + k + (w % 30);
+/** A vertical piece's world rows: those whose layout row is in its `pages`. */
+export const foldedRows = (pages: number, k = 0) => {
+  let w = 0;
+  while (foldRow(w, k) < pages * 32) w++;
+  return w;
+};
+/**
+ * World y of the field's top line in a vertical piece (see FOLD_FROM): the camera `$7B`·240 + `$63`
+ * moved to the scroll the PPU drew line 0 with (`lineY0`: the picture is drawn with the frame
+ * before's scroll, a line or so off the camera); without it, the camera's.
+ */
+export const verticalTop = (ram: Uint8Array, lineY0?: number) => {
+  const cam = ram[0x7b] * 240 + ram[0x63];
+  if (lineY0 === undefined) return cam;
+  const d = (((lineY0 % 240) - (cam % 240)) % 240 + 360) % 240 - 120;
+  return cam + d;
+};
+
+/**
  * The area whole. Horizontal: `pages` pages side by side, `$59` layout bytes each, column by column
  * (8 columns of `$5A` blocks: 6 under the status bar, 8 in the bonus stages). Vertical (`stack`):
- * rows of 8 blocks one under the other, 8 bytes a row, 8 rows (256 px) a page, the camera `$7B:$63`
- * counting 256-px pages (STATUS §4).
+ * rows of 8 blocks one under the other, 8 bytes a row, 8 rows (256 px) a page, shown 30 tile rows
+ * a page as the game shows it (FOLD_FROM, STATUS §5).
  */
 export function decodeMap(h: Header, pages: number, stack = false): MapData {
   const rows = stack ? 8 : h.rows;
@@ -132,7 +165,18 @@ export function decodeMap(h: Header, pages: number, stack = false): MapData {
       const a = areaByte(h, h.attrs + b);
       for (let q = 0; q < 4; q++) pal[(by * 2 + (q >> 1)) * (w / 2) + bx * 2 + (q & 1)] = (a >> (2 * q)) & 3;
     }
-  return { w, h: hh, tiles, pal, blockAt };
+  if (!stack) return { w, h: hh, tiles, pal, blockAt };
+  // A vertical piece as the game shows it: 30 of each page's 32 tile rows (FOLD_FROM).
+  const k = h.foldFrom ?? 0;
+  const rowsShown = foldedRows(pages, k);
+  const ft = new Uint8Array(w * rowsShown);
+  const fp = new Uint8Array((w / 2) * Math.ceil(rowsShown / 2));
+  for (let j = 0; j < rowsShown; j++) {
+    const d = foldRow(j, k);
+    ft.set(tiles.subarray(d * w, d * w + w), j * w);
+    if (!(j & 1)) fp.set(pal.subarray((d >> 1) * (w / 2), (d >> 1) * (w / 2) + w / 2), (j >> 1) * (w / 2));
+  }
+  return { w, h: rowsShown, tiles: ft, pal: fp, blockAt };
 }
 
 /**
@@ -211,7 +255,7 @@ export function pieces(): Piece[] {
       const id = `${e.toString(16).padStart(2, '0')}${k ? `-${k}` : ''}`;
       if (seen.has(id)) return;
       seen.add(id);
-      out.push({ id, c5, section: k, h: s });
+      out.push({ id, c5, section: k, h: FOLD_FROM[id] !== undefined ? { ...s, foldFrom: FOLD_FROM[id] } : s });
     });
   }
   return out;

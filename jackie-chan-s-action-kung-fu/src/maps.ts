@@ -24,7 +24,7 @@
  *   node --experimental-strip-types --no-warnings src/maps.ts   → out/levels/maps.json
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { decodeMap, pieces as levelPieces, type Header, type Piece as LevelPiece } from './level.ts';
+import { decodeMap, foldedRows, pieces as levelPieces, type Header, type Piece as LevelPiece } from './level.ts';
 import { distinctPieces } from './render.ts';
 
 export interface Piece {
@@ -81,7 +81,7 @@ export function stageOf(c5: number): number {
 }
 const STAGE_NAMES = ['', 'Stage 1', 'Stage 2', 'Stage 3', 'Stage 4', 'Stage 5', 'Bonus stages'];
 
-export const size = (h: Header) => ({ w: h.vertical ? 256 : 256 * (h.lastPage + 1), h: h.vertical ? 256 * (h.lastPage + 1) : 32 * h.rows });
+export const size = (h: Header) => ({ w: h.vertical ? 256 : 256 * (h.lastPage + 1), h: h.vertical ? 8 * foldedRows(h.lastPage + 1, h.foldFrom) : 32 * h.rows });
 
 /** The 32-px blocks the run's camera showed, per piece (take-pack.ts). */
 const SEEN: Record<string, string[]> = existsSync('out/levels/seen.json') ? JSON.parse(readFileSync('out/levels/seen.json', 'utf8')) : {};
@@ -152,7 +152,15 @@ function floorAt(id: string, edge: 'left' | 'right', at: [number, number]): numb
 }
 
 type Rect = { x: number; y: number; w: number; h: number };
-const overlaps = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+/**
+ * Two maps overlap by more than a strip: 32 px of slack each way, since a vertical piece's map runs a
+ * little past what the camera shows of it (the sky ride's steps enter at y 240 of 480 with the
+ * 192-line field, its last 48 px never on screen: without the slack, 9 px over the step before
+ * unglued them).
+ */
+const SLACK = 32;
+const overlaps = (a: Rect, b: Rect) =>
+  a.x + SLACK < b.x + b.w && b.x + SLACK < a.x + a.w && a.y + SLACK < b.y + b.h && b.y + SLACK < a.y + a.h;
 
 function layStage(stage: number): PageLevel {
   const ids = [...ALL.values()].filter(({ piece }) => stageOf(piece.c5) === stage).map(({ piece }) => piece.id);

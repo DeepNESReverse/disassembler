@@ -31,7 +31,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { Run } from './run.ts';
-import { decodeMap, entryOfArea, header, pieces, SECTION_AREAS, type MapData, type Piece as LevelPiece } from './level.ts';
+import { decodeMap, entryOfArea, header, pieces, SECTION_AREAS, verticalTop, type MapData, type Piece as LevelPiece } from './level.ts';
 import { knownId, LEVELS, placeOf, size } from './maps.ts';
 import { BANKS, FIELD_TOP, MAP, NT, OAM, PAL, RUNS, SCROLL, SIZE } from './take-pack-layout.ts';
 
@@ -93,11 +93,15 @@ function bands() {
   state[SCROLL] = n;
 }
 
-/** How many of the field's tiles (every other one) are the map's with line 0 at world (x, y). */
-function matching(zn: MapData, x: number, y: number): number {
+/**
+ * How many of the field's tiles (every other one) are the map's with line 0 at world (x, y), on the
+ * field's lines above `bottom` (a vertical piece: the top half; area $0A's climb has the rising lava
+ * drawn over its lower rows, `$B6D4-$B6E9`).
+ */
+function matching(zn: MapData, x: number, y: number, bottom = 192): number {
   let ok = 0;
   let all = 0;
-  for (let sy = 4; sy < 192; sy += 16) {
+  for (let sy = 4; sy < bottom; sy += 16) {
     for (let sx = 4; sx < 256; sx += 16) {
       const tx = (x + sx) >> 3, ty = (y + sy) >> 3;
       if (tx < 0 || ty < 0 || tx >= zn.w || ty >= zn.h) continue;
@@ -165,11 +169,10 @@ let lastPid: string | null | undefined;
 let lastPt: [number, number, number] | null = null;
 let lastN = 0;
 let shownFrames = 0;
-let prevY = 0;
+
 const put16 = (i: number, v: number) => ((cur[i] = v & 255), (cur[i + 1] = (v >> 8) & 255));
 for (let f = 0; f <= total; f++) {
   writes.length = 0;
-  prevY = m.ram[0x7b] * 256 + m.ram[0x63];
   if (f > 0) run.to(f);
   const r = m.ram;
   const piece = pieceOf(r);
@@ -189,8 +192,8 @@ for (let f = 0; f <= total; f++) {
   let w = { x: 0, y: 0 };
   if (piece && place && state[7] & 0x08) {
     const camX = ((r[0x7a] << 24) >> 16) + r[0x5f];
-    w = piece.h.vertical ? { x: 0, y: prevY } : { x: camX + near(m.lineX[0] - camX, 256), y: m.lineY[0] % 240 };
-    if (matching(mapOf(piece), w.x, w.y) > 0.5) {
+    w = piece.h.vertical ? { x: 0, y: verticalTop(r, m.lineY[0]) } : { x: camX + near(m.lineX[0] - camX, 256), y: m.lineY[0] % 240 };
+    if (matching(mapOf(piece), w.x, w.y, piece.h.vertical ? 100 : 192) > 0.5) {
       shown = 1;
       at = { x: place.piece.x + w.x, y: place.piece.y + w.y };
       const { w: pw, h: ph } = size(piece.h);

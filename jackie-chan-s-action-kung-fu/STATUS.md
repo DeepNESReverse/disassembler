@@ -103,12 +103,20 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   routine of the game, `$9B6B`, wrote over the map (the check tags each nametable byte with the
   instruction that wrote it): bridges and gates changed in play. Piece `0b-3` (area `$0A`'s last
   section, the climb with the rising lava) differs where `$9B6B` draws the lava over it.
-- The vertical pieces differ only in the 30th-31st tile rows of a 256-px page (rows 30, 31, 62, 63…):
-  the nametable has 30 rows, the page 32. `vertical-match.ts 4` (`runs/vertical-match.txt`) looks for
-  the picture's 20 tile rows in the decoded map on every 4th frame: piece 29 all 32 frames at 640 of
-  640 tiles; 07 50 of 76; 0a 25 of 36 (all ≥ 90 %); 1d 47 of 80; 21 53 of 88; 25 50 of 66; the best
-  match lies at `$7B·256 + scroll y` + 16 when the scroll is in the page's lower part. How the game
-  folds the page into 240 rows is in the debt.
+- **The vertical fold** (2026-11-24; it was the debt): a vertical layout page is 32 tile rows (8 rows of
+  32-px blocks), the nametable's 30, and the camera `$7B:$63` counts 240-px pages (`$63` runs 0-239).
+  The game shows 30 of each page's rows: world row w is the layout's row floor(w/30)·32 + k + w mod 30,
+  k = 0 everywhere (rows 30-31 never on screen) but area `$0A`'s climb, 0b-3, where k = 4 (rows 2-3
+  of the next page left out). `src/experiments/vertical-fold.ts` (`runs/vertical-fold.txt`) tried
+  every k on 24 frames of each vertical piece: k 0 at 82-100 %, 0b-3 k 4 at 87 % against 56 %.
+  `decodeMap` folds vertical pieces so (level.ts `FOLD_FROM`, `foldRow`); the field's top line is at
+  `$7B`·240 + `$63` moved to the scroll the PPU drew line 0 with (`verticalTop`: the picture lags the
+  camera by a line or so). check.ts by line (`runs/check-fold.txt`, every 20th frame): 07, 0b-1, 1d,
+  25, 27-2, 29, the sky ride's vertical steps none of their tiles differ; 0b-3 differs only under the
+  rising lava (`$B6D4-$B6E9` redraw the field's lower rows: frame 15 300, before the lava, 0 of 736),
+  1f-1 / 1f-2 where the boss is drawn in the background. Before the fold, 40 s of stage 2's run (the
+  climb, frames 16 036-18 415) were shown on no map: take-pack.ts matched the field at 256-px pages
+  and the lava, under half; it now matches a vertical piece's top half (lines 4-100).
 
 ## 6. The maps' page (`src/maps.ts`, `src/take-pack.ts`, `src/play/`)
 
@@ -136,9 +144,12 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
     08|09, 09|0a, 0b-3|15, 15|2a, 16-12|17, 17-10|18, 1a|1b, 1b|1c; 06|07 meets the platform at 06's
     edge Jackie jumps from.
   - Where that would lie over a map already placed, or no edge was left by, the step is a link (a blue
-    line on the page, with the names) and the map goes below. Stages 1 and 2 glue with no link; stage 3
-    5 links (the sky ride turns back over itself), stage 4 2, stage 5 2. The river's shaft (17-1) is
-    laid at each of its five uses.
+    line on the page, with the names) and the map goes below. "Over" leaves 32 px of slack each way
+    (maps.ts `SLACK`): a vertical piece's map runs past what the camera shows of it (the sky ride's
+    steps enter at y 240 of 480, the field 192 lines), and with the fold (§5) 9 px over the step
+    before unglued them. Since the fold (2026-11-24) stages 1, 2, 3 and 5 glue with no link (the sky
+    ride's 5 links are gone), stage 4 has one (1f-1 → 1f-2, the boss's room). The river's shaft
+    (17-1) is laid at each of its five uses.
   - Area 8's camera reaching x 765 (512 drawn) is the shake after the boss: it flips between 257 and
     509, and a third page matches 163 of 768 tiles (`runs/wide09.ts`): area 8 has two pages.
 - `take-pack.ts` (Tiny Toon's, the place from this game's cells): per movie frame the frame's state
@@ -297,12 +308,13 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
 
 ## Debt
 
-- **Vertical areas' fold**: how the game maps a 256-px page into the 240-row nametable (rows 30-31 of
-  each page; the + 16 of `vertical-match.ts`); the vertical pieces' check is by matching, not by line.
+- **The climb's k = 4** (§5): measured, not found in the code; which header byte (or the section's
+  start `$7B:$63`) sets where the game starts a page's rows is not read.
 - **The two scrolling bonus stages** (`$2A`, `$2B`): how the game loops their layout (drawn 2 and 1
   pages, 95.6 % / 86.6 % matched).
-- **The sky ride's turns**: area `$0E`'s sections turn back over each other, so 5 of its steps are
-  links, not glued (§6).
+- **The seams set by hand before the fold** (`data/joins-user.json`: 1a, 1c, 1d, 1f, 21) were set
+  against the stages as they were laid with 256-px vertical pages; stage 5 is laid anew since (§6),
+  the user to look at them again.
 - **The spawn lists** (`$8A/$8B`, `$AC/$AD` of the header are likely them): not decoded; the objects
   table is read off the run, so kinds the run never meets (e.g. the bowl `$3D`, area `$17`'s) are not
   in it.
