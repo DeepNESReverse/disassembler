@@ -194,9 +194,10 @@ function layStage(stage: number): PageLevel {
     if (a.c5 === v.c5) {
       // A section switch keeps the screen: the last screen of A is the first of B (Jackie at the same
       // place on it, visits.json), so B lies with its first camera on A's last; it may cover that
-      // one screen of A, nothing else.
+      // screen of A and the area's other sections, nothing else (area $16 part 3 comes on part 2's
+      // top, where the pan after the boss ends, over part 1's last screen as part 2 does).
       r = { x: A.x + a.camOut[0] - v.camIn[0], y: A.y + a.camOut[1] - v.camIn[1], ...s };
-      if (!USER_JOINS[v.id] && [...placed].some(([id, q]) => id !== a.id && overlaps(q, r!))) r = null;
+      if (!USER_JOINS[v.id] && [...placed].some(([id, q]) => id !== a.id && ALL.get(id)!.piece.c5 !== v.c5 && overlaps(q, r!))) r = null;
     } else {
       const dist = { right: A.w - ex, left: ex, top: ey, bottom: A.h - ey };
       const edge = (Object.entries(dist) as [keyof typeof dist, number][]).filter(([, d]) => d <= EDGE).sort((p, q) => p[1] - q[1])[0]?.[0];

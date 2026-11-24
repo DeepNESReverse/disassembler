@@ -171,16 +171,20 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   fade) is drawn clear, the map showing through, the sprites over it: the fades, stage 1's walk off
   after the boss, area $20's dark rooms. Checked 2026-11-24 on every frame of every stage: no frame
   left more than 85 % black.
-- Stage 4's end (2026-11-24): area $16 part 3 (`1f-2`, the arena by day after the boss) lies on part 2's
-  (`1f-1`) bottom screen, 32 px left: the statue's tiles are the same there (298 of 395,
-  src/experiments/align-pieces.ts; `data/joins-user.json` `1f-2` −32, +239). The gluing put it at part 2's last
-  camera, the top: after the boss the game pans the sky up to `$63` 0 over a fixed floor band
-  (line 191 from the other nametable), then switches to part 3 at camera 0; that place overlapped
-  area $16 and part 3 went to a link. Stage 4 now has no link. The fight itself lies on
-  part 2's bottom page: the camera stays 0:0 through it (the bottom page shows on the nametable's
-  same lines), so take-pack.ts takes that screen as the bottom (`bossScreen`); it lay in the sky at
-  the top. A general "the page that matches best" was tried first: it moved 2 of the fight's frames
-  (the moving statue matches the map's little) and 63 of stage 5's last area wrongly. Jackie's path is slot 0's `$0610/$0620` on the field's place. `out/levels/seen.json`:
+- Stage 4's end (2026-11-24): after the boss the game pans up area $16 part 2 (`1f-1`) to its top
+  over a fixed floor band (line 191 from the other nametable), then switches to part 3 (`1f-2`, the
+  arena by day) at camera 0, Jackie in place: part 3 lies on part 2's top, the user's way ("the hero
+  rides up"). A section switch may now cover the area's other sections (part 3 covers part 1's last
+  screen, as part 2 does); before, part 3 went to a link. Its statue's tiles also meet part 2's
+  bottom 32 px left (298 of 395, src/experiments/align-pieces.ts) — the same arena, not the run's
+  way. The fight itself lies on part 2's bottom page: the camera stays 0:0 through it (the bottom
+  page shows on the nametable's same lines), so take-pack.ts takes that screen as the bottom
+  (`bossScreen`); it lay in the sky at the top. A general "the page that matches best" was tried
+  first: it moved 2 of the fight's frames (the moving statue matches the map's little) and 63 of
+  stage 5's last area wrongly. Area $17 (`23`, the statue's leg, 256 × 432 like the arena), never
+  entered by the run, stands right of part 2 under part 3 (`data/joins-user.json`).
+- The seams editor: a map moved past the stage's top or left edge grows the stage that way (the
+  page's maps.json moves with every arrow, `page.relayout`); it went off the page before.
   the 32-px blocks the camera's field covered.
 - The page (`src/play/server.ts`, port 4385, launch.json `maps-jackie-chan-s-action-kung-fu`) is the
   shared maps-run page; checked in the browser on 2026-11-22: the camera window's frame sits on the

@@ -465,13 +465,19 @@ if (!PUBLIC) {
     u.dy += ddy;
     moved.add(p.id);
     const group = withGlued(p.id);
-    const list = imgs();
-    lv().pieces.forEach((q, i) => {
-      if (!group.has(q.id)) return;
-      list[i].dataset.x = +list[i].dataset.x + ddx;
-      list[i].dataset.y = +list[i].dataset.y + ddy;
-    });
-    page.zoomed();
+    // The page's maps (maps.json as loaded) moved with it, so the page can lay them out anew.
+    for (const q of lv().pieces) if (group.has(q.id)) (q.x += ddx), (q.y += ddy);
+    // A map moved past the stage's top or left edge: the stage grows that way (every map moves the
+    // other way, the view with them) — it went off the page, out of reach (the clouds of area $16
+    // part 3 taken up). Its right and bottom edges follow the maps too. The server lays the stage
+    // anew from the seams on Save either way.
+    const L = lv();
+    const gx = Math.max(0, -Math.min(...L.pieces.map((q) => q.x))), gy = Math.max(0, -Math.min(...L.pieces.map((q) => q.y)));
+    if (gx || gy) for (const q of L.pieces) (q.x += gx), (q.y += gy);
+    L.w = Math.max(...L.pieces.map((q) => q.x + q.w));
+    L.h = Math.max(...L.pieces.map((q) => q.y + q.h));
+    page.relayout();
+    if (gx || gy) document.getElementById('wrap').scrollBy(gx * page.z, gy * page.z);
     show();
   };
   addEventListener('keydown', (e) => {
