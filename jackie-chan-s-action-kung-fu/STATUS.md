@@ -109,7 +109,11 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   k = 0 everywhere (rows 30-31 never on screen) but area `$0A`'s climb, 0b-3, where k = 4 (rows 2-3
   of the next page left out). `src/experiments/vertical-fold.ts` (`runs/vertical-fold.txt`) tried
   every k on 24 frames of each vertical piece: k 0 at 82-100 %, 0b-3 k 4 at 87 % against 56 %.
-  `decodeMap` folds vertical pieces so (level.ts `FOLD_FROM`, `foldRow`); the field's top line is at
+  `decodeMap` folds vertical pieces so (level.ts `FOLD_FROM`, `foldRow`) and ends them where the
+  screen can show: the camera stops at the last page's top (`$79`·240), every vertical piece's run
+  reaching that + 192 and no further (visits.ts `reach`: 07 672 of 720, 0b-3 2 112 of 2 144…), so
+  the last page's lowest 48 px are left out (they drew black under area $0A part 2's lava, and were
+  most of the never-seen boxes of stages 1-3); the field's top line is at
   `$7B`·240 + `$63` moved to the scroll the PPU drew line 0 with (`verticalTop`: the picture lags the
   camera by a line or so). check.ts by line (`runs/check-fold.txt`, every 20th frame): 07, 0b-1, 1d,
   25, 27-2, 29, the sky ride's vertical steps none of their tiles differ; 0b-3 differs only under the

@@ -94,19 +94,11 @@
      "x": 14336,
      "y": 112,
      "w": 256,
-     "h": 720,
+     "h": 672,
      "c5": 6,
      "section": 0,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 672,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "06",
      "user": {
       "dx": -256,
@@ -150,19 +142,11 @@
      "x": 16128,
      "y": 0,
      "w": 256,
-     "h": 480,
+     "h": 432,
      "c5": 9,
      "section": 0,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 448,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "09",
      "user": null
     }
@@ -173,14 +157,14 @@
    "n": 2,
    "label": "Stage 2",
    "w": 9970,
-   "h": 2306,
+   "h": 2260,
    "pieces": [
     {
      "id": "0b",
      "label": "Stage 2 — area $0a",
      "src": "0b.png",
      "x": 0,
-     "y": 1586,
+     "y": 1588,
      "w": 768,
      "h": 192,
      "c5": 10,
@@ -195,21 +179,13 @@
      "label": "Stage 2 — area $0a part 2",
      "src": "0b-1.png",
      "x": 510,
-     "y": 1586,
+     "y": 1588,
      "w": 256,
-     "h": 720,
+     "h": 672,
      "c5": 10,
      "section": 1,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 672,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "0b",
      "user": null
     },
@@ -218,7 +194,7 @@
      "label": "Stage 2 — area $0a part 3",
      "src": "0b-2.png",
      "x": 499,
-     "y": 2062,
+     "y": 2064,
      "w": 4352,
      "h": 192,
      "c5": 10,
@@ -235,21 +211,16 @@
      "x": 4594,
      "y": 144,
      "w": 256,
-     "h": 2144,
+     "h": 2112,
      "c5": 10,
      "section": 3,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 2112,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "0b-2",
-     "user": null
+     "user": {
+      "dx": 0,
+      "dy": -2
+     }
     },
     {
      "id": "15",
@@ -288,7 +259,7 @@
    "n": 3,
    "label": "Stage 3",
    "w": 13749,
-   "h": 1707,
+   "h": 1659,
    "pieces": [
     {
      "id": "16",
@@ -312,19 +283,11 @@
      "x": 516,
      "y": 1227,
      "w": 256,
-     "h": 480,
+     "h": 432,
      "c5": 14,
      "section": 1,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 448,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "16",
      "user": null
     },
@@ -350,19 +313,11 @@
      "x": 5,
      "y": 987,
      "w": 256,
-     "h": 480,
+     "h": 432,
      "c5": 14,
      "section": 3,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 448,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "16-2",
      "user": null
     },
@@ -388,19 +343,11 @@
      "x": 512,
      "y": 751,
      "w": 256,
-     "h": 480,
+     "h": 432,
      "c5": 14,
      "section": 5,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 448,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "16-4",
      "user": null
     },
@@ -426,19 +373,11 @@
      "x": 5,
      "y": 511,
      "w": 256,
-     "h": 480,
+     "h": 432,
      "c5": 14,
      "section": 7,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 448,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "16-6",
      "user": null
     },
@@ -464,19 +403,11 @@
      "x": 512,
      "y": 272,
      "w": 256,
-     "h": 480,
+     "h": 432,
      "c5": 14,
      "section": 9,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 448,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "16-8",
      "user": null
     },
@@ -502,19 +433,11 @@
      "x": 5,
      "y": 32,
      "w": 256,
-     "h": 480,
+     "h": 432,
      "c5": 14,
      "section": 11,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 448,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "16-10",
      "user": null
     },
@@ -555,19 +478,11 @@
      "x": 2303,
      "y": 0,
      "w": 256,
-     "h": 480,
+     "h": 432,
      "c5": 15,
      "section": 1,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 448,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "17",
      "user": null
     },
@@ -593,19 +508,11 @@
      "x": 3823,
      "y": 236,
      "w": 256,
-     "h": 480,
+     "h": 432,
      "c5": 15,
      "section": 3,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 448,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "17-2",
      "user": null
     },
@@ -631,19 +538,11 @@
      "x": 6368,
      "y": 472,
      "w": 256,
-     "h": 480,
+     "h": 432,
      "c5": 15,
      "section": 5,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 448,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "17-4",
      "user": null
     },
@@ -669,19 +568,11 @@
      "x": 9426,
      "y": 708,
      "w": 256,
-     "h": 480,
+     "h": 432,
      "c5": 15,
      "section": 7,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 448,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "17-6",
      "user": null
     },
@@ -707,19 +598,11 @@
      "x": 11458,
      "y": 944,
      "w": 256,
-     "h": 480,
+     "h": 432,
      "c5": 15,
      "section": 9,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 448,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "17-8",
      "user": null
     },
@@ -760,7 +643,7 @@
    "n": 4,
    "label": "Stage 4",
    "w": 9728,
-   "h": 1696,
+   "h": 1648,
    "pieces": [
     {
      "id": "1a",
@@ -820,19 +703,11 @@
      "x": 4608,
      "y": 192,
      "w": 256,
-     "h": 720,
+     "h": 672,
      "c5": 20,
      "section": 0,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 672,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "1c",
      "user": {
       "dx": 262,
@@ -864,19 +739,11 @@
      "x": 9471,
      "y": 0,
      "w": 256,
-     "h": 480,
+     "h": 432,
      "c5": 22,
      "section": 1,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 448,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "1f",
      "user": null
     },
@@ -902,7 +769,7 @@
      "x": 0,
      "y": 1216,
      "w": 256,
-     "h": 480,
+     "h": 432,
      "c5": 23,
      "section": 0,
      "vertical": true,
@@ -911,7 +778,7 @@
        "x": 0,
        "y": 0,
        "w": 256,
-       "h": 480,
+       "h": 432,
        "why": "area $17: the TAS never enters it"
       }
      ],
@@ -938,7 +805,7 @@
    "n": 5,
    "label": "Stage 5",
    "w": 19440,
-   "h": 3568,
+   "h": 3552,
    "pieces": [
     {
      "id": "20",
@@ -962,19 +829,11 @@
      "x": 4099,
      "y": 2608,
      "w": 256,
-     "h": 720,
+     "h": 672,
      "c5": 25,
      "section": 0,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 672,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "20",
      "user": {
       "dx": 8,
@@ -1003,19 +862,11 @@
      "x": 6396,
      "y": 2736,
      "w": 256,
-     "h": 480,
+     "h": 432,
      "c5": 27,
      "section": 0,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 448,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "24",
      "user": null
     },
@@ -1041,19 +892,11 @@
      "x": 12796,
      "y": 1024,
      "w": 256,
-     "h": 1920,
+     "h": 1872,
      "c5": 29,
      "section": 0,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 1888,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "26",
      "user": null
     },
@@ -1079,19 +922,11 @@
      "x": 14325,
      "y": 64,
      "w": 256,
-     "h": 1200,
+     "h": 1152,
      "c5": 29,
      "section": 2,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 1152,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "27-1",
      "user": null
     },
@@ -1117,19 +952,11 @@
      "x": 18928,
      "y": 192,
      "w": 256,
-     "h": 480,
+     "h": 432,
      "c5": 31,
      "section": 0,
      "vertical": true,
-     "unseen": [
-      {
-       "x": 0,
-       "y": 448,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      }
-     ],
+     "unseen": [],
      "gluedTo": "28",
      "user": null
     },
@@ -1140,7 +967,7 @@
      "x": 19184,
      "y": 369,
      "w": 256,
-     "h": 960,
+     "h": 912,
      "c5": 32,
      "section": 0,
      "vertical": true,
@@ -1242,20 +1069,6 @@
        "w": 256,
        "h": 32,
        "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 896,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
-      },
-      {
-       "x": 0,
-       "y": 928,
-       "w": 256,
-       "h": 32,
-       "why": "never in the camera’s field during the TAS"
       }
      ],
      "gluedTo": "29",
@@ -1266,7 +1079,7 @@
      "label": "Stage 5 — area $21",
      "src": "0d.png",
      "x": 0,
-     "y": 3376,
+     "y": 3360,
      "w": 768,
      "h": 192,
      "c5": 33,

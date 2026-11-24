@@ -123,11 +123,16 @@ export interface MapData {
 export const FOLD_FROM: Record<string, number> = { '0b-3': 4 };
 /** The layout row a vertical piece's world row shows (see FOLD_FROM). */
 export const foldRow = (w: number, k = 0) => Math.floor(w / 30) * 32 + k + (w % 30);
-/** A vertical piece's world rows: those whose layout row is in its `pages`. */
+/**
+ * A vertical piece's world rows the screen can show: those whose layout row is in its `pages`, down
+ * to the field's bottom with the camera at its last: the camera stops at the last page's top (`$79`
+ * · 240; every vertical piece's run reaches that + 192 and no further, visits.ts `reach`), so the
+ * last page's lowest 48 px are never on screen (they drew black under area $0A part 2's lava).
+ */
 export const foldedRows = (pages: number, k = 0) => {
   let w = 0;
   while (foldRow(w, k) < pages * 32) w++;
-  return w;
+  return Math.min(w, (pages - 1) * 30 + 24);
 };
 /**
  * World y of the field's top line in a vertical piece (see FOLD_FROM): the camera `$7B`·240 + `$63`
