@@ -218,7 +218,14 @@ for (let f = 0; f <= total; f++) {
         }
       if (best.s > 0.5) w = { x: best.x, y: best.y };
     }
-    if (matching(mapOf(piece), w.x, w.y, bottom) > 0.5) {
+    // Area $16 part 2, the boss: the nametable holds 240 lines, so the bottom page shows on the
+    // same lines as the top, and the camera `$7B:$63` stays 0:0 through the fight with the statue's
+    // screen, the bottom page, on show (the fight lay in the sky at the top); then the game pans up
+    // to the top, the camera counting. The statue is the boss, drawn moving: the map's matches it
+    // little (0.57), so the place is taken as it is.
+    const bossScreen = piece.id === '1f-1' && r[0x7b] === 0 && r[0x63] === 0;
+    if (bossScreen) w = { x: 0, y: size(piece.h).h - 192 };
+    if (bossScreen || matching(mapOf(piece), w.x, w.y, bottom) > 0.5) {
       shown = 1;
       at = { x: place.piece.x + w.x, y: place.piece.y + w.y };
       const { w: pw, h: ph } = size(piece.h);

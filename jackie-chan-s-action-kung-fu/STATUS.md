@@ -176,7 +176,11 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   src/experiments/align-pieces.ts; `data/joins-user.json` `1f-2` −32, +239). The gluing put it at part 2's last
   camera, the top: after the boss the game pans the sky up to `$63` 0 over a fixed floor band
   (line 191 from the other nametable), then switches to part 3 at camera 0; that place overlapped
-  area $16 and part 3 went to a link. Stage 4 now has no link. Jackie's path is slot 0's `$0610/$0620` on the field's place. `out/levels/seen.json`:
+  area $16 and part 3 went to a link. Stage 4 now has no link. The fight itself lies on
+  part 2's bottom page: the camera stays 0:0 through it (the bottom page shows on the nametable's
+  same lines), so take-pack.ts takes that screen as the bottom (`bossScreen`); it lay in the sky at
+  the top. A general "the page that matches best" was tried first: it moved 2 of the fight's frames
+  (the moving statue matches the map's little) and 63 of stage 5's last area wrongly. Jackie's path is slot 0's `$0610/$0620` on the field's place. `out/levels/seen.json`:
   the 32-px blocks the camera's field covered.
 - The page (`src/play/server.ts`, port 4385, launch.json `maps-jackie-chan-s-action-kung-fu`) is the
   shared maps-run page; checked in the browser on 2026-11-22: the camera window's frame sits on the
