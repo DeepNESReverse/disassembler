@@ -204,7 +204,20 @@ for (let f = 0; f <= total; f++) {
   if (piece && place && state[7] & 0x08) {
     const camX = ((r[0x7a] << 24) >> 16) + r[0x5f];
     w = piece.h.vertical ? { x: 0, y: verticalTop(r, m.lineY[0]) } : { x: camX + near(m.lineX[0] - camX, 256), y: fieldY(m.lineY[0], size(piece.h).h) };
-    if (matching(mapOf(piece), w.x, w.y, piece.h.vertical ? 100 : 192) > 0.5) {
+    // A horizontal piece the field does not match where the camera says: the camera's other readings
+    // — a page over or under (area 09's boss shakes it, `$5F` 1 → 253 with no borrow from `$7A`: the
+    // frame went dark every 4th frame), the screen shaken up — the best of them if it matches.
+    const bottom = piece.h.vertical ? 100 : 192;
+    if (!piece.h.vertical && matching(mapOf(piece), w.x, w.y, bottom) <= 0.5) {
+      let best = { s: 0, x: w.x, y: w.y };
+      for (const dx of [-256, 256, -512, 512])
+        for (const y of [w.y, w.y - 240, w.y + 240]) {
+          const s = matching(mapOf(piece), w.x + dx, y, bottom);
+          if (s > best.s) best = { s, x: w.x + dx, y };
+        }
+      if (best.s > 0.5) w = { x: best.x, y: best.y };
+    }
+    if (matching(mapOf(piece), w.x, w.y, bottom) > 0.5) {
       shown = 1;
       at = { x: place.piece.x + w.x, y: place.piece.y + w.y };
       const { w: pw, h: ph } = size(piece.h);

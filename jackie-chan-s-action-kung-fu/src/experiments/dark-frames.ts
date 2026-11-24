@@ -10,7 +10,10 @@ import { Run } from '../run.ts';
 import { decodeMap, entryOfArea, header, pieces, SECTION_AREAS, verticalTop, type MapData } from '../level.ts';
 import { knownId } from '../maps.ts';
 
+// Either from to [step], or one argument: a comma list of frames.
+const list = process.argv[2].includes(',') ? process.argv[2].split(',').map(Number).sort((p, q) => p - q) : null;
 const [from, to, step] = [Number(process.argv[2]), Number(process.argv[3]), Number(process.argv[4] ?? 8)];
+const frames = list ?? Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
 const run = new Run();
 const m = run.m as unknown as { ram: Uint8Array; lineX: number[]; lineY: number[]; ppu: { vram: Uint8Array; bank(n: number): number; mask: number } };
 const h2 = (n: number) => n.toString(16).padStart(2, '0');
@@ -29,14 +32,15 @@ function matching(zn: MapData, x: number, y: number, bottom = 192) {
   return n ? ok / n : 0;
 }
 const near = (d: number, n: number) => (((d % n) + n + n / 2) % n) - n / 2;
-for (let f = from; f <= to; f += step) {
+for (const f of frames) {
   run.to(f);
   const r = m.ram;
   const e = entryOfArea(r[0xc5]);
   const k = SECTION_AREAS.has(r[0xc5]) ? r[0x732] : 0;
   const id = knownId(`${h2(e)}${k ? `-${k}` : ''}`);
   const p = all.find((q) => q.id === id);
-  if (!p) { console.log(`f ${f}: no piece (${id})`); continue; }
+  const pal = [...(m.ppu as unknown as { palette: Uint8Array }).palette.subarray(0, 16)].map(h2).join(' ');
+  if (!p) { console.log(`f ${f}: no piece (${id}) $71 ${h2(r[0x71])} mask ${h2(m.ppu.mask)} pal ${pal}`); continue; }
   const zn = decodeMap(p.h, p.h.lastPage + 1, p.h.vertical);
   const camX = ((r[0x7a] << 24) >> 16) + r[0x5f];
   const top = Math.max(0, zn.h * 8 - 192), y0 = m.lineY[0] % 240, off = (v: number) => (v < 0 ? -v : v > top ? v - top : 0);
@@ -48,5 +52,5 @@ for (let f = from; f <= to; f += step) {
     if (s > best.s) best = { s, dx, dy };
   }
   const lines = [0, 40, 100, 140, 191].map((l) => `${l}:${m.lineX[l]},${m.lineY[l]}`).join(' ');
-  console.log(`f ${f}: ${id}${p.h.vertical ? ' (vertical)' : ''} ${zn.w * 8}x${zn.h * 8} mask ${h2(m.ppu.mask)} cam ${r[0x7a]}:${r[0x5f]} / ${r[0x7b]}:${r[0x63]} w ${w.x},${w.y} match ${matching(zn, w.x, w.y, bottom).toFixed(2)} best ${best.s.toFixed(2)} at ${best.dx},${best.dy}; lines ${lines}; jackie ${r[0x610]},${r[0x620]}`);
+  console.log(`f ${f}: ${id}${p.h.vertical ? ' (vertical)' : ''} ${zn.w * 8}x${zn.h * 8} mask ${h2(m.ppu.mask)} cam ${r[0x7a]}:${r[0x5f]} / ${r[0x7b]}:${r[0x63]} w ${w.x},${w.y} match ${matching(zn, w.x, w.y, bottom).toFixed(2)} best ${best.s.toFixed(2)} at ${best.dx},${best.dy}; lines ${lines}; jackie ${r[0x610]},${r[0x620]} $71 ${h2(r[0x71])} pal ${pal}`);
 }

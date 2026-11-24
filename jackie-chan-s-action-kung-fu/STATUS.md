@@ -158,12 +158,16 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
     509, and a third page matches 163 of 768 tiles (`runs/wide09.ts`): area 8 has two pages.
 - `take-pack.ts` (Tiny Toon's, the place from this game's cells): per movie frame the frame's state
   (nametables, CHR banks by line, sprites, palette, scroll by line) and the sound-chip writes;
-  **57 830 of 59 427 frames** are laid on the glued maps (stage 1 11 477, 2 10 341, 3 10 524, 4 7 467,
-  5 18 021; 2026-11-24). A horizontal piece's field y is the nametable's y, or that less 240 when the
+  **57 894 of 59 427 frames** are laid on the glued maps (stage 1 11 541, 2 10 341, 3 10 524, 4 7 467,
+  5 18 021; 2026-11-24). Where the field does not match a horizontal piece at the camera, the
+  camera's other readings are tried (a page over or under: area 09's boss shakes `$5F` 1 → 253 with
+  no borrow from `$7A`, and the frame went dark every 4th frame). A horizontal piece's field y is the nametable's y, or that less 240 when the
   game shakes the screen up (area $0A part 2's quakes scroll to y 237-239: taken as 237, no tile
   matched and stage 2 went dark in 1-s stretches at 0:23-0:33; `fieldY`,
-  src/experiments/dark-frames.ts). The frames still dark inside a stage are the game's own (PPUMASK
-  off between areas). Jackie's path is slot 0's `$0610/$0620` on the field's place. `out/levels/seen.json`:
+  src/experiments/dark-frames.ts). The frames left off the maps inside a stage (the 30-35-frame fade
+  at each change of area, stage 1's screen at frames 708-881) are drawn as the game shows them at the
+  last place (they were a black box); the page's frames still dark (2026-11-24, every 5th frame of
+  every stage) are the game's own: the fades' black palette, area $20's dark rooms. Jackie's path is slot 0's `$0610/$0620` on the field's place. `out/levels/seen.json`:
   the 32-px blocks the camera's field covered.
 - The page (`src/play/server.ts`, port 4385, launch.json `maps-jackie-chan-s-action-kung-fu`) is the
   shared maps-run page; checked in the browser on 2026-11-22: the camera window's frame sits on the

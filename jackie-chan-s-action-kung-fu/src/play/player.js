@@ -139,12 +139,9 @@ const run = {
   last: { x: 0, y: 0 },
   draw(f, ctx) {
     if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
-    // Off the map (a fade, the screen between scenes) the window keeps its place, dark.
-    if (!state[1]) {
-      px.fill(0xff000000);
-      ctx.putImageData(image, 0, 0);
-      return run.last;
-    }
+    // Off the map (a fade between areas, stage 1's story screen) the window keeps its place and shows
+    // what the game shows there — it was a black box, which looked like a picture gone.
+    const off = !state[1];
     const ctrl = state[6], mask = state[7];
     const backdrop = rgb(pal(0));
     const bgTable = (ctrl & 0x10) << 8;
@@ -202,6 +199,7 @@ const run = {
       }
     }
     ctx.putImageData(image, 0, 0);
+    if (off) return run.last;
     // Where the field lies on the scene's map: the camera (src/take-pack.ts).
     run.last = followMap(f, { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) });
     return run.last;
