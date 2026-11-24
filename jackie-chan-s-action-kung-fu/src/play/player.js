@@ -247,7 +247,9 @@ page = mountRunPage({
           title: 'Set the seams by eye: click a map, move it with the arrows (8 px; with Shift 1 px, with Alt 64 px) or snap it with the buttons on its sides (to the next map, or the stage edge) and corners (against the neighbour, tops or bottoms even) — the maps glued after it move along — then Save',
           icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/><path d="M9 12h6M13 10l2 2-2 2"/></svg>',
         }) + '<span id="seamUi" hidden><span id="seamInfo" class="legend"></span> <button id="seamSave">Save</button> <button id="seamUndo">Reset this map</button></span>'),
-  onPick: () => (showLayers(), seamHooks.pick?.()),
+  // The workshop keeps the stage in the address (#level=n, which the page opens on): a reload, the
+  // seams' Save's included, comes back to the same stage.
+  onPick: (n) => (showLayers(), seamHooks.pick?.(), PUBLIC || history.replaceState(null, '', `#level=${n}`)),
   onZoom: () => (showLayers(), seamHooks.zoom?.()),
   onMouse: (x, y) => {
     document.getElementById('pos').textContent = `x ${x} y ${y}`;
@@ -471,8 +473,29 @@ if (!PUBLIC) {
     // The maps are laid anew; the frames and the path follow them by take-places.json (the run's
     // re-pack in the background only makes that exact again).
     moved.clear();
+    // Back after the reload as it was: the stage (#level), the zoom, the scroll, the seams on, the map picked.
+    const wrap = document.getElementById('wrap');
+    try {
+      sessionStorage.setItem('seamView', JSON.stringify({ level: page.cur, zoom: document.querySelector('[data-z].on')?.dataset.z ?? page.z, left: wrap.scrollLeft, top: wrap.scrollTop, sel: lv().pieces[sel]?.id ?? null }));
+    } catch {}
+    history.replaceState(null, '', `#level=${page.cur}`);
     location.reload();
   };
+  let back = null;
+  try {
+    back = JSON.parse(sessionStorage.getItem('seamView'));
+    sessionStorage.removeItem('seamView');
+  } catch {}
+  if (back && back.level === page.cur) {
+    box.checked = true;
+    box.onchange();
+    if (typeof back.zoom === 'string') document.querySelector(`[data-z="${back.zoom}"]`)?.click();
+    else page.setZoom(back.zoom);
+    sel = lv().pieces.findIndex((p) => p.id === back.sel);
+    show();
+    // After the header's first fit (a ResizeObserver's, a moment later).
+    setTimeout(() => document.getElementById('wrap').scrollTo(back.left, back.top), 150);
+  }
 }
 
 // ---------------------------------------------------------------- the areas on the run's slider
