@@ -531,7 +531,7 @@ function areaTicks() {
   Object.assign(lay.style, { left: seek.offsetLeft + 'px', top: seek.offsetTop + 'px', width: seek.offsetWidth + 'px', height: seek.offsetHeight + 'px' });
   const at = (v) => THUMB / 2 + ((v - min) / (max - min)) * (seek.offsetWidth - THUMB);
   lay.textContent = '';
-  let prev = null, lastLabel = -1e9;
+  let prev = null, lastRight = -1e9;
   for (const [f, id] of PLACES.runs) {
     // The screens between areas (no map) do not part an area from itself.
     if (!id || id === prev) continue;
@@ -543,18 +543,23 @@ function areaTicks() {
     const line = document.createElement('i');
     Object.assign(line.style, { left: x + 'px', height: seek.offsetHeight + 'px' });
     lay.append(line);
-    // A number where there is room for it (the sky ride goes back and forth).
-    if (x - lastLabel < 22) continue;
-    lastLabel = x;
+    // A number where there is room for it, by its own width (the sky ride goes back and forth; stage
+    // 2's "0a part 2" and "0a part 3" are 6 s apart and were written over each other).
     const label = document.createElement('b');
     label.textContent = p.label.replace(/^.*area \$?/, '');
     label.title = `${p.label} from ${clockOf(f - min)}`;
     Object.assign(label.style, { left: x + 'px', top: seek.offsetHeight + 1 + 'px' });
+    lay.append(label);
+    const half = label.offsetWidth / 2;
+    if (x - half < lastRight + 4) {
+      label.remove();
+      continue;
+    }
+    lastRight = x + half;
     label.onclick = () => {
       seek.value = String(f);
       seek.dispatchEvent(new Event('input'));
     };
-    lay.append(label);
   }
 }
 /** m:ss of a count of frames, as the page's clock. */

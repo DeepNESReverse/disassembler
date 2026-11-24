@@ -117,6 +117,17 @@ function matching(zn: MapData, x: number, y: number, bottom = 192): number {
 }
 
 const near = (d: number, n: number) => ((((d % n) + n + n / 2) % n) - n / 2);
+/**
+ * A horizontal piece's world y of the field's line 0: the nametable's y (0-239), or that less 240
+ * when the game shakes the screen up a few lines (area $0A part 2's quakes scroll to y 237-239: taken
+ * as 237 the field lay below the map, no tile matched and 0:23-0:33 of stage 2 were dark) — whichever
+ * is nearer the piece's own range of camera heights (0 to its height less the field's 192).
+ */
+const fieldY = (lineY0: number, h: number) => {
+  const y = lineY0 % 240, top = Math.max(0, h - 192);
+  const off = (v: number) => (v < 0 ? -v : v > top ? v - top : 0);
+  return off(y - 240) < off(y) ? y - 240 : y;
+};
 
 const all = pieces();
 const h2 = (n: number) => n.toString(16).padStart(2, '0');
@@ -192,7 +203,7 @@ for (let f = 0; f <= total; f++) {
   let w = { x: 0, y: 0 };
   if (piece && place && state[7] & 0x08) {
     const camX = ((r[0x7a] << 24) >> 16) + r[0x5f];
-    w = piece.h.vertical ? { x: 0, y: verticalTop(r, m.lineY[0]) } : { x: camX + near(m.lineX[0] - camX, 256), y: m.lineY[0] % 240 };
+    w = piece.h.vertical ? { x: 0, y: verticalTop(r, m.lineY[0]) } : { x: camX + near(m.lineX[0] - camX, 256), y: fieldY(m.lineY[0], size(piece.h).h) };
     if (matching(mapOf(piece), w.x, w.y, piece.h.vertical ? 100 : 192) > 0.5) {
       shown = 1;
       at = { x: place.piece.x + w.x, y: place.piece.y + w.y };

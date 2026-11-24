@@ -158,8 +158,12 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
     509, and a third page matches 163 of 768 tiles (`runs/wide09.ts`): area 8 has two pages.
 - `take-pack.ts` (Tiny Toon's, the place from this game's cells): per movie frame the frame's state
   (nametables, CHR banks by line, sprites, palette, scroll by line) and the sound-chip writes;
-  **54 690 of 59 427 frames** are laid on the glued maps (stage 1 11 476, 2 7 351, 3 10 494, 4 7 452,
-  5 17 917; 2026-11-23, the piece told as visits.ts tells it). Jackie's path is slot 0's `$0610/$0620` on the field's place. `out/levels/seen.json`:
+  **57 830 of 59 427 frames** are laid on the glued maps (stage 1 11 477, 2 10 341, 3 10 524, 4 7 467,
+  5 18 021; 2026-11-24). A horizontal piece's field y is the nametable's y, or that less 240 when the
+  game shakes the screen up (area $0A part 2's quakes scroll to y 237-239: taken as 237, no tile
+  matched and stage 2 went dark in 1-s stretches at 0:23-0:33; `fieldY`,
+  src/experiments/dark-frames.ts). The frames still dark inside a stage are the game's own (PPUMASK
+  off between areas). Jackie's path is slot 0's `$0610/$0620` on the field's place. `out/levels/seen.json`:
   the 32-px blocks the camera's field covered.
 - The page (`src/play/server.ts`, port 4385, launch.json `maps-jackie-chan-s-action-kung-fu`) is the
   shared maps-run page; checked in the browser on 2026-11-22: the camera window's frame sits on the

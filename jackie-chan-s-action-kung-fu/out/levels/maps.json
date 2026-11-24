@@ -156,15 +156,15 @@
   {
    "n": 2,
    "label": "Stage 2",
-   "w": 9980,
-   "h": 2256,
+   "w": 9982,
+   "h": 2254,
    "pieces": [
     {
      "id": "0b",
      "label": "Stage 2 — area $0a",
      "src": "0b.png",
      "x": 0,
-     "y": 1583,
+     "y": 1582,
      "w": 768,
      "h": 192,
      "c5": 10,
@@ -179,7 +179,7 @@
      "label": "Stage 2 — area $0a part 2",
      "src": "0b-1.png",
      "x": 511,
-     "y": 1583,
+     "y": 1582,
      "w": 256,
      "h": 672,
      "c5": 10,
@@ -196,8 +196,8 @@
      "id": "0b-2",
      "label": "Stage 2 — area $0a part 3",
      "src": "0b-2.png",
-     "x": 509,
-     "y": 2064,
+     "x": 511,
+     "y": 2062,
      "w": 4352,
      "h": 192,
      "c5": 10,
@@ -206,16 +206,16 @@
      "unseen": [],
      "gluedTo": "0b-1",
      "user": {
-      "dx": 9,
-      "dy": 5
+      "dx": 11,
+      "dy": 4
      }
     },
     {
      "id": "0b-3",
      "label": "Stage 2 — area $0a part 4",
      "src": "0b-3.png",
-     "x": 4604,
-     "y": 144,
+     "x": 4606,
+     "y": 142,
      "w": 256,
      "h": 2112,
      "c5": 10,
@@ -232,8 +232,8 @@
      "id": "15",
      "label": "Stage 2 — area $0b",
      "src": "15.png",
-     "x": 4860,
-     "y": 48,
+     "x": 4862,
+     "y": 47,
      "w": 4608,
      "h": 192,
      "c5": 11,
@@ -241,13 +241,16 @@
      "vertical": false,
      "unseen": [],
      "gluedTo": "0b-3",
-     "user": null
+     "user": {
+      "dx": 0,
+      "dy": 1
+     }
     },
     {
      "id": "2a",
      "label": "Stage 2 — area $0c",
      "src": "2a.png",
-     "x": 9468,
+     "x": 9470,
      "y": 0,
      "w": 512,
      "h": 192,
@@ -256,7 +259,10 @@
      "vertical": false,
      "unseen": [],
      "gluedTo": "15",
-     "user": null
+     "user": {
+      "dx": 0,
+      "dy": 1
+     }
     }
    ],
    "links": []
