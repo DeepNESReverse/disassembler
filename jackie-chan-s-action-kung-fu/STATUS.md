@@ -177,7 +177,7 @@ publication 4632M (16:28.82, FCEUX 2.2.3, 64 521 rerecords),
   left out (render.ts `keepsColours`): a dark screen (area $20's lights out, every map colour `$0F`)
   and the header's colours turned round within their groups (area $24's cycling).
 - **The seams by hand** (2026-11-23, after Cliffhanger's editor): on the workshop's page (:4385, not
-  on xrom) the "seams" switch, a click picks a map, the arrows move it (8 px, Shift 1 px) with the
+  on xrom) the "seams" switch, a click picks a map, the arrows move it (8 px, Shift 1 px, Alt 64 px) with the
   maps glued after it (maps.json `gluedTo`); Save posts to the server's `/joins`:
   `data/joins-user.json` ({ "<piece id>": { dx, dy } }), maps.ts lays the stages anew at once, and
   take-pack.ts re-packs the run in the background. The page reloads at once: the run's frames and

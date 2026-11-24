@@ -242,7 +242,7 @@ page = mountRunPage({
           id: 'seamBox',
           label: 'seams',
           colour: '#4cc9f0',
-          title: 'Set the seams by eye: click a map, move it with the arrows (8 px; with Shift 1 px) — the maps glued after it move along — then Save',
+          title: 'Set the seams by eye: click a map, move it with the arrows (8 px; with Shift 1 px, with Alt 64 px) — the maps glued after it move along — then Save',
           icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/><path d="M9 12h6M13 10l2 2-2 2"/></svg>',
         }) + '<span id="seamUi" hidden><span id="seamInfo" class="legend"></span> <button id="seamSave">Save</button> <button id="seamUndo">Reset this map</button></span>'),
   onPick: () => showLayers(),
@@ -368,7 +368,8 @@ if (!PUBLIC) {
   addEventListener('keydown', (e) => {
     if (!box.checked || sel < 0 || !e.key.startsWith('Arrow')) return;
     e.preventDefault();
-    const step = e.shiftKey ? 1 : 8;
+    // Shift: 1 px to set a seam exactly; Alt: 64 px to carry a map far.
+    const step = e.shiftKey ? 1 : e.altKey ? 64 : 8;
     move(e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0, e.key === 'ArrowUp' ? -step : e.key === 'ArrowDown' ? step : 0);
   });
   document.getElementById('seamUndo').onclick = () => {
