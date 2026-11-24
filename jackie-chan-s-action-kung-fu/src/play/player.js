@@ -23,6 +23,8 @@ const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
  * (src/take-pack.ts): a map moved since (the seams, saved or still being moved here) takes its frames
  * along at once. The site's run is packed after its maps: none there.
  */
+/** The seam editor's hooks into the page's zoom and level switch (set further down, workshop only). */
+const seamHooks = {};
 const PLACES = await fetch(LEVELS + 'take-places.json', PUBLIC ? {} : { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null), () => null);
 function followMap(f, at) {
   if (!PLACES) return at;
@@ -215,8 +217,8 @@ page = mountRunPage({
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
   effectsTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
-  css: '#areaTicks{position:absolute;pointer-events:none}#areaTicks i{position:absolute;top:0;width:2px;margin-left:-1px;background:#e6e9ef;opacity:.55;border-radius:1px}#areaTicks b{position:absolute;transform:translateX(-50%);font:600 10px/1 system-ui,sans-serif;color:#cfc8dc;pointer-events:auto;cursor:pointer;padding:1px 2px;border-radius:3px;white-space:nowrap}#areaTicks b:hover{background:#b48cff;color:#160b26}.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}#passLayer svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}#passLayer .ln{fill:none;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:.9}#passLayer .lnb{fill:none;stroke:#000;stroke-width:5;vector-effect:non-scaling-stroke;opacity:.5}#passLayer .door{fill:#3ad1ff33;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .goal{fill:#ffcf3a44;stroke:#ffcf3a;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .out{fill:#ffcf3a;stroke:#000;stroke-width:1.5;vector-effect:non-scaling-stroke}#passLayer .num{font:bold 13px system-ui;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px}#hidLayer div{position:absolute;pointer-events:none;border:2px dashed #d070ff;background:repeating-linear-gradient(45deg,#d070ff55 0 6px,#0000 6px 12px)}#pieces img.sel{outline:2px solid #4cc9f0;opacity:.75;z-index:1}#pieces img.moved{outline:1px dashed #4cc9f0}',
-  layersAbove: '<div id="hidLayer"></div><div id="passLayer"></div><div id="capLayer"></div>',
+  css: '#areaTicks{position:absolute;pointer-events:none}#areaTicks i{position:absolute;top:0;width:2px;margin-left:-1px;background:#e6e9ef;opacity:.55;border-radius:1px}#areaTicks b{position:absolute;transform:translateX(-50%);font:600 10px/1 system-ui,sans-serif;color:#cfc8dc;pointer-events:auto;cursor:pointer;padding:1px 2px;border-radius:3px;white-space:nowrap}#areaTicks b:hover{background:#b48cff;color:#160b26}.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}#passLayer svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}#passLayer .ln{fill:none;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:.9}#passLayer .lnb{fill:none;stroke:#000;stroke-width:5;vector-effect:non-scaling-stroke;opacity:.5}#passLayer .door{fill:#3ad1ff33;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .goal{fill:#ffcf3a44;stroke:#ffcf3a;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .out{fill:#ffcf3a;stroke:#000;stroke-width:1.5;vector-effect:non-scaling-stroke}#passLayer .num{font:bold 13px system-ui;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px}#hidLayer div{position:absolute;pointer-events:none;border:2px dashed #d070ff;background:repeating-linear-gradient(45deg,#d070ff55 0 6px,#0000 6px 12px)}#pieces img.sel{outline:2px solid #4cc9f0;opacity:.75;z-index:1}#pieces img.moved{outline:1px dashed #4cc9f0}#seamHandles{position:absolute;left:0;top:0;z-index:3}#seamHandles button{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;padding:0;border:1px solid #0b1420;border-radius:50%;background:#4cc9f0;color:#0b1420;font:700 14px/22px system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 4px #000a}#seamHandles button:hover{background:#fff}',
+  layersAbove: '<div id="hidLayer"></div><div id="passLayer"></div><div id="capLayer"></div><div id="seamHandles"></div>',
   headerHtml:
     iconToggle({
       id: 'hidBox',
@@ -242,11 +244,11 @@ page = mountRunPage({
           id: 'seamBox',
           label: 'seams',
           colour: '#4cc9f0',
-          title: 'Set the seams by eye: click a map, move it with the arrows (8 px; with Shift 1 px, with Alt 64 px) — the maps glued after it move along — then Save',
+          title: 'Set the seams by eye: click a map, move it with the arrows (8 px; with Shift 1 px, with Alt 64 px) or snap it with the buttons on its sides (to the next map, or the stage edge) and corners (against the neighbour, tops or bottoms even) — the maps glued after it move along — then Save',
           icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/><path d="M9 12h6M13 10l2 2-2 2"/></svg>',
         }) + '<span id="seamUi" hidden><span id="seamInfo" class="legend"></span> <button id="seamSave">Save</button> <button id="seamUndo">Reset this map</button></span>'),
-  onPick: () => showLayers(),
-  onZoom: () => showLayers(),
+  onPick: () => (showLayers(), seamHooks.pick?.()),
+  onZoom: () => (showLayers(), seamHooks.zoom?.()),
   onMouse: (x, y) => {
     document.getElementById('pos').textContent = `x ${x} y ${y}`;
   },
@@ -316,7 +318,90 @@ if (!PUBLIC) {
     }
     return out;
   };
+  // ------------------------------------------------ the snap buttons around the map picked
+  // A side's arrow moves the map that way up to the nearest map in its way (one it overlaps across),
+  // or to the stage's edge when none is; a corner's sets it against the nearest map on that side, the
+  // tops (↖ ↗) or the bottoms (↙ ↘) even. The maps glued after it move along and are not in the way.
+  const handles = document.getElementById('seamHandles');
+  const rect = (i, list) => ({ x: +list[i].dataset.x, y: +list[i].dataset.y, w: +list[i].dataset.w, h: lv().pieces[i].h });
+  const SIDES = [
+    ['up', '↑', 0.5, 0],
+    ['down', '↓', 0.5, 1],
+    ['left', '←', 0, 0.5],
+    ['right', '→', 1, 0.5],
+    ['ul', '↖', 0, 0],
+    ['ur', '↗', 1, 0],
+    ['dl', '↙', 0, 1],
+    ['dr', '↘', 1, 1],
+  ];
+  const TITLES = {
+    up: 'Up to the map above (or the stage top)',
+    down: 'Down to the map below (or the stage bottom)',
+    left: 'Left to the map beside (or the stage edge)',
+    right: 'Right to the map beside (or the stage edge)',
+    ul: 'Against the nearest map on the left, tops even',
+    ur: 'Against the nearest map on the right, tops even',
+    dl: 'Against the nearest map on the left, bottoms even',
+    dr: 'Against the nearest map on the right, bottoms even',
+  };
+  function snap(side) {
+    const list = imgs();
+    const me = rect(sel, list);
+    const group = withGlued(lv().pieces[sel].id);
+    const others = lv().pieces.flatMap((p, i) => (group.has(p.id) ? [] : [rect(i, list)]));
+    const acrossX = (q) => q.x < me.x + me.w && me.x < q.x + q.w;
+    const acrossY = (q) => q.y < me.y + me.h && me.y < q.y + q.h;
+    const cx = me.x + me.w / 2, cy = me.y + me.h / 2;
+    let dx = 0, dy = 0;
+    if (side === 'up') {
+      const ends = others.filter((q) => acrossX(q) && q.y + q.h <= cy).map((q) => q.y + q.h);
+      dy = (ends.length ? Math.max(...ends) : 0) - me.y;
+    } else if (side === 'down') {
+      const ends = others.filter((q) => acrossX(q) && q.y >= cy).map((q) => q.y);
+      dy = (ends.length ? Math.min(...ends) : lv().h) - (me.y + me.h);
+    } else if (side === 'left') {
+      const ends = others.filter((q) => acrossY(q) && q.x + q.w <= cx).map((q) => q.x + q.w);
+      dx = (ends.length ? Math.max(...ends) : 0) - me.x;
+    } else if (side === 'right') {
+      const ends = others.filter((q) => acrossY(q) && q.x >= cx).map((q) => q.x);
+      dx = (ends.length ? Math.min(...ends) : lv().w) - (me.x + me.w);
+    } else {
+      // The corner: this map's corner on that side to the facing corner of the nearest map there.
+      const right = side[1] === 'r', low = side[0] === 'd';
+      const mine = [right ? me.x + me.w : me.x, low ? me.y + me.h : me.y];
+      let best = null;
+      for (const q of others) {
+        if (right ? q.x + q.w / 2 <= cx : q.x + q.w / 2 >= cx) continue;
+        const theirs = [right ? q.x : q.x + q.w, low ? q.y + q.h : q.y];
+        const d = Math.hypot(theirs[0] - mine[0], theirs[1] - mine[1]);
+        if (!best || d < best.d) best = { d, theirs };
+      }
+      if (!best) return;
+      dx = best.theirs[0] - mine[0];
+      dy = best.theirs[1] - mine[1];
+    }
+    if (dx || dy) move(dx, dy);
+  }
+  function placeHandles() {
+    if (!box.checked || sel < 0 || !imgs()[sel]) return void (handles.innerHTML = '');
+    const me = rect(sel, imgs()), z = page.z;
+    handles.innerHTML = SIDES.map(([side, arrow, fx, fy]) => `<button data-side="${side}" title="${TITLES[side]}" style="left:${(me.x + me.w * fx) * z}px;top:${(me.y + me.h * fy) * z}px">${arrow}</button>`).join('');
+  }
+  // The buttons lie over the maps: their clicks must not pick the map under them.
+  for (const ev of ['mousedown', 'click'])
+    handles.addEventListener(ev, (e) => {
+      const b = e.target.closest('button[data-side]');
+      if (!b) return;
+      e.stopPropagation();
+      if (ev === 'click') snap(b.dataset.side);
+    });
+  seamHooks.zoom = () => placeHandles();
+  seamHooks.pick = () => {
+    sel = -1;
+    show();
+  };
   const show = () => {
+    placeHandles();
     imgs().forEach((im, i) => {
       im.classList.toggle('sel', box.checked && i === sel);
       im.classList.toggle('moved', box.checked && !!user[lv().pieces[i]?.id]);
