@@ -28,7 +28,7 @@
      "y": 0,
      "w": 1024,
      "h": 160,
-     "gluedTo": "00",
+     "gluedTo": null,
      "user": null
     },
     {
@@ -73,7 +73,7 @@
      "y": 0,
      "w": 1280,
      "h": 160,
-     "gluedTo": "03",
+     "gluedTo": null,
      "user": null
     },
     {
@@ -118,7 +118,7 @@
      "y": 0,
      "w": 1024,
      "h": 160,
-     "gluedTo": "06",
+     "gluedTo": null,
      "user": null
     },
     {
@@ -163,7 +163,7 @@
      "y": 0,
      "w": 256,
      "h": 160,
-     "gluedTo": "09",
+     "gluedTo": null,
      "user": null
     },
     {
@@ -208,7 +208,7 @@
      "y": 0,
      "w": 1024,
      "h": 160,
-     "gluedTo": "0c",
+     "gluedTo": null,
      "user": null
     },
     {

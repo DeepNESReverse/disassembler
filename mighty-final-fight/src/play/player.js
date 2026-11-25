@@ -220,7 +220,7 @@ page = mountRunPage({
         id: 'seamBox',
         label: 'seams',
         colour: '#4cc9f0',
-        title: 'Set the seams by eye: click a part, move it with the arrows (8 px; with Shift 1 px, with Alt 64 px) or snap it with the buttons on its sides (to the next part, or the round edge) and corners (against the neighbour, tops or bottoms even) — the parts after it move along — then Save',
+        title: 'Set the seams by eye: click a part, move it with the arrows (8 px; with Shift 1 px, with Alt 64 px) or snap it with the buttons on its sides (to the next part, or the round edge) and corners (against the neighbour, tops or bottoms even) — the parts after it move along, but the first part moves alone — then Save',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/><path d="M9 12h6M13 10l2 2-2 2"/></svg>',
       }) + '<span id="seamUi" hidden><span id="seamInfo" class="legend"></span> <button id="seamSave">Save</button> <button id="seamUndo">Reset this part</button></span>',
   css: PUBLIC
@@ -238,7 +238,8 @@ if (!PUBLIC) seams();
 
 // ---------------------------------------------------------------- the seams, set by eye (workshop)
 // After Cliffhanger's and Jackie Chan's editors. A part of the round moves by the arrows; the parts
-// after it (maps.ts `gluedTo`, followed on) move along. Save sends every part's shift (the ones set
+// after it (maps.ts `gluedTo`, followed on) move along — the first part alone (it would carry the whole
+// round). Save sends every part's shift (the ones set
 // before included) to the server: data/joins-user.json, maps.ts lays the rounds anew, the run is
 // re-packed in the background (src/play/server.ts). While the switch is on, each part shows its name.
 function seams() {
@@ -391,7 +392,7 @@ function seams() {
     // A part moved past the round's top or left edge: the round grows that way (every part moves the
     // other way, the view with them). Its right and bottom edges follow the parts too. The server
     // lays the round anew from the seams on Save either way.
-    const gx = -Math.min(...L.pieces.map((q) => q.x)), gy = -Math.min(...L.pieces.map((q) => q.y));
+    const gx = Math.max(0, -Math.min(...L.pieces.map((q) => q.x))), gy = Math.max(0, -Math.min(...L.pieces.map((q) => q.y)));
     if (gx || gy) for (const q of L.pieces) (q.x += gx), (q.y += gy);
     L.w = Math.max(...L.pieces.map((q) => q.x + q.w));
     L.h = Math.max(...L.pieces.map((q) => q.y + q.h));

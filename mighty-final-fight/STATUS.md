@@ -147,7 +147,9 @@ The maps show the cartridge's map without them.
 - **The seams, set by eye in the workshop** (as Cliffhanger's and Jackie Chan's): the page's "seams"
   switch (not on the site) shows each round's parts as maps of their own (`out/levels/piece-<nn>.png`,
   maps.ts), named 1-1 … 5-3; a part picked moves by the arrows (8 px, Shift 1, Alt 64) or snaps to its
-  neighbour, the parts after it in the round along (`gluedTo`). Save posts the shifts to the server
+  neighbour, the parts after it in the round along (`gluedTo`) — but the first part moves alone (it would
+  carry the whole round: moved down, the round came back up and the first part seemed stuck, the user saw
+  it); a part taken past the top or left edge grows the round that way. Save posts the shifts to the server
   (`POST /joins` → `data/joins-user.json`, per part id `{ dx, dy }`), maps.ts lays the rounds anew in a
   moment (the parts' palettes kept in `out/levels/looks.json`) and the run is re-packed in the
   background (`runs/take-pack-joins.log`). Till then the frames and the route follow the moved parts:

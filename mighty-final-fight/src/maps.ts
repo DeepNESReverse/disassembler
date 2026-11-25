@@ -10,7 +10,8 @@
  * PPU hides) is drawn dimmed.
  *
  * Each part is also its own picture (out/levels/piece-<nn>.png) for the workshop's seams: the parts of a
- * round lie side by side, each glued to the one before it, and the user may move one by eye on the page
+ * round lie side by side, each but the second glued to the one before it (the first moves alone), and
+ * the user may move one by eye on the page
  * (its "seams" switch, src/play/player.js → POST /joins, after Cliffhanger's and Jackie Chan's):
  * data/joins-user.json, per part id the shift { dx, dy } added to where the row put it — the parts
  * glued after it move along. The palettes the parts are drawn with are kept in out/levels/looks.json
@@ -61,8 +62,9 @@ export const USER_JOINS: Record<string, { dx: number; dy: number }> = existsSync
   : {};
 
 /**
- * The parts of each round: left to right with a GAP, each moved by its own shift and every shift of the
- * parts before it (glued on); the round then moved so that nothing lies left of or above 0.
+ * The parts of each round: left to right with a GAP, the first moved by its own shift alone, the others by
+ * theirs and every shift of the parts between the first and them (glued on); the round then moved so that
+ * nothing lies left of or above 0 (a round moved down or right keeps the room above or left of it).
  */
 export function pieces(): Map<number, Piece[]> {
   const out = new Map<number, Piece[]>();
@@ -73,11 +75,14 @@ export function pieces(): Map<number, Piece[]> {
       const w = partOf(part).screens.length * 256;
       const id = idOf(part);
       const user = USER_JOINS[id] ?? null;
-      if (user) (dx += user.dx), (dy += user.dy);
-      list.push({ id, label: `${r.n}-${k + 1}`, part, src: `piece-${String(part).padStart(2, '0')}.png`, x: x + dx, y: dy, w, h: ROWS * 8, gluedTo: k ? idOf(r.parts[k - 1]) : null, user });
+      // The first part moves alone (carrying the rest would move the whole round, the seams as they were).
+      const own = user ?? { dx: 0, dy: 0 };
+      if (k) (dx += own.dx), (dy += own.dy);
+      const at = k ? { x: x + dx, y: dy } : { x: own.dx, y: own.dy };
+      list.push({ id, label: `${r.n}-${k + 1}`, part, src: `piece-${String(part).padStart(2, '0')}.png`, ...at, w, h: ROWS * 8, gluedTo: k > 1 ? idOf(r.parts[k - 1]) : null, user });
       x += w + GAP;
     });
-    const ox = Math.min(...list.map((p) => p.x)), oy = Math.min(...list.map((p) => p.y));
+    const ox = Math.min(0, ...list.map((p) => p.x)), oy = Math.min(0, ...list.map((p) => p.y));
     for (const p of list) (p.x -= ox), (p.y -= oy);
     out.set(r.n, list);
   }
