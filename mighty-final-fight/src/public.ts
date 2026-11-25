@@ -4,7 +4,7 @@
  *
  * The page is the shared maps page bundled with the run (src/play/player.js → one module,
  * player.js), fed cart.bin.gz instead of the ROM: the 256 KB of CHR with only the 1 KB banks the
- * game's frame is drawn from on the frames a map is shown (take.bin.gz) — the rest zero; the maps
+ * game's frame is drawn from on the frames a round is played (take.bin.gz) — the rest zero; the maps
  * themselves are pictures (render.ts). Beside it: the maps (maps.json), the run, the player's route
  * (tas.json), the items (items.json) and the objects table (kinds.json, kinds/: the Objects
  * chapter's) when made, the sound's worklet, levels.json (what the site's page says of each map, as
@@ -26,7 +26,7 @@ const rom = romFile();
 const chr = rom.subarray(16 + rom[4] * 0x4000, 16 + rom[4] * 0x4000 + rom[5] * 0x2000);
 const keep = new Uint8Array(chr.length / 0x400);
 
-// The run's: every bank of the field's runs on a shown frame.
+// The run's: every bank of every line on the frames a round is played (player.js: its card, falls and fades too).
 const take = gunzipSync(readFileSync(resolve(levels, 'take.bin.gz')));
 const frames = take.readUInt32LE(4), size = take.readUInt16LE(8);
 if (size !== SIZE) throw new Error(`take.bin.gz state is ${size} bytes, the layout ${SIZE}`);
@@ -36,7 +36,7 @@ for (let f = 0, o = 10; f <= frames; f++) {
   o += 2;
   for (let k = 0; k < count; k++, o += 3) s[take.readUInt16LE(o)] = take[o + 2];
   o += 2 + 2 * take.readUInt16LE(o);
-  if (!s[1]) continue;
+  if (!s[0]) continue;
   for (let r = 0; r < s[12]; r++) for (let i = 0; i < 8; i++) keep[s[BANKS + 9 * r + 1 + i]] = 1;
 }
 const chrOut = new Uint8Array(chr.length);

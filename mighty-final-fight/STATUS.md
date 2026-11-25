@@ -124,6 +124,18 @@ The maps show the cartridge's map without them.
   Double Dragon III's pack has it, the field's place (screen line 32 at the camera on the part's piece);
   shown while `camera.ts inField` (rendering on, the field's lines at their rows, the palette not all
   black, no round card): 27 127 of 29 217 frames.
+- **The frames off the field are played too** (`src/play/player.js`): a round runs from its first frame
+  (`$67` in it) to its last, and a frame off the field is drawn as the PPU drew it (its lines 32-191)
+  where the round's field last was. What they hold (`src/experiments/dark-frames.ts`: every stretch off
+  the field with a picture every 20 frames; `src/experiments/frame-strip.ts`):
+  - the round's card, 157-161 frames: ROUND n over the map of Metro City (5 333, 12 615, 17 134, 23 538);
+  - round 1's hole, 4 099-4 222: black while part 1-2 is built (to 4 155), then the hero falls through the
+    dark (4 156-4 222: the sprites alone, background palette all `$0F`) and lands in 1-2;
+  - the fades between parts, 40-48 frames (2 544, 7 138, 9 632, 14 245, 16 232, 18 829, 19 801, 25 784,
+    28 222): black but for 1-5 frames of the next part's status bar;
+  - round 4's lift (part `$0A`, 18 936-19 791): every other frame the field's plane y at line 32 is 271 —
+    a black stretch of the nametables — and only the sprites (the fighters, B1 and the lamps) show; the
+    page drew those frames all black before.
 - **The hero's path**: x `$0380:$0360` (slot 0's x, `src/experiments/cell-trace.ts 600 1100 fc 2d 360
   380`: the hero stands at camera + 128 while the camera follows), y the ground line `$36` + 16. `$03C0` is
   the hero's y and climbs in a jump; `$36` keeps the ground (`src/experiments/ground-cell.ts 690 720`: the

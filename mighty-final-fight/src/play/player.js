@@ -20,7 +20,7 @@ const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
 
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
-let chr, data, frames, size, offsets, keys, state;
+let chr, data, frames, size, offsets, keys, state, placeX, placeY;
 
 async function gunzip(url) {
   const res = await fetch(url);
@@ -59,6 +59,8 @@ const run = {
     const s = new Uint8Array(size);
     const level = new Uint8Array(frames);
     const shown = new Uint8Array(frames);
+    placeX = new Int16Array(frames);
+    placeY = new Int16Array(frames);
     let o = 10;
     for (let f = 0; f < frames; f++) {
       offsets[f] = o;
@@ -69,15 +71,23 @@ const run = {
       if (f % 600 === 0) keys.push(s.slice());
       level[f] = s[0];
       shown[f] = s[1];
+      placeX[f] = i16(s[MAP], s[MAP + 1]);
+      placeY[f] = i16(s[MAP + 2], s[MAP + 3]);
     }
-    // A level is played from the first frame its field is on the map to the last: the screens
-    // between scenes are left out, the run jumping from scene to scene; dark frames inside stay.
+    // A round is played from its first frame to its last: its card (the Metro City map), the falls
+    // and fades between its parts, the frames whose background is dark — the game's frame as it is.
+    // Such a frame lies where the round's field last was (before the first: where it will first be).
     const first = new Map(), last = new Map();
     for (let f = 1; f < frames; f++) {
-      if (!shown[f] || !level[f]) continue;
+      if (!level[f]) continue;
       if (!first.has(level[f])) first.set(level[f], f);
       last.set(level[f], f);
     }
+    const placed = new Uint8Array(frames);
+    for (let f = 1; f < frames; f++) placed[f] = shown[f] && level[f] ? 1 : 0;
+    const take = (f, g) => { placeX[f] = placeX[g]; placeY[f] = placeY[g]; placed[f] = 1; };
+    for (let f = 2; f < frames; f++) if (!placed[f] && level[f] && placed[f - 1] && level[f - 1] === level[f]) take(f, f - 1);
+    for (let f = frames - 2; f > 0; f--) if (!placed[f] && level[f] && placed[f + 1] && level[f + 1] === level[f]) take(f, f + 1);
     const spans = [...first].map(([n, a]) => [n, a, last.get(n)]).sort((p, q) => p[1] - q[1]);
     return { frames, spans };
   },
@@ -95,12 +105,6 @@ const run = {
   last: { x: 0, y: 0 },
   draw(f, ctx) {
     if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
-    // Off the map (a fade, the screen between scenes) the window keeps its place, dark.
-    if (!state[1]) {
-      px.fill(0xff000000);
-      ctx.putImageData(image, 0, 0);
-      return run.last;
-    }
     const ctrl = state[6], mask = state[7];
     const backdrop = rgb(pal(0));
     const bgTable = (ctrl & 0x10) << 8;
@@ -160,8 +164,10 @@ const run = {
       }
     }
     ctx.putImageData(image, 0, 0);
-    // Where the field lies on the scene's map: the camera (src/take-pack.ts).
-    run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
+    // Where the field lies on the scene's map: the camera (src/take-pack.ts). Off the map (the card,
+    // a fall, a fade) the frame's lines 32-191 are drawn as the PPU drew them where the round's field
+    // last was (load).
+    run.last = state[1] ? { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) } : { x: placeX[f], y: placeY[f] };
     return run.last;
   },
   writesOf(f, each) {
