@@ -154,8 +154,9 @@ The maps show the cartridge's map without them.
   moment (the parts' palettes kept in `out/levels/looks.json`) and the run is re-packed in the
   background (`runs/take-pack-joins.log`). Till then the frames and the route follow the moved parts:
   take-pack.ts writes where each part lay (`out/levels/take-places.json`), `src/play/places.js` shifts
-  a packed place by its part's move. No part is moved yet; the re-pack with none gives the same
-  take.bin.gz byte for byte.
+  a packed place by its part's move. The re-pack with no part moved gave the same take.bin.gz byte for
+  byte. **The user's seams (2026-11-25, `data/joins-user.json`)**: 1-1 and 1-3 under 1-2, 2-2 and 2-3 closed
+  up, 4-2 and 4-3 under 4-1, 5-2 closed up; the run re-packed on them (`take-places.json` = maps.json).
 
 ## 6. The objects (`src/objects.ts`, `src/objects-table.ts` → `out/levels/kinds.json`, `src/kind-names.ts`)
 

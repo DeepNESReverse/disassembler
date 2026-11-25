@@ -4,20 +4,23 @@
    "n": 1,
    "label": "Round 1 — Slum",
    "src": "1.png",
-   "w": 2592,
-   "h": 160,
+   "w": 2384,
+   "h": 321,
    "pieces": [
     {
      "id": "00",
      "label": "1-1",
      "part": 0,
      "src": "piece-00.png",
-     "x": 0,
-     "y": 0,
+     "x": 24,
+     "y": 152,
      "w": 1024,
      "h": 160,
      "gluedTo": null,
-     "user": null
+     "user": {
+      "dx": 24,
+      "dy": 152
+     }
     },
     {
      "id": "01",
@@ -36,12 +39,15 @@
      "label": "1-3",
      "part": 2,
      "src": "piece-02.png",
-     "x": 2080,
-     "y": 0,
+     "x": 1872,
+     "y": 161,
      "w": 512,
      "h": 160,
      "gluedTo": "01",
-     "user": null
+     "user": {
+      "dx": -208,
+      "dy": 161
+     }
     }
    ]
   },
@@ -49,7 +55,7 @@
    "n": 2,
    "label": "Round 2 — Riverside",
    "src": "2.png",
-   "w": 2848,
+   "w": 2809,
    "h": 160,
    "pieces": [
     {
@@ -69,24 +75,30 @@
      "label": "2-2",
      "part": 4,
      "src": "piece-04.png",
-     "x": 1040,
+     "x": 1017,
      "y": 0,
      "w": 1280,
      "h": 160,
      "gluedTo": null,
-     "user": null
+     "user": {
+      "dx": -23,
+      "dy": 0
+     }
     },
     {
      "id": "05",
      "label": "2-3",
      "part": 5,
      "src": "piece-05.png",
-     "x": 2336,
+     "x": 2297,
      "y": 0,
      "w": 512,
      "h": 160,
      "gluedTo": "04",
-     "user": null
+     "user": {
+      "dx": -16,
+      "dy": 0
+     }
     }
    ]
   },
@@ -139,8 +151,8 @@
    "n": 4,
    "label": "Round 4 — Factory",
    "src": "4.png",
-   "w": 2080,
-   "h": 160,
+   "w": 1909,
+   "h": 320,
    "pieces": [
     {
      "id": "09",
@@ -159,20 +171,23 @@
      "label": "4-2",
      "part": 10,
      "src": "piece-10.png",
-     "x": 1040,
-     "y": 0,
+     "x": 869,
+     "y": 160,
      "w": 256,
      "h": 160,
      "gluedTo": null,
-     "user": null
+     "user": {
+      "dx": -171,
+      "dy": 160
+     }
     },
     {
      "id": "0b",
      "label": "4-3",
      "part": 11,
      "src": "piece-11.png",
-     "x": 1312,
-     "y": 0,
+     "x": 1141,
+     "y": 160,
      "w": 768,
      "h": 160,
      "gluedTo": "0a",
@@ -184,7 +199,7 @@
    "n": 5,
    "label": "Round 5 — Bay Area",
    "src": "5.png",
-   "w": 2848,
+   "w": 2815,
    "h": 160,
    "pieces": [
     {
@@ -204,19 +219,22 @@
      "label": "5-2",
      "part": 13,
      "src": "piece-13.png",
-     "x": 1040,
+     "x": 1007,
      "y": 0,
      "w": 1024,
      "h": 160,
      "gluedTo": null,
-     "user": null
+     "user": {
+      "dx": -33,
+      "dy": 0
+     }
     },
     {
      "id": "0e",
      "label": "5-3",
      "part": 14,
      "src": "piece-14.png",
-     "x": 2080,
+     "x": 2047,
      "y": 0,
      "w": 768,
      "h": 160,
