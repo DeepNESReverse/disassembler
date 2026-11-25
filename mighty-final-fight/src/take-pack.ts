@@ -20,7 +20,9 @@
  * count × (u16 index, u8 value) changed since the frame before; u16 writes, writes × (u8 register
  * − $4000 | owner, u8 value). And out/levels/tas.json, the hero's path per round: segments of
  * [x, y, frame] — x `$0380:$0360`, y the feet's screen line (the ground `$36` + 16) − 32 (STATUS §5) —
- * cut where it jumps.
+ * cut where it jumps. And out/levels/take-places.json: where each part lay on its round's map when
+ * the run was packed ({ places: { <part id>: [round, x, y, w, h] } }): the workshop's page and server
+ * move the frames and the path along with a part moved since (the seams, src/play/server.ts).
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
@@ -172,5 +174,8 @@ writeFileSync(
   'out/levels/tas.json',
   JSON.stringify({ source: "Xipo's TAS (TASVideos 3538M, fceux/xipov3-mightyfinalfight.fm2), replayed on the headless NES in step with FCEUX", levels: paths }) + '\n',
 );
+const places: Record<string, number[]> = {};
+for (const l of maps) for (const p of l.pieces) places[p.id] = [l.n, p.x, p.y, p.w, p.h];
+writeFileSync('out/levels/take-places.json', JSON.stringify({ places }) + '\n');
 console.log(`${total} frames, ${shownFrames} shown on the maps; ${(raw.length / 1e6).toFixed(1)} MB raw → out/levels/take.bin.gz`);
 for (const [n, k] of [...shownCount].sort((p, q) => p[0] - q[0])) console.log(`   page level ${n} (${ROUND_MAPS[n - 1].label}): ${k} frames shown`);

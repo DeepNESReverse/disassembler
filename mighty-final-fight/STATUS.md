@@ -144,6 +144,16 @@ The maps show the cartridge's map without them.
   px under it on standing frames (`src/experiments/feet-fit.ts`: the lowest sprite line near the hero; the
   other values are frames where an enemy stands near).
 - `src/play/server.ts` serves the page on port 4383 (`launch.json` "maps-mighty-final-fight").
+- **The seams, set by eye in the workshop** (as Cliffhanger's and Jackie Chan's): the page's "seams"
+  switch (not on the site) shows each round's parts as maps of their own (`out/levels/piece-<nn>.png`,
+  maps.ts), named 1-1 … 5-3; a part picked moves by the arrows (8 px, Shift 1, Alt 64) or snaps to its
+  neighbour, the parts after it in the round along (`gluedTo`). Save posts the shifts to the server
+  (`POST /joins` → `data/joins-user.json`, per part id `{ dx, dy }`), maps.ts lays the rounds anew in a
+  moment (the parts' palettes kept in `out/levels/looks.json`) and the run is re-packed in the
+  background (`runs/take-pack-joins.log`). Till then the frames and the route follow the moved parts:
+  take-pack.ts writes where each part lay (`out/levels/take-places.json`), `src/play/places.js` shifts
+  a packed place by its part's move. No part is moved yet; the re-pack with none gives the same
+  take.bin.gz byte for byte.
 
 ## 6. The objects (`src/objects.ts`, `src/objects-table.ts` → `out/levels/kinds.json`, `src/kind-names.ts`)
 

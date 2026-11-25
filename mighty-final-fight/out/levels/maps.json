@@ -8,25 +8,40 @@
    "h": 160,
    "pieces": [
     {
+     "id": "00",
+     "label": "1-1",
      "part": 0,
+     "src": "piece-00.png",
      "x": 0,
      "y": 0,
      "w": 1024,
-     "h": 160
+     "h": 160,
+     "gluedTo": null,
+     "user": null
     },
     {
+     "id": "01",
+     "label": "1-2",
      "part": 1,
+     "src": "piece-01.png",
      "x": 1040,
      "y": 0,
      "w": 1024,
-     "h": 160
+     "h": 160,
+     "gluedTo": "00",
+     "user": null
     },
     {
+     "id": "02",
+     "label": "1-3",
      "part": 2,
+     "src": "piece-02.png",
      "x": 2080,
      "y": 0,
      "w": 512,
-     "h": 160
+     "h": 160,
+     "gluedTo": "01",
+     "user": null
     }
    ]
   },
@@ -38,25 +53,40 @@
    "h": 160,
    "pieces": [
     {
+     "id": "03",
+     "label": "2-1",
      "part": 3,
+     "src": "piece-03.png",
      "x": 0,
      "y": 0,
      "w": 1024,
-     "h": 160
+     "h": 160,
+     "gluedTo": null,
+     "user": null
     },
     {
+     "id": "04",
+     "label": "2-2",
      "part": 4,
+     "src": "piece-04.png",
      "x": 1040,
      "y": 0,
      "w": 1280,
-     "h": 160
+     "h": 160,
+     "gluedTo": "03",
+     "user": null
     },
     {
+     "id": "05",
+     "label": "2-3",
      "part": 5,
+     "src": "piece-05.png",
      "x": 2336,
      "y": 0,
      "w": 512,
-     "h": 160
+     "h": 160,
+     "gluedTo": "04",
+     "user": null
     }
    ]
   },
@@ -68,25 +98,40 @@
    "h": 160,
    "pieces": [
     {
+     "id": "06",
+     "label": "3-1",
      "part": 6,
+     "src": "piece-06.png",
      "x": 0,
      "y": 0,
      "w": 1024,
-     "h": 160
+     "h": 160,
+     "gluedTo": null,
+     "user": null
     },
     {
+     "id": "07",
+     "label": "3-2",
      "part": 7,
+     "src": "piece-07.png",
      "x": 1040,
      "y": 0,
      "w": 1024,
-     "h": 160
+     "h": 160,
+     "gluedTo": "06",
+     "user": null
     },
     {
+     "id": "08",
+     "label": "3-3",
      "part": 8,
+     "src": "piece-08.png",
      "x": 2080,
      "y": 0,
      "w": 256,
-     "h": 160
+     "h": 160,
+     "gluedTo": "07",
+     "user": null
     }
    ]
   },
@@ -98,25 +143,40 @@
    "h": 160,
    "pieces": [
     {
+     "id": "09",
+     "label": "4-1",
      "part": 9,
+     "src": "piece-09.png",
      "x": 0,
      "y": 0,
      "w": 1024,
-     "h": 160
+     "h": 160,
+     "gluedTo": null,
+     "user": null
     },
     {
+     "id": "0a",
+     "label": "4-2",
      "part": 10,
+     "src": "piece-10.png",
      "x": 1040,
      "y": 0,
      "w": 256,
-     "h": 160
+     "h": 160,
+     "gluedTo": "09",
+     "user": null
     },
     {
+     "id": "0b",
+     "label": "4-3",
      "part": 11,
+     "src": "piece-11.png",
      "x": 1312,
      "y": 0,
      "w": 768,
-     "h": 160
+     "h": 160,
+     "gluedTo": "0a",
+     "user": null
     }
    ]
   },
@@ -128,25 +188,40 @@
    "h": 160,
    "pieces": [
     {
+     "id": "0c",
+     "label": "5-1",
      "part": 12,
+     "src": "piece-12.png",
      "x": 0,
      "y": 0,
      "w": 1024,
-     "h": 160
+     "h": 160,
+     "gluedTo": null,
+     "user": null
     },
     {
+     "id": "0d",
+     "label": "5-2",
      "part": 13,
+     "src": "piece-13.png",
      "x": 1040,
      "y": 0,
      "w": 1024,
-     "h": 160
+     "h": 160,
+     "gluedTo": "0c",
+     "user": null
     },
     {
+     "id": "0e",
+     "label": "5-3",
      "part": 14,
+     "src": "piece-14.png",
      "x": 2080,
      "y": 0,
      "w": 768,
-     "h": 160
+     "h": 160,
+     "gluedTo": "0d",
+     "user": null
     }
    ]
   }
