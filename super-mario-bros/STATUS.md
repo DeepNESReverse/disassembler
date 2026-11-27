@@ -96,6 +96,16 @@ The background is the CHR's `$1000` half. The palette is the game's (`$85BF`): t
 `$8D10`), the backdrop `$85CF[$0744 or the type]` written to `$3F10` by `$85F1` (the night and
 snow levels' black or blue sky), and with mushroom platforms (`$0733 = 1`, `$8643`) buffer `$0B`.
 
+**Night and snow** (user, 2026-11-27: 3-1 should be dark). The background colour control `$0744` is
+the header's or an area object's: the object handler `$96C6` (reached from the dispatcher `$9565`)
+sets it part way, in 3-1 (`$24` → 6), 6-1 (`$2E` → 4) and 7-1 (`$33` → 5), each at column 6 — from
+the start, as the parser builds the first screens (`src/experiments/background-changes.ts`; the run:
+`$0744 = 6` written at `$96E9` on frame 17222). With it set, `$85E3` loads the buffer `$85C7[$0744]`
+over the area's palette: 4 none (night: only the backdrop black), 5 → 9 (snow by day: palette 0
+`30 00 10`, the trees white, the pipes grey), 6 → 10 (the same at night), 7 → 4 (the castle's
+palette: 6-3 grey). level.ts keeps `$0744` per column; a column is drawn with the palette in force
+when it stands mid-screen (the parser runs about 12 columns ahead of that).
+
 ## 7. The areas against the game, every frame (`src/check.ts`)
 
 For every frame in play (`$0770 = 1`, `$0772 = 3`) the camera — the page `$071A` and x `$071C` as

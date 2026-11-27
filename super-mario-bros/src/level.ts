@@ -68,6 +68,9 @@ export interface Area {
   /** The columns where the parser flips the scroll lock `$0723` (the object handler `$970D`): past
    * one the camera stands, and the parser builds 4 columns more and stops (STATUS §10). */
   locks: number[];
+  /** The background colour control `$0744` after each column: an area object (`$96C6`) may change
+   * it part way (3-1: 6, snow at night, at column 24) (STATUS §6). */
+  bg: Uint8Array;
 }
 
 /** Run a routine of the game on the CPU until its RTS (no PPU, no NMI). */
@@ -114,17 +117,19 @@ export function area(byte: number, opts: { world?: number; columns?: number; sta
   let endColumn = -1;
   const pointer = () => m.ram[0xe7] | (m.ram[0xe8] << 8);
   const locks: number[] = [];
+  const bgs: number[] = [];
   m.hooks.exec = (pc) => {
     if (pc === 0x970d) locks.push(columns.length);
   };
   for (let c = 0; c < (opts.columns ?? 4096); c++) {
     call(m, 0x93fc);
     columns.push(m.ram.slice(0x6a1, 0x6ae));
+    bgs.push(m.ram[0x744]);
     if (endColumn < 0 && m.peek(pointer() + m.ram[0x72c]) === 0xfd) endColumn = c;
     call(m, 0x92db);
     if (opts.columns === undefined && endColumn >= 0 && c >= endColumn + 32) break;
   }
-  return { area: byte, type: TYPES[(byte >> 5) & 3], columns, header, endColumn, locks };
+  return { area: byte, type: TYPES[(byte >> 5) & 3], columns, header, endColumn, locks, bg: Uint8Array.from(bgs) };
 }
 
 /** A VRAM buffer of the game's (`$805A/$806D` by index `$0773`) as palette writes into `pal`. */
@@ -140,17 +145,24 @@ function paletteBuffer(index: number, pal: Uint8Array) {
 
 /**
  * The area's palette as the game loads it (STATUS §6): the buffer `$85BB[type]` (1 water `$8CA4`,
- * 2 ground `$8CC8`, 3 underground `$8CEC`, 4 castle `$8D10`), then `$85F1`'s backdrop
- * `$85CF[$0744 || type]` into `$3F10` (= `$3F00`), and with mushroom platforms (`$0733 = 1`,
- * `$8643`) the buffer `$0B`: background palette 0 orange.
+ * 2 ground `$8CC8`, 3 underground `$8CEC`, 4 castle `$8D10`); with a background colour control
+ * `$0744` (`bg`, the header's or an area object's), the buffer `$85C7[bg]` over it (`$85E3`: 4 none,
+ * 5 → 9 snow by day, 6 → 10 snow at night — palette 0 white `30 00 10` —, 7 → 4 the castle's);
+ * then `$85F1`'s backdrop `$85CF[bg || type]` into `$3F10` (= `$3F00`); and with mushroom platforms
+ * (`$0733 = 1`, `$8643`) the buffer `$0B`: background palette 0 orange.
  */
-export function palette(a: Area): Uint8Array {
+export function palette(a: Area, bg = a.header.bgColor): Uint8Array {
   const pal = new Uint8Array(32);
   paletteBuffer(cpu(0x85bb + ((a.area >> 5) & 3)), pal);
-  pal[0] = cpu(0x85cf + (a.header.bgColor || ((a.area >> 5) & 3)));
+  if (bg && cpu(0x85c7 + bg)) paletteBuffer(cpu(0x85c7 + bg), pal);
+  pal[0] = cpu(0x85cf + (bg || ((a.area >> 5) & 3)));
   if (a.header.platforms === 1) paletteBuffer(0x0b, pal);
   return pal;
 }
+
+/** The background colour control column `col` is seen under: `$0744` as the parser has it when the
+ * column stands mid-screen (the parser runs about 12 columns ahead of that). */
+export const bgAt = (a: Area, col: number) => a.bg[Math.min(a.bg.length - 1, col + 12)] ?? a.header.bgColor;
 
 /** The tile and palette at tile (tx, ty) of the area's 240-px-high field (rows 0-3 lie above the
  * metatiles: the backdrop, tile -1). */

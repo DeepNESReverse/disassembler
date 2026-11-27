@@ -7,14 +7,24 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
 import { NES_RGB } from '../libs/nes/src/palette.ts';
-import { AREAS, area, chr, palette, tileAt, type Area } from './level.ts';
+import { AREAS, area, bgAt, chr, palette, tileAt, type Area } from './level.ts';
 
-export function drawArea(a: Area, pal = palette(a)) {
+/** Draw an area; each column with the palette it is seen under (`bgAt`: an area object may turn the
+ * background colour part way, 3-1's night and snow). `pal` forces one palette for all. */
+export function drawArea(a: Area, pal?: Uint8Array) {
   const width = a.columns.length * 16;
   const height = 240;
   const pixels = new Uint32Array(width * height);
+  const pals = new Map<number, Uint8Array>();
+  const palOf = (col: number) => {
+    if (pal) return pal;
+    const bg = bgAt(a, col);
+    if (!pals.has(bg)) pals.set(bg, palette(a, bg));
+    return pals.get(bg)!;
+  };
   for (let ty = 0; ty < 30; ty++) {
     for (let tx = 0; tx < a.columns.length * 2; tx++) {
+      const pal = palOf(tx >> 1);
       const { tile, palette: p } = tileAt(a, tx, ty);
       for (let y = 0; y < 8; y++) {
         const lo = tile < 0 ? 0 : chr[0x1000 + tile * 16 + y];
