@@ -58,3 +58,48 @@ How:
 `Run` (`src/run.ts`, `FIRST = 0`): `new Run(); run.to(f)` is the game as FCEUX had it after movie
 frame f. `src/experiments/stills.ts 2000 5000 7200 9000 9554` (`runs/stills/`): the woods, the open
 field with its holes, the river bridge, the tanks among the brick walls, and the fort.
+
+## 4. The field — one round, 16 pages of 30 rows, 64 columns (`src/level.ts`)
+
+A round is one field, built a row at a time as it scrolls up. `src/vram-origins.ts 1000 1300`: the
+nametable rows are written by the NMI at `$EA09` from a 32-tile buffer at `$020C` (address in
+`$0201/$0202`), filled at `$E72E` from a 64-tile row at `$022C`; that row is built by `$E6D5`:
+
+- `$E713` fills it with tile `$6A`, the bare ground;
+- `$F19F` lays the stamps of page `$16` over it. The page pointers are at `$F1F9` (16 words). A
+  page is a run of 8-byte records, each starting with `$00` (a record starting otherwise ends it):
+  +1 how many times the pattern is laid, +2 its height, +3 its width, +4 its top row, +5 its left
+  column (0-63), +6/+7 the pattern (rows of +3 tiles). Each lay goes +2 rows lower than the one
+  before (`$F1DA`). Row mode (`$E926`) copies the pattern row `$1A - top` to `$022C + left` when
+  `top <= $1A < top + height`; column mode (`$E8FF`) does the same down a column, for a sideways
+  scroll the run never makes.
+- The row number `$1A` carries the nametable: odd pages are drawn into `$2000` (rows 0-29), even
+  ones into `$2800` (rows `$20-$3D`), and their stamps' top rows say so.
+- The window: `$E71E` copies 32 of the 64 tiles, from column `$17`, to nametable column `$17 - 16`
+  on (mod 32). `$17` = 17 and the fine x `$14` = 8 on every frame of the run: the screen shows field
+  columns 17-48. `$E680/$E6A4` would scroll sideways (with `$E740`/`$E815` drawing columns) when the
+  soldier walks to an edge; the TAS never does.
+- The attributes (`$E774`): the page's pointer at `$FD5A`, 8 rows of 16 bytes, each byte a 32 × 32
+  square of the 64-column field. The pointers ($04D0, $05B0, $0590, $0550, $0660, $0630) are into
+  RAM: `$FD33` copies CHR `$0A00-$0CAF` to `$0450-$06FF` as a round starts, so the attributes are
+  CHR bytes, a strip of 16-byte rows that the pages take overlapping windows of. Off a 4-column
+  boundary (the run's `$17` = 17) the window's first byte mixes two (`$E7D7`): the right halves
+  from its own byte, the left from the byte 8 on.
+- The palette: 16 bytes at `$E8EF`, the same on every frame of play (`src/experiments/palettes.ts`);
+  the background tiles from the pattern table at `$1000` (PPUCTRL `$B0/$B2`).
+
+`src/check-rows.ts`: every row the game built over the run (444, each page row once) is
+`fieldRow(page, row)` tile for tile, and every attribute row it built (119, all with the window off
+a 4-column boundary, mixed as the game mixes) is the decoder's.
+
+`src/render.ts` → `out/levels/field.png` (512 × 3 840) and `field.json`. From the bottom: the woods
+road (pages 0-3), the meadow with the thickets (4-6), the field of shell holes and the river with
+its two bridges (7-10), the brick walls and the fort at the top (11-15).
+
+## 5. The field against every frame of the run (`src/check.ts`)
+
+On every frame from 400 (play) to 9 554, at two points near each tile's corners on every line, the
+tile and the palette the PPU drew from (its nametable at the line's plane position) against the
+field at the same place: **34 056 600 points on 9 155 frames, none differs**, tiles or palettes.
+A line's field y is the first of its class mod 480 at or below the row the game built last (`$18`
+of page `$16`), nametable column n is field column `(n + 16 − $17) mod 32 + $17`.
