@@ -91,6 +91,18 @@ function reach(byte: number, world: number) {
 }
 
 const isCloud = (byte: number, world: number) => build(byte, world).header.cloud === 3;
+
+/** The column of the pipe a level is left by, up to its exit area: the shaft (`$14` in the top row)
+ * nearest the exit's pointer at column `near` (1-2's pointer stands 6 columns past it), or else a
+ * water level's mouth (`$6B`); -1 if none. */
+function pipeOut(byte: number, world: number, near: number): number {
+  const cols = build(byte, world).columns;
+  let best = -1;
+  cols.forEach((c, i) => {
+    if (c[0] === 0x14 && (best < 0 || Math.abs(i - near) < Math.abs(best - near))) best = i;
+  });
+  return best >= 0 ? best : cols.findLastIndex((c) => c.includes(0x6b));
+}
 const hex = (b: number) => b.toString(16).padStart(2, '0');
 
 export function levelMap(world: number, level: number): LevelMap {
@@ -118,6 +130,8 @@ export function levelMap(world: number, level: number): LevelMap {
   let below = -Infinity;
   let above = -Infinity;
   let right = mainP.w + GAP;
+  /** The top of an exit laid over the level: the pieces above go above it. */
+  let exitTop = 0;
   while (queue.length) {
     const { from, p } = queue.shift()!;
     const to = p.to;
@@ -132,8 +146,19 @@ export function levelMap(world: number, level: number): LevelMap {
       q = piece(to, 'above', Math.max(under, above), -240 - GAP);
       above = q.x + q.w + GAP;
     } else if (toType === 1 && mainType !== 1 && from === main) {
-      q = piece(to, 'exit', right, 0);
-      right = q.x + q.w + GAP;
+      // Over the level: the pipe the player comes out of (the first pipe top `$12` from the page it
+      // is entered at) set on the shaft he went up (the first `$14` reaching the ceiling from the
+      // pointer's page on; a water level's pipe out is a mouth `$6B` in a wall, without a shaft),
+      // its ground on the level's ceiling: 1-2 shaft x 2688, the pipe out x 2864 (STATUS §10).
+      const shaft = pipeOut(main, world, p.x >> 4);
+      const pipe = build(to, world).columns.findIndex((c, i) => i >= p.toPage * 16 && c.includes(0x12));
+      if (shaft >= 0 && pipe >= 0) {
+        q = piece(to, 'exit', (shaft - pipe) * 16, 32 - 240);
+        exitTop = Math.min(exitTop, q.y);
+      } else {
+        q = piece(to, 'exit', right, 0);
+        right = q.x + q.w + GAP;
+      }
     } else {
       q = piece(to, 'below', Math.max(under, below), 240 + GAP);
       below = q.x + q.w + GAP;
@@ -146,6 +171,7 @@ export function levelMap(world: number, level: number): LevelMap {
       if (e.kind === 'pointer' && e.world === world && e.page >= p.toPage && e.page <= last) queue.push({ from: to, p: e });
     }
   }
+  for (const p of pieces) if (p.role === 'above' && exitTop < 0) p.y = exitTop - 240 - GAP;
   for (const p of pieces) {
     const u = USER_JOINS[p.id];
     if (u) {

@@ -147,6 +147,17 @@ water parts below (each with the page it is entered at under its pointer), the c
 followed (its pointer stands on the page after the room). An area reaches one screen past its end
 mark or as far as the run's camera went. One piece per area of a level, id `<level>-<area hex>`.
 
+**The exit lies on the pipe it is reached by** (user, 2026-11-27: in 1-2 the pipe up from the
+underground did not meet the one Mario comes out of). The two meet at the same scale, one over the
+other: the underground's way out is a shaft of `$14/$15` from the ceiling down to the side mouth
+Mario walks into (1-2: columns 168-169, x 2688; 4-2: 189-190), the exit area's pipe is the first pipe
+top `$12` from the page it is entered at (`$25` page 11: columns 179-180, x 2864, its top at y 176
+on the ground at 208). So the exit is laid with that pipe over the shaft and its ground on the
+level's ceiling (y 32): 176 px left of the level and 208 px over it in 1-2, 160 px right in 4-2.
+A water level (2-2, 7-2) has no shaft — its way out is a mouth `$6B` in the wall (column 189) — and
+the pipe is set over that column. The pieces above (4-2's vine area) go above the exit.
+`src/experiments/columns-at.ts` prints the columns.
+
 **The seams are the user's** (workshop page, the "seams" switch, after Mighty Final Fight's): a
 piece moves by the arrows or snaps to its neighbour; Save → POST /joins → `data/joins-user.json`
 (`{ "<id>": { dx, dy } }`), maps.ts lays the levels anew, the run is re-packed in the background;
