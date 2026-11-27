@@ -169,6 +169,16 @@ page, the parser builds from the page until the area's scroll-lock object (`$970
 columns more, and stops while the camera stands (`src/experiments/room-reach.ts 610 950`: in 1-1's
 room columns 0-23 built, the lock on frame 631). So a level holds 24 columns (384 px) of `$42`, 16
 on screen, and none of the other rooms; the walls past column 55 of the page-2 room are never built.
+Past the lock (`src/experiments/past-the-lock.ts`, user, 2026-11-27: "what if one got past it?"):
+in 1-1's room on frame 760 the lock `$0723` is read as 0 (Machine.pins) and Mario put past the
+pipe out (x 280, the camera with him, or `$B01A` sets him back on the screen the camera stands at).
+The camera then scrolls and the parser builds on — columns 24-31 empty, then the next room of `$42`
+(page 2, 1-2's and 8-1's) from column 32, whose left wall from floor to ceiling stops Mario at x 498.
+Put over the wall (x 530), he walks through that room (its coins taken) past its pointer at page 3,
+which for world 1 leads to `$40` page 7, and into its pipe out: the game loads 1-2's underground at
+page 7 (frame ~1000), the status bar still saying WORLD 1-1, and he comes up its pipe there. So the
+other rooms are not in 1-1 as it is played; the lock and the walls are all that keeps them out, and
+each room's way out is chosen by the world, not by the room one came in from.
 The room is laid under the pipe that leads
 there (user, 2026-11-27: 1-1's room lay at its pointer, page 1, far from its pipe): the pipe one
 can go down has the top `$10/$11`, a plain pipe `$12/$13` (`src/experiments/pipes-in.ts`); it is the
