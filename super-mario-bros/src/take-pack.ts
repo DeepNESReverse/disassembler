@@ -95,10 +95,12 @@ ppu.scanline = ((scanline) => (line: number) => {
   }
 })(ppu.scanline.bind(ppu));
 
-/** The piece of level `n` (1-32) showing area `area`: each area is one piece of its level, whole,
- * on its world's map (the page's maps are the 8 worlds). */
-function pieceOf(n: number, area: number): Piece | null {
-  return maps[(n - 1) >> 2]?.pieces.find((p) => p.level === n && p.area === area) ?? null;
+/** The piece of level `n` (1-32) showing area `area` at camera `cam`, on its world's map (the page's
+ * maps are the 8 worlds): an area is one piece of its level, whole, but for the bonus rooms — one
+ * screen each, from its page (`from`; 6-2 has two). */
+function pieceOf(n: number, area: number, cam: number): Piece | null {
+  const of = maps[(n - 1) >> 2]?.pieces.filter((p) => p.level === n && p.area === area) ?? [];
+  return of.find((p) => cam >= p.from && cam < p.from + p.w) ?? of[0] ?? null;
 }
 
 const frames = run.pads.length - 1;
@@ -115,9 +117,9 @@ for (let f = 1; f <= frames; f++) {
   writes = [];
   run.to(f);
   const n = loadedLevel;
-  const piece = at0.inPlay && at0.area >= 0 ? pieceOf(n, at0.area) : null;
+  const piece = at0.inPlay && at0.area >= 0 ? pieceOf(n, at0.area, at0.camera) : null;
   if (at0.inPlay && !piece) missed.set(`${n}:$${at0.area.toString(16)}`, (missed.get(`${n}:$${at0.area.toString(16)}`) ?? 0) + 1);
-  const mapX = piece ? piece.x + at0.camera : 0;
+  const mapX = piece ? piece.x + at0.camera - piece.from : 0;
   const mapY = piece ? piece.y : 0;
   // A frame with the background off (the first of an area, a pipe's black) is not laid on the map.
   const world = ((n - 1) >> 2) + 1;
@@ -138,7 +140,7 @@ for (let f = 1; f <= frames; f++) {
   if (piece && at0.b5 === 1) {
     const way = (ways[world] ??= { segments: [], frames: 0 });
     way.frames++;
-    const p: [number, number, number] = [piece.x + at0.x + 8, mapY + at0.y + 24, f];
+    const p: [number, number, number] = [piece.x + at0.x - piece.from + 8, mapY + at0.y + 24, f];
     const seg = way.segments[way.segments.length - 1];
     const q = seg?.[seg.length - 1];
     if (!q || Math.abs(q[0] - p[0]) > 24 || Math.abs(q[1] - p[1]) > 24) way.segments.push([p]);

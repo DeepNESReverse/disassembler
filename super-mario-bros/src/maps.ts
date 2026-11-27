@@ -30,12 +30,15 @@ export const ROOMS = 0x42;
 const GAP = 32;
 
 export interface Piece {
-  /** `<level>-<area hex>`: the seams' key. */
+  /** `<level>-<area hex>` (a bonus room `<level>-42`, or `<level>-42p<page>` for a level's second
+   * room): the seams' key. */
   id: string;
   label: string;
   area: number;
   w: number;
   h: number;
+  /** Where in its area the piece starts (px): 0, or a bonus room's page (§10). */
+  from: number;
   /** Its top-left on the level's map. */
   x: number;
   y: number;
@@ -117,6 +120,7 @@ export function levelMap(world: number, level: number): LevelMap {
     id: `${n}-${hex(a)}`,
     label: `$${hex(a)} ${role === 'level' ? 'the level' : role}`,
     area: a,
+    from: 0,
     w: reach(a, world),
     h: 240,
     x,
@@ -124,10 +128,22 @@ export function levelMap(world: number, level: number): LevelMap {
     role,
     src: `${world + 1}-${hex(a)}`,
   });
+  /** A bonus room: the one screen of `$42` its pipe leads to (its page), not the shared area whole. */
+  const room = (page: number, x: number, y: number): Piece => {
+    const first = !pieces.some((q) => q.area === ROOMS);
+    return {
+      ...piece(ROOMS, 'below', x, y),
+      id: first ? `${n}-42` : `${n}-42p${page}`,
+      label: `$42 room, page ${page}`,
+      from: page * 256,
+      w: 256,
+      src: `42-p${page}`,
+    };
+  };
   const mainP = piece(main, 'level', 0, 0);
   pieces.push(mainP);
   if (intro !== null) pieces.push(piece(intro, 'intro', -reach(intro, world) - GAP, 0));
-  const laid = new Set(pieces.map((p) => p.area));
+  const laid = new Set(pieces.map((p) => `${p.area}`));
   const queue: { from: number; p: Pointer }[] = enemies(main)
     .filter((e): e is Pointer => e.kind === 'pointer' && e.world === world)
     .map((p) => ({ from: main, p }));
@@ -139,8 +155,10 @@ export function levelMap(world: number, level: number): LevelMap {
   while (queue.length) {
     const { from, p } = queue.shift()!;
     const to = p.to;
-    if (laid.has(to)) continue;
-    laid.add(to);
+    // One piece an area; the bonus rooms one a page (a level may have two: 6-2).
+    const key = to === ROOMS ? `${to}:${p.toPage}` : `${to}`;
+    if (laid.has(key)) continue;
+    laid.add(key);
     const mainType = (main >> 5) & 3;
     const toType = (to >> 5) & 3;
     // Where the page it is entered at lies under (or over) the pointer that leads there.
@@ -163,6 +181,10 @@ export function levelMap(world: number, level: number): LevelMap {
         q = piece(to, 'exit', right, 0);
         right = q.x + q.w + GAP;
       }
+    } else if (to === ROOMS) {
+      // Under the pointer that leads there: where the room's page lay when the area was laid whole.
+      q = room(p.toPage, Math.max(p.x, below), 240 + GAP);
+      below = q.x + q.w + GAP;
     } else {
       q = piece(to, 'below', Math.max(under, below), 240 + GAP);
       below = q.x + q.w + GAP;
@@ -279,7 +301,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       drawn.add(p.src);
       const whole = drawArea(build(p.area, w));
       const pixels = new Uint32Array(p.w * 240);
-      for (let y = 0; y < 240; y++) for (let x = 0; x < p.w; x++) pixels[y * p.w + x] = whole.pixels[y * whole.width + x];
+      for (let y = 0; y < 240; y++) for (let x = 0; x < p.w; x++) pixels[y * p.w + x] = whole.pixels[y * whole.width + p.from + x];
       writeFileSync(`out/levels/maps/${p.src}.png`, encodePng(pixels, p.w, 240, 1));
     }
     if (!process.argv.includes('--quiet')) {

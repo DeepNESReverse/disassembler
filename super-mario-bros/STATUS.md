@@ -161,6 +161,14 @@ The intro and the exit are glued to the level (`gluedTo`): a seam that moves the
 along, their own seams add (user, 2026-11-27: 1-2's level moved down had left its intro `$29` under
 the exit, and the intro's frames lay on 1-1's ground instead of on their own area).
 
+**A bonus room is its own screen** (user, 2026-11-27: every level carried the whole of `$42`, five
+rooms, 2624 px): the room is the one page of `$42` its pipe leads to, 256 px from that page
+(`from`; the camera stands still there), laid under the pointer that leads there — the very place
+that page had when the area was laid whole, so the seams set before stay. Id `<level>-42`, a
+level's second room `<level>-42p<page>` (6-2: pages 8 and 6); pictures `42-p<page>.png`. The run's
+frame in a room lies at the piece's x + camera - `from` (`take-pack.ts`, checked on the page: the
+1-1 room's frame on its piece to the pixel).
+
 **The pieces are drawn big first, small over them** (user, 2026-11-27: 1-2's intro, laid by him over
 the start of the exit area, vanished under it once Mario fell): maps.json lists a level's pieces by
 size, the page draws them in that order and the seams editor picks the topmost.

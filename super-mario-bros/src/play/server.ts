@@ -78,7 +78,7 @@ createServer((req, res) => {
       try {
         const joins = JSON.parse(body) as Record<string, { dx: number; dy: number }>;
         for (const [k, v] of Object.entries(joins))
-          if (!/^\d{1,2}-[0-9a-f]{2}$/.test(k) || !Number.isInteger(v.dx) || !Number.isInteger(v.dy)) throw new Error(`bad join ${k}`);
+          if (!/^\d{1,2}-[0-9a-f]{2}(p\d{1,2})?$/.test(k) || !Number.isInteger(v.dx) || !Number.isInteger(v.dy)) throw new Error(`bad join ${k}`);
         mkdirSync(resolve(repo, 'data'), { recursive: true });
         writeFileSync(resolve(repo, 'data/joins-user.json'), JSON.stringify(joins, null, 1) + '\n');
         const [cmd, a] = node('src/maps.ts');
