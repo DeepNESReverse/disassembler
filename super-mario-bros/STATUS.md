@@ -237,6 +237,10 @@ the fanfare. The level is now the one the area was loaded for (`$9C22`), and a f
 background off is not laid on a map (`src/experiments/span-starts.ts`): 1-2 opens on frame 2109,
 the walk to its pipe.
 
+A world's span holds its four levels and the cards between them; on a frame with no level on screen
+(the world card, a pipe's black) the page's frame is not drawn anew and stays where the last level
+frame lay (user, 2026-11-27: the card showed in the map's corner, the view jumping there).
+
 ## 12. The sound's owners (`src/experiments/apu-writers.ts`)
 
 The engine `$F2D0` runs, after the pause jingle (`$F2EE-$F34A`), the pulse 1, pulse 2 and noise

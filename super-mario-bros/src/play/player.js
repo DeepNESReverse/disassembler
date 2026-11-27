@@ -27,6 +27,8 @@ let shiftOf = shifter(PLACES?.places, MAPS);
 /** The seam editor's hooks into the page's zoom and level switch (set further down, workshop only). */
 const seamHooks = {};
 let image, px;
+/** Where the last frame with a level on screen was laid (kept while none is). */
+let lastAt = { x: 0, y: 0 };
 const bgOpaque = new Uint8Array(256 * 240);
 let chr, data, frames, size, offsets, keys, state;
 
@@ -81,6 +83,10 @@ const run = {
   },
   draw(f, ctx) {
     if (!image) { image = ctx.createImageData(256, 240); px = new Uint32Array(image.data.buffer); }
+    // No level on screen (the world card between levels, a pipe's black): the last level frame stays
+    // where it was, not drawn anew (user, 2026-11-27: the card showed in the map's corner, the view
+    // jumping there — a world's span holds its four levels and the cards between them).
+    if (!state[0]) return lastAt;
     const mapX = state[2] | (state[3] << 8), mapY = state[4] | (state[5] << 8);
     const ctrl = state[6], mask = state[7], split = state[8];
     const hudX = state[9] | (state[10] << 8), fieldX = state[11] | (state[12] << 8);
@@ -129,7 +135,8 @@ const run = {
     }
     ctx.putImageData(image, 0, 0);
     const [dx, dy] = shiftOf(state[0], mapX, mapY + 1);
-    return { x: mapX + dx, y: mapY + dy };
+    lastAt = { x: mapX + dx, y: mapY + dy };
+    return lastAt;
   },
   writesOf(f, each) {
     if (f < 1 || f > frames) return;
