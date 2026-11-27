@@ -33,7 +33,7 @@ One folder per game:
 | [`jackie-chan-s-action-kung-fu/`](jackie-chan-s-action-kung-fu) | Jackie Chan's Action Kung Fu (USA): DreamYao's TAS captured in FCEUX and played in step on the headless NES; the stages, objects and hacks follow. |
 | [`mighty-final-fight/`](mighty-final-fight) | All five rounds drawn from the cartridge and checked frame by frame, Xipo's TAS played over them in step with FCEUX, every kind of enemy and boss, the three heroes and their levels, the food and the weapons, the known Game Genie codes checked and our own. |
 | [`super-mario-bros/`](super-mario-bros) | HappyLee and Mars608's warpless TAS captured in FCEUX and played on the headless NES in step with it; the levels next. |
-| [`front-line/`](front-line) | 0xwas's TAS captured in FCEUX and played on the headless NES in step with it (the game runs in its main loop, so every cycle counts); the field next. |
+| [`front-line/`](front-line) | The field drawn whole from the cartridge (16 pages of stamps, the colours a strip of the pattern tables) and checked on every frame, 0xwas's TAS played over it in step with FCEUX (the game runs in its main loop, so every cycle counts). |
 
 ## Getting it
 

@@ -103,3 +103,25 @@ tile and the palette the PPU drew from (its nametable at the line's plane positi
 field at the same place: **34 056 600 points on 9 155 frames, none differs**, tiles or palettes.
 A line's field y is the first of its class mod 480 at or below the row the game built last (`$18`
 of page `$16`), nametable column n is field column `(n + 16 − $17) mod 32 + $17`.
+
+## 6. The maps page with the run (`src/take-pack.ts`, `src/play/`)
+
+`src/take-pack.ts` packs the run from this NES's replay (§3): per frame where the frame lies on the
+field (check.ts's place, §5), PPUCTRL/PPUMASK, the scroll, the sprite memory, the palette and the two
+nametables (taken at line 140, before the NMI writes the next row), and the sound chip's writes with
+their owner. The sound driver has two streams of register writes: A, started by `$FD7A` (id in A,
+pointer `$EE/$EF`) and stepped by `$FDC8` (`$4000,X` at `$FDED`, waiting each step for pulse 1's
+length counter, `$4015` bit 0), and B, `$FD9C` / `$FE00` (`$F1/$F2`, pulse 2's); ids 0 (Take the
+Field) and 10 (White Flag) are the tunes, the others effects. 9 548 of 9 554 frames are on the field
+(from frame 5: the run presses Start at power-on). Out: `out/levels/take.bin.gz` (0.44 MB) and
+`tas.json`, the soldier's way — his sprites' top-left is `$26`, `$27` + 1
+(`src/experiments/hero-cells.ts`), the point their middle.
+
+`src/play/server.ts` (port 4388, launch.json `maps-front-line`) serves the shared maps page
+(`libs/maps-run`) with `src/play/player.js`: the field as one map (`out/levels/field.png`), the
+game's frame drawn as the PPU draws it and laid at its place, the run's music and effects. Looked at
+by eye on the woods road and at the fort: the frame's edges run on into the map.
+
+The map shows all 64 columns; the run's screen only ever shows 17-48 (§4). A player walking to an
+edge scrolls the window sideways (`$E680/$E6A4`), so the parts beyond are not all out of sight:
+what a player can see there is not worked out yet.
