@@ -5,7 +5,7 @@
    "world": 0,
    "level": -1,
    "label": "World 1",
-   "w": 11888,
+   "w": 11856,
    "h": 784,
    "pieces": [
     {
@@ -19,6 +19,10 @@
      "y": 0,
      "role": "level",
      "src": "1-25",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 1
     },
     {
@@ -37,6 +41,10 @@
       "dx": 0,
       "dy": -32
      },
+     "moved": {
+      "dx": -432,
+      "dy": 208
+     },
      "level": 2
     },
     {
@@ -52,7 +60,11 @@
      "src": "1-40",
      "user": {
       "dx": -432,
-      "dy": 288
+      "dy": 240
+     },
+     "moved": {
+      "dx": -432,
+      "dy": 240
      },
      "level": 2
     },
@@ -67,6 +79,10 @@
      "y": 0,
      "role": "level",
      "src": "1-26",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 3
     },
     {
@@ -76,12 +92,16 @@
      "from": 0,
      "w": 2640,
      "h": 240,
-     "x": 9248,
+     "x": 9216,
      "y": 0,
      "role": "level",
      "src": "1-60",
      "user": {
-      "dx": -64,
+      "dx": -32,
+      "dy": 0
+     },
+     "moved": {
+      "dx": -32,
       "dy": 0
      },
      "level": 4
@@ -102,6 +122,10 @@
       "dx": 432,
       "dy": -240
      },
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 2
     },
     {
@@ -116,6 +140,10 @@
      "role": "below",
      "src": "42-p0",
      "gluedTo": "1-25",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 1
     },
     {
@@ -133,6 +161,10 @@
      "user": {
       "dx": 0,
       "dy": 32
+     },
+     "moved": {
+      "dx": -432,
+      "dy": 272
      },
      "level": 2
     }
@@ -157,6 +189,10 @@
      "y": 64,
      "role": "level",
      "src": "2-27",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 7
     },
     {
@@ -170,6 +206,10 @@
      "y": 272,
      "role": "level",
      "src": "2-28",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 5
     },
     {
@@ -184,6 +224,10 @@
      "role": "exit",
      "src": "2-25",
      "gluedTo": "6-01",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 6
     },
     {
@@ -197,6 +241,10 @@
      "y": 272,
      "role": "level",
      "src": "2-01",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 6
     },
     {
@@ -210,6 +258,10 @@
      "y": 64,
      "role": "level",
      "src": "2-62",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 8
     },
     {
@@ -224,6 +276,10 @@
      "role": "above",
      "src": "2-2b",
      "gluedTo": "5-28",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 5
     },
     {
@@ -238,6 +294,10 @@
      "role": "intro",
      "src": "2-29",
      "gluedTo": "6-01",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 6
     },
     {
@@ -252,6 +312,10 @@
      "role": "below",
      "src": "42-p0",
      "gluedTo": "5-28",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 5
     }
    ]
@@ -275,6 +339,10 @@
      "y": 272,
      "role": "level",
      "src": "3-35",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 10
     },
     {
@@ -288,6 +356,10 @@
      "y": 272,
      "role": "level",
      "src": "3-24",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 9
     },
     {
@@ -301,6 +373,10 @@
      "y": 272,
      "role": "level",
      "src": "3-20",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 11
     },
     {
@@ -314,6 +390,10 @@
      "y": 272,
      "role": "level",
      "src": "3-63",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 12
     },
     {
@@ -328,6 +408,10 @@
      "role": "above",
      "src": "3-34",
      "gluedTo": "9-24",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 9
     },
     {
@@ -342,6 +426,10 @@
      "role": "below",
      "src": "42-p4",
      "gluedTo": "9-24",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 9
     }
    ]
@@ -365,6 +453,10 @@
      "y": 480,
      "role": "level",
      "src": "4-41",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 14
     },
     {
@@ -378,6 +470,10 @@
      "y": 480,
      "role": "level",
      "src": "4-22",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 13
     },
     {
@@ -392,6 +488,10 @@
      "role": "exit",
      "src": "4-25",
      "gluedTo": "14-41",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 14
     },
     {
@@ -405,6 +505,10 @@
      "y": 272,
      "role": "level",
      "src": "4-61",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 16
     },
     {
@@ -418,6 +522,10 @@
      "y": 272,
      "role": "level",
      "src": "4-2c",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 15
     },
     {
@@ -432,6 +540,10 @@
      "role": "above",
      "src": "4-2f",
      "gluedTo": "14-41",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 14
     },
     {
@@ -446,6 +558,10 @@
      "role": "intro",
      "src": "4-29",
      "gluedTo": "14-41",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 14
     },
     {
@@ -460,6 +576,10 @@
      "role": "below",
      "src": "42-p6",
      "gluedTo": "13-22",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 13
     },
     {
@@ -474,6 +594,10 @@
      "role": "below",
      "src": "42-p8",
      "gluedTo": "14-41",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 14
     }
    ]
@@ -497,6 +621,10 @@
      "y": 272,
      "role": "level",
      "src": "5-31",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 18
     },
     {
@@ -510,6 +638,10 @@
      "y": 272,
      "role": "level",
      "src": "5-2a",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 17
     },
     {
@@ -523,6 +655,10 @@
      "y": 272,
      "role": "level",
      "src": "5-26",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 19
     },
     {
@@ -536,6 +672,10 @@
      "y": 272,
      "role": "level",
      "src": "5-62",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 20
     },
     {
@@ -550,6 +690,10 @@
      "role": "above",
      "src": "5-2b",
      "gluedTo": "18-31",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 18
     },
     {
@@ -564,6 +708,10 @@
      "role": "below",
      "src": "5-00",
      "gluedTo": "18-31",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 18
     },
     {
@@ -578,6 +726,10 @@
      "role": "below",
      "src": "42-p8",
      "gluedTo": "17-2a",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 17
     }
    ]
@@ -601,6 +753,10 @@
      "y": 272,
      "role": "level",
      "src": "6-23",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 22
     },
     {
@@ -614,6 +770,10 @@
      "y": 272,
      "role": "level",
      "src": "6-2e",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 21
     },
     {
@@ -627,6 +787,10 @@
      "y": 272,
      "role": "level",
      "src": "6-2d",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 23
     },
     {
@@ -640,6 +804,10 @@
      "y": 272,
      "role": "level",
      "src": "6-60",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 24
     },
     {
@@ -654,6 +822,10 @@
      "role": "above",
      "src": "6-34",
      "gluedTo": "22-23",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 22
     },
     {
@@ -668,6 +840,10 @@
      "role": "below",
      "src": "6-00",
      "gluedTo": "22-23",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 22
     },
     {
@@ -682,6 +858,10 @@
      "role": "below",
      "src": "42-p8",
      "gluedTo": "22-23",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 22
     },
     {
@@ -696,6 +876,10 @@
      "role": "below",
      "src": "42-p6",
      "gluedTo": "22-23",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 22
     }
    ]
@@ -719,6 +903,10 @@
      "y": 0,
      "role": "level",
      "src": "7-27",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 27
     },
     {
@@ -732,6 +920,10 @@
      "y": 0,
      "role": "level",
      "src": "7-64",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 28
     },
     {
@@ -746,6 +938,10 @@
      "role": "exit",
      "src": "7-25",
      "gluedTo": "26-01",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 26
     },
     {
@@ -759,6 +955,10 @@
      "y": 208,
      "role": "level",
      "src": "7-01",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 26
     },
     {
@@ -772,6 +972,10 @@
      "y": 208,
      "role": "level",
      "src": "7-33",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 25
     },
     {
@@ -786,6 +990,10 @@
      "role": "intro",
      "src": "7-29",
      "gluedTo": "26-01",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 26
     },
     {
@@ -800,6 +1008,10 @@
      "role": "below",
      "src": "42-p0",
      "gluedTo": "25-33",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 25
     }
    ]
@@ -823,6 +1035,10 @@
      "y": 0,
      "role": "level",
      "src": "8-30",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 29
     },
     {
@@ -836,6 +1052,10 @@
      "y": 0,
      "role": "level",
      "src": "8-65",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 32
     },
     {
@@ -849,6 +1069,10 @@
      "y": 0,
      "role": "level",
      "src": "8-21",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 31
     },
     {
@@ -862,6 +1086,10 @@
      "y": 0,
      "role": "level",
      "src": "8-32",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 30
     },
     {
@@ -876,6 +1104,10 @@
      "role": "below",
      "src": "8-02",
      "gluedTo": "32-65",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 32
     },
     {
@@ -890,6 +1122,10 @@
      "role": "below",
      "src": "42-p2",
      "gluedTo": "29-30",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 29
     },
     {
@@ -904,6 +1140,10 @@
      "role": "below",
      "src": "42-p8",
      "gluedTo": "30-32",
+     "moved": {
+      "dx": 0,
+      "dy": 0
+     },
      "level": 30
     }
    ]

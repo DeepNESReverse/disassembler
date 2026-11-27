@@ -209,6 +209,10 @@ x-1..x-3 is drawn from the same metatiles as the one he walks out of at the star
 are laid on one another, the grounds even: World 1's at x 3264 (1-1 → 1-2) and 6480 (1-2's exit →
 1-3). A castle level (x-4) starts inside its castle, with no door: it is laid right after the level
 before, grounds even. The level a level ends in is the area its run was in last (visits.json).
+A level is set by where its first piece lies without the seams, the seams added after (user,
+2026-11-27: 1-4 could not be pressed against 1-3 — the seam of the level's own piece was undone by
+setting the level by the piece moved); the level before it counts as it lies, seams included, so
+moving a level carries the ones after it. 1-2's seams were turned so that it lies as before.
 The run is packed by world (take-pack's state[0] 1-8, tas.json per world).
 
 ## 11. The player (`src/play`, :4387, launch.json "maps-super-mario-bros")

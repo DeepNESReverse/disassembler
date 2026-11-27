@@ -47,6 +47,8 @@ export interface Piece {
   src: string;
   /** The user's shift of it (data/joins-user.json). */
   user?: { dx: number; dy: number };
+  /** All the seams moved it by: its own and the level's it is glued to. */
+  moved?: { dx: number; dy: number };
   /** The level (1-32) it belongs to: a world's map holds its four levels. */
   level?: number;
   /** The piece it moves along with (the level's own, for its intro and exit). */
@@ -238,8 +240,9 @@ export function levelMap(world: number, level: number): LevelMap {
     const u = USER_JOINS[p.id];
     if (u) p.user = { ...u };
     const g = p.gluedTo ? mainShift : { dx: 0, dy: 0 };
-    p.x += (u?.dx ?? 0) + g.dx;
-    p.y += (u?.dy ?? 0) + g.dy;
+    p.moved = { dx: (u?.dx ?? 0) + g.dx, dy: (u?.dy ?? 0) + g.dy };
+    p.x += p.moved.dx;
+    p.y += p.moved.dy;
   }
   // The top-left piece at 0, 0.
   const minX = Math.min(...pieces.map((p) => p.x));
@@ -287,10 +290,15 @@ export function worldMap(world: number): LevelMap {
     let ox = 0;
     let oy = 0;
     if (prev) {
+      // The level is set by where its first piece lies without the seams (user, 2026-11-27: a seam
+      // of 1-4's own piece was undone here, the level set by the piece moved), the seams added after;
+      // the level before it as it lies, its seams included, so a level carries the ones after it.
       const d = door(first.area, world, true);
-      if (prev.door >= 0 && d >= 0) ox = prev.piece.x + prev.door * 16 - (first.x + d * 16);
-      else ox = prev.piece.x + prev.piece.w + GAP - first.x;
-      oy = prev.piece.y - first.y;
+      const fx = first.x - (first.moved?.dx ?? 0);
+      const fy = first.y - (first.moved?.dy ?? 0);
+      if (prev.door >= 0 && d >= 0) ox = prev.piece.x + prev.door * 16 - (fx + d * 16);
+      else ox = prev.piece.x + prev.piece.w + GAP - fx;
+      oy = prev.piece.y - fy;
     }
     for (const p of map.pieces) {
       p.x += ox;
