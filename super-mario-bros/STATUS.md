@@ -223,3 +223,25 @@ The engine `$F2D0` runs, after the pause jingle (`$F2EE-$F34A`), the pulse 1, pu
 effect handlers (`$F41B $F57C $F667`) and then the music (`$F694`); `$4015 $4017 $4011` it sets
 around them are both's. The pack gives each write the handler it was made in: music 171 717
 writes, effects 46 268, both 204 242.
+
+## 13. The objects (`src/objects-table.ts` → `out/levels/kinds.json`, `out/levels/kinds/t<kind>.png`)
+
+Six object slots, X 0-5 (`src/experiments/enemy-slots.ts`): the flag `$0F,X` (0 empty), the kind
+`$16,X` (from the enemy data's byte 1 at `$C208`, or put by the game: a cannon's bullet, Lakitu's
+spiny, Bowser's fire, the power-up out of a block, the flags), x `$6E,X:$87,X`, y `$CF,X`. 1-1's
+goombas are kind `$06`; the one at x 675 with the camera at 521 has its sprites at screen x 153.
+
+The pictures are the game's: the enemy drawer `$E87D` (reached by `JSR` at `$C8EB`, `JMP` at
+`$C8DD`) draws slot `$08`, so an entry of the sprite page written while it runs is that slot's; the
+page is taken as the NMI sends it (`$4014`). The slot's "own" six entries from `$06E5,X` are not
+reliable: the game turns the offsets round for the flicker, and the floating score (tiles
+`$F6-$FB`, `$FD-$FE`) is drawn there after a stomp (`src/experiments/slot-sprites.ts 35726`). For
+what the drawer does not draw (the fire bars, the lifts, the flags) the six entries are taken near
+the slot's place. Only a slot still the kind it was born as is drawn (a paratroopa stomped turns
+into a koopa, `$0E` → `$00`, its wings still drawn that frame); Bowser is all his slots at once.
+
+The run brings 40 kinds, 1055 times: 15 enemies, 8 hazards (fire bars `$1B $1C $1D $1F`, Bowser's
+fire, Bullet Bills, Podoboo), 8 lifts, Bowser, the power-up and the vine, the flags, the
+springboard, fireworks, and two that draw nothing: `$17` (sends Bullet Bills or Cheep Cheeps, 5-3
+and 7-2) and `$34` (the warp zone, 1-2 and 4-2). The names are the usual English ones, each given
+beside its picture (`src/kind-names.ts`).
