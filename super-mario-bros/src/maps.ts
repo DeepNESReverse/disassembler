@@ -192,6 +192,9 @@ export function levelMap(world: number, level: number): LevelMap {
     p.x -= minX;
     p.y -= minY;
   }
+  // The order they are drawn in (and the seams editor picks the topmost): the big areas first, the
+  // smaller over them — a room or an intro is never hidden under a long level (user, 2026-11-27).
+  pieces.sort((a, b) => b.w * b.h - a.w * a.h);
   return {
     n,
     world,

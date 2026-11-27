@@ -161,6 +161,10 @@ The intro and the exit are glued to the level (`gluedTo`): a seam that moves the
 along, their own seams add (user, 2026-11-27: 1-2's level moved down had left its intro `$29` under
 the exit, and the intro's frames lay on 1-1's ground instead of on their own area).
 
+**The pieces are drawn big first, small over them** (user, 2026-11-27: 1-2's intro, laid by him over
+the start of the exit area, vanished under it once Mario fell): maps.json lists a level's pieces by
+size, the page draws them in that order and the seams editor picks the topmost.
+
 **The seams are the user's** (workshop page, the "seams" switch, after Mighty Final Fight's): a
 piece moves by the arrows or snaps to its neighbour; Save → POST /joins → `data/joins-user.json`
 (`{ "<id>": { dx, dy } }`), maps.ts lays the levels anew, the run is re-packed in the background;
