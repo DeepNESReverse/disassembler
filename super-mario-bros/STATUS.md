@@ -248,8 +248,10 @@ background off is not laid on a map (`src/experiments/span-starts.ts`): 1-2 open
 the walk to its pipe.
 
 A world's span holds its four levels and the cards between them; on a frame with no level on screen
-(the world card, a pipe's black) the page's frame is not drawn anew and stays where the last level
-frame lay (user, 2026-11-27: the card showed in the map's corner, the view jumping there).
+(the world card, a pipe's black) the page shows the last frame with a level on screen, at its place
+(user, 2026-11-27: the card showed in the map's corner, the view jumping there — and again after a
+seek straight into a card): the player keeps, per frame, the last such frame, and when the canvas
+does not hold it, rebuilds its state from the keys and draws it.
 
 ## 12. The sound's owners (`src/experiments/apu-writers.ts`)
 
