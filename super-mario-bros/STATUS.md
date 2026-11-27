@@ -275,3 +275,16 @@ so 48 px before the entry (1-1: entry 864, goombas born at 816 and 839). Entries
 run never meets), `$34` (the warp zone, unseen) and `$35` (who Mario saves, after the movie ends).
 What the area data puts rather than the enemy data — the piranha plants in pipes, the springboards,
 the flags, the power-ups in blocks — is not on this layer yet.
+
+## 15. The room after Bowser (`src/ending.ts` → `out/levels/ending.json`, drawn by maps.ts)
+
+The words ("THANK YOU MARIO!", "BUT OUR PRINCESS IS IN ANOTHER CASTLE!", 8-4's "YOUR QUEST IS
+OVER…") and the one Mario saves are not in the castles' area data: the game writes them over the
+room once the bridge has fallen (user, 2026-11-27: "the room after the boss with its words"). They
+are taken off the run, one castle a world: on the frames of the castle's last stay, the frame with
+the most nametable tiles that differ from the area the parser builds — the words written out — is
+kept, those tiles with their attribute palette, and the sprites the enemy drawer `$E87D` drew for
+the slot of kind `$35` (the one saved), at the camera, with the frame's palette. 8-4's are past the
+movie's end: the run goes on with no pad and Mario walks to the princess by himself (frame 67827,
+77 tiles). Worlds 1-7: 46 tiles, Toad's 6 sprites (1-4: frame 7696). The castle's picture on the
+map carries them; the bridge is drawn as the area builds it (whole, before it falls).

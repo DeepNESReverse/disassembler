@@ -20,10 +20,45 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
-import { AREAS, area, worldAreas, type Area } from './level.ts';
+import { AREAS, area, chr, worldAreas, type Area } from './level.ts';
 import { enemies, type Pointer } from './enemies.ts';
 import { drawArea } from './render.ts';
 import type { Visit } from './area-visits.ts';
+import type { Ending } from './ending.ts';
+import { NES_RGB } from '../libs/nes/src/palette.ts';
+
+/** The rooms after Bowser as the game writes them (ending.ts → ending.json, STATUS §15). */
+const ENDINGS: Ending[] = existsSync('out/levels/ending.json') ? JSON.parse(readFileSync('out/levels/ending.json', 'utf8')) : [];
+
+/** Lay a room's written tiles (background CHR $1000) and the saved one's sprites (CHR $0000) over a
+ * castle's picture, with the palette of the frame they were taken on. */
+function drawEnding(e: Ending, pixels: Uint32Array, width: number) {
+  const put = (x: number, y: number, v: number) => {
+    if (x >= 0 && x < width && y >= 0 && y < 240) pixels[y * width + x] = NES_RGB[v & 0x3f];
+  };
+  for (const [tx, ty, tile, pal] of e.tiles) {
+    for (let r = 0; r < 8; r++) {
+      const lo = chr[0x1000 + tile * 16 + r];
+      const hi = chr[0x1000 + tile * 16 + r + 8];
+      for (let c = 0; c < 8; c++) {
+        const v = ((lo >> (7 - c)) & 1) | (((hi >> (7 - c)) & 1) << 1);
+        put(tx * 8 + c, ty * 8 + r, v ? e.palette[pal * 4 + v] : e.palette[0]);
+      }
+    }
+  }
+  for (const [x, y, tile, attr] of e.sprites) {
+    for (let r = 0; r < 8; r++) {
+      const row = attr & 0x80 ? 7 - r : r;
+      const lo = chr[tile * 16 + row];
+      const hi = chr[tile * 16 + row + 8];
+      for (let c = 0; c < 8; c++) {
+        const bit = attr & 0x40 ? c : 7 - c;
+        const v = ((lo >> bit) & 1) | (((hi >> bit) & 1) << 1);
+        if (v) put(x + c, y + r, e.palette[0x10 + (attr & 3) * 4 + v]);
+      }
+    }
+  }
+}
 
 export const INTRO = 0x29;
 export const ROOMS = 0x42;
@@ -342,6 +377,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const whole = drawArea(build(p.area, w));
       const pixels = new Uint32Array(p.w * 240);
       for (let y = 0; y < 240; y++) for (let x = 0; x < p.w; x++) pixels[y * p.w + x] = whole.pixels[y * whole.width + p.from + x];
+      // The room after Bowser: the words and the one saved, as the game writes them (ending.ts).
+      const end = ENDINGS.find((e) => e.world === w && e.area === p.area);
+      if (end && p.role === 'level') drawEnding(end, pixels, p.w);
       writeFileSync(`out/levels/maps/${p.src}.png`, encodePng(pixels, p.w, 240, 1));
     }
     if (!process.argv.includes('--quiet')) {
