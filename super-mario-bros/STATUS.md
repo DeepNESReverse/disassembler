@@ -245,3 +245,19 @@ fire, Bullet Bills, Podoboo), 8 lifts, Bowser, the power-up and the vine, the fl
 springboard, fireworks, and two that draw nothing: `$17` (sends Bullet Bills or Cheep Cheeps, 5-3
 and 7-2) and `$34` (the warp zone, 1-2 and 4-2). The names are the usual English ones, each given
 beside its picture (`src/kind-names.ts`).
+
+## 14. The objects on the maps (`src/objects.ts` → `out/levels/objects/<piece>.png`, `objects.json`)
+
+Every object an area's enemy data puts for the first quest, drawn with its kind's picture where the
+game puts it, one transparent layer a piece (the page's "objects" switch lays them over the
+pieces; the seams move them along). Where a slot is born off its entry is measured on the run's
+births (`objects-table.ts`, kinds.json `place`; `src/experiments/birth-places.ts`): +8 down for the
+enemies (1-1's goombas: entries at y 176, slots at 184), +4 +4 for the fire bars, the lifts their
+own. A group entry (`$37-$3E`) is read at `$C71B`: `$37-$3A` goombas (Buzzy Beetles on the second
+quest, `$076A`), `$3B-$3E` green koopas; 2 for even, 3 for odd; y 176, or 112 for `$39 $3A $3D $3E`;
+24 px apart from the screen's right edge when the entry is read — the entries are read 48 px ahead,
+so 48 px before the entry (1-1: entry 864, goombas born at 816 and 839). Entries with byte 1 bit 6
+(second quest only, `$06CC`) are left out. 579 objects on 60 pieces; no picture for `$2A` (a lift the
+run never meets), `$34` (the warp zone, unseen) and `$35` (who Mario saves, after the movie ends).
+What the area data puts rather than the enemy data — the piranha plants in pipes, the springboards,
+the flags, the power-ups in blocks — is not on this layer yet.

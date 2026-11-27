@@ -146,10 +146,16 @@ const page = mountRunPage({
   title: 'Super Mario Bros.',
   levelWord: 'world',
   levels: MAPS.map((m) => ({ n: m.n, label: m.label })),
-  // A world: its four levels, every area a piece of its own, whole (the seams move them).
+  // A world: its four levels, every area a piece of its own, whole (the seams move them); with
+  // "objects" on, each piece's objects layer (src/objects.ts) over it, after all the pieces (so the
+  // seams editor's pieces keep their places in the list).
   image: (n) => {
     const m = MAPS[n - 1];
-    return { w: m.w, h: m.h, pieces: m.pieces.map((p) => ({ src: `${LEVELS}maps/${p.src}.png`, x: p.x, y: p.y, w: p.w, h: p.h })) };
+    const pieces = m.pieces.map((p) => ({ src: `${LEVELS}maps/${p.src}.png`, x: p.x, y: p.y, w: p.w, h: p.h }));
+    if (document.getElementById('objBox')?.checked) {
+      for (const p of m.pieces) pieces.push({ src: `${LEVELS}objects/${p.id}.png`, x: p.x, y: p.y, w: p.w, h: p.h });
+    }
+    return { w: m.w, h: m.h, pieces };
   },
   field: { w: 256, h: 240 },
   zoom: 'fith',
@@ -163,7 +169,13 @@ const page = mountRunPage({
   musicTitle: 'The songs: the writes of the engine&#39;s music handler ($F694)',
   effectsTitle: 'The sound effects: the writes of the pulse 1, pulse 2 and noise effect handlers ($F41B, $F57C, $F667) and the pause jingle',
   // The workshop's seam editor (not on the site), after Mighty Final Fight's.
-  headerHtml: PUBLIC
+  headerHtml: iconToggle({
+    id: 'objBox',
+    label: 'objects',
+    colour: '#ffb347',
+    title: 'The objects each area&#39;s enemy data puts (first quest), drawn where the game puts them, as the game draws them: enemies, fire bars, lifts, Bowser',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-5 3-9 7-9s7 4 7 9z"/><circle cx="9.5" cy="14" r="1"/><circle cx="14.5" cy="14" r="1"/><path d="M4 19h16"/></svg>',
+  }) + (PUBLIC
     ? ''
     : iconToggle({
         id: 'seamBox',
@@ -171,7 +183,7 @@ const page = mountRunPage({
         colour: '#4cc9f0',
         title: 'Set the seams by eye: click a piece (an area, whole), move it with the arrows (8 px; with Shift 1 px, with Alt 64 px) or snap it with the buttons on its sides (to the next piece, or the level edge) and corners (against the neighbour, tops or bottoms even), then Save',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/><path d="M9 12h6M13 10l2 2-2 2"/></svg>',
-      }) + '<span id="seamUi" hidden><span id="seamInfo" class="legend"></span> <button id="seamSave">Save</button> <button id="seamUndo">Reset this piece</button></span>',
+      }) + '<span id="seamUi" hidden><span id="seamInfo" class="legend"></span> <button id="seamSave">Save</button> <button id="seamUndo">Reset this piece</button></span>'),
   css: PUBLIC
     ? ''
     : '.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}#pieces img.sel{outline:2px solid #4cc9f0;opacity:.75;z-index:1}#pieces img.moved{outline:1px dashed #4cc9f0}#seamHandles{position:absolute;left:0;top:0;z-index:3}#seamHandles button{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;padding:0;border:1px solid #0b1420;border-radius:50%;background:#4cc9f0;color:#0b1420;font:700 14px/22px system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 4px #000a}#seamHandles button:hover{background:#fff}',
@@ -183,6 +195,7 @@ const page = mountRunPage({
     if (el) el.textContent = `x ${x} y ${y}`;
   },
 });
+document.getElementById('objBox').onchange = () => page.relayout();
 if (!PUBLIC) seams();
 
 // ---------------------------------------------------------------- the seams, set by eye (workshop)

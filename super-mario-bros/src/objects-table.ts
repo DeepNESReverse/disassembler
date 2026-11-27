@@ -21,6 +21,7 @@ import { TRANSPARENT } from '../libs/nes/src/ppu.ts';
 import { NES_RGB } from '../libs/nes/src/palette.ts';
 import { Run } from './run.ts';
 import { chr } from './level.ts';
+import { enemies } from './enemies.ts';
 import { GROUPS, NAMES, WORDS } from './kind-names.ts';
 
 interface Best {
@@ -31,6 +32,9 @@ interface Best {
   h: number;
   /** The sprites drawn: tile @ x, y from the slot (TILES=1 prints them). */
   tiles?: string;
+  /** The picture's top-left from the slot's place. */
+  dx: number;
+  dy: number;
 }
 interface Kind {
   type: number;
@@ -38,6 +42,9 @@ interface Kind {
   levels: Set<number>;
   first: number;
   best: Best | null;
+  /** Where a slot of it is born, less its enemy-data entry's x and y: every birth with an entry of
+   * its kind within 24 px of it (`$C1AE`: the entry's page and x; its row × 16). */
+  offsets: Map<string, number>;
 }
 
 const run = new Run();
@@ -57,7 +64,9 @@ const owner = new Int8Array(64).fill(-1);
 let drawing = -1;
 let drawSp = 0;
 const cpuRegs = m.cpu as unknown as { s: number };
+let loaded = 0;
 m.hooks.exec = (pc) => {
+  if (pc === 0x9c22) loaded = m.ram[0x750] & 0x7f;
   if (drawing >= 0 && cpuRegs.s > drawSp) drawing = -1;
   if (pc === 0xe87d) {
     drawing = m.ram[0x08];
@@ -165,7 +174,7 @@ function drawSlot(slots: number[]): Best | null {
   // A pose upside down (stomped, falling off) counts half.
   const flipped = list.some((i) => page[i * 4 + 2] & 0x80);
   const tiles = list.map((i) => `${hex(page[i * 4 + 1])}@${page[i * 4 + 3] - sx[slots[0]]},${page[i * 4] + 1 - sy[slots[0]]}`).join(' ');
-  return { frame: 0, score: drawn * (h >= w ? 2 : 1) * (flipped ? 0.5 : 1), pixels: px, w, h, tiles };
+  return { frame: 0, score: drawn * (h >= w ? 2 : 1) * (flipped ? 0.5 : 1), pixels: px, w, h, tiles, dx: x0 - sx[slots[0]], dy: y0 - sy[slots[0]] };
 }
 
 const picks = new Map(
@@ -186,10 +195,16 @@ for (let f = 1; f <= end; f++) {
     if (inPlay && flag && !wasFlag[s]) {
       const t = r[0x16 + s];
       let k = kinds.get(t);
-      if (!k) kinds.set(t, (k = { type: t, count: 0, levels: new Set(), first: f, best: null }));
+      if (!k) kinds.set(t, (k = { type: t, count: 0, levels: new Set(), first: f, best: null, offsets: new Map() }));
       k.count++;
       k.levels.add(level);
       bornAs[s] = t;
+      const x = r[0x6e + s] * 256 + r[0x87 + s];
+      const e = enemies(loaded).find((q) => q.kind === 'enemy' && q.type === t && Math.abs(q.x - x) < 24);
+      if (e && e.kind === 'enemy') {
+        const key = `${x - e.x},${r[0xcf + s] - e.y}`;
+        k.offsets.set(key, (k.offsets.get(key) ?? 0) + 1);
+      }
     }
     wasFlag[s] = flag;
   }
@@ -216,7 +231,11 @@ const objects = [];
 for (const k of [...kinds.values()].sort((a, b) => a.type - b.type)) {
   const id = `t${hex(k.type)}`;
   const img = k.best ? `kinds/${id}.png` : null;
-  if (k.best) writeFileSync(`out/levels/${img}`, encodePng(k.best.pixels, k.best.w, k.best.h, 1));
+  if (k.best) {
+    writeFileSync(`out/levels/${img}`, encodePng(k.best.pixels, k.best.w, k.best.h, 1));
+    // The same pixels raw (0xRRGGBB, or TRANSPARENT), for the objects layer (objects.ts).
+    writeFileSync(`out/levels/kinds/${id}.rgba`, new Uint8Array(k.best.pixels.buffer));
+  }
   const levels = [...k.levels].sort((a, b) => a - b);
   objects.push({
     kind: k.type,
@@ -230,6 +249,10 @@ for (const k of [...kinds.values()].sort((a, b) => a.type - b.type)) {
     img,
     w: k.best?.w ?? 0,
     h: k.best?.h ?? 0,
+    // The picture's top-left from the slot's place, and the slot's place from its entry (the most
+    // frequent; none for what the enemy data does not put).
+    pic: k.best ? [k.best.dx, k.best.dy] : null,
+    place: [...k.offsets].sort((a, b) => b[1] - a[1])[0]?.[0].split(',').map(Number) ?? null,
   });
   if (process.env.TILES) console.log(`  tiles $${hex(k.type)}: ${k.best?.tiles}`);
   console.log(`$${hex(k.type)} ${NAMES[k.type] ?? '?'}: ${k.count} in ${levels.map(label).join(' ')}; ${k.best ? `${k.best.w}×${k.best.h} from frame ${k.best.frame}` : 'no picture'}`);
