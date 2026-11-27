@@ -20,7 +20,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
-import { area, worldAreas, type Area } from './level.ts';
+import { AREAS, area, worldAreas, type Area } from './level.ts';
 import { enemies, type Pointer } from './enemies.ts';
 import { drawArea } from './render.ts';
 import type { Visit } from './area-visits.ts';
@@ -112,6 +112,37 @@ function pipeOut(byte: number, world: number, near: number): number {
 }
 const hex = (b: number) => b.toString(16).padStart(2, '0');
 
+/** The pages of `$42` a pipe leads to, over every world's pointers: one bonus room each. */
+const ROOM_PAGES = [
+  ...new Set(
+    AREAS.flatMap((a) =>
+      enemies(a).flatMap((e) => (e.kind === 'pointer' && e.to === ROOMS ? [e.toPage] : [])),
+    ),
+  ),
+].sort((a, b) => a - b);
+
+/**
+ * A bonus room's span of `$42` (user, 2026-11-27: the rooms cut at the screen's 256 px sliced them —
+ * 1-1's pipe out stands on columns 15-16, x 240-271; the page-2 room's wall reaches column 64): from
+ * its page (or where the room before it ends) to the first column after its shaft out (`$14` in
+ * the top row) that holds nothing above the floor. The camera stands at the page; the rest is what
+ * the room is built of past the screen.
+ */
+export function roomSpan(page: number): { from: number; w: number } {
+  const cols = build(ROOMS, 0).columns;
+  const empty = (i: number) => cols[i].subarray(0, 11).every((v) => v === 0);
+  let start = 0;
+  for (const p of ROOM_PAGES) {
+    const from = Math.max(p * 16, start);
+    const shaft = cols.findIndex((c, i) => i >= from && c[0] === 0x14);
+    let end = shaft + 2;
+    while (end < cols.length && !empty(end)) end++;
+    if (p === page) return { from: from * 16, w: (end - from) * 16 };
+    start = end;
+  }
+  return { from: page * 256, w: 256 };
+}
+
 export function levelMap(world: number, level: number): LevelMap {
   const n = world * 4 + level + 1;
   const { intro, main } = levelAreas(world, level);
@@ -128,15 +159,16 @@ export function levelMap(world: number, level: number): LevelMap {
     role,
     src: `${world + 1}-${hex(a)}`,
   });
-  /** A bonus room: the one screen of `$42` its pipe leads to (its page), not the shared area whole. */
+  /** A bonus room: its own span of `$42` (roomSpan), not the shared area whole. */
   const room = (page: number, x: number, y: number): Piece => {
     const first = !pieces.some((q) => q.area === ROOMS);
+    const span = roomSpan(page);
     return {
-      ...piece(ROOMS, 'below', x, y),
+      ...piece(ROOMS, 'below', x + span.from - page * 256, y),
       id: first ? `${n}-42` : `${n}-42p${page}`,
       label: `$42 room, page ${page}`,
-      from: page * 256,
-      w: 256,
+      from: span.from,
+      w: span.w,
       src: `42-p${page}`,
     };
   };
