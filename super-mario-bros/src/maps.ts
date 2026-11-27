@@ -1,19 +1,24 @@
 /**
  * The page's 32 maps, one a level in the game's order, each laid from the areas the level goes
- * through (STATUS §10):
- *   - the level's own area (`$9CBC[$9CB4[world] + $0760]`) at 0, 0;
- *   - its intro (area `$29`, the walk into the pipe before x-2) to the left of it;
- *   - every area its pointers lead to for this world (enemies.ts): an underground or water area
- *     the level's area leads back up from to a ground area (the exit, `$25` from page 11 after
- *     1-2, 2-2, 4-2 and 7-2) to the right; a bonus room (`$42`, one page) or a water part below the
- *     page its pointer stands on; a cloud area (coin heaven, the header's cloud bit) or the vine's
- *     warp zone (`$2F`) above it. A pointer back to the level's own area (8-4's pipes) is not a piece.
- * An area is cut from the page it is entered at to one screen past its end mark (`$FD`), or to
- * where the run's camera went if that is further; a bonus room and the intro are one screen.
+ * through, every area whole (STATUS §10):
+ *   - the level's own area (`$9CBC[$9CB4[world] + $0760]`);
+ *   - its intro (area `$29`, the walk into the pipe before x-2), to the left of it;
+ *   - every area its pointers lead to for this world (enemies.ts), and the areas those lead to: the
+ *     ground area an underground or water level leads up to (the exit: `$25`, 1-1 itself, after 1-2,
+ *     2-2, 4-2 and 7-2) to the right; a cloud area (coin heaven, the header's cloud bit) or the vine's
+ *     warp zone (`$2F`) above; the rest (the bonus rooms `$42`, the water parts) below, each with the
+ *     page it is entered at under the pointer that leads there. A pointer back to an area already
+ *     laid (8-4's pipes, a room's way back) adds nothing.
+ * An area reaches one screen past its end mark (`$FD`), or as far as the run’s camera went.
+ * `--quiet` (the server, on a Save): no log, and the pictures already drawn are kept.
+ *
+ * The seams are the user's, set by eye on the workshop's page (src/play/player.js "seams" → POST
+ * /joins): data/joins-user.json, per piece id (`<level>-<area hex>`) a shift { dx, dy } added to the
+ * place laid here. The map then grows or shrinks to its pieces.
  *
  *   node --experimental-strip-types --no-warnings src/maps.ts   → out/levels/maps/*.png + maps.json
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
 import { area, worldAreas, type Area } from './level.ts';
 import { enemies, type Pointer } from './enemies.ts';
@@ -25,15 +30,20 @@ export const ROOMS = 0x42;
 const GAP = 32;
 
 export interface Piece {
+  /** `<level>-<area hex>`: the seams' key. */
+  id: string;
+  label: string;
   area: number;
-  /** Where the piece starts in its area (px) and how wide it is. */
-  from: number;
   w: number;
+  h: number;
   /** Its top-left on the level's map. */
   x: number;
   y: number;
   role: 'level' | 'intro' | 'exit' | 'below' | 'above';
+  /** Its picture, out/levels/maps/<src>.png. */
   src: string;
+  /** The user's shift of it (data/joins-user.json). */
+  user?: { dx: number; dy: number };
 }
 export interface LevelMap {
   n: number;
@@ -44,6 +54,11 @@ export interface LevelMap {
   h: number;
   pieces: Piece[];
 }
+
+/** The seams set by eye on the workshop's page: per piece id the shift added to its place. */
+export const USER_JOINS: Record<string, { dx: number; dy: number }> = existsSync('data/joins-user.json')
+  ? JSON.parse(readFileSync('data/joins-user.json', 'utf8'))
+  : {};
 
 /** The level's areas in play order: [intro?, its own]. */
 export function levelAreas(world: number, level: number): { intro: number | null; main: number } {
@@ -62,69 +77,84 @@ export function levelAreas(world: number, level: number): { intro: number | null
 
 const visits: Visit[] = JSON.parse(readFileSync(new URL('../out/levels/visits.json', import.meta.url), 'utf8'));
 const built = new Map<string, Area>();
-function build(byte: number, world: number) {
+export function build(byte: number, world: number) {
   const k = `${byte}:${world}`;
   if (!built.has(k)) built.set(k, area(byte, { world }));
   return built.get(k)!;
 }
 
-/** How far into the area its piece reaches (px): a screen past the end mark, or the run's camera. */
+/** How wide the area is drawn (px): a screen past the end mark, or as far as the run's camera went. */
 function reach(byte: number, world: number) {
   const a = build(byte, world);
   const cam = Math.max(-Infinity, ...visits.filter((v) => v.area === byte && v.world === world).map((v) => v.camMax));
-  return Math.max(a.endColumn * 16 + 256, cam + 256);
+  return Math.min(a.columns.length * 16, Math.max(a.endColumn * 16 + 256, cam + 256));
 }
 
 const isCloud = (byte: number, world: number) => build(byte, world).header.cloud === 3;
+const hex = (b: number) => b.toString(16).padStart(2, '0');
 
 export function levelMap(world: number, level: number): LevelMap {
+  const n = world * 4 + level + 1;
   const { intro, main } = levelAreas(world, level);
   const pieces: Piece[] = [];
-  const name = (byte: number, from: number) => `${world + 1}-${level + 1}-${byte.toString(16).padStart(2, '0')}-${from}`;
-  const mainW = reach(main, world);
-  pieces.push({ area: main, from: 0, w: mainW, x: 0, y: 0, role: 'level', src: name(main, 0) });
-  if (intro !== null) pieces.push({ area: intro, from: 0, w: 256, x: -256 - GAP, y: 0, role: 'intro', src: name(intro, 0) });
-  // The areas reached from the level's own and from those (one step further: a bonus room's way back
-  // to the exit area is not followed again).
-  const seen = new Set([main, ...(intro !== null ? [intro] : [])]);
+  const piece = (a: number, role: Piece['role'], x: number, y: number): Piece => ({
+    id: `${n}-${hex(a)}`,
+    label: `$${hex(a)} ${role === 'level' ? 'the level' : role}`,
+    area: a,
+    w: reach(a, world),
+    h: 240,
+    x,
+    y,
+    role,
+    src: `${world + 1}-${hex(a)}`,
+  });
+  const mainP = piece(main, 'level', 0, 0);
+  pieces.push(mainP);
+  if (intro !== null) pieces.push(piece(intro, 'intro', -reach(intro, world) - GAP, 0));
+  const laid = new Set(pieces.map((p) => p.area));
   const queue: { from: number; p: Pointer }[] = enemies(main)
     .filter((e): e is Pointer => e.kind === 'pointer' && e.world === world)
     .map((p) => ({ from: main, p }));
-  let below = 0;
-  let above = 0;
+  let below = -Infinity;
+  let above = -Infinity;
+  let right = mainP.w + GAP;
   while (queue.length) {
-    const { from: src, p } = queue.shift()!;
+    const { from, p } = queue.shift()!;
     const to = p.to;
-    const start = p.toPage * 256;
-    if (to === main) continue;
-    const key = `${to}:${start}`;
-    if (seen.has(key as unknown as number)) continue;
-    seen.add(key as unknown as number);
+    if (laid.has(to)) continue;
+    laid.add(to);
     const mainType = (main >> 5) & 3;
     const toType = (to >> 5) & 3;
-    const room = to === ROOMS;
-    const w = room ? 256 : reach(to, world) - start;
-    let piece: Piece;
+    // Where the page it is entered at lies under (or over) the pointer that leads there.
+    const under = p.x - p.toPage * 256;
+    let q: Piece;
     if (toType === 1 && (isCloud(to, world) || to === 0x2f)) {
-      piece = { area: to, from: start, w, x: Math.max(p.x - 256, above), y: -240 - GAP, role: 'above', src: name(to, start) };
-      above = piece.x + w + GAP;
-    } else if (toType === 1 && mainType !== 1 && src === main) {
-      // The way out of an underground or water level, into a ground area (the exit).
-      piece = { area: to, from: start, w, x: mainW + GAP, y: 0, role: 'exit', src: name(to, start) };
-    } else if (toType === 1 && src !== main) {
-      continue; // back up to a ground area from a room: the level's own or its exit, already laid
+      q = piece(to, 'above', Math.max(under, above), -240 - GAP);
+      above = q.x + q.w + GAP;
+    } else if (toType === 1 && mainType !== 1 && from === main) {
+      q = piece(to, 'exit', right, 0);
+      right = q.x + q.w + GAP;
     } else {
-      piece = { area: to, from: start, w, x: Math.max(p.x - 256, below), y: 240 + GAP, role: 'below', src: name(to, start) };
-      below = piece.x + w + GAP;
+      q = piece(to, 'below', Math.max(under, below), 240 + GAP);
+      below = q.x + q.w + GAP;
     }
-    pieces.push(piece);
-    if (!room) {
-      for (const e of enemies(to)) {
-        if (e.kind === 'pointer' && e.world === world && e.page * 256 >= start) queue.push({ from: to, p: e });
-      }
+    pieces.push(q);
+    // On from there: in the shared bonus rooms only the way back of this level's room (its pointer
+    // stands on the page after the room's), elsewhere every pointer from the page entered at on.
+    const last = to === ROOMS ? p.toPage + 1 : Infinity;
+    for (const e of enemies(to)) {
+      if (e.kind === 'pointer' && e.world === world && e.page >= p.toPage && e.page <= last) queue.push({ from: to, p: e });
     }
   }
-  // Shift so that the top-left piece starts at 0, 0.
+  for (const p of pieces) {
+    const u = USER_JOINS[p.id];
+    if (u) {
+      p.user = { ...u };
+      p.x += u.dx;
+      p.y += u.dy;
+    }
+  }
+  // The top-left piece at 0, 0.
   const minX = Math.min(...pieces.map((p) => p.x));
   const minY = Math.min(...pieces.map((p) => p.y));
   for (const p of pieces) {
@@ -132,12 +162,12 @@ export function levelMap(world: number, level: number): LevelMap {
     p.y -= minY;
   }
   return {
-    n: world * 4 + level + 1,
+    n,
     world,
     level,
     label: `World ${world + 1}-${level + 1}`,
     w: Math.max(...pieces.map((p) => p.x + p.w)),
-    h: Math.max(...pieces.map((p) => p.y + 240)),
+    h: Math.max(...pieces.map((p) => p.y + p.h)),
     pieces,
   };
 }
@@ -151,19 +181,17 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const map = levelMap(w, l);
       maps.push(map);
       for (const p of map.pieces) {
-        if (drawn.has(p.src)) continue;
+        if (drawn.has(p.src) || (process.argv.includes('--quiet') && existsSync(`out/levels/maps/${p.src}.png`))) continue;
         drawn.add(p.src);
         const whole = drawArea(build(p.area, w));
         const pixels = new Uint32Array(p.w * 240);
-        for (let y = 0; y < 240; y++) {
-          for (let x = 0; x < p.w; x++) pixels[y * p.w + x] = whole.pixels[y * whole.width + p.from + x] ?? 0;
-        }
+        for (let y = 0; y < 240; y++) for (let x = 0; x < p.w; x++) pixels[y * p.w + x] = whole.pixels[y * whole.width + x];
         writeFileSync(`out/levels/maps/${p.src}.png`, encodePng(pixels, p.w, 240, 1));
       }
-      console.log(
-        `${map.label}: ${map.w}×${map.h}  ${map.pieces.map((p) => `${p.role} $${p.area.toString(16)}@${p.from} ${p.w}px at ${p.x},${p.y}`).join(' | ')}`,
-      );
+      if (!process.argv.includes('--quiet')) {
+        console.log(`${map.label}: ${map.w}×${map.h}  ${map.pieces.map((p) => `${p.id} ${p.role} ${p.w}px at ${p.x},${p.y}`).join(' | ')}`);
+      }
     }
   }
-  writeFileSync('out/levels/maps.json', JSON.stringify(maps, null, 1));
+  writeFileSync('out/levels/maps.json', JSON.stringify({ levels: maps }, null, 1));
 }

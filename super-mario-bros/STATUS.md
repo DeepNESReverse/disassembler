@@ -139,10 +139,19 @@ the cloud areas `$2B` (2-1, 5-2) and `$34` (3-1, 6-2), the water `$00` (5-2, 6-2
 
 ## 10. The maps (`src/maps.ts` → `out/levels/maps.json`, `out/levels/maps/*.png`)
 
-32 maps, one a level: its own area at the top-left, the intro to its left, the exit area to its
-right, the bonus rooms and water parts below the page of their pointer, the coin heavens and 4-2's
-vine warp zone (`$2F`) above it. An area is cut from its entry page to one screen past its end mark
-or the run's camera, whichever is further; a bonus room and the intro are one screen.
+32 maps, one a level, **every area whole** (by the user's word, 2026-11-27: the first maps cut the
+rooms and exits to the screens a player is shown, and he wants the areas whole and the seams his):
+the level's own area, the intro `$29` to its left, the exit area to its right, the bonus rooms and
+water parts below (each with the page it is entered at under its pointer), the coin heavens and
+4-2's vine warp zone (`$2F`) above. From the shared rooms `$42` only this level's room's way back is
+followed (its pointer stands on the page after the room). An area reaches one screen past its end
+mark or as far as the run's camera went. One piece per area of a level, id `<level>-<area hex>`.
+
+**The seams are the user's** (workshop page, the "seams" switch, after Mighty Final Fight's): a
+piece moves by the arrows or snaps to its neighbour; Save → POST /joins → `data/joins-user.json`
+(`{ "<id>": { dx, dy } }`), maps.ts lays the levels anew, the run is re-packed in the background;
+till then the frames and the route follow the moved pieces by `out/levels/take-places.json`
+(`src/play/places.js`, by the rectangle a place lay in: the pieces lie in rows over one another).
 
 ## 11. The player (`src/play`, :4387, launch.json "maps-super-mario-bros")
 

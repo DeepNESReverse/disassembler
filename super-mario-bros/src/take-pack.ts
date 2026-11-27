@@ -11,8 +11,9 @@
  *   16-271 the sprite memory as drawn   272-303 the palette   304-2351 the two nametable pages.
  * The camera is the page `$071A` and x `$071C` as the frame starts (the picture is drawn with the
  * scroll the NMI before set), plus 1024 px for each castle loop since the area loaded (`$C08C`); the
- * area is the one `$9C22` loaded last; its piece on the map (maps.ts) is the one of the level's
- * pieces of that area whose span holds the camera.
+ * area is the one `$9C22` loaded last; its piece on the map (maps.ts) is the level's piece of that
+ * area, laid whole. out/levels/take-places.json keeps where each piece lay for this pack (the seams
+ * move them later: src/play/places.js).
  *
  * Sound — every write to $4000-$4013/$4015/$4017 the frame made, in order, each with its owner: the
  * engine (`$F2D0`) runs the pulse 1, pulse 2 and noise effects (`$F41B $F57C $F667`) and then the
@@ -37,7 +38,7 @@ const OAM = 16;
 const PAL = 272;
 const CIRAM = 304;
 
-const maps: LevelMap[] = JSON.parse(readFileSync('out/levels/maps.json', 'utf8'));
+const maps: LevelMap[] = JSON.parse(readFileSync('out/levels/maps.json', 'utf8')).levels;
 const run = new Run();
 const m = run.m;
 const ppu = m.ppu as unknown as {
@@ -89,12 +90,9 @@ ppu.scanline = ((scanline) => (line: number) => {
   }
 })(ppu.scanline.bind(ppu));
 
-/** The piece of level `n` showing area `area` at camera `cam`. */
-function pieceOf(n: number, area: number, cam: number): Piece | null {
-  const map = maps[n - 1];
-  const of = map.pieces.filter((p) => p.area === area);
-  if (!of.length) return null;
-  return of.find((p) => cam >= p.from - 8 && cam <= p.from + p.w - 256 + 8) ?? of[0];
+/** The piece of level `n` showing area `area` (each area is one piece of its level, whole). */
+function pieceOf(n: number, area: number): Piece | null {
+  return maps[n - 1]?.pieces.find((p) => p.area === area) ?? null;
 }
 
 const frames = run.pads.length - 1;
@@ -111,9 +109,9 @@ for (let f = 1; f <= frames; f++) {
   writes = [];
   run.to(f);
   const n = m.ram[0x75f] * 4 + m.ram[0x75c] + 1;
-  const piece = at0.inPlay && at0.area >= 0 ? pieceOf(n, at0.area, at0.camera) : null;
+  const piece = at0.inPlay && at0.area >= 0 ? pieceOf(n, at0.area) : null;
   if (at0.inPlay && !piece) missed.set(`${n}:$${at0.area.toString(16)}`, (missed.get(`${n}:$${at0.area.toString(16)}`) ?? 0) + 1);
-  const mapX = piece ? piece.x + at0.camera - piece.from : 0;
+  const mapX = piece ? piece.x + at0.camera : 0;
   const mapY = piece ? piece.y : 0;
   state[0] = piece ? n : 0;
   state[2] = mapX & 255;
@@ -132,7 +130,7 @@ for (let f = 1; f <= frames; f++) {
   if (piece && at0.b5 === 1) {
     const way = (ways[n] ??= { segments: [], frames: 0 });
     way.frames++;
-    const p: [number, number, number] = [piece.x + at0.x - piece.from + 8, mapY + at0.y + 24, f];
+    const p: [number, number, number] = [piece.x + at0.x + 8, mapY + at0.y + 24, f];
     const seg = way.segments[way.segments.length - 1];
     const q = seg?.[seg.length - 1];
     if (!q || Math.abs(q[0] - p[0]) > 24 || Math.abs(q[1] - p[1]) > 24) way.segments.push([p]);
@@ -161,6 +159,10 @@ mkdirSync('out/levels', { recursive: true });
 const gz = gzipSync(raw, { level: 9 });
 writeFileSync('out/levels/take.bin.gz', gz);
 writeFileSync('out/levels/tas.json', JSON.stringify({ levels: ways }));
+// Where each piece lay for this pack: a piece moved since (the seams) takes its frames and path along.
+const places: Record<string, [number, number, number, number, number]> = {};
+for (const l of maps) for (const p of l.pieces) places[p.id] = [l.n, p.x, p.y, p.w, p.h];
+writeFileSync('out/levels/take-places.json', JSON.stringify({ places }));
 console.log(
   `${frames} frames: ${(raw.length / 1e6).toFixed(1)} MB, gzip ${(gz.length / 1e6).toFixed(2)} MB; sound writes music ${owners[0]}, effects ${owners[1]}, both ${owners[2]}`,
 );

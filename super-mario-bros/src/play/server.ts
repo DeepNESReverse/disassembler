@@ -6,12 +6,21 @@
  * GET / the page (src/play/index.html); /levels/… the maps and the packed run (out/levels);
  * /src/… this repo's modules; /xrom-libs/nes/… the palette and @xromdev/apu; /chr the cartridge's
  * pattern tables, read in place (the ROM is never copied).
+ *
+ * POST /joins (after Mighty Final Fight's): the seams set by eye on the page
+ * ({ "<piece id>": { dx, dy } }) into data/joins-user.json; src/maps.ts lays the levels anew at once
+ * (the maps move), then src/take-pack.ts re-packs the run in the background (about 2 minutes:
+ * runs/take-pack-joins.log). GET /joins/state: whether that re-pack runs. Till then the frames and
+ * the route follow the moved pieces by take-places.json (places.js): GET /levels/tas.json is served
+ * shifted, the page shifts the frame.
  */
 import { createServer, type ServerResponse } from 'node:http';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, openSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import { extname, resolve, sep } from 'node:path';
 import { stripTypeScriptTypes } from 'node:module';
 import { romFile } from '../rom.ts';
+import { shifter } from './places.js';
 
 const args = process.argv.slice(2);
 const port = Number(args.includes('--port') ? args[args.indexOf('--port') + 1] : 4387);
@@ -43,8 +52,57 @@ function file(res: ServerResponse, root: string, rel: string) {
   return send(res, 200, readFileSync(path), TYPES[ext] ?? 'application/octet-stream');
 }
 
+const node = (script: string) => [process.execPath, ['--experimental-strip-types', '--no-warnings', script]] as const;
+let packing: ChildProcess | null = null;
+let packAgain = false;
+/** Re-pack the run for the moved pieces; one at a time, the last save wins. */
+function repack() {
+  if (packing) return void (packAgain = true);
+  mkdirSync(resolve(repo, 'runs'), { recursive: true });
+  const log = openSync(resolve(repo, 'runs/take-pack-joins.log'), 'w');
+  const [cmd, a] = node('src/take-pack.ts');
+  packing = spawn(cmd, a, { cwd: repo, stdio: ['ignore', log, log] });
+  packing.on('exit', () => {
+    packing = null;
+    if (packAgain) (packAgain = false), repack();
+  });
+}
+const json = (f: string) => JSON.parse(readFileSync(resolve(repo, 'out/levels', f), 'utf8'));
+
 createServer((req, res) => {
   const p = new URL(req.url ?? '/', 'http://localhost').pathname;
+  if (p === '/joins' && req.method === 'POST') {
+    let body = '';
+    req.on('data', (c) => (body += c));
+    req.on('end', () => {
+      try {
+        const joins = JSON.parse(body) as Record<string, { dx: number; dy: number }>;
+        for (const [k, v] of Object.entries(joins))
+          if (!/^\d{1,2}-[0-9a-f]{2}$/.test(k) || !Number.isInteger(v.dx) || !Number.isInteger(v.dy)) throw new Error(`bad join ${k}`);
+        mkdirSync(resolve(repo, 'data'), { recursive: true });
+        writeFileSync(resolve(repo, 'data/joins-user.json'), JSON.stringify(joins, null, 1) + '\n');
+        const [cmd, a] = node('src/maps.ts');
+        execFileSync(cmd, [...a, '--quiet'], { cwd: repo, encoding: 'utf8' });
+        repack();
+        send(res, 200, 'the run is being re-packed (about 2 minutes)\n');
+      } catch (e) {
+        send(res, 400, String(e));
+      }
+    });
+    return;
+  }
+  if (p === '/joins/state') return send(res, 200, JSON.stringify({ packing: !!packing }), TYPES['.json']);
+  if (p === '/levels/tas.json' && existsSync(resolve(repo, 'out/levels/take-places.json'))) {
+    const tas = json('tas.json');
+    const by = shifter(json('take-places.json').places, json('maps.json').levels);
+    for (const [n, l] of Object.entries(tas.levels) as [string, { segments: number[][][] }][])
+      for (const seg of l.segments)
+        for (const pt of seg) {
+          const [dx, dy] = by(+n, pt[0], pt[1]);
+          (pt[0] += dx), (pt[1] += dy);
+        }
+    return send(res, 200, JSON.stringify(tas), TYPES['.json']);
+  }
   if (p === '/' || p === '/index.html') return file(res, resolve(repo, 'src/play'), '/index.html');
   if (p.startsWith('/levels/')) return file(res, resolve(repo, 'out/levels'), p.slice('/levels'.length));
   if (p === '/chr') {
