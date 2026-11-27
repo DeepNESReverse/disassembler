@@ -44,6 +44,8 @@ export interface Piece {
   src: string;
   /** The user's shift of it (data/joins-user.json). */
   user?: { dx: number; dy: number };
+  /** The level (1-32) it belongs to: a world's map holds its four levels. */
+  level?: number;
   /** The piece it moves along with (the level's own, for its intro and exit). */
   gluedTo?: string;
 }
@@ -192,9 +194,7 @@ export function levelMap(world: number, level: number): LevelMap {
     p.x -= minX;
     p.y -= minY;
   }
-  // The order they are drawn in (and the seams editor picks the topmost): the big areas first, the
-  // smaller over them — a room or an intro is never hidden under a long level (user, 2026-11-27).
-  pieces.sort((a, b) => b.w * b.h - a.w * a.h);
+  for (const p of pieces) p.level = n;
   return {
     n,
     world,
@@ -206,25 +206,84 @@ export function levelMap(world: number, level: number): LevelMap {
   };
 }
 
+/** The small castle's door `$4B`: the last column holding it, or the first within a level's first
+ * screen (`first`); -1 if none. */
+function door(byte: number, world: number, first: boolean): number {
+  const cols = build(byte, world).columns;
+  if (!first) return cols.findLastIndex((c) => c.includes(0x4b));
+  const i = cols.findIndex((c) => c.includes(0x4b));
+  return i >= 0 && i < 16 ? i : -1;
+}
+
+/**
+ * A world: its four levels on one map (user, 2026-11-27: "склеим уровни внутри одного world"). Each
+ * level is laid as levelMap() lays it (its seams included), and set after the one before it by the
+ * castle the one ends at and the next starts at — the small castle (door `$4B`) Mario walks into at
+ * a level's end is the one he walks out of at the next's start (1-1's at column 204 of `$25`, 1-2's
+ * intro's at column 2), so the two doors are laid on one another, the grounds even. A level that
+ * starts with no castle (x-4, inside one) is laid right after the one before, its ground even.
+ * The level a level ends in is the area its run was in last (out/levels/visits.json).
+ */
+export function worldMap(world: number): LevelMap {
+  const pieces: Piece[] = [];
+  let prev: { piece: Piece; door: number } | null = null;
+  for (let level = 0; level < 4; level++) {
+    const map = levelMap(world, level);
+    const first = map.pieces.find((p) => p.role === 'intro') ?? map.pieces.find((p) => p.role === 'level')!;
+    let ox = 0;
+    let oy = 0;
+    if (prev) {
+      const d = door(first.area, world, true);
+      if (prev.door >= 0 && d >= 0) ox = prev.piece.x + prev.door * 16 - (first.x + d * 16);
+      else ox = prev.piece.x + prev.piece.w + GAP - first.x;
+      oy = prev.piece.y - first.y;
+    }
+    for (const p of map.pieces) {
+      p.x += ox;
+      p.y += oy;
+      pieces.push(p);
+    }
+    const lastArea = visits.filter((v) => v.world === world && v.level === level).at(-1)?.area ?? map.pieces[0].area;
+    const end = map.pieces.find((p) => p.area === lastArea && p.role !== 'below' && p.role !== 'above') ?? map.pieces[0];
+    prev = { piece: end, door: door(end.area, world, false) };
+  }
+  const minX = Math.min(...pieces.map((p) => p.x));
+  const minY = Math.min(...pieces.map((p) => p.y));
+  for (const p of pieces) {
+    p.x -= minX;
+    p.y -= minY;
+  }
+  // The order they are drawn in (and the seams editor picks the topmost): the big areas first, the
+  // smaller over them — a room or an intro is never hidden under a long level (user, 2026-11-27).
+  pieces.sort((a, b) => b.w * b.h - a.w * a.h);
+  return {
+    n: world + 1,
+    world,
+    level: -1,
+    label: `World ${world + 1}`,
+    w: Math.max(...pieces.map((p) => p.x + p.w)),
+    h: Math.max(...pieces.map((p) => p.y + p.h)),
+    pieces,
+  };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   mkdirSync('out/levels/maps', { recursive: true });
   const maps: LevelMap[] = [];
   const drawn = new Set<string>();
   for (let w = 0; w < 8; w++) {
-    for (let l = 0; l < 4; l++) {
-      const map = levelMap(w, l);
-      maps.push(map);
-      for (const p of map.pieces) {
-        if (drawn.has(p.src) || (process.argv.includes('--quiet') && existsSync(`out/levels/maps/${p.src}.png`))) continue;
-        drawn.add(p.src);
-        const whole = drawArea(build(p.area, w));
-        const pixels = new Uint32Array(p.w * 240);
-        for (let y = 0; y < 240; y++) for (let x = 0; x < p.w; x++) pixels[y * p.w + x] = whole.pixels[y * whole.width + x];
-        writeFileSync(`out/levels/maps/${p.src}.png`, encodePng(pixels, p.w, 240, 1));
-      }
-      if (!process.argv.includes('--quiet')) {
-        console.log(`${map.label}: ${map.w}×${map.h}  ${map.pieces.map((p) => `${p.id} ${p.role} ${p.w}px at ${p.x},${p.y}`).join(' | ')}`);
-      }
+    const map = worldMap(w);
+    maps.push(map);
+    for (const p of map.pieces) {
+      if (drawn.has(p.src) || (process.argv.includes('--quiet') && existsSync(`out/levels/maps/${p.src}.png`))) continue;
+      drawn.add(p.src);
+      const whole = drawArea(build(p.area, w));
+      const pixels = new Uint32Array(p.w * 240);
+      for (let y = 0; y < 240; y++) for (let x = 0; x < p.w; x++) pixels[y * p.w + x] = whole.pixels[y * whole.width + x];
+      writeFileSync(`out/levels/maps/${p.src}.png`, encodePng(pixels, p.w, 240, 1));
+    }
+    if (!process.argv.includes('--quiet')) {
+      console.log(`${map.label}: ${map.w}×${map.h}  ${map.pieces.map((p) => `${p.id} ${p.role} ${p.w}px at ${p.x},${p.y}`).join(' | ')}`);
     }
   }
   writeFileSync('out/levels/maps.json', JSON.stringify({ levels: maps }, null, 1));

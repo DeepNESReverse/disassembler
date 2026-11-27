@@ -171,6 +171,16 @@ piece moves by the arrows or snaps to its neighbour; Save → POST /joins → `d
 till then the frames and the route follow the moved pieces by `out/levels/take-places.json`
 (`src/play/places.js`, by the rectangle a place lay in: the pieces lie in rows over one another).
 
+**The page's maps are the 8 worlds** (user, 2026-11-27: "склеим уровни внутри одного world"):
+`worldMap()` lays a world's four levels, each as above with its seams, one after the other by the
+castle a level ends at and the next starts at. The small castle Mario walks into at the end of
+x-1..x-3 is drawn from the same metatiles as the one he walks out of at the start of the next
+(its door `$4B`: 1-1's at column 204 of `$25`, 1-2's intro's and 1-3's at column 2), so the doors
+are laid on one another, the grounds even: World 1's at x 3264 (1-1 → 1-2) and 6480 (1-2's exit →
+1-3). A castle level (x-4) starts inside its castle, with no door: it is laid right after the level
+before, grounds even. The level a level ends in is the area its run was in last (visits.json).
+The run is packed by world (take-pack's state[0] 1-8, tas.json per world).
+
 ## 11. The player (`src/play`, :4387, launch.json "maps-super-mario-bros")
 
 `$6D:$86` is Mario's x in the area, `$3AD` on screen, `$CE` his y (`src/experiments/hero-cells.ts`:

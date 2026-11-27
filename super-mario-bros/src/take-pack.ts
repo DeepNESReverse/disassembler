@@ -3,8 +3,8 @@
  * frame what the PPU drew it with, where it lies on its level's map, and what the sound chip was told.
  *
  * Picture — a state of STATE_SIZE bytes, sent as the cells changed since the frame before:
- *   0 the level shown (1-32, the level its area was loaded for; 0 none: the title, the world card,
- *     a frame with the background off)
+ *   0 the world shown (1-8: the page's maps are the worlds, each its four levels; the level is the
+ *     one its area was loaded for; 0 none: the title, the world card, a frame with the background off)
  *   2-3 the screen's left edge on the level's map (x, px)   4-5 its top (y)
  *   6 PPUCTRL and 7 PPUMASK on line 120
  *   8 the first line drawn with the field's scroll (the status bar's split, ~31-32)
@@ -24,7 +24,7 @@
  * Out: out/levels/take.bin.gz — "SMTK", u32 frames, u16 STATE_SIZE, then a frame at a time:
  * u16 count, count × (u16 cell, u8 value); u16 count, count × (u8 register | owner, u8 value) with
  * the register $00-$17 and the owner $40 music, $80 effect, 0 both.
- * Also out/levels/tas.json: per level Mario's way, [map x, map y, frame] each time he moves (his
+ * Also out/levels/tas.json: per world Mario's way, [map x, map y, frame] each time he moves (his
  * middle: `$6D:$86` + 8, `$CE` + 24 on the area's screen), broken where he jumps more than 24 px.
  *
  *   node --experimental-strip-types --no-warnings src/take-pack.ts
@@ -95,9 +95,10 @@ ppu.scanline = ((scanline) => (line: number) => {
   }
 })(ppu.scanline.bind(ppu));
 
-/** The piece of level `n` showing area `area` (each area is one piece of its level, whole). */
+/** The piece of level `n` (1-32) showing area `area`: each area is one piece of its level, whole,
+ * on its world's map (the page's maps are the 8 worlds). */
 function pieceOf(n: number, area: number): Piece | null {
-  return maps[n - 1]?.pieces.find((p) => p.area === area) ?? null;
+  return maps[(n - 1) >> 2]?.pieces.find((p) => p.level === n && p.area === area) ?? null;
 }
 
 const frames = run.pads.length - 1;
@@ -119,7 +120,8 @@ for (let f = 1; f <= frames; f++) {
   const mapX = piece ? piece.x + at0.camera : 0;
   const mapY = piece ? piece.y : 0;
   // A frame with the background off (the first of an area, a pipe's black) is not laid on the map.
-  state[0] = piece && m.lineMask[120] & 0x08 ? n : 0;
+  const world = ((n - 1) >> 2) + 1;
+  state[0] = piece && m.lineMask[120] & 0x08 ? world : 0;
   state[2] = mapX & 255;
   state[3] = (mapX >> 8) & 255;
   state[4] = mapY & 255;
@@ -134,7 +136,7 @@ for (let f = 1; f <= frames; f++) {
   state[11] = m.lineX[120] & 255;
   state[12] = m.lineX[120] >> 8;
   if (piece && at0.b5 === 1) {
-    const way = (ways[n] ??= { segments: [], frames: 0 });
+    const way = (ways[world] ??= { segments: [], frames: 0 });
     way.frames++;
     const p: [number, number, number] = [piece.x + at0.x + 8, mapY + at0.y + 24, f];
     const seg = way.segments[way.segments.length - 1];

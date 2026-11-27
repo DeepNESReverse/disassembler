@@ -144,9 +144,9 @@ const run = {
 
 const page = mountRunPage({
   title: 'Super Mario Bros.',
-  levelWord: 'level',
+  levelWord: 'world',
   levels: MAPS.map((m) => ({ n: m.n, label: m.label })),
-  // Every area a piece of its own, whole (the seams move them).
+  // A world: its four levels, every area a piece of its own, whole (the seams move them).
   image: (n) => {
     const m = MAPS[n - 1];
     return { w: m.w, h: m.h, pieces: m.pieces.map((p) => ({ src: `${LEVELS}maps/${p.src}.png`, x: p.x, y: p.y, w: p.w, h: p.h })) };
