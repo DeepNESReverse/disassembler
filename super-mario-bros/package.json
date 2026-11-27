@@ -1,0 +1,9 @@
+{
+  "name": "super-mario-bros-levels",
+  "private": true,
+  "type": "module",
+  "description": "Super Mario Bros. (World): every level drawn whole from the cartridge, with a TAS over it.",
+  "scripts": {
+    "setup": "npm --prefix libs/nes ci && ln -sfn libs/nes/node_modules node_modules"
+  }
+}

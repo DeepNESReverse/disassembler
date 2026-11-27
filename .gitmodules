@@ -106,75 +106,9 @@
 [submodule "chip-n-dale-s-rescue-rangers/libs/maps-run"]
 	path = chip-n-dale-s-rescue-rangers/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
-[submodule "chip-n-dale-s-rescue-rangers-2/libs/nes"]
-	path = chip-n-dale-s-rescue-rangers-2/libs/nes
+[submodule "super-mario-bros/libs/nes"]
+	path = super-mario-bros/libs/nes
 	url = https://github.com/DeepNESReverse/xrom-nes
-[submodule "chip-n-dale-s-rescue-rangers-2/libs/maps-run"]
-	path = chip-n-dale-s-rescue-rangers-2/libs/maps-run
-	url = https://github.com/DeepNESReverse/xrom-maps-run
-[submodule "ducktales/libs/nes"]
-	path = ducktales/libs/nes
-	url = https://github.com/DeepNESReverse/xrom-nes
-[submodule "ducktales/libs/maps-run"]
-	path = ducktales/libs/maps-run
-	url = https://github.com/DeepNESReverse/xrom-maps-run
-[submodule "double-dragon-2/libs/nes"]
-	path = double-dragon-2/libs/nes
-	url = https://github.com/DeepNESReverse/xrom-nes
-[submodule "double-dragon-2/libs/maps-run"]
-	path = double-dragon-2/libs/maps-run
-	url = https://github.com/DeepNESReverse/xrom-maps-run
-[submodule "river-city-ransom/libs/nes"]
-	path = river-city-ransom/libs/nes
-	url = https://github.com/DeepNESReverse/xrom-nes
-[submodule "river-city-ransom/libs/maps-run"]
-	path = river-city-ransom/libs/maps-run
-	url = https://github.com/DeepNESReverse/xrom-maps-run
-[submodule "teenage-mutant-ninja-turtles/libs/nes"]
-	path = teenage-mutant-ninja-turtles/libs/nes
-	url = https://github.com/DeepNESReverse/xrom-nes
-[submodule "teenage-mutant-ninja-turtles/libs/maps-run"]
-	path = teenage-mutant-ninja-turtles/libs/maps-run
-	url = https://github.com/DeepNESReverse/xrom-maps-run
-[submodule "darkwing-duck/libs/nes"]
-	path = darkwing-duck/libs/nes
-	url = https://github.com/DeepNESReverse/xrom-nes
-[submodule "darkwing-duck/libs/maps-run"]
-	path = darkwing-duck/libs/maps-run
-	url = https://github.com/DeepNESReverse/xrom-maps-run
-[submodule "ducktales-2/libs/nes"]
-	path = ducktales-2/libs/nes
-	url = https://github.com/DeepNESReverse/xrom-nes
-[submodule "ducktales-2/libs/maps-run"]
-	path = ducktales-2/libs/maps-run
-	url = https://github.com/DeepNESReverse/xrom-maps-run
-[submodule "double-dragon-3/libs/nes"]
-	path = double-dragon-3/libs/nes
-	url = https://github.com/DeepNESReverse/xrom-nes
-[submodule "double-dragon-3/libs/maps-run"]
-	path = double-dragon-3/libs/maps-run
-	url = https://github.com/DeepNESReverse/xrom-maps-run
-[submodule "double-dragon/libs/nes"]
-	path = double-dragon/libs/nes
-	url = https://github.com/DeepNESReverse/xrom-nes
-[submodule "double-dragon/libs/maps-run"]
-	path = double-dragon/libs/maps-run
-	url = https://github.com/DeepNESReverse/xrom-maps-run
-[submodule "tiny-toon-adventures/libs/nes"]
-	path = tiny-toon-adventures/libs/nes
-	url = https://github.com/DeepNESReverse/xrom-nes
-[submodule "tiny-toon-adventures/libs/maps-run"]
-	path = tiny-toon-adventures/libs/maps-run
-	url = https://github.com/DeepNESReverse/xrom-maps-run
-[submodule "jackie-chan-s-action-kung-fu/libs/nes"]
-	path = jackie-chan-s-action-kung-fu/libs/nes
-	url = https://github.com/DeepNESReverse/xrom-nes
-[submodule "jackie-chan-s-action-kung-fu/libs/maps-run"]
-	path = jackie-chan-s-action-kung-fu/libs/maps-run
-	url = https://github.com/DeepNESReverse/xrom-maps-run
-[submodule "mighty-final-fight/libs/nes"]
-	path = mighty-final-fight/libs/nes
-	url = https://github.com/DeepNESReverse/xrom-nes
-[submodule "mighty-final-fight/libs/maps-run"]
-	path = mighty-final-fight/libs/maps-run
+[submodule "super-mario-bros/libs/maps-run"]
+	path = super-mario-bros/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
