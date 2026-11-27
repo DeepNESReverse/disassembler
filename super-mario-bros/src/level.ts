@@ -65,6 +65,9 @@ export interface Area {
   header: Record<string, number>;
   /** The column where the area data's end mark `$FD` was read. */
   endColumn: number;
+  /** The columns where the parser flips the scroll lock `$0723` (the object handler `$970D`): past
+   * one the camera stands, and the parser builds 4 columns more and stops (STATUS §10). */
+  locks: number[];
 }
 
 /** Run a routine of the game on the CPU until its RTS (no PPU, no NMI). */
@@ -110,6 +113,10 @@ export function area(byte: number, opts: { world?: number; columns?: number; sta
   const columns: Uint8Array[] = [];
   let endColumn = -1;
   const pointer = () => m.ram[0xe7] | (m.ram[0xe8] << 8);
+  const locks: number[] = [];
+  m.hooks.exec = (pc) => {
+    if (pc === 0x970d) locks.push(columns.length);
+  };
   for (let c = 0; c < (opts.columns ?? 4096); c++) {
     call(m, 0x93fc);
     columns.push(m.ram.slice(0x6a1, 0x6ae));
@@ -117,7 +124,7 @@ export function area(byte: number, opts: { world?: number; columns?: number; sta
     call(m, 0x92db);
     if (opts.columns === undefined && endColumn >= 0 && c >= endColumn + 32) break;
   }
-  return { area: byte, type: TYPES[(byte >> 5) & 3], columns, header, endColumn };
+  return { area: byte, type: TYPES[(byte >> 5) & 3], columns, header, endColumn, locks };
 }
 
 /** A VRAM buffer of the game's (`$805A/$806D` by index `$0773`) as palette writes into `pal`. */

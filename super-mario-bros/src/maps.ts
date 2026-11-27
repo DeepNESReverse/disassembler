@@ -122,25 +122,16 @@ const ROOM_PAGES = [
 ].sort((a, b) => a - b);
 
 /**
- * A bonus room's span of `$42` (user, 2026-11-27: the rooms cut at the screen's 256 px sliced them —
- * 1-1's pipe out stands on columns 15-16, x 240-271; the page-2 room's wall reaches column 64): from
- * its page (or where the room before it ends) to the first column after its shaft out (`$14` in
- * the top row) that holds nothing above the floor. The camera stands at the page; the rest is what
- * the room is built of past the screen.
+ * A bonus room's span of `$42`: what the game builds of it (user, 2026-11-27: "which room really
+ * lies in each level, a piece or all 5?"). Entered at its page, the parser builds from the page on
+ * until the area's scroll-lock object (`$970D` flips `$0723`; `$42` has one a room, at its page's
+ * column 20), then 4 columns more, and stops: the camera stands (`src/experiments/room-reach.ts
+ * 610 950`: in 1-1's room columns 0-23 are built, the lock on frame 631). So a level holds 24 columns
+ * (384 px) of `$42`, 16 of them on screen, and none of the other rooms.
  */
 export function roomSpan(page: number): { from: number; w: number } {
-  const cols = build(ROOMS, 0).columns;
-  const empty = (i: number) => cols[i].subarray(0, 11).every((v) => v === 0);
-  let start = 0;
-  for (const p of ROOM_PAGES) {
-    const from = Math.max(p * 16, start);
-    const shaft = cols.findIndex((c, i) => i >= from && c[0] === 0x14);
-    let end = shaft + 2;
-    while (end < cols.length && !empty(end)) end++;
-    if (p === page) return { from: from * 16, w: (end - from) * 16 };
-    start = end;
-  }
-  return { from: page * 256, w: 256 };
+  const lock = build(ROOMS, 0).locks.find((c) => c >= page * 16);
+  return { from: page * 256, w: lock === undefined ? 256 : (lock + 4 - page * 16) * 16 };
 }
 
 export function levelMap(world: number, level: number): LevelMap {

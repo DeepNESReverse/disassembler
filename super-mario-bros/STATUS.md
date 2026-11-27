@@ -163,11 +163,13 @@ the exit, and the intro's frames lay on 1-1's ground instead of on their own are
 
 **A bonus room is its own piece** (user, 2026-11-27: every level carried the whole of `$42`, five
 rooms, 2624 px; then: the rooms cut at the screen's 256 px were sliced — 1-1's pipe out stands on
-columns 15-16, x 240-271, the page-2 room's wall reaches column 64). A room is its span of `$42`
-(`roomSpan`): from its page — or where the room before it ends — to the first column after its
-shaft out (`$14` in the top row) with nothing above the floor. Pages 0, 2, 4, 6, 8 give columns
-0-16, 32-64, 65-80, 96-128, 129-144 (272, 528, 256, 528, 256 px). The camera stands at the page; the
-rest is what the room is built of past the screen. The room is laid under the pipe that leads
+columns 15-16, x 240-271, the page-2 room's wall reaches column 64). A room is what the game builds of `$42` (user, 2026-11-27: "a piece or all 5?"): entered at its
+page, the parser builds from the page until the area's scroll-lock object (`$970D` flips `$0723`;
+`$42` has one a room, at columns 20, 52, 84, 116, 148 — `src/experiments/scroll-locks.ts`), then 4
+columns more, and stops while the camera stands (`src/experiments/room-reach.ts 610 950`: in 1-1's
+room columns 0-23 built, the lock on frame 631). So a level holds 24 columns (384 px) of `$42`, 16
+on screen, and none of the other rooms; the walls past column 55 of the page-2 room are never built.
+The room is laid under the pipe that leads
 there (user, 2026-11-27: 1-1's room lay at its pointer, page 1, far from its pipe): the pipe one
 can go down has the top `$10/$11`, a plain pipe `$12/$13` (`src/experiments/pipes-in.ts`); it is the
 first from a screen before the pointer on, since the enemy data are read a screen ahead and the
