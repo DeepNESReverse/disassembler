@@ -53,3 +53,108 @@ next frame). None is a lag frame; they look like where in the frame the NMI's wo
 FCEUX's line 241, not followed further. `new Run(); run.to(f)` is the game as FCEUX had it after
 movie frame f: `src/experiments/stills.ts 1000 17408 49000 67117` draws 1-1, 3-1, 7-1 and 8-4's
 axe on the last frame.
+
+## 4. Where a level is built: the column, the metatiles, the area parser
+
+Followed back from the nametable writes (`src/vram-origins.ts 300 360`, `src/who-writes.ts`,
+`src/experiments/call-stack.ts`):
+- The NMI's `$8EBB` copies VRAM buffers to the PPU. The column of 13 metatiles from y 32 is put in
+  the buffer `$0341` by `$88AE`, from `$06A1-$06AD` (`src/who-writes.ts 300 330 341 3a0`).
+- A metatile is a byte: bits 6-7 its palette and its table (`$8B08/$8B0C` → `$8B10 $8BAC $8C64
+  $8C8C`), bits 0-5 × 4 its four tiles, top-left, bottom-left, top-right, bottom-right.
+- `$06A1-$06AD` is filled by `$93FC` (`$9408` clears it), run from the NMI through the task table at
+  `$92CB` (`$92BC`, the task index `$071F` counting down from 8): `$93FC` the column, `$88AE` twice
+  (its two tile columns), `$92DB` the next column (`$0726` 0-15 within the page `$0725`, `$06A0`
+  the block buffer's column 0-31).
+- The area's start is `$8FE4-$9060`: RAM cleared (`$90CC`), the page the area is entered at
+  (`$0751` when `$0752` says a pipe led there) into `$071A $0725 $0728`, then `$9C22`.
+
+## 5. The areas (`src/level.ts`)
+
+- An area is a byte (`$0750`): bits 5-6 the type (`$9C09`: 0 water, 1 ground, 2 underground,
+  3 castle), bits 0-4 its number. Bit 7 is not part of it: in the enemy data it moves to the next
+  page (§9). `$9C22` takes the area data pointer `$E7/$E8` from `$9D2C/$9D4E` at `$9D28[type] +
+  number` and the enemy data pointer `$E9/$EA` from `$9CE4/$9D06` at `$9CE0[type] + number`, then
+  reads the area's 2 header bytes: byte 0 bits 0-2 the foreground (`$0741`, or with 4-7 the
+  background colour `$0744`), bits 3-5 the entrance `$0710`, bits 6-7 the time `$0715`; byte 1 bits
+  0-3 the terrain `$0727`, bits 4-5 the scenery `$0742`, bits 6-7 the platforms `$0733` (3: the
+  cloud level `$0743`). 34 areas: 3 water, 22 ground, 3 underground, 6 castle.
+- The levels: `$9C13` gives the area of world `$075F` as `$9CBC[$9CB4[world] + $0760]`. World 1 is
+  `25 29 C0 26 60`: 1-1, the walk into the pipe (`$29`, before 1-2, 2-2, 4-2, 7-2), 1-2, 1-3, 1-4.
+- **The areas are built by the game's own code**, not by a copy of its rules: `area()` sets
+  `$0750 $075F`, calls `$8FE4` on the headless CPU, then `$93FC` and `$92DB` column after column
+  and keeps `$06A1-$06AD` each time (no PPU, no NMI: `call()` runs a routine to its RTS). It goes on
+  to 32 columns past the column where the area data's end mark `$FD` is read.
+- `$0750` is not the area on screen: the enemy data's pointers set it as the player passes them —
+  it is where the next pipe leads (`src/experiments/cells-at.ts`: `$C2`, 1-1's bonus room, while
+  1-1 is played). The area on screen is the one `$9C22` read last.
+
+## 6. The picture (`src/render.ts` → `out/levels/<area>.png`)
+
+The background is the CHR's `$1000` half. The palette is the game's (`$85BF`): the VRAM buffer
+`$85BB[type]` of `$805A/$806D` (1 water `$8CA4`, 2 ground `$8CC8`, 3 underground `$8CEC`, 4 castle
+`$8D10`), the backdrop `$85CF[$0744 or the type]` written to `$3F10` by `$85F1` (the night and
+snow levels' black or blue sky), and with mushroom platforms (`$0733 = 1`, `$8643`) buffer `$0B`.
+
+## 7. The areas against the game, every frame (`src/check.ts`)
+
+For every frame in play (`$0770 = 1`, `$0772 = 3`) the camera — the page `$071A` and x `$071C` as
+the frame starts, the scroll the NMI before set — falls on the PPU's line 120 (the nametable
+plane's x = the camera mod 512) on all but 5 frames, each the first frame after a pipe (the screen
+still black at scroll 0). Then every tile on screen below the status bar (rows 4-29) and its
+palette is compared with the area built by `$93FC`, at the camera:
+**57 627 frames, 46 801 586 tiles: 0 differ unexplained, 57 622 frames wholly clean.**
+103 385 tiles differ where the game changed the level as it was played, told apart in two ways:
+- the block buffer `$0500` (2 pages × 13 rows × 16 columns, `$94F7` writing it through the pointer
+  `$9BE1` gives) holds another metatile than the area there. The buffer keeps only metatiles from
+  `$9504[palette]` up (`$10 $51 $88 $C0`, `$94EE`), the solid ones; others it keeps as 0. A hit `?`
+  block (`$53-$56` → `$57-$5A`), a broken brick, a coin taken;
+- the cell (or its attribute byte) was last written through the buffer `$0300`, not the column
+  renderer's `$0341`: the balance lifts' ropes (`$A2/$A3`) in 3-3, 4-3 and 6-3, and in 3-1 the
+  hidden 1-up block `$60`, which the game puts in the block buffer only on a condition the area built
+  from cleared RAM does not meet (`runs/probe31.ts`: the buffer has `$60` at column 82 row 3).
+A palette on a tile of colour 0 alone is not seen (`$24`, where a hit block left its attribute).
+
+**The castle loops** (`$C08C`, 8-4 frames 64990-65045): with the player on the wrong path the game
+takes him, the camera `$071A/$071B`, the column page `$0725` and the enemies' page `$072A` 4 pages
+back and reads the area data again from `$9BF8[Y]`. From then on the screen is the area 1024 px
+further on than the camera: counted so, those 53 frames are clean.
+
+## 8. The run's course through the areas (`src/area-visits.ts` → `out/levels/visits.json`)
+
+Every stay in an area, with the page it was entered at and the camera's range. 1-1's bonus room is
+`$42` page 0 (frames 614-942), its way back `$25` page 10; the x-2 levels go intro `$29` → their
+area → **the exit is area `$25` from page 11 — the end of 1-1 itself**, in 1-2, 2-2, 4-2 and 7-2;
+8-4 is `$65` entered at pages 0, 7, 12 and 16 through its pipes, with the water area `$02` between.
+
+## 9. The enemy data (`src/enemies.ts`)
+
+Read as `$C144` reads `($E9),Y`: `$FF` ends it; byte 0's low nibble `$F` a page select (2 bytes,
+byte 1 & `$3F`); `$E` an area pointer (3 bytes, `$C231`: byte 1 the area for `$0750`, byte 2 bits
+5-7 the world it is for — taken only if it is `$075F` — and bits 0-4 the entry page `$0751`);
+else an enemy (2 bytes: byte 0 x and row in 16-px steps, byte 1 bit 6 second quest only `$06CC`,
+bits 0-5 the kind). Byte 1 bit 7 moves to the next page first (`$C17B`). Shared areas carry pointers
+for several worlds: `$42` holds 5 one-page bonus rooms (pages 0, 2, 4, 6, 8) shared by 11 levels,
+the cloud areas `$2B` (2-1, 5-2) and `$34` (3-1, 6-2), the water `$00` (5-2, 6-2), `$01` (2-2, 7-2).
+
+## 10. The maps (`src/maps.ts` → `out/levels/maps.json`, `out/levels/maps/*.png`)
+
+32 maps, one a level: its own area at the top-left, the intro to its left, the exit area to its
+right, the bonus rooms and water parts below the page of their pointer, the coin heavens and 4-2's
+vine warp zone (`$2F`) above it. An area is cut from its entry page to one screen past its end mark
+or the run's camera, whichever is further; a bonus room and the intro are one screen.
+
+## 11. The player (`src/play`, :4387, launch.json "maps-super-mario-bros")
+
+`$6D:$86` is Mario's x in the area, `$3AD` on screen, `$CE` his y (`src/experiments/hero-cells.ts`:
+the sprites stand there). The status bar is drawn with scroll 0 down to line 31 or 32 (the sprite 0
+split), the field below with the camera's. `src/take-pack.ts` packs per frame where the screen lies
+on its level's map, the sprite memory, the palette, the nametables and the sound chip's writes
+(`out/levels/take.bin.gz`, 4.5 MB) and Mario's way (`out/levels/tas.json`).
+
+## 12. The sound's owners (`src/experiments/apu-writers.ts`)
+
+The engine `$F2D0` runs, after the pause jingle (`$F2EE-$F34A`), the pulse 1, pulse 2 and noise
+effect handlers (`$F41B $F57C $F667`) and then the music (`$F694`); `$4015 $4017 $4011` it sets
+around them are both's. The pack gives each write the handler it was made in: music 171 717
+writes, effects 46 268, both 204 242.
