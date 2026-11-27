@@ -101,6 +101,13 @@ const run = {
           let base;
           if (tall) { base = ((tile & 1) << 12) | ((tile & 0xfe) << 4); if (r >= 8) { base += 16; r -= 8; } }
           else base = ((ctrl & 0x08) << 9) | (tile << 4);
+          // The game's own curtain: a column of black sprites (tile $22, x 248, sprite memory 0-14,
+          // over the others) over the right 8 pixels, where the window's last column has the mixed
+          // colours (STATUS §4). Its pixels are left clear, the map showing through, as the left 8.
+          if (tile === 0x22 && sx === 248) {
+            for (let j = 0; j < 8; j++) px[y * W + sx + j] = 0;
+            continue;
+          }
           const lo = chr[base + r], hi = chr[base + r + 8];
           for (let j = 0; j < 8; j++) {
             const x = sx + j;
