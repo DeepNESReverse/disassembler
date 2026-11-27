@@ -157,6 +157,9 @@ level's ceiling (y 32): 176 px left of the level and 208 px over it in 1-2, 160 
 A water level (2-2, 7-2) has no shaft — its way out is a mouth `$6B` in the wall (column 189) — and
 the pipe is set over that column. The pieces above (4-2's vine area) go above the exit.
 `src/experiments/columns-at.ts` prints the columns.
+The intro and the exit are glued to the level (`gluedTo`): a seam that moves the level moves them
+along, their own seams add (user, 2026-11-27: 1-2's level moved down had left its intro `$29` under
+the exit, and the intro's frames lay on 1-1's ground instead of on their own area).
 
 **The seams are the user's** (workshop page, the "seams" switch, after Mighty Final Fight's): a
 piece moves by the arrows or snaps to its neighbour; Save → POST /joins → `data/joins-user.json`

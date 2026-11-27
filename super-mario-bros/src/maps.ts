@@ -44,6 +44,8 @@ export interface Piece {
   src: string;
   /** The user's shift of it (data/joins-user.json). */
   user?: { dx: number; dy: number };
+  /** The piece it moves along with (the level's own, for its intro and exit). */
+  gluedTo?: string;
 }
 export interface LevelMap {
   n: number;
@@ -172,13 +174,16 @@ export function levelMap(world: number, level: number): LevelMap {
     }
   }
   for (const p of pieces) if (p.role === 'above' && exitTop < 0) p.y = exitTop - 240 - GAP;
+  // The intro and the exit are glued to the level: a seam that moves the level moves them along
+  // (user, 2026-11-27: the level moved down left 1-2's intro under the exit), and their own seams add.
+  for (const p of pieces) if (p.role === 'intro' || p.role === 'exit') p.gluedTo = mainP.id;
+  const mainShift = USER_JOINS[mainP.id] ?? { dx: 0, dy: 0 };
   for (const p of pieces) {
     const u = USER_JOINS[p.id];
-    if (u) {
-      p.user = { ...u };
-      p.x += u.dx;
-      p.y += u.dy;
-    }
+    if (u) p.user = { ...u };
+    const g = p.gluedTo ? mainShift : { dx: 0, dy: 0 };
+    p.x += (u?.dx ?? 0) + g.dx;
+    p.y += (u?.dy ?? 0) + g.dy;
   }
   // The top-left piece at 0, 0.
   const minX = Math.min(...pieces.map((p) => p.x));

@@ -206,8 +206,8 @@ function seams() {
   let sel = -1;
   const imgs = () => [...document.querySelectorAll('#pieces img')];
   const lv = () => MAPS[page.cur - 1];
-  /** Here every piece moves alone (Mighty Final Fight's carried the parts glued after it). */
-  const withGlued = (id) => new Set([id]);
+  /** The piece and the pieces glued to it (the level's intro and exit move with the level). */
+  const withGlued = (id) => new Set([id, ...lv().pieces.filter((p) => p.gluedTo === id).map((p) => p.id)]);
   seamHooks.caps = () => {
     const z = page.z;
     cap.innerHTML = box.checked ? lv().pieces.map((p) => `<div class="pcap" style="left:${p.x * z}px;top:${p.y * z + 2}px">${p.label}</div>`).join('') : '';
