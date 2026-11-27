@@ -12,8 +12,8 @@
  * The picture is read off the game: the slot's sprites are the six entries of the sprite page from
  * `$06E5,X` (1-1's goombas: the slot at x 675, camera 521, has its sprites at screen x 153). The page
  * is taken when the NMI sends it (`$4014`), with the slot table as it stands then and the palette;
- * the frame of play with the most of the slot's drawn pixels is kept, a standing pose (taller than
- * wide) counting double (`PICK=<id>:<frame>,…` puts a frame of one's own choosing instead).
+ * the frame of play with the most of the slot's drawn pixels is kept — a pose upside down counting half,
+ * a frame on the ground half again — cut to what is drawn (`PICK=<id>:<frame>,…` puts a frame of one's own choosing instead).
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
@@ -22,7 +22,7 @@ import { NES_RGB } from '../libs/nes/src/palette.ts';
 import { Run } from './run.ts';
 import { chr } from './level.ts';
 import { enemies } from './enemies.ts';
-import { GROUPS, NAMES, WORDS } from './kind-names.ts';
+import { GROUPS, NAMES, PICKS, WORDS } from './kind-names.ts';
 
 interface Best {
   frame: number;
@@ -37,9 +37,13 @@ interface Best {
   dy: number;
 }
 interface Kind {
+  /** The row's id: `t<kind>`, the power-up by its type (`i0-i3`), Toad or the princess (`t35`,
+   * `t35p`), Mario by his state (`h0-h2`). */
+  id: string;
   type: number;
   count: number;
   levels: Set<number>;
+  worlds: Set<number>;
   first: number;
   best: Best | null;
   /** Where a slot of it is born, less its enemy-data entry's x and y: every birth with an entry of
@@ -49,8 +53,9 @@ interface Kind {
 
 const run = new Run();
 const m = run.m;
-const end = Number(process.env.END ?? run.pads.length - 1);
-const kinds = new Map<number, Kind>();
+// On past the movie's end, the game playing by itself: 8-4's princess (STATUS §15).
+const end = Number(process.env.END ?? run.pads.length - 1 + 1200);
+const kinds = new Map<string, Kind>();
 const hex = (v: number) => v.toString(16).padStart(2, '0');
 const ppu = m.ppu as unknown as { palette: Uint8Array };
 
@@ -87,6 +92,10 @@ let sent: {
   pal: Uint8Array;
   sx: number[];
   sy: number[];
+  /** Mario: his screen x `$03AD`, y `$CE`, his sprites' offset `$06E4`, his state `$0756`. */
+  hero: { x: number; y: number; off: number; status: number };
+  /** The power-up's type `$39` (STATUS §13). */
+  power: number;
 } | null = null;
 m.hooks.write = (a, v) => {
   if (a >= 0x200 && a < 0x300) owner[(a - 0x200) >> 2] = drawing;
@@ -102,6 +111,8 @@ m.hooks.write = (a, v) => {
       // Each slot's place on screen (its x less the camera, its y).
       sx: [0, 1, 2, 3, 4, 5].map((i) => m.ram[0x6e + i] * 256 + m.ram[0x87 + i] - (m.ram[0x71a] * 256 + m.ram[0x71c])),
       sy: [0, 1, 2, 3, 4, 5].map((i) => m.ram[0xcf + i]),
+      hero: { x: m.ram[0x3ad], y: m.ram[0xce], off: m.ram[0x6e4], status: m.ram[0x756] },
+      power: m.ram[0x39],
     };
     drawnBy.fill(0);
   }
@@ -144,7 +155,28 @@ function drawSlot(slots: number[]): Best | null {
       list.push(i);
     }
   }
-  if (!list.length) return null;
+  return paint(list, sx[slots[0]], sy[slots[0]]);
+}
+
+/** Mario's sprites of the page sent (eight entries from `$06E4`, near his place), drawn. */
+function drawHero(): Best | null {
+  if (!sent) return null;
+  const { page, hero } = sent;
+  const list: number[] = [];
+  for (let n = 0; n < 8; n++) {
+    const i = (hero.off >> 2) + n;
+    if (i >= 64 || page[i * 4] >= 0xef || SCORE.has(page[i * 4 + 1])) continue;
+    const dx = page[i * 4 + 3] - hero.x;
+    const dy = page[i * 4] + 1 - hero.y;
+    if (dx < -8 || dx > 24 || dy < -8 || dy > 40) continue;
+    list.push(i);
+  }
+  return paint(list, hero.x, hero.y);
+}
+
+function paint(list: number[], refX: number, refY: number): Best | null {
+  if (!sent || !list.length) return null;
+  const { page, pal } = sent;
   const xs = list.map((i) => page[i * 4 + 3]);
   const ys = list.map((i) => page[i * 4] + 1);
   const x0 = Math.min(...xs);
@@ -173,32 +205,73 @@ function drawSlot(slots: number[]): Best | null {
   if (!drawn) return null;
   // A pose upside down (stomped, falling off) counts half.
   const flipped = list.some((i) => page[i * 4 + 2] & 0x80);
-  const tiles = list.map((i) => `${hex(page[i * 4 + 1])}@${page[i * 4 + 3] - sx[slots[0]]},${page[i * 4] + 1 - sy[slots[0]]}`).join(' ');
-  return { frame: 0, score: drawn * (h >= w ? 2 : 1) * (flipped ? 0.5 : 1), pixels: px, w, h, tiles, dx: x0 - sx[slots[0]], dy: y0 - sy[slots[0]] };
+  const tiles = list.map((i) => `${hex(page[i * 4 + 1])}@${page[i * 4 + 3] - refX},${page[i * 4] + 1 - refY}`).join(' ');
+  // Cut to what is drawn (blank sprites widen the box: small Mario's empty top half).
+  let l = w, t = h, rr = -1, b = -1;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (px[y * w + x] === TRANSPARENT) continue;
+      l = Math.min(l, x);
+      rr = Math.max(rr, x);
+      t = Math.min(t, y);
+      b = Math.max(b, y);
+    }
+  }
+  const cw = rr - l + 1;
+  const ch = b - t + 1;
+  const cut = new Uint32Array(cw * ch);
+  for (let y = 0; y < ch; y++) cut.set(px.subarray((t + y) * w + l, (t + y) * w + l + cw), y * cw);
+  // A frame on the ground (an area of type 1) counts more: the colours one knows the thing by.
+  const ground = ((loaded >> 5) & 3) === 1 ? 1.5 : 1;
+  return {
+    frame: 0,
+    score: drawn * (flipped ? 0.5 : 1) * ground,
+    pixels: cut,
+    w: cw,
+    h: ch,
+    tiles,
+    dx: x0 + l - refX,
+    dy: y0 + t - refY,
+  };
 }
 
 const picks = new Map(
   (process.env.PICK ?? '')
     .split(',')
     .filter(Boolean)
-    .map((p) => [parseInt(p.split(':')[0], 16), Number(p.split(':')[1])] as const),
+    .map((p) => [p.split(':')[0], Number(p.split(':')[1])] as const),
 );
+/** A slot's row: the power-up by its type, the one saved by the world (Toad; the princess in 8). */
+const keyOf = (t: number, power: number, world: number) =>
+  t === 0x2e ? `i${power & 3}` : t === 0x35 ? (world === 7 ? 't35p' : 't35') : `t${hex(t)}`;
+function kindOf(id: string, type: number, f: number) {
+  let k = kinds.get(id);
+  if (!k) kinds.set(id, (k = { id, type, count: 0, levels: new Set(), worlds: new Set(), first: f, best: null, offsets: new Map() }));
+  return k;
+}
+const bornKey = new Array<string>(6).fill('');
+for (const [id, f] of Object.entries(PICKS)) if (!picks.has(id)) picks.set(id, f);
 const wasFlag = new Uint8Array(6);
 const bornAs = new Int16Array(6).fill(-1);
 for (let f = 1; f <= end; f++) {
   run.to(f);
   const r = m.ram;
   const level = r[0x75f] * 4 + r[0x75c] + 1;
-  const inPlay = r[0x770] === 1 && r[0x772] === 3;
+  // The game (`$0770` 1) or its victory after a castle's axe (2: the room after Bowser, Toad or the
+  // princess in it — `runs/toad-debug.ts`), not the title.
+  const inPlay = r[0x770] === 1 || r[0x770] === 2;
   for (let s = 0; s < 6; s++) {
     const flag = r[0x0f + s];
-    if (inPlay && flag && !wasFlag[s]) {
+    // A birth: the flag set; or the one saved put into Bowser's slot, its flag never cleared.
+    const saved = flag && r[0x16 + s] === 0x35 && bornAs[s] !== 0x35;
+    if (inPlay && flag && (!wasFlag[s] || saved)) {
       const t = r[0x16 + s];
-      let k = kinds.get(t);
-      if (!k) kinds.set(t, (k = { type: t, count: 0, levels: new Set(), first: f, best: null, offsets: new Map() }));
+      const k = kindOf(keyOf(t, r[0x39], r[0x75f]), t, f);
       k.count++;
       k.levels.add(level);
+      k.worlds.add(r[0x75f] + 1);
       bornAs[s] = t;
+      bornKey[s] = k.id;
       const x = r[0x6e + s] * 256 + r[0x87 + s];
       const e = enemies(loaded).find((q) => q.kind === 'enemy' && q.type === t && Math.abs(q.x - x) < 24);
       if (e && e.kind === 'enemy') {
@@ -208,19 +281,36 @@ for (let f = 1; f <= end; f++) {
     }
     wasFlag[s] = flag;
   }
+  // Mario, by his state `$0756` (0 small, 1 big, 2 fire).
+  if (inPlay && r[0xb5] === 1) {
+    const h = kindOf(`h${r[0x756]}`, -1, f);
+    h.levels.add(level);
+    h.worlds.add(r[0x75f] + 1);
+  }
   // The picture: the slots as the page sent this frame holds them.
   if (!inPlay || !sent || !(m.lineMask[120] & 0x10)) continue;
+  // Mario's picture on frames of a level (`$0772 = 3`, the player's routine `$0E = 8`), not the
+  // world card's small Mario.
+  if (r[0x772] === 3 && r[0x0e] === 8) {
+    const h = kinds.get(`h${sent.hero.status}`);
+    const pick = h && picks.get(h.id);
+    // A frame chosen: the first from it on that gives a picture, kept.
+    if (h && (pick === undefined || (f >= pick && h.best?.score !== 1e9))) {
+      const b = drawHero();
+      if (b && (pick !== undefined || !h.best || b.score > h.best.score)) h.best = { ...b, score: pick !== undefined ? 1e9 : b.score, frame: f };
+    }
+  }
   for (let s = 0; s < 6; s++) {
     // Only a slot still the kind it was born as (a paratroopa stomped turns into a koopa, `$0E` →
     // `$00`, its wings still drawn on that frame).
     if (!sent.flag[s] || sent.kind[s] !== bornAs[s]) continue;
-    const k = kinds.get(sent.kind[s]);
+    const k = kinds.get(bornKey[s]);
     if (!k) continue;
-    const pick = picks.get(k.type);
-    if (pick !== undefined && pick !== f) continue;
+    const pick = picks.get(k.id);
+    if (pick !== undefined && (f < pick || k.best?.score === 1e9)) continue;
     // Bowser is drawn from more than one slot: all his are one picture.
     const b = drawSlot(k.type === 0x2d ? [0, 1, 2, 3, 4, 5].filter((q) => sent!.flag[q] && sent!.kind[q] === 0x2d) : [s]);
-    if (b && (pick === f || !k.best || b.score > k.best.score)) k.best = { ...b, score: pick === f ? 1e9 : b.score, frame: f };
+    if (b && (pick !== undefined || !k.best || b.score > k.best.score)) k.best = { ...b, score: pick !== undefined ? 1e9 : b.score, frame: f };
   }
   if (f % 10000 === 0) console.error(`frame ${f}`);
 }
@@ -228,8 +318,8 @@ for (let f = 1; f <= end; f++) {
 const label = (n: number) => `${((n - 1) >> 2) + 1}-${((n - 1) & 3) + 1}`;
 mkdirSync('out/levels/kinds', { recursive: true });
 const objects = [];
-for (const k of [...kinds.values()].sort((a, b) => a.type - b.type)) {
-  const id = `t${hex(k.type)}`;
+for (const k of [...kinds.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+  const id = k.id;
   const img = k.best ? `kinds/${id}.png` : null;
   if (k.best) {
     writeFileSync(`out/levels/${img}`, encodePng(k.best.pixels, k.best.w, k.best.h, 1));
@@ -237,13 +327,17 @@ for (const k of [...kinds.values()].sort((a, b) => a.type - b.type)) {
     writeFileSync(`out/levels/kinds/${id}.rgba`, new Uint8Array(k.best.pixels.buffer));
   }
   const levels = [...k.levels].sort((a, b) => a - b);
+  const hero = k.type < 0;
   objects.push({
     kind: k.type,
-    id,
-    name: NAMES[k.type] ?? `kind $${hex(k.type)}`,
-    group: GROUPS[k.type] ?? 'other',
-    count: k.count,
-    sections: levels,
+    id: hero ? id : k.type === 0x2e || k.type === 0x35 ? `$${hex(k.type)} ${id}` : `$${hex(k.type)}`,
+    name: NAMES[id] ?? `kind $${hex(k.type)}`,
+    // Nothing here is bought or sold (xrom's table shows a worth column only where one is).
+    worth: null,
+    group: GROUPS[id] ?? 'other',
+    // Mario is not brought: he is played.
+    count: hero ? null : k.count,
+    sections: [...k.worlds].sort((a, b) => a - b),
     levels: levels.map(label),
     note: `first on frame ${k.first}${k.best ? `, drawn from frame ${k.best.frame}` : ', never drawn whole'}`,
     img,
@@ -254,7 +348,7 @@ for (const k of [...kinds.values()].sort((a, b) => a.type - b.type)) {
     pic: k.best ? [k.best.dx, k.best.dy] : null,
     place: [...k.offsets].sort((a, b) => b[1] - a[1])[0]?.[0].split(',').map(Number) ?? null,
   });
-  if (process.env.TILES) console.log(`  tiles $${hex(k.type)}: ${k.best?.tiles}`);
-  console.log(`$${hex(k.type)} ${NAMES[k.type] ?? '?'}: ${k.count} in ${levels.map(label).join(' ')}; ${k.best ? `${k.best.w}×${k.best.h} from frame ${k.best.frame}` : 'no picture'}`);
+  if (process.env.TILES) console.log(`  tiles ${id}: ${k.best?.tiles}`);
+  console.log(`${id} ${NAMES[id] ?? '?'}: ${k.count} in ${levels.map(label).join(' ')}; ${k.best ? `${k.best.w}×${k.best.h} from frame ${k.best.frame}` : 'no picture'}`);
 }
 writeFileSync('out/levels/kinds.json', JSON.stringify({ words: WORDS, objects }, null, 1));

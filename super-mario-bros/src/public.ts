@@ -7,10 +7,10 @@
  * fed cart.bin.gz instead of the ROM: the cartridge's 8 KB of CHR, which the run draws its frames
  * with (no PRG). Beside it: the 8 worlds' pieces (maps.json, maps/), each piece's objects layer
  * (objects/), the run packed (take.pack.gz), Mario's way (tas.trail.gz), the worlds' spans and the
- * levels' marks on the slider (run-marks.json), the sound's worklet, levels.json (what the site's
+ * levels' marks on the slider (run-marks.json), the objects table (kinds.json, kinds/), the sound's worklet, levels.json (what the site's
  * page says of each world, as text for search engines). The seams editor stays in the workshop.
  */
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { resolve } from 'node:path';
 import { createRequire } from 'node:module';
@@ -43,6 +43,10 @@ for (const l of maps) {
   }
 }
 for (const f of ['maps.json', 'run-marks.json']) copyFileSync(resolve(levels, f), resolve(out, f));
+// The Objects chapter's table (objects-table.ts): kinds.json and its pictures (not the raw pixels).
+copyFileSync(resolve(levels, 'kinds.json'), resolve(out, 'kinds.json'));
+mkdirSync(resolve(out, 'kinds'), { recursive: true });
+for (const f of readdirSync(resolve(levels, 'kinds'))) if (f.endsWith('.png')) copyFileSync(resolve(levels, 'kinds', f), resolve(out, 'kinds', f));
 
 const { packTrail } = await import(resolve(import.meta.dirname, 'maps-run/trail-codec.js'));
 const trailPacked = gzipSync(packTrail(JSON.parse(readFileSync(resolve(levels, 'tas.json'), 'utf8'))), { level: 9 });

@@ -32,7 +32,8 @@ The movie synced in FCEUX: its last `f` frame is 67 117, the level cells change 
 The cells, as the run shows them (names are for reading; each is what the run proves):
 - `$075F` the world, 0-7; `$075C` the level in it, 0-3 (both `$FF` on the power-on frame);
 - `$0760` the area within the level (changes at pipes, castle bridges, starts);
-- `$0770` the mode: 0 on the title, 1 while playing, 2 after 8-4's axe.
+- `$0770` the mode: 0 on the title, 1 while playing, 2 the victory after a castle's axe (the room
+  after Bowser: Toad or the princess, `runs/toad-debug.ts`; at the movie's end, 8-4's).
 
 The levels start on these capture frames (one more than the movie frame of the lag that loads
 them): 1-2 1944, 1-3 4488, 1-4 6228, 2-1 7929, 2-2 9926, 2-3 13415, 2-4 15453, 3-1 17070,
@@ -281,6 +282,21 @@ fire, Bullet Bills, Podoboo), 8 lifts, Bowser, the power-up and the vine, the fl
 springboard, fireworks, and two that draw nothing: `$17` (sends Bullet Bills or Cheep Cheeps, 5-3
 and 7-2) and `$34` (the warp zone, 1-2 and 4-2). The names are the usual English ones, each given
 beside its picture (`src/kind-names.ts`).
+
+**The Objects chapter's table** (user, 2026-11-27: "сделай пока объекты"). Beside the slots' kinds:
+- Mario, by his state `$0756` (0 small, 1 big, 2 fire): rows `h0-h2`, drawn from his eight entries
+  from `$06E4` near his place (`$03AD`, `$CE`), on frames of a level (`$0772 = 3`, `$0E = 8` — the
+  world card's small Mario left out); big Mario standing in 1-3 (from frame 5900, `PICKS`).
+- The power-up slot (kind `$2E`) by its type `$39`: 0 mushroom (3 in the run), 1 flower (23), 2 star
+  (5), 3 1-up (2) — each row's picture is the thing its number names.
+- `$35`, the one saved: Toad in 1-4…7-4, the princess in 8-4 (played on past the movie). It is put
+  into Bowser's slot, the flag never cleared, so a change of kind to `$35` counts as a birth; and it
+  comes in the victory mode `$0770 = 2`, counted with play.
+- Where: the worlds (the page's maps), not the 32 levels.
+- A picture is cut to what is drawn (small Mario's blank top half), and a frame on the ground
+  (an area of type 1) counts half again: the colours the thing is known by (the 1-up green, not the
+  underground's teal). xrom: Objects after Maps (`objects: 'maps/super-mario-bros/kinds.json'`),
+  its card `src/objects-preview.ts` → `art/super-mario-bros/objects.webp`, 21 kinds.
 
 ## 14. The objects on the maps (`src/objects.ts` → `out/levels/objects/<piece>.png`, `objects.json`)
 

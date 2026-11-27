@@ -27,9 +27,11 @@ interface KindRow {
   pic: [number, number] | null;
   place: [number, number] | null;
 }
-const kinds = new Map<number, KindRow>(
-  (JSON.parse(readFileSync('out/levels/kinds.json', 'utf8')).objects as KindRow[]).map((k) => [k.kind, k]),
-);
+const rows = JSON.parse(readFileSync('out/levels/kinds.json', 'utf8')).objects as (KindRow & { id: string })[];
+/** A kind's row; `$35`, the one saved at a castle's end, is Toad but in world 8 the princess. */
+const kindRow = (kind: number, world = 0) =>
+  kind === 0x35 ? rows.find((r) => r.id.endsWith(world === 7 ? 't35p' : 't35')) : rows.find((r) => r.kind === kind);
+const kinds = new Map<number, KindRow>(rows.filter((r) => r.kind >= 0).map((k) => [k.kind, kindRow(k.kind)!]));
 const maps: LevelMap[] = JSON.parse(readFileSync('out/levels/maps.json', 'utf8')).levels;
 
 /** The objects an area's enemy data puts, first quest: [kind, x, y of the slot]. */
@@ -73,7 +75,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const objs = placed(piece.area).filter((o) => o.x >= piece.from && o.x < piece.from + piece.w);
       const px = new Uint32Array(piece.w * piece.h).fill(TRANSPARENT);
       for (const o of objs) {
-        const k = kinds.get(o.kind);
+        const k = kindRow(o.kind, map.world);
         if (!k?.img || !k.pic) {
           unseen.add(o.kind);
           continue;
