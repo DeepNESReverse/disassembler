@@ -3,7 +3,8 @@
  * frame what the PPU drew it with, where it lies on its level's map, and what the sound chip was told.
  *
  * Picture — a state of STATE_SIZE bytes, sent as the cells changed since the frame before:
- *   0 the level shown (1-32; 0 none: the title, the world card, a pipe's black)
+ *   0 the level shown (1-32, the level its area was loaded for; 0 none: the title, the world card,
+ *     a frame with the background off)
  *   2-3 the screen's left edge on the level's map (x, px)   4-5 its top (y)
  *   6 PPUCTRL and 7 PPUMASK on line 120
  *   8 the first line drawn with the field's scroll (the status bar's split, ~31-32)
@@ -50,11 +51,15 @@ const ppu = m.ppu as unknown as {
 };
 
 let loaded = -1;
+/** The level the area was loaded for: `$075C` turns to the next level while the last one's flag and
+ * castle are still on screen (and 1-2's exit is 1-1's own area), so the level is taken at the load. */
+let loadedLevel = 0;
 let loops = 0;
 let owner = 0;
 m.hooks.exec = (p) => {
   if (p === 0x9c22) {
     loaded = m.ram[0x750] & 0x7f;
+    loadedLevel = m.ram[0x75f] * 4 + m.ram[0x75c] + 1;
     loops = 0;
   }
   if (p === 0xc08c) loops++;
@@ -108,12 +113,13 @@ const owners = [0, 0, 0];
 for (let f = 1; f <= frames; f++) {
   writes = [];
   run.to(f);
-  const n = m.ram[0x75f] * 4 + m.ram[0x75c] + 1;
+  const n = loadedLevel;
   const piece = at0.inPlay && at0.area >= 0 ? pieceOf(n, at0.area) : null;
   if (at0.inPlay && !piece) missed.set(`${n}:$${at0.area.toString(16)}`, (missed.get(`${n}:$${at0.area.toString(16)}`) ?? 0) + 1);
   const mapX = piece ? piece.x + at0.camera : 0;
   const mapY = piece ? piece.y : 0;
-  state[0] = piece ? n : 0;
+  // A frame with the background off (the first of an area, a pipe's black) is not laid on the map.
+  state[0] = piece && m.lineMask[120] & 0x08 ? n : 0;
   state[2] = mapX & 255;
   state[3] = (mapX >> 8) & 255;
   state[4] = mapY & 255;

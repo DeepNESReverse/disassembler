@@ -161,6 +161,14 @@ split), the field below with the camera's. `src/take-pack.ts` packs per frame wh
 on its level's map, the sprite memory, the palette, the nametables and the sound chip's writes
 (`out/levels/take.bin.gz`, 4.5 MB) and Mario's way (`out/levels/tas.json`).
 
+**A level's span on the page starts where its own area shows** (user, 2026-11-27: each level opened
+on a black world card and the last level's music). `$075C` turns to the next level while the
+last level's flag, castle and fanfare are still on screen, and 1-2's exit is 1-1's own area `$25`:
+one such frame was laid on the next level's map and its span began there, playing the card and
+the fanfare. The level is now the one the area was loaded for (`$9C22`), and a frame with the
+background off is not laid on a map (`src/experiments/span-starts.ts`): 1-2 opens on frame 2109,
+the walk to its pipe.
+
 ## 12. The sound's owners (`src/experiments/apu-writers.ts`)
 
 The engine `$F2D0` runs, after the pause jingle (`$F2EE-$F34A`), the pulse 1, pulse 2 and noise
