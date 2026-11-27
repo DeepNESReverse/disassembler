@@ -24,6 +24,14 @@ const MAPS = (await (await fetch(LEVELS + 'maps.json', PUBLIC ? {} : { cache: 'n
  */
 const PLACES = PUBLIC ? null : await fetch(LEVELS + 'take-places.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null), () => null);
 let shiftOf = shifter(PLACES?.places, MAPS);
+/**
+ * The run's spans per world and each level's first frame shown (src/take-pack.ts → run-marks.json):
+ * the page has them before the run is loaded, so the slider lies over the world shown and the levels'
+ * marks are on it before the run is first played. None, no marks (the slider as before).
+ */
+const MARKS = await fetch(LEVELS + 'run-marks.json', PUBLIC ? {} : { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null), () => null);
+/** Per level (1-32) the first frame it is shown on (the marks on its world's slider). */
+const levelStart = new Map(Object.entries(MARKS?.levels ?? {}).map(([n, f]) => [Number(n), f]));
 /** The seam editor's hooks into the page's zoom and level switch (set further down, workshop only). */
 const seamHooks = {};
 let image, px;
@@ -85,6 +93,7 @@ const run = {
         spans.set(s[0], span);
       }
     }
+    setTimeout(levelTicks, 100);
     return { frames: frames + 1, spans: [...spans.values()].sort((a, b) => a[0] - b[0]) };
   },
   seek(f) {
@@ -193,6 +202,7 @@ const page = mountRunPage({
   field: { w: 256, h: 240 },
   zoom: 'fith',
   run,
+  spans: MARKS?.spans,
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
   runName: 'HappyLee and Mars608’s TAS',
@@ -217,11 +227,11 @@ const page = mountRunPage({
         title: 'Set the seams by eye: click a piece (an area, whole), move it with the arrows (8 px; with Shift 1 px, with Alt 64 px) or snap it with the buttons on its sides (to the next piece, or the level edge) and corners (against the neighbour, tops or bottoms even), then Save',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/><path d="M9 12h6M13 10l2 2-2 2"/></svg>',
       }) + '<span id="seamUi" hidden><span id="seamInfo" class="legend"></span> <button id="seamSave">Save</button> <button id="seamUndo">Reset this piece</button></span>'),
-  css: PUBLIC
+  css: '#lvTicks{position:absolute;pointer-events:none}#lvTicks i{position:absolute;top:0;width:2px;margin-left:-1px;background:#e6e9ef;opacity:.55;border-radius:1px}#lvTicks b{position:absolute;transform:translateX(-50%);font:600 10px/1 system-ui,sans-serif;color:#cfc8dc;pointer-events:auto;cursor:pointer;padding:1px 2px;border-radius:3px;white-space:nowrap}#lvTicks b:hover{background:#b48cff;color:#160b26}' + (PUBLIC
     ? ''
-    : '.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}#pieces img.sel{outline:2px solid #4cc9f0;opacity:.75;z-index:1}#pieces img.moved{outline:1px dashed #4cc9f0}#seamHandles{position:absolute;left:0;top:0;z-index:3}#seamHandles button{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;padding:0;border:1px solid #0b1420;border-radius:50%;background:#4cc9f0;color:#0b1420;font:700 14px/22px system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 4px #000a}#seamHandles button:hover{background:#fff}',
+    : '.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}#pieces img.sel{outline:2px solid #4cc9f0;opacity:.75;z-index:1}#pieces img.moved{outline:1px dashed #4cc9f0}#seamHandles{position:absolute;left:0;top:0;z-index:3}#seamHandles button{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;padding:0;border:1px solid #0b1420;border-radius:50%;background:#4cc9f0;color:#0b1420;font:700 14px/22px system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 4px #000a}#seamHandles button:hover{background:#fff}'),
   layersAbove: PUBLIC ? '' : '<div id="capLayer"></div><div id="seamHandles"></div>',
-  onPick: () => (seamHooks.pick?.(), seamHooks.caps?.()),
+  onPick: () => (seamHooks.pick?.(), seamHooks.caps?.(), setTimeout(levelTicks)),
   onZoom: () => (seamHooks.zoom?.(), seamHooks.caps?.()),
   onMouse: (x, y) => {
     const el = document.getElementById('pos');
@@ -230,6 +240,48 @@ const page = mountRunPage({
 });
 document.getElementById('objBox').onchange = () => page.relayout();
 if (!PUBLIC) seams();
+levelTicks();
+
+// ---------------------------------------------------------------- the levels on the run's slider
+// After Cliffhanger's sections: the slider runs over the world shown, a mark where each of its
+// levels starts (its first frame shown), its name under it (1-1 … 8-4); a click on the name takes
+// the run there — before the run was ever played too (the slider's drag starts it there).
+function levelTicks() {
+  const seek = document.getElementById('tkSeek');
+  if (!seek) return;
+  let lay = document.getElementById('lvTicks');
+  if (!lay) {
+    lay = document.createElement('div');
+    lay.id = 'lvTicks';
+    seek.parentElement.style.position = 'relative';
+    seek.parentElement.append(lay);
+    new ResizeObserver(() => levelTicks()).observe(seek);
+  }
+  const span = page.spans().find(([l]) => l === page.cur);
+  if (!span || !levelStart.size || seek.offsetParent === null) { lay.hidden = true; return; }
+  lay.hidden = false;
+  const [world, min, max] = span;
+  // Where a value sits on the track: the thumb's centre runs from half a thumb in at each end.
+  const THUMB = 16;
+  Object.assign(lay.style, { left: seek.offsetLeft + 'px', top: seek.offsetTop + 'px', width: seek.offsetWidth + 'px', height: seek.offsetHeight + 'px' });
+  const at = (v) => THUMB / 2 + ((v - min) / (max - min || 1)) * (seek.offsetWidth - THUMB);
+  lay.textContent = '';
+  for (const [n, start] of levelStart) {
+    if (((n - 1) >> 2) + 1 !== world || start < min || start > max) continue;
+    const x = at(start);
+    const line = document.createElement('i');
+    Object.assign(line.style, { left: x + 'px', height: seek.offsetHeight + 'px' });
+    const label = document.createElement('b');
+    label.textContent = `${world}-${((n - 1) & 3) + 1}`;
+    label.title = `Level ${label.textContent}`;
+    Object.assign(label.style, { left: x + 'px', top: seek.offsetHeight + 1 + 'px' });
+    label.onclick = () => {
+      seek.value = String(start);
+      seek.dispatchEvent(new Event('input'));
+    };
+    lay.append(line, label);
+  }
+}
 
 // ---------------------------------------------------------------- the seams, set by eye (workshop)
 // After Mighty Final Fight's editor (itself after Cliffhanger's and Jackie Chan's). A piece moves by

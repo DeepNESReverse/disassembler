@@ -113,6 +113,9 @@ u16(STATE_SIZE);
 const ways: Record<number, { segments: [number, number, number][][]; frames: number }> = {};
 const missed = new Map<string, number>();
 const owners = [0, 0, 0];
+/** Per world its first and last frame shown (the page's spans), per level (1-32) its first frame shown. */
+const spanOf: Record<number, [number, number, number]> = {};
+const levelStart: Record<number, number> = {};
 for (let f = 1; f <= frames; f++) {
   writes = [];
   run.to(f);
@@ -124,6 +127,10 @@ for (let f = 1; f <= frames; f++) {
   // A frame with the background off (the first of an area, a pipe's black) is not laid on the map.
   const world = ((n - 1) >> 2) + 1;
   state[0] = piece && m.lineMask[120] & 0x08 ? world : 0;
+  if (state[0]) {
+    (spanOf[world] ??= [world, f, f])[2] = f;
+    levelStart[n] ??= f;
+  }
   state[2] = mapX & 255;
   state[3] = (mapX >> 8) & 255;
   state[4] = mapY & 255;
@@ -173,6 +180,11 @@ writeFileSync('out/levels/tas.json', JSON.stringify({ levels: ways }));
 const places: Record<string, [number, number, number, number, number]> = {};
 for (const l of maps) for (const p of l.pieces) places[p.id] = [l.n, p.x, p.y, p.w, p.h];
 writeFileSync('out/levels/take-places.json', JSON.stringify({ places }));
+// The page's spans and the levels' marks on its slider, known before the run is loaded (player.js).
+writeFileSync(
+  'out/levels/run-marks.json',
+  JSON.stringify({ spans: Object.values(spanOf).sort((p, q) => p[0] - q[0]), levels: levelStart }) + '\n',
+);
 console.log(
   `${frames} frames: ${(raw.length / 1e6).toFixed(1)} MB, gzip ${(gz.length / 1e6).toFixed(2)} MB; sound writes music ${owners[0]}, effects ${owners[1]}, both ${owners[2]}`,
 );
