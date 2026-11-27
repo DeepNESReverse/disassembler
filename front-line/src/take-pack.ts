@@ -27,11 +27,10 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { Run } from './run.ts';
 import { PAGES, ROWS } from './level.ts';
+import { NT, OAM, PAL, SIZE } from './take-pack-layout.ts';
 
-export const SIZE = 2352;
-export const OAM = 16, PAL = 272, NT = 304;
 /** The first frame of the round's field (the run presses Start at power-on; check.ts from 5). */
-export const FIRST = 5;
+const FIRST = 5;
 
 const run = new Run();
 const m = run.m;
