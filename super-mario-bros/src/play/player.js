@@ -219,8 +219,16 @@ function seams() {
   let sel = -1;
   const imgs = () => [...document.querySelectorAll('#pieces img')];
   const lv = () => MAPS[page.cur - 1];
-  /** The piece and the pieces glued to it (the level's intro and exit move with the level). */
-  const withGlued = (id) => new Set([id, ...lv().pieces.filter((p) => p.gluedTo === id).map((p) => p.id)]);
+  /** The pieces glued to a piece (a level's intro, exit, rooms). */
+  const followers = (id) => lv().pieces.filter((p) => p.gluedTo === id);
+  /**
+   * The pieces whose lock is open (user, 2026-11-27: "a lock on the piece picked, to fit by hand"):
+   * such a piece moves alone — what is glued to it stays where it is, its own seam taking the move
+   * back. Closed (the start): what is glued moves along.
+   */
+  const alone = new Set();
+  /** The piece and the pieces glued to it, unless its lock is open. */
+  const withGlued = (id) => new Set([id, ...(alone.has(id) ? [] : followers(id).map((p) => p.id))]);
   seamHooks.caps = () => {
     const z = page.z;
     cap.innerHTML = box.checked ? lv().pieces.map((p) => `<div class="pcap" style="left:${p.x * z}px;top:${p.y * z + 2}px">${p.label}</div>`).join('') : '';
@@ -284,7 +292,12 @@ function seams() {
   function placeHandles() {
     if (!box.checked || sel < 0) return void (handles.innerHTML = '');
     const me = rect(sel), z = page.z;
-    handles.innerHTML = SIDES.map(([side, arrow, fx, fy, title]) => `<button data-side="${side}" title="${title}" style="left:${(me.x + me.w * fx) * z}px;top:${(me.y + me.h * fy) * z}px">${arrow}</button>`).join('');
+    const id = lv().pieces[sel].id;
+    // The lock, in the middle of a piece that has pieces glued to it.
+    const lock = followers(id).length
+      ? [['lock', alone.has(id) ? '🔓' : '🔒', 0.5, 0.5, alone.has(id) ? 'Open: this piece moves alone, what is glued to it stays — click to close' : 'Closed: what is glued to this piece (its intro, exit, rooms) moves with it — click to open and move it alone']]
+      : [];
+    handles.innerHTML = [...SIDES, ...lock].map(([side, arrow, fx, fy, title]) => `<button data-side="${side}" title="${title}" style="left:${(me.x + me.w * fx) * z}px;top:${(me.y + me.h * fy) * z}px">${arrow}</button>`).join('');
   }
   // The buttons lie over the maps: their clicks must not pick the part under them.
   for (const ev of ['mousedown', 'click'])
@@ -292,7 +305,15 @@ function seams() {
       const b = e.target.closest('button[data-side]');
       if (!b) return;
       e.stopPropagation();
-      if (ev === 'click') snap(b.dataset.side);
+      if (ev !== 'click') return;
+      if (b.dataset.side === 'lock') {
+        const id = lv().pieces[sel].id;
+        if (alone.has(id)) alone.delete(id);
+        else alone.add(id);
+        show();
+        return;
+      }
+      snap(b.dataset.side);
     });
   seamHooks.zoom = () => placeHandles();
   seamHooks.pick = () => {
@@ -310,7 +331,8 @@ function seams() {
     if (sel < 0) return void (info.textContent = 'click a part');
     const p = lv().pieces[sel];
     const u = user[p.id] ?? { dx: 0, dy: 0 };
-    info.textContent = `${p.label} (piece ${p.id}): moved ${u.dx}, ${u.dy}${moved.size ? ` — ${moved.size} not saved` : ''}`;
+    const lockWord = followers(p.id).length ? (alone.has(p.id) ? ', alone 🔓' : ', with what is glued 🔒') : '';
+    info.textContent = `${p.label} (piece ${p.id}): moved ${u.dx}, ${u.dy}${lockWord}${moved.size ? ` — ${moved.size} not saved` : ''}`;
   };
   box.onchange = () => {
     ui.hidden = !box.checked;
@@ -339,6 +361,16 @@ function seams() {
     u.dx += ddx;
     u.dy += ddy;
     moved.add(p.id);
+    // The lock open: what is glued stays — its own seam takes the level's move back (maps.ts adds
+    // the level's seam to the glued pieces').
+    if (alone.has(p.id)) {
+      for (const f of followers(p.id)) {
+        const fu = (user[f.id] ??= { dx: 0, dy: 0 });
+        fu.dx -= ddx;
+        fu.dy -= ddy;
+        moved.add(f.id);
+      }
+    }
     const group = withGlued(p.id);
     // The page's parts (maps.json as loaded) moved with it, so the page can lay them out anew.
     const L = lv();

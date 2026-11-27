@@ -215,6 +215,12 @@ setting the level by the piece moved); the level before it counts as it lies, se
 moving a level carries the ones after it. 1-2's seams were turned so that it lies as before.
 The run is packed by world (take-pack's state[0] 1-8, tas.json per world).
 
+**The lock** (user, 2026-11-27: "a lock on the piece picked, to fit by hand"): a piece with pieces
+glued to it (a level's own: its intro, exit, rooms) shows 🔒 in its middle while picked. Closed (the
+start) the glued pieces move with it; open (🔓) it moves alone — the editor takes the move back off
+each glued piece's own seam (maps.ts adds the level's seam to theirs), so after Save they stay where
+they were. The seams' format is unchanged.
+
 ## 11. The player (`src/play`, :4387, launch.json "maps-super-mario-bros")
 
 `$6D:$86` is Mario's x in the area, `$3AD` on screen, `$CE` his y (`src/experiments/hero-cells.ts`:
