@@ -214,8 +214,16 @@ export function levelMap(world: number, level: number): LevelMap {
         right = q.x + q.w + GAP;
       }
     } else if (to === ROOMS) {
-      // Under the pointer that leads there: where the room's page lay when the area was laid whole.
-      q = room(p.toPage, Math.max(p.x, below), 240 + GAP);
+      // Under the pipe that leads there: the first pipe one can go down (its top `$10`, a plain
+      // pipe's is `$12`) from a screen before the pointer on — the enemy data are read a screen
+      // ahead, so the pointer may stand past its pipe (2-1: pipe column 103, pointer 111; 4-2: 84
+      // and 95, a warp pipe at 214 after) — the room's page set so that Mario drops into it
+      // straight down: he goes down 1-1's pipe at column 57 with x = its left + 4 (916) and falls
+      // into the room at x = its page + 24 (frames 612/650, STATUS §10).
+      const src = pieces.find((q) => q.area === from)!;
+      const pipe = build(from, world).columns.findIndex((c, i) => i >= (p.x >> 4) - 16 && c.includes(0x10));
+      const at = pipe >= 0 ? src.x + pipe * 16 + 4 - 24 : p.x;
+      q = room(p.toPage, Math.max(at, below), 240 + GAP);
       below = q.x + q.w + GAP;
     } else {
       q = piece(to, 'below', Math.max(under, below), 240 + GAP);
@@ -230,9 +238,10 @@ export function levelMap(world: number, level: number): LevelMap {
     }
   }
   for (const p of pieces) if (p.role === 'above' && exitTop < 0) p.y = exitTop - 240 - GAP;
-  // The intro and the exit are glued to the level: a seam that moves the level moves them along
-  // (user, 2026-11-27: the level moved down left 1-2's intro under the exit), and their own seams add.
-  for (const p of pieces) if (p.role === 'intro' || p.role === 'exit') p.gluedTo = mainP.id;
+  // Every other piece is glued to the level: a seam that moves the level moves them along (user,
+  // 2026-11-27: the level moved down left 1-2's intro under the exit, and its room off its pipe),
+  // and their own seams add.
+  for (const p of pieces) if (p !== mainP) p.gluedTo = mainP.id;
   const mainShift = USER_JOINS[mainP.id] ?? { dx: 0, dy: 0 };
   for (const p of pieces) {
     const u = USER_JOINS[p.id];

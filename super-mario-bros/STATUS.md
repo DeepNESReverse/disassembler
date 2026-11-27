@@ -167,9 +167,15 @@ columns 15-16, x 240-271, the page-2 room's wall reaches column 64). A room is i
 (`roomSpan`): from its page — or where the room before it ends — to the first column after its
 shaft out (`$14` in the top row) with nothing above the floor. Pages 0, 2, 4, 6, 8 give columns
 0-16, 32-64, 65-80, 96-128, 129-144 (272, 528, 256, 528, 256 px). The camera stands at the page; the
-rest is what the room is built of past the screen. The room is laid with its page under the
-pointer that leads there — the very place that page had when the area was laid whole, so the seams
-set before stay. Id `<level>-42`, a level's second room `<level>-42p<page>` (6-2: pages 8 and 6);
+rest is what the room is built of past the screen. The room is laid under the pipe that leads
+there (user, 2026-11-27: 1-1's room lay at its pointer, page 1, far from its pipe): the pipe one
+can go down has the top `$10/$11`, a plain pipe `$12/$13` (`src/experiments/pipes-in.ts`); it is the
+first from a screen before the pointer on, since the enemy data are read a screen ahead and the
+pointer may stand past its pipe (2-1: pipe column 103, pointer 111; 4-2: 84 and 95, with a warp pipe
+at 214 after). Mario goes down 1-1's pipe (column 57) at x 916 = its left + 4 and drops into the
+room at its page + 24 (frames 612 and 650), so the room's page is laid at the pipe's x - 20 and the
+fall is straight down. Every piece of a level is glued to the level's own (its seam moves them
+along); 1-2's room seam was turned into the same place relative to it. Id `<level>-42`, a level's second room `<level>-42p<page>` (6-2: pages 8 and 6);
 pictures `42-p<page>.png`. The run's frame in a room lies at the piece's x + camera - `from`
 (`take-pack.ts`).
 
