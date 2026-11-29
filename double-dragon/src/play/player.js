@@ -11,7 +11,7 @@ import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
 
-const W = 256, TOP = 0, H = 200;
+const W = 256, TOP = 0, H = 200, CARD = 16;
 const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88, SCROLL = 4480;
 const PUBLIC = !!window.CART_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
@@ -95,12 +95,10 @@ const run = {
   last: { x: 0, y: 0 },
   draw(f, ctx) {
     if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
-    // Off the map (a fade, the screen between scenes) the window keeps its place, dark.
-    if (!state[1]) {
-      px.fill(0xff000000);
-      ctx.putImageData(image, 0, 0);
-      return run.last;
-    }
+    // Off the map (mission 1's card after the opening scene, the fades between areas) the window keeps
+    // its place and shows the game's own screen, from line CARD: the card's picture and its words lie
+    // on lines 16-215 (STATUS §6), the window's 200 lines.
+    const off = state[1] ? 0 : CARD;
     const ctrl = state[6], mask = state[7];
     const backdrop = rgb(pal(0));
     const bgTable = (ctrl & 0x10) << 8;
@@ -108,7 +106,7 @@ const run = {
     // 48-58, black under the status bar: left clear, the map showing through.
     const first = state[13] || TOP;
     for (let y = 0; y < H; y++) {
-      const line = TOP + y;
+      const line = TOP + off + y;
       if (line < first) { px.fill(0, y * W, (y + 1) * W); bgOpaque.fill(0, y * W, (y + 1) * W); continue; }
       const bank = runOf(line);
       const [planeX, planeY] = scrollOf(line);
@@ -132,7 +130,7 @@ const run = {
     if (mask & 0x10) {
       const tall = (ctrl & 0x20) !== 0, height = tall ? 16 : 8;
       for (let y = 0; y < H; y++) {
-        const line = TOP + y;
+        const line = TOP + off + y;
         if (line < first) continue;
         const bank = runOf(line);
         const found = [];
@@ -160,8 +158,8 @@ const run = {
       }
     }
     ctx.putImageData(image, 0, 0);
-    // Where the field lies on the scene's map: the camera (src/take-pack.ts).
-    run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
+    // Where the field lies on the scene's map: the camera (src/take-pack.ts); off the map, where it was.
+    if (state[1]) run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
     return run.last;
   },
   writesOf(f, each) {

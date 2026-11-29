@@ -26,7 +26,8 @@ const rom = romFile();
 const chr = rom.subarray(16 + rom[4] * 0x4000, 16 + rom[4] * 0x4000 + rom[5] * 0x2000);
 const keep = new Uint8Array(chr.length / 0x400);
 
-// The run's: every bank of the field's runs on a shown frame.
+// The run's: every bank of the field's runs on a frame of a mission (shown on the map or not: the page
+// draws mission 1's card and the fades in the window too, player.js).
 const take = gunzipSync(readFileSync(resolve(levels, 'take.bin.gz')));
 const frames = take.readUInt32LE(4), size = take.readUInt16LE(8);
 if (size !== SIZE) throw new Error(`take.bin.gz state is ${size} bytes, the layout ${SIZE}`);
@@ -36,7 +37,7 @@ for (let f = 0, o = 10; f <= frames; f++) {
   o += 2;
   for (let k = 0; k < count; k++, o += 3) s[take.readUInt16LE(o)] = take[o + 2];
   o += 2 + 2 * take.readUInt16LE(o);
-  if (!s[1]) continue;
+  if (!s[0]) continue;
   for (let r = 0; r < s[12]; r++) for (let i = 0; i < 8; i++) keep[s[BANKS + 9 * r + 1 + i]] = 1;
 }
 const chrOut = new Uint8Array(chr.length);

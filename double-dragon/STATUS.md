@@ -157,6 +157,14 @@ the world's (level.ts `worldTile`):
 - `src/play/server.ts` (port 4381; `maps-double-dragon` in the workshop's launch.json, started by hand:
   the app's five-servers limit) serves the shared maps page (libs/maps-run) with `src/play/player.js`;
   the run plays over mission 1 in the browser with the frame on the map, no seam (2026-11-22).
+- **Frames off the map** (2026-11-29, the user saw the window black at 0:13): inside a mission's span
+  they are mission 1's card (frames 574-946, after the opening scene; its picture and
+  words lie on lines 16-215 of frame 800) and the fades between areas (67-69 frames each, all one
+  colour in the game too: frames 4 050 and 14 800 have no line drawn). `player.js` now draws the game's
+  own screen there from line 16, the window kept where it was; `public.ts` keeps the CHR banks of every
+  mission frame (88 of 128) so the card has its patterns. Seen on :4381 and :4100 at 0:10-0:13.
+- **The route is Billy's only**: in the opening scene slot 0 is the thug who strikes Marian (type 8,
+  frames 21-573), so tas.json's first segment was his; `take-pack.ts` now takes slot 0 alive with type 0.
 
 ## 7. The objects (`src/objects-table.ts` → `out/levels/kinds-raw.json`, `src/kinds.ts` → `kinds.json`)
 

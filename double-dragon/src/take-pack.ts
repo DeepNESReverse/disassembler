@@ -157,6 +157,12 @@ for (let f = 0; f <= total; f++) {
   } else {
     shownFrames++;
     shownCount.set(n, (shownCount.get(n) ?? 0) + 1);
+  }
+  // The path is Billy's only: slot 0 alive with type 0 (in the opening scene it is the thug who
+  // strikes Marian, type 8, frames 21-573 — STATUS §7).
+  if (!shown || !piece || !(r[0x4a] & 0x80) || r[0x9a] !== 0) {
+    lastPt = null;
+  } else {
     const wx = r[0x5a] | (r[0x62] << 8);
     const up = ((r[0x8a] | (r[0x92] << 8)) << 16 >> 16) + (r[0x72] | (r[0x7a] << 8)); // as the drawer, $F8DB
     const pt: [number, number, number] = [piece.x + wx - piece.sx, piece.y + a!.rows * 240 - 1 - up - piece.sy, f];
