@@ -176,7 +176,12 @@ tiles**; 0 differences in 13 sections; the rest:
   5 950, 4 846, 5 542, 2 641, 2 282), `runs/take-pack.log`. Shown = in play (`$18` = 5), rendering
   on, and more than half of the field's tiles the section map's at the camera.
 - The player (`src/play/player.js`, the shared `maps-run` page) draws the field (lines 0-191) as the
-  PPU draws it; the trail is the player's place `$62:$61`, `$6A:$69`. Checked on
+  PPU draws it; the trail is the player's place `$62:$61`, `$6A:$69`.
+- Off the map inside a round's span (a part's clear screen, a part loading, a fade) the window keeps
+  its last place and shows what the game shows there, drawn from the same PPU state (until
+  2026-11-29 it was left black: the user asked to see the real screen). `src/public.ts` keeps the CHR
+  banks of every frame the page plays (97 of 128). Checked on :4100: frame 4 242 shows "STAGE 1-2
+  CLEAR" in the window. Checked on
   `http://127.0.0.1:4378/` (launch.json `maps-tiny-toon-adventures`, started by hand: the preview
   limit was full): the game's frame sits on the map with no seam (round 1 at 1×, 2026-11-22).
 - The camera in every section of the run (`src/experiments/camera-range.ts`): x from 0 to
@@ -318,7 +323,7 @@ Measured on the run (`hack-try.ts`, the game beside the game with it):
 
 - `src/content/games.ts`: the entry `tiny-toon-adventures` (before `ducktales`) with Run, Maps, Hacks
   and Objects; `src/components/site/model.ts`: a RELEASES row (2026-11-22). No art (debt).
-- `public/maps/tiny-toon-adventures` (`src/public.ts`: no PRG, 95 of 128 CHR banks; then
+- `public/maps/tiny-toon-adventures` (`src/public.ts`: no PRG, 97 of 128 CHR banks; then
   `scripts/repack-maps-png.mjs`), `public/art/tiny-toon-adventures` (`src/previews.ts`: run.mp4,
   maps.webp; `src/objects-preview.ts`: objects.webp), `public/hacks/tiny-toon-adventures`.
 - Checked on :4100 (2026-11-22): the game's page and Run, Maps, Hacks, Objects all answer 200 and

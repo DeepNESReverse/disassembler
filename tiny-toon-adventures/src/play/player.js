@@ -96,12 +96,8 @@ const run = {
   last: { x: 0, y: 0 },
   draw(f, ctx) {
     if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
-    // Off the map (a fade, the screen between scenes) the window keeps its place, dark.
-    if (!state[1]) {
-      px.fill(0xff000000);
-      ctx.putImageData(image, 0, 0);
-      return run.last;
-    }
+    // Off the map (a part's clear screen, a part loading, a fade) the window keeps its place and shows
+    // what the game shows there: the frame is drawn from the PPU's state all the same.
     const ctrl = state[6], mask = state[7];
     const backdrop = rgb(pal(0));
     const bgTable = (ctrl & 0x10) << 8;
@@ -160,7 +156,7 @@ const run = {
     }
     ctx.putImageData(image, 0, 0);
     // Where the field lies on the scene's map: the camera (src/take-pack.ts).
-    run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
+    if (state[1]) run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
     return run.last;
   },
   writesOf(f, each) {

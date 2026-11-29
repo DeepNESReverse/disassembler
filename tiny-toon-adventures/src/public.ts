@@ -26,19 +26,34 @@ const rom = romFile();
 const chr = rom.subarray(16 + rom[4] * 0x4000, 16 + rom[4] * 0x4000 + rom[5] * 0x2000);
 const keep = new Uint8Array(chr.length / 0x400);
 
-// The run's: every bank of the field's runs on a shown frame.
+// The run's: every bank of the field's runs on a frame the page plays — a page level is played from
+// the first frame it is shown on the map to the last (src/play/player.js `load`), and the frames
+// between (a part's clear screen, a part loading) are drawn as the game drew them.
 const take = gunzipSync(readFileSync(resolve(levels, 'take.bin.gz')));
 const frames = take.readUInt32LE(4), size = take.readUInt16LE(8);
 if (size !== SIZE) throw new Error(`take.bin.gz state is ${size} bytes, the layout ${SIZE}`);
 const s = new Uint8Array(size);
-for (let f = 0, o = 10; f <= frames; f++) {
-  const count = take.readUInt16LE(o);
-  o += 2;
-  for (let k = 0; k < count; k++, o += 3) s[take.readUInt16LE(o)] = take[o + 2];
-  o += 2 + 2 * take.readUInt16LE(o);
-  if (!s[1]) continue;
+const walk = (each: (f: number) => void) => {
+  s.fill(0);
+  for (let f = 0, o = 10; f <= frames; f++) {
+    const count = take.readUInt16LE(o);
+    o += 2;
+    for (let k = 0; k < count; k++, o += 3) s[take.readUInt16LE(o)] = take[o + 2];
+    o += 2 + 2 * take.readUInt16LE(o);
+    each(f);
+  }
+};
+const first = new Map<number, number>(), last = new Map<number, number>();
+walk((f) => {
+  if (!s[1] || !s[0]) return;
+  if (!first.has(s[0])) first.set(s[0], f);
+  last.set(s[0], f);
+});
+const spans = [...first].map(([n, a]) => [a, last.get(n)!]);
+walk((f) => {
+  if (!spans.some(([a, b]) => f >= a && f <= b)) return;
   for (let r = 0; r < s[12]; r++) for (let i = 0; i < 8; i++) keep[s[BANKS + 9 * r + 1 + i]] = 1;
-}
+});
 const chrOut = new Uint8Array(chr.length);
 for (let b = 0; b < keep.length; b++) if (keep[b]) chrOut.set(chr.subarray(b * 0x400, b * 0x400 + 0x400), b * 0x400);
 writeFileSync(resolve(out, 'cart.bin.gz'), gzipSync(chrOut, { level: 9 }));

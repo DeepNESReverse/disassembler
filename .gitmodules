@@ -118,3 +118,9 @@
 [submodule "front-line/libs/maps-run"]
 	path = front-line/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "tiny-toon-adventures/libs/nes"]
+	path = tiny-toon-adventures/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "tiny-toon-adventures/libs/maps-run"]
+	path = tiny-toon-adventures/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run
