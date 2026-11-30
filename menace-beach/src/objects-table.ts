@@ -40,6 +40,11 @@ const objects = [...kinds]
       ({ w, h } = size(join(OUT, img)));
     }
     const k = KINDS[kind] ?? { name: 'unnamed', group: 'other' };
+    // The hero is slot 0, which the sweeps leave out (they count slots 1-15): he is in every world.
+    if (kind === 0) {
+      rows.length = 0;
+      worlds.splice(0, worlds.length, ...[...worldOf.values()]);
+    }
     return {
       kind,
       id: `$${hex}`,
@@ -49,7 +54,7 @@ const objects = [...kinds]
       worth: null,
       count: rows.length,
       sections: worlds,
-      note: `kind $${hex} (\`$04D0,X\`); ${rows.length ? `made ${rows.length} times in the camera sweeps` : 'met in the TAS only'}${source ? `, drawn from ${source.startsWith('tas') ? 'the TAS' : `the sweep of area ${Number(source.slice(0, 2))}`}` : ', never drawn'}`,
+      note: kind === 0 ? 'slot 0, the hero, in every world' : `kind $${hex} (\`$04D0,X\`); ${rows.length ? `made ${rows.length} times in the camera sweeps` : 'met in the TAS only'}${source ? `, drawn from ${source.startsWith('tas') ? 'the TAS' : `the sweep of area ${Number(source.slice(0, 2))}`}` : ', never drawn'}`,
       img,
       w,
       h,

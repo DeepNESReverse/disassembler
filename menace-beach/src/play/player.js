@@ -3,7 +3,8 @@
 // Dimon12321's TAS covers worlds 1-3 only and is not packed for the page.
 import { mountRunPage } from '/src/maps-run/run-page.js';
 
-const LEVELS = '/levels/';
+/** On xrom.dev the page's files lie beside it (src/public.ts sets MAPS_PUBLIC); here, under /levels/. */
+const LEVELS = window.MAPS_PUBLIC ? '' : '/levels/';
 /** The page's levels (src/maps.ts → maps.json). */
 const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
 
