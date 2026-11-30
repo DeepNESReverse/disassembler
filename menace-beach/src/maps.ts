@@ -41,13 +41,18 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const looks = new Map<number, Look>(
     (JSON.parse(readFileSync(join(dir, 'areas.json'), 'utf8')) as { area: number; look: Look }[]).map((a) => [a.area, a.look])
   );
+  const levels: { n: number; label: string; src: string; w: number; h: number; area: number }[] = [];
   for (const { area, name } of WORLDS) {
     // The table points two bytes before a list's first block (the `$FFFF` mark's place), as `$85AB` reads it.
     const pointers = listAt(areaList(area) - 2);
     const look = looks.get(area);
     if (!look) continue;
     const { pixels, width, height } = drawList(pointers, look);
-    writeFileSync(join(dir, `area-${String(area).padStart(2, '0')}.png`), encodePng(pixels, width, height, 1));
+    const src = `area-${String(area).padStart(2, '0')}.png`;
+    writeFileSync(join(dir, src), encodePng(pixels, width, height, 1));
+    // The page's levels: the twelve worlds (the end's one black block and area 23 are left off it).
+    if (name.startsWith('World')) levels.push({ n: levels.length + 1, label: name, src, w: width, h: height, area });
     console.log(`${name} (area ${area}): list $${areaList(area).toString(16)}, ${pointers.length} blocks, ${width}×${height}`);
   }
+  writeFileSync(join(dir, 'maps.json'), JSON.stringify({ levels }, null, 1));
 }

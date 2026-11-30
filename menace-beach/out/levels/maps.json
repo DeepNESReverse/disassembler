@@ -1,0 +1,100 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "label": "World 1",
+   "src": "area-02.png",
+   "w": 2560,
+   "h": 192,
+   "area": 2
+  },
+  {
+   "n": 2,
+   "label": "World 2",
+   "src": "area-04.png",
+   "w": 2688,
+   "h": 192,
+   "area": 4
+  },
+  {
+   "n": 3,
+   "label": "World 3",
+   "src": "area-06.png",
+   "w": 3072,
+   "h": 192,
+   "area": 6
+  },
+  {
+   "n": 4,
+   "label": "World 4",
+   "src": "area-07.png",
+   "w": 2752,
+   "h": 192,
+   "area": 7
+  },
+  {
+   "n": 5,
+   "label": "World 5",
+   "src": "area-09.png",
+   "w": 2048,
+   "h": 192,
+   "area": 9
+  },
+  {
+   "n": 6,
+   "label": "World 6",
+   "src": "area-10.png",
+   "w": 2816,
+   "h": 192,
+   "area": 10
+  },
+  {
+   "n": 7,
+   "label": "World 7",
+   "src": "area-12.png",
+   "w": 2560,
+   "h": 192,
+   "area": 12
+  },
+  {
+   "n": 8,
+   "label": "World 8",
+   "src": "area-13.png",
+   "w": 2592,
+   "h": 192,
+   "area": 13
+  },
+  {
+   "n": 9,
+   "label": "World 9",
+   "src": "area-15.png",
+   "w": 3040,
+   "h": 192,
+   "area": 15
+  },
+  {
+   "n": 10,
+   "label": "World 10",
+   "src": "area-16.png",
+   "w": 2432,
+   "h": 192,
+   "area": 16
+  },
+  {
+   "n": 11,
+   "label": "World 11",
+   "src": "area-18.png",
+   "w": 2528,
+   "h": 192,
+   "area": 18
+  },
+  {
+   "n": 12,
+   "label": "World 12",
+   "src": "area-20.png",
+   "w": 1920,
+   "h": 192,
+   "area": 20
+  }
+ ]
+}
