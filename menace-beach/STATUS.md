@@ -158,3 +158,26 @@ frame of the run.
 - **Names** (`src/kinds.ts`) are from the pictures alone, for the user to check. The table:
   `src/objects-table.ts` → `out/levels/kinds.json`, `out/levels/kinds/<id>.png`; a sheet of it,
   `out/levels/objects-table.png`.
+
+## 8. Hacks: the known codes, then ours (`fceux/KNOWN-CODES.md`)
+
+- **Known codes.** GameHacking.org lists no game by that name in the app's browser; TCRF and Data
+  Crystal stand behind a Cloudflare check (not got round); TASVideos has no resources page. The codes
+  came from Almar's Guides (a compiled list for the USA cartridge, no credits). All proved here
+  (`src/experiments/known-codes-try.ts`, `gg-compare-proof.ts`): the level skip `EIKNOGEY`, infinite
+  health `AAVVZPST`/`PAVVZPST` (the hit's `SBC $11` at `$E16A`; it saves the hero from world 3's fat
+  man too), the jump in midair, and the RAM codes for health (`$0510`, slot 0's), energy and lives
+  (`$0176`). "Infinite Health And One Hit Kill" kills the hero on his first hit alone (`CPX #$E5`
+  never holds); with `AAVVZPST`, as its "this must be enabled" says, it reads `CPX #$00 / BEQ $E173`
+  and works. Every compare is read in bank 0 only. Details: `fceux/KNOWN-CODES.md`.
+- **The hero's health is `$0510`** (slot 0 of the objects' health column; `$E166-$E170` takes a hit's
+  damage `$11` off any object's), not the script global `$0174`, which only mirrors it for the
+  status bar — why holding `$0174` (§4) kept nothing.
+- **Level select (ours).** The game sets the area `$0001` from a script operand at `$9A23` (bank 0,
+  `01`, movie frame 49: `$D4FF LDA $00 / STA $01`) and moves it on by one as the hero is sent in from a
+  cut scene. A Genie code there names the area: one less than a world that follows a cut scene, the
+  world's own for 4, 6, 8, 10 (which follow another world), 21 for the end, 23 for the unused room —
+  `src/experiments/level-select-try.ts` started the game in each (stills). Read once in the whole
+  run, in bank 0 (`gg-compare-proof.ts PAXPUZPA`).
+- **The unused room** (TCRF's "first address to 17": `$0001` = $17 = 23): area 23, eight blocks of
+  sewer with skulls on ledges, its own lives count ("× 6"). Reached by the level select's `YPXPUZPA`.
