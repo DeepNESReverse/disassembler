@@ -1,0 +1,1051 @@
+{
+ "words": {
+  "intro": "Everything the game makes in its twelve worlds, kind by kind, read from the cartridge and drawn as the game draws it. The game runs its objects as scripts: sixteen slots, each with a kind byte the making script gives; the sprite drawer is called slot by slot, so each picture is the slot’s own sprites. Counted with the camera driven through each world from RAM.",
+  "place": "made in the sweeps",
+  "where": "world",
+  "groups": {
+   "hero": "The hero.",
+   "boss": "The boss.",
+   "enemy": "Enemies.",
+   "gear": "What lies about and is picked up.",
+   "hazard": "Traps.",
+   "other": "Everything else: the scripts that run a world, scenery that moves, effects."
+  }
+ },
+ "objects": [
+  {
+   "kind": 0,
+   "id": "$00",
+   "name": "the hero on his skateboard",
+   "group": "hero",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    10
+   ],
+   "note": "kind $00 (`$04D0,X`); made 1 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/00.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 1,
+   "id": "$01",
+   "name": "no sprites (a world’s script)",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 20,
+   "sections": [
+    1,
+    3,
+    7,
+    10
+   ],
+   "note": "kind $01 (`$04D0,X`); made 20 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/01.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 2,
+   "id": "$02",
+   "name": "a red bottle",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 32,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "note": "kind $02 (`$04D0,X`); made 32 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/02.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 3,
+   "id": "$03",
+   "name": "a ninja",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 78,
+   "sections": [
+    1,
+    3,
+    7,
+    10
+   ],
+   "note": "kind $03 (`$04D0,X`); made 78 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/03.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 5,
+   "id": "$05",
+   "name": "a flame (world 2’s title card)",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 0,
+   "sections": [],
+   "note": "kind $05 (`$04D0,X`); met in the TAS only, drawn from the TAS",
+   "img": "kinds/05.png",
+   "w": 32,
+   "h": 64
+  },
+  {
+   "kind": 6,
+   "id": "$06",
+   "name": "a flame (world 3’s title card)",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 0,
+   "sections": [],
+   "note": "kind $06 (`$04D0,X`); met in the TAS only, drawn from the TAS",
+   "img": "kinds/06.png",
+   "w": 32,
+   "h": 64
+  },
+  {
+   "kind": 11,
+   "id": "$0b",
+   "name": "a face peering out",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 0,
+   "sections": [],
+   "note": "kind $0b (`$04D0,X`); met in the TAS only, drawn from the TAS",
+   "img": "kinds/0b.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 12,
+   "id": "$0c",
+   "name": "a small yellow block",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    2,
+    4,
+    6,
+    9
+   ],
+   "note": "kind $0c (`$04D0,X`); made 6 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/0c.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 13,
+   "id": "$0d",
+   "name": "a bomb with a lit fuse",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    2,
+    3,
+    6,
+    7,
+    8,
+    10
+   ],
+   "note": "kind $0d (`$04D0,X`); made 6 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/0d.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 14,
+   "id": "$0e",
+   "name": "drops",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    2,
+    4
+   ],
+   "note": "kind $0e (`$04D0,X`); made 2 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/0e.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 15,
+   "id": "$0f",
+   "name": "a spark",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 10,
+   "sections": [
+    2,
+    4
+   ],
+   "note": "kind $0f (`$04D0,X`); made 10 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/0f.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 17,
+   "id": "$11",
+   "name": "a cloud",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    1,
+    3
+   ],
+   "note": "kind $11 (`$04D0,X`); made 6 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/11.png",
+   "w": 32,
+   "h": 16
+  },
+  {
+   "kind": 18,
+   "id": "$12",
+   "name": "a fire hydrant",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    1,
+    3,
+    7,
+    10
+   ],
+   "note": "kind $12 (`$04D0,X`); made 6 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/12.png",
+   "w": 8,
+   "h": 32
+  },
+  {
+   "kind": 19,
+   "id": "$13",
+   "name": "a manhole",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 37,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "note": "kind $13 (`$04D0,X`); made 37 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/13.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 20,
+   "id": "$14",
+   "name": "a banana",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 4,
+   "sections": [
+    1,
+    3,
+    4
+   ],
+   "note": "kind $14 (`$04D0,X`); made 4 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/14.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 21,
+   "id": "$15",
+   "name": "a clown with a balloon",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    1,
+    3,
+    7,
+    10
+   ],
+   "note": "kind $15 (`$04D0,X`); made 8 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/15.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 22,
+   "id": "$16",
+   "name": "a balloon on a string",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    10
+   ],
+   "note": "kind $16 (`$04D0,X`); made 1 times in the camera sweeps, drawn from the sweep of area 16",
+   "img": "kinds/16.png",
+   "w": 8,
+   "h": 32
+  },
+  {
+   "kind": 23,
+   "id": "$17",
+   "name": "a white dog",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    3,
+    7
+   ],
+   "note": "kind $17 (`$04D0,X`); made 5 times in the camera sweeps, drawn from the sweep of area 6",
+   "img": "kinds/17.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 25,
+   "id": "$19",
+   "name": "a gull",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 12,
+   "sections": [
+    5,
+    8,
+    11
+   ],
+   "note": "kind $19 (`$04D0,X`); made 12 times in the camera sweeps, drawn from the sweep of area 9",
+   "img": "kinds/19.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 26,
+   "id": "$1a",
+   "name": "a small red bird",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 8,
+   "sections": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "note": "kind $1a (`$04D0,X`); made 8 times in the camera sweeps, drawn from the sweep of area 9",
+   "img": "kinds/1a.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 27,
+   "id": "$1b",
+   "name": "a white streak (a drip)",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 62,
+   "sections": [
+    2,
+    4,
+    5,
+    6,
+    9,
+    11,
+    12
+   ],
+   "note": "kind $1b (`$04D0,X`); made 62 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/1b.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 28,
+   "id": "$1c",
+   "name": "a red pipe mouth",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 10,
+   "sections": [
+    2,
+    4,
+    6,
+    9
+   ],
+   "note": "kind $1c (`$04D0,X`); made 10 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/1c.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 29,
+   "id": "$1d",
+   "name": "a yellow horn",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 22,
+   "sections": [
+    2,
+    4,
+    6,
+    9
+   ],
+   "note": "kind $1d (`$04D0,X`); made 22 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/1d.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 30,
+   "id": "$1e",
+   "name": "a small red dome",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 11,
+   "sections": [
+    2,
+    4,
+    9
+   ],
+   "note": "kind $1e (`$04D0,X`); made 11 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/1e.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 31,
+   "id": "$1f",
+   "name": "the fat man",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 15,
+   "sections": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10
+   ],
+   "note": "kind $1f (`$04D0,X`); made 15 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/1f.png",
+   "w": 24,
+   "h": 48
+  },
+  {
+   "kind": 33,
+   "id": "$21",
+   "name": "a black and white wedge",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 0,
+   "sections": [],
+   "note": "kind $21 (`$04D0,X`); met in the TAS only, drawn from the TAS",
+   "img": "kinds/21.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 34,
+   "id": "$22",
+   "name": "a white bar",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 47,
+   "sections": [
+    2,
+    4,
+    6,
+    9
+   ],
+   "note": "kind $22 (`$04D0,X`); made 47 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/22.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 35,
+   "id": "$23",
+   "name": "a white bar",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 5,
+   "sections": [
+    6,
+    9
+   ],
+   "note": "kind $23 (`$04D0,X`); made 5 times in the camera sweeps, drawn from the sweep of area 10",
+   "img": "kinds/23.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 38,
+   "id": "$26",
+   "name": "no sprites",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    3,
+    6,
+    7
+   ],
+   "note": "kind $26 (`$04D0,X`); made 3 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/26.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 39,
+   "id": "$27",
+   "name": "black squares",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 18,
+   "sections": [
+    2,
+    4,
+    6,
+    9
+   ],
+   "note": "kind $27 (`$04D0,X`); made 18 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/27.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "kind": 40,
+   "id": "$28",
+   "name": "a small dark figure",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 0,
+   "sections": [],
+   "note": "kind $28 (`$04D0,X`); met in the TAS only, drawn from the TAS",
+   "img": "kinds/28.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 41,
+   "id": "$29",
+   "name": "no sprites",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 11,
+   "sections": [
+    5,
+    8,
+    11
+   ],
+   "note": "kind $29 (`$04D0,X`); made 11 times in the camera sweeps, drawn from the sweep of area 9",
+   "img": "kinds/29.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 42,
+   "id": "$2a",
+   "name": "a fish’s head with teeth",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 9,
+   "sections": [
+    5,
+    8
+   ],
+   "note": "kind $2a (`$04D0,X`); made 9 times in the camera sweeps, drawn from the sweep of area 9",
+   "img": "kinds/2a.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 43,
+   "id": "$2b",
+   "name": "a red ball",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 197,
+   "sections": [
+    1,
+    3,
+    7,
+    10
+   ],
+   "note": "kind $2b (`$04D0,X`); made 197 times in the camera sweeps, drawn from the sweep of area 2",
+   "img": "kinds/2b.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 44,
+   "id": "$2c",
+   "name": "a heart",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 10,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    8
+   ],
+   "note": "kind $2c (`$04D0,X`); made 10 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/2c.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 45,
+   "id": "$2d",
+   "name": "unnamed",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 11,
+   "sections": [
+    5,
+    8
+   ],
+   "note": "kind $2d (`$04D0,X`); made 11 times in the camera sweeps, never drawn",
+   "img": null,
+   "w": 0,
+   "h": 0
+  },
+  {
+   "kind": 46,
+   "id": "$2e",
+   "name": "no sprites",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 0,
+   "sections": [],
+   "note": "kind $2e (`$04D0,X`); met in the TAS only, drawn from the TAS",
+   "img": "kinds/2e.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 47,
+   "id": "$2f",
+   "name": "a horned red demon (world 12)",
+   "group": "boss",
+   "item": false,
+   "worth": null,
+   "count": 1,
+   "sections": [
+    12
+   ],
+   "note": "kind $2f (`$04D0,X`); made 1 times in the camera sweeps, drawn from the sweep of area 20",
+   "img": "kinds/2f.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "kind": 48,
+   "id": "$30",
+   "name": "a floating skull",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    2,
+    4,
+    6,
+    7,
+    9,
+    11
+   ],
+   "note": "kind $30 (`$04D0,X`); made 6 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/30.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 49,
+   "id": "$31",
+   "name": "a strong man",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 33,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "note": "kind $31 (`$04D0,X`); made 33 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/31.png",
+   "w": 24,
+   "h": 48
+  },
+  {
+   "kind": 50,
+   "id": "$32",
+   "name": "no sprites",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 12,
+   "sections": [
+    12
+   ],
+   "note": "kind $32 (`$04D0,X`); made 12 times in the camera sweeps, drawn from the sweep of area 20",
+   "img": "kinds/32.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 52,
+   "id": "$34",
+   "name": "a bat",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 10,
+   "sections": [
+    4,
+    6,
+    9
+   ],
+   "note": "kind $34 (`$04D0,X`); made 10 times in the camera sweeps, drawn from the sweep of area 7",
+   "img": "kinds/34.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 53,
+   "id": "$35",
+   "name": "a karate fighter",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 64,
+   "sections": [
+    2,
+    4,
+    6,
+    9
+   ],
+   "note": "kind $35 (`$04D0,X`); made 64 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/35.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 54,
+   "id": "$36",
+   "name": "a strong man in green",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 32,
+   "sections": [
+    5,
+    8,
+    11
+   ],
+   "note": "kind $36 (`$04D0,X`); made 32 times in the camera sweeps, drawn from the sweep of area 9",
+   "img": "kinds/36.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "kind": 55,
+   "id": "$37",
+   "name": "a yellow box",
+   "group": "gear",
+   "item": true,
+   "worth": null,
+   "count": 11,
+   "sections": [
+    2,
+    4,
+    9
+   ],
+   "note": "kind $37 (`$04D0,X`); made 11 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/37.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 56,
+   "id": "$38",
+   "name": "red lips",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    5
+   ],
+   "note": "kind $38 (`$04D0,X`); made 2 times in the camera sweeps, drawn from the sweep of area 9",
+   "img": "kinds/38.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 57,
+   "id": "$39",
+   "name": "a white speck",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    5,
+    8,
+    11
+   ],
+   "note": "kind $39 (`$04D0,X`); made 3 times in the camera sweeps, drawn from the sweep of area 9",
+   "img": "kinds/39.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 58,
+   "id": "$3a",
+   "name": "a puff of smoke",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    1,
+    3,
+    7,
+    10
+   ],
+   "note": "kind $3a (`$04D0,X`); made 6 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/3a.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 59,
+   "id": "$3b",
+   "name": "a green frog",
+   "group": "enemy",
+   "item": false,
+   "worth": null,
+   "count": 6,
+   "sections": [
+    2,
+    4,
+    9
+   ],
+   "note": "kind $3b (`$04D0,X`); made 6 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/3b.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "kind": 60,
+   "id": "$3c",
+   "name": "a flame",
+   "group": "hazard",
+   "item": false,
+   "worth": null,
+   "count": 2,
+   "sections": [
+    12
+   ],
+   "note": "kind $3c (`$04D0,X`); made 2 times in the camera sweeps, drawn from the sweep of area 20",
+   "img": "kinds/3c.png",
+   "w": 8,
+   "h": 16
+  },
+  {
+   "kind": 61,
+   "id": "$3d",
+   "name": "a white ring",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 47,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "note": "kind $3d (`$04D0,X`); made 47 times in the camera sweeps, drawn from the sweep of area 9",
+   "img": "kinds/3d.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 63,
+   "id": "$3f",
+   "name": "unnamed",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 3,
+   "sections": [
+    4,
+    9
+   ],
+   "note": "kind $3f (`$04D0,X`); made 3 times in the camera sweeps, never drawn",
+   "img": null,
+   "w": 0,
+   "h": 0
+  },
+  {
+   "kind": 66,
+   "id": "$42",
+   "name": "no picture",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 12,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "note": "kind $42 (`$04D0,X`); made 12 times in the camera sweeps, never drawn",
+   "img": null,
+   "w": 0,
+   "h": 0
+  },
+  {
+   "kind": 70,
+   "id": "$46",
+   "name": "a horn",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 35,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "note": "kind $46 (`$04D0,X`); made 35 times in the camera sweeps, drawn from the sweep of area 15",
+   "img": "kinds/46.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "kind": 74,
+   "id": "$4a",
+   "name": "a red bug",
+   "group": "other",
+   "item": false,
+   "worth": null,
+   "count": 15,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "note": "kind $4a (`$04D0,X`); made 15 times in the camera sweeps, drawn from the TAS",
+   "img": "kinds/4a.png",
+   "w": 16,
+   "h": 16
+  }
+ ]
+}

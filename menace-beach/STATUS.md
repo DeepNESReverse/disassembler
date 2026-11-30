@@ -134,3 +134,27 @@ frame of the run.
   at camera 1 312 (the game's own flash; the next frame is the map again). The end (area 21) and
   area 23 are a screen or less and are not swept. The end's picture (the hero and the girl at Alex's)
   is not drawn from a block list: its one block is black.
+
+## 7. The objects (`src/objects.ts`, `src/objects-table.ts`, `src/kinds.ts`)
+
+- **Made by scripts.** The interpreter runs 16 objects; a script makes one by `$D870-$D8AE`: its
+  script pointer and place from the script's operands, its kind from `$2A` into `$04D0,X`
+  (`src/who-writes.ts 130 700 4d0 4df`: the kinds' bytes come from script code all over the ROM). No
+  table says where things stand: the scripts place them as the camera comes.
+- **The drawer** is called slot by slot from `$D6C0` with the slot's screen x and y
+  (`$D6D5`: `$0570,X` → X, `$0580,X` → Y, `JSR $8886`; `$10` = the slot): the sprite-page bytes
+  written between `$8886` and `$D6E2` are the slot's. A picture is those sprites drawn through the
+  CHR banks of their own lines (the status bar above the split has others: drawn with the end of the
+  frame's banks they came out as the bar's letters).
+- **Counted by sweeps.** Each world entered as for the check (§6), the hero kept alive and left
+  standing, the objects alive, the camera driven right 2 px a frame to the list's end
+  (`src/objects.ts`): every slot whose kind changes is an object made, with its kind, frame and place
+  (the camera + screen x, screen y − 38). 973 made in the twelve worlds (`out/levels/objects.json`,
+  `objects.txt`). World 9's sweep stopped at camera 1 496 of 2 784 (the camera held there): its last
+  part is not counted.
+- **Pictures.** The first frame each kind stands wholly in view, in each sweep, and in the TAS (the
+  fights the sweep leaves out: `objects.ts --tas 130:5300`): `out/levels/kinds-raw`. 55 kinds, 52
+  drawn; `$01 $26 $29 $2E $32` are never drawn (scripts that run a world), `$2D $3F $42` not caught.
+- **Names** (`src/kinds.ts`) are from the pictures alone, for the user to check. The table:
+  `src/objects-table.ts` → `out/levels/kinds.json`, `out/levels/kinds/<id>.png`; a sheet of it,
+  `out/levels/objects-table.png`.

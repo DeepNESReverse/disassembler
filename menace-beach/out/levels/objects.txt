@@ -1,0 +1,12 @@
+area 2: camera 2304, 87 made, kinds 3d 12 1 3a 46 4a 42 2 3 11 13 31 14 2c 15 2b; pictured 10
+area 4: camera 2432, 95 made, kinds 1c 3d 1b 1d 37 3b 1e 2c 46 4a 42 2 c 35 30 22 31 13 27 d e f; pictured 17
+area 6: camera 2818, 82 made, kinds 3d 3 11 46 4a 42 2 13 1 26 31 1f 14 d 2c 17 15 2b 12 3a; pictured 14
+area 7: camera 2496, 98 made, kinds 3d 22 1b 35 13 34 37 46 4a 42 2 14 1e 31 1c 2c 1d 3f e f 30 27 c 3b 1f; pictured 19
+area 9: camera 1794, 43 made, kinds 3d 46 4a 42 2 19 29 2d 36 2a 38 39 1a 1f 1b; pictured 11
+area 10: camera 2562, 91 made, kinds 3d 35 2 1b 46 4a 42 31 1a 23 27 1f d 30 26 34 22 c 1d 1c; pictured 15
+area 12: camera 2304, 61 made, kinds 3d 3 1 46 4a 42 2 17 31 1a d 26 15 2b 13 12 3a 1f 30; pictured 15
+area 13: camera 2338, 56 made, kinds 3d 19 2d 36 29 46 4a 42 2 2a 1a 31 39 d 1f 13 2c; pictured 10
+area 15: camera 1496, 87 made, kinds 3d 27 1b 22 34 1d 46 4a 42 2 31 30 13 37 35 23 1c 3b c 1e 3f; pictured 16
+area 16: camera 2176, 195 made, kinds 0 1 3d 13 3 46 2b 4a 42 2 16 31 d 1f 12 3a 15; pictured 12
+area 18: camera 2272, 53 made, kinds 3d 13 30 46 4a 42 2 31 1b 36 39 19 29; pictured 8
+area 20: camera 1666, 25 made, kinds 3d 32 46 4a 42 2 31 2f 1b 3c; pictured 4
