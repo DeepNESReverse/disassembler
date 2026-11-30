@@ -59,3 +59,26 @@ either way (`src/experiments/shift-search.ts`) does not save him: the lives go o
 instead. So the two emulators do not part by a lag frame; the likely cause is the counter above —
 NesHawk's cycles are not FCEUX's, so the random numbers, and world 3's enemies, differ.
 Worlds 1 and 2 play as the author made them.
+
+## 4. Our own way through the worlds (`src/walk.ts`) — in progress
+
+For the maps past world 3 (and world 3 itself, which FCEUX loses), the hero walks on his own from a
+frame of the run.
+- **Hearts and lives.** The hearts are the script global `$0174` (15 = three, a hit takes 6; the
+  script's `$E5B7 STA $0160,Y` stores them), the lives `$0176`. Answered as full on reads
+  (`Machine.pins`) he still died: the game wrote 0. Put back after every instruction, a hit no longer
+  kills him. World 3's fat man still does: he picks the hero up and carries him off, a scripted death
+  that does not go through the hearts (`walk.ts --shots 4990:5150:16`).
+- **The world number** `$0044` is a script variable (0 for world 1), added to by `$E363` as a world
+  ends (movie frame 1996): set to world − 2 just before, the next world is the one wanted.
+- **The objects.** The interpreter walks 16 objects a frame (the current one in `$10`,
+  `src/experiments/object-loop.ts`); `$04D0,X` is each one's kind, `$FF` free. Slot 0 is the hero
+  (kind `$00`; `$04`-`$06` on the world title cards). Freed through `$04D0` an object is gone
+  (`src/experiments/slot-kill-try.ts`; `$90,X`/`$A0,X` and `$0540,X` are rewritten by the script and
+  do nothing). `src/experiments/object-kinds.ts` lists the kinds of worlds 1-3.
+- **But a world ends on its enemies.** World 1's street goes round and round (the blue house with the
+  green door comes back): its end, the green house with the white door, comes only after the TAS
+  beats the last two enemies (kinds `$01` and `$11` gone at 1 803-1 806, kind `$02` — the door —
+  there from 1 800, `$0160 = $AF` at 1 882, "WORLD COMPLETED!"). Freed objects are not beaten, so a
+  walk that frees them never reaches the door. The walk with B (the TAS's attack) and no freeing
+  beats them but gets stuck at crates for hundreds of frames.
