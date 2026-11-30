@@ -1,0 +1,197 @@
+{
+  "game": "Menace Beach",
+  "for": "the USA cartridge",
+  "roms": [
+    "23670de9b3e5b6bee81f4515999cd13a2ffa02d0"
+  ],
+  "source": "menace-beach/STATUS.md §8, fceux/GAME-GENIE.md",
+  "cheats": [
+    {
+      "id": "level-skip",
+      "name": "B + Select skips the area",
+      "note": "the known code (Almar’s Guides), §8",
+      "genie": [
+        "EIKNOGEY"
+      ]
+    },
+    {
+      "id": "health",
+      "name": "Infinite health",
+      "note": "a hit takes nothing (Almar’s Guides), §8",
+      "genie": [
+        "AAVVZPST"
+      ]
+    },
+    {
+      "id": "health-ram",
+      "name": "Infinite health (RAM)",
+      "note": "the hero’s health `$0510` held full (Almar’s Guides), §8",
+      "ram": [
+        {
+          "address": "$0510",
+          "value": 31
+        }
+      ]
+    },
+    {
+      "id": "one-hit-kill",
+      "name": "Enemies die on one hit",
+      "needs": [
+        "health"
+      ],
+      "note": "with infinite health, as its source says; alone it kills the hero too (Almar’s Guides), §8",
+      "genie": [
+        "ETVVPOAL",
+        "EYVVLPPP",
+        "TAVVGPEL",
+        "XTVVIPZE"
+      ]
+    },
+    {
+      "id": "midair-jump",
+      "name": "Jump in midair",
+      "note": "A lifts the hero again in the air (Almar’s Guides), §8",
+      "genie": [
+        "OZKYPGSX",
+        "XAKYZGZT"
+      ]
+    },
+    {
+      "id": "lives",
+      "name": "Infinite lives",
+      "note": "the lives `$0176` held at 9 (Almar’s Guides), §8",
+      "ram": [
+        {
+          "address": "$0176",
+          "value": 9
+        }
+      ]
+    },
+    {
+      "id": "start-world-1",
+      "name": "Start in world 1",
+      "pick": "start",
+      "note": "ours: the opening script’s area at `$9A23`, §8",
+      "genie": [
+        "PAXPUZPA"
+      ]
+    },
+    {
+      "id": "start-world-2",
+      "name": "Start in world 2",
+      "pick": "start",
+      "note": "ours: the opening script’s area at `$9A23`, §8",
+      "genie": [
+        "LAXPUZPA"
+      ]
+    },
+    {
+      "id": "start-world-3",
+      "name": "Start in world 3",
+      "pick": "start",
+      "note": "ours: the opening script’s area at `$9A23`, §8",
+      "genie": [
+        "IAXPUZPA"
+      ]
+    },
+    {
+      "id": "start-world-4",
+      "name": "Start in world 4",
+      "pick": "start",
+      "note": "ours: the opening script’s area at `$9A23`, §8",
+      "genie": [
+        "YAXPUZPA"
+      ]
+    },
+    {
+      "id": "start-world-5",
+      "name": "Start in world 5",
+      "pick": "start",
+      "note": "ours: the opening script’s area at `$9A23`, §8",
+      "genie": [
+        "AAXPUZPE"
+      ]
+    },
+    {
+      "id": "start-world-6",
+      "name": "Start in world 6",
+      "pick": "start",
+      "note": "ours: the opening script’s area at `$9A23`, §8",
+      "genie": [
+        "ZAXPUZPE"
+      ]
+    },
+    {
+      "id": "start-world-7",
+      "name": "Start in world 7",
+      "pick": "start",
+      "note": "ours: the opening script’s area at `$9A23`, §8",
+      "genie": [
+        "LAXPUZPE"
+      ]
+    },
+    {
+      "id": "start-world-8",
+      "name": "Start in world 8",
+      "pick": "start",
+      "note": "ours: the opening script’s area at `$9A23`, §8",
+      "genie": [
+        "IAXPUZPE"
+      ]
+    },
+    {
+      "id": "start-world-9",
+      "name": "Start in world 9",
+      "pick": "start",
+      "note": "ours: the opening script’s area at `$9A23`, §8",
+      "genie": [
+        "TAXPUZPE"
+      ]
+    },
+    {
+      "id": "start-world-10",
+      "name": "Start in world 10",
+      "pick": "start",
+      "note": "ours: the opening script’s area at `$9A23`, §8",
+      "genie": [
+        "APXPUZPA"
+      ]
+    },
+    {
+      "id": "start-world-11",
+      "name": "Start in world 11",
+      "pick": "start",
+      "note": "ours: the opening script’s area at `$9A23`, §8",
+      "genie": [
+        "PPXPUZPA"
+      ]
+    },
+    {
+      "id": "start-world-12",
+      "name": "Start in world 12",
+      "pick": "start",
+      "note": "ours: the opening script’s area at `$9A23`, §8",
+      "genie": [
+        "LPXPUZPA"
+      ]
+    },
+    {
+      "id": "start-the-end",
+      "name": "Start in the end",
+      "pick": "start",
+      "note": "ours: the opening script’s area at `$9A23`, §8",
+      "genie": [
+        "IPXPUZPA"
+      ]
+    },
+    {
+      "id": "start-the-unused-room",
+      "name": "Start in the unused room",
+      "pick": "start",
+      "note": "ours: the opening script’s area at `$9A23`, §8",
+      "genie": [
+        "YPXPUZPA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+ "game": "Menace Beach",
+ "for": "the USA cartridge",
+ "fceux": "FCEUX: Tools › Cheats… → type a code into the Game Genie field → Add, for every code. For the USA cartridge.",
+ "hacks": [
+  {
+   "id": "start-world",
+   "group": "Worlds",
+   "name": "Start in any world",
+   "gives": "A new game starts in the world of the code picked — any of the twelve, the end, or the unused room. Ours: the opening script names the area at `$9A23`.",
+   "game": "A new game starts in world 1.",
+   "needs": [],
+   "codes": [
+    {
+     "id": "start-world-1",
+     "name": "Start in world 1",
+     "pick": "start",
+     "genie": [
+      "PAXPUZPA"
+     ]
+    },
+    {
+     "id": "start-world-2",
+     "name": "Start in world 2",
+     "pick": "start",
+     "genie": [
+      "LAXPUZPA"
+     ]
+    },
+    {
+     "id": "start-world-3",
+     "name": "Start in world 3",
+     "pick": "start",
+     "genie": [
+      "IAXPUZPA"
+     ]
+    },
+    {
+     "id": "start-world-4",
+     "name": "Start in world 4",
+     "pick": "start",
+     "genie": [
+      "YAXPUZPA"
+     ]
+    },
+    {
+     "id": "start-world-5",
+     "name": "Start in world 5",
+     "pick": "start",
+     "genie": [
+      "AAXPUZPE"
+     ]
+    },
+    {
+     "id": "start-world-6",
+     "name": "Start in world 6",
+     "pick": "start",
+     "genie": [
+      "ZAXPUZPE"
+     ]
+    },
+    {
+     "id": "start-world-7",
+     "name": "Start in world 7",
+     "pick": "start",
+     "genie": [
+      "LAXPUZPE"
+     ]
+    },
+    {
+     "id": "start-world-8",
+     "name": "Start in world 8",
+     "pick": "start",
+     "genie": [
+      "IAXPUZPE"
+     ]
+    },
+    {
+     "id": "start-world-9",
+     "name": "Start in world 9",
+     "pick": "start",
+     "genie": [
+      "TAXPUZPE"
+     ]
+    },
+    {
+     "id": "start-world-10",
+     "name": "Start in world 10",
+     "pick": "start",
+     "genie": [
+      "APXPUZPA"
+     ]
+    },
+    {
+     "id": "start-world-11",
+     "name": "Start in world 11",
+     "pick": "start",
+     "genie": [
+      "PPXPUZPA"
+     ]
+    },
+    {
+     "id": "start-world-12",
+     "name": "Start in world 12",
+     "pick": "start",
+     "genie": [
+      "LPXPUZPA"
+     ]
+    },
+    {
+     "id": "start-the-end",
+     "name": "Start in the end",
+     "pick": "start",
+     "genie": [
+      "IPXPUZPA"
+     ]
+    },
+    {
+     "id": "start-the-unused-room",
+     "name": "Start in the unused room",
+     "pick": "start",
+     "genie": [
+      "YPXPUZPA"
+     ]
+    }
+   ],
+   "clip": "start-world.mp4",
+   "poster": "start-world.png",
+   "width": 772,
+   "height": 240,
+   "panes": [
+    {
+     "label": "the game",
+     "left": 0,
+     "top": 0
+    },
+    {
+     "label": "world 5",
+     "left": 33.41968911917098,
+     "top": 0
+    },
+    {
+     "label": "world 9",
+     "left": 66.83937823834196,
+     "top": 0
+    }
+   ]
+  },
+  {
+   "id": "unused-room",
+   "group": "Worlds",
+   "name": "The unused room",
+   "gives": "A new game starts in a room the game never sends the hero to: eight blocks of sewer with skulls on the ledges and its own lives count. Ours: the start-in-any-world code naming area 23 (TCRF’s “first address to 17”).",
+   "game": "The room is in the cartridge’s list of areas, past the end; nothing leads there.",
+   "needs": [],
+   "codes": [
+    {
+     "id": "start-the-unused-room",
+     "name": "Start in the unused room",
+     "pick": "start",
+     "genie": [
+      "YPXPUZPA"
+     ]
+    }
+   ],
+   "clip": "unused-room.mp4",
+   "poster": "unused-room.png",
+   "width": 256,
+   "height": 240
+  },
+  {
+   "id": "level-skip",
+   "group": "Worlds",
+   "name": "B + Select skips the area",
+   "gives": "Holding B and Select ends the area at once: on to the next world (or the cut scene before it).",
+   "game": "B + Select does nothing.",
+   "needs": [],
+   "codes": [
+    {
+     "id": "level-skip",
+     "name": "B + Select skips the area",
+     "genie": [
+      "EIKNOGEY"
+     ]
+    }
+   ],
+   "clip": "level-skip.mp4",
+   "poster": "level-skip.png",
+   "width": 256,
+   "height": 482,
+   "panes": [
+    {
+     "label": "the game",
+     "left": 0,
+     "top": 0
+    },
+    {
+     "label": "with it",
+     "left": 0,
+     "top": 50.20746887966805
+    }
+   ]
+  },
+  {
+   "id": "health",
+   "group": "The hero",
+   "name": "Infinite health",
+   "gives": "A hit takes nothing from the hearts — even the fat man of world 3, who picks the hero up and carries him off, cannot end him.",
+   "game": "Each hit takes a part of the three hearts; with none left, a life is lost.",
+   "needs": [],
+   "codes": [
+    {
+     "id": "health",
+     "name": "Infinite health",
+     "genie": [
+      "AAVVZPST"
+     ]
+    },
+    {
+     "id": "health-ram",
+     "name": "Infinite health (RAM)",
+     "genie": [],
+     "ram": [
+      "0510:1F"
+     ]
+    }
+   ],
+   "clip": "health.mp4",
+   "poster": "health.png",
+   "width": 256,
+   "height": 482,
+   "panes": [
+    {
+     "label": "the game",
+     "left": 0,
+     "top": 0
+    },
+    {
+     "label": "with it",
+     "left": 0,
+     "top": 50.20746887966805
+    }
+   ]
+  },
+  {
+   "id": "midair-jump",
+   "group": "The hero",
+   "name": "Jump in midair",
+   "gives": "A pressed in the air lifts the hero again: he climbs as high as A is pressed.",
+   "game": "One jump from the ground.",
+   "needs": [],
+   "codes": [
+    {
+     "id": "midair-jump",
+     "name": "Jump in midair",
+     "genie": [
+      "OZKYPGSX",
+      "XAKYZGZT"
+     ]
+    }
+   ],
+   "clip": "midair-jump.mp4",
+   "poster": "midair-jump.png",
+   "width": 256,
+   "height": 482,
+   "panes": [
+    {
+     "label": "the game",
+     "left": 0,
+     "top": 0
+    },
+    {
+     "label": "with it",
+     "left": 0,
+     "top": 50.20746887966805
+    }
+   ]
+  },
+  {
+   "id": "lives",
+   "group": "The hero",
+   "name": "Infinite lives",
+   "gives": "A life lost is not counted: the counter stays.",
+   "game": "Each life lost takes one from the counter.",
+   "needs": [],
+   "codes": [
+    {
+     "id": "lives",
+     "name": "Infinite lives",
+     "genie": [],
+     "ram": [
+      "0176:09"
+     ]
+    }
+   ],
+   "clip": "lives.mp4",
+   "poster": "lives.png",
+   "width": 256,
+   "height": 482,
+   "panes": [
+    {
+     "label": "the game",
+     "left": 0,
+     "top": 0
+    },
+    {
+     "label": "with it",
+     "left": 0,
+     "top": 50.20746887966805
+    }
+   ]
+  },
+  {
+   "id": "one-hit-kill",
+   "group": "The hero",
+   "name": "Enemies die on one hit",
+   "gives": "With infinite health on: every enemy goes down on its first hit, and the hero is never hurt.",
+   "game": "Tougher enemies take more than one hit. Alone (without infinite health) the codes make the hero die on his first hit too.",
+   "needs": [
+    "health"
+   ],
+   "codes": [
+    {
+     "id": "one-hit-kill",
+     "name": "Enemies die on one hit",
+     "needs": [
+      "health"
+     ],
+     "genie": [
+      "ETVVPOAL",
+      "EYVVLPPP",
+      "TAVVGPEL",
+      "XTVVIPZE"
+     ]
+    }
+   ]
+  }
+ ]
+}
