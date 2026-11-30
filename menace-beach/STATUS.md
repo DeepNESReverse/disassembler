@@ -70,7 +70,8 @@ frame of the run.
   kills him. World 3's fat man still does: he picks the hero up and carries him off, a scripted death
   that does not go through the hearts (`walk.ts --shots 4990:5150:16`).
 - **The world number** `$0044` is a script variable (0 for world 1), added to by `$E363` as a world
-  ends (movie frame 1996): set to world − 2 just before, the next world is the one wanted.
+  ends (movie frame 1996). It only counts: set to anything, the next world is still world 2
+  (`src/experiments/visit-worlds.ts`, first version). The area index is what picks it (§5).
 - **The objects.** The interpreter walks 16 objects a frame (the current one in `$10`,
   `src/experiments/object-loop.ts`); `$04D0,X` is each one's kind, `$FF` free. Slot 0 is the hero
   (kind `$00`; `$04`-`$06` on the world title cards). Freed through `$04D0` an object is gone
@@ -81,4 +82,55 @@ frame of the run.
   beats the last two enemies (kinds `$01` and `$11` gone at 1 803-1 806, kind `$02` — the door —
   there from 1 800, `$0160 = $AF` at 1 882, "WORLD COMPLETED!"). Freed objects are not beaten, so a
   walk that frees them never reaches the door. The walk with B (the TAS's attack) and no freeing
-  beats them but gets stuck at crates for hundreds of frames.
+  beats them but gets stuck at crates for hundreds of frames. The maps need no walk (§5-§6).
+
+## 5. The areas and their block lists (`src/level.ts`, `src/maps.ts`)
+
+- **The background is a list of blocks.** The game copies the background a column at a time from the
+  ROM (`src/vram-origins.ts 700 720`: the nametable bytes come from bank 1 around $B400): `$FF1A`
+  steps a pointer `$F6/$F7` by `$03D1` = 4 a row, `$FF79` writes the attribute column after it
+  (`src/experiments/column-reads.ts`). The pointer is a block's (`$9621`: `$F0/$F1` + the column
+  `$03DF`), the block a list entry's (`$862A`, `$8671`: the list walked by `$EC/$ED`, `$8612` on,
+  `$861E` back; `$03F8` the block's width).
+- **A block** is 107 bytes in bank 1 at $8000 + its pointer (`$FF03` sets the pointer's top bit and
+  switches the bank): `01 04 18` (4 columns, 24 rows), 96 tiles row by row, six attribute bytes (one
+  per 4 rows, the PPU's own layout), two more.
+- **A list** is 2-byte block pointers in bank 0, opened by `$FFFF`; twelve long ones from `$A901` to
+  `$B031` (60-96 blocks), then short ones.
+- **The areas.** The game goes through its areas in order, the area in `$0001` and twice it in
+  `$0002` (`src/experiments/world-cells.ts`: 2, 4, 6 in worlds 1, 2, 3). `$D547 LDX $02 / LDY $A8C4,X
+  / LDA $A8C3,X` takes the area's list from the table at `$A8C3` (and its first camera from `$B0C3,X`,
+  `$D521`). The table: 0 the title, then the cut scenes (`$A8FF`, an empty list) between worlds and
+  the worlds' lists: area 2 world 1 (`$A903`), 4 world 2, 6 world 3, 7 world 4, 9 world 5, 10 world 6,
+  12 world 7, 13 world 8, 15 world 9, 16 world 10, 18 world 11, 20 world 12, 21 the end (one block:
+  "Alex's", the hero and the girl at a table), 23 eight blocks of sewer. Two worlds in a row with no
+  cut scene between them are 3-4, 5-6, 7-8, 9-10 and 12 with the end.
+- **Into any area.** `$0001`/`$0002` set at movie frame 2200 to one less than the area wanted (the
+  title card of world 2 is up; the script adds 1 at 2208 once a button is pressed): the game loads
+  that area as its own — its list, CHR bank and palette (`src/experiments/visit-worlds.ts`,
+  `out/levels/areas.json`, a still of each). The look of each area's background is read off there
+  (`render.ts lookOf`: the pattern table of line 120 and the first 16 palette entries).
+- `src/maps.ts` draws every area's list whole: `out/levels/area-NN.png`, 32 px a block, 192 px high.
+
+## 6. The maps against the game, frame by frame (`src/check.ts`, `src/camera.ts`)
+
+- **The camera from RAM.** The camera is `$03EF:$03EE` (`src/experiments/camera-cells.ts`; `$03FC`
+  is the scroll written to `$2005` after the sprite-0 split, two frames later). `$D6FD` moves it by
+  the step `$36` gives (`$D708 LDA $36 / JSR $9782`, negated: `$FC` is 4 px right) and the game draws
+  the columns that come into view (`$D72E`). `src/camera.ts` puts `$36` in place as `$D6FD` reads it:
+  the camera goes where we want and the game does the rest; the hero stays behind at the left edge.
+- **The check.** Each area entered as above, every object but the hero freed, the camera driven right
+  at 4 px a frame to the list's end. On every frame the PPU's background (no sprites) of the
+  playfield's lines is compared with the map at the line's scroll: the playfield is the plane's lower
+  half (y 240-431 = rows 0-23, `src/experiments/line-scroll.ts`), its page followed from the camera.
+  Two points near each tile's corners, RGB only (NES_RGB marks the other blacks with bit 24); the
+  PPU keeps no background pixel where it drew colour 0, so those are taken as the backdrop.
+- **Water and lava turn their colours over.** The last palette group (and in world 12 the third
+  too) turns its entries round every 5-6 frames in the NMI (`src/experiments/palette-cycle.ts`). The
+  map keeps each pixel's palette entry (`drawList`'s `entries`) and the check colours it with the
+  palette the frame began with or ended with.
+- **Result** (`out/levels/check.txt`): all twelve worlds to their lists' ends, 73 million points,
+  **one frame differs**: world 2, movie frame 4 176 of the sweep, rows 0-8 drawn black for a frame
+  at camera 1 312 (the game's own flash; the next frame is the map again). The end (area 21) and
+  area 23 are a screen or less and are not swept. The end's picture (the hero and the girl at Alex's)
+  is not drawn from a block list: its one block is black.

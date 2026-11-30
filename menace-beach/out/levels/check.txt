@@ -1,0 +1,15 @@
+area 2: 2438 frames to camera 2304 of 2304; 6855420 points, 0 differ on 0 frames
+area 4: 2656 frames to camera 2432 of 2432; 7468440 points, 1057 differ on 1 frames; first: frame 4176 line 46 x 9 camera 1312 plane 352,1 k 2: game 1000000 map a8ccec
+  by row: 0:120 1:120 2:120 3:120 4:120 5:120 6:119 7:98 8:120
+area 6: 2294 frames to camera 2816 of 2816; 6446520 points, 0 differ on 0 frames
+area 7: 2440 frames to camera 2496 of 2496; 6861060 points, 0 differ on 0 frames
+area 9: 1344 frames to camera 1792 of 1792; 3787260 points, 0 differ on 0 frames
+area 10: 2991 frames to camera 2560 of 2560; 8414880 points, 0 differ on 0 frames
+area 12: 2199 frames to camera 2304 of 2304; 6178620 points, 0 differ on 0 frames
+area 13: 2139 frames to camera 2336 of 2336; 6012240 points, 0 differ on 0 frames
+area 15: 2417 frames to camera 2784 of 2784; 6796200 points, 0 differ on 0 frames
+area 16: 1631 frames to camera 2176 of 2176; 4596600 points, 0 differ on 0 frames
+area 18: 2042 frames to camera 2272 of 2272; 5738700 points, 0 differ on 0 frames
+area 20: 1509 frames to camera 1664 of 1664; 4235640 points, 0 differ on 0 frames
+area 21: 1 frames to camera 0 of -224; 0 points, 0 differ on 0 frames
+area 23: 1 frames to camera 4 of 0; 0 points, 0 differ on 0 frames
