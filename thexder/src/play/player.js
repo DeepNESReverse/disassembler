@@ -13,6 +13,11 @@ const W = 256, H = 240;
 const OAM = 16, PAL = 272, NT = 304;
 const PUBLIC = !!window.CART_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
+/**
+ * The run's span and the frame each map starts on (src/take-pack.ts → run-marks.json): the slider
+ * lies over the run before it is first played, with a mark and the map's name where each begins.
+ */
+const MARKS = await fetch(LEVELS + 'run-marks.json', PUBLIC ? {} : { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null), () => null);
 
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
@@ -130,8 +135,10 @@ const run = {
 // The five maps glued into the one tunnel they are, the flights between them dimmed (src/strip.ts:
 // a map 2048 px, a flight 1024).
 const MAP_W = 2048, PERIOD = 3072;
-mountRunPage({
+const page = mountRunPage({
   title: 'Thexder',
+  spans: MARKS?.spans,
+  css: '#mapTicks{position:absolute;pointer-events:none}#mapTicks i{position:absolute;top:0;width:2px;margin-left:-1px;background:#e6e9ef;opacity:.55;border-radius:1px}#mapTicks b{position:absolute;transform:translateX(-50%);font:600 10px/1 system-ui,sans-serif;color:#cfc8dc;pointer-events:auto;cursor:pointer;padding:1px 2px;border-radius:3px;white-space:nowrap}#mapTicks b:hover{background:#b48cff;color:#160b26}',
   levelWord: 'map',
   levels: [{ n: 1, label: 'Maps 1–5' }],
   image: () => `${LEVELS}all.png`,
@@ -152,3 +159,44 @@ mountRunPage({
     document.getElementById('pos').textContent = `x ${x} y ${y} · ${where} row ${(y >> 3).toString(16)}`;
   },
 });
+mapTicks();
+
+// ---------------------------------------------------------------- the maps on the run's slider
+// As Super Mario Bros.' levels: a mark where each map starts (the run's first frame on it), its
+// name under it; a click on the name takes the run there, before it was ever played too.
+function mapTicks() {
+  const seek = document.getElementById('tkSeek');
+  if (!seek || !MARKS) return;
+  let lay = document.getElementById('mapTicks');
+  if (!lay) {
+    lay = document.createElement('div');
+    lay.id = 'mapTicks';
+    seek.parentElement.style.position = 'relative';
+    seek.parentElement.append(lay);
+    new ResizeObserver(() => mapTicks()).observe(seek);
+    new MutationObserver(() => mapTicks()).observe(seek, { attributes: true, attributeFilter: ['min', 'max'] });
+  }
+  const min = Number(seek.min), max = Number(seek.max);
+  if (!(max > min) || seek.offsetParent === null) { lay.hidden = true; return; }
+  lay.hidden = false;
+  // Where a value sits on the track: the thumb's centre runs from half a thumb in at each end.
+  const THUMB = 16;
+  Object.assign(lay.style, { left: seek.offsetLeft + 'px', top: seek.offsetTop + 'px', width: seek.offsetWidth + 'px', height: seek.offsetHeight + 'px' });
+  const at = (v) => THUMB / 2 + ((v - min) / (max - min)) * (seek.offsetWidth - THUMB);
+  lay.textContent = '';
+  for (const [n, start] of Object.entries(MARKS.maps)) {
+    if (start < min || start > max) continue;
+    const x = at(start);
+    const line = document.createElement('i');
+    Object.assign(line.style, { left: x + 'px', height: seek.offsetHeight + 'px' });
+    const label = document.createElement('b');
+    label.textContent = `Map ${n}`;
+    label.title = `Map ${n}: the run's first frame on it`;
+    Object.assign(label.style, { left: x + 'px', top: seek.offsetHeight + 1 + 'px' });
+    label.onclick = () => {
+      seek.value = String(start);
+      seek.dispatchEvent(new Event('input'));
+    };
+    lay.append(line, label);
+  }
+}

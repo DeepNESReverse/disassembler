@@ -79,6 +79,9 @@ const levels: Record<number, { segments: [number, number, number][][]; frames: n
 let lastPt: [number, number, number] | null = null;
 let shownFrames = 0;
 let started = false;
+/** Per map (1-5) the first frame the run is on it, and the run's first and last frame shown. */
+const mapStart: Record<number, number> = {};
+let firstShown: number | undefined, lastShown = 0;
 /** The last shown frame's x on the strip. */
 let lastX: number | null = null;
 for (let f = 0; f <= total; f++) {
@@ -125,6 +128,12 @@ for (let f = 0; f <= total; f++) {
   shownFrames++;
   const lv = (levels[level] ??= { segments: [], frames: 0 });
   lv.frames++;
+  // A map's mark on the run's slider: the first frame the jet is on the map itself (its x on the
+  // robot's column on the strip at or past the map's left edge), not on the flight before it.
+  const mapN = r[0x72] + 1;
+  if (!(mapN in mapStart) && shift + r[0x3d] * 8 >= mapLeft(mapN)) mapStart[mapN] = f;
+  firstShown ??= f;
+  lastShown = f;
   const pt: [number, number, number] = [shift + r[0x3d] * 8 + 8, r[0x3c] * 8 + (r[0x3e] === 6 ? 12 : 8), f];
   if (!lastPt || f - lastPt[2] > 2 || Math.abs(pt[0] - lastPt[0]) > 24 || Math.abs(pt[1] - lastPt[1]) > 24) lv.segments.push([]);
   lv.segments[lv.segments.length - 1].push(pt);
@@ -135,6 +144,8 @@ chunks.push(chunk.subarray(0, used));
 const raw = Buffer.concat(chunks);
 mkdirSync('out/levels', { recursive: true });
 writeFileSync('out/levels/take.bin.gz', gzipSync(raw, { level: 9 }));
+// The slider's span and the maps' marks on it, for the page before the run is loaded.
+writeFileSync('out/levels/run-marks.json', JSON.stringify({ spans: [[1, firstShown, lastShown]], maps: mapStart }) + '\n');
 for (const l of Object.values(levels)) l.segments = l.segments.filter((g) => g.length > 1);
 writeFileSync(
   'out/levels/route.json',
