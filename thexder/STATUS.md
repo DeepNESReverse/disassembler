@@ -91,6 +91,14 @@ mod 32 nearest the robot), leaving out the robot's six tiles.
 - The energy carries over from level to level, so a level can be lost before it starts: the
   first search (energy × 0.5) reached level 4 with 71 and died there in 260 frames; level 3 was
   searched again with `EW=6` (`RESUME=1` goes on from the movie's end).
+- **Where it stands (2026-12-02): levels 1-3 of 5.** `fceux/route.fm2` (10 325 rows) leaves
+  level 1 on frame 2498, level 2 on 5498, level 3 on 9743 (level 3 searched with `EW=6 CW=6`, the
+  ceiling weighed too), and ends as level 4 comes under control, energy 220 of 220. Level 4 was
+  not found: with 143 (first try), then 220, every way dies about half way (nearest 323 steps of
+  ~620; the robot cannot fall past a ledge at column `$2C`, row `$12` that the map does not show,
+  and the enemies there take the energy). Levels 4-5 have maps but no run yet.
+- The workshop's clip of the music video (`scripts/thexder-takes.ts`) is this run's frames
+  152-3500: level 1 and the start of level 2.
 - The pads are chosen in `Run`'s line-240 hook, where the movie's rows are read, and the states
   saved with the movie so far, so the movie written plays back the same:
   `src/experiments/route-check.ts` (a fresh run from power-on) leaves level 1 on the same frame the
