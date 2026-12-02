@@ -136,3 +136,9 @@
 [submodule "menace-beach/libs/maps-run"]
 	path = menace-beach/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "thexder/libs/nes"]
+	path = thexder/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "thexder/libs/maps-run"]
+	path = thexder/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run

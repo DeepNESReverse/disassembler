@@ -1,0 +1,9 @@
+{
+  "name": "thexder-levels",
+  "private": true,
+  "type": "module",
+  "description": "Thexder (Japan): the levels drawn whole from the cartridge, with our own run through them.",
+  "scripts": {
+    "setup": "npm --prefix libs/nes ci && ln -sfn libs/nes/node_modules node_modules"
+  }
+}
