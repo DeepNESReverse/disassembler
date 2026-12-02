@@ -127,12 +127,14 @@ const run = {
   },
 };
 
-const LEVEL_NAMES = ['Map 1', 'Map 2', 'Map 3', 'Map 4', 'Map 5'];
+// The five maps glued into the one tunnel they are, the flights between them dimmed (src/strip.ts:
+// a map 2048 px, a flight 1024).
+const MAP_W = 2048, PERIOD = 3072;
 mountRunPage({
   title: 'Thexder',
   levelWord: 'map',
-  levels: LEVEL_NAMES.map((label, i) => ({ n: i + 1, label })),
-  image: (n) => `${LEVELS}0${n}.png`,
+  levels: [{ n: 1, label: 'Maps 1–5' }],
+  image: () => `${LEVELS}all.png`,
   field: { w: W, h: H },
   zoom: 'fith',
   run,
@@ -145,6 +147,8 @@ mountRunPage({
   musicTitle: 'The one tune, heard all through the game',
   effectsTitle: 'The sound effects: shots, hits, the robot turning into the jet',
   onMouse: (x, y) => {
-    document.getElementById('pos').textContent = `x ${x} y ${y} · column ${(x >> 3).toString(16)} row ${(y >> 3).toString(16)}`;
+    const n = Math.floor(x / PERIOD) + 1, inMap = x % PERIOD;
+    const where = inMap < MAP_W ? `map ${n} column ${(inMap >> 3).toString(16)}` : `flight from map ${n} to ${n + 1}`;
+    document.getElementById('pos').textContent = `x ${x} y ${y} · ${where} row ${(y >> 3).toString(16)}`;
   },
 });

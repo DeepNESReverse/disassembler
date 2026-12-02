@@ -25,6 +25,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { Run } from './run.ts';
 import { NT, OAM, PAL, SIZE } from './take-pack-layout.ts';
+import { MAP_W, mapLeft } from './strip.ts';
 
 const run = new Run();
 const m = run.m;
@@ -78,30 +79,34 @@ const levels: Record<number, { segments: [number, number, number][][]; frames: n
 let lastPt: [number, number, number] | null = null;
 let shownFrames = 0;
 let started = false;
-/** The level number `$74` whose exit was taken, while the jet flies to the next map; else -1. */
-let exitOf = -1;
+/** The last shown frame's x on the strip. */
+let lastX: number | null = null;
 for (let f = 0; f <= total; f++) {
   writes.length = 0;
   if (f > 0) run.to(f);
   const r = m.ram;
   if (inLoop) started = true;
-  // A level is on from the first turn of the main loop. The flight between maps is not shown
-  // (STATUS §2): past the exit the jet flies on round the old map's edge into its first columns,
-  // then over the new map's last ones into its first, so on the page the camera would jump across
-  // the map twice. Hidden from the exit (`$75` bit 7) until the main loop runs on the next level.
-  if (r[0x75] & 0x80 && exitOf < 0) exitOf = r[0x74];
-  if (exitOf >= 0 && inLoop && r[0x74] !== exitOf) exitOf = -1;
-  const level = started && r[0x74] >= 1 ? r[0x72] + 1 : 0;
-  const shown = level && exitOf < 0 && (state[7] & 0x08) !== 0 ? 1 : 0;
+  // One page level, the five maps glued (src/strip.ts): on from the first turn of the main loop,
+  // the flight between maps shown too, on the strip's flight pieces.
+  const level = started && r[0x74] >= 1 ? 1 : 0;
+  const shown = level && (state[7] & 0x08) !== 0 ? 1 : 0;
   state[0] = level;
   state[1] = shown;
   const planeX = m.lineX[0] & 511;
   const planeY = m.lineY[0];
   put16(8, planeX), put16(10, planeY);
-  let x = 0, y = 0;
+  let x = 0, y = 0, shift = 0;
   if (shown) {
     const from = r[0x3d] * 8 - 128;
-    x = from + (((planeX - from) % 256) + 256) % 256;
+    const onMap = from + (((planeX - from) % 256) + 256) % 256;
+    // The map's own x, unwrapped onto the strip: the place nearest the last frame's (the jet
+    // crosses a map's edge on row $0E and goes on, STATUS §2).
+    const base = mapLeft(r[0x72] + 1);
+    shift = base;
+    if (lastX !== null)
+      for (const j of [-1, 1]) if (Math.abs(base + j * MAP_W + onMap - lastX) < Math.abs(shift + onMap - lastX)) shift = base + j * MAP_W;
+    x = shift + onMap;
+    lastX = x;
     y = planeY;
   }
   put16(2, x), put16(4, y);
@@ -120,7 +125,7 @@ for (let f = 0; f <= total; f++) {
   shownFrames++;
   const lv = (levels[level] ??= { segments: [], frames: 0 });
   lv.frames++;
-  const pt: [number, number, number] = [r[0x3d] * 8 + 8, r[0x3c] * 8 + (r[0x3e] === 6 ? 12 : 8), f];
+  const pt: [number, number, number] = [shift + r[0x3d] * 8 + 8, r[0x3c] * 8 + (r[0x3e] === 6 ? 12 : 8), f];
   if (!lastPt || f - lastPt[2] > 2 || Math.abs(pt[0] - lastPt[0]) > 24 || Math.abs(pt[1] - lastPt[1]) > 24) lv.segments.push([]);
   lv.segments[lv.segments.length - 1].push(pt);
   lastPt = pt;
