@@ -48,7 +48,8 @@ const run = {
       if (f % 600 === 0) keys.push(s.slice());
       if (s[0] && s[1]) { const sp = span.get(s[0]); if (sp) sp[2] = f; else span.set(s[0], [s[0], f, f]); }
     }
-    return { frames, spans: [...span.values()] };
+    // A level the run only reaches (the movie ends as it comes under control) is not offered.
+    return { frames, spans: [...span.values()].filter((sp) => sp[2] - sp[1] >= 60) };
   },
   seek(f) {
     const k = Math.floor(f / 600);

@@ -78,14 +78,21 @@ const levels: Record<number, { segments: [number, number, number][][]; frames: n
 let lastPt: [number, number, number] | null = null;
 let shownFrames = 0;
 let started = false;
+/** The level number `$74` whose exit was taken, while the jet flies to the next map; else -1. */
+let exitOf = -1;
 for (let f = 0; f <= total; f++) {
   writes.length = 0;
   if (f > 0) run.to(f);
   const r = m.ram;
   if (inLoop) started = true;
-  // A level is on from the first turn of the main loop; the flight between maps shows them too.
+  // A level is on from the first turn of the main loop. The flight between maps is not shown
+  // (STATUS §2): past the exit the jet flies on round the old map's edge into its first columns,
+  // then over the new map's last ones into its first, so on the page the camera would jump across
+  // the map twice. Hidden from the exit (`$75` bit 7) until the main loop runs on the next level.
+  if (r[0x75] & 0x80 && exitOf < 0) exitOf = r[0x74];
+  if (exitOf >= 0 && inLoop && r[0x74] !== exitOf) exitOf = -1;
   const level = started && r[0x74] >= 1 ? r[0x72] + 1 : 0;
-  const shown = level && (state[7] & 0x08) !== 0 ? 1 : 0;
+  const shown = level && exitOf < 0 && (state[7] & 0x08) !== 0 ? 1 : 0;
   state[0] = level;
   state[1] = shown;
   const planeX = m.lineX[0] & 511;

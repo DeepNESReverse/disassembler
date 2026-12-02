@@ -97,6 +97,11 @@ mod 32 nearest the robot), leaving out the robot's six tiles.
   not found: with 143 (first try), then 220, every way dies about half way (nearest 323 steps of
   ~620; the robot cannot fall past a ledge at column `$2C`, row `$12` that the map does not show,
   and the enemies there take the energy). Levels 4-5 have maps but no run yet.
+- On the maps page (`src/take-pack.ts`) each map runs from the moment the level comes under
+  control (column 0) to its exit: the flight between maps is not shown, since past the exit the jet
+  flies on round the old map's edge into its first columns and then over the new map's last
+  columns, which on a flat map is the camera jumping across it twice (the user, 2026-12-02:
+  «странные переходы между уровнями»).
 - The workshop's clip of the music video (`scripts/thexder-takes.ts`) is this run's frames
   152-3500: level 1 and the start of level 2.
 - The pads are chosen in `Run`'s line-240 hook, where the movie's rows are read, and the states
