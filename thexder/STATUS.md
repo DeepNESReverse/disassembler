@@ -65,16 +65,32 @@ mod 32 nearest the robot), leaving out the robot's six tiles.
 - The gates in the gaps of walls (sprites `$30-$37`, animated) are shot down: A held against one,
   it is gone after ~130 frames (level 1's, column `$75`, row `$1C`).
 - Energy `$D8/$D9` (200 at the start, `$9417`); at 0 the music stops (`$94E1` → `$8800`) and the
-  robot explodes (`$92F7`).
+  robot explodes (`$92F7`). Its ceiling is `$DA/$DB` (who-writes over our run, frames 300-10600):
+  - an enemy shot down adds the high nibble of its `$A088` entry ÷ 8 to the ceiling (`$A7BA`,
+    held at 999 by `$A7C4`), its low nibble's `$A140` value to the score `$D4/$D5`;
+  - **the shield is a refill** (`$A82C`, B with `$CE` = 0 and the ceiling ≥ 50): the ceiling goes
+    down 30, the energy is set to the new ceiling, and the shield holds for `$CE` = `$27` frames;
+  - `$9D71` takes 6 off the ceiling and sets the energy to it;
+  - a touch without the shield takes 7 (`src/experiments`-style probe `runs/shield-cost.ts`: B
+    held, one drop of 30 at the first touch, then none; nothing held, 7 a touch, every few frames).
+- **A glitch of the game's own**: `$A63F` copies a shot's 6 bytes `$B4-$B9` to `$BA` + `$CC`×6;
+  with `$CC` = 5 that is `$D8-$DD` — the energy and its ceiling. Our run hit it on frame 4325
+  (level 2, the jet at column `$51`): the energy went from 3 to `$203` = 515.
 - The main loop (`$9480-$94D3`) runs from the jet's flight in: the game is under the pad from
   movie frame ~327 (`$9496` reached), the jet at column 0, row `$0E`.
 
 ## 5. Our run (`src/route.ts` → `fceux/route.fm2`)
 
 - A distance field from the exit (2×2 body, eight ways) steers the robot and the jet frame by
-  frame; where it stops getting nearer for 48 frames, every pair of held pads (12 kinds, 16-64
-  frames each) is tried from the nearest point and the one ending nearest with the most energy
-  kept; where all die, it goes back further. A is held all the way.
+  frame, 24 frames at a time tried with B (the shield, §4) held and without, the one kept that
+  ends nearer with more energy (score: steps × 10 − energy × `EW`, 2; 6 from level 3 on). Where
+  it stops getting nearer for 48 frames, every pair of held pads (12 kinds, 16-64 frames each) is
+  tried from the nearest point and the best kept; where all die, it goes back to an earlier mark,
+  one further for each dead end in a row (the steering from a mark is the same every time). A is
+  held all the way.
+- The energy carries over from level to level, so a level can be lost before it starts: the
+  first search (energy × 0.5) reached level 4 with 71 and died there in 260 frames; level 3 was
+  searched again with `EW=6` (`RESUME=1` goes on from the movie's end).
 - The pads are chosen in `Run`'s line-240 hook, where the movie's rows are read, and the states
   saved with the movie so far, so the movie written plays back the same:
   `src/experiments/route-check.ts` (a fresh run from power-on) leaves level 1 on the same frame the

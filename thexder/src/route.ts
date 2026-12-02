@@ -20,6 +20,12 @@ import { BUTTON as K, saveState, loadState, type State } from './machine.ts';
 import { COLUMNS, ROWS, mapCells } from './level.ts';
 import { writeFm2 } from './fm2.ts';
 
+/** Frames of steering tried with the shield held and without before one is kept. */
+const CHUNK = 24;
+
+/** Per piece: the steering (-1), the steering with the shield (-2), or a way held. */
+const STEER_WAYS = [-1, -2, K.right, K.left, K.up | K.right, K.up | K.left, K.down | K.right, K.down | K.left, 0];
+
 const ACTIONS = [K.right, K.up | K.right, K.down | K.right, K.up, K.down, K.left, K.up | K.left, K.down | K.left, 0, K.right | K.B, K.up | K.right | K.B, K.B];
 
 /** Steps from each cell to the exit for a 2×2 body, eight ways (diagonals need both sides free). */
@@ -51,7 +57,7 @@ export function distanceField(map: number): Int32Array {
  * aside. Level: the robot walks; the jet flies, rising now and then to stay in the air. A held:
  * the gun fires while it is held (a tap does not; the gates of tiles $30-$37 go after ~130 frames). B on every other frame.
  */
-function steer(m: Run['m'], D: (c: number, r: number) => number, f: number): number {
+export function steer(m: Run['m'], D: (c: number, r: number) => number, f: number): number {
   const x = m.ram[0x3d], y = m.ram[0x3c];
   let cx = x, cy = y;
   if (D(cx, cy) < 0)
@@ -130,17 +136,41 @@ export function searchLevel(d: Driver, maxFrames = 20000): boolean {
   const start = d.run.frame;
   let best = at(), bestAt = d.save(), tries = 0;
   const marks: { best: number; at: ReturnType<Driver['save']> }[] = [];
+  const W = Number(process.env.EW ?? 2);
+  // CW: the ceiling `$DA/$DB` weighed too (an enemy shot down raises it, the shield takes 30 off it,
+  // STATUS §4), since the energy carries over to the next level and is refilled only up to it.
+  const ceiling = () => m.ram[0xda] | (m.ram[0xdb] << 8);
+  const CW = Number(process.env.CW ?? 0);
+  const score = () => at() * 10 - energy() * W - ceiling() * CW;
+  let deadEnds = 0, deadEndBest = Infinity;
   while (d.run.frame - start < maxFrames) {
-    d.step(() => steer(m, D, d.run.frame));
-    const o = outcome();
+    // A piece of steering, with the shield held and without, or one way held (the field does not
+    // see enemies, nor a ledge the robot cannot fall past): the one nearer with more energy left.
+    const here = d.save();
+    let o: 'exit' | 'dead' | null = null;
+    let chosen: ReturnType<Driver['save']> | null = null, chosenScore = Infinity, chosenO: typeof o = null;
+    for (const way of STEER_WAYS) {
+      d.load(here);
+      let oo: typeof o = null;
+      for (let i = 0; i < CHUNK && !oo; i++) {
+        d.step(() => (way < 0 ? steer(m, D, d.run.frame) | (way === -2 ? K.B : 0) : way | K.A));
+        oo = outcome();
+      }
+      const sc = oo === 'exit' ? -Infinity : oo === 'dead' ? Infinity : score();
+      if (sc < chosenScore || !chosen) { chosenScore = sc; chosen = d.save(); chosenO = oo; }
+      if (oo === 'exit') break;
+    }
+    d.load(chosen!);
+    o = chosenO;
     if (o === 'exit') return true;
     const now = at();
+    if (now < deadEndBest) { deadEnds = 0; deadEndBest = Infinity; }
     if (o !== 'dead' && now < best) {
       if (d.run.frame - (marks.at(-1)?.at.frame ?? -999) > 120) marks.push({ best, at: bestAt });
       best = now; bestAt = d.save(); tries = 0;
       continue;
     }
-    if (o !== 'dead' && d.run.frame - bestAt.frame < 48) continue;
+    if (o !== 'dead' && d.run.frame - bestAt.frame < 2 * CHUNK) continue;
     // Stuck (or dead): back to where it was nearest, and try two held pads.
     tries++;
     const len = 16 * (1 + Math.min(tries - 1, 3));
@@ -153,18 +183,22 @@ export function searchLevel(d: Driver, maxFrames = 20000): boolean {
         o = outcome();
       }
       if (o === 'dead') continue;
-      const sc = o === 'exit' ? -1 : at() * 10 - energy() * Number(process.env.EW ?? 0.5) + Math.random() * 3;
+      const sc = o === 'exit' ? -1e9 : score() + Math.random() * 3;
       if (sc < pickScore) { pickScore = sc; pick = d.save(); }
     }
     if (!pick) {
-      const back = marks.pop();
-      if (!back) { console.log(`  dead end at frame ${bestAt.frame}`); return false; }
-      console.log(`  every way dies at ${bestAt.frame}: back to ${back.at.frame}`);
+      // Each dead end in a row goes back one mark further (the steering from a mark is the same
+      // every time, so going back to the same one would find the same dead end).
+      deadEnds++; deadEndBest = Math.min(deadEndBest, best);
+      let back = marks.pop();
+      for (let k = 1; k < deadEnds && marks.length; k++) back = marks.pop();
+      if (!back || deadEnds > 12) { console.log(`  dead end at frame ${bestAt.frame}`); return false; }
+      console.log(`  every way dies at ${bestAt.frame}: back to ${back.at.frame} (${deadEnds} in a row)`);
       d.load(back.at); best = back.best; bestAt = back.at; tries = 4;
       continue;
     }
     d.load(pick);
-    if (pickScore < 0) return true;
+    if (pickScore <= -1e8) return true;
     const d2 = at();
     console.log(`  stuck at dist ${best} (frame ${bestAt.frame}), try ${tries}: ${len}-frame pads → dist ${d2}, energy ${energy()}`);
     if (d2 < best) { best = d2; tries = 0; }
@@ -180,24 +214,28 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   // Power-on, Start held on movie frames 196-199, then nothing while the jet flies in.
   const prefix: number[] = [];
   for (let f = 0; f < 200; f++) prefix.push(f >= 195 && f < 199 ? K.start : 0);
-  writeFm2('fceux/route.fm2', prefix, 'our own run (src/route.ts)');
+  // RESUME=1: go on from the end of the movie already written (a level under control there).
+  const resume = !!process.env.RESUME;
+  if (!resume) writeFm2('fceux/route.fm2', prefix, 'our own run (src/route.ts)');
   const run = new Run();
-  run.to(prefix.length - 2);
+  run.to(resume ? run.pads.length - 1 : prefix.length - 2);
   const d = new Driver(run);
   const save = () => writeFm2('fceux/route.fm2', run.pads.slice(1, run.frame + 2), 'our own run (src/route.ts)');
   // The jet's flight in: nothing pressed until the robot stands at column $31.
   // Control is the main loop running ($9496, JSR $95B4 every turn of it, STATUS §2).
   let inLoop = false;
   run.m.hooks.exec = (pc) => { if (pc === 0x9496) inLoop = true; };
-  const waitControl = () => {
+  // After an exit, the flight to the next map: until the level number has changed and the main
+  // loop runs again.
+  const waitControl = (from = -1) => {
     for (let i = 0; i < 4000; i++) {
       inLoop = false;
       d.step(() => 0);
-      if (inLoop && !(m().ram[0x75] & 0x80)) return;
+      if (inLoop && !(m().ram[0x75] & 0x80) && m().ram[0x74] !== from) return;
     }
   };
   const m = () => run.m;
-  waitControl();
+  if (!resume) waitControl();
   for (let level = 1; level <= levels; level++) {
     console.log(`level ${m().ram[0x74]} (map ${m().ram[0x72]}) from frame ${run.frame}, at ${m().ram[0x3d].toString(16)},${m().ram[0x3c].toString(16)}`);
     const t = Date.now();
@@ -205,7 +243,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(`  ${found ? `exit on frame ${run.frame}` : 'failed'} (${((Date.now() - t) / 1000).toFixed(0)} s)`);
     save();
     if (!found) break;
-    waitControl();
+    waitControl(m().ram[0x74]);
     save();
   }
 }
