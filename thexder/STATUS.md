@@ -100,7 +100,7 @@ mod 32 nearest the robot), leaving out the robot's six tiles.
 - **The maps page shows the five maps glued** (`src/strip.ts` → `out/levels/all.png`, 14 336 ×
   480; the user, 2026-12-02, after «странные переходы между уровнями»: «может есть смысл склеить
   все карты?»). Every map's edges are wall but rows `$0E-$0F`, its exit on the right and its way
-  in on the left (`runs/edges.ts`), so map n's exit meets map n+1's way in: the game is one tunnel.
+  in on the left (`src/experiments/edges.ts`), so map n's exit meets map n+1's way in: the game is one tunnel.
   Between two maps the strip has the flight the game makes, dimmed: the old map's columns 0-`$4F`,
   then the new map's `$D0-$FF` (STATUS §2), 1024 px. `src/take-pack.ts` puts each frame on the strip
   where its map's x, unwrapped, lies nearest the last frame's: our run is one way from x 8 to
