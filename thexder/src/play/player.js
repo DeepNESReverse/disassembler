@@ -190,8 +190,12 @@ function mapTicks() {
     const line = document.createElement('i');
     Object.assign(line.style, { left: x + 'px', height: seek.offsetHeight + 'px' });
     const label = document.createElement('b');
-    label.textContent = `Map ${n}`;
-    label.title = `Map ${n}: the run's first frame on it`;
+    // Where the run's cheat comes on (src/run.ts HOLD, the start of map 4): said on that map's mark.
+    const cheat = MARKS.cheat != null && Math.abs(start - MARKS.cheat) < 60;
+    label.textContent = cheat ? `Map ${n} · ∞ energy` : `Map ${n}`;
+    label.title = cheat
+      ? `Map ${n}: from here on the energy is held (a cheat): our search could not get through map 4 with the energy the run brings there`
+      : `Map ${n}: the run's first frame on it`;
     Object.assign(label.style, { left: x + 'px', top: seek.offsetHeight + 1 + 'px' });
     label.onclick = () => {
       seek.value = String(start);

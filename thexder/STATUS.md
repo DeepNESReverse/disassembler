@@ -91,12 +91,20 @@ mod 32 nearest the robot), leaving out the robot's six tiles.
 - The energy carries over from level to level, so a level can be lost before it starts: the
   first search (energy × 0.5) reached level 4 with 71 and died there in 260 frames; level 3 was
   searched again with `EW=6` (`RESUME=1` goes on from the movie's end).
-- **Where it stands (2026-12-02): levels 1-3 of 5.** `fceux/route.fm2` (10 325 rows) leaves
-  level 1 on frame 2498, level 2 on 5498, level 3 on 9743 (level 3 searched with `EW=6 CW=6`, the
-  ceiling weighed too), and ends as level 4 comes under control, energy 220 of 220. Level 4 was
-  not found: with 143 (first try), then 220, every way dies about half way (nearest 323 steps of
-  ~620; the robot cannot fall past a ledge at column `$2C`, row `$12` that the map does not show,
-  and the enemies there take the energy). Levels 4-5 have maps but no run yet.
+- **Levels 1-3 honest, 4-5 with infinite energy (2026-12-02).** Without a cheat the search left
+  level 1 on frame 2498, level 2 on 5498, level 3 on 9743 (`EW=6 CW=6`, the ceiling weighed too),
+  and got no further: on level 4, with 143 (first try), then 220, every way died about half way
+  (nearest 323 steps of ~620; a ledge at column `$2C`, row `$12` the map does not show, and the
+  enemies there take the energy). The user (2026-12-02): «если дать себе бессмертие?» — «делай».
+  So from movie frame 10325 (level 4 under control) the energy `$D8/$D9` is set to 200 at the
+  start of every frame, line 240 (`src/run.ts` `HOLD`, cheats.json "energy"); a touch still takes
+  7 within the frame, the shield's refill and `$9D71` still set it lower (17 at the least, the
+  ceiling down to 54), but it never reaches 0. With it the search left level 4 on frame 15446
+  (490 s) and level 5 on 20392 (758 s). `fceux/route.fm2` (20 395 rows) ends two frames after
+  that exit, the robot at the strip's right edge; a fresh run from power-on (`src/experiments/verify-hold.ts`)
+  leaves level 5 on the same frame. **In FCEUX the movie needs `fceux/route-cheat.lua`** (the same
+  write in `emu.registerbefore`, which starts where our line-240 hook does); not yet played there.
+  The run's slider says it: map 4's mark reads "Map 4 · ∞ energy" (`run-marks.json` `cheat`).
 - **The maps page shows the five maps glued** (`src/strip.ts` → `out/levels/all.png`, 14 336 ×
   480; the user, 2026-12-02, after «странные переходы между уровнями»: «может есть смысл склеить
   все карты?»). Every map's edges are wall but rows `$0E-$0F`, its exit on the right and its way
@@ -104,8 +112,8 @@ mod 32 nearest the robot), leaving out the robot's six tiles.
   Between two maps the strip has the flight the game makes, dimmed: the old map's columns 0-`$4F`,
   then the new map's `$D0-$FF` (STATUS §2), 1024 px. `src/take-pack.ts` puts each frame on the strip
   where its map's x, unwrapped, lies nearest the last frame's: our run is one way from x 8 to
-  9232 (map 4's start), the game's frame matching the strip through both flights (checked on the
-  page, frames 2400-3100). Before, each map was a page level and the flight jumped across it.
+  14 328 (map 5's exit), the game's frame matching the strip through every flight (checked on the
+  page, frames 2400-3100 and 15500-16100). Before, each map was a page level and the flight jumped across it.
 - The workshop's clip of the music video (`scripts/thexder-takes.ts`) is this run's frames
   152-3500: level 1 and the start of level 2.
 - The pads are chosen in `Run`'s line-240 hook, where the movie's rows are read, and the states

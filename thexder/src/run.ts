@@ -24,6 +24,20 @@ export function fm2Pads(path = FM2): number[] {
     .map((l) => [...(l.split('|')[2] ?? '')].reduce((b, c, i) => (c !== '.' && c !== ' ' ? b | bits[i] : b), 0));
 }
 
+/**
+ * Infinite energy from map 4 on: our search could not get through map 4 with the energy the run
+ * brings there (STATUS §5; the user, 2026-12-02: «если дать себе бессмертие?» — «делай»). From
+ * movie frame `from` the energy `$D8/$D9` is set to 200 at the start of every frame (line 240, where
+ * FCEUX's frame and a Lua `emu.registerbefore` start), so the death test at `$94E1` never sees 0
+ * (a touch takes 7). In FCEUX the movie needs fceux/route-cheat.lua, which writes the same there.
+ */
+export const HOLD = { from: 10325, ram: [[0xd8, 200], [0xd9, 0]] as const };
+
+/** The held energy written, if movie frame `frame + 1` (the one starting) is past `HOLD.from`. */
+export function hold(m: Machine, frame: number) {
+  if (frame + 1 >= HOLD.from) for (const [a, v] of HOLD.ram) m.ram[a] = v;
+}
+
 /** The capture frame this NES's first line 241 ends (sync.ts --off 0: FCEUX's power-on, machine.ts). */
 export const FIRST = 0;
 
@@ -60,6 +74,7 @@ export class Run {
     };
     // FCEUX's frame (and its pads) starts at line 240, a line before the 241 above (machine.ts).
     m.atFrameStart = () => {
+      hold(m, this.frame);
       m.nes.buttons = this.pads[this.frame + 1] ?? 0;
       m.buttons2 = this.pads2[this.frame + 1] ?? 0;
     };

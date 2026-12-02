@@ -1,0 +1,17 @@
+{
+  "game": "Thexder",
+  "for": "the Japanese cartridge (Famicom)",
+  "roms": ["af3def42d08b60b50adc490d87ba8c6324b1eeca"],
+  "source": "thexder/STATUS.md §4-§5",
+  "cheats": [
+    {
+      "id": "energy",
+      "name": "Energy never runs out",
+      "note": "the energy $D8/$D9 held at 200: a touch still takes 7, but it is 200 again every frame and the robot never explodes (§4); our run has it on from map 4 (§5)",
+      "ram": [
+        { "address": "$D8", "value": 200 },
+        { "address": "$D9", "value": 0 }
+      ]
+    }
+  ]
+}

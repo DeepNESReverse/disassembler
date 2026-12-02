@@ -23,7 +23,7 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-import { Run } from './run.ts';
+import { HOLD, Run } from './run.ts';
 import { NT, OAM, PAL, SIZE } from './take-pack-layout.ts';
 import { MAP_W, mapLeft } from './strip.ts';
 
@@ -145,7 +145,7 @@ const raw = Buffer.concat(chunks);
 mkdirSync('out/levels', { recursive: true });
 writeFileSync('out/levels/take.bin.gz', gzipSync(raw, { level: 9 }));
 // The slider's span and the maps' marks on it, for the page before the run is loaded.
-writeFileSync('out/levels/run-marks.json', JSON.stringify({ spans: [[1, firstShown, lastShown]], maps: mapStart }) + '\n');
+writeFileSync('out/levels/run-marks.json', JSON.stringify({ spans: [[1, firstShown, lastShown]], maps: mapStart, cheat: HOLD.from }) + '\n');
 for (const l of Object.values(levels)) l.segments = l.segments.filter((g) => g.length > 1);
 writeFileSync(
   'out/levels/route.json',

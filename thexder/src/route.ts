@@ -15,7 +15,7 @@
  *   (run.ts), so the movie written plays back the same frames on this NES and in FCEUX.
  */
 import { mkdirSync } from 'node:fs';
-import { Run } from './run.ts';
+import { Run, hold } from './run.ts';
 import { BUTTON as K, saveState, loadState, type State } from './machine.ts';
 import { COLUMNS, ROWS, mapCells } from './level.ts';
 import { writeFm2 } from './fm2.ts';
@@ -92,6 +92,7 @@ export class Driver {
     const m = run.m;
     run.pads.length = run.frame + 2;
     m.atFrameStart = () => {
+      hold(m, run.frame);
       const p = this.pick();
       run.pads[run.frame + 1] = p;
       m.nes.buttons = p;
