@@ -10,6 +10,7 @@ import { NES_RGB } from '/xrom-libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/xrom-libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
+import { litOf, shownOf } from '/src/maps-run/shown.js';
 import { shifter } from '/src/play/places.js';
 
 const OAM = 16, PAL = 272, CIRAM = 304;
@@ -50,6 +51,8 @@ async function gunzip(url) {
 
 const rgb = (i) => { const c = NES_RGB[i & 0x3f]; return 0xff000000 | ((c & 0xff) << 16) | (c & 0xff00) | ((c >> 16) & 0xff); };
 const pal = (i) => cur[PAL + ((i & 0x13) === 0x10 ? i & 0x0f : i)];
+/** Drawing a cutscene: a frame with no level on screen drawn as the game shows it, the place kept. */
+let scening = false;
 
 /** The state after frame f, rebuilt from the key before it. */
 function stateOf(f) {
@@ -77,6 +80,7 @@ const run = {
     keys = [];
     const s = new Uint8Array(size);
     const spans = new Map();
+    const flag = new Uint8Array(frames + 1), lit = new Uint8Array(frames + 1);
     let o = 10;
     // Frame f (1 on) is the f-th record; the whole state every 600 frames, for seeking.
     for (let f = 1; f <= frames; f++) {
@@ -87,6 +91,12 @@ const run = {
       o += 2 + 2 * (data[o] | (data[o + 1] << 8));
       if (f % 600 === 1) keys.push(s.slice());
       lastShown[f] = s[0] ? f : lastShown[f - 1];
+      // A level on screen (the take's world) and the picture lit, for the shared page's shown
+      // (shown.js): a pipe's black is cut, a world card between a world's levels played.
+      flag[f] = s[0] ? 1 : 0;
+      // No level on screen (the card before each level, a pipe's black) is a cutscene, not play off
+      // the map: never lit, so the cards between a world's levels are cut too with the switch off.
+      lit[f] = s[0] ? litOf(s[7], s.subarray(PAL, PAL + 16)) : 0;
       if (s[0]) {
         const span = spans.get(s[0]) ?? [s[0], f, f];
         span[2] = f;
@@ -94,7 +104,8 @@ const run = {
       }
     }
     setTimeout(levelTicks, 100);
-    return { frames: frames + 1, spans: [...spans.values()].sort((a, b) => a[0] - b[0]) };
+    const list = [...spans.values()].sort((a, b) => a[0] - b[0]);
+    return { frames: frames + 1, spans: list, shown: shownOf({ frames: frames + 1, spans: list, flag, lit }) };
   },
   seek(f) {
     state.set(stateOf(f));
@@ -110,9 +121,11 @@ const run = {
     if (!image) { image = ctx.createImageData(256, 240); px = new Uint32Array(image.data.buffer); }
     // No level on screen (the world card between levels, a pipe's black): the last level frame stays
     // where it was, not drawn anew (user, 2026-11-27: the card showed in the map's corner, the view
-    // jumping there — a world's span holds its four levels and the cards between them).
+    // jumping there — a world's span holds its four levels and the cards between them). The shared
+    // page cuts such frames, or plays them as cutscenes (scene below: the card itself, where the
+    // window last stood).
     let st = state;
-    if (!state[0]) {
+    if (!state[0] && !scening) {
       // Sought into a card, or the canvas holds another frame: the last level frame is drawn again
       // (its state rebuilt from the keys), at its place.
       const g = lastShown[f];
@@ -121,7 +134,8 @@ const run = {
       f = g;
     }
     cur = st;
-    drawnFrame = f;
+    // A cutscene leaves the canvas holding no level frame.
+    drawnFrame = scening ? 0 : f;
     const mapX = st[2] | (st[3] << 8), mapY = st[4] | (st[5] << 8);
     const ctrl = st[6], mask = st[7], split = st[8];
     const hudX = st[9] | (st[10] << 8), fieldX = st[11] | (st[12] << 8);
@@ -169,9 +183,17 @@ const run = {
       }
     }
     ctx.putImageData(image, 0, 0);
+    if (scening) return lastAt;
     const [dx, dy] = shiftOf(st[0], mapX, mapY + 1);
     lastAt = { x: mapX + dx, y: mapY + dy };
     return lastAt;
+  },
+  /** A frame with no level on screen (the title, a world card, a pipe's black): the game's own screen. */
+  scene(f, ctx) {
+    scening = true;
+    run.draw(f, ctx);
+    scening = false;
+    return true;
   },
   writesOf(f, each) {
     if (f < 1 || f > frames) return;
@@ -256,11 +278,16 @@ function levelTicks() {
     seek.parentElement.style.position = 'relative';
     seek.parentElement.append(lay);
     new ResizeObserver(() => levelTicks()).observe(seek);
+    // The page sets the slider's ends to the world shown (with cutscenes on, from the end of the
+    // world before: its cards and fades in front of it).
+    new MutationObserver(() => levelTicks()).observe(seek, { attributes: true, attributeFilter: ['min', 'max'] });
   }
   const span = page.spans().find(([l]) => l === page.cur);
   if (!span || !levelStart.size || seek.offsetParent === null) { lay.hidden = true; return; }
   lay.hidden = false;
-  const [world, min, max] = span;
+  // The slider's own ends where the page has set them to this world (they take in its cutscenes),
+  // else the world's span.
+  const world = span[0], [min, max] = +seek.min <= span[1] && +seek.max >= span[2] ? [+seek.min, +seek.max] : [span[1], span[2]];
   // Where a value sits on the track: the thumb's centre runs from half a thumb in at each end.
   const THUMB = 16;
   Object.assign(lay.style, { left: seek.offsetLeft + 'px', top: seek.offsetTop + 'px', width: seek.offsetWidth + 'px', height: seek.offsetHeight + 'px' });
