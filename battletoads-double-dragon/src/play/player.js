@@ -9,6 +9,7 @@ import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
+import { litOf, shownOf } from '/src/maps-run/shown.js';
 
 const W = 256, LAST = 231;
 const MAP = 2, SCROLL = 16, OAM = 48, PAL = 304, NT = 336, CHR = 2384;
@@ -37,6 +38,8 @@ const scrollOf = (line) => {
   for (let k = 1; k < state[SCROLL]; k++) if (state[SCROLL + 1 + 5 * k] <= line) b = SCROLL + 1 + 5 * k;
   return [state[b + 1], state[b + 3] | (state[b + 4] << 8)];
 };
+/** Drawing a cutscene: the frame off the map drawn as the game shows it, from the window's top. */
+let scening = false;
 
 const run = {
   async load() {
@@ -48,7 +51,7 @@ const run = {
     keys = [];
     const s = new Uint8Array(size);
     const level = new Uint8Array(frames);
-    const shown = new Uint8Array(frames);
+    const flag = new Uint8Array(frames), lit = new Uint8Array(frames);
     let o = 10;
     for (let f = 0; f < frames; f++) {
       offsets[f] = o;
@@ -58,18 +61,23 @@ const run = {
       o += 2 + 2 * (data[o] | (data[o + 1] << 8));
       if (f % 600 === 0) keys.push(s.slice());
       level[f] = s[0];
-      shown[f] = s[1];
+      // The field on the map (the take's flag) and the picture lit (PPUMASK's background bit, a
+      // background colour not black): the page's shown below (shown.js).
+      flag[f] = s[1];
+      lit[f] = litOf(s[7], s.subarray(PAL, PAL + 16));
     }
     // A level is played from the first frame its field is on the map to the last: the screens
-    // between levels are left out; dark frames and the level 5 rooms inside stay, the window dark.
+    // between levels lie outside, before the next level's span.
     const first = new Map(), last = new Map();
     for (let f = 1; f < frames; f++) {
-      if (!shown[f] || !level[f]) continue;
+      if (!(flag[f] && lit[f]) || !level[f]) continue;
       if (!first.has(level[f])) first.set(level[f], f);
       last.set(level[f], f);
     }
     const spans = [...first].map(([n, a]) => [n, a, last.get(n)]).sort((p, q) => p[1] - q[1]);
-    return { frames, spans };
+    // Shown (shown.js): 1 the field on the map, 2 the game playing off it inside a span (never cut,
+    // drawn by scene), 0 dark, between the spans or before a span's first field frame.
+    return { frames, spans, shown: shownOf({ frames, spans, flag, lit }) };
   },
   seek(f) {
     const k = Math.floor(f / 600);
@@ -85,7 +93,9 @@ const run = {
   last: { x: 0, y: 0 },
   draw(f, ctx) {
     if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
-    if (!state[1]) {
+    // Off the map (a fade, a screen between levels, a room of level 5) the window keeps its place,
+    // dark — unless it is drawn as a cutscene (scene below): then the game's own screen.
+    if (!state[1] && !scening) {
       px.fill(0xff000000);
       ctx.putImageData(image, 0, 0);
       return run.last;
@@ -93,7 +103,7 @@ const run = {
     const ctrl = state[6], mask = state[7];
     const backdrop = rgb(pal(0));
     const bgTable = (ctrl & 0x10) << 8;
-    const first = state[8];
+    const first = scening ? TOP : state[8];
     const page = NT + (state[9] & 1) * 0x400;
     for (let y = 0; y < H; y++) {
       const line = TOP + y;
@@ -145,9 +155,18 @@ const run = {
       }
     }
     ctx.putImageData(image, 0, 0);
-    // The field's place on the map is its first line's; the window starts TOP − first lines above it.
+    // The field's place on the map is its first line's; the window starts TOP − first lines above it
+    // (a cutscene's place is the page's).
+    if (!state[1]) return run.last;
     run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) - (first - TOP) };
     return run.last;
+  },
+  /** A frame off the map (the title, the screens between levels, a fade, a room): the game's own screen. */
+  scene(f, ctx) {
+    scening = true;
+    run.draw(f, ctx);
+    scening = false;
+    return true;
   },
   writesOf(f, each) {
     let p = offsets[f];
