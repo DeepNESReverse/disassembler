@@ -9,6 +9,7 @@ import { NES_RGB } from '/xrom-libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/xrom-libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
+import { litOf, shownOf } from '/src/maps-run/shown.js';
 
 const FIELD_TOP = 44, H = 240 - FIELD_TOP;
 const OAM = 16, PAL = 272, CIRAM = 304;
@@ -27,6 +28,10 @@ async function gunzip(url) {
 
 const rgb = (i) => { const c = NES_RGB[i & 0x3f]; return 0xff000000 | ((c & 0xff) << 16) | (c & 0xff00) | ((c >> 16) & 0xff); };
 const pal = (i) => state[PAL + ((i & 0x13) === 0x10 ? i & 0x0f : i)];
+/** Drawing a cutscene: a frame off the stages drawn as the game shows it, the place kept. */
+let scening = false;
+/** Where the window last lay on a stage (kept over the frames that show none). */
+let lastAt = { x: 0, y: 0 };
 
 const run = {
   async load() {
@@ -40,6 +45,7 @@ const run = {
     keys = [];
     const s = new Uint8Array(size);
     const firstLast = new Map();
+    const flag = new Uint8Array(frames), lit = new Uint8Array(frames);
     let o = 10;
     for (let f = 0; f < frames; f++) {
       offsets[f] = o;
@@ -54,8 +60,13 @@ const run = {
         span[2] = f;
         firstLast.set(s[0], span);
       }
+      // That field (the take has no flag of its own for it: the phase and the camera check above) and
+      // the picture lit, for the shared page's shown (shown.js).
+      flag[f] = (s[1] === 5 || s[1] === 8) && s[4] ? 1 : 0;
+      lit[f] = litOf(s[6], s.subarray(PAL, PAL + 16));
     }
-    return { frames, spans: [...firstLast.values()].sort((a, b) => a[0] - b[0]) };
+    const spans = [...firstLast.values()].sort((a, b) => a[0] - b[0]);
+    return { frames, spans, shown: shownOf({ frames, spans, flag, lit }) };
   },
   seek(f) {
     const k = Math.floor(f / 600);
@@ -71,14 +82,18 @@ const run = {
   draw(f, ctx) {
     if (!image) { image = ctx.createImageData(256, H); px = new Uint32Array(image.data.buffer); }
     const camX = state[2] | (state[3] << 8), ctrl = state[5], mask = state[6];
-    // The background: both nametable pages as the frame has them, the field from line 44.
+    // The background: both nametable pages as the frame has them, the field from line 44 — at the
+    // camera, or on a cutscene whose lines were not drawn at it (state 4 clear: the cards between
+    // stages, the title) at scroll 0, as the game draws those (checked on the replay: all but 6
+    // frames, their picture off).
+    const planeX = scening && !state[4] ? 0 : camX;
     const bgTable = (ctrl & 0x10) << 8, backdrop = rgb(pal(0));
     for (let line = 0; line < H; line++) {
       const py = FIELD_TOP + line, row = py >> 3, fy = py & 7;
       for (let x = 0; x < 256; x++) {
         const i = line * 256 + x;
         if (!(mask & 0x08) || (x < 8 && !(mask & 0x02))) { px[i] = backdrop; bgOpaque[i] = 0; continue; }
-        const pxl = (camX + x) & 511, col = pxl >> 3, page = col >> 5, cx = col & 31;
+        const pxl = (planeX + x) & 511, col = pxl >> 3, page = col >> 5, cx = col & 31;
         const tile = state[CIRAM + page * 0x400 + row * 32 + cx];
         const attr = state[CIRAM + page * 0x400 + 0x3c0 + (row >> 2) * 8 + (cx >> 2)];
         const p = (attr >> (((row & 2) << 1) | (cx & 2))) & 3;
@@ -117,7 +132,16 @@ const run = {
       }
     }
     ctx.putImageData(image, 0, 0);
-    return { x: camX, y: 0 };
+    // The camera on the stage's map; a cutscene's place is the page's.
+    if (!scening) lastAt = { x: camX, y: 0 };
+    return lastAt;
+  },
+  /** A frame off the stages (the title, a stage's card, the picture off): the game's own screen. */
+  scene(f, ctx) {
+    scening = true;
+    run.draw(f, ctx);
+    scening = false;
+    return true;
   },
   writesOf(f, each) {
     let p = offsets[f];

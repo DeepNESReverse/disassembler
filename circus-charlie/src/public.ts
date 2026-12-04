@@ -5,7 +5,7 @@
  * The page is the shared maps page bundled with Circus Charlie's run (src/play/player.js → one
  * module, player.js), fed cart.bin.gz instead of the ROM: the 8 KB of pattern tables with only the
  * tiles the page ever draws — every tile of the five maps, every background tile of the field and
- * every sprite tile in the sprite memory on the frames a stage is shown (take.bin.gz); the rest zero.
+ * every sprite tile in the sprite memory on every frame of the run (take.bin.gz); the rest zero.
  * Beside it: the maps (plain and "drawn by play"), the run, the path, the sound's worklet.
  */
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -30,8 +30,9 @@ for (let n = 1; n <= 5; n++) {
   for (const t of m.tiles as number[]) if (t >= 0) keep[(bg >> 4) + t] = 1;
 }
 
-// The run's: the state per frame (take-pack.ts) — on a stage's shown frames, the field's background
-// tiles of both pages and the sprite memory's tiles, with the tables PPUCTRL picks.
+// The run's: the state per frame (take-pack.ts) — on every frame (the cutscenes' too: the title, the
+// cards between stages — the page's cutscenes switch), the field's background tiles of both pages
+// and the sprite memory's tiles, with the tables PPUCTRL picks.
 const take = gunzipSync(readFileSync(resolve(stages, 'take.bin.gz')));
 const frames = take.readUInt32LE(4), size = take.readUInt16LE(8);
 const s = new Uint8Array(size);
@@ -41,7 +42,6 @@ for (let f = 0, o = 10; f < frames; f++) {
   o += 2;
   for (let k = 0; k < count; k++, o += 3) s[take.readUInt16LE(o)] = take[o + 2];
   o += 2 + 2 * take.readUInt16LE(o);
-  if (!((s[1] === 5 || s[1] === 8) && s[4])) continue;
   const ctrl = s[5];
   const bg = (ctrl & 0x10) << 8;
   for (let page = 0; page < 2; page++) for (let row = 5; row < 30; row++) for (let cx = 0; cx < 32; cx++) keep[(bg >> 4) + s[CIRAM + page * 0x400 + row * 32 + cx]] = 1;
