@@ -139,7 +139,7 @@ Six stages, `$00B2` 1-6, each run from its own 16 KB bank at `$8000` (`stage-inf
   the header's `$8012`, fired when the camera comes within 8 px of the position along its way
   (`$E501`-`$E566`), dispatched by `$E333` from `$E53C`; type 2 a palette set (`$9B`, `$EA67`, table
   `$D107`), 3 a bank set (`$9A`), 6 the way the camera goes (`$8F`: 3 right, 2 left, 1 down, 0 up).
-  Walking the camera from record to record gives every screen its look; on the 102 screens the runs
+  Walking the camera from record to record gives every screen its look; on the 76 screens the runs
   saw (`looks.ts`) it agrees on every one. Where the runs don't go it gives stage 4's last part
   `$C000`, stage 5's airship `$11000` and `$12000` (compared by eye with the TAS's video), stage 6's
   ice `$1A000` and cave `$19000`/`$1B000`.
