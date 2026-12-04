@@ -4,7 +4,8 @@
 // shows the maps alone.
 import { mountRunPage } from '/src/maps-run/run-page.js';
 
-const PUBLIC = !!window.CART_PACK;
+// xrom's copy (src/public.ts) sets MAPS_PUBLIC: the maps beside the page, no server.
+const PUBLIC = !!window.MAPS_PUBLIC;
 const LEVELS = PUBLIC ? '' : '/levels/';
 const MAPS = (await (await fetch(LEVELS + 'maps.json', PUBLIC ? {} : { cache: 'no-store' })).json()).levels;
 
