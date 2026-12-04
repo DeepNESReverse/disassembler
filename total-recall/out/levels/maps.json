@@ -6,87 +6,340 @@
    "label": "Area 1 — the street",
    "src": "a1.png",
    "w": 2048,
-   "h": 208
+   "h": 208,
+   "pieces": [
+    {
+     "id": "1-0",
+     "from": 0,
+     "to": 127,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208,
+     "src": "a1.png",
+     "label": "the whole area"
+    }
+   ]
   },
   {
    "n": 2,
+   "area": 2,
+   "label": "Area 2 — the sewer (off the speedrun’s way)",
+   "offRun": true,
+   "src": "a2.png",
+   "w": 2048,
+   "h": 208,
+   "pieces": [
+    {
+     "id": "2-0",
+     "from": 0,
+     "to": 127,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208,
+     "src": "a2.png",
+     "label": "the whole area"
+    }
+   ]
+  },
+  {
+   "n": 3,
    "area": 3,
    "label": "Area 3 — the office",
    "src": "a3.png",
    "w": 2048,
-   "h": 208
+   "h": 208,
+   "pieces": [
+    {
+     "id": "3-0",
+     "from": 0,
+     "to": 127,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208,
+     "src": "a3.png",
+     "label": "the whole area"
+    }
+   ]
   },
   {
-   "n": 3,
+   "n": 4,
    "area": 5,
    "label": "Area 5 — the security station",
    "src": "a5.png",
    "w": 2048,
-   "h": 208
+   "h": 208,
+   "pieces": [
+    {
+     "id": "5-0",
+     "from": 0,
+     "to": 127,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208,
+     "src": "a5.png",
+     "label": "the whole area"
+    }
+   ]
   },
   {
-   "n": 4,
+   "n": 5,
    "area": 7,
    "label": "Area 7 — the subway",
    "src": "a7.png",
    "w": 2048,
-   "h": 208
-  },
-  {
-   "n": 5,
-   "area": 15,
-   "label": "Area 15 — the building (eight rooms)",
-   "src": "a15.png",
-   "w": 2048,
-   "h": 208
+   "h": 208,
+   "pieces": [
+    {
+     "id": "7-0",
+     "from": 0,
+     "to": 127,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208,
+     "src": "a7.png",
+     "label": "the whole area"
+    }
+   ]
   },
   {
    "n": 6,
+   "area": 15,
+   "label": "Area 15 — the building (eight rooms)",
+   "src": "a15.png",
+   "w": 512,
+   "h": 832,
+   "pieces": [
+    {
+     "id": "15-0",
+     "from": 0,
+     "to": 15,
+     "x": 0,
+     "y": 624,
+     "w": 256,
+     "h": 208,
+     "src": "a15-0.png",
+     "label": "room 0 (columns 0-15)"
+    },
+    {
+     "id": "15-1",
+     "from": 16,
+     "to": 31,
+     "x": 0,
+     "y": 416,
+     "w": 256,
+     "h": 208,
+     "src": "a15-1.png",
+     "label": "room 1 (columns 16-31)"
+    },
+    {
+     "id": "15-2",
+     "from": 32,
+     "to": 47,
+     "x": 0,
+     "y": 208,
+     "w": 256,
+     "h": 208,
+     "src": "a15-2.png",
+     "label": "room 2 (columns 32-47)"
+    },
+    {
+     "id": "15-3",
+     "from": 48,
+     "to": 63,
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 208,
+     "src": "a15-3.png",
+     "label": "room 3 (columns 48-63)"
+    },
+    {
+     "id": "15-4",
+     "from": 64,
+     "to": 79,
+     "x": 256,
+     "y": 208,
+     "w": 256,
+     "h": 208,
+     "src": "a15-4.png",
+     "label": "room 4 (columns 64-79)"
+    },
+    {
+     "id": "15-5",
+     "from": 80,
+     "to": 95,
+     "x": 256,
+     "y": 416,
+     "w": 256,
+     "h": 208,
+     "src": "a15-5.png",
+     "label": "room 5 (columns 80-95)"
+    },
+    {
+     "id": "15-6",
+     "from": 96,
+     "to": 111,
+     "x": 256,
+     "y": 624,
+     "w": 256,
+     "h": 208,
+     "src": "a15-6.png",
+     "label": "room 6 (columns 96-111)"
+    },
+    {
+     "id": "15-7",
+     "from": 112,
+     "to": 127,
+     "x": 256,
+     "y": 0,
+     "w": 256,
+     "h": 208,
+     "src": "a15-7.png",
+     "label": "room 7 (columns 112-127)"
+    }
+   ]
+  },
+  {
+   "n": 7,
    "area": 10,
    "label": "Area 10 — the pipes",
    "src": "a10.png",
    "w": 2048,
-   "h": 208
+   "h": 208,
+   "pieces": [
+    {
+     "id": "10-0",
+     "from": 0,
+     "to": 127,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208,
+     "src": "a10.png",
+     "label": "the whole area"
+    }
+   ]
   },
   {
-   "n": 7,
+   "n": 8,
    "area": 18,
    "label": "Area 18 — the maze",
    "src": "a18.png",
    "w": 2048,
-   "h": 208
-  },
-  {
-   "n": 8,
-   "area": 11,
-   "label": "Area 11 — the city",
-   "src": "a11.png",
-   "w": 2048,
-   "h": 208
+   "h": 208,
+   "pieces": [
+    {
+     "id": "18-0",
+     "from": 0,
+     "to": 127,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208,
+     "src": "a18.png",
+     "label": "the whole area"
+    }
+   ]
   },
   {
    "n": 9,
+   "area": 11,
+   "label": "Area 11 — the city",
+   "src": "a11.png",
+   "w": 1040,
+   "h": 416,
+   "pieces": [
+    {
+     "id": "11-0",
+     "from": 0,
+     "to": 62,
+     "x": 0,
+     "y": 208,
+     "w": 1008,
+     "h": 208,
+     "src": "a11-0.png",
+     "label": "the street (columns 0-62)"
+    },
+    {
+     "id": "11-1",
+     "from": 63,
+     "to": 127,
+     "x": 0,
+     "y": 0,
+     "w": 1040,
+     "h": 208,
+     "src": "a11-1.png",
+     "label": "the roofs (columns 63-127)"
+    }
+   ]
+  },
+  {
+   "n": 10,
    "area": 16,
    "label": "Area 16 — the caves",
    "src": "a16.png",
    "w": 2048,
-   "h": 208
+   "h": 208,
+   "pieces": [
+    {
+     "id": "16-0",
+     "from": 0,
+     "to": 127,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208,
+     "src": "a16.png",
+     "label": "the whole area"
+    }
+   ]
   },
   {
-   "n": 10,
+   "n": 11,
    "area": 19,
    "label": "Area 19 — the deep caves",
    "src": "a19.png",
    "w": 2048,
-   "h": 208
+   "h": 208,
+   "pieces": [
+    {
+     "id": "19-0",
+     "from": 0,
+     "to": 127,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208,
+     "src": "a19.png",
+     "label": "the whole area"
+    }
+   ]
   },
   {
-   "n": 11,
+   "n": 12,
    "area": 14,
    "label": "Area 14 — the reactor",
    "src": "a14.png",
    "w": 2048,
-   "h": 208
+   "h": 208,
+   "pieces": [
+    {
+     "id": "14-0",
+     "from": 0,
+     "to": 127,
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208,
+     "src": "a14.png",
+     "label": "the whole area"
+    }
+   ]
   }
  ]
 }
