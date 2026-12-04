@@ -40,6 +40,8 @@ async function gunzip(url) {
 
 const rgb = (i) => { const c = NES_RGB[i & 0x3f]; return 0xff000000 | ((c & 0xff) << 16) | (c & 0xff00) | ((c >> 16) & 0xff); };
 const pal = (i) => state[PAL + ((i & 0x13) === 0x10 ? i & 0x0f : i)];
+/** The NES colours that are black: columns $E-$F, and $0D, $1D ($2D, $3D are greys). */
+const isBlack = (c) => (c & 0x0f) >= 0x0e || (c & 0x2f) === 0x0d;
 const i16 = (lo, hi) => ((hi << 8) | lo) << 16 >> 16;
 /** The field's scroll on a frame line: [x, y at line 0], from src/take-pack.ts' runs. */
 const scrollOf = (line) => {
@@ -59,6 +61,7 @@ const run = {
     const s = new Uint8Array(size);
     const level = new Uint8Array(frames);
     const shown = new Uint8Array(frames);
+    const lit = new Uint8Array(frames);
     const firstAt = new Map();
     let o = 10;
     for (let f = 0; f < frames; f++) {
@@ -70,13 +73,17 @@ const run = {
       if (f % 600 === 0) keys.push(s.slice());
       level[f] = s[0];
       shown[f] = s[1];
+      // The picture on (PPUMASK's background bit): off for 6-14 frames as the camera jumps.
+      // and the background's colours all black (the fades at a jump's ends: the palette all $0F).
+      lit[f] = s[7] & 0x08 && !s.subarray(PAL, PAL + 16).every(isBlack) ? 1 : 0;
       if (s[1] && s[0] && !firstAt.has(s[0])) firstAt.set(s[0], [i16(s[MAP], s[MAP + 1]), i16(s[MAP + 2], s[MAP + 3])]);
     }
-    // A level is played from the first frame its field is on the map to the last; dark frames
-    // inside stay, the window dark (the game turns its picture off as the camera jumps, STATUS §7).
-    // The story scenes before a level (the title and Rekall's ad before the first, the faces on
-    // screens, the subway ride, "Quaid goes to Mars...") are played as its own, in the window at the
-    // place it starts (STATUS §8): each level's span reaches back to the frame after the last one's.
+    // A level is played from the first frame its field is on the map to the last; the dark frames
+    // inside (the game turns its picture off as the camera jumps, STATUS §7) are `shown` 0: the
+    // shared page cuts them, or with its cutscenes switch on plays them dark. The story scenes
+    // before a level (the title and Rekall's ad before the first, the faces on screens, the subway
+    // ride, "Quaid goes to Mars...", STATUS §8) are drawn by `scene`, in the window at the place the
+    // level starts: the frames from the end of the level before (`owner`).
     const first = new Map(), last = new Map();
     for (let f = 1; f < frames; f++) {
       if (!shown[f] || !level[f]) continue;
@@ -87,12 +94,8 @@ const run = {
     owner = new Uint8Array(frames);
     playFrom = first;
     startAt = firstAt;
-    spans.forEach((sp, k) => {
-      sp[1] = k ? spans[k - 1][2] + 1 : 0;
-      if (k === spans.length - 1) sp[2] = frames - 1;
-      owner.fill(sp[0], sp[1], sp[2] + 1);
-    });
-    return { frames, spans };
+    spans.forEach((sp, k) => owner.fill(sp[0], k ? spans[k - 1][2] + 1 : 0, k === spans.length - 1 ? frames : sp[2] + 1));
+    return { frames, spans, shown: shown.map((v, f) => (v && level[f] && lit[f] ? 1 : 0)) };
   },
   seek(f) {
     const k = Math.floor(f / 600);
@@ -105,72 +108,19 @@ const run = {
     p += 2;
     for (let k = 0; k < count; k++, p += 3) state[data[p] | (data[p + 1] << 8)] = data[p + 2];
   },
-  last: { x: 0, y: 0 },
   draw(f, ctx) {
-    if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
-    // Before the level's play: a story scene, drawn as the game draws it, at the level's start.
-    const n = owner[f], scene = !state[1] && f < playFrom.get(n);
-    if (!state[1] && !scene) {
-      px.fill(0xff000000);
-      ctx.putImageData(image, 0, 0);
-      return run.last;
-    }
-    const ctrl = state[6], mask = state[7];
-    const backdrop = rgb(pal(0));
-    const bgTable = (ctrl & 0x10) << 8;
-    for (let y = 0; y < H; y++) {
-      const line = TOP + y;
-      const [planeX, planeY] = scrollOf(line);
-      const py = (planeY + line) % 240, row = py >> 3, fy = py & 7;
-      for (let x = 0; x < W; x++) {
-        const i = y * W + x;
-        if (x < 8 && !(mask & 0x02)) { px[i] = 0xff000000; bgOpaque[i] = 0; continue; }
-        if (!(mask & 0x08)) { px[i] = backdrop; bgOpaque[i] = 0; continue; }
-        const wx = (planeX + x) & 511, pxl = wx & 255, cx = pxl >> 3;
-        const page = NT + (wx >> 8) * 0x400;
-        const tile = state[page + row * 32 + cx];
-        const attr = state[page + 0x3c0 + (row >> 2) * 8 + (cx >> 2)];
-        const p = (attr >> (((row & 2) << 1) | (cx & 2))) & 3;
-        const a = CHR + bgTable + tile * 16 + fy, b = 7 - (pxl & 7);
-        const c = ((state[a] >> b) & 1) | (((state[a + 8] >> b) & 1) << 1);
-        bgOpaque[i] = c ? 1 : 0;
-        px[i] = c ? rgb(pal(p * 4 + c)) : backdrop;
-      }
-    }
-    // Sprites from the sprite memory: the first eight on a line, earlier ones over later ones.
-    if (mask & 0x10) {
-      const tall = (ctrl & 0x20) !== 0, height = tall ? 16 : 8;
-      for (let y = 0; y < H; y++) {
-        const line = TOP + y;
-        const found = [];
-        for (let k = 0; k < 64 && found.length < 8; k++) {
-          const r = line - (state[OAM + k * 4] + 1);
-          if (r >= 0 && r < height) found.push(k);
-        }
-        for (let m = found.length - 1; m >= 0; m--) {
-          const k = found[m], tile = state[OAM + k * 4 + 1], attr = state[OAM + k * 4 + 2], sx = state[OAM + k * 4 + 3];
-          let r = line - (state[OAM + k * 4] + 1);
-          if (attr & 0x80) r = height - 1 - r;
-          let base;
-          if (tall) { base = ((tile & 1) << 12) | ((tile & 0xfe) << 4); if (r >= 8) { base += 16; r -= 8; } }
-          else base = ((ctrl & 0x08) << 9) | (tile << 4);
-          const lo = state[CHR + base + r], hi = state[CHR + base + r + 8];
-          for (let j = 0; j < 8; j++) {
-            const x = sx + j;
-            if (x > 255 || (x < 8 && !(mask & 0x04))) continue;
-            const bit = attr & 0x40 ? j : 7 - j;
-            const c = ((lo >> bit) & 1) | (((hi >> bit) & 1) << 1);
-            if (!c || (attr & 0x20 && bgOpaque[y * W + x])) continue;
-            px[y * W + x] = rgb(pal(16 + (attr & 3) * 4 + c));
-          }
-        }
-      }
-    }
-    ctx.putImageData(image, 0, 0);
-    // The field's place on the map is its first line's (line TOP); a scene's the level's start.
-    const [x, y] = scene ? placeOf(n, ...startAt.get(n)) : placeOf(state[0], i16(state[MAP], state[MAP + 1]), i16(state[MAP + 2], state[MAP + 3]));
-    run.last = { x, y };
-    return run.last;
+    paint(ctx);
+    // The field's place on the map is its first line's (line TOP).
+    const [x, y] = placeOf(state[0], i16(state[MAP], state[MAP + 1]), i16(state[MAP + 2], state[MAP + 3]));
+    return { x, y };
+  },
+  /** Before a level's play: a story scene, drawn as the game draws it, at the level's start. */
+  scene(f, ctx) {
+    const n = owner[f];
+    if (!n || f >= playFrom.get(n)) return null;
+    paint(ctx);
+    const [x, y] = placeOf(n, ...startAt.get(n));
+    return { x, y };
   },
   writesOf(f, each) {
     let p = offsets[f];
@@ -180,6 +130,63 @@ const run = {
     for (let i = 0; i < count; i++, p += 2) each(0x4000 + (data[p] & 0x3f), data[p + 1], data[p] & 0xc0);
   },
 };
+
+/** The game's picture of the frame the state holds, lines TOP-LAST, into `ctx`. */
+function paint(ctx) {
+  if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
+  const ctrl = state[6], mask = state[7];
+  const backdrop = rgb(pal(0));
+  const bgTable = (ctrl & 0x10) << 8;
+  for (let y = 0; y < H; y++) {
+    const line = TOP + y;
+    const [planeX, planeY] = scrollOf(line);
+    const py = (planeY + line) % 240, row = py >> 3, fy = py & 7;
+    for (let x = 0; x < W; x++) {
+      const i = y * W + x;
+      if (x < 8 && !(mask & 0x02)) { px[i] = 0xff000000; bgOpaque[i] = 0; continue; }
+      if (!(mask & 0x08)) { px[i] = backdrop; bgOpaque[i] = 0; continue; }
+      const wx = (planeX + x) & 511, pxl = wx & 255, cx = pxl >> 3;
+      const page = NT + (wx >> 8) * 0x400;
+      const tile = state[page + row * 32 + cx];
+      const attr = state[page + 0x3c0 + (row >> 2) * 8 + (cx >> 2)];
+      const p = (attr >> (((row & 2) << 1) | (cx & 2))) & 3;
+      const a = CHR + bgTable + tile * 16 + fy, b = 7 - (pxl & 7);
+      const c = ((state[a] >> b) & 1) | (((state[a + 8] >> b) & 1) << 1);
+      bgOpaque[i] = c ? 1 : 0;
+      px[i] = c ? rgb(pal(p * 4 + c)) : backdrop;
+    }
+  }
+  // Sprites from the sprite memory: the first eight on a line, earlier ones over later ones.
+  if (mask & 0x10) {
+    const tall = (ctrl & 0x20) !== 0, height = tall ? 16 : 8;
+    for (let y = 0; y < H; y++) {
+      const line = TOP + y;
+      const found = [];
+      for (let k = 0; k < 64 && found.length < 8; k++) {
+        const r = line - (state[OAM + k * 4] + 1);
+        if (r >= 0 && r < height) found.push(k);
+      }
+      for (let m = found.length - 1; m >= 0; m--) {
+        const k = found[m], tile = state[OAM + k * 4 + 1], attr = state[OAM + k * 4 + 2], sx = state[OAM + k * 4 + 3];
+        let r = line - (state[OAM + k * 4] + 1);
+        if (attr & 0x80) r = height - 1 - r;
+        let base;
+        if (tall) { base = ((tile & 1) << 12) | ((tile & 0xfe) << 4); if (r >= 8) { base += 16; r -= 8; } }
+        else base = ((ctrl & 0x08) << 9) | (tile << 4);
+        const lo = state[CHR + base + r], hi = state[CHR + base + r + 8];
+        for (let j = 0; j < 8; j++) {
+          const x = sx + j;
+          if (x > 255 || (x < 8 && !(mask & 0x04))) continue;
+          const bit = attr & 0x40 ? j : 7 - j;
+          const c = ((lo >> bit) & 1) | (((hi >> bit) & 1) << 1);
+          if (!c || (attr & 0x20 && bgOpaque[y * W + x])) continue;
+          px[y * W + x] = rgb(pal(16 + (attr & 3) * 4 + c));
+        }
+      }
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+}
 
 let page = null;
 page = mountRunPage({
