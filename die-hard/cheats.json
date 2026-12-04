@@ -1,0 +1,131 @@
+{
+ "game": "Die Hard",
+ "for": "the USA cartridge",
+ "roms": [
+  "93339f07696ce1b98f1272613067482a02f47b95"
+ ],
+ "source": "die-hard/STATUS.md §9-§10; the known codes from GameHacking.org (fceux/KNOWN-CODES.md), credited by author",
+ "cheats": [
+  {
+   "id": "immortal",
+   "name": "Immortal",
+   "note": "ours, after Galoob and Whipon: every write that lowers the health $AC made a read (guns, machine guns, punches, C4 and four more); 12 000 frames under fire, health 16",
+   "genie": [
+    "SXEZTYSA",
+    "SXOZIYSA",
+    "SXXZLYSA",
+    "SXNZEZVG",
+    "SXEUUTSA",
+    "SZEVSPVG",
+    "SZKYNPVG",
+    "SXNYUGSA"
+   ]
+  },
+  {
+   "id": "invincible-ram",
+   "name": "Invincible (no hit lands)",
+   "note": "Whipon: $00A5 (the time John is stunned after a hit) held at 5 — no hit registers",
+   "ram": [
+    {
+     "address": "$00A5",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": "health-ram",
+   "name": "Health held full",
+   "note": "Rune, VisitntX: $00AC held at 16",
+   "ram": [
+    {
+     "address": "$00AC",
+     "value": 16
+    }
+   ]
+  },
+  {
+   "id": "walls",
+   "name": "Walk through walls",
+   "note": "ours: the wall check answers 0 ($E1DD), and walking out of every room is not a fall ($F43C)",
+   "genie": [
+    "OXSVIPSE",
+    "AESVTPNL",
+    "OZUNGGSX"
+   ]
+  },
+  {
+   "id": "time",
+   "name": "Infinite time",
+   "note": "Galoob: the clock never moves ($F1BC → RTS)",
+   "genie": [
+    "AVUNGPSZ"
+   ]
+  },
+  {
+   "id": "floor-0",
+   "name": "Start on the 4th floor",
+   "note": "ours: John starts below the floor’s one screen and walks in through the wall",
+   "pick": "floor",
+   "genie": [
+    "AANOYYIA"
+   ],
+   "needs": [
+    "walls"
+   ]
+  },
+  {
+   "id": "floor-1",
+   "name": "Start on the 30th floor",
+   "note": "ours: a new game starts there",
+   "pick": "floor",
+   "genie": [
+    "PANOYYIA"
+   ]
+  },
+  {
+   "id": "floor-2",
+   "name": "Start on the 31st floor",
+   "note": "ours: a new game starts there",
+   "pick": "floor",
+   "genie": [
+    "ZANOYYIA"
+   ]
+  },
+  {
+   "id": "floor-3",
+   "name": "Start on the 32nd floor",
+   "note": "ours: a new game starts there",
+   "pick": "floor",
+   "genie": [
+    "LANOYYIA"
+   ]
+  },
+  {
+   "id": "floor-4",
+   "name": "Start on the 33rd floor",
+   "note": "ours: a new game starts there",
+   "pick": "floor",
+   "genie": [
+    "GANOYYIA"
+   ]
+  },
+  {
+   "id": "floor-6",
+   "name": "Start on the 35th floor",
+   "note": "ours: a new game starts there",
+   "pick": "floor",
+   "genie": [
+    "TANOYYIA"
+   ]
+  },
+  {
+   "id": "floor-7",
+   "name": "Start on the roof",
+   "note": "ours: a new game starts there",
+   "pick": "floor",
+   "genie": [
+    "YANOYYIA"
+   ]
+  }
+ ]
+}

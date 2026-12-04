@@ -152,4 +152,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     c.frame(f);
   }
   c.report();
+  const { writeFileSync } = await import('node:fs');
+  for (const [k, s] of c.stats) writeFileSync(`out/levels/seen-run-${k}.json`, JSON.stringify([...s.seen].sort((a, b) => a - b)));
 }
