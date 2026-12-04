@@ -1,0 +1,515 @@
+{
+ "kinds": [
+  {
+   "id": "i00",
+   "class": "item",
+   "kind": 0,
+   "picture": "kinds/i00.png",
+   "w": 16,
+   "h": 16,
+   "frame": 4604,
+   "stage": 3,
+   "looks": 2,
+   "stages": [
+    3,
+    28
+   ]
+  },
+  {
+   "id": "i01",
+   "class": "item",
+   "kind": 1,
+   "picture": "kinds/i01.png",
+   "w": 16,
+   "h": 16,
+   "frame": 11744,
+   "stage": 5,
+   "looks": 2,
+   "stages": [
+    1,
+    5,
+    9,
+    10,
+    19,
+    27,
+    30
+   ]
+  },
+  {
+   "id": "i02",
+   "class": "item",
+   "kind": 2,
+   "picture": "kinds/i02.png",
+   "w": 16,
+   "h": 16,
+   "frame": 396,
+   "stage": 1,
+   "looks": 2,
+   "stages": [
+    1,
+    4,
+    6,
+    13,
+    26,
+    28
+   ]
+  },
+  {
+   "id": "i03",
+   "class": "item",
+   "kind": 3,
+   "picture": "kinds/i03.png",
+   "w": 16,
+   "h": 16,
+   "frame": 4097,
+   "stage": 3,
+   "looks": 2,
+   "stages": [
+    3,
+    4,
+    6,
+    8,
+    10,
+    13,
+    20,
+    24,
+    25,
+    26,
+    27,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "i04",
+   "class": "item",
+   "kind": 4,
+   "picture": "kinds/i04.png",
+   "w": 16,
+   "h": 16,
+   "frame": 20979,
+   "stage": 10,
+   "looks": 2,
+   "stages": [
+    10,
+    25,
+    29
+   ]
+  },
+  {
+   "id": "i05",
+   "class": "item",
+   "kind": 5,
+   "picture": "kinds/i05.png",
+   "w": 16,
+   "h": 16,
+   "frame": 3920,
+   "stage": 3,
+   "looks": 2,
+   "stages": [
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "i06",
+   "class": "item",
+   "kind": 6,
+   "picture": "kinds/i06.png",
+   "w": 16,
+   "h": 16,
+   "frame": 4445,
+   "stage": 3,
+   "looks": 2,
+   "stages": [
+    3,
+    5,
+    6,
+    8,
+    10,
+    24,
+    25,
+    30
+   ]
+  },
+  {
+   "id": "o00",
+   "class": "object",
+   "kind": 0,
+   "picture": "kinds/o00.png",
+   "w": 16,
+   "h": 32,
+   "frame": 1147,
+   "stage": 1,
+   "looks": 61,
+   "stages": [
+    1,
+    2,
+    5,
+    19,
+    26,
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": "o01",
+   "class": "object",
+   "kind": 1,
+   "picture": "kinds/o01.png",
+   "w": 16,
+   "h": 32,
+   "frame": 2413,
+   "stage": 2,
+   "looks": 349,
+   "stages": [
+    2,
+    5,
+    19,
+    26,
+    28,
+    29
+   ]
+  },
+  {
+   "id": "o02",
+   "class": "object",
+   "kind": 2,
+   "picture": "kinds/o02.png",
+   "w": 16,
+   "h": 32,
+   "frame": 500,
+   "stage": 1,
+   "looks": 207,
+   "stages": [
+    1,
+    2,
+    5,
+    19,
+    26,
+    28,
+    29
+   ]
+  },
+  {
+   "id": "o03",
+   "class": "object",
+   "kind": 3,
+   "picture": "kinds/o03.png",
+   "w": 16,
+   "h": 16,
+   "frame": 930,
+   "stage": 1,
+   "looks": 45,
+   "stages": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    10,
+    19,
+    20,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "o04",
+   "class": "object",
+   "kind": 4,
+   "picture": "kinds/o04.png",
+   "w": 16,
+   "h": 16,
+   "frame": 438,
+   "stage": 1,
+   "looks": 171,
+   "stages": [
+    1,
+    2,
+    5,
+    6,
+    9,
+    13,
+    19,
+    24,
+    26,
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": "o05",
+   "class": "object",
+   "kind": 5,
+   "picture": "kinds/o05.png",
+   "w": 16,
+   "h": 16,
+   "frame": 6272,
+   "stage": 4,
+   "looks": 117,
+   "stages": [
+    4,
+    8,
+    10,
+    25
+   ]
+  },
+  {
+   "id": "o06",
+   "class": "object",
+   "kind": 6,
+   "picture": "kinds/o06.png",
+   "w": 16,
+   "h": 16,
+   "frame": 5475,
+   "stage": 4,
+   "looks": 191,
+   "stages": [
+    4,
+    8,
+    10,
+    20,
+    25
+   ]
+  },
+  {
+   "id": "o07",
+   "class": "object",
+   "kind": 7,
+   "picture": "kinds/o07.png",
+   "w": 16,
+   "h": 16,
+   "frame": 3676,
+   "stage": 3,
+   "looks": 58,
+   "stages": [
+    3,
+    6,
+    8,
+    9,
+    13,
+    24
+   ]
+  },
+  {
+   "id": "o08",
+   "class": "object",
+   "kind": 8,
+   "picture": "kinds/o08.png",
+   "w": 16,
+   "h": 16,
+   "frame": 3790,
+   "stage": 3,
+   "looks": 57,
+   "stages": [
+    3,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "o09",
+   "class": "object",
+   "kind": 9,
+   "picture": "kinds/o09.png",
+   "w": 16,
+   "h": 16,
+   "frame": 4016,
+   "stage": 3,
+   "looks": 7,
+   "stages": [
+    3,
+    24
+   ]
+  },
+  {
+   "id": "o0a",
+   "class": "object",
+   "kind": 10,
+   "picture": "kinds/o0a.png",
+   "w": 16,
+   "h": 16,
+   "frame": 12899,
+   "stage": 6,
+   "looks": 61,
+   "stages": [
+    6,
+    9,
+    13,
+    24
+   ]
+  },
+  {
+   "id": "o0b",
+   "class": "object",
+   "kind": 11,
+   "picture": "kinds/o0b.png",
+   "w": 16,
+   "h": 16,
+   "frame": 5475,
+   "stage": 4,
+   "looks": 281,
+   "stages": [
+    4,
+    8,
+    10,
+    25
+   ]
+  },
+  {
+   "id": "o0c",
+   "class": "object",
+   "kind": 12,
+   "picture": "kinds/o0c.png",
+   "w": 16,
+   "h": 16,
+   "frame": 5485,
+   "stage": 4,
+   "looks": 54,
+   "stages": [
+    4,
+    8,
+    10,
+    20,
+    25,
+    30
+   ]
+  },
+  {
+   "id": "o0d",
+   "class": "object",
+   "kind": 13,
+   "picture": "kinds/o0d.png",
+   "w": 16,
+   "h": 16,
+   "frame": 3983,
+   "stage": 3,
+   "looks": 31,
+   "stages": [
+    3,
+    6,
+    9,
+    13,
+    24
+   ]
+  },
+  {
+   "id": "o0e",
+   "class": "object",
+   "kind": 14,
+   "picture": "kinds/o0e.png",
+   "w": 16,
+   "h": 16,
+   "frame": 45091,
+   "stage": 30,
+   "looks": 30,
+   "stages": [
+    25,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "o0f",
+   "class": "object",
+   "kind": 15,
+   "picture": "kinds/o0f.png",
+   "w": 16,
+   "h": 32,
+   "frame": 3947,
+   "stage": 3,
+   "looks": 20,
+   "stages": [
+    3,
+    4,
+    6,
+    9,
+    13,
+    20,
+    24,
+    25
+   ]
+  },
+  {
+   "id": "o10",
+   "class": "object",
+   "kind": 16,
+   "picture": "kinds/o10.png",
+   "w": 16,
+   "h": 16,
+   "frame": 34744,
+   "stage": 25,
+   "looks": 62,
+   "stages": [
+    3,
+    6,
+    25,
+    30
+   ]
+  },
+  {
+   "id": "o11",
+   "class": "object",
+   "kind": 17,
+   "picture": "kinds/o11.png",
+   "w": 16,
+   "h": 16,
+   "frame": 35431,
+   "stage": 25,
+   "looks": 10,
+   "stages": [
+    25,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "o12",
+   "class": "object",
+   "kind": 18,
+   "picture": "kinds/o12.png",
+   "w": 16,
+   "h": 16,
+   "frame": 34499,
+   "stage": 25,
+   "looks": 6,
+   "stages": [
+    25,
+    26,
+    30
+   ]
+  },
+  {
+   "id": "o13",
+   "class": "object",
+   "kind": 19,
+   "picture": "kinds/o13.png",
+   "w": 16,
+   "h": 16,
+   "frame": 5475,
+   "stage": 4,
+   "looks": 91,
+   "stages": [
+    1,
+    2,
+    4,
+    5,
+    19,
+    25,
+    26,
+    27,
+    28,
+    29
+   ]
+  }
+ ],
+ "drawnButNeverWhole": []
+}

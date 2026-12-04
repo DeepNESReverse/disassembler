@@ -23,6 +23,8 @@ const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
  * run-marks.json): the slider lies over the stage before the run is first played, with a mark and
  * the section's name where the run enters it (as Thexder's maps).
  */
+/** What stands in each stage, from its column records (src/objects.ts → objects.json). */
+const OBJECTS = await fetch(LEVELS + 'objects.json', PUBLIC ? {} : { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null), () => null);
 const MARKS = await fetch(LEVELS + 'run-marks.json', PUBLIC ? {} : { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null), () => null);
 
 let image, px;
@@ -192,9 +194,16 @@ page = mountRunPage({
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
   effectsTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
-  css: '#secTicks{position:absolute;pointer-events:none}#secTicks i{position:absolute;top:0;width:2px;margin-left:-1px;background:#e6e9ef;opacity:.55;border-radius:1px}#secTicks b{position:absolute;transform:translateX(-50%);font:600 10px/1 system-ui,sans-serif;color:#cfc8dc;pointer-events:auto;cursor:pointer;padding:1px 2px;border-radius:3px;white-space:nowrap}#secTicks b:hover{background:#b48cff;color:#160b26}.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}',
-  layersAbove: '<div id="capLayer"></div>',
+  css: '#secTicks{position:absolute;pointer-events:none}#secTicks i{position:absolute;top:0;width:2px;margin-left:-1px;background:#e6e9ef;opacity:.55;border-radius:1px}#secTicks b{position:absolute;transform:translateX(-50%);font:600 10px/1 system-ui,sans-serif;color:#cfc8dc;pointer-events:auto;cursor:pointer;padding:1px 2px;border-radius:3px;white-space:nowrap}#secTicks b:hover{background:#b48cff;color:#160b26}#objLayer{position:absolute;left:0;top:0;pointer-events:none}#objLayer img,#objLayer i{position:absolute;image-rendering:pixelated;pointer-events:auto}#objLayer img{filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 2px #f2b36b)}#objLayer img.item{filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 3px #7cf27c)}#objLayer i{border:1px dashed #f2b36b;color:#f2b36b;font:600 9px/1 system-ui;font-style:normal;padding:1px}.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}',
+  layersAbove: '<div id="objLayer"></div><div id="capLayer"></div>',
   headerHtml: iconToggle({
+    id: 'objBox',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="8" r="3.5"/><circle cx="16" cy="16" r="3.5"/><path d="M14 5h6M17 2v6"/></svg>',
+    label: 'objects',
+    colour: '#f2b36b',
+    checked: true,
+    title: 'What stands in the stage, from its column records: the enemies where each first appears and the item boxes (weapons PUNCH, MC.GUN, PINE, LASER; a life; LIFE + 1; LIFE full), each as the game draws it. Hover one for its name',
+  }) + iconToggle({
     id: 'capBox',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h10M4 17h13"/></svg>',
     label: 'sections',
@@ -202,8 +211,8 @@ page = mountRunPage({
     checked: true,
     title: 'A stage&#39;s sections: floors one under another, glued where the game joins them (falling out of one is coming into the next), and where the stage leads',
   }),
-  onPick: () => (showLayers(), setTimeout(sectionTicks)),
-  onZoom: () => showLayers(),
+  onPick: () => (showLayers(), showObjects(), setTimeout(sectionTicks)),
+  onZoom: () => (showLayers(), showObjects()),
   onMouse: (x, y) => {
     document.getElementById('pos').textContent = `x ${x} y ${y}`;
   },
@@ -222,6 +231,35 @@ function showLayers() {
   cap.innerHTML = names + out;
 }
 document.getElementById('capBox').onchange = showLayers;
+
+/** The stage's objects and item boxes, each kind's picture where its column puts it (src/objects.ts). */
+function showObjects() {
+  if (!page) return;
+  const lay = document.getElementById('objLayer');
+  lay.textContent = '';
+  if (!OBJECTS || !document.getElementById('objBox').checked) return;
+  const z = page.z;
+  for (const t of OBJECTS.levels[page.cur] ?? []) {
+    const k = OBJECTS.kinds[t.id];
+    const title = `${k.name}${k.note ? ' — ' + k.note : ''} (${t.id[0] === 'o' ? 'object' : 'item box'} $${t.id.slice(1).toUpperCase()}, x ${t.x} y ${t.y})`;
+    let el;
+    if (k.picture) {
+      el = document.createElement('img');
+      el.src = LEVELS + k.picture;
+      Object.assign(el.style, { width: k.w * z + 'px', height: k.h * z + 'px' });
+      if (t.id[0] === 'i') el.className = 'item';
+    } else {
+      el = document.createElement('i');
+      el.textContent = t.id.slice(1).toUpperCase();
+      Object.assign(el.style, { width: 16 * z + 'px', height: 16 * z + 'px' });
+    }
+    el.title = title;
+    Object.assign(el.style, { left: t.x * z + 'px', top: t.y * z + 'px' });
+    lay.append(el);
+  }
+}
+document.getElementById('objBox').onchange = showObjects;
+showObjects();
 showLayers();
 
 // ---------------------------------------------------------------- the sections on the run's slider

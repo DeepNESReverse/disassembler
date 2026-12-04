@@ -185,3 +185,28 @@ sprite-0 hit), with two changes:
   ends in a solid floor row; the stage starts in section 8 and is climbed up; the TAS skips it).
 - So the maps glue every section under the one before it at 192 px (`render.ts` `STEP`), the lower
   section drawn over the shared row; stage pictures are 192 × (sections − 1) + 208 high.
+
+## 9. The kinds: pictures and names
+
+- **Pictures** (`src/objects-table.ts` → `out/levels/kinds.json`, `kinds/<id>.png`): the run's
+  frames, each sprite given to its slot by the drawer's own state — the object drawer
+  (`$E5A3`-`$E6FF`, fixed bank) lays a slot's sprites with `$0646` = 12 × slot, the item box drawer
+  (`$CA30`-`$CA8E`) with Y = 8 × slot; drawn with the CHR the mapper maps at line 100 and the frame's
+  sprite colours, the commonest look wholly on the field. 27 kinds: objects `$00`-`$13` and all
+  seven item boxes. Objects `$14` (placed once, stage 30) and `$15` (twelve times, near a stage's
+  right end) spawn on the run (1 and 6 times) but draw no sprite.
+- **The status bar is the nametable's row 3** ("LIFE ▮▮▮… ITEM-PUNCH L-4"), its own font: `$E5` = A
+  … `$FE` = Z, `$DB` = 0, `$AB` = "-", `$BF`/`$BE` a full / empty LIFE segment.
+- **The item boxes** (`src/kind-names.ts`): `$CB01` holds seven handler addresses, one a kind
+  (`$CB0F`, `$CB31`, `$CB53`, `$CB75`, `$CB97`, `$CBC1`, `$CBE6`). Kinds 0-3 set `$051F` = `$80` +
+  the weapon, and the weapon `$07BA` names itself in the bar from the 8-byte names at `$C30D`
+  (`$C300`): **PUNCH, MC.GUN, PINE, LASER** — the game's own names. On the run `$07BA` becomes 3,
+  2, 3, 3, 1 (frames 4 174, 5 587, 6 645, 12 611, 19 612; `$D45F`); a stage's record byte 2 sets it
+  back at its start (`$E1F1`). Kind 4: lives `$0504` + 1 (at most 9). Kind 5: `$0C` + 1 (at most
+  10), kind 6: `$0C` = 10 — `$0C` is the LIFE bar's segments (10 on frame 400, 8 on 3 920, 4 on
+  44 000, as many `$BF` in row 3).
+- The enemies have no names in the game; theirs are by their pictures.
+- On the page (`src/play/`, the "objects" switch): every column's thing where its sprites start
+  (the slot's x, y + 1, less the 32 lines of the status bar; `src/objects.ts` → `objects.json`),
+  its name on hover. Checked on stage 1: the grenade box at x 320, y 129 is where frame 520 shows
+  its sprites (screen 41, 161, camera 279).
