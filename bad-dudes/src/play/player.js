@@ -195,7 +195,7 @@ const run = {
  * maps and one for the rest, each as the viewer last set it.
  */
 const PATH_OFF = new Set([2, 5]);
-const pathOn = { band: false, rest: true };
+const pathOn = { band: false, rest: false };
 const pathGroup = (n) => (PATH_OFF.has(n) ? 'band' : 'rest');
 function pathFor(n) {
   const box = document.getElementById('trailBox');
