@@ -4,7 +4,7 @@
  *
  * The page is the shared maps page bundled with the run (src/play/player.js → one module,
  * player.js), fed cart.bin.gz instead of the ROM: the 256 KB of CHR with only the 1 KB banks the
- * game's frame is drawn from on the frames a map is shown (take.bin.gz) — the rest zero; the maps
+ * game's frame is drawn from on any frame of the run (take.bin.gz) — the rest zero; the maps
  * themselves are pictures (render.ts). Beside it: the maps (maps.json), the run, Buster's route
  * (tas.json) and the objects table (kinds.json, kinds/: the Objects
  * chapter's) when made, the sound's worklet, levels.json (what the site's page says of each map, as
@@ -26,9 +26,9 @@ const rom = romFile();
 const chr = rom.subarray(16 + rom[4] * 0x4000, 16 + rom[4] * 0x4000 + rom[5] * 0x2000);
 const keep = new Uint8Array(chr.length / 0x400);
 
-// The run's: every bank of the field's runs on a frame the page plays — a page level is played from
-// the first frame it is shown on the map to the last (src/play/player.js `load`), and the frames
-// between (a part's clear screen, a part loading) are drawn as the game drew them.
+// The run's: every bank of the field's runs on every frame — the page may play them all (its
+// cutscenes switch: the title, a part's clear screen, a part loading, drawn as the game drew them).
+// A bank past the cartridge's (a transition's stray write) is none.
 const take = gunzipSync(readFileSync(resolve(levels, 'take.bin.gz')));
 const frames = take.readUInt32LE(4), size = take.readUInt16LE(8);
 if (size !== SIZE) throw new Error(`take.bin.gz state is ${size} bytes, the layout ${SIZE}`);
@@ -43,16 +43,8 @@ const walk = (each: (f: number) => void) => {
     each(f);
   }
 };
-const first = new Map<number, number>(), last = new Map<number, number>();
-walk((f) => {
-  if (!s[1] || !s[0]) return;
-  if (!first.has(s[0])) first.set(s[0], f);
-  last.set(s[0], f);
-});
-const spans = [...first].map(([n, a]) => [a, last.get(n)!]);
-walk((f) => {
-  if (!spans.some(([a, b]) => f >= a && f <= b)) return;
-  for (let r = 0; r < s[12]; r++) for (let i = 0; i < 8; i++) keep[s[BANKS + 9 * r + 1 + i]] = 1;
+walk(() => {
+  for (let r = 0; r < s[12]; r++) for (let i = 0; i < 8; i++) if (s[BANKS + 9 * r + 1 + i] < keep.length) keep[s[BANKS + 9 * r + 1 + i]] = 1;
 });
 const chrOut = new Uint8Array(chr.length);
 for (let b = 0; b < keep.length; b++) if (keep[b]) chrOut.set(chr.subarray(b * 0x400, b * 0x400 + 0x400), b * 0x400);
