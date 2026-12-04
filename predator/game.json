@@ -1,0 +1,90 @@
+{
+  "slug": "predator",
+  "title": "Predator",
+  "rom": "~/roms/dendy/nes/Predator (USA).nes",
+  "fm2": "fceux/tompa-predator.fm2",
+  "tas": {
+    "id": "6861M",
+    "author": "Tompa",
+    "frames": 48618,
+    "url": "https://tasvideos.org/6861M"
+  },
+  "machine": {},
+  "run": {
+    "first": 0,
+    "stateEvery": 1000
+  },
+  "sync": {
+    "off": 0,
+    "at240": true,
+    "ignore": []
+  },
+  "maps": {
+    "port": 4391,
+    "levelWord": "stage",
+    "fieldTop": 32,
+    "fieldLines": 208,
+    "levelCell": "0d",
+    "place": "src/place.ts",
+    "player": "src/play/v2.js",
+    "source": "Tompa's TAS (TASVideos 6861M, fceux/tompa-predator.fm2), replayed on the headless NES in step with FCEUX",
+    "objects": "src/kinds-public.ts",
+    "index": "src/play/v2.html"
+  },
+  "finish": {
+    "previews": {
+      "runFrom": 600,
+      "cover": 760,
+      "mapsCard": {
+        "canvas": [
+          1024,
+          616
+        ],
+        "scale": 0.5,
+        "quality": 82,
+        "pieces": [
+          {
+            "src": "stage-00.png",
+            "crop": [
+              0,
+              0,
+              1024,
+              208
+            ],
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "src": "stage-03.png",
+            "crop": [
+              0,
+              0,
+              512,
+              400
+            ],
+            "at": [
+              0,
+              216
+            ]
+          },
+          {
+            "src": "stage-17.png",
+            "crop": [
+              0,
+              0,
+              512,
+              400
+            ],
+            "at": [
+              512,
+              216
+            ]
+          }
+        ]
+      }
+    },
+    "vgmaps": true
+  }
+}

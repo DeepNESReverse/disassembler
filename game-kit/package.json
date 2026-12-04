@@ -1,0 +1,9 @@
+{
+  "name": "game-kit",
+  "private": true,
+  "type": "module",
+  "description": "What every /game-v2 game shares: the FCEUX-matching machine, the run with cached states, the tools, the maps pipeline and the finish.",
+  "scripts": {
+    "setup": "git -C .. submodule update --init game-kit/libs/nes game-kit/libs/maps-run && npm --prefix libs/nes ci && ln -sfn libs/nes/node_modules node_modules"
+  }
+}
