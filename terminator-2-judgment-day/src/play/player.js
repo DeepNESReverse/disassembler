@@ -73,6 +73,11 @@ const runOf = (line) => {
 /** A CHR byte at PPU address `a` through the banks of the run at `bank`. */
 const chrAt = (bank, a) => chr[state[bank + (a >> 10)] * 0x400 + (a & 0x3ff)];
 
+/** The NES colours that are black: columns $E-$F, and $0D, $1D ($2D, $3D are greys). */
+const isBlack = (c) => (c & 0x0f) >= 0x0e || (c & 0x2f) === 0x0d;
+/** Drawing a cutscene: the frame off the map drawn as the game shows it. */
+let scening = false;
+
 const run = {
   async load() {
     chr = PUBLIC ? await gunzip(window.CART_PACK) : new Uint8Array(await (await fetch('/chr')).arrayBuffer());
@@ -96,7 +101,10 @@ const run = {
       o += 2 + 2 * (data[o] | (data[o + 1] << 8));
       if (f % 600 === 0) keys.push(s.slice());
       header[f] = s[0];
-      shown[f] = s[1];
+      // Shown: the field on screen (the take's flag), its picture on (PPUMASK's background bit) and
+      // not faded out (a background colour that is not black) — the shared page cuts the rest, or
+      // plays it as a cutscene (its switch).
+      shown[f] = s[1] && s[7] & 0x08 && !s.subarray(PAL, PAL + 16).every(isBlack) ? 1 : 0;
     }
     // A level is played from the first frame its field is on the map to the last, as the Alien 3 page
     // has it (by the user's word): the screens between levels — the title, the mission texts, the
@@ -127,7 +135,7 @@ const run = {
         else spans.push([n, f, f]);
       }
     }
-    return { frames, spans };
+    return { frames, spans, shown };
   },
   seek(f) {
     const k = Math.floor(f / 600);
@@ -143,8 +151,9 @@ const run = {
   last: { x: 0, y: 0 },
   draw(f, ctx) {
     if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
-    // Off the map (a text screen, a fade, the building's explosion) the window keeps its place, dark.
-    if (!state[1]) {
+    // Off the map (a text screen, a fade, the building's explosion) the window keeps its place, dark —
+    // unless it is drawn as a cutscene (scene below): then the game's own screen.
+    if (!state[1] && !scening) {
       px.fill(0xff000000);
       ctx.putImageData(image, 0, 0);
       return run.last;
@@ -205,9 +214,18 @@ const run = {
       }
     }
     ctx.putImageData(image, 0, 0);
-    // Where the field lies on the level's map, as src/take-pack.ts placed it.
+    // Where the field lies on the level's map, as src/take-pack.ts placed it (a cutscene's place
+    // is the page's).
+    if (!state[1]) return run.last;
     run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
     return run.last;
+  },
+  /** A frame off the map (the title, the mission texts, GET READY, a fade): the game's own screen. */
+  scene(f, ctx) {
+    scening = true;
+    run.draw(f, ctx);
+    scening = false;
+    return true;
   },
   // A map piece drawn smaller than its area (the bar, glued into level 1 at its porch's height,
   // src/maps.ts): while the run is in it the game's frame is scaled the same, and the view zooms so

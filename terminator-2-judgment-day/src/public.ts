@@ -44,7 +44,7 @@ for (const h of [...Array(HEADERS).keys()].sort((p, q) => LOOK[p] - LOOK[q])) {
   }
 }
 
-// The run's: every bank of the field's runs on a shown frame.
+// The run's: every bank of the field's runs on every frame.
 const take = gunzipSync(readFileSync(resolve(levels, 'take.bin.gz')));
 const frames = take.readUInt32LE(4), size = take.readUInt16LE(8);
 if (size !== SIZE) throw new Error(`take.bin.gz state is ${size} bytes, the layout ${SIZE}`);
@@ -54,8 +54,9 @@ for (let f = 0, o = 10; f <= frames; f++) {
   o += 2;
   for (let k = 0; k < count; k++, o += 3) s[take.readUInt16LE(o)] = take[o + 2];
   o += 2 + 2 * take.readUInt16LE(o);
-  if (!s[1]) continue;
-  for (let r = 0; r < s[12]; r++) for (let i = 0; i < 8; i++) keep[s[BANKS + 9 * r + 1 + i]] = 1;
+  // Every frame's, the cutscenes' too (the title, the mission texts: the page's cutscenes switch);
+  // a bank past the cartridge's (a transition's stray write) is none.
+  for (let r = 0; r < s[12]; r++) for (let i = 0; i < 8; i++) if (s[BANKS + 9 * r + 1 + i] < keep.length) keep[s[BANKS + 9 * r + 1 + i]] = 1;
 }
 const chrOut = new Uint8Array(chr.length);
 for (let b = 0; b < keep.length; b++) if (keep[b]) chrOut.set(chr.subarray(b * 0x400, b * 0x400 + 0x400), b * 0x400);
