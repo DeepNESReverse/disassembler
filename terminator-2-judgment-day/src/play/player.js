@@ -14,6 +14,7 @@ import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
+import { litOf, shownOf } from '/src/maps-run/shown.js';
 
 const W = 256, H = 220;
 const BANKS = 16, OAM = 96, PAL = 352, NT = 384;
@@ -73,8 +74,6 @@ const runOf = (line) => {
 /** A CHR byte at PPU address `a` through the banks of the run at `bank`. */
 const chrAt = (bank, a) => chr[state[bank + (a >> 10)] * 0x400 + (a & 0x3ff)];
 
-/** The NES colours that are black: columns $E-$F, and $0D, $1D ($2D, $3D are greys). */
-const isBlack = (c) => (c & 0x0f) >= 0x0e || (c & 0x2f) === 0x0d;
 /** Drawing a cutscene: the frame off the map drawn as the game shows it. */
 let scening = false;
 
@@ -91,7 +90,7 @@ const run = {
     keys = [];
     const s = new Uint8Array(size);
     const header = new Uint8Array(frames);
-    const shown = new Uint8Array(frames);
+    const shown = new Uint8Array(frames), flag = new Uint8Array(frames), lit = new Uint8Array(frames);
     let o = 10;
     for (let f = 0; f < frames; f++) {
       offsets[f] = o;
@@ -101,10 +100,11 @@ const run = {
       o += 2 + 2 * (data[o] | (data[o + 1] << 8));
       if (f % 600 === 0) keys.push(s.slice());
       header[f] = s[0];
-      // Shown: the field on screen (the take's flag), its picture on (PPUMASK's background bit) and
-      // not faded out (a background colour that is not black) — the shared page cuts the rest, or
-      // plays it as a cutscene (its switch).
-      shown[f] = s[1] && s[7] & 0x08 && !s.subarray(PAL, PAL + 16).every(isBlack) ? 1 : 0;
+      // The field on screen (the take's flag) and the picture lit (maps-run's shown.js: the shared
+      // page's rule for what its cutscenes switch cuts).
+      flag[f] = s[1] ? 1 : 0;
+      lit[f] = litOf(s[7], [...s.subarray(PAL, PAL + 16)]);
+      shown[f] = flag[f] & lit[f];
     }
     // A level is played from the first frame its field is on the map to the last, as the Alien 3 page
     // has it (by the user's word): the screens between levels — the title, the mission texts, the
@@ -135,7 +135,7 @@ const run = {
         else spans.push([n, f, f]);
       }
     }
-    return { frames, spans, shown };
+    return { frames, spans, shown: shownOf({ frames, spans, flag, lit }) };
   },
   seek(f) {
     const k = Math.floor(f / 600);

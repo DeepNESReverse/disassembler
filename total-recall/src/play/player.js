@@ -13,6 +13,7 @@ import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 import { placer } from '/src/play/places.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
+import { litOf, shownOf } from '/src/maps-run/shown.js';
 
 const W = 256, LAST = 239;
 const MAP = 2, SCROLL = 16, OAM = 48, PAL = 304, NT = 336, CHR = 2384;
@@ -40,8 +41,6 @@ async function gunzip(url) {
 
 const rgb = (i) => { const c = NES_RGB[i & 0x3f]; return 0xff000000 | ((c & 0xff) << 16) | (c & 0xff00) | ((c >> 16) & 0xff); };
 const pal = (i) => state[PAL + ((i & 0x13) === 0x10 ? i & 0x0f : i)];
-/** The NES colours that are black: columns $E-$F, and $0D, $1D ($2D, $3D are greys). */
-const isBlack = (c) => (c & 0x0f) >= 0x0e || (c & 0x2f) === 0x0d;
 const i16 = (lo, hi) => ((hi << 8) | lo) << 16 >> 16;
 /** The field's scroll on a frame line: [x, y at line 0], from src/take-pack.ts' runs. */
 const scrollOf = (line) => {
@@ -73,9 +72,9 @@ const run = {
       if (f % 600 === 0) keys.push(s.slice());
       level[f] = s[0];
       shown[f] = s[1];
-      // The picture on (PPUMASK's background bit): off for 6-14 frames as the camera jumps.
-      // and the background's colours all black (the fades at a jump's ends: the palette all $0F).
-      lit[f] = s[7] & 0x08 && !s.subarray(PAL, PAL + 16).every(isBlack) ? 1 : 0;
+      // The picture lit: PPUMASK's background bit (off for 6-14 frames as the camera jumps) and a
+      // background colour not black (the fades at a jump's ends: the palette all $0F).
+      lit[f] = litOf(s[7], [...s.subarray(PAL, PAL + 16)]);
       if (s[1] && s[0] && !firstAt.has(s[0])) firstAt.set(s[0], [i16(s[MAP], s[MAP + 1]), i16(s[MAP + 2], s[MAP + 3])]);
     }
     // A level is played from the first frame its field is on the map to the last; the dark frames
@@ -95,7 +94,8 @@ const run = {
     playFrom = first;
     startAt = firstAt;
     spans.forEach((sp, k) => owner.fill(sp[0], k ? spans[k - 1][2] + 1 : 0, k === spans.length - 1 ? frames : sp[2] + 1));
-    return { frames, spans, shown: shown.map((v, f) => (v && level[f] && lit[f] ? 1 : 0)) };
+    const flag = shown.map((v, f) => (v && level[f] ? 1 : 0));
+    return { frames, spans, shown: shownOf({ frames, spans, flag, lit }) };
   },
   seek(f) {
     const k = Math.floor(f / 600);
@@ -114,11 +114,14 @@ const run = {
     const [x, y] = placeOf(state[0], i16(state[MAP], state[MAP + 1]), i16(state[MAP + 2], state[MAP + 3]));
     return { x, y };
   },
-  /** Before a level's play: a story scene, drawn as the game draws it, at the level's start. */
+  /**
+   * A frame off the map, drawn as the game draws it: before a level's play a story scene, at the
+   * level's start; inside it (dark, or lit off the map) where the field last stood (the page's).
+   */
   scene(f, ctx) {
     const n = owner[f];
-    if (!n || f >= playFrom.get(n)) return null;
     paint(ctx);
+    if (!n || f >= playFrom.get(n)) return true;
     const [x, y] = placeOf(n, ...startAt.get(n));
     return { x, y };
   },
