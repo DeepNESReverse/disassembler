@@ -11,6 +11,7 @@ import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
+import { litOf, shownOf } from '/src/maps-run/shown.js';
 
 const W = 256, TOP = 0, H = 192;
 const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88, SCROLL = 4480;
@@ -33,6 +34,8 @@ async function gunzip(url) {
 const rgb = (i) => { const c = NES_RGB[i & 0x3f]; return 0xff000000 | ((c & 0xff) << 16) | (c & 0xff00) | ((c >> 16) & 0xff); };
 const pal = (i) => state[PAL + ((i & 0x13) === 0x10 ? i & 0x0f : i)];
 const i16 = (lo, hi) => ((hi << 8) | lo) << 16 >> 16;
+/** Drawing a cutscene: the frame off the map drawn as the game shows it. */
+let scening = false;
 /** The bank run a frame line is drawn with (its first byte: the run's first line). */
 const runOf = (line) => {
   let r = 0;
@@ -60,7 +63,7 @@ const run = {
     keys = [];
     const s = new Uint8Array(size);
     const level = new Uint8Array(frames);
-    const shown = new Uint8Array(frames);
+    const flag = new Uint8Array(frames), lit = new Uint8Array(frames);
     let o = 10;
     for (let f = 0; f < frames; f++) {
       offsets[f] = o;
@@ -70,20 +73,28 @@ const run = {
       o += 2 + 2 * (data[o] | (data[o + 1] << 8));
       if (f % 600 === 0) keys.push(s.slice());
       level[f] = s[0];
-      shown[f] = s[1];
+      // The take's field flag, and the picture lit (PPUMASK's background bit, a background colour not
+      // black): shown.js makes the page's 1 / 2 / 0 of them below.
+      flag[f] = s[1] ? 1 : 0;
+      lit[f] = litOf(s[7], s.subarray(PAL, PAL + 16));
     }
     // The run cut where the level shown changes: a room through a door lies inside its stage's
-    // frames, so the stage is two spans, before the door and after it, with the room's between (the
-    // shared page wants spans that do not overlap). Dark frames inside a span stay; the screens
-    // between levels are left out, the run jumping from span to span.
+    // frames, so the stage is two spans, before the door and after it, with the room's between (a
+    // level may have several spans). The frames inside a span without the field (a fade, a door's
+    // dark) and the screens between levels are shown's below (played on while lit, else cut or
+    // played as cutscenes).
     const spans = [];
     for (let f = 1; f < frames; f++) {
-      if (!shown[f] || !level[f]) continue;
+      if (!flag[f] || !lit[f] || !level[f]) continue;
       const cur = spans[spans.length - 1];
       if (cur && cur[0] === level[f]) cur[2] = f;
       else spans.push([level[f], f, f]);
     }
-    return { frames, spans };
+    // Shown (shown.js): 1 the field on the map; 2 the game lit but off the map inside a span, after its
+    // first field frame — never cut, drawn by scene; 0 dark, or before a span's first field frame —
+    // the page cuts those with its cutscenes switch off.
+    const shown = shownOf({ frames, spans, flag, lit });
+    return { frames, spans, shown };
   },
   seek(f) {
     const k = Math.floor(f / 600);
@@ -99,8 +110,9 @@ const run = {
   last: { x: 0, y: 0 },
   draw(f, ctx) {
     if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
-    // Off the map (a fade, the screen between levels) the window keeps its place, dark.
-    if (!state[1]) {
+    // Off the map (a fade, the screen between levels) the window keeps its place, dark — unless it is
+    // drawn as a cutscene (scene below): then the game's own screen, from its line 0.
+    if (!state[1] && !scening) {
       px.fill(0xff000000);
       ctx.putImageData(image, 0, 0);
       return run.last;
@@ -159,9 +171,18 @@ const run = {
       }
     }
     ctx.putImageData(image, 0, 0);
-    // Where the field lies on the level's map: the camera (src/take-pack.ts).
+    // Where the field lies on the level's map: the camera (src/take-pack.ts); a cutscene's place is
+    // the page's.
+    if (!state[1]) return run.last;
     run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
     return run.last;
+  },
+  /** A frame off the map (the title, the screens between stages, a fade): the game's own screen. */
+  scene(f, ctx) {
+    scening = true;
+    run.draw(f, ctx);
+    scening = false;
+    return true;
   },
   writesOf(f, each) {
     let p = offsets[f];
