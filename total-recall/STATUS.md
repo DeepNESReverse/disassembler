@@ -127,3 +127,26 @@ a mismatch is tagged with the instruction that last wrote that nametable byte.
 - Areas 5, 11, 14 cycle one or two sub-palettes while played; area 5 almost all of them, so few of
   its frames pass the fade filter.
 - The maps show the cartridge's blocks: none of the game's drawing over them.
+
+## 6. The run on the maps (`src/take-pack.ts`, `src/maps.ts`, `src/play/`, port 4393)
+
+- `src/maps.ts` → `out/levels/maps.json`: the page's levels are the eleven areas the run plays, in
+  its order (1, 3, 5, 7, 15, 10, 18, 11, 16, 19, 14), each its 128 columns. **No names yet**: the
+  run shows no level card, name or number, and the game's words are packed (no ASCII in the ROM);
+  a level is labelled "Area `$A6`" and what it shows until the game's own text is read.
+- **The hero** (`src/experiments/hero-cells.ts`, by hand over area 1's frames 700-1 100): the
+  camera keeps him at screen x ≈ 150; `$0270` × 2 + (`$02E0` & 1) is his x on screen (158 against
+  his sprites at 147-163), `$0250` × 2 + 39 his feet's line (197, 101, 57 against his lowest
+  sprite's line + 8 on frames 700, 1 050, 1 100). Object slots are 16-byte arrays from `$0200`
+  (`$C90F-$C924` clears `$0280/$0290/$02D0/$02F0` at an area's set-up).
+- `src/take-pack.ts` → `out/levels/take.bin.gz` (1.2 MB), `tas.json`: per movie frame the page
+  level, the field's place on the map (line 39's plane x unrolled by `$11:$10`, its nametable y),
+  PPUCTRL/PPUMASK, the field's scroll by lines, the sprite memory, the palette, the two nametables,
+  the 8 KB of CHR RAM, the sound chip's writes. A frame is shown when its area is one of the page's
+  and set up (`$C8F7` passed), the background is on and more than half of the field's tiles are
+  the map's there: **15 569 of 17 195 frames** (the rest: the title, the scenes between levels,
+  fades).
+- `src/play/server.ts` (port 4393, launch.json `maps-total-recall`) serves the shared page
+  (`libs/maps-run`) with `src/play/player.js` (after DuckTales': the CHR RAM in the pack): the field
+  from line 39 drawn as the PPU draws it. Every file it needs answers (curl); not yet looked at in
+  the browser.

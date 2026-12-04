@@ -1,0 +1,92 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "area": 1,
+   "label": "Area 1 — the street",
+   "src": "a1.png",
+   "w": 2048,
+   "h": 208
+  },
+  {
+   "n": 2,
+   "area": 3,
+   "label": "Area 3 — the office",
+   "src": "a3.png",
+   "w": 2048,
+   "h": 208
+  },
+  {
+   "n": 3,
+   "area": 5,
+   "label": "Area 5 — the security station",
+   "src": "a5.png",
+   "w": 2048,
+   "h": 208
+  },
+  {
+   "n": 4,
+   "area": 7,
+   "label": "Area 7 — the subway",
+   "src": "a7.png",
+   "w": 2048,
+   "h": 208
+  },
+  {
+   "n": 5,
+   "area": 15,
+   "label": "Area 15 — the building (eight rooms)",
+   "src": "a15.png",
+   "w": 2048,
+   "h": 208
+  },
+  {
+   "n": 6,
+   "area": 10,
+   "label": "Area 10 — the pipes",
+   "src": "a10.png",
+   "w": 2048,
+   "h": 208
+  },
+  {
+   "n": 7,
+   "area": 18,
+   "label": "Area 18 — the maze",
+   "src": "a18.png",
+   "w": 2048,
+   "h": 208
+  },
+  {
+   "n": 8,
+   "area": 11,
+   "label": "Area 11 — the city",
+   "src": "a11.png",
+   "w": 2048,
+   "h": 208
+  },
+  {
+   "n": 9,
+   "area": 16,
+   "label": "Area 16 — the caves",
+   "src": "a16.png",
+   "w": 2048,
+   "h": 208
+  },
+  {
+   "n": 10,
+   "area": 19,
+   "label": "Area 19 — the deep caves",
+   "src": "a19.png",
+   "w": 2048,
+   "h": 208
+  },
+  {
+   "n": 11,
+   "area": 14,
+   "label": "Area 14 — the reactor",
+   "src": "a14.png",
+   "w": 2048,
+   "h": 208
+  }
+ ]
+}
