@@ -6,3 +6,10 @@ fceux/*.log
 fceux/**/*.play.txt
 fceux/**/*.trace.txt
 fceux/**/*.log
+fceux/*.old
+fceux/timing/
+fceux/trace*/
+out/levels/take.bin.gz
+out/levels/tas.json
+out/public/
+out/previews/

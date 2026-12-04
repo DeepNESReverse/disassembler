@@ -118,18 +118,6 @@
 [submodule "front-line/libs/maps-run"]
 	path = front-line/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
-[submodule "tiny-toon-adventures/libs/nes"]
-	path = tiny-toon-adventures/libs/nes
-	url = https://github.com/DeepNESReverse/xrom-nes
-[submodule "tiny-toon-adventures/libs/maps-run"]
-	path = tiny-toon-adventures/libs/maps-run
-	url = https://github.com/DeepNESReverse/xrom-maps-run
-[submodule "double-dragon/libs/nes"]
-	path = double-dragon/libs/nes
-	url = https://github.com/DeepNESReverse/xrom-nes
-[submodule "double-dragon/libs/maps-run"]
-	path = double-dragon/libs/maps-run
-	url = https://github.com/DeepNESReverse/xrom-maps-run
 [submodule "menace-beach/libs/nes"]
 	path = menace-beach/libs/nes
 	url = https://github.com/DeepNESReverse/xrom-nes
@@ -147,4 +135,10 @@
 	url = https://github.com/DeepNESReverse/xrom-nes
 [submodule "predator/libs/maps-run"]
 	path = predator/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "adventures-of-tom-sawyer/libs/nes"]
+	path = adventures-of-tom-sawyer/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "adventures-of-tom-sawyer/libs/maps-run"]
+	path = adventures-of-tom-sawyer/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run

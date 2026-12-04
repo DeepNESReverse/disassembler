@@ -85,5 +85,55 @@ sprite-0 hit), with two changes:
   (`src/experiments/sound-reads.ts`): FCEUX read `$00`, the open bus `$7F`, and `$06A1/$06A2` parted
   for the rest of the run.
 
-Next: the stages (§4). The stage names come from the game's own screens and text (the user's
-wish, for the maps' `levels.json` and VGMaps).
+## 4. The stages in the cartridge (`src/level.ts`)
+
+- **The column builder** (`$C811`-`$C8C0`, fixed bank) draws 32-px columns ahead of the camera
+  `$16:$15` (at camera + `$170` going right, − `$80` going left, `$07A9`; `$C7B4`) into the buffer
+  `$53-$84`, which the NMI copies down two nametable columns (`$EFA4`-`$F0D4`, rows 4-29) — found
+  with `src/vram-origins.ts` and `src/who-writes.ts` on frames 600-700.
+- **A column record** is 16 bytes at `$1A/$1B + 16 × (x / 32)`; bytes 2-14 are its 13 blocks top to
+  bottom. A block is 32 × 16 px: metatile `id` on the left, `id + 1` on the right, four tile numbers
+  each at `$18/$19 + 4 × metatile` (top left, bottom left, top right, bottom right). Attributes: 8
+  bytes per column at `$1C/$1D + 8 × (x / 32)`, bytes 1-7 to attribute rows 1-7 (`$C8C1`).
+- **The stage records** (`$E252` loads one; `$C165` points `$4B/$4C` at the first, `$FA7C`) lie in the
+  fixed bank; level.ts' header has them byte by byte. The width mask (byte 1, `$0587`) and the
+  sections less one (byte 0, `$0588`) always make 2048 px: a stage is one 2048-px section, two of
+  1024, four of 512 or eight of 256; a section's pointers are 4 bytes each from byte 27
+  (`$E26E`, `$17` the section). Each layout bank (0-2) holds ten 0x600-byte slots and the blocks at
+  `$BC00`. `src/experiments/stage-pointers.ts`, `stage-banks.ts`, `records-on-run.ts`.
+- **The sections are rooms**: the stage moves `$17` and loads another section when the hero leaves
+  one (stage 4, `$000D` = 3: sections 0 → 1 → 3 on the run). There is no vertical scrolling.
+- **The palette** is the fade-in script's held step (bank 6, `$0507`, 17-byte steps, the last held
+  255 frames); the background is drawn from the CHR half at PPU `$1000` (`$2000` = `$B4`), the 4 KB
+  bank of record byte 5. Byte 12 is the music, not the palette (`$F4E1` loads eight channel
+  pointers from bank 5).
+- **The graph.** Each record has two ways out (bytes 19-20, 21-22: the second a warp). A way out can
+  lead to a big stage, through a `$FE` record or straight into the chain at `$FE7A` (7 bytes an
+  entry: `$FF`, the big stage's number, a kind, the next record). Walking it (`walk()`) gives all
+  thirty stages `$00-$1D` and the six big stages `$80-$85`; the TAS plays 19 stages and 5 big ones.
+- **Names.** The game names a stage only by its number on the card before it: "STAGE 5" for
+  `$000D` = 4 (frame 11 540), "BIG MODE 1" for `$80` (frame 7 990) — sprites over a starry
+  picture, not text in the nametable. The maps are "Stage 1"-"Stage 30".
+- **The big stages** are one-screen arenas (`$0511` = 4): a plain colour and a scrolling floor,
+  the big hero drawn in the background's own tiles (`src/experiments/big-nametables.ts`, frames
+  8 100-38 000). There is no map to draw; the page's run passes them by.
+
+## 5. The maps against the game
+
+- **The run** (`src/check.ts`, every frame of the run, two points near each tile's corners, in
+  play: `$0511` = 2, 5 on a stage's card): all 19 stages the TAS plays, every section it enters:
+  **26 108 frames, 21.2 million tiles, all the map's but 11 546 on five stretches**. Those five
+  are the only blocks the game changes in play: `$E0A0`-`$E0BF` stores block `$FE` (empty) into the
+  column cache `$0300-$04FF` (`$DF62`) and `$F2F8` redraws that block (`$F29F`-`$F2BD`) — on frames
+  4 181 (stage 3), 12 615 (stage 6), 32 997 (stage 24), 44 200 (stage 29) and 46 430 (stage 30)
+  (`src/experiments/block-clears.ts`). The maps show the stages before them.
+- **Every section, by visiting it** (`src/experiments/visit-stages.ts`): each of the 53 sections
+  of the 30 stages entered as the game enters one (its record put in `$4B/$4C` at `$C1F0`/`$E252`,
+  the section in `$17`), the lives held, the hero held left and high (`$EE`, `$EF` = `$40`: the
+  game's camera stays, he never falls), the builder's side held to the way the camera goes
+  (`$07A9`), the camera moved 1 px a frame from the start to the left end and on to the right end:
+  **51 421 frames, 40.3 million tiles, none different.** Every tile column of every section is
+  seen but column 1 (x 8-15), never on screen at the left end. Moving the camera 2 px a frame with
+  the hero free let the game's own camera move too and the builder miss columns: stages 2 and 8,
+  proven by the run, then differed in 2 % of tiles.
+- So all thirty maps are the game's: nineteen on the run and all thirty by visiting.

@@ -1,0 +1,752 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "label": "Stage 1",
+   "stage": 0,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-00",
+     "label": "Stage 1",
+     "src": "stage-00.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Stage 2"
+   ]
+  },
+  {
+   "n": 2,
+   "label": "Stage 2",
+   "stage": 1,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-01",
+     "label": "Stage 2",
+     "src": "stage-01.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Stage 3"
+   ]
+  },
+  {
+   "n": 3,
+   "label": "Stage 3",
+   "stage": 2,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-02",
+     "label": "Stage 3",
+     "src": "stage-02.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Stage 4"
+   ]
+  },
+  {
+   "n": 4,
+   "label": "Stage 4",
+   "stage": 3,
+   "w": 512,
+   "h": 880,
+   "tops": [
+    0,
+    224,
+    448,
+    672
+   ],
+   "pieces": [
+    {
+     "id": "stage-03",
+     "label": "Stage 4",
+     "src": "stage-03.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 880
+    }
+   ],
+   "next": [
+    "Big Mode 1"
+   ]
+  },
+  {
+   "n": 5,
+   "label": "Stage 5",
+   "stage": 4,
+   "w": 1024,
+   "h": 432,
+   "tops": [
+    0,
+    224
+   ],
+   "pieces": [
+    {
+     "id": "stage-04",
+     "label": "Stage 5",
+     "src": "stage-04.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 432
+    }
+   ],
+   "next": [
+    "Stage 6",
+    "Stage 7"
+   ]
+  },
+  {
+   "n": 6,
+   "label": "Stage 6",
+   "stage": 5,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-05",
+     "label": "Stage 6",
+     "src": "stage-05.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Big Mode 2"
+   ]
+  },
+  {
+   "n": 7,
+   "label": "Stage 7",
+   "stage": 6,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-06",
+     "label": "Stage 7",
+     "src": "stage-06.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Big Mode 2"
+   ]
+  },
+  {
+   "n": 8,
+   "label": "Stage 8",
+   "stage": 7,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-07",
+     "label": "Stage 8",
+     "src": "stage-07.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Stage 9",
+    "Stage 11"
+   ]
+  },
+  {
+   "n": 9,
+   "label": "Stage 9",
+   "stage": 8,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-08",
+     "label": "Stage 9",
+     "src": "stage-08.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Stage 10"
+   ]
+  },
+  {
+   "n": 10,
+   "label": "Stage 10",
+   "stage": 9,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-09",
+     "label": "Stage 10",
+     "src": "stage-09.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Big Mode 3"
+   ]
+  },
+  {
+   "n": 11,
+   "label": "Stage 11",
+   "stage": 10,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-0a",
+     "label": "Stage 11",
+     "src": "stage-0a.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Stage 12"
+   ]
+  },
+  {
+   "n": 12,
+   "label": "Stage 12",
+   "stage": 11,
+   "w": 256,
+   "h": 1776,
+   "tops": [
+    0,
+    224,
+    448,
+    672,
+    896,
+    1120,
+    1344,
+    1568
+   ],
+   "pieces": [
+    {
+     "id": "stage-0b",
+     "label": "Stage 12",
+     "src": "stage-0b.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 1776
+    }
+   ],
+   "next": [
+    "Big Mode 3"
+   ]
+  },
+  {
+   "n": 13,
+   "label": "Stage 13",
+   "stage": 12,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-0c",
+     "label": "Stage 13",
+     "src": "stage-0c.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Stage 14",
+    "Stage 19"
+   ]
+  },
+  {
+   "n": 14,
+   "label": "Stage 14",
+   "stage": 13,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-0d",
+     "label": "Stage 14",
+     "src": "stage-0d.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Stage 15"
+   ]
+  },
+  {
+   "n": 15,
+   "label": "Stage 15",
+   "stage": 14,
+   "w": 1024,
+   "h": 432,
+   "tops": [
+    0,
+    224
+   ],
+   "pieces": [
+    {
+     "id": "stage-0e",
+     "label": "Stage 15",
+     "src": "stage-0e.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 432
+    }
+   ],
+   "next": [
+    "Big Mode 4"
+   ]
+  },
+  {
+   "n": 16,
+   "label": "Stage 16",
+   "stage": 15,
+   "w": 1024,
+   "h": 432,
+   "tops": [
+    0,
+    224
+   ],
+   "pieces": [
+    {
+     "id": "stage-0f",
+     "label": "Stage 16",
+     "src": "stage-0f.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 432
+    }
+   ],
+   "next": [
+    "Stage 17",
+    "Stage 22"
+   ]
+  },
+  {
+   "n": 17,
+   "label": "Stage 17",
+   "stage": 16,
+   "w": 512,
+   "h": 880,
+   "tops": [
+    0,
+    224,
+    448,
+    672
+   ],
+   "pieces": [
+    {
+     "id": "stage-10",
+     "label": "Stage 17",
+     "src": "stage-10.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 880
+    }
+   ],
+   "next": [
+    "Stage 18"
+   ]
+  },
+  {
+   "n": 18,
+   "label": "Stage 18",
+   "stage": 17,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-11",
+     "label": "Stage 18",
+     "src": "stage-11.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Big Mode 6"
+   ]
+  },
+  {
+   "n": 19,
+   "label": "Stage 19",
+   "stage": 18,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-12",
+     "label": "Stage 19",
+     "src": "stage-12.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Big Mode 5"
+   ]
+  },
+  {
+   "n": 20,
+   "label": "Stage 20",
+   "stage": 19,
+   "w": 1024,
+   "h": 432,
+   "tops": [
+    0,
+    224
+   ],
+   "pieces": [
+    {
+     "id": "stage-13",
+     "label": "Stage 20",
+     "src": "stage-13.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 432
+    }
+   ],
+   "next": [
+    "Stage 21",
+    "Stage 24"
+   ]
+  },
+  {
+   "n": 21,
+   "label": "Stage 21",
+   "stage": 20,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-14",
+     "label": "Stage 21",
+     "src": "stage-14.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Stage 22"
+   ]
+  },
+  {
+   "n": 22,
+   "label": "Stage 22",
+   "stage": 21,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-15",
+     "label": "Stage 22",
+     "src": "stage-15.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Stage 23"
+   ]
+  },
+  {
+   "n": 23,
+   "label": "Stage 23",
+   "stage": 22,
+   "w": 1024,
+   "h": 432,
+   "tops": [
+    0,
+    224
+   ],
+   "pieces": [
+    {
+     "id": "stage-16",
+     "label": "Stage 23",
+     "src": "stage-16.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 432
+    }
+   ],
+   "next": [
+    "Big Mode 6"
+   ]
+  },
+  {
+   "n": 24,
+   "label": "Stage 24",
+   "stage": 23,
+   "w": 512,
+   "h": 880,
+   "tops": [
+    0,
+    224,
+    448,
+    672
+   ],
+   "pieces": [
+    {
+     "id": "stage-17",
+     "label": "Stage 24",
+     "src": "stage-17.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 880
+    }
+   ],
+   "next": [
+    "Stage 25"
+   ]
+  },
+  {
+   "n": 25,
+   "label": "Stage 25",
+   "stage": 24,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-18",
+     "label": "Stage 25",
+     "src": "stage-18.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Stage 26"
+   ]
+  },
+  {
+   "n": 26,
+   "label": "Stage 26",
+   "stage": 25,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-19",
+     "label": "Stage 26",
+     "src": "stage-19.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Big Mode 6"
+   ]
+  },
+  {
+   "n": 27,
+   "label": "Stage 27",
+   "stage": 26,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-1a",
+     "label": "Stage 27",
+     "src": "stage-1a.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Stage 28"
+   ]
+  },
+  {
+   "n": 28,
+   "label": "Stage 28",
+   "stage": 27,
+   "w": 1024,
+   "h": 432,
+   "tops": [
+    0,
+    224
+   ],
+   "pieces": [
+    {
+     "id": "stage-1b",
+     "label": "Stage 28",
+     "src": "stage-1b.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 432
+    }
+   ],
+   "next": [
+    "Stage 29"
+   ]
+  },
+  {
+   "n": 29,
+   "label": "Stage 29",
+   "stage": 28,
+   "w": 2048,
+   "h": 208,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "stage-1c",
+     "label": "Stage 29",
+     "src": "stage-1c.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 208
+    }
+   ],
+   "next": [
+    "Stage 30"
+   ]
+  },
+  {
+   "n": 30,
+   "label": "Stage 30",
+   "stage": 29,
+   "w": 1024,
+   "h": 432,
+   "tops": [
+    0,
+    224
+   ],
+   "pieces": [
+    {
+     "id": "stage-1d",
+     "label": "Stage 30",
+     "src": "stage-1d.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 432
+    }
+   ],
+   "next": [
+    "the end"
+   ]
+  }
+ ]
+}
