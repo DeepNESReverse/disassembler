@@ -4,10 +4,14 @@
 // control and mask, the field's first line, its scroll by lines, the sprite memory, the palette,
 // the two nametables (side by side), the CHR RAM, and the sound chip's writes. The field — lines
 // 39-239, under the status bar's split — is drawn as the PPU draws it and laid on the map.
-// After DuckTales' player (~/disassembler/ducktales/src/play/player.js).
+// After DuckTales' player (~/disassembler/ducktales/src/play/player.js). An area laid as pieces
+// (src/maps.ts: the city's roofs over its street, the building's rooms) is drawn piece by piece, and
+// the run's places on the area's row are put on the pieces (places.js). The workshop's "seams"
+// switch moves the pieces by eye (after Mighty Final Fight's editor).
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
-import { mountRunPage } from '/src/maps-run/run-page.js';
+import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
+import { placer } from '/src/play/places.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
 
 const W = 256, LAST = 239;
@@ -16,6 +20,10 @@ const PUBLIC = !!window.TAKE_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
 /** The page's levels (src/maps.ts → maps.json). */
 const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
+/** A place on an area's row → on its laid map (reads MAPS as it is now: the seams move it). */
+const placeOf = placer(MAPS);
+/** The seam editor's hooks into the page's zoom and level switch (set further down, workshop only). */
+const seamHooks = {};
 /** The field starts at line 39, under the status bar: the window's height. */
 const TOP = 39, H = LAST + 1 - TOP;
 
@@ -143,7 +151,8 @@ const run = {
     }
     ctx.putImageData(image, 0, 0);
     // The field's place on the map is its first line's (line TOP).
-    run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
+    const [x, y] = placeOf(state[0], i16(state[MAP], state[MAP + 1]), i16(state[MAP + 2], state[MAP + 3]));
+    run.last = { x, y };
     return run.last;
   },
   writesOf(f, each) {
@@ -155,11 +164,16 @@ const run = {
   },
 };
 
-mountRunPage({
+let page = null;
+page = mountRunPage({
   title: 'Total Recall',
   levelWord: 'area',
   levels: MAPS.map((l) => ({ n: l.n, label: l.label })),
-  image: (n) => LEVELS + MAPS.find((l) => l.n === n).src,
+  // An area of one piece is its picture; one laid as pieces their pictures, each where it stands.
+  image: (n) => {
+    const l = MAPS[n - 1];
+    return l.pieces.length < 2 ? LEVELS + l.src : { w: l.w, h: l.h, pieces: l.pieces.map((p) => ({ src: LEVELS + p.src, x: p.x, y: p.y, w: p.w, h: p.h })) };
+  },
   field: { w: W, h: H },
   zoom: 'fith',
   run,
@@ -169,8 +183,215 @@ mountRunPage({
   trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by MESHUGGAH (TASVideos 2476M), played in FCEUX and replayed here frame for frame: Quaid&#39;s way' },
   runTitle: 'MESHUGGAH&#39;s TAS as the game plays it: the camera window shows the game&#39;s frame (the field under the status bar as the PPU draws it, from our replay of the movie)',
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
+  // The workshop's seam editor (not on the site).
+  headerHtml: PUBLIC
+    ? ''
+    : iconToggle({
+        id: 'seamBox',
+        label: 'seams',
+        colour: '#4cc9f0',
+        title: 'Set the seams by eye: click a piece (the city&#39;s street or roofs, a room of the building), move it with the arrows (8 px; with Shift 1 px, with Alt 64 px) or snap it with the buttons on its sides (to the next piece, or the area&#39;s edge) and corners (against the neighbour, tops or bottoms even), then Save',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v7H4zM4 13h16v7H4z"/><path d="M12 9v6M10 13l2 2 2-2"/></svg>',
+      }) + '<span id="seamUi" hidden><span id="seamInfo" class="legend"></span> <button id="seamSave">Save</button> <button id="seamUndo">Reset this piece</button></span>',
+  css: PUBLIC
+    ? ''
+    : '.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}#pieces img.sel{outline:2px solid #4cc9f0;opacity:.75;z-index:1}#pieces img.moved{outline:1px dashed #4cc9f0}#seamHandles{position:absolute;left:0;top:0;z-index:3}#seamHandles button{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;padding:0;border:1px solid #0b1420;border-radius:50%;background:#4cc9f0;color:#0b1420;font:700 14px/22px system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 4px #000a}#seamHandles button:hover{background:#fff}',
+  layersAbove: PUBLIC ? '' : '<div id="capLayer"></div><div id="seamHandles"></div>',
+  onPick: () => (seamHooks.pick?.(), seamHooks.caps?.()),
+  onZoom: () => (seamHooks.zoom?.(), seamHooks.caps?.()),
   onMouse: (x, y) => {
     const el = document.getElementById('pos');
-    if (el) el.textContent = `x ${x} y ${y}`;
+    const l = MAPS[page?.cur - 1];
+    const p = l?.pieces.length > 1 && l.pieces.find((q) => x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h);
+    if (el) el.textContent = p ? `${p.label} · area x ${p.from * 16 + x - p.x} y ${y - p.y}` : `x ${x} y ${y}`;
   },
 });
+if (!PUBLIC) seams();
+
+// ---------------------------------------------------------------- the seams, set by eye (workshop)
+// After Mighty Final Fight's editor (~/disassembler/mighty-final-fight/src/play/player.js). A piece
+// moves by the arrows or the snap buttons; Save sends every piece's shift (the ones set before
+// included) to the server: data/joins-user.json, maps.ts lays the areas anew. The frames and the
+// route follow at once (places.js reads the pieces where they stand). While the switch is on, each
+// piece shows its name.
+function seams() {
+  const box = document.getElementById('seamBox');
+  const ui = document.getElementById('seamUi');
+  const info = document.getElementById('seamInfo');
+  const cap = document.getElementById('capLayer');
+  /** Every piece's shift by the user, by id: as maps.json has them, plus what is moved here. */
+  const user = {};
+  const fromMaps = () => {
+    for (const id of Object.keys(user)) delete user[id];
+    for (const l of MAPS) for (const p of l.pieces) if (p.user) user[p.id] = { ...p.user };
+  };
+  fromMaps();
+  const moved = new Set();
+  let sel = -1;
+  const imgs = () => [...document.querySelectorAll('#pieces img')];
+  const lv = () => MAPS[page.cur - 1];
+  const laid = () => lv().pieces.length > 1;
+  seamHooks.caps = () => {
+    const z = page.z;
+    cap.innerHTML = box.checked && laid() ? lv().pieces.map((p) => `<div class="pcap" style="left:${p.x * z}px;top:${p.y * z + 2}px">${p.label}</div>`).join('') : '';
+  };
+  // ------------------------------------------------ the snap buttons around the piece picked
+  // A side's arrow moves the piece that way up to the nearest piece in its way (one it overlaps
+  // across), or to the area's edge when none is; a corner's sets it against the nearest piece on that
+  // side, the tops (↖ ↗) or the bottoms (↙ ↘) even.
+  const handles = document.getElementById('seamHandles');
+  const rect = (i) => {
+    const p = lv().pieces[i];
+    return { x: p.x, y: p.y, w: p.w, h: p.h };
+  };
+  const SIDES = [
+    ['up', '↑', 0.5, 0, 'Up to the piece above (or the area top)'],
+    ['down', '↓', 0.5, 1, 'Down to the piece below (or the area bottom)'],
+    ['left', '←', 0, 0.5, 'Left to the piece beside (or the area edge)'],
+    ['right', '→', 1, 0.5, 'Right to the piece beside (or the area edge)'],
+    ['ul', '↖', 0, 0, 'Against the nearest piece on the left, tops even'],
+    ['ur', '↗', 1, 0, 'Against the nearest piece on the right, tops even'],
+    ['dl', '↙', 0, 1, 'Against the nearest piece on the left, bottoms even'],
+    ['dr', '↘', 1, 1, 'Against the nearest piece on the right, bottoms even'],
+  ];
+  function snap(side) {
+    const me = rect(sel);
+    const others = lv().pieces.flatMap((p, i) => (i === sel ? [] : [rect(i)]));
+    const acrossX = (q) => q.x < me.x + me.w && me.x < q.x + q.w;
+    const acrossY = (q) => q.y < me.y + me.h && me.y < q.y + q.h;
+    const cx = me.x + me.w / 2, cy = me.y + me.h / 2;
+    let dx = 0, dy = 0;
+    if (side === 'up') {
+      const ends = others.filter((q) => acrossX(q) && q.y + q.h <= cy).map((q) => q.y + q.h);
+      dy = (ends.length ? Math.max(...ends) : 0) - me.y;
+    } else if (side === 'down') {
+      const ends = others.filter((q) => acrossX(q) && q.y >= cy).map((q) => q.y);
+      dy = (ends.length ? Math.min(...ends) : lv().h) - (me.y + me.h);
+    } else if (side === 'left') {
+      const ends = others.filter((q) => acrossY(q) && q.x + q.w <= cx).map((q) => q.x + q.w);
+      dx = (ends.length ? Math.max(...ends) : 0) - me.x;
+    } else if (side === 'right') {
+      const ends = others.filter((q) => acrossY(q) && q.x >= cx).map((q) => q.x);
+      dx = (ends.length ? Math.min(...ends) : lv().w) - (me.x + me.w);
+    } else {
+      // The corner: this piece's corner on that side to the facing corner of the nearest piece there.
+      const right = side[1] === 'r', low = side[0] === 'd';
+      const mine = [right ? me.x + me.w : me.x, low ? me.y + me.h : me.y];
+      let best = null;
+      for (const q of others) {
+        if (right ? q.x + q.w / 2 <= cx : q.x + q.w / 2 >= cx) continue;
+        const theirs = [right ? q.x : q.x + q.w, low ? q.y + q.h : q.y];
+        const d = Math.hypot(theirs[0] - mine[0], theirs[1] - mine[1]);
+        if (!best || d < best.d) best = { d, theirs };
+      }
+      if (!best) return;
+      dx = best.theirs[0] - mine[0];
+      dy = best.theirs[1] - mine[1];
+    }
+    if (dx || dy) move(dx, dy);
+  }
+  function placeHandles() {
+    if (!box.checked || sel < 0) return void (handles.innerHTML = '');
+    const me = rect(sel), z = page.z;
+    handles.innerHTML = SIDES.map(([side, arrow, fx, fy, title]) => `<button data-side="${side}" title="${title}" style="left:${(me.x + me.w * fx) * z}px;top:${(me.y + me.h * fy) * z}px">${arrow}</button>`).join('');
+  }
+  // The buttons lie over the maps: their clicks must not pick the piece under them.
+  for (const ev of ['mousedown', 'click'])
+    handles.addEventListener(ev, (e) => {
+      const b = e.target.closest('button[data-side]');
+      if (!b) return;
+      e.stopPropagation();
+      if (ev === 'click') snap(b.dataset.side);
+    });
+  seamHooks.zoom = () => placeHandles();
+  seamHooks.pick = () => {
+    sel = -1;
+    show();
+  };
+  const show = () => {
+    placeHandles();
+    seamHooks.caps();
+    imgs().forEach((im, i) => {
+      im.classList.toggle('sel', box.checked && i === sel);
+      im.classList.toggle('moved', box.checked && !!user[lv().pieces[i]?.id]);
+    });
+    if (!box.checked) return void (info.textContent = '');
+    if (!laid()) return void (info.textContent = 'this area is one piece');
+    if (sel < 0) return void (info.textContent = 'click a piece');
+    const p = lv().pieces[sel];
+    const u = user[p.id] ?? { dx: 0, dy: 0 };
+    info.textContent = `${p.label}: moved ${u.dx}, ${u.dy}${moved.size ? ` — ${moved.size} not saved` : ''}`;
+  };
+  box.onchange = () => {
+    ui.hidden = !box.checked;
+    sel = -1;
+    show();
+  };
+  document.getElementById('stage').addEventListener('click', (e) => {
+    if (!box.checked || !laid()) return;
+    const r = document.getElementById('stage').getBoundingClientRect();
+    const x = (e.clientX - r.left) / page.z, y = (e.clientY - r.top) / page.z;
+    // The topmost piece under the click: the later one where two overlap.
+    const list = lv().pieces;
+    sel = -1;
+    for (let i = list.length - 1; i >= 0; i--) {
+      const p = list[i];
+      if (x >= p.x && x < p.x + p.w && y >= p.y && y < p.y + p.h) {
+        sel = i;
+        break;
+      }
+    }
+    show();
+  });
+  const move = (ddx, ddy) => {
+    const p = lv().pieces[sel];
+    const u = (user[p.id] ??= { dx: 0, dy: 0 });
+    u.dx += ddx;
+    u.dy += ddy;
+    moved.add(p.id);
+    const L = lv();
+    p.x += ddx;
+    p.y += ddy;
+    // A piece moved past the area's top or left edge: the area grows that way (every piece moves the
+    // other way, the view with them). Its right and bottom edges follow the pieces too. The server
+    // lays the area anew from the seams on Save either way.
+    const gx = Math.max(0, -Math.min(...L.pieces.map((q) => q.x))), gy = Math.max(0, -Math.min(...L.pieces.map((q) => q.y)));
+    if (gx || gy) for (const q of L.pieces) (q.x += gx), (q.y += gy);
+    L.w = Math.max(...L.pieces.map((q) => q.x + q.w));
+    L.h = Math.max(...L.pieces.map((q) => q.y + q.h));
+    page.relayout();
+    if (gx > 0 || gy > 0) document.getElementById('wrap').scrollBy(gx * page.z, gy * page.z);
+    show();
+  };
+  addEventListener('keydown', (e) => {
+    if (!box.checked || sel < 0 || !e.key.startsWith('Arrow')) return;
+    e.preventDefault();
+    // Shift: 1 px to set a seam exactly; Alt: 64 px to carry a piece far.
+    const step = e.shiftKey ? 1 : e.altKey ? 64 : 8;
+    move(e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0, e.key === 'ArrowUp' ? -step : e.key === 'ArrowDown' ? step : 0);
+  });
+  document.getElementById('seamUndo').onclick = () => {
+    if (sel < 0) return;
+    const u = user[lv().pieces[sel].id];
+    if (u) move(-u.dx, -u.dy);
+  };
+  document.getElementById('seamSave').onclick = async () => {
+    const out = {};
+    for (const [id, u] of Object.entries(user)) if (u.dx || u.dy) out[id] = u;
+    info.textContent = 'saving…';
+    const r = await fetch('/joins', { method: 'POST', body: JSON.stringify(out) });
+    if (!r.ok) return void (info.textContent = `not saved: ${await r.text()}`);
+    // The areas are laid anew on the server (maps.json); the page takes them in place, no reload:
+    // the area, the zoom, the scroll, the run where it stands and the piece picked stay.
+    const keep = lv().pieces[sel]?.id;
+    const fresh = (await (await fetch(LEVELS + 'maps.json', { cache: 'no-store' })).json()).levels;
+    MAPS.splice(0, MAPS.length, ...fresh);
+    fromMaps();
+    moved.clear();
+    page.relayout();
+    await page.reloadTrail();
+    sel = lv().pieces.findIndex((p) => p.id === keep);
+    show();
+    info.textContent += ' — saved';
+  };
+}

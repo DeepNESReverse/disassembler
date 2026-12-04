@@ -5,14 +5,20 @@
  *
  * GET / the page (src/play/index.html); /levels/… the maps and the packed run (out/levels);
  * /rom the cartridge;
+ * POST /joins (after Mighty Final Fight's): the seams set by eye on the page ({ "<area>-<k>": { dx, dy } })
+ * into data/joins-user.json; src/maps.ts lays the areas anew at once. The run needs no re-pack: its
+ * places are on the areas' rows, and the page and /levels/tas.json put them on the pieces
+ * (places.js).
  * /src/… this repo's modules; /xrom-libs/nes/… the palette and @xromdev/apu; /chr the cartridge's
  * pattern tables, read in place (the ROM is never copied).
  */
 import { createServer, type ServerResponse } from 'node:http';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { extname, resolve, sep } from 'node:path';
 import { stripTypeScriptTypes } from 'node:module';
 import { romFile } from '../rom.ts';
+import { placer } from './places.js';
 
 const args = process.argv.slice(2);
 const port = Number(args.includes('--port') ? args[args.indexOf('--port') + 1] : 4393);
@@ -45,6 +51,33 @@ function file(res: ServerResponse, root: string, rel: string) {
 
 createServer((req, res) => {
   const p = new URL(req.url ?? '/', 'http://localhost').pathname;
+  if (p === '/joins' && req.method === 'POST') {
+    let body = '';
+    req.on('data', (c) => (body += c));
+    req.on('end', () => {
+      try {
+        const joins = JSON.parse(body) as Record<string, { dx: number; dy: number }>;
+        for (const [k, v] of Object.entries(joins))
+          if (!/^\d{1,2}-\d$/.test(k) || !Number.isInteger(v.dx) || !Number.isInteger(v.dy)) throw new Error(`bad join ${k}`);
+        mkdirSync(resolve(repo, 'data'), { recursive: true });
+        writeFileSync(resolve(repo, 'data/joins-user.json'), JSON.stringify(joins, null, 1) + '\n');
+        const out = execFileSync(process.execPath, ['--experimental-strip-types', '--no-warnings', 'src/maps.ts'], { cwd: repo, encoding: 'utf8' });
+        send(res, 200, out);
+      } catch (e) {
+        send(res, 400, String(e));
+      }
+    });
+    return;
+  }
+  // The route on the laid maps: each point moved with the piece its x lies on.
+  if (p === '/levels/tas.json') {
+    const levelsDir = resolve(repo, 'out/levels');
+    const tas = JSON.parse(readFileSync(resolve(levelsDir, 'tas.json'), 'utf8'));
+    const at = placer(JSON.parse(readFileSync(resolve(levelsDir, 'maps.json'), 'utf8')).levels);
+    for (const [n, l] of Object.entries(tas.levels) as [string, { segments: number[][][] }][])
+      for (const seg of l.segments) for (const pt of seg) [pt[0], pt[1]] = at(+n, pt[0], pt[1]);
+    return send(res, 200, JSON.stringify(tas), TYPES['.json']);
+  }
   if (p === '/' || p === '/index.html') return file(res, resolve(repo, 'src/play'), '/index.html');
   if (p.startsWith('/levels/')) return file(res, resolve(repo, 'out/levels'), p.slice('/levels'.length));
   // The cartridge, read in place, on 127.0.0.1 only.

@@ -150,3 +150,27 @@ a mismatch is tagged with the instruction that last wrote that nametable byte.
   (`libs/maps-run`) with `src/play/player.js` (after DuckTales': the CHR RAM in the pack): the field
   from line 39 drawn as the PPU draws it. Every file it needs answers (curl); not yet looked at in
   the browser.
+
+## 7. Areas laid as the world stands (`src/experiments/camera-jumps.ts`, `src/maps.ts`)
+
+The game keeps an area's 128 columns in one row, but in two areas the player does not walk along
+it: the camera `$11:$10` jumps (more than 32 px in a frame, the area the same) where the hero climbs
+out of the top of the field, drops out of its bottom, or goes through a door. `camera-jumps.ts`
+lists every jump with the hero before and after, and the camera's range between them:
+
+- Area 11 (the city): columns 0-15 → up → 63-94 → down → 16-46 → up → 95-127 → down → 47-62. The
+  street (columns 0-62, the ground, ladders up) and the roofs (63-127, walkways, ladders down): two
+  rows, the roofs over the street. The ladders do not meet at one horizontal shift (the hero's x
+  before and after differs by -15, +199, +52, +128 px from piece to piece): laid left-aligned, the
+  first ladder meets; the rest by eye.
+- Area 15 (the building): eight rooms of 16 columns, one screen each (the camera stands at 256 × k).
+  0 up 1 up 2, 2 door → 4, 4 down 5 down 6, 4 up 7, 7 door ← 3, and back the same ways: rooms 0-3 the
+  left column bottom to top, 6, 5, 4, 7 the right one. 512 × 832.
+- Area 16 (the caves): one door, columns 0-35 → 60-94, at the same height; kept as one row.
+- Area 18 (the maze): the camera goes 0 → ~1547 three times, back to 0 each time: a loop, one row.
+
+`maps.ts` writes each laid area's pieces (`a<n>-<k>.png`) and their places in `maps.json`; the run
+stays packed on the areas' rows and `src/play/places.js` puts a place on the piece whose columns
+hold its x (the page's frames, the server's route). The page's "seams" switch (after Mighty Final
+Fight's) moves a piece by eye; Save → `data/joins-user.json` (`{ "<area>-<k>": { dx, dy } }`) and
+`maps.ts` lays the areas anew — no re-pack needed.
