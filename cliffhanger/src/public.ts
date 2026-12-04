@@ -34,8 +34,9 @@ for (let s = 0; s < SECTIONS; s++) {
   for (const b of used) for (let i = 0; i < 4; i++) keep[sec.chr * 128 + prg[sec.tilesAt + 4 * b + i]] = 1;
 }
 
-// The run's: on a section's shown frames, the field's background tiles and the sprites' tiles,
-// through the frame's banks (state 16-23: the 1 KB bank in each slot).
+// The run's: on every frame with a picture (the story screens too: the page's cutscenes), the
+// background tiles and the sprites' tiles, through the frame's banks (state 16-23: the 1 KB bank in
+// each slot).
 const take = gunzipSync(readFileSync(resolve(levels, 'take.bin.gz')));
 const frames = take.readUInt32LE(4), size = take.readUInt16LE(8);
 const s = new Uint8Array(size);
@@ -46,7 +47,7 @@ for (let f = 0, o = 10; f <= frames; f++) {
   o += 2;
   for (let k = 0; k < count; k++, o += 3) s[take.readUInt16LE(o)] = take[o + 2];
   o += 2 + 2 * take.readUInt16LE(o);
-  if (!s[1]) continue;
+  if (!(s[7] & 0x18)) continue;
   const ctrl = s[6];
   const bg = (ctrl & 0x10) << 8;
   for (let n = 0; n < 4; n++) for (let i = 0; i < 960; i++) keep[tileOf(bg + s[NT + n * 0x400 + i] * 16)] = 1;

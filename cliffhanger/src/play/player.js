@@ -57,10 +57,11 @@ const originOf = (s) => (s === HOUSE ? WORLD.house.inside : s === APART ? { x: 0
  * place when the way changes (the page keeps the array and takes the first span that holds a frame,
  * and on past a span's end goes to the span after it in the array).
  *
- * By the user's word: on the whole mountain the run is seamless — the story screens between sections
- * and the fades at their ends are cut (`cut`: the run jumps over them, its clock leaves them out);
- * section by section they are played, music and all: the screens before a section are its own, the
- * first from power-on, the last on to the end.
+ * The cut is the shared page's (its cutscenes switch, 2026-12-04): this page gives it `shown`, the
+ * frames of the sections' stretches of play. Off, the run is seamless — the story screens between
+ * sections, the fades at their ends and each section's tune with the player standing are cut (the
+ * run jumps over them, its clock leaves them out) — as the whole mountain was played before, now
+ * both ways; on, they are played, music and all, the game's own screens in the window.
  */
 let spans = [];
 let whole = true;
@@ -68,8 +69,6 @@ function orderSpans() {
   const mine = (sp) => sp.way === (whole ? 'whole' : 'sections');
   spans.sort((a, b) => Number(mine(b)) - Number(mine(a)) || a[1] - b[1]);
 }
-/** Per frame on the whole mountain: 1 cut. `nextKept[f]`: the first frame kept from f on. */
-let cut, nextKept, keptBefore, keptTotal = 0;
 /** The first frame kept of each section (the slider's marks). */
 const sectionStart = new Map();
 const nn = (s) => String(s).padStart(2, '0');
@@ -85,6 +84,9 @@ const pal = (i) => state[PAL + ((i & 0x13) === 0x10 ? i & 0x0f : i)];
 const i16 = (lo, hi) => ((hi << 8) | lo) << 16 >> 16;
 /** A CHR byte at PPU address `a` through the frame's MMC3 banks. */
 const chrAt = (a) => chr[state[16 + (a >> 10)] * 0x400 + (a & 0x3ff)];
+
+/** Drawing a cutscene: a frame off the field drawn as the game shows it. */
+let scening = false;
 
 const run = {
   async load() {
@@ -142,42 +144,30 @@ const run = {
       seenSection.add(st.s);
       return w;
     });
-    // The whole mountain: one span over its sections' stretches, the frames between them cut.
+    // Shown: the stretches' frames (the field on, its fades and the standing tunes left out).
+    const kept = new Uint8Array(frames);
+    for (const st of wholeStretches) kept.fill(1, st.a, st.b + 1);
+    // The whole mountain: one span over its sections' stretches.
     const inWorld = wholeStretches.filter((st) => st.s !== APART);
     const apart = wholeStretches.filter((st) => st.s === APART);
-    cut = new Uint8Array(frames).fill(1);
-    for (const st of wholeStretches) cut.fill(0, st.a, st.b + 1);
-    nextKept = new Int32Array(frames);
-    for (let f = frames - 1, next = frames - 1; f >= 0; f--) nextKept[f] = cut[f] ? next : (next = f);
-    keptBefore = new Int32Array(frames);
-    for (let f = 1; f < frames; f++) keptBefore[f] = keptBefore[f - 1] + (cut[f - 1] ? 0 : 1);
     for (const st of wholeStretches) if (!sectionStart.has(st.s)) sectionStart.set(st.s, st.a);
     const w0 = inWorld[0].a, w1 = inWorld[inWorld.length - 1].b;
-    keptTotal = keptBefore[w1] - keptBefore[w0] + 1;
     const mk = (n, a, b, way) => Object.assign([n, a, b], { way });
-    // The last span of the whole mountain runs on to the last frame: past a span's end the page goes
-    // to the next span in the array, which here would be section 0's (the cut after the last
-    // stretch ends the run instead).
     spans = apart.length
-      ? [mk(WHOLE, w0, w1, 'whole'), mk(levelOfSection(APART), apart[0].a, frames - 1, 'whole')]
-      : [mk(WHOLE, w0, frames - 1, 'whole')];
-    // Section by section: from the end of the section before (the screens before it are its own;
-    // the first from power-on), the last on to the run's end.
+      ? [mk(WHOLE, w0, w1, 'whole'), mk(levelOfSection(APART), apart[0].a, apart[apart.length - 1].b, 'whole')]
+      : [mk(WHOLE, w0, w1, 'whole')];
+    // Section by section: each its stretches (with cutscenes on the page adds the screens before it,
+    // the first from power-on, the last on to the run's end).
     const bySection = new Map();
-    for (const st of stretches) {
+    for (const st of wholeStretches) {
       const g = bySection.get(st.s) ?? { a: st.a, b: st.b };
       g.b = st.b;
       bySection.set(st.s, g);
     }
-    const order = [...bySection].sort((x, y) => x[1].a - y[1].a);
-    order.forEach(([sct, g], i) => {
-      const from = i === 0 ? 1 : order[i - 1][1].b + 1;
-      const to = i === order.length - 1 ? frames - 1 : g.b;
-      spans.push(mk(levelOfSection(sct), from, to, 'sections'));
-    });
+    for (const [sct, g] of [...bySection].sort((x, y) => x[1].a - y[1].a)) spans.push(mk(levelOfSection(sct), g.a, g.b, 'sections'));
     orderSpans();
     setTimeout(sectionTicks, 100);
-    return { frames, spans };
+    return { frames, spans, shown: kept };
   },
   seek(f) {
     const k = Math.floor(f / 600);
@@ -193,13 +183,12 @@ const run = {
   last: { x: 0, y: 0 },
   draw(f, ctx) {
     if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
-    // On the whole mountain a cut frame is not drawn: the run jumps over it (onFrame).
-    if (page?.cur === WHOLE && cut?.[f]) return run.last;
     const ctrl = state[6], mask = state[7];
     const planeX = state[8] | (state[9] << 8), planeY = state[10] | (state[11] << 8);
     const backdrop = rgb(pal(0));
-    // Between the field's frames (a fade, a story screen) the window keeps its place, dark.
-    if (!state[1]) {
+    // Between the field's frames (a fade, a story screen) the window keeps its place, dark — unless
+    // it is drawn as a cutscene (scene below): then the game's own screen.
+    if (!state[1] && !scening) {
       px.fill(0xff000000);
       ctx.putImageData(image, 0, 0);
       return run.last;
@@ -253,11 +242,20 @@ const run = {
       }
     }
     ctx.putImageData(image, 0, 0);
+    // A cutscene's place is the page's.
+    if (!state[1]) return run.last;
     const o = page?.cur === WHOLE ? originOf(state[0]) : { x: 0, y: 0 };
     // In the house on the whole mountain the frame is scaled into the house's walls (onFrame).
     const k = o.scale ?? 1;
     run.last = { x: o.x + k * i16(state[2], state[3]), y: o.y + k * i16(state[4], state[5]) };
     return run.last;
+  },
+  /** A frame between the stretches of play (a story screen, a fade): the game's own screen. */
+  scene(f, ctx) {
+    scening = true;
+    run.draw(f, ctx);
+    scening = false;
+    return true;
   },
   // The house: in, the inside fades in over its walls at their size, the run's frame scaled with
   // it, and the view zooms so that the house fills the window (the follow paused, the house in the
@@ -267,15 +265,6 @@ const run = {
   followBefore: true,
   onFrame(f) {
     markTaken(f);
-    if (page?.cur === WHOLE && cut) {
-      // Over the cut (after the page's frame), and the clock without the cut frames.
-      if (cut[f] && nextKept[f] > f) queueMicrotask(() => seekTo(nextKept[f]));
-      const span = spans.find((sp) => sp[0] === WHOLE);
-      queueMicrotask(() => {
-        const t = document.getElementById('tkTime');
-        if (t) t.textContent = `${clockOf(keptBefore[Math.max(span[1], f)] - keptBefore[span[1]])} / ${clockOf(keptTotal)}`;
-      });
-    }
     const inside = state[0] === HOUSE && page?.cur === WHOLE;
     const live = document.getElementById('live');
     // The page sets the frame's transform each frame: the scale goes after it.
@@ -433,8 +422,6 @@ function markTaken(f, always = false) {
 document.getElementById('itemsBox').onchange = showItems;
 showItems();
 
-/** m:ss of a count of frames, as the page's clock. */
-const clockOf = (n) => { const t = Math.max(0, Math.round(n / 60.0988)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
 /** The run to frame f, the way the slider takes it. */
 function seekTo(f) {
   const seek = document.getElementById('tkSeek');
@@ -459,7 +446,8 @@ function sectionTicks() {
   const whole = spans.find((sp) => sp[0] === WHOLE);
   if (!page || page.cur !== WHOLE || !whole || seek.offsetParent === null) { lay.hidden = true; return; }
   lay.hidden = false;
-  const [, min, max] = whole;
+  // The slider's own range (with cutscenes on it reaches back to power-on).
+  const min = Number(seek.min), max = Number(seek.max);
   // Where a value sits on the track: the thumb's centre runs from half a thumb in at each end.
   const THUMB = 16;
   Object.assign(lay.style, { left: seek.offsetLeft + 'px', top: seek.offsetTop + 'px', width: seek.offsetWidth + 'px', height: seek.offsetHeight + 'px' });
@@ -479,3 +467,5 @@ function sectionTicks() {
     lay.append(line, label);
   }
 }
+// The cutscenes switch moves the slider's start (back to power-on and in again): the marks with it.
+document.getElementById('tkScenes')?.addEventListener('change', () => setTimeout(sectionTicks));
