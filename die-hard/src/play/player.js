@@ -22,6 +22,10 @@ const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
 /** The run's visits to each floor (src/take-pack.ts → run-marks.json), known before it is loaded. */
 const MARKS = await fetch(LEVELS + 'run-marks.json', PUBLIC ? {} : { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null), () => null);
 
+// The page opens on the floor the run starts on (the 34th; the list goes up the building from the
+// 4th), unless the address names one (`#level=n`).
+if (!/level=\d+/.test(location.hash) && MARKS?.spans?.length) history.replaceState(null, '', `#level=${MARKS.spans[0][0]}`);
+
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
 let chr, data, frames, size, offsets, keys, state;
