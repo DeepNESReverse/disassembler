@@ -11,6 +11,7 @@
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
+import { litOf, shownOf } from '/src/maps-run/shown.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
 
 const W = 256, H = 240;
@@ -59,6 +60,9 @@ const runOf = (line) => {
 /** A CHR byte at PPU address `a` through the banks of the run at `bank`. */
 const chrAt = (bank, a) => chr[state[bank + (a >> 10)] * 0x400 + (a & 0x3ff)];
 
+/** Drawing a cutscene: the frame off the map drawn as the game shows it. */
+let scening = false;
+
 const run = {
   async load() {
     chr = PUBLIC ? await gunzip(window.CART_PACK) : new Uint8Array(await (await fetch('/chr')).arrayBuffer());
@@ -70,7 +74,7 @@ const run = {
     keys = [];
     const s = new Uint8Array(size);
     const map = new Uint8Array(frames);
-    const shown = new Uint8Array(frames);
+    const flag = new Uint8Array(frames), lit = new Uint8Array(frames), field = new Uint8Array(frames);
     let o = 10;
     for (let f = 0; f < frames; f++) {
       offsets[f] = o;
@@ -80,20 +84,28 @@ const run = {
       o += 2 + 2 * (data[o] | (data[o + 1] << 8));
       if (f % 600 === 0) keys.push(s.slice());
       map[f] = s[0];
-      shown[f] = s[1];
+      // The take's field flag and the picture lit (PPUMASK's background bit on, a background colour
+      // not black): the level's field is on the map where both are (src/maps-run/shown.js).
+      flag[f] = s[1];
+      lit[f] = litOf(s[7], s.subarray(PAL, PAL + 16));
+      field[f] = flag[f] & lit[f];
     }
     // A level is played from the first frame its field is on the map to the last, as the Alien 3 page
-    // has it: the screens between levels (the cards, Krusty's count, the fades) are left out, the run
-    // jumping from level to level; dark frames inside a level stay.
+    // has it: the screens between levels (the cards, Krusty's count, the fades) and the dark frames
+    // inside a level are the page's cutscenes — cut, or the game's own screen (scene below); a lit
+    // frame inside off the map (a shaking screen) is the play, never cut.
     const first = new Map(), last = new Map();
     for (let f = 1; f < frames; f++) {
-      if (!shown[f] || !levelOf.has(map[f])) continue;
+      if (!field[f] || !levelOf.has(map[f])) continue;
       const n = levelOf.get(map[f]);
       if (!first.has(n)) first.set(n, f);
       last.set(n, f);
     }
     const spans = [...first].map(([n, a]) => [n, a, last.get(n)]).sort((p, q) => p[1] - q[1]);
-    return { frames, spans };
+    // Per frame 1 on the map, 2 the game playing off it inside a span (never cut, drawn by scene),
+    // 0 dark, between the spans or before a span's first frame on the map (src/maps-run/shown.js).
+    const shown = shownOf({ frames, spans, flag, lit });
+    return { frames, spans, shown };
   },
   seek(f) {
     const k = Math.floor(f / 600);
@@ -109,8 +121,9 @@ const run = {
   last: { x: 0, y: 0 },
   draw(f, ctx) {
     if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
-    // Off the map (a card, a fade) the window keeps its place, dark.
-    if (!state[1]) {
+    // Off the map (a card, a fade) the window keeps its place, dark — unless it is drawn as a
+    // cutscene (scene below): then the game's own screen.
+    if (!state[1] && !scening) {
       px.fill(0xff000000);
       ctx.putImageData(image, 0, 0);
       return run.last;
@@ -174,10 +187,22 @@ const run = {
         }
       }
     }
+    // A cutscene is the game's whole screen: what is left clear for the map to show through on the
+    // field (the hidden columns, the lines of bank $1C) is black there, as the game shows it.
+    if (scening) for (let i = 0; i < px.length; i++) if (!px[i]) px[i] = 0xff000000;
     ctx.putImageData(image, 0, 0);
-    // Where the field lies on the level's map: the camera (src/take-pack.ts).
+    // Where the field lies on the level's map: the camera (src/take-pack.ts); a cutscene's place is
+    // the page's.
+    if (!state[1]) return run.last;
     run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
     return run.last;
+  },
+  /** A frame off the map (a card, Krusty's count, a fade): the game's own screen. */
+  scene(f, ctx) {
+    scening = true;
+    run.draw(f, ctx);
+    scening = false;
+    return true;
   },
   onFrame() {
     const lvl = MAPS[(page?.cur ?? 1) - 1];
