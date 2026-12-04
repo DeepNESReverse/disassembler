@@ -9,6 +9,7 @@
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
+import { litOf, shownOf } from '/src/maps-run/shown.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
 import { shifter } from '/src/play/places.js';
 
@@ -30,7 +31,7 @@ const seamHooks = {};
 
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
-let chr, data, frames, size, offsets, keys, state, placeX, placeY;
+let chr, data, frames, size, offsets, keys, state, placeX, placeY, placed;
 
 async function gunzip(url) {
   const res = await fetch(url);
@@ -57,6 +58,9 @@ const scrollOf = (line) => {
 /** A CHR byte at PPU address `a` through the banks of the run at `bank`. */
 const chrAt = (bank, a) => chr[state[bank + (a >> 10)] * 0x400 + (a & 0x3ff)];
 
+/** Drawing a cutscene: the frame off the map drawn as the game shows it. */
+let scening = false;
+
 const run = {
   async load() {
     chr = PUBLIC ? await gunzip(window.CART_PACK) : new Uint8Array(await (await fetch('/chr')).arrayBuffer());
@@ -68,7 +72,7 @@ const run = {
     keys = [];
     const s = new Uint8Array(size);
     const level = new Uint8Array(frames);
-    const shown = new Uint8Array(frames);
+    const flag = new Uint8Array(frames), lit = new Uint8Array(frames), field = new Uint8Array(frames);
     placeX = new Int16Array(frames);
     placeY = new Int16Array(frames);
     let o = 10;
@@ -80,26 +84,35 @@ const run = {
       o += 2 + 2 * (data[o] | (data[o + 1] << 8));
       if (f % 600 === 0) keys.push(s.slice());
       level[f] = s[0];
-      shown[f] = s[1];
+      // The take's field flag and the picture lit (PPUMASK's background bit on, a background colour
+      // not black): the level's field is on the map where both are (src/maps-run/shown.js).
+      flag[f] = s[1];
+      lit[f] = litOf(s[7], s.subarray(PAL, PAL + 16));
+      field[f] = flag[f] & lit[f];
       placeX[f] = i16(s[MAP], s[MAP + 1]);
       placeY[f] = i16(s[MAP + 2], s[MAP + 3]);
     }
-    // A round is played from its first frame to its last: its card (the Metro City map), the falls
-    // and fades between its parts, the frames whose background is dark — the game's frame as it is.
-    // Such a frame lies where the round's field last was (before the first: where it will first be).
+    // A round is played from its first frame to its last. Its card (the Metro City map), the falls
+    // and fades between its parts, the frames whose background is dark are the page's cutscenes:
+    // cut, or the game's frame as it is (scene below), lying where the round's field last was
+    // (before the first: where it will first be); a lit frame off the map after the round's first
+    // field frame is the play, never cut.
     const first = new Map(), last = new Map();
     for (let f = 1; f < frames; f++) {
       if (!level[f]) continue;
       if (!first.has(level[f])) first.set(level[f], f);
       last.set(level[f], f);
     }
-    const placed = new Uint8Array(frames);
-    for (let f = 1; f < frames; f++) placed[f] = shown[f] && level[f] ? 1 : 0;
+    placed = new Uint8Array(frames);
+    for (let f = 1; f < frames; f++) placed[f] = field[f] && level[f] ? 1 : 0;
     const take = (f, g) => { placeX[f] = placeX[g]; placeY[f] = placeY[g]; placed[f] = 1; };
     for (let f = 2; f < frames; f++) if (!placed[f] && level[f] && placed[f - 1] && level[f - 1] === level[f]) take(f, f - 1);
     for (let f = frames - 2; f > 0; f--) if (!placed[f] && level[f] && placed[f + 1] && level[f + 1] === level[f]) take(f, f + 1);
     const spans = [...first].map(([n, a]) => [n, a, last.get(n)]).sort((p, q) => p[1] - q[1]);
-    return { frames, spans };
+    // Per frame 1 on the map, 2 the game playing off it inside a span (never cut, drawn by scene),
+    // 0 dark, between the spans or before a span's first frame on the map (src/maps-run/shown.js).
+    const shown = shownOf({ frames, spans, flag, lit });
+    return { frames, spans, shown };
   },
   seek(f) {
     const k = Math.floor(f / 600);
@@ -173,14 +186,26 @@ const run = {
         }
       }
     }
+    // A cutscene is the game's whole screen: the hidden columns, left clear on the field for the map
+    // to show through, are black there, as the game shows them.
+    if (scening) for (let i = 0; i < px.length; i++) if (!px[i]) px[i] = 0xff000000;
     ctx.putImageData(image, 0, 0);
     // Where the field lies on the scene's map: the camera (src/take-pack.ts). Off the map (the card,
     // a fall, a fade) the frame's lines 32-191 are drawn as the PPU drew them where the round's field
-    // last was (load).
+    // last was (load); the place the run last stood moves only on the map.
     const at = state[1] ? { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) } : { x: placeX[f], y: placeY[f] };
     const [dx, dy] = shiftOf(state[0], at.x);
+    if (!state[1]) return { x: at.x + dx, y: at.y + dy };
     run.last = { x: at.x + dx, y: at.y + dy };
     return run.last;
+  },
+  /** A frame off the map (the title, a round's card, a fall, a fade): the game's own screen, where the
+   *  round's field last was — between rounds where the page puts it. */
+  scene(f, ctx) {
+    scening = true;
+    const at = run.draw(f, ctx);
+    scening = false;
+    return placed[f] ? at : true;
   },
   writesOf(f, each) {
     let p = offsets[f];
