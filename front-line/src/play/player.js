@@ -8,6 +8,7 @@ import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage } from '/src/maps-run/run-page.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
+import { litOf, shownOf } from '/src/maps-run/shown.js';
 
 const W = 256, H = 240;
 const OAM = 16, PAL = 272, NT = 304;
@@ -37,6 +38,7 @@ const run = {
     offsets = new Uint32Array(frames);
     keys = [];
     const s = new Uint8Array(size);
+    const flag = new Uint8Array(frames), lit = new Uint8Array(frames);
     let first = 0, last = 0;
     let o = 10;
     for (let f = 0; f < frames; f++) {
@@ -47,8 +49,12 @@ const run = {
       o += 2 + 2 * (data[o] | (data[o + 1] << 8));
       if (f % 600 === 0) keys.push(s.slice());
       if (s[0]) { if (!first) first = f; last = f; }
+      // The field on screen (the take's flag) and the picture lit, for the shared page's shown (shown.js).
+      flag[f] = s[1] ? 1 : 0;
+      lit[f] = litOf(s[7], s.subarray(PAL, PAL + 16));
     }
-    return { frames, spans: [[1, first, last]] };
+    const spans = [[1, first, last]];
+    return { frames, spans, shown: shownOf({ frames, spans, flag, lit }) };
   },
   seek(f) {
     const k = Math.floor(f / 600);
@@ -121,8 +127,15 @@ const run = {
       }
     }
     ctx.putImageData(image, 0, 0);
+    // Where the frame lies on the field (src/take-pack.ts); off it (the power-on frames, the picture
+    // off) the place it last had.
     if (state[1]) run.last = { x: i16(state[2], state[3]), y: i16(state[4], state[5]) };
     return run.last;
+  },
+  /** A frame off the field (the power-on frames, the picture off): the game's own screen, the page's place. */
+  scene(f, ctx) {
+    run.draw(f, ctx);
+    return true;
   },
   writesOf(f, each) {
     let p = offsets[f];
