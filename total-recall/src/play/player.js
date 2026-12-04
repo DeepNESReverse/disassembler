@@ -210,11 +210,16 @@ page = mountRunPage({
         title: 'Set the seams by eye: click a piece (the city&#39;s street or roofs, a room of the building), move it with the arrows (8 px; with Shift 1 px, with Alt 64 px) or snap it with the buttons on its sides (to the next piece, or the area&#39;s edge) and corners (against the neighbour, tops or bottoms even), then Save',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v7H4zM4 13h16v7H4z"/><path d="M12 9v6M10 13l2 2 2-2"/></svg>',
       }) + '<span id="seamUi" hidden><span id="seamInfo" class="legend"></span> <button id="seamSave">Save</button> <button id="seamUndo">Reset this piece</button></span>',
-  css: PUBLIC
+  css: 'body.norun #poster{display:none}' + (PUBLIC
     ? ''
-    : '.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}#pieces img.sel{outline:2px solid #4cc9f0;opacity:.75;z-index:1}#pieces img.moved{outline:1px dashed #4cc9f0}#seamHandles{position:absolute;left:0;top:0;z-index:3}#seamHandles button{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;padding:0;border:1px solid #0b1420;border-radius:50%;background:#4cc9f0;color:#0b1420;font:700 14px/22px system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 4px #000a}#seamHandles button:hover{background:#fff}',
+    : '.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}#pieces img.sel{outline:2px solid #4cc9f0;opacity:.75;z-index:1}#pieces img.moved{outline:1px dashed #4cc9f0}#seamHandles{position:absolute;left:0;top:0;z-index:3}#seamHandles button{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;padding:0;border:1px solid #0b1420;border-radius:50%;background:#4cc9f0;color:#0b1420;font:700 14px/22px system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 4px #000a}#seamHandles button:hover{background:#fff}'),
   layersAbove: PUBLIC ? '' : '<div id="capLayer"></div><div id="seamHandles"></div>',
-  onPick: () => (seamHooks.pick?.(), seamHooks.caps?.()),
+  // A level the run never plays (the sewer, STATUS §9): its map alone, no "watch the speedrun" card.
+  onPick: (n) => {
+    document.body.classList.toggle('norun', !!MAPS[n - 1]?.offRun);
+    seamHooks.pick?.();
+    seamHooks.caps?.();
+  },
   onZoom: () => (seamHooks.zoom?.(), seamHooks.caps?.()),
   onMouse: (x, y) => {
     const el = document.getElementById('pos');

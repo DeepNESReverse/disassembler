@@ -55,9 +55,21 @@ export function runAreas(): Map<number, number> {
   return firsts;
 }
 
-/** Decodes area `area`, stopping the run as it sets the area up after movie frame `from`. */
-export function decodeArea(area: number, from: number): Area {
+/**
+ * Decodes area `area`, stopping the run as it sets the area up after movie frame `from`. With
+ * `force`, an area the run never visits: the set-up after `from` (another area's) is given `area`
+ * instead — `$AC`, the next area, set as `$C7CE` reads it into `$A6` (STATUS §9).
+ */
+export function decodeArea(area: number, from: number, force = false): Area {
   const run = new Run();
+  if (force) {
+    const before = run.m.hooks.exec;
+    let done = false;
+    run.m.hooks.exec = (pc) => {
+      before?.(pc);
+      if (!done && pc === 0xc7ce && run.frame >= from - 6) (run.m.ram[0xac] = area), (done = true);
+    };
+  }
   const frame = stopAtAreaStart(run, from, area);
   if (frame < 0) throw new Error(`area ${area}: not set up after frame ${from}`);
   const m = run.m;

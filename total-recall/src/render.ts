@@ -42,16 +42,24 @@ if (import.meta.main) {
   mkdirSync('out/levels', { recursive: true });
   const only = process.argv.slice(2).map(Number);
   const meta: Record<number, unknown> = {};
-  for (const [area, from] of runAreas()) {
+  // The areas the run never visits (STATUS §9): set up in place of the office (area 3), the
+  // street's way out.
+  const visited = runAreas();
+  const forced = Array.from({ length: 23 }, (_, n) => n).filter((n) => !visited.has(n));
+  const list: [number, number, boolean][] = [
+    ...[...visited].map(([area, from]): [number, number, boolean] => [area, from, false]),
+    ...forced.map((area): [number, number, boolean] => [area, visited.get(3)!, true]),
+  ];
+  for (const [area, from, force] of list) {
     if (only.length && !only.includes(area)) continue;
-    const a = decodeArea(area, from);
+    const a = decodeArea(area, from, force);
     const { rgb, width, height } = renderArea(a);
     writeFileSync(`out/levels/a${area}.png`, encodePng(rgb, width, height, 1));
     writeFileSync(`out/levels/a${area}.json`, JSON.stringify({ ...a, chr: Buffer.from(a.chr).toString('base64') }));
-    meta[area] = { frame: a.frame, width: a.width, id: a.id, sections: a.sections, header: a.header };
+    meta[area] = { frame: a.frame, width: a.width, id: a.id, sections: a.sections, header: a.header, ...(force ? { forced: true } : {}) };
     const h = (n: number) => n.toString(16).toUpperCase();
     console.log(
-      `area ${area}: set up at ${a.frame}, id ${h(a.id)} record ${h(a.record)}-${h(a.end)}, ${a.width} columns, sections ${a.sections.join(' ')}`
+      `area ${area}${force ? ' (forced)' : ''}: set up at ${a.frame}, id ${h(a.id)} record ${h(a.record)}-${h(a.end)}, ${a.width} columns, sections ${a.sections.join(' ')}`
     );
   }
   if (!only.length) writeFileSync('out/levels/areas.json', JSON.stringify(meta, null, 1));

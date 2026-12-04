@@ -188,3 +188,33 @@ level's span reaches back to the frame after the level before it ends (the first
 and its frames before its first one on the map are drawn as the game draws them, the window at the
 place the level starts. Inside a level the dark frames stay dark: there the game turns its picture
 off (`$32` = 0) for 6-14 frames as the camera jumps (§7), e.g. frames 5023-5032 and 12621-12631.
+
+## 9. Every area, the run's or not; the sewer (`src/render.ts`, `src/experiments/{doors,street-walk,sewer-check}.ts`)
+
+How the game changes areas. `$C7CE` sets up the area `$AC` holds ("the next area": `$A6` ← `$AC`).
+`$AC` is written by the scripts the objects and areas run (pointer `$6D`): their command `$45` is
+`45 <area> <$AD> <$AE>` (the place in it), read at `$E651-$E65D`. Every area change of the run goes
+through it (street → office from `$9173`: `45 03 06 32`). The ladders and doors inside an area are a
+second list at `($7D)` (`$E615-$E647`: 7 bytes, the hero's box x from/to, y from/to, then the area
+and the place): only the city (11) and the building (15) have one — the camera's jumps (§7).
+
+The areas the run never visits are set up here by giving `$AC` another value as the street's way
+out to the office is set up (`decodeArea(area, from, true)`): 2, 13, 17, 20, 21.
+- **2, the sewer** (record `$B0FF-$B40D`, sections 0 17 33 58): the street's scripts in bank 1
+  take Quaid there in three places, picked by `$E6` (0, 1, 2): `$8C14` `45 02 19 47`, `$8C1B`
+  `45 02 29 47`, `$8C22` `45 02 19 47`; three ways back up (`$96D0`): `45 01 57 46`, `45 01 2E 46`,
+  `45 01 0D 46`. `street-walk.ts 560 2400 right`: walked (not run), the hero is hit by a car
+  (area 20, the lost life, script `$8CDF`), starts the street again and the man at its start drags
+  him down at hero x 197 (script `$8C15`, frame 2219 of that walk). `sewer-check.ts`: on in the
+  sewer with the health `$02C0` held at 113 and the camera's bound `$B2` held at 46 (the camera
+  moves only while its column is below `$B2`, `$CDA3`; the scripts raise it as each screen is
+  cleared, `$E074`): the camera 272-735, columns 13-61 on screen, **7 160 704 tile points against
+  the decoded map, 0 off**. Its own columns are 16-61 (the camera starts at 272 and stops at the
+  wall at column 62; column 0-15 hold the theatre with "TOTAL RECALL" on its curtain, past 62 the
+  bank's next resource). Its way out was not reached (the hero stands at the wall: the exit waits
+  for the screens the script counts).
+- **13 and 17** are scenes (a man's face and Quaid over a body; a ground under a blue sky), **20**
+  the lost-life screen, **21** dark: no area to walk.
+
+So the page shows the sewer after the street, its map alone (maps.json `offRun`): every area a
+player can walk is on it.

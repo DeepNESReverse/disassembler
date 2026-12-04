@@ -1,7 +1,8 @@
 /**
  * The maps the page shows, in the game's order: the areas the run plays (STATUS §2, §4), each its
  * 128 columns (out/levels/a<n>.png, src/render.ts). The scenes between levels and the title are
- * left out. Page level n is the n-th of PAGE.
+ * left out. Page level n is the n-th of PAGE. The sewer (area 2) is there too though the run never
+ * goes down it (STATUS §9): the maps cover every area a player can walk.
  *   node --experimental-strip-types --no-warnings src/maps.ts   → out/levels/maps.json, a<n>-<k>.png
  *
  * The game shows no level names or numbers on screen in the run (its words are packed like its
@@ -25,6 +26,8 @@ import { renderArea } from './render.ts';
 /** The areas in the run's order, with what each shows. */
 export const PAGE: { area: number; label: string }[] = [
   { area: 1, label: 'Area 1 — the street' },
+  // Off the speedrun's way (STATUS §9): a man on the street drags Quaid down here.
+  { area: 2, label: 'Area 2 — the sewer (off the speedrun’s way)' },
   { area: 3, label: 'Area 3 — the office' },
   { area: 5, label: 'Area 5 — the security station' },
   { area: 7, label: 'Area 7 — the subway' },
@@ -99,6 +102,8 @@ if (import.meta.main) {
       n: i + 1,
       area,
       label,
+      // The levels the run never plays: the page shows their maps alone.
+      ...(area === 2 ? { offRun: true } : {}),
       src: `a${area}.png`,
       w: Math.max(...pieces.map((p) => p.x + p.w)),
       h: Math.max(...pieces.map((p) => p.y + p.h)),
