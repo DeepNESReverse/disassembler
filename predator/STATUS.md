@@ -286,6 +286,8 @@ sprite-0 hit), with two changes:
   kind). The hacks (§11) copied to `~/xrom/public/hacks/predator`.
 - xrom's `src/content/games.ts`: Predator (1989, developer Pack-In-Video — Wikipedia; Activision the
   North American publisher), chapters Run (Tompa's TAS 6861M credited), Maps, Hacks, Objects; es/ru
-  texts in `src/content/i18n`. Not done: the game's art (logo, cover, share picture), its RELEASES row
-  (it would show a card without a picture), a bio for Pack-In-Video, the browser check (the running
-  dev server on :4100 lists the games when it starts, `dynamicParams = false`) and the SEO check.
+  texts in `src/content/i18n`. The art from the cartridge's own pieces, no character pictures
+  (`src/art.py`): the word in the status bar's font, stage 1's map, the LASER box; the RELEASES row;
+  a bio for Pack-In-Video (Wikipedia, `checked: false`). Queued 2026-12-04 by /deploy-queue: xrom
+  07967bb, built clean (the first build failed: hacks.json lacked `needs`, `for`, `fceux`), not
+  pushed. Not seen in a browser: the running dev server on :4100 lists the games when it starts.

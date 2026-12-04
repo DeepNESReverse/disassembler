@@ -139,7 +139,7 @@ const rgb = (px: Uint32Array, scale: number, W: number, H: number) => {
 const rows: Record<string, unknown>[] = [];
 for (const h of HACKS) {
   const row: Record<string, unknown> = {
-    id: h.id, group: h.group, name: h.name, gives: h.gives, game: h.game,
+    id: h.id, group: h.group, name: h.name, gives: h.gives, game: h.game, needs: [] as string[],
     codes: h.of.map((id) => byId.get(id)!).map((c) => ({ id: c.id, name: c.name, ...(c.pick ? { pick: c.pick } : {}), genie: c.genie ?? [], ...(c.ram ? { ram: c.ram.map((r) => `${String(r.address).replace('$', '')}:${r.value.toString(16).toUpperCase().padStart(2, '0')}`) } : {}), ...(c.note ? { note: c.note } : {}) })),
   };
   const c = h.clip;
@@ -178,5 +178,5 @@ for (const h of HACKS) {
   }
   rows.push(row);
 }
-writeFileSync(resolve(out, 'hacks.json'), JSON.stringify({ game: 'Predator', source: 'disassembler/predator (STATUS §10)', groups: ['Stages', 'The hero', 'Weapons', 'The Predators'], hacks: rows }, null, 1) + '\n');
+writeFileSync(resolve(out, 'hacks.json'), JSON.stringify({ game: 'Predator', for: 'the USA cartridge', fceux: 'FCEUX: Tools › Cheats… → type a code into the Game Genie field → Add, for every code; a RAM one as address and value. For the USA cartridge.', source: 'disassembler/predator (STATUS §10)', groups: ['Stages', 'The hero', 'Weapons', 'The Predators'], hacks: rows }, null, 1) + '\n');
 console.log(`${rows.length} hacks → ${resolve(out, 'hacks.json')}`);
