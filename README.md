@@ -36,6 +36,7 @@ One folder per game:
 | [`front-line/`](front-line) | The field drawn whole from the cartridge (16 pages of stamps, the colours a strip of the pattern tables) and checked on every frame, 0xwas's TAS played over it in step with FCEUX (the game runs in its main loop, so every cycle counts). |
 | [`thexder/`](thexder) | The five maps drawn whole from the cartridge and checked on every frame; no TAS of the NES game exists, so the run over them is our own, found on the headless NES with the game as the physics (`src/route.ts`). |
 | [`menace-beach/`](menace-beach) | Dimon12321's three-world TAS converted from BizHawk and played on the headless NES in step with FCEUX cycle for cycle (its sprite-0 split); the worlds next. |
+| [`predator/`](predator) | Tompa's TAS converted from BizHawk, mended where FCEUX and NesHawk count a frame apart, captured in FCEUX and played on the headless NES in step with it; the stages next. |
 
 ## Getting it
 

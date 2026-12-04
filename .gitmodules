@@ -142,3 +142,9 @@
 [submodule "thexder/libs/maps-run"]
 	path = thexder/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "predator/libs/nes"]
+	path = predator/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "predator/libs/maps-run"]
+	path = predator/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run
