@@ -8,6 +8,7 @@ import { NES_RGB } from '/xrom-libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/xrom-libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
+import { litOf, shownOf } from '/src/maps-run/shown.js';
 
 const W = 256, H = 240;
 const OAM = 16, PAL = 272, CIRAM = 304;
@@ -23,6 +24,8 @@ async function gunzip(url) {
 }
 const rgb = (i) => { const c = NES_RGB[i & 0x3f]; return 0xff000000 | ((c & 0xff) << 16) | (c & 0xff00) | ((c >> 16) & 0xff); };
 const pal = (i) => state[PAL + ((i & 0x13) === 0x10 ? i & 0x0f : i)];
+/** Where the window last lay on the cave (kept over the frames that do not show it). */
+let lastAt = { x: 0, y: 0 };
 
 // The items (src/items.py → items.json): every pick-up of the object table drawn on the cave with its
 // own sprites, under the run's window, and each gone from the frame the game marks it taken ($0500 +
@@ -67,6 +70,7 @@ const run = {
     offsets = new Uint32Array(frames);
     keys = [];
     const s = new Uint8Array(size);
+    const flag = new Uint8Array(frames), lit = new Uint8Array(frames);
     let first = -1, last = -1, o = 10;
     takenAt = new Array(256).fill(Infinity);
     const armed = new Uint8Array(256);
@@ -82,8 +86,13 @@ const run = {
         else if (s[FLAGS + i] === 0 && armed[i] && takenAt[i] === Infinity) takenAt[i] = f;
       }
       if (s[4]) { if (first < 0) first = f; last = f; }
+      // The cave on screen (the take's flag: the background on, its rows the cave's) and the picture
+      // lit, for the shared page's shown (shown.js).
+      flag[f] = s[4] ? 1 : 0;
+      lit[f] = litOf(s[6], s.subarray(PAL, PAL + 16));
     }
-    return { frames, spans: [[1, first, last]] };
+    const spans = [[1, first, last]];
+    return { frames, spans, shown: shownOf({ frames, spans, flag, lit }) };
   },
   seek(f) {
     const k = Math.floor(f / 600);
@@ -146,7 +155,15 @@ const run = {
       }
     }
     ctx.putImageData(image, 0, 0);
-    return { x: camX, y: camY };
+    // The camera on the cave (src/take-pack.ts); off it (the title, the picture off) the place the
+    // window last had.
+    if (state[4]) lastAt = { x: camX, y: camY };
+    return lastAt;
+  },
+  /** A frame off the cave (the title, the picture off): the game's own screen, the page's place. */
+  scene(f, ctx) {
+    run.draw(f, ctx);
+    return true;
   },
   onFrame(f) { curFrame = f; drawItems(false); },
   writesOf(f, each) {

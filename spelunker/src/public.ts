@@ -4,7 +4,7 @@
  *
  * The page is the shared maps page bundled with Spelunker's run (src/play/player.js → one module,
  * player.js), fed cart.bin.gz instead of the ROM: the 8 KB of pattern tables with only the tiles the
- * page ever draws — every background tile of the cave and of the frames that show it, every sprite
+ * page ever draws — every background tile of the cave and of every frame of the run, every sprite
  * tile in the sprite memory on those frames and the items' (items.json); the rest zero.
  * Beside it: the cave, the run, the path, the items, the sound's worklet.
  */
@@ -30,7 +30,8 @@ const keep = new Uint8Array(chr.length / 16);
 const world = decode({ prg: rom.prg, chr }, new Uint8Array(0x800));
 for (let y = 0; y < TILE_ROWS; y++) for (let x = 0; x < TILE_COLS; x++) keep[256 + world.tiles[y][x]] = 1;
 
-// The run's, on the frames that show the cave: both nametables' tiles and the sprite memory's.
+// The run's, on every frame (the cutscenes' too: the title, the frames off the cave — the page's
+// cutscenes switch): both nametables' tiles and the sprite memory's.
 const take = gunzipSync(readFileSync(resolve(cave, 'take.bin.gz')));
 const frames = take.readUInt32LE(4), size = take.readUInt16LE(8);
 const s = new Uint8Array(size);
@@ -40,7 +41,6 @@ for (let f = 0, o = 10; f < frames; f++) {
   o += 2;
   for (let k = 0; k < count; k++, o += 3) s[take.readUInt16LE(o)] = take[o + 2];
   o += 2 + 2 * take.readUInt16LE(o);
-  if (!s[4]) continue;
   const ctrl = s[5];
   const bg = (ctrl & 0x10) >> 4;
   for (let i = 0; i < 0x800; i++) if ((i & 0x3ff) < 0x3c0) keep[bg * 256 + s[CIRAM + i]] = 1;
