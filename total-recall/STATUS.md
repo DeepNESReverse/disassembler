@@ -29,8 +29,11 @@ Every claim here is from the cartridge, with the experiment that shows it.
   (the news report, the sky turning blue, the closing text) — `src/experiments/run-strip.ts`
   (frames every 500 on the headless NES, which plays it in step, §3) and the frames after the
   movie's end, with no pad (16 700..19 200).
-- The game's level cell is not found yet (`src/experiments/level-cell-search.ts` finds the score's
-  digits `$DB`/`$E1` and other counters, not a level number); it comes with the maps.
+- The game's area is `$A6` (§4; `src/experiments/level-cell-search.ts`, looking for a small rising
+  counter, finds only the score's digits `$DB`/`$E1`). `src/experiments/capture-areas.ts`: the run
+  goes through areas 0 (title), 12, 1, 3, 4, 5, 6, 7, 8, 15, 22, 9, 10, 18, 11, 16, 19, 14 in that
+  order; 0, 12, 4, 6, 8, 22 and 9 are the title and the scenes between levels (dialogue the TAS
+  presses through).
 
 ## 3. The run in step on the headless NES (`src/sync.ts`, `src/run.ts`)
 
@@ -47,3 +50,80 @@ the movie as FCEUX does with no change for this game: no random seed to put in p
 - `--off 2` (T2's offset) is wrong for this game: 17 191 of 17 193 frames differ.
 
 From here `new Run(); run.to(f)` is the game as FCEUX had it after movie frame f.
+
+## 4. The areas in the cartridge (`src/level.ts`, `src/columns.ts`)
+
+Found from the nametable writes back (`src/vram-origins.ts 0 1500`, `src/who-writes.ts`,
+`src/experiments/stream-inits.ts`, `area-record.ts`, `area-columns.ts`).
+
+- **The field is columns of blocks.** The NMI's `$F6BF-$F6EE` writes a column of 13 bytes from
+  `$01A4` down the nametable (PPUCTRL +32): block byte `b` is four tiles of the `$1000` table,
+  `b & $FC` (top left), `+1` (bottom left), `+2` (top right), `+3` (bottom right); 13 blocks are
+  nametable rows 0-25, 208 px. `$F6F5-$F70F` writes 8 attribute bytes from `$019C`, which
+  `$CCAB-$CCD4` packs from the column's blocks: **a block's sub-palette is `b & 3`** (two blocks a
+  byte, the 14th from `$C74E,X & 3`). The status bar is nametable rows 26-29, shown on lines 0-38;
+  the NMI's split (`$C042-$C070`) points the PPU at row 0 with the scroll `$10` and `$11 & 1`, so
+  **the camera is `$11:$10`** (`$CD61-$CDAF` moves it, `$CDA3` stops it at the column `$B2`).
+- **The area is `$A6`** (23 of them, tables `$C6C4…$C737,X`). `$C7D0` sets one up:
+  - `$C6F2,X` → `$A7`: the background tiles, unpacked (`$CA96` + `$C9EE`) into the CHR RAM's
+    `$1000` table, ending at `$1FFF`; `$C6DB,X` → `$A9`: the sprite tiles, into `$0000`/`$0600`;
+  - `$C720,X` → `$A8`: the area's record — 25 bytes into `$8C-$A4` (**the background palette is
+    the first 13**: colour 0 and four sub-palettes of three), `$B3`, the section list (column
+    numbers, ascending, ended by `$80`: the camera's bounds `$B1/$B2` are the section holding the
+    progress `$AD`, `$C89A-$C8AB`), lists `$C8BE-$C8F3` skips, then the block stream (`$C8F4`).
+  - A resource id is a 16 KB PRG bank << 5 | an entry (`$CA21`: the bank switched by `$C652`'s
+    bus-conflict table, the entry a word offset in a table whose address is at `$8000`).
+- **The block stream is decoded by the game itself, on this NES's CPU** (`src/columns.ts`).
+  `$CA96` (X:Y = the stream) builds a dictionary in RAM `$0300/$0400` from the stream's head
+  (`$CB68`) and reads the first state; `$CABB` (A = 13, output at `($4D)`) then decodes one column:
+  each block is picked by the previous one (`$48`), either fixed (`$0400,Y` bit 7 clear) or by a
+  bit-tree walk in the ROM list `$0300/$0400,Y` points at. The run is stopped at `$C8F7` (the area's
+  stream just initialised) and `$CABB` called 128 times; the camera's column builders
+  `$CEA1`/`$CF74` call it the same way. Areas 4 and 6, 8 and 22, 0 and 12 share their records.
+- **Every area is 128 columns (2 048 px).** The section lists end at 128, and every stream ends
+  where its bank's next resource begins exactly at its 128th column (the decoder reads one byte
+  ahead): `render.ts` prints each record's span. Not all of it is played: area 5's right part is
+  a patterned wall the player never reaches (its camera stops at 613, a wall), area 7's past
+  column 79 (the subway's stairs are its right end; the run comes down them, camera 1008).
+  Area 1's street goes on past the run's camera (870): walking right from frame 1 100
+  (`src/experiments/walk-right.ts`) takes the camera to 995, where a car runs the hero over
+  (area 20 is the "you have lost a life" screen).
+- Area 15 (the building with ladders) is eight rooms of 16 columns, its sections 0, 16 … 112: the
+  camera's bounds are one room, and a ladder or a door switches rooms through a black screen (its
+  "vertical scroll" in `src/experiments/area-scroll.ts` is that switch).
+- Areas the run never visits: 2 (`$C720` → bank 1 entry 1, `$B0FF`, between areas 1 and 3), 13,
+  17 (area 9's record), 20 (the title's record; the lost-life screen), 21.
+- `src/render.ts` → `out/levels/a<n>.png`: each area's 128 columns, the CHR RAM as its set-up left
+  it, the header's palette.
+
+## 5. The maps against the game (`src/check.ts 10` → `runs/check-10.txt`)
+
+Every 10th frame of the run in an area (from 2 frames after its set-up, no fades: more than 6 of
+the 12 background colours off the area's), every field tile drawn on lines 39-239 at two points,
+its tile and sub-palette against the map at the camera (the line's plane x unrolled by `$11:$10`);
+a mismatch is tagged with the instruction that last wrote that nametable byte.
+
+| area | frames | tiles | tile differs | palette differs | who wrote them |
+|---|---|---|---|---|---|
+| 1 | 66 | 105 600 | 0 | 0 | |
+| 3 | 54 | 86 400 | 2 718 | 0 | `$FCA9` |
+| 5 | 11 | 17 600 | 0 | 0 | (with fades, 76 frames: 432, `$FCA9`) |
+| 7 | 130 | 208 000 | 7 442 | 0 | the column copy (frames 2 860-2 920), `$FCA9`, `$FB6D-$FBA8`, `$87xx-$88xx` |
+| 15 | 216 | 345 600 | 0 | 0 | |
+| 10 | 235 | 376 000 | 6 498 | 0 | `$8375-$83B6` (bank 3) |
+| 18 | 188 | 300 800 | 0 | 0 | |
+| 11 | 141 | 225 600 | 192 | 0 | `$FCA9` |
+| 16 | 57 | 91 200 | 0 | 0 | |
+| 19 | 80 | 128 000 | 0 | 0 | |
+| 14 | 114 | 182 400 | 0 | 0 | |
+
+- `$FC8E-$FCB4` draws patches over the background: (address, tiles…, `$FE`) records, `$FF`+ a new
+  address — the game's own drawing on the field (area 3's columns 5-8, area 5's 43-44, area 11's
+  56-57, the scenes between levels).
+- Area 10: bank 3's `$8360-$83B6` animates rows of six tiles (`$A4/$A6` ↔ `$88`) at the places of
+  its table `$83C4` (columns 23-24, 55-56, 87-88, 118-120).
+- Area 7, frames 2 860-2 920: the escalator Quaid comes down moves — the column buffer holds
+  blocks `$BC-$BF` there instead of the map's `$7B`/`$7F`/`$FF` while it runs, then the map's.
+- Areas 5, 11, 14 cycle one or two sub-palettes while played; area 5 almost all of them, so few of
+  its frames pass the fade filter.
+- The maps show the cartridge's blocks: none of the game's drawing over them.
