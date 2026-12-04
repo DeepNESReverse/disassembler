@@ -272,3 +272,20 @@ sprite-0 hit), with two changes:
 - **No clips** for the Predator's two one-hit codes: the Predator at a stage's end is cloaked (no
   sprite to see), and with the codes the run's input no longer fits the fight — the final one fought
   on where the game had already ended, the opposite of what the code does. Their measure is §10's.
+
+## 12. The local xrom (not committed there, not pushed)
+
+- `src/public.ts` (after Tiny Toon Adventures') → `~/xrom/public/maps/predator` (1.1 MB, no ROM):
+  `cart.bin.gz` keeps 28 of the 128 1-KB CHR banks (those the run's frames are drawn from), no PRG;
+  the run packed (`take.pack.gz`, 464 KB), the route, the slider's section marks, the objects layer,
+  and `kinds.json` in the site's own table form (xrom's objectKinds.ts `Raw`: enemies, the Predators
+  as bosses, the item boxes as gear, each kind's count and stages from the columns). Then xrom's
+  `scripts/repack-maps-png.mjs`: 801 KB of pictures → 336 KB, the same pixels.
+- `src/previews.ts` → `~/xrom/public/art/predator`: `run.mp4` + `run.png` (stage 1 on the run, frames
+  600-900), `maps.webp` (stage 1 above stages 4 and 24's top floors), `objects.webp` (every pictured
+  kind). The hacks (§11) copied to `~/xrom/public/hacks/predator`.
+- xrom's `src/content/games.ts`: Predator (1989, developer Pack-In-Video — Wikipedia; Activision the
+  North American publisher), chapters Run (Tompa's TAS 6861M credited), Maps, Hacks, Objects; es/ru
+  texts in `src/content/i18n`. Not done: the game's art (logo, cover, share picture), its RELEASES row
+  (it would show a card without a picture), a bio for Pack-In-Video, the browser check (the running
+  dev server on :4100 lists the games when it starts, `dynamicParams = false`) and the SEO check.
