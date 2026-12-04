@@ -1,0 +1,148 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "label": "4th floor",
+   "index": 0,
+   "w": 512,
+   "h": 240,
+   "pieces": [
+    {
+     "id": "floor-0",
+     "label": "4th floor",
+     "src": "floor-0.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 240
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "label": "30th floor",
+   "index": 1,
+   "w": 512,
+   "h": 480,
+   "pieces": [
+    {
+     "id": "floor-1",
+     "label": "30th floor",
+     "src": "floor-1.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 480
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "label": "31st floor",
+   "index": 2,
+   "w": 512,
+   "h": 480,
+   "pieces": [
+    {
+     "id": "floor-2",
+     "label": "31st floor",
+     "src": "floor-2.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 480
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "label": "32nd floor",
+   "index": 3,
+   "w": 768,
+   "h": 720,
+   "pieces": [
+    {
+     "id": "floor-3",
+     "label": "32nd floor",
+     "src": "floor-3.png",
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "label": "33rd floor",
+   "index": 4,
+   "w": 768,
+   "h": 720,
+   "pieces": [
+    {
+     "id": "floor-4",
+     "label": "33rd floor",
+     "src": "floor-4.png",
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "label": "34th floor",
+   "index": 5,
+   "w": 768,
+   "h": 720,
+   "pieces": [
+    {
+     "id": "floor-5",
+     "label": "34th floor",
+     "src": "floor-5.png",
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "label": "35th floor",
+   "index": 6,
+   "w": 768,
+   "h": 720,
+   "pieces": [
+    {
+     "id": "floor-6",
+     "label": "35th floor",
+     "src": "floor-6.png",
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "label": "Roof",
+   "index": 7,
+   "w": 512,
+   "h": 480,
+   "pieces": [
+    {
+     "id": "floor-7",
+     "label": "Roof",
+     "src": "floor-7.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 480
+    }
+   ]
+  }
+ ]
+}
