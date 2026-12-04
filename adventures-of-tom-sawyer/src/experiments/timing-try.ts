@@ -55,7 +55,23 @@ export function timedRun(dma: string, nmi: number, lead: number, t: Timing = { d
       write(a, v);
     };
   }
+  // `PHASE=c`: the CPU starts c cycles later against the PPU (the two's alignment at power-on).
+  m.nes.cpu.cycles += Number(process.env.PHASE ?? 0);
   const run = new Run(m);
+  // `STALL=e`: the CPU loses e cycles a frame (fractions carried), taken at line 241: a frame's
+  // length against the PPU, as NesHawk's may differ from this NES's by a fraction of a cycle.
+  const stall = Number(process.env.STALL ?? 0);
+  if (stall) {
+    let owed = 0;
+    const before = m.nes.beforeVblank!;
+    m.nes.beforeVblank = () => {
+      before();
+      owed += stall;
+      const whole = Math.trunc(owed);
+      m.nes.cpu.cycles += whole;
+      owed -= whole;
+    };
+  }
   const pads = run.pads as number[];
   const pads2 = run.pads2 as number[];
   if (lead > 0) {

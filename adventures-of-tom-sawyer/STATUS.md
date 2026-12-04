@@ -61,3 +61,38 @@ Every claim here is from the cartridge, with the experiment that shows it.
 it is one less here at line 240, where the two take the frame's RAM at slightly different cycles; it
 is the same at every NMI (no cell it feeds ever differs). The machine is Predator's as it is.
 So `Run` is FCEUX's game — which is not the TAS's past frame 3 277.
+
+## 2a. Calibrating against the TAS's own video
+
+The encode TASVideos made of 6386M (archive.org, 600 × 448, 40 955 frames; BizHawk dumps every frame)
+is the only record of the TAS's game. It is kept outside every repo
+(`~/roms/tas/encodes/tom-sawyer-6386M.mp4`, and as 128 × 112 grey frames for the tools).
+
+- `src/experiments/encode-compare.ts` lays this NES's picture over it: **encode frame = movie frame +
+  120** (the TASVideos card first), the same from frame 300 to 21 000 (`align`); correlation 0.98-0.99
+  where the games agree.
+- **The pickups' number in the HUD** (`$00A4`, a copy in `$00B1`; 20 give a life, a hit takes one) is
+  the sharpest sign: the whole picture's correlation stays above 0.96 when a fish is a few pixels off.
+  `encode-score.ts` scores a timing by the first frame the HUD's digits stop matching.
+  - FCEUX's timing: parts on 2 012 (stage 1).
+  - DMA 513 (`DMA=513`): 2 012 too, though it lives to the castle.
+  - **DMA 513, 514 when the write lands on an even cycle (`DMA=q`)**: matches to **11 484** (the river,
+    stage 2), for any power-on phase and NMI delays of 0 to -0.5; the best of every grid tried
+    (DMA 512-514 and both parities × power-on phase -4…+4 × NMI delay -1.5…+1.5 × a frame-length drift
+    `STALL` of -2…+2 cycles × xrom-libs' own frame, `CONSOLE=1`).
+- **Where the random numbers are drawn** (`src/experiments/rng-calls.ts`): 21 draws in stage 1, 18 in
+  stage 2, 69 in stage 3, thousands from stage 4 on (`$B15E`, `$B132`, `$B18A`). On the river the
+  only caller is `$BC11` (bank 1): a beaten enemy leaves item `$32` if the number is `$E0` or more (one
+  in eight), else `$31`. No other code reads `$79` (`$F7` is the routine's scratch, used elsewhere as a
+  temporary); the game doesn't read PRG RAM or the open bus; the NMI handler (`$F89F`) takes about
+  14 000 cycles of the frame's 29 780 and polls `$2002` only three times, never in a loop: no lag
+  frames (`src/experiments/lag-frames.ts`).
+- **The draw on 11 478 is the one that parts at 11 484** (`src/experiments/drop-flip.ts`): turning that
+  draw's outcome the other way makes the HUD match the video to 11 800 (0.998); no other draw on the
+  river does. The number there was `$C8` here; NesHawk's needs bits 6-4 set
+  (`$70-$7F` or `$F0-$FF`), so NesHawk's idle loop ran some 40-55 (or 73-88) `INC`s more (fewer) in the
+  333 frames since the draw before (11 145): a frame's free time differs by about a cycle, not by a
+  frame's worth, and no constant drift (`STALL`) fixes it without breaking stage 1.
+- `src/experiments/rng-probe.ts` (one `INC` more or less on one frame) changes nothing on the river: a
+  move anywhere between two draws reaches the next draw the same, and ±1 rarely changes a one-in-eight
+  outcome.

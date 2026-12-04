@@ -14,6 +14,9 @@ mkdirSync(dir, { recursive: true });
 const run = new Run();
 for (const f of frames.map(Number).sort((a, b) => a - b)) {
   run.to(f);
-  writeFileSync(join(dir, `f${String(f).padStart(5, '0')}.png`), encodePng(run.m.ppu.pixels, WIDTH, HEIGHT, 1));
+  writeFileSync(
+    join(dir, `f${String(f).padStart(5, '0')}.png`),
+    encodePng(run.m.ppu.pixels, WIDTH, HEIGHT, 1),
+  );
   console.log(`frame ${f}`);
 }
