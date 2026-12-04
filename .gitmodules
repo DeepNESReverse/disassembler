@@ -148,3 +148,9 @@
 [submodule "total-recall/libs/maps-run"]
 	path = total-recall/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "die-hard/libs/nes"]
+	path = die-hard/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "die-hard/libs/maps-run"]
+	path = die-hard/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run
