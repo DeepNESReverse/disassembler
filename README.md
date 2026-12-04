@@ -38,6 +38,7 @@ One folder per game:
 | [`menace-beach/`](menace-beach) | Dimon12321's three-world TAS converted from BizHawk and played on the headless NES in step with FCEUX cycle for cycle (its sprite-0 split); the worlds next. |
 | [`predator/`](predator) | All thirty stages drawn from the cartridge (their rooms one under another) and checked on every frame of the run and by visiting every room, Tompa's TAS (converted from BizHawk, mended where FCEUX and NesHawk count a frame apart) played over them in step with FCEUX. |
 | [`adventures-of-tom-sawyer/`](adventures-of-tom-sawyer) | Lobsterzelda and Alyosha's TAS converted from BizHawk and captured in FCEUX, played on the headless NES in step with it; the game's random numbers count the CPU's idle loops, so FCEUX's game parts from the TAS's — a NesHawk-like timing takes it to the castle. |
+| [`total-recall/`](total-recall) | MESHUGGAH's TAS captured in FCEUX and played on the headless NES in step with it, from the city to the reactor and the ending; the levels next. |
 
 ## Getting it
 
