@@ -18,6 +18,12 @@ const PUBLIC = !!window.CART_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
 /** The page's levels (src/maps.ts → maps.json). */
 const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
+/**
+ * The run's span on each stage and the frame it first enters each section (src/take-pack.ts →
+ * run-marks.json): the slider lies over the stage before the run is first played, with a mark and
+ * the section's name where the run enters it (as Thexder's maps).
+ */
+const MARKS = await fetch(LEVELS + 'run-marks.json', PUBLIC ? {} : { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null), () => null);
 
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
@@ -171,6 +177,7 @@ let page = null;
 
 page = mountRunPage({
   title: 'Predator',
+  spans: MARKS?.spans,
   levelWord: 'stage',
   levels: MAPS.map((l) => ({ n: l.n, label: l.label })),
   image: (n) => ({ w: MAPS[n - 1].w, h: MAPS[n - 1].h, pieces: MAPS[n - 1].pieces.map((p) => ({ src: LEVELS + p.src, x: p.x, y: p.y, w: p.w, h: p.h })) }),
@@ -185,7 +192,7 @@ page = mountRunPage({
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
   effectsTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
-  css: '.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}',
+  css: '#secTicks{position:absolute;pointer-events:none}#secTicks i{position:absolute;top:0;width:2px;margin-left:-1px;background:#e6e9ef;opacity:.55;border-radius:1px}#secTicks b{position:absolute;transform:translateX(-50%);font:600 10px/1 system-ui,sans-serif;color:#cfc8dc;pointer-events:auto;cursor:pointer;padding:1px 2px;border-radius:3px;white-space:nowrap}#secTicks b:hover{background:#b48cff;color:#160b26}.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}',
   layersAbove: '<div id="capLayer"></div>',
   headerHtml: iconToggle({
     id: 'capBox',
@@ -195,7 +202,7 @@ page = mountRunPage({
     checked: true,
     title: 'A stage&#39;s sections (rooms), in the order the stage record lists them, and where the stage leads',
   }),
-  onPick: () => showLayers(),
+  onPick: () => (showLayers(), setTimeout(sectionTicks)),
   onZoom: () => showLayers(),
   onMouse: (x, y) => {
     document.getElementById('pos').textContent = `x ${x} y ${y}`;
@@ -211,8 +218,54 @@ function showLayers() {
   if (!document.getElementById('capBox').checked) return void (cap.innerHTML = '');
   const many = lv.tops.length > 1;
   const names = lv.tops.map((t, k) => (many ? `<div class="pcap" style="left:4px;top:${t * z + 4}px">section ${k + 1}</div>` : '')).join('');
-  const out = `<div class="pcap" style="right:${-lv.w * z + 4}px;left:auto;top:${(lv.h) * z + 4}px">on to ${lv.next.join(' or ')}</div>`;
+  const out = `<div class="pcap" style="left:${lv.w * z - 4}px;transform:translateX(-100%);top:${lv.h * z + 4}px">on to ${lv.next.join(' or ')}</div>`;
   cap.innerHTML = names + out;
 }
 document.getElementById('capBox').onchange = showLayers;
 showLayers();
+
+// ---------------------------------------------------------------- the sections on the run's slider
+// As Thexder's maps: on a stage of several sections a mark where the run first enters each, its name
+// under it; a click on the name takes the run there, before it was ever played too.
+sectionTicks();
+function sectionTicks() {
+  const seek = document.getElementById('tkSeek');
+  if (!seek || !MARKS || !page) return;
+  let lay = document.getElementById('secTicks');
+  if (!lay) {
+    lay = document.createElement('div');
+    lay.id = 'secTicks';
+    seek.parentElement.style.position = 'relative';
+    seek.parentElement.append(lay);
+    new ResizeObserver(() => sectionTicks()).observe(seek);
+    new MutationObserver(() => sectionTicks()).observe(seek, { attributes: true, attributeFilter: ['min', 'max'] });
+  }
+  const min = Number(seek.min), max = Number(seek.max);
+  const starts = MARKS.sections[page.cur] ?? [];
+  if (!(max > min) || seek.offsetParent === null || MAPS[page.cur - 1].tops.length < 2) { lay.hidden = true; return; }
+  lay.hidden = false;
+  // Where a value sits on the track: the thumb's centre runs from half a thumb in at each end.
+  const THUMB = 16;
+  Object.assign(lay.style, { left: seek.offsetLeft + 'px', top: seek.offsetTop + 'px', width: seek.offsetWidth + 'px', height: seek.offsetHeight + 'px' });
+  const at = (v) => THUMB / 2 + ((v - min) / (max - min)) * (seek.offsetWidth - THUMB);
+  lay.textContent = '';
+  // A section the run passes through quickly (stage 4's third: 74 frames) keeps its mark, its name
+  // only the number, so the names do not run into each other.
+  let lastX = -1e9;
+  for (const [k, start] of starts) {
+    if (start < min || start > max) continue;
+    const x = at(start);
+    const line = document.createElement('i');
+    Object.assign(line.style, { left: x + 'px', height: seek.offsetHeight + 'px' });
+    const label = document.createElement('b');
+    label.textContent = x - lastX < 60 ? `${k + 1}` : `section ${k + 1}`;
+    lastX = x;
+    label.title = `Section ${k + 1}: the run's first frame in it`;
+    Object.assign(label.style, { left: x + 'px', top: seek.offsetHeight + 1 + 'px' });
+    label.onclick = () => {
+      seek.value = String(start);
+      seek.dispatchEvent(new Event('input'));
+    };
+    lay.append(line, label);
+  }
+}

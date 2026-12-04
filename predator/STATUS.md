@@ -102,7 +102,9 @@ sprite-0 hit), with two changes:
   (`$E26E`, `$17` the section). Each layout bank (0-2) holds ten 0x600-byte slots and the blocks at
   `$BC00`. `src/experiments/stage-pointers.ts`, `stage-banks.ts`, `records-on-run.ts`.
 - **The sections are rooms**: the stage moves `$17` and loads another section when the hero leaves
-  one (stage 4, `$000D` = 3: sections 0 → 1 → 3 on the run). There is no vertical scrolling.
+  one (stage 4, `$000D` = 3: the run enters sections 0, 1, 2, 3 on frames 5 460, 6 026, 6 505,
+  6 579, then climbs back through 2, 3, 1, 2 to 0; `out/levels/run-marks.json`). There is no vertical
+  scrolling.
 - **The palette** is the fade-in script's held step (bank 6, `$0507`, 17-byte steps, the last held
   255 frames); the background is drawn from the CHR half at PPU `$1000` (`$2000` = `$B4`), the 4 KB
   bank of record byte 5. Byte 12 is the music, not the palette (`$F4E1` loads eight channel
@@ -137,3 +139,12 @@ sprite-0 hit), with two changes:
   the hero free let the game's own camera move too and the builder miss columns: stages 2 and 8,
   proven by the run, then differed in 2 % of tiles.
 - So all thirty maps are the game's: nineteen on the run and all thirty by visiting.
+
+## 6. The page
+
+- `src/play/` on port 4391 (launch.json "maps-predator"): the shared maps page with the run over
+  each stage. `src/take-pack.ts` also writes `out/levels/run-marks.json`: each stage's span of the
+  run (the slider is over the stage before the run is played) and the frame the run first enters each
+  section; a stage of several sections has a mark and the section's name on the slider there (stages
+  4, 5, 24, 28, 30), a click on the name takes the run there. Checked in the browser on stages 1, 4
+  and 24 (2026-12-04): the field sits on the map, the marks seek.

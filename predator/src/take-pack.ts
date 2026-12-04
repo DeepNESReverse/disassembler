@@ -148,6 +148,9 @@ const trails = new Map<number, [number, number, number][][]>();
 let lastPt: [number, number, number] | null = null;
 let lastN = 0;
 let shownFrames = 0;
+/** Per page level: the run's first and last frame on it, and the first frame on each section. */
+const spanOf = new Map<number, [number, number]>();
+const sectionStarts = new Map<number, Map<number, number>>();
 const put16 = (i: number, v: number) => ((cur[i] = v & 255), (cur[i + 1] = (v >> 8) & 255));
 for (let f = 0; f <= total; f++) {
   writes.length = 0;
@@ -186,6 +189,11 @@ for (let f = 0; f <= total; f++) {
     lastPt = null;
   } else {
     shownFrames++;
+    const span = spanOf.get(n);
+    spanOf.set(n, [span ? span[0] : f, f]);
+    if (!sectionStarts.has(n)) sectionStarts.set(n, new Map());
+    const starts = sectionStarts.get(n)!;
+    if (!starts.has(r[0x17])) starts.set(r[0x17], f);
     shownCount.set(n, (shownCount.get(n) ?? 0) + 1);
     const camX = r[0x15] | (r[0x16] << 8);
     const pt: [number, number, number] = [camX + r[0xee], place!.tops[r[0x17]] + r[0xef] + 8 - FIELD_TOP, f];
@@ -208,6 +216,15 @@ for (const [n, segs] of trails) paths[n] = { segments: segs.filter((g) => g.leng
 writeFileSync(
   'out/levels/tas.json',
   JSON.stringify({ source: "Tompa's TAS (TASVideos 6861M, fceux/tompa-predator.fm2), replayed on the headless NES in step with FCEUX", levels: paths }) + '\n',
+);
+// The slider's marks (src/play/player.js): each stage's span, known before the run is loaded, and
+// where the run first enters each of its sections.
+writeFileSync(
+  'out/levels/run-marks.json',
+  JSON.stringify({
+    spans: [...spanOf].map(([n, [a, b]]) => [n, a, b]).sort((p, q) => p[1] - q[1]),
+    sections: Object.fromEntries([...sectionStarts].map(([n, m]) => [n, [...m].sort((p, q) => p[1] - q[1])])),
+  }) + '\n',
 );
 console.log(`${total} frames, ${shownFrames} shown on the maps; ${(raw.length / 1e6).toFixed(1)} MB raw → out/levels/take.bin.gz`);
 for (const [n, k] of [...shownCount].sort((p, q) => p[0] - q[0])) console.log(`   page level ${n} (${LEVELS[n - 1].label}): ${k} frames shown`);
