@@ -11,6 +11,7 @@ import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
+import { litOf, shownOf } from '/src/maps-run/shown.js';
 
 const W = 256, TOP = 0, H = 192;
 const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88, SCROLL = 4480;
@@ -92,6 +93,8 @@ const scrollOf = (line) => {
 };
 /** A CHR byte at PPU address `a` through the banks of the run at `bank`. */
 const chrAt = (bank, a) => chr[state[bank + (a >> 10)] * 0x400 + (a & 0x3ff)];
+/** Drawing a cutscene: a frame off the maps drawn as the game shows it, opaque, the place kept. */
+let scening = false;
 
 const run = {
   async load() {
@@ -104,7 +107,7 @@ const run = {
     keys = [];
     const s = new Uint8Array(size);
     const level = new Uint8Array(frames);
-    const shown = new Uint8Array(frames);
+    const flag = new Uint8Array(frames), lit = new Uint8Array(frames), inStage = new Uint8Array(frames);
     let o = 10;
     for (let f = 0; f < frames; f++) {
       offsets[f] = o;
@@ -114,18 +117,25 @@ const run = {
       o += 2 + 2 * (data[o] | (data[o + 1] << 8));
       if (f % 600 === 0) keys.push(s.slice());
       level[f] = s[0];
-      shown[f] = s[1];
+      inStage[f] = s[1];
+      // The field on a map (take-pack.ts's 1) and the picture lit, for the shared page's shown
+      // (shown.js). The credits (take-pack.ts's 2) are a cutscene, not play: neither, so they stay 0
+      // (cut with the switch off) though they come inside the last stage's span.
+      flag[f] = s[1] === 1 ? 1 : 0;
+      lit[f] = s[1] === 2 ? 0 : litOf(s[7], s.subarray(PAL, PAL + 16));
     }
-    // A level is played from the first frame its field is on the map to the last: the screens
-    // between scenes are left out, the run jumping from scene to scene; dark frames inside stay.
+    // A level is played from the first frame its field is on the map to the last (the ending's
+    // credits, flagged 2, the last stage's): the screens between stages are left out, the run
+    // jumping from stage to stage; inside, a dark frame is the page's to cut, a lit one off the maps
+    // (a story screen, the walk between areas) the game's own picture, never cut (shown.js).
     const first = new Map(), last = new Map();
     for (let f = 1; f < frames; f++) {
-      if (!shown[f] || !level[f]) continue;
+      if (!inStage[f] || !level[f]) continue;
       if (!first.has(level[f])) first.set(level[f], f);
       last.set(level[f], f);
     }
     const spans = [...first].map(([n, a]) => [n, a, last.get(n)]).sort((p, q) => p[1] - q[1]);
-    return { frames, spans };
+    return { frames, spans, shown: shownOf({ frames, spans, flag, lit }) };
   },
   seek(f) {
     const k = Math.floor(f / 600);
@@ -141,8 +151,8 @@ const run = {
   last: { x: 0, y: 0 },
   draw(f, ctx) {
     if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
-    // Off the map (a fade between areas, stage 1's story screen) the window keeps the last place it
-    // had on the maps (take-pack.ts) and shows what the game shows there — it was a black box.
+    // Off the map (a fade between areas, stage 1's story screen, the credits) the window keeps the
+    // last place it had on the maps (take-pack.ts) and shows what the game shows there.
     const ctrl = state[6], mask = state[7];
     const backdrop = rgb(pal(0));
     const bgTable = (ctrl & 0x10) << 8;
@@ -178,7 +188,8 @@ const run = {
     // 1's walk off after the boss, area $20's dark rooms): the map shows through its black, the
     // sprites over it, rather than a black box. A dark place of a lit frame (stage 2's caves) stays.
     // (No background drawn at all — the game's rendering off mid-fade — counts as black.)
-    if (bgLit <= bgAll * 0.15) for (let i = 0; i < px.length; i++) if (!(px[i] & 0xffffff)) px[i] = 0;
+    // A cutscene (scene below) keeps its black: it is the game's own screen, not the field.
+    if (!scening && bgLit <= bgAll * 0.15) for (let i = 0; i < px.length; i++) if (!(px[i] & 0xffffff)) px[i] = 0;
     // Sprites from the sprite memory: the first eight on a line, earlier ones over later ones.
     if (mask & 0x10) {
       const tall = (ctrl & 0x20) !== 0, height = tall ? 16 : 8;
@@ -211,9 +222,18 @@ const run = {
       }
     }
     ctx.putImageData(image, 0, 0);
-    // Where the field lies on the scene's map: the camera (src/take-pack.ts).
+    // Where the field lies on the scene's map: the camera (src/take-pack.ts); a cutscene's place is
+    // the page's.
+    if (scening) return run.last;
     run.last = followMap(f, { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) });
     return run.last;
+  },
+  /** A frame off the maps (a fade, the story screens, the credits): the game's own screen. */
+  scene(f, ctx) {
+    scening = true;
+    run.draw(f, ctx);
+    scening = false;
+    return true;
   },
   writesOf(f, each) {
     let p = offsets[f];
