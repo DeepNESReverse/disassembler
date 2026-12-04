@@ -10,6 +10,7 @@ import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
+import { litOf, shownOf } from '/src/maps-run/shown.js';
 
 const W = 256, TOP = 0, H = 200, CARD = 16;
 const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88, SCROLL = 4480;
@@ -58,7 +59,7 @@ const run = {
     keys = [];
     const s = new Uint8Array(size);
     const level = new Uint8Array(frames);
-    const shown = new Uint8Array(frames);
+    const flag = new Uint8Array(frames), lit = new Uint8Array(frames);
     let o = 10;
     for (let f = 0; f < frames; f++) {
       offsets[f] = o;
@@ -68,18 +69,27 @@ const run = {
       o += 2 + 2 * (data[o] | (data[o + 1] << 8));
       if (f % 600 === 0) keys.push(s.slice());
       level[f] = s[0];
-      shown[f] = s[1];
+      // The take's field flag, and the picture lit (PPUMASK's background bit, a background colour not
+      // black): shown.js makes the page's 1 / 2 / 0 of them below.
+      flag[f] = s[1] ? 1 : 0;
+      lit[f] = litOf(s[7], s.subarray(PAL, PAL + 16));
     }
     // A level is played from the first frame its field is on the map to the last: the screens
-    // between scenes are left out, the run jumping from scene to scene; dark frames inside stay.
+    // between scenes are left out, the run jumping from scene to scene; the frames inside without the
+    // field (the fades between areas) are shown's below (played on while lit, else cut or played as
+    // cutscenes).
     const first = new Map(), last = new Map();
     for (let f = 1; f < frames; f++) {
-      if (!shown[f] || !level[f]) continue;
+      if (!flag[f] || !lit[f] || !level[f]) continue;
       if (!first.has(level[f])) first.set(level[f], f);
       last.set(level[f], f);
     }
     const spans = [...first].map(([n, a]) => [n, a, last.get(n)]).sort((p, q) => p[1] - q[1]);
-    return { frames, spans };
+    // Shown (shown.js): 1 the field on the map; 2 the game lit but off the map inside a span, after its
+    // first field frame — never cut, drawn by scene; 0 dark, or before a span's first field frame —
+    // the page cuts those with its cutscenes switch off.
+    const shown = shownOf({ frames, spans, flag, lit });
+    return { frames, spans, shown };
   },
   seek(f) {
     const k = Math.floor(f / 600);
@@ -161,6 +171,12 @@ const run = {
     // Where the field lies on the scene's map: the camera (src/take-pack.ts); off the map, where it was.
     if (state[1]) run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
     return run.last;
+  },
+  /** A frame off the map (the title, the opening scene, mission 1's card, a fade): the game's own
+   *  screen, as draw gives it there (from line CARD), in the window where the field last stood. */
+  scene(f, ctx) {
+    run.draw(f, ctx);
+    return true;
   },
   writesOf(f, each) {
     let p = offsets[f];
