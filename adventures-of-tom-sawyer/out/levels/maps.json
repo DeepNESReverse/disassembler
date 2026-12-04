@@ -1,0 +1,121 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "label": "Stage 1",
+   "stage": 1,
+   "w": 2304,
+   "h": 720,
+   "pieces": [
+    {
+     "id": "stage-1",
+     "label": "Stage 1",
+     "src": "stage-1.png",
+     "x": 0,
+     "y": 0,
+     "w": 2304,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "label": "Stage 2",
+   "stage": 2,
+   "w": 256,
+   "h": 6240,
+   "pieces": [
+    {
+     "id": "stage-2",
+     "label": "Stage 2",
+     "src": "stage-2.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 6240
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "label": "Stage 3",
+   "stage": 3,
+   "w": 6400,
+   "h": 496,
+   "pieces": [
+    {
+     "id": "stage-3",
+     "label": "Stage 3",
+     "src": "stage-3.png",
+     "x": 0,
+     "y": 0,
+     "w": 6400,
+     "h": 240
+    },
+    {
+     "id": "stage-3-room",
+     "label": "Stage 3 — the boss room",
+     "src": "stage-3-room.png",
+     "x": 5888,
+     "y": 256,
+     "w": 512,
+     "h": 240
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "label": "Stage 4",
+   "stage": 4,
+   "w": 2304,
+   "h": 720,
+   "pieces": [
+    {
+     "id": "stage-4",
+     "label": "Stage 4",
+     "src": "stage-4.png",
+     "x": 0,
+     "y": 0,
+     "w": 2304,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "label": "Stage 5",
+   "stage": 5,
+   "w": 7936,
+   "h": 240,
+   "pieces": [
+    {
+     "id": "stage-5",
+     "label": "Stage 5",
+     "src": "stage-5.png",
+     "x": 0,
+     "y": 0,
+     "w": 7936,
+     "h": 240
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "label": "Stage 6",
+   "stage": 6,
+   "w": 1792,
+   "h": 960,
+   "pieces": [
+    {
+     "id": "stage-6",
+     "label": "Stage 6",
+     "src": "stage-6.png",
+     "x": 0,
+     "y": 0,
+     "w": 1792,
+     "h": 960
+    }
+   ]
+  }
+ ]
+}
