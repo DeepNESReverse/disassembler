@@ -217,6 +217,9 @@ page = mountRunPage({
   // A level the run never plays (the sewer, STATUS §9): its map alone, no "watch the speedrun" card.
   onPick: (n) => {
     document.body.classList.toggle('norun', !!MAPS[n - 1]?.offRun);
+    // The sewer's own columns start at 16 (0-15 hold a theatre its camera never shows): open there.
+    // (After the map's picture is laid out: the first pick runs before mountRunPage returns.)
+    if (MAPS[n - 1]?.offRun) setTimeout(() => page && (document.getElementById('wrap').scrollLeft = 256 * page.z), 400);
     seamHooks.pick?.();
     seamHooks.caps?.();
   },
