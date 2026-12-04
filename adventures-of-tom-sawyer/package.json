@@ -1,0 +1,9 @@
+{
+  "name": "adventures-of-tom-sawyer-levels",
+  "private": true,
+  "type": "module",
+  "description": "Adventures of Tom Sawyer (USA): the levels drawn whole from the cartridge, with a TAS over them.",
+  "scripts": {
+    "setup": "npm --prefix libs/nes ci && ln -sfn libs/nes/node_modules node_modules"
+  }
+}

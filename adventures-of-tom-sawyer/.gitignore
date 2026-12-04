@@ -1,0 +1,8 @@
+*.nes
+runs/
+node_modules
+fceux/*.play.txt
+fceux/*.log
+fceux/**/*.play.txt
+fceux/**/*.trace.txt
+fceux/**/*.log
