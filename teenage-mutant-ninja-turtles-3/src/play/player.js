@@ -9,6 +9,7 @@
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
+import { litOf, shownOf } from '/src/maps-run/shown.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
 
 const W = 256, TOP = 0, H = 192;
@@ -45,6 +46,9 @@ const scrollOf = (line) => {
 /** A CHR byte at PPU address `a` through the banks of the run at `bank`. */
 const chrAt = (bank, a) => chr[state[bank + (a >> 10)] * 0x400 + (a & 0x3ff)];
 
+/** Drawing a cutscene: the frame off the map drawn as the game shows it. */
+let scening = false;
+
 const run = {
   async load() {
     chr = PUBLIC ? await gunzip(window.CART_PACK) : new Uint8Array(await (await fetch('/chr')).arrayBuffer());
@@ -56,7 +60,7 @@ const run = {
     keys = [];
     const s = new Uint8Array(size);
     const level = new Uint8Array(frames);
-    const shown = new Uint8Array(frames);
+    const flag = new Uint8Array(frames), lit = new Uint8Array(frames), field = new Uint8Array(frames);
     let o = 10;
     for (let f = 0; f < frames; f++) {
       offsets[f] = o;
@@ -66,18 +70,27 @@ const run = {
       o += 2 + 2 * (data[o] | (data[o + 1] << 8));
       if (f % 600 === 0) keys.push(s.slice());
       level[f] = s[0];
-      shown[f] = s[1];
+      // The take's field flag and the picture lit (PPUMASK's background bit on, a background colour
+      // not black): the level's field is on the map where both are (src/maps-run/shown.js).
+      flag[f] = s[1];
+      lit[f] = litOf(s[7], s.subarray(PAL, PAL + 16));
+      field[f] = flag[f] & lit[f];
     }
     // A level is played from the first frame its field is on the map to the last: the screen
-    // between levels is left out, the run jumping from level to level; dark frames inside stay.
+    // between levels and the dark frames inside are the page's cutscenes — cut, or the game's own
+    // screen (scene below); a lit frame inside off the map (the sea, drawn line by line) is the
+    // play, never cut.
     const first = new Map(), last = new Map();
     for (let f = 1; f < frames; f++) {
-      if (!shown[f] || !level[f]) continue;
+      if (!field[f] || !level[f]) continue;
       if (!first.has(level[f])) first.set(level[f], f);
       last.set(level[f], f);
     }
     const spans = [...first].map(([n, a]) => [n, a, last.get(n)]).sort((p, q) => p[1] - q[1]);
-    return { frames, spans };
+    // Per frame 1 on the map, 2 the game playing off it inside a span (never cut, drawn by scene),
+    // 0 dark, between the spans or before a span's first frame on the map (src/maps-run/shown.js).
+    const shown = shownOf({ frames, spans, flag, lit });
+    return { frames, spans, shown };
   },
   seek(f) {
     const k = Math.floor(f / 600);
@@ -93,8 +106,9 @@ const run = {
   last: { x: 0, y: 0 },
   draw(f, ctx) {
     if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
-    // Off the map (a fade, the screen between levels) the window keeps its place, dark.
-    if (!state[1]) {
+    // Off the map (a fade, the screen between levels) the window keeps its place, dark — unless it is
+    // drawn as a cutscene (scene below): then the game's own screen, its lines 0-191.
+    if (!state[1] && !scening) {
       px.fill(0xff000000);
       ctx.putImageData(image, 0, 0);
       return run.last;
@@ -152,7 +166,12 @@ const run = {
         }
       }
     }
+    // A cutscene is the game's whole screen: the hidden columns, left clear on the field for the map
+    // to show through, are black there, as the game shows them.
+    if (scening) for (let i = 0; i < px.length; i++) if (!px[i]) px[i] = 0xff000000;
     ctx.putImageData(image, 0, 0);
+    // A cutscene's place is the page's.
+    if (!state[1]) return run.last;
     // Where the field lies on the level's map: the camera (src/take-pack.ts).
     // The map is the part of the area the run shows (src/seen.ts): its top-left at (ox, oy).
     const m = MAPS[state[0] - 1];
@@ -161,6 +180,13 @@ const run = {
     // the stretch with them, and after it the rest of the hall lies the stretch's length on.
     if (unrolled && state[0] === TREAD.page && f >= TREAD.from) run.last.x += f <= TREAD.to ? TREAD.t[f - TREAD.from] : TREAD.d;
     return run.last;
+  },
+  /** A frame off the map (the title, the screen between levels, a fade): the game's own screen. */
+  scene(f, ctx) {
+    scening = true;
+    run.draw(f, ctx);
+    scening = false;
+    return true;
   },
   writesOf(f, each) {
     let p = offsets[f];
