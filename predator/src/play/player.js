@@ -200,7 +200,7 @@ page = mountRunPage({
     label: 'sections',
     colour: '#cfd4de',
     checked: true,
-    title: 'A stage&#39;s sections (rooms), in the order the stage record lists them, and where the stage leads',
+    title: 'A stage&#39;s sections: floors one under another, glued where the game joins them (falling out of one is coming into the next), and where the stage leads',
   }),
   onPick: () => (showLayers(), setTimeout(sectionTicks)),
   onZoom: () => showLayers(),

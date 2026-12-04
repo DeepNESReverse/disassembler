@@ -10,7 +10,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
 import { walk, ROWS, type Stage } from './level.ts';
-import { GAP, renderStage, stageFile } from './render.ts';
+import { STEP, renderStage, stageFile } from './render.ts';
 
 export interface Piece {
   id: string;
@@ -55,7 +55,7 @@ const fixed = (a: number) => prg[0x1c000 + (a - 0xc000)];
 
 export const LEVELS: PageLevel[] = stages.map((s: Stage, i) => {
   const sectionH = ROWS * 8;
-  const tops = s.sections.map((_, k) => k * (sectionH + GAP));
+  const tops = s.sections.map((_, k) => k * STEP);
   const h = tops[tops.length - 1] + sectionH;
   const id = stageFile(s.number).replace('.png', '');
   const next = [...new Set(s.exits.map((e) => nameOf(e, fixed)))];

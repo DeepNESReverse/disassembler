@@ -1,7 +1,7 @@
 /**
  * Every stage drawn whole from the cartridge (level.ts): `out/levels/stage-<nn>.png` (nn = `$000D`
  * in hex), 1:1, the field only (208 px; the status bar is not part of the stage). A stage of several
- * sections has them one under another in their order, `GAP` px of black between.
+ * sections has them one under another, glued as the game joins them (`STEP`, STATUS §8).
  *   node --experimental-strip-types --no-warnings src/render.ts [stage hex …]   (none: every one)
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -31,13 +31,18 @@ export function draw(m: MapData, palette: number[], bank: number) {
   return { w, h, px };
 }
 
-export const GAP = 16;
+/**
+ * Section k + 1 lies right under section k, its top `STEP` px under k's (STATUS §8): the hero falling
+ * out of k's bottom comes into k + 1 at the same x, and the two share one 16-px block row (k's last
+ * two tile rows are k + 1's first two). Drawn in order, so in that row the lower section shows.
+ */
+export const STEP = 192;
 
 /** A stage's picture: its sections top to bottom, and where each starts (y). */
 export function renderStage(s: Stage) {
   const parts = s.sections.map((_, k) => draw(decodeMap(s, k), paletteOf(s), s.chrBackground));
   const w = parts[0].w;
-  const tops = parts.map((_, k) => k * (parts[0].h + GAP));
+  const tops = parts.map((_, k) => k * STEP);
   const h = tops[tops.length - 1] + parts[0].h;
   const px = new Uint32Array(w * h);
   parts.forEach((p, k) => px.set(p.px, tops[k] * w));

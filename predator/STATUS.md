@@ -148,3 +148,40 @@ sprite-0 hit), with two changes:
   section; a stage of several sections has a mark and the section's name on the slider there (stages
   4, 5, 24, 28, 30), a click on the name takes the run there. Checked in the browser on stages 1, 4
   and 24 (2026-12-04): the field sits on the map, the marks seek.
+
+## 7. Objects and items in the stage's columns
+
+- **The object slots**: eight of 12 bytes from `$05E4` (x low `& $F0`, x high, y, the kind `$05E7`,
+  …), the busy ones a bit each in `$05E3`; the drawer walks them (`$E543`-`$E566`, the mask
+  `$F5A9,Y`). **The item slots**: four of 8 bytes from `$0100` (the stack page's bottom: x, x high,
+  y, the kind `$0103`, …), busy bits in `$051B` (`$C94E`-`$C9B6`).
+- **Both are in the column records.** Bytes 0-1 of a 32-px column's record (level.ts reads bytes
+  2-14) are one thing standing in that column: byte 0 `$D0 + kind` an object, `$C0 + kind` an item,
+  byte 1 `$F0 + row` (16-px rows); `$FF $FF` or `$FE $FE` nothing. The column builder copies bytes
+  0-1 into the block cache for the column's left 16 px (`$C86A`-`$C875`); `$E33E` reads them back
+  when the column comes on, `$C929` sends `$C0-$CF` to the item spawner (`$C935` → `$C98B`) and
+  `$E390` `$D0-$EF` to the object spawner (`$E3A5` → `$E440`), the y from byte 1 (`$E39C`).
+- **Every spawn of the run is a column's** (`src/experiments/object-columns.ts`): 409 objects spawn
+  on the run, all 409 from the column of their stage and section with the kind and row its bytes
+  0-1 say (22 kinds, 0-`$15`).
+- **Census** (to become `src/objects.ts`): 801 columns of the 30 stages carry
+  something, 749 of them an object (`$D0-$E5`: 22 kinds, `$D3` the most, 95) or an item (`$C0-$C6`:
+  92); the other 52 are `$FE $FE`.
+- An item is the box the hero opens for a weapon (frame 3 920, stage 3: the box on the right, the
+  status bar "ITEM-PUNCH" — the status bar is sprites, not the nametable).
+
+## 8. The sections are floors of one stage: glued
+
+- **How the game moves between them** (`$DFB9`-`$E007`, fixed bank): the hero's screen y `$EF` past
+  the field's bottom (`$CA`-`$D0`) takes `$17` one on (unless it is the last, `$0588`) and `$EF` −
+  `$C6`; above its top, one back and `$EF` + `$BA` (or `$C6`). The camera's x stays: the section
+  under is under at the same x. On the run (`src/experiments/section-moves.ts`) every change is so:
+  stage 4 down 1 → 2 → 3 → 4 (hero y 200 → 4, 201 → 7, 199 → 5) and back up 4 → 3 → 2 → 1 (y 0 →
+  186), stage 5 down 1 → 2 (198 → 4), x the same each time.
+- **Where they meet**: shifting by 198 down and 186 up, the game puts section k + 1's top 192 px
+  under k's, and the tiles agree: k's last two tile rows (one 16-px block row) are k + 1's first two
+  at 100 % on 13 of the 24 seams and 63-97 % on ten more (`/private` overlap count; the rest of
+  those rows differ in a few blocks). Only stage 12's sections 1/2 share nothing there (section 1
+  ends in a solid floor row; the stage starts in section 8 and is climbed up; the TAS skips it).
+- So the maps glue every section under the one before it at 192 px (`render.ts` `STEP`), the lower
+  section drawn over the shared row; stage pictures are 192 × (sections − 1) + 208 high.
