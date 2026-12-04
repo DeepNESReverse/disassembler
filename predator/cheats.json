@@ -1,0 +1,455 @@
+{
+ "game": "Predator",
+ "for": "the USA cartridge",
+ "roms": [
+  "89bb4eb23ad71ff3e1ddc0c7957c09309c93e11f"
+ ],
+ "source": "predator/STATUS.md §10; the known codes from GameHacking.org (fceux/KNOWN-CODES.md), credited by author",
+ "cheats": [
+  {
+   "id": "lives",
+   "name": "Infinite lives",
+   "note": "Galoob: a life lost takes none ($C1A2, $C274 DEC $0504 → LDA)",
+   "genie": [
+    "SZNGGXVK",
+    "SXXGZOVK"
+   ]
+  },
+  {
+   "id": "pit",
+   "name": "Don't die in a pit",
+   "note": "Galoob: the fall below the field ($8802, $EF ≥ $E8) no longer empties the LIFE bar",
+   "genie": [
+    "NTEENEGE",
+    "ATOAEEOZ"
+   ]
+  },
+  {
+   "id": "health",
+   "name": "Infinite health",
+   "note": "megaman_exe: the LIFE bar never goes down (two hits on the run at frame 873: 9 → 9)",
+   "genie": [
+    "AVUGVGSA",
+    "VVVAXUVK"
+   ]
+  },
+  {
+   "id": "health-ram",
+   "name": "LIFE bar held full",
+   "note": "VisitntX: $0C (the LIFE bar) held at 10",
+   "ram": [
+    {
+     "address": "$000C",
+     "value": 10
+    },
+    {
+     "address": "$038C",
+     "value": 8
+    }
+   ]
+  },
+  {
+   "id": "invincible",
+   "name": "Invincible (most hits)",
+   "note": "megaman_exe: of the run’s two hits from frame 843 one still lands (9 → 8)",
+   "genie": [
+    "VASAOASA",
+    "OGKKNGVK"
+   ]
+  },
+  {
+   "id": "jump",
+   "name": "Mega jump",
+   "note": "Galoob: stage 1’s jumps reach the screen’s top ($EF 1, not 33)",
+   "genie": [
+    "AEOETOPE"
+   ]
+  },
+  {
+   "id": "more-lives",
+   "name": "Start with 8 lives",
+   "note": "Galoob: a new game’s lives $0504 = 8, not 4",
+   "genie": [
+    "AAVKGPGE"
+   ]
+  },
+  {
+   "id": "walls",
+   "name": "Walk through walls",
+   "note": "Pugsy: right held on stage 1 reaches x 789, not 628",
+   "genie": [
+    "AOOISNAU"
+   ]
+  },
+  {
+   "id": "no-big",
+   "name": "Skip the big mode stages",
+   "note": "Ramdemann: the big stage’s card, then straight on (stage 5 on frame 8 124, not 11 493)",
+   "genie": [
+    "EEVAGIEI"
+   ]
+  },
+  {
+   "id": "big-one-hit",
+   "name": "The big Predator dies with one hit",
+   "note": "Ramdemann: big mode 1 ends on frame 10 820, not 11 493",
+   "genie": [
+    "PASZPOAA"
+   ]
+  },
+  {
+   "id": "big-dies",
+   "name": "The big Predator dies by itself",
+   "note": "adamL: $0396 held at 0 — big mode 1 ends on frame 10 787",
+   "ram": [
+    {
+     "address": "$0396",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "id": "predator-one-hit",
+   "name": "The Predator dies with one hit",
+   "note": "Ramdemann: its hit points 15 → 1 ($F8F9: $F8E4 + kind $15)",
+   "genie": [
+    "PENNOEYA"
+   ]
+  },
+  {
+   "id": "final-one-hit",
+   "name": "The final Predator dies with one hit",
+   "note": "Ramdemann: its hit points 38 → 1 ($F8F8: $F8E4 + kind $14)",
+   "genie": [
+    "PENNEATZ"
+   ]
+  },
+  {
+   "id": "laser-always",
+   "name": "Always the laser",
+   "note": "Ramdemann: every life starts with it and no box takes it away",
+   "pick": "weapon",
+   "genie": [
+    "SZSSYKSE",
+    "LASEOELA",
+    "XLSEUEVX"
+   ]
+  },
+  {
+   "id": "life-laser",
+   "name": "Every life with the LASER",
+   "note": "Galoob: $07BA = 3 at each life’s start",
+   "pick": "weapon",
+   "genie": [
+    "LASEOELA",
+    "XLSEUEVX"
+   ]
+  },
+  {
+   "id": "life-mcgun",
+   "name": "Every life with the MC.GUN",
+   "note": "ours, after Galoob’s laser: $07BA = 1 at each life’s start",
+   "pick": "weapon",
+   "genie": [
+    "PASEOELA",
+    "XLSEUEVX"
+   ]
+  },
+  {
+   "id": "life-pine",
+   "name": "Every life with the PINE",
+   "note": "ours, after Galoob’s laser: $07BA = 2 at each life’s start",
+   "pick": "weapon",
+   "genie": [
+    "ZASEOELA",
+    "XLSEUEVX"
+   ]
+  },
+  {
+   "id": "stage-2",
+   "name": "Start on stage 2",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "UPVGGOGN"
+   ]
+  },
+  {
+   "id": "stage-3",
+   "name": "Start on stage 3",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "ITVGGOGY",
+    "KYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-4",
+   "name": "Start on stage 4",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "YGVGGOGN",
+    "VYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-5",
+   "name": "Start on stage 5",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "EAVGGOGN",
+    "UYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-6",
+   "name": "Start on stage 6",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "AAVGGOGN",
+    "KYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-7",
+   "name": "Start on stage 7",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "OTVGGOGN",
+    "UYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-8",
+   "name": "Start on stage 8",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "TGVGGOGN",
+    "SYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-9",
+   "name": "Start on stage 9",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "TGVGGOGY",
+    "KYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-10",
+   "name": "Start on stage 10",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "XIVGGOGY",
+    "SYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-11",
+   "name": "Start on stage 11",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "YZVGGOGY",
+    "KYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-12",
+   "name": "Start on stage 12",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "OYVGGOGY",
+    "SYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-13",
+   "name": "Start on stage 13",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "XGVGGOGN",
+    "UYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-14",
+   "name": "Start on stage 14",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "NZVGGOGN",
+    "KYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-15",
+   "name": "Start on stage 15",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "KAVGGOGN",
+    "SYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-16",
+   "name": "Start on stage 16",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "LPVGGOGN",
+    "UYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-17",
+   "name": "Start on stage 17",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "TLVGGOGN",
+    "UYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-18",
+   "name": "Start on stage 18",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "YZVGGOGN",
+    "SYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-19",
+   "name": "Start on stage 19",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "PTVGGOGN",
+    "UYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-20",
+   "name": "Start on stage 20",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "NZVGGOGN",
+    "SYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-21",
+   "name": "Start on stage 21",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "STVGGOGN",
+    "KYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-22",
+   "name": "Start on stage 22",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "VGVGGOGN",
+    "KYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-23",
+   "name": "Start on stage 23",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "GAVGGOGN",
+    "SYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-24",
+   "name": "Start on stage 24",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "KAVGGOGY",
+    "KYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-25",
+   "name": "Start on stage 25",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "ITVGGOGN",
+    "SYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-26",
+   "name": "Start on stage 26",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "UZVGGOGN",
+    "UYVKAOXN"
+   ]
+  },
+  {
+   "id": "stage-27",
+   "name": "Start on stage 27",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "XLVGGOGN"
+   ]
+  },
+  {
+   "id": "stage-28",
+   "name": "Start on stage 28",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "OIVGGOGN"
+   ]
+  },
+  {
+   "id": "stage-29",
+   "name": "Start on stage 29",
+   "note": "ours: a new game starts there",
+   "pick": "stage",
+   "genie": [
+    "KYVGGOGN"
+   ]
+  },
+  {
+   "id": "stage-30",
+   "name": "Start on stage 30",
+   "note": "Ramdemann’s \"Start on the final stage\"",
+   "pick": "stage",
+   "genie": [
+    "GZVGGOGN",
+    "VYVKAOXN"
+   ]
+  }
+ ]
+}

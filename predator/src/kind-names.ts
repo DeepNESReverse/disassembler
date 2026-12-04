@@ -4,9 +4,11 @@
  * PRG `$1C30D`, the bar's font `$E5` = A), read by `$C300` with the weapon `$07BA`; the box handlers
  * (`$CB01`: seven addresses, one a kind) set `$051F` = `$80` + weapon for kinds 0-3. Kinds 4-6 add a
  * life (`$0504` + 1, at most 9), one LIFE bar segment (`$0C` + 1, at most 10) and the whole bar
- * (`$0C` = 10). The game names no enemy: those are named by their pictures (src/objects-table.ts).
+ * (`$0C` = 10). The game names no enemy: those are named by their pictures (src/objects-table.ts);
+ * kinds `$14` and `$15`, which lay no sprite, by the hit points the known codes "The final Predator /
+ * The Predator dies with one hit" change (`$F8F8`, `$F8F9`: `$F8E4` + kind, STATUS §10).
  */
-export type Group = 'enemy' | 'weapon' | 'pickup' | 'trigger';
+export type Group = 'enemy' | 'boss' | 'weapon' | 'pickup';
 export const NAMES: Record<string, [name: string, group: Group, note?: string]> = {
   i00: ['PUNCH', 'weapon', 'the bare fist (the weapon every stage starts with but four)'],
   i01: ['MC.GUN', 'weapon', 'machine gun'],
@@ -35,6 +37,6 @@ export const NAMES: Record<string, [name: string, group: Group, note?: string]> 
   o11: ['bird (blue)', 'enemy'],
   o12: ['rock (blue)', 'enemy'],
   o13: ['blob (grey)', 'enemy'],
-  o14: ['kind $14', 'trigger', 'draws no sprite; placed once, in stage 30'],
-  o15: ['kind $15', 'trigger', 'draws no sprite; placed near the right end of twelve stages'],
+  o14: ['the final Predator', 'boss', 'placed once, at the end of stage 30; its hit points $26 at $F8F8 (the spawner takes them from $F8E4 + kind, $E463); draws no sprite of the object drawer'],
+  o15: ['the Predator', 'boss', 'placed near the right end of twelve stages, cloaked: no sprite of the object drawer; hit points $0F at $F8F9'],
 };

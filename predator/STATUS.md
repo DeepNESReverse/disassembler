@@ -210,3 +210,42 @@ sprite-0 hit), with two changes:
   (the slot's x, y + 1, less the 32 lines of the status bar; `src/objects.ts` → `objects.json`),
   its name on hover. Checked on stage 1: the grenade box at x 320, y 129 is where frame 520 shows
   its sprites (screen 41, 161, camera 279).
+
+## 10. Hacks: the known codes first, then ours
+
+- **Gathered** (`fceux/KNOWN-CODES.md`): GameHacking.org's "Predator (USA)" (CRC32 `A7DE65E4` = our
+  PRG+CHR), 26 Game Genie sets and 8 RAM ones, by author. TASVideos and Data Crystal have no page for
+  the game (404); TCRF's could not be read.
+- **Every Genie code meets its byte** on our cartridge, and on the whole run each address is read with
+  its compare value from one bank only (`src/experiments/genie-banks.ts`): the two that could collide
+  by their bytes (`$B6D1` in banks 5 and 6, `$AD15`/`$A4D7` in 4 and 6) are never read in the other
+  bank; the addresses the run never reads (a life lost, self-destruct) are in the fixed bank.
+- **Measured**, each from a frame of the run with and without (`src/experiments/known-codes.ts`):
+  - a fall into a pit on stage 1 (`$EF` put to `$EC`: `$8802` empties the LIFE bar when `$EF` ≥ `$E8`,
+    and `$CCCE` takes a life when it is empty): lives 4 → 3; with Galoob's infinite lives or
+    "don't die in a pit" no life is lost; with `0504:09` held, 9;
+  - the run's two hits after frame 843: LIFE 9 → 7; megaman_exe's infinite health keeps 9, `000C:0A`
+    10; megaman_exe's "invincible" lets one hit through (9 → 8); `0010:01` changes nothing;
+  - the weapon at stage 2's start: 0; with the two laser codes 3;
+  - stage 1's jumps: the hero's highest `$EF` 33; with Galoob's mega jump 1; `07AF:08` changes nothing;
+  - a new game: frame 307, stage 1, 4 lives; Galoob's "more lives" 8; Ramdemann's "final stage"
+    stage 30; his "ending after the intro" never comes to play (not looked at further);
+  - big mode 1: on frame 7 963, stage 5 on 11 493; skipped, stage 5 on 8 124; the big Predator one
+    hit (Ramdemann) 10 820, `0396:00` held 10 787;
+  - right held on stage 1 for 400 frames: x 628; walking through walls (Pugsy) 789;
+  - `0646:01` ("no enemies"): 15 spawned and 5 048 object sprites laid on stage 1, as without;
+  - the Predator (kind `$15`, its spawn on frame 7 407) and the final one (`$14`, 46 516): the hit
+    points the spawner gives them (`$E463`-`$E468`, `$F8E4` + kind) 15 and 38; with Ramdemann's
+    one-hit codes 1 and 1. With them the run's input no longer fits the fight, so the fights
+    themselves are not measured.
+- **Ours** (`src/experiments/stage-select.ts`): Ramdemann's final-stage code puts another stage
+  record's address where `$C163 LDA #$7C` / `$C167 LDA #$FA` load the first one into `$4B/$4C`; the
+  same with each of the thirty records (level.ts `walk()`): **every one of the 30 new games starts on
+  the stage asked** (stage 30's code comes out Ramdemann's own). And Galoob's laser code
+  (`$8859` `LDA #$0B` → `#$03`, `$885B` `STA $07AE` → `STA $07BA`) with 1 and 2: every life starts
+  with the MC.GUN, the PINE (`$07BA` 1, 2 at stage 2).
+- **cheats.json** (`src/cheats.ts`): the 14 known sets that work, credited, the three weapons a life
+  can start with (pick "weapon"), the 29 stage selects (pick "stage"); every code in
+  `fceux/GAME-GENIE.md`. Not in it: the three RAM codes that changed nothing, and the known codes not
+  tried yet (Continue on the title, blinking hands, self-destruct ×2, hit anywhere, jump in mid air,
+  moon jump, Select skips a stage, Dutch's colours, doors, invincible in big mode).
