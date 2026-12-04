@@ -249,3 +249,26 @@ sprite-0 hit), with two changes:
   `fceux/GAME-GENIE.md`. Not in it: the three RAM codes that changed nothing, and the known codes not
   tried yet (Continue on the title, blinking hands, self-destruct ×2, hit anywhere, jump in mid air,
   moon jump, Select skips a stage, Dutch's colours, doors, invincible in big mode).
+
+## 11. The hacks' clips
+
+- `src/hacks.ts` (after Terminator 2's) → `out/hacks/` (for xrom's Hacks chapter: §7 puts them in
+  `~/xrom/public/hacks/predator`): `hacks.json` and per hack a clip (mp4, ×2, 60 fps) and its poster.
+  Each is the headless NES from a frame of the run with cheats.json's codes through the player's own
+  `Cheats` (alien-3/src/play/cheats.ts): the game above, the hack below (or one row a variant).
+- Every poster looked at; each shows what its code does, by numbers too:
+  - stage select: a new game on stage 30; skip big mode: the stage 5 card where the game is in the arena;
+  - infinite lives: the card after the death in the pit "LIVES 3" against "LIVES 4"; no death in a
+    pit: Dutch stands, the LIFE bar full; 8 lives: "L-4" against "L-8";
+  - infinite health: LIFE 7, 9 and 10 (the game, the Genie code, the RAM one); invincible (most
+    hits): the hit on frame 991 takes the game's segment (8 → 7), none with the code;
+  - mega jump: A held 40 frames, Dutch's highest `$EF` 50 (the game, on frame 461) against 0 (473);
+    the first try showed nothing: its poster was taken before the jump's top and A was held only 20;
+  - walk through walls: right held, x 628 against 789 on frame 800;
+  - the weapon a life starts with: "ITEM-PUNCH", "-MC.GUN", "-PINE", "-LASER" in the four rows;
+  - the big Predator: with the codes on from frame 7 900 (its hit points are given when it comes,
+    so from 10 600 the one-hit code did nothing) big mode 1 ends on 10 820 (one hit) and 10 787
+    (held `$0396`), the game's still fights on 10 900.
+- **No clips** for the Predator's two one-hit codes: the Predator at a stage's end is cloaked (no
+  sprite to see), and with the codes the run's input no longer fits the fight — the final one fought
+  on where the game had already ended, the opposite of what the code does. Their measure is §10's.
