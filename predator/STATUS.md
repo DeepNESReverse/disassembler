@@ -291,3 +291,16 @@ sprite-0 hit), with two changes:
   a bio for Pack-In-Video (Wikipedia, `checked: false`). Queued 2026-12-04 by /deploy-queue: xrom
   07967bb, built clean (the first build failed: hacks.json lacked `needs`, `for`, `fceux`), not
   pushed. Not seen in a browser: the running dev server on :4100 lists the games when it starts.
+
+## 13. The cards between the stages
+
+- Between two stages the game fades the field out, loads the next stage (`$0511` = 3), shows its
+  card (`$0511` = 5: "STAGE n / LIVES n" with a picture, ~90 frames — 1 935-2 027 before stage 2),
+  loads again and fades the stage in (frame trace of 1 880-2 100). The page showed the stage from its
+  first frame on the map, so between stages only black was seen.
+- Now a stage's span starts at its load: `take-pack.ts` gives the card and load frames their stage
+  (only after a load of that stage: the title screen is mode 5 with `$000D` = 0 too, frames 4-187),
+  and the page (`player.js`) plays them with the window where the stage begins. Spans: stage 1 from
+  188, stage 2 from 1 934, stage 5 from 11 493. Checked in the browser: stage 3's card on frames
+  3 378-3 398 in the window (4-5 colours where there was 1). The site's `cart.bin.gz` keeps 52 CHR
+  banks now (the cards'), not 28.

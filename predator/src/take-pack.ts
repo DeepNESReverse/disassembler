@@ -150,6 +150,8 @@ let lastN = 0;
 let shownFrames = 0;
 /** Per page level: the run's first and last frame on it, and the first frame on each section. */
 const spanOf = new Map<number, [number, number]>();
+/** The stage the game last loaded (`$0511` = 3): its card follows. */
+let loaded = -1;
 const sectionStarts = new Map<number, Map<number, number>>();
 const put16 = (i: number, v: number) => ((cur[i] = v & 255), (cur[i + 1] = (v >> 8) & 255));
 for (let f = 0; f <= total; f++) {
@@ -158,8 +160,14 @@ for (let f = 0; f <= total; f++) {
   const r = m.ram;
   const map = r[0x511] === 2 ? mapOf(r) : null;
   const place = map ? placeOf(r[0x0d]) : null;
-  const n = place ? place.n : 0;
+  // The page level: the stage in play, and also on its card ("STAGE n / LIVES n", `$0511` = 5) and
+  // the loads around it (3), so the run shows the card where the stage begins (between stages the
+  // game shows nothing else; a big stage has no map and is left out). The title screen is mode 5
+  // too, with `$000D` = 0: a card counts only after a load of its stage (frames 188 and 1 934).
+  if (r[0x511] === 3) loaded = r[0x0d];
+  const n = !(r[0x0d] & 0x80) && (r[0x511] === 2 || ([3, 5].includes(r[0x511]) && loaded === r[0x0d])) ? (placeOf(r[0x0d])?.n ?? 0) : 0;
   state[0] = n;
+  if (n && !spanOf.has(n)) spanOf.set(n, [f, f]);
   state[12] = runs;
   const planeX = m.lineX[140];
   const planeY = (((m.lineY[140] - 140) % 480) + 480) % 480;
@@ -189,8 +197,7 @@ for (let f = 0; f <= total; f++) {
     lastPt = null;
   } else {
     shownFrames++;
-    const span = spanOf.get(n);
-    spanOf.set(n, [span ? span[0] : f, f]);
+    spanOf.set(n, [spanOf.get(n)![0], f]);
     if (!sectionStarts.has(n)) sectionStarts.set(n, new Map());
     const starts = sectionStarts.get(n)!;
     if (!starts.has(r[0x17])) starts.set(r[0x17], f);

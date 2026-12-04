@@ -45,9 +45,11 @@ const walk = (each: (f: number) => void) => {
 };
 const first = new Map<number, number>(), last = new Map<number, number>();
 walk((f) => {
-  if (!s[1] || !s[0]) return;
+  // As the page (src/play/player.js `load`): a stage from its first frame (its card) to its last
+  // frame on the map.
+  if (!s[0]) return;
   if (!first.has(s[0])) first.set(s[0], f);
-  last.set(s[0], f);
+  if (s[1]) last.set(s[0], f);
 });
 const spans = [...first].map(([n, a]) => [a, last.get(n)!]);
 walk((f) => {

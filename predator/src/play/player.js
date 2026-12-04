@@ -30,6 +30,8 @@ const MARKS = await fetch(LEVELS + 'run-marks.json', PUBLIC ? {} : { cache: 'no-
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
 let chr, data, frames, size, offsets, keys, state;
+/** Per stage: the frame its field is first on its map and where (the card is shown there). */
+const startAt = new Map();
 
 async function gunzip(url) {
   const res = await fetch(url);
@@ -77,14 +79,24 @@ const run = {
       level[f] = s[0];
       shown[f] = s[1];
     }
-    // A level is played from the first frame its field is on the map to the last: the cards, the
-    // story screens and the big stages between are left out, the run jumping from stage to stage;
-    // dark frames inside stay.
+    // A stage is played from its first frame — its card ("STAGE n / LIVES n") and the loads around
+    // it (src/take-pack.ts) — to the last frame it is on the map; the story screens and the big
+    // stages between are left out, the run jumping from stage to stage. Before a stage's first frame
+    // on the map the window stands where the stage begins (`startAt`).
     const first = new Map(), last = new Map();
     for (let f = 1; f < frames; f++) {
-      if (!shown[f] || !level[f]) continue;
+      if (!level[f]) continue;
       if (!first.has(level[f])) first.set(level[f], f);
-      last.set(level[f], f);
+      if (shown[f]) last.set(level[f], f);
+    }
+    // Where each stage's field first stands on its map (the state's MAP on its first shown frame).
+    s.fill(0);
+    for (let f = 0, o = 10; f < frames; f++) {
+      const count = data[o] | (data[o + 1] << 8);
+      o += 2;
+      for (let k = 0; k < count; k++, o += 3) s[data[o] | (data[o + 1] << 8)] = data[o + 2];
+      o += 2 + 2 * (data[o] | (data[o + 1] << 8));
+      if (s[1] && s[0] && !startAt.has(s[0])) startAt.set(s[0], { frame: f, x: i16(s[MAP], s[MAP + 1]), y: i16(s[MAP + 2], s[MAP + 3]) });
     }
     const spans = [...first].map(([n, a]) => [n, a, last.get(n)]).sort((p, q) => p[1] - q[1]);
     return { frames, spans };
@@ -164,6 +176,7 @@ const run = {
     ctx.putImageData(image, 0, 0);
     // Where the field lies on the stage's map: the camera (src/take-pack.ts).
     if (state[1]) run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
+    else if (startAt.has(state[0]) && f < startAt.get(state[0]).frame) run.last = { x: startAt.get(state[0]).x, y: startAt.get(state[0]).y };
     return run.last;
   },
   writesOf(f, each) {
