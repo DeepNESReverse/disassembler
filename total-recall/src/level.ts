@@ -97,6 +97,22 @@ export function decodeArea(area: number, from: number, force = false): Area {
   return { area, frame, columns, width, id, record: base, end, chr, palette, sections, header };
 }
 
+/**
+ * The columns an area really has: up to its last column holding a block other than 0. Past it the
+ * stream gives whole columns of block 0, whose tiles the area does not load (the CHR RAM's `$1000-$1003`
+ * keep what was there): the office (area 3) is 16 columns, the sewer 2, 5, 19 are 64, the subway 79;
+ * the camera never gets there (STATUS §4).
+ */
+export const usedColumns = (a: Area) => {
+  let n = a.width;
+  while (n > 0 && a.columns[n - 1].every((b) => b === 0)) n--;
+  // Before them, one column of a single block found nowhere else in the area (the subway's column
+  // 79, block $33, past the stairs the camera stops at): the same noise.
+  const last = a.columns[n - 1];
+  if (n > 1 && last.every((b) => b === last[0]) && !a.columns.slice(0, n - 1).some((c) => c.includes(last[0]))) n--;
+  return n;
+};
+
 /** The tile at block-relative place q (0 TL, 1 TR, 2 BL, 3 BR) of block byte b. */
 export const tileOf = (b: number, q: number) => (b & 0xfc) + [0, 2, 1, 3][q];
 

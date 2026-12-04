@@ -62,6 +62,11 @@ const run = {
     const shown = new Uint8Array(frames);
     const lit = new Uint8Array(frames);
     const firstAt = new Map();
+    // Where each area's own columns end on its row (maps.json: past them only block 0, src/level.ts
+    // usedColumns): a frame whose camera reaches past it shows the nametable's stale columns, not
+    // the map (the subway's end, frames 4 170-4 219: the camera runs on to 1 232 as the picture
+    // fades, no columns built) — not a frame on the map.
+    const rowEnd = new Map(MAPS.map((l) => [l.n, (Math.max(...l.pieces.map((p) => p.to)) + 1) * 16]));
     let o = 10;
     for (let f = 0; f < frames; f++) {
       offsets[f] = o;
@@ -71,11 +76,11 @@ const run = {
       o += 2 + 2 * (data[o] | (data[o + 1] << 8));
       if (f % 600 === 0) keys.push(s.slice());
       level[f] = s[0];
-      shown[f] = s[1];
+      shown[f] = s[1] && i16(s[MAP], s[MAP + 1]) + 256 <= (rowEnd.get(s[0]) ?? Infinity) ? 1 : 0;
       // The picture lit: PPUMASK's background bit (off for 6-14 frames as the camera jumps) and a
       // background colour not black (the fades at a jump's ends: the palette all $0F).
       lit[f] = litOf(s[7], [...s.subarray(PAL, PAL + 16)]);
-      if (s[1] && s[0] && !firstAt.has(s[0])) firstAt.set(s[0], [i16(s[MAP], s[MAP + 1]), i16(s[MAP + 2], s[MAP + 3])]);
+      if (shown[f] && s[0] && !firstAt.has(s[0])) firstAt.set(s[0], [i16(s[MAP], s[MAP + 1]), i16(s[MAP + 2], s[MAP + 3])]);
     }
     // A level is played from the first frame its field is on the map to the last; the dark frames
     // inside (the game turns its picture off as the camera jumps, STATUS §7) are `shown` 0: the

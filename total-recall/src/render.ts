@@ -9,14 +9,14 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
 import { NES_RGB } from '../libs/nes/src/palette.ts';
-import { BLOCKS, COLUMNS, decodeArea, runAreas, tileOf, type Area } from './level.ts';
+import { BLOCKS, COLUMNS, decodeArea, runAreas, tileOf, usedColumns, type Area } from './level.ts';
 
 /** The background's pattern table: the CHR RAM's second half (STATUS §4). */
 export const BG_TABLE = 0x1000;
 
 /** An area's pixels (0xRRGGBB), its own columns (`all`: every decoded one) × 16 by BLOCKS × 16. */
 export function renderArea(a: Area, all = false): { rgb: Uint32Array; width: number; height: number } {
-  const cols = all ? COLUMNS : a.width;
+  const cols = all ? COLUMNS : usedColumns(a);
   const width = cols * 16, height = BLOCKS * 16;
   const rgb = new Uint32Array(width * height);
   a.columns.slice(0, cols).forEach((col, cx) =>
@@ -59,7 +59,7 @@ if (import.meta.main) {
     meta[area] = { frame: a.frame, width: a.width, id: a.id, sections: a.sections, header: a.header, ...(force ? { forced: true } : {}) };
     const h = (n: number) => n.toString(16).toUpperCase();
     console.log(
-      `area ${area}${force ? ' (forced)' : ''}: set up at ${a.frame}, id ${h(a.id)} record ${h(a.record)}-${h(a.end)}, ${a.width} columns, sections ${a.sections.join(' ')}`
+      `area ${area}${force ? ' (forced)' : ''}: set up at ${a.frame}, id ${h(a.id)} record ${h(a.record)}-${h(a.end)}, ${a.width} columns (${usedColumns(a)} used), sections ${a.sections.join(' ')}`
     );
   }
   if (!only.length) writeFileSync('out/levels/areas.json', JSON.stringify(meta, null, 1));

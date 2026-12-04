@@ -20,7 +20,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
-import { BLOCKS, COLUMNS, loadArea } from './level.ts';
+import { BLOCKS, loadArea, usedColumns } from './level.ts';
 import { renderArea } from './render.ts';
 
 /** The areas in the run's order, with what each shows. */
@@ -80,7 +80,7 @@ if (import.meta.main) {
     ? JSON.parse(readFileSync('data/joins-user.json', 'utf8'))
     : {};
   const levels = PAGE.map(({ area, label }, i) => {
-    const laid = LAID[area] ?? [{ from: 0, to: COLUMNS - 1, x: 0, y: 0, label: 'the whole area' }];
+    const laid = LAID[area] ?? [{ from: 0, to: usedColumns(loadArea(area)) - 1, x: 0, y: 0, label: 'the whole area' }];
     const pieces: Piece[] = laid.map((l, k) => {
       const id = `${area}-${k}`;
       const u = user[id];

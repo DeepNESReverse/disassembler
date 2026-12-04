@@ -85,6 +85,13 @@ Found from the nametable writes back (`src/vram-origins.ts 0 1500`, `src/who-wri
   ahead): `render.ts` prints each record's span. Not all of it is played: area 5's right part is
   a patterned wall the player never reaches (its camera stops at 613, a wall), area 7's past
   column 79 (the subway's stairs are its right end; the run comes down them, camera 1008).
+  **The streams' tails are not the areas'**: past an area's last column holding a block other than
+  0, every column is block 0 (whose tiles the area never loads: the CHR RAM keeps other tiles
+  there, a pattern of noise on the old maps). Areas 3 (the office) 16 columns, 2, 5 and 19 64,
+  7 79 (its column 79 is one block, `$33`, found nowhere else in it). `level.ts` `usedColumns`
+  cuts them; the maps end there. The subway's end, frames 4 170-4 219: the camera runs on to
+  1 232 as the picture fades and no columns are built past the stairs: the nametable's stale
+  columns, not the map, so the page counts those frames off the map (player.js `rowEnd`).
   Area 1's street goes on past the run's camera (870): walking right from frame 1 100
   (`src/experiments/walk-right.ts`) takes the camera to 995, where a car runs the hero over
   (area 20 is the "you have lost a life" screen).
@@ -93,7 +100,7 @@ Found from the nametable writes back (`src/vram-origins.ts 0 1500`, `src/who-wri
   "vertical scroll" in `src/experiments/area-scroll.ts` is that switch).
 - Areas the run never visits: 2 (`$C720` → bank 1 entry 1, `$B0FF`, between areas 1 and 3), 13,
   17 (area 9's record), 20 (the title's record; the lost-life screen), 21.
-- `src/render.ts` → `out/levels/a<n>.png`: each area's 128 columns, the CHR RAM as its set-up left
+- `src/render.ts` → `out/levels/a<n>.png`: each area's used columns, the CHR RAM as its set-up left
   it, the header's palette.
 
 ## 5. The maps against the game (`src/check.ts 10` → `runs/check-10.txt`)
