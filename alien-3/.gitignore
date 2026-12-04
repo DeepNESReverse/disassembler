@@ -16,3 +16,5 @@ out/experiments/
 out/play/
 out/xrom-libs/
 node_modules
+fceux/ppu/*.play.txt
+fceux/ppu/*.log

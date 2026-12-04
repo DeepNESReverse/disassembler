@@ -114,6 +114,97 @@ function splitPack(b) {
   return { take, sound };
 }
 
+/**
+ * The game's own screens between the levels' play (src/scene-pack.ts: the title, the briefings, the
+ * cards, the tallies, as FCEUX showed them), for the shared page's cutscenes: runs of frames, each
+ * its first frame's whole state, then the changes frame by frame. Drawn from screen line SCENE_TOP,
+ * the field's 176 lines.
+ */
+const SCENE = { SIZE: 4396, OAM: 12, PAL: 268, NT: 300 }, SCENE_TOP = 32;
+let sceneRuns = null, sceneState = null, sceneAt = { run: null, f: -1 };
+async function loadScenes(url) {
+  try {
+    const b = await gunzip(url);
+    const u32 = (o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
+    const runs = [];
+    let o = 8;
+    for (let k = 0, n = u32(4); k < n; k++) {
+      const first = u32(o), count = u32(o + 4);
+      o += 8;
+      const key = b.subarray(o, o + SCENE.SIZE), offs = [];
+      o += SCENE.SIZE;
+      for (let i = 1; i < count; i++) { offs.push(o); o += 2 + 3 * (b[o] | (b[o + 1] << 8)); }
+      runs.push({ first, count, key, offs, b });
+    }
+    sceneRuns = runs;
+    sceneState = new Uint8Array(SCENE.SIZE);
+  } catch {
+    sceneRuns = null;
+  }
+}
+/** The screen's state at frame f (null when no run holds it): from the run's start, or on from the last frame asked. */
+function sceneStateAt(f) {
+  const r = sceneRuns?.find((q) => f >= q.first && f < q.first + q.count);
+  if (!r) return null;
+  if (sceneAt.run !== r || sceneAt.f > f) { sceneState.set(r.key); sceneAt = { run: r, f: r.first }; }
+  for (let g = sceneAt.f + 1; g <= f; g++) {
+    let p = r.offs[g - r.first - 1];
+    const count = r.b[p] | (r.b[p + 1] << 8);
+    p += 2;
+    for (let k = 0; k < count; k++, p += 3) sceneState[r.b[p] | (r.b[p + 1] << 8)] = r.b[p + 2];
+  }
+  sceneAt.f = f;
+  return sceneState;
+}
+/** A screen as the PPU draws it from that state: lines SCENE_TOP to SCENE_TOP + 175. */
+function paintScene(st, ctx) {
+  if (!image) { image = ctx.createImageData(256, 176); px = new Uint32Array(image.data.buffer); }
+  const ctrl = st[0], mask = st[1];
+  const chrAt = (a) => chr[st[4 + (a >> 10)] * 0x400 + (a & 0x3ff)];
+  const pal = (i) => st[SCENE.PAL + ((i & 0x13) === 0x10 ? i & 0x0f : i)];
+  const backdrop = rgb(pal(0));
+  const sx0 = st[2] + ((ctrl & 1) << 8), sy0 = st[3] + ((ctrl & 2) ? 240 : 0);
+  const bgTable = (ctrl & 0x10) << 8;
+  for (let y = 0; y < 176; y++) {
+    const py = (sy0 + SCENE_TOP + y) % 480, row = (py % 240) >> 3, fy = py & 7, top = py >= 240 ? 0x800 : 0;
+    for (let x = 0; x < 256; x++) {
+      const i = y * 256 + x;
+      if (!(mask & 0x08) || (x < 8 && !(mask & 0x02))) { px[i] = backdrop; bgIndex[i] = 0; continue; }
+      const wx = (sx0 + x) & 511, cx = (wx & 255) >> 3, base = SCENE.NT + top + (wx >> 8) * 0x400;
+      const tile = st[base + row * 32 + cx], attr = st[base + 0x3c0 + (row >> 2) * 8 + (cx >> 2)];
+      const p = (attr >> (((row & 2) << 1) | (cx & 2))) & 3;
+      const a = bgTable + tile * 16 + fy, bit = 7 - (wx & 7);
+      const c = ((chrAt(a) >> bit) & 1) | (((chrAt(a + 8) >> bit) & 1) << 1);
+      bgIndex[i] = c;
+      px[i] = c ? rgb(pal(p * 4 + c)) : backdrop;
+    }
+  }
+  if (mask & 0x10) {
+    const tall = (ctrl & 0x20) !== 0, height = tall ? 16 : 8;
+    for (let k = 63; k >= 0; k--) {
+      const o = SCENE.OAM + k * 4, y = st[o], tile = st[o + 1], attr = st[o + 2], x = st[o + 3];
+      if (y >= 0xef) continue;
+      for (let row = 0; row < height; row++) {
+        const sy = y + 1 + row - SCENE_TOP;
+        if (sy < 0 || sy >= 176) continue;
+        let r = attr & 0x80 ? height - 1 - row : row, base;
+        if (tall) { base = ((tile & 1) << 12) | ((tile & 0xfe) << 4); if (r >= 8) { base += 16; r -= 8; } }
+        else base = ((ctrl & 0x08) << 9) | (tile << 4);
+        const lo = chrAt(base + r), hi = chrAt(base + r + 8);
+        for (let col = 0; col < 8; col++) {
+          const sx = x + col;
+          if (sx >= 256 || (sx < 8 && !(mask & 0x04))) continue;
+          const bit = attr & 0x40 ? col : 7 - col;
+          const c = ((lo >> bit) & 1) | (((hi >> bit) & 1) << 1);
+          if (!c || (attr & 0x20 && bgIndex[sy * 256 + sx])) continue;
+          px[sy * 256 + sx] = rgb(pal(0x10 + (attr & 3) * 4 + c));
+        }
+      }
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+}
+
 async function gunzip(url) {
   const gz = await fetch(url);
   return new Uint8Array(await new Response(gz.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
@@ -216,12 +307,14 @@ const run = {
       return [l + 1, s, e];
     });
     sdata = packed ? packed.sound : await gunzip(`take/${TAKE}-sound.bin.gz`);
+    // The screens between the levels (Randil's run only): the page's cutscenes.
+    if (!CUT) await loadScenes('take/randil-scenes.bin.gz');
     const n = sdata[4] | (sdata[5] << 8) | (sdata[6] << 16) | (sdata[7] << 24);
     soffs = new Uint32Array(n);
     for (let f = 0, q = 8; f < n; f++) { soffs[f] = q; q += 2 + 2 * (sdata[q] | (sdata[q + 1] << 8)); }
     // Shown, for the shared page's cut (its cutscenes switch off): the frames not faded to black.
     // The game's own screens between levels (the cards, the tallies) are not in this take — it
-    // holds the RAM the field is drawn from, not the PPU's — so there is no scene to play.
+    // holds the RAM the field is drawn from, not the PPU's — but in its own (scene below).
     return { frames, spans, shown: dark.map((d) => 1 - d) };
   },
   seek(f) {
@@ -288,6 +381,13 @@ const run = {
     }
     ctx.putImageData(image, 0, 0);
     return { x: camX, y: camY };
+  },
+  /** A frame off the play: the game's own screen from the FCEUX capture (null when it has none). */
+  scene(f, ctx) {
+    const st = sceneStateAt(f);
+    if (!st) return null;
+    paintScene(st, ctx);
+    return true;
   },
   writesOf(f, each) {
     if (!soffs || f >= soffs.length) return;

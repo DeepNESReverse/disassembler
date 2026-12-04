@@ -54,6 +54,29 @@ for (let f = 0, o = 10 + 2 * nCells; f < frames; f++) {
 // (A bank past the CHR's end draws nothing in the player either, as with the ROM.)
 for (const b of banks) if ((b + 1) * 0x400 <= chr.length) keepChr(b, 0x400);
 
+// The screens between the levels (src/scene-pack.ts, the page's cutscenes): every 1 KB bank in
+// their slots (state 4-11), frame by frame through each run.
+const scenesGz = readFileSync(resolve(levelsDir, 'take/randil-scenes.bin.gz'));
+{
+  const b = gunzipSync(scenesGz), SIZE = 4396;
+  const st = new Uint8Array(SIZE);
+  let o = 8;
+  for (let k = 0, n = b.readUInt32LE(4); k < n; k++) {
+    const count = b.readUInt32LE(o + 4);
+    o += 8;
+    st.set(b.subarray(o, o + SIZE));
+    o += SIZE;
+    for (let i = 0; i < count; i++) {
+      if (i) {
+        const c = b.readUInt16LE(o);
+        o += 2;
+        for (let j = 0; j < c; j++, o += 3) st[b.readUInt16LE(o)] = b[o + 2];
+      }
+      for (let slot = 0; slot < 8; slot++) if ((st[4 + slot] + 1) * 0x400 <= chr.length) keepChr(st[4 + slot], 0x400);
+    }
+  }
+}
+
 // The DMC's samples: every address ($4012) and length ($4013) the run's sound writes
 // (src/sound-pack.ts: u32 magic, u32 frames, per frame u16 count and count × (register, value)).
 const sound = gunzipSync(readFileSync(resolve(levelsDir, 'take/randil-sound.bin.gz')));
@@ -107,6 +130,7 @@ const layout = { oam: cells.indexOf(0x200), pal: cells.indexOf(0x785), nt: nCell
 if (cells.indexOf(0x2ff) !== layout.oam + 255) throw new Error('the sprite page is not 256 cells in a row');
 const packed = gzipSync(Buffer.concat([take.subarray(8, 10 + 2 * nCells), packTake(Buffer.concat(plain), layout).bytes]), { level: 9 });
 writeFileSync(resolve(out, 'take/randil.pack.gz'), packed);
+writeFileSync(resolve(out, 'take/randil-scenes.bin.gz'), scenesGz);
 console.log(`take/randil.pack.gz: ${(packed.length / 1024) | 0} KB`);
 // The sound's worklet, beside the bundled player as in the workshop (src/maps-run/sound.js).
 copyFileSync(resolve(repo, 'src/maps-run/sound.js'), resolve(out, 'maps-run/sound.js'));
