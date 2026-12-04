@@ -30,6 +30,8 @@ const TOP = 39, H = LAST + 1 - TOP;
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
 let data, frames, size, offsets, keys, state;
+/** Per frame the page level whose span holds it; per level its first frame on the map and its place there. */
+let owner, playFrom, startAt;
 
 async function gunzip(url) {
   const res = await fetch(url);
@@ -57,6 +59,7 @@ const run = {
     const s = new Uint8Array(size);
     const level = new Uint8Array(frames);
     const shown = new Uint8Array(frames);
+    const firstAt = new Map();
     let o = 10;
     for (let f = 0; f < frames; f++) {
       offsets[f] = o;
@@ -67,9 +70,13 @@ const run = {
       if (f % 600 === 0) keys.push(s.slice());
       level[f] = s[0];
       shown[f] = s[1];
+      if (s[1] && s[0] && !firstAt.has(s[0])) firstAt.set(s[0], [i16(s[MAP], s[MAP + 1]), i16(s[MAP + 2], s[MAP + 3])]);
     }
-    // A level is played from the first frame its field is on the map to the last: the scenes
-    // between levels are left out; dark frames inside stay, the window dark.
+    // A level is played from the first frame its field is on the map to the last; dark frames
+    // inside stay, the window dark (the game turns its picture off as the camera jumps, STATUS §7).
+    // The story scenes before a level (the title and Rekall's ad before the first, the faces on
+    // screens, the subway ride, "Quaid goes to Mars...") are played as its own, in the window at the
+    // place it starts (STATUS §8): each level's span reaches back to the frame after the last one's.
     const first = new Map(), last = new Map();
     for (let f = 1; f < frames; f++) {
       if (!shown[f] || !level[f]) continue;
@@ -77,6 +84,14 @@ const run = {
       last.set(level[f], f);
     }
     const spans = [...first].map(([n, a]) => [n, a, last.get(n)]).sort((p, q) => p[1] - q[1]);
+    owner = new Uint8Array(frames);
+    playFrom = first;
+    startAt = firstAt;
+    spans.forEach((sp, k) => {
+      sp[1] = k ? spans[k - 1][2] + 1 : 0;
+      if (k === spans.length - 1) sp[2] = frames - 1;
+      owner.fill(sp[0], sp[1], sp[2] + 1);
+    });
     return { frames, spans };
   },
   seek(f) {
@@ -93,7 +108,9 @@ const run = {
   last: { x: 0, y: 0 },
   draw(f, ctx) {
     if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
-    if (!state[1]) {
+    // Before the level's play: a story scene, drawn as the game draws it, at the level's start.
+    const n = owner[f], scene = !state[1] && f < playFrom.get(n);
+    if (!state[1] && !scene) {
       px.fill(0xff000000);
       ctx.putImageData(image, 0, 0);
       return run.last;
@@ -150,8 +167,8 @@ const run = {
       }
     }
     ctx.putImageData(image, 0, 0);
-    // The field's place on the map is its first line's (line TOP).
-    const [x, y] = placeOf(state[0], i16(state[MAP], state[MAP + 1]), i16(state[MAP + 2], state[MAP + 3]));
+    // The field's place on the map is its first line's (line TOP); a scene's the level's start.
+    const [x, y] = scene ? placeOf(n, ...startAt.get(n)) : placeOf(state[0], i16(state[MAP], state[MAP + 1]), i16(state[MAP + 2], state[MAP + 3]));
     run.last = { x, y };
     return run.last;
   },

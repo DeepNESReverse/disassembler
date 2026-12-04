@@ -174,3 +174,17 @@ stays packed on the areas' rows and `src/play/places.js` puts a place on the pie
 hold its x (the page's frames, the server's route). The page's "seams" switch (after Mighty Final
 Fight's) moves a piece by eye; Save → `data/joins-user.json` (`{ "<area>-<k>": { dx, dy } }`) and
 `maps.ts` lays the areas anew — no re-pack needed.
+
+## 8. The story scenes between the areas (`src/experiments/scene-rows.ts`, `src/play/player.js`)
+
+Between the areas the run plays, the game shows scenes that lie on no map: the title and Rekall's
+ad ("REKALL INC. PROMISED YO…", area 12) before the street; a man at a screen with a map (area 6,
+frame 2790) before the subway; a subway train (frame 4170) and Quaid with a video screen (area 8,
+frame 4314) before the building; the stars over Mars, "QUAID GOES TO MARS..." (area 9, frame 7830),
+before the pipes. `scene-rows.ts` finds their picture in lines 51-239 (the title from 24): the
+camera window's lines 39-239 hold them whole but the title's top. The pack already keeps every
+frame's nametables, palette, sprites and CHR RAM, so the page draws them without a re-pack: a
+level's span reaches back to the frame after the level before it ends (the first from power-on),
+and its frames before its first one on the map are drawn as the game draws them, the window at the
+place the level starts. Inside a level the dark frames stay dark: there the game turns its picture
+off (`$32` = 0) for 6-14 frames as the camera jumps (§7), e.g. frames 5023-5032 and 12621-12631.
