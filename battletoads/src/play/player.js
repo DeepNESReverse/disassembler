@@ -12,6 +12,7 @@ import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage } from '/src/maps-run/run-page.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
+import { litOf, shownOf } from '/src/maps-run/shown.js';
 
 const W = 256, H = 240;
 const MAP = 2, FIELD_TOP = 6, OAM = 16, PAL = 272, NT = 304, CHR = 2352, X = 10544, Y = 10784, CTRL = 11024, LMASK = 11264;
@@ -34,6 +35,9 @@ const rgb = (i) => { const c = NES_RGB[i & 0x3f]; return 0xff000000 | ((c & 0xff
 const pal = (i) => state[PAL + i];
 const i16 = (lo, hi) => ((hi << 8) | lo) << 16 >> 16;
 
+/** Drawing a cutscene: the frame off the map drawn whole as the game shows it. */
+let scening = false;
+
 const run = {
   async load() {
     data = PUBLIC ? unpackTake(await gunzip('take.pack.gz')) : await gunzip(LEVELS + 'take.bin.gz');
@@ -44,7 +48,7 @@ const run = {
     keys = [];
     const s = new Uint8Array(size);
     const level = new Uint8Array(frames);
-    const shown = new Uint8Array(frames);
+    const flag = new Uint8Array(frames), lit = new Uint8Array(frames);
     let o = 10;
     for (let f = 0; f < frames; f++) {
       offsets[f] = o;
@@ -54,21 +58,27 @@ const run = {
       o += 2 + 2 * (data[o] | (data[o + 1] << 8));
       if (f % 600 === 0) keys.push(s.slice());
       level[f] = s[0];
-      shown[f] = s[1];
+      // The field on the map (the take's flag) and the picture lit (PPUMASK's background bit, a
+      // background colour not black): the page's shown below (shown.js).
+      flag[f] = s[1];
+      lit[f] = litOf(s[LMASK + 120], s.subarray(PAL, PAL + 16));
     }
-    // A map is played from the first frame its field lies on it to the last: the cards and fades
-    // between levels are left out; dark frames inside stay. Karnath's Lair's rooms come one after
+    // A map is played from the first frame its field lies on it to the last: the cards between
+    // levels lie outside, before the next level's span. Karnath's Lair's rooms come one after
     // another, each its own span.
     const spans = [];
     for (let f = 1; f < frames; f++) {
-      if (!shown[f] || !level[f]) continue;
+      if (!(flag[f] && lit[f]) || !level[f]) continue;
       const last = spans[spans.length - 1];
       if (last && last[0] === level[f]) last[2] = f;
       else spans.push([level[f], f, f]);
     }
     // One span a level: a map met twice (none here) keeps its first.
     const seen = new Set();
-    return { frames, spans: spans.filter((sp) => (seen.has(sp[0]) ? false : (seen.add(sp[0]), true))) };
+    const one = spans.filter((sp) => (seen.has(sp[0]) ? false : (seen.add(sp[0]), true)));
+    // Shown (shown.js): 1 the field on the map, 2 the game playing off it inside a span (never cut,
+    // drawn by scene), 0 dark, between the spans or before a span's first field frame.
+    return { frames, spans: one, shown: shownOf({ frames, spans: one, flag, lit }) };
   },
   seek(f) {
     const k = Math.floor(f / 600);
@@ -84,12 +94,14 @@ const run = {
   last: { x: 0, y: 0 },
   draw(f, ctx) {
     if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
-    if (!state[1]) {
+    // Off the map (a card, a fade) the window keeps its place, dark — unless it is drawn as a
+    // cutscene (scene below): then the game's own screen, the status bar too.
+    if (!state[1] && !scening) {
       px.fill(0xff000000);
       ctx.putImageData(image, 0, 0);
       return run.last;
     }
-    const top = state[FIELD_TOP];
+    const top = scening ? 0 : state[FIELD_TOP];
     const backdrop = rgb(pal(0));
     for (let line = 0; line < H; line++) {
       const row0 = line * W;
@@ -143,9 +155,18 @@ const run = {
       }
     }
     ctx.putImageData(image, 0, 0);
+    // Where the field lies on the map (a cutscene's place is the page's).
+    if (!state[1]) return run.last;
     const wide = MAPS[state[0] - 1]?.w >= 0x8000;
     run.last = { x: wide ? state[MAP] | (state[MAP + 1] << 8) : i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
     return run.last;
+  },
+  /** A frame off the map (the title, a level's card, a fade): the game's own screen. */
+  scene(f, ctx) {
+    scening = true;
+    run.draw(f, ctx);
+    scening = false;
+    return true;
   },
   writesOf(f, each) {
     let p = offsets[f];
