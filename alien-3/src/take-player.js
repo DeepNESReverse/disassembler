@@ -203,8 +203,9 @@ const run = {
       p += 2;
       for (let k = 0; k < count; k++, p += 3) pos[data[p] | (data[p + 1] << 8)] = data[p + 2];
       posAt.push(P.map((i) => pos[i]).join());
-      // The level fading in from black: every background colour still $0F.
-      dark[f] = BG.every((i) => pos[i] === 0x0f) ? 1 : 0;
+      // The level fading in or out: every background colour black ($0F, or $0D-$0F, $1D-$1F, $2E-$2F,
+      // $3E-$3F).
+      dark[f] = BG.every((i) => (pos[i] & 0x0f) >= 0x0e || (pos[i] & 0x2f) === 0x0d) ? 1 : 0;
     }
     const spans = raw.filter(([l]) => l < 12).map(([l, a, b]) => {
       let s = a, e = b;
@@ -218,7 +219,10 @@ const run = {
     const n = sdata[4] | (sdata[5] << 8) | (sdata[6] << 16) | (sdata[7] << 24);
     soffs = new Uint32Array(n);
     for (let f = 0, q = 8; f < n; f++) { soffs[f] = q; q += 2 + 2 * (sdata[q] | (sdata[q + 1] << 8)); }
-    return { frames, spans };
+    // Shown, for the shared page's cut (its cutscenes switch off): the frames not faded to black.
+    // The game's own screens between levels (the cards, the tallies) are not in this take — it
+    // holds the RAM the field is drawn from, not the PPU's — so there is no scene to play.
+    return { frames, spans, shown: dark.map((d) => 1 - d) };
   },
   seek(f) {
     const k = Math.floor(f / 600);
