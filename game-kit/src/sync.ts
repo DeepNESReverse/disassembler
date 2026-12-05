@@ -13,7 +13,8 @@
  *   off 0: first bad frame 5448, bad frames 23 of 48619
  * `--json <file>` also writes { firstBad, bad, frames, perFrame: [[frame, cells], …] }.
  */
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Machine } from './machine.ts';
 import { romFile } from './rom.ts';
@@ -88,5 +89,6 @@ m.nes.beforeVblank = () => {
   if (at % 5000 === 0 && !quiet) console.log(`frame ${at}: ${reported} bad frames so far`);
 };
 while (!done) m.frame(m.nes.buttons, m.buttons2);
+if (jsonOut) mkdirSync(dirname(jsonOut), { recursive: true });
 if (jsonOut) writeFileSync(jsonOut, JSON.stringify({ off, firstBad, bad: reported, frames: at - 3, perFrame }) + '\n');
 console.log(`off ${off}: first bad frame ${firstBad}, bad frames ${reported} of ${at - 3}`);
