@@ -118,3 +118,14 @@ cheapest (Tom Sawyer): 295 turns, $27. Wall clock 1.5 h from the link to the xro
 answers and the waits on them included. Where it went: a fresh session's context stayed under 300k
 (no /compact was run); ~11 M went into a TAS that could not be made to play (§2a) — the first thing
 to cut next time is that search, once the capture shows the run dying in a BizHawk movie.
+
+## 7. Debt (put aside by the user, 2026-12-05)
+
+- **Objects** (§5 of the skill): not started. The lead: header bytes [6-7] (→ `$CD/$CE`) look like
+  the object list's pointer (stage 2 `$AFE3`, stage 3 `$AD65`, stage 4 `$B2A9`, the boss room
+  `$B3BB`), but stage 1, its room and stage 5 have `00 00` there while stage 1 has enemies (the snail,
+  the balloons, the springs): a second way of placing them is to be found first. Any level loads on
+  the machine without a run (`src/load-level.ts`), so the lists can be proved level by level; the
+  pickups ($80-$BB) are already in the maps. Estimate: 100-200 turns, ~$8-15.
+- **Cheats** (§6): not started — the known codes first (GameHacking.org, Game Genie books, TCRF),
+  then ours. Without a run the clips would come from `load-level.ts` + held pads, not from the TAS.
