@@ -52,9 +52,6 @@
   <button data-view="p1">Lift</button>
   <button data-view="p2">Burning door</button>
   <button data-view="back">Back</button>
-  <button data-view="fire">Room: fire</button>
-  <button data-view="desk">Room: desk</button>
-  <button data-view="desk (corridor)">Room: desk (corridor)</button>
   <button id="live">🎮 Play here</button>
   <button id="play">▶ Run</button>
   <input id="seek" type="range" min="0" max="1" value="0" style="width:220px">
@@ -124,32 +121,9 @@
   // parallel to the corridors.
   const ROOM_SCALE = 48 / 46;
   const RDX = 196, RFOOT = 127;
-  const ROOMS = [
-    {
-      // The door x 1504-1535 of the front wall (z 0); the room behind it (z < 0), looked into along +x:
-      // its far wall at x 1536, facing −x, its right (+z) edge at the wall.
-      cols: 4352, name: 'fire',
-      at: () => `translate3d(${X(1536)}px, ${Y + 175 - RFOOT * ROOM_SCALE}px, ${-RDX * ROOM_SCALE}px) rotateY(-90deg) scale(${ROOM_SCALE})`,
-      view: { rx: -8, ry: 90, tx: -X(1536 - 200), zoom: 2.2, through: true, fade: true },
-    },
-    {
-      // The portraits' passage stands at x 1456 along z (−256 at its left end), its door x 208-239 at
-      // z −48…−17; the room past it (+x), looked into along +z: its far wall at z −17, facing −z, its
-      // right (−x) edge at the passage's wall.
-      cols: 4096, name: 'desk',
-      at: () => `translate3d(${X(DOORS[0]) + RDX * ROOM_SCALE}px, ${Y + DROP + 111 - RFOOT * ROOM_SCALE}px, -17px) rotateY(180deg) scale(${ROOM_SCALE})`,
-      view: { rx: -8, ry: 180, tx: -X(DOORS[0] + 140), zoom: 2.2, through: true },
-    },
-    {
-      // The same desk from the other copy's door (its x 1504-1535 on the back wall, z −256; the user's
-      // run, frame 2 856): as the fire is from the front wall, mirrored (the user) — square to the back
-      // wall, going in from it towards the front; looked into along −x: its far wall at x 1504, facing
-      // +x, its right (−z) edge on the back wall.
-      cols: 4096, name: 'desk (corridor)',
-      at: () => `translate3d(${X(1504)}px, ${Y + 175 - RFOOT * ROOM_SCALE}px, ${-DEPTH + RDX * ROOM_SCALE}px) rotateY(90deg) scale(${ROOM_SCALE})`,
-      view: { rx: -8, ry: -90, tx: -X(1504 + 200), zoom: 2.2, through: true, fade: true },
-    },
-  ];
+  // A room stands behind every door that leads into one (made below, from the links: each door its own
+  // copy, as each holds its own things), by the rule of its door's wall.
+  const ROOMS = [];
   // A room's picture without the black around it (the user). The three rooms are one box drawn three
   // ways; the desk's (4096) has it whole in grey, so its shape is found there — the black reached from
   // its edges (a fill) — and every room is cut to it (the fire's dark inside stays); same size, so the
@@ -198,11 +172,6 @@
     };
     pic.src = im.src;
   }
-  for (const r of ROOMS) {
-    clearAround(plane(src(r.cols), DEPTH, r.at()));
-    label(`room: ${r.name}`, `${r.at()} translate3d(20px, -50px, 0) scale(${1 / ROOM_SCALE})`);
-  }
-  label('door → room: desk', `translate3d(${X(DOORS[0]) - DEPTH + 222}px, ${Y + DROP - 60}px, 0) rotateY(-90deg)`);
   const front = plane(src(1536), W, `translate3d(${X(0)}px, ${Y}px, 0)`);
   front.style.opacity = '0.82';
   label('the start (columns 192-383)', `translate3d(${X(0)}px, ${Y + H + 8}px, 0)`);
@@ -219,7 +188,6 @@
   // to the middle.
   DOORS.forEach((d, k) => (VIEWS[`p${k}`] = { rx: -10, ry: 90, tx: -X(d), zoom: 1.6 }));
   // Looking through a room's door: straight at it, close.
-  for (const r of ROOMS) VIEWS[r.name] = r.view;
   function apply() {
     world.style.transform = `scale(${zoom}) rotateX(${rx}deg) rotateY(${ry}deg) translateX(${tx}px) translateY(${ty}px) translateZ(${DEPTH / 2}px)`;
   }
@@ -318,6 +286,8 @@
     world.append(el);
   }
   const links = (await (await fetch('/src/play/police-doors.json', { cache: 'no-store' })).json()) ?? [];
+  // And the ones gone through while playing here (kept in this browser).
+  try { links.push(...JSON.parse(localStorage.getItem('police-links') ?? '[]')); } catch { /* none kept */ }
   const seen = new Set(), roomDoors = new Set();
   let letter = 0;
   for (const { a, b } of links) {
@@ -393,6 +363,41 @@
   }
   paintDoors();
 
+  // ------------------------------------------------------------------ a room behind each room door
+  const ROOM_COLS = { cabinets: 3840, desk: 4096, fire: 4352 };
+  /** The door (ALL_DOORS) a link's end stands at: same place and floor, within 24 px. */
+  const snap = (end) => ALL_DOORS.find((d) => d.place === end.place && d.up === end.y < 160 && Math.abs(d.x - end.x) <= 24);
+  /** Where a room's picture stands for its door (see above: square to a half's wall, behind a passage). */
+  function roomPlace(d) {
+    const s = ROOM_SCALE, foot = d.up ? 63 : 175;
+    if (d.place === 'start half')
+      return { at: `translate3d(${X(d.x + 16)}px, ${Y + foot - RFOOT * s}px, ${-RDX * s}px) rotateY(-90deg) scale(${s})`, view: { rx: -8, ry: 90, tx: -X(d.x + 16 - 200), zoom: 2.2, through: true, fade: true } };
+    if (d.place === 'other half')
+      return { at: `translate3d(${X(d.x - 16)}px, ${Y + foot - RFOOT * s}px, ${-DEPTH + RDX * s}px) rotateY(90deg) scale(${s})`, view: { rx: -8, ry: -90, tx: -X(d.x - 16 + 200), zoom: 2.2, through: true, fade: true } };
+    const k = PASSAGE_NAMES.indexOf(d.place);
+    return { at: `translate3d(${X(DOORS[k]) + RDX * s}px, ${Y + DROP + 111 - RFOOT * s}px, ${-(DEPTH - d.x) + 15}px) rotateY(180deg) scale(${s})`, view: { rx: -8, ry: 180, tx: -X(DOORS[k] + 140), zoom: 2.2, through: true } };
+  }
+  let roomPics = {};
+  try { roomPics = JSON.parse(localStorage.getItem('police-rooms') ?? '{}'); } catch { /* none kept */ }
+  const roomByDoor = new Map();
+  function addRoom(d, type) {
+    const key = doorKey(d);
+    if (roomByDoor.has(key)) return roomByDoor.get(key);
+    const { at, view } = roomPlace(d);
+    const im = plane(roomPics[key]?.pic ?? src(ROOM_COLS[type]), DEPTH, at);
+    clearAround(im);
+    const r = { name: type, door: d, key, at: () => at, view, im };
+    ROOMS.push(r);
+    roomByDoor.set(key, r);
+    return r;
+  }
+  for (const { a, b } of links) {
+    const room = ROOM_NAMES.includes(a.place) ? a : ROOM_NAMES.includes(b.place) ? b : null;
+    if (!room) continue;
+    const d = snap(room === a ? b : a);
+    if (d) addRoom(d, room.place);
+  }
+
   // ------------------------------------------------------------------ the run on the scene
   // AKheon's TAS as the maps page has it (the kit's adapter, out/levels/take.bin.gz): each frame drawn
   // into a canvas that stands on the wall its place is on — the map's piece under the frame (maps.json:
@@ -449,15 +454,7 @@
       // The passages nearer the eye than this one stand in its way: faded while he is in it.
       passages.forEach((im, j) => (im.style.opacity = j === k ? '1' : '0.12'));
       if (follow.checked) ({ rx, ry, tx, zoom } = VIEWS[now]);
-    } else if (ROOMS.some((r) => r.cols === cols)) {
-      const r = ROOMS.find((q) => q.cols === cols);
-      canvas.style.transformOrigin = '0 0';
-      canvas.style.transform = `${r.at()} translate3d(${lx}px, 0, 1px)`;
-      now = r.name;
-      front.style.opacity = r.name === 'fire' ? '0.12' : '0.82';
-      passages.forEach((im) => (im.style.opacity = r.view.through ? '0.15' : '1'));
-      if (follow.checked) ({ rx, ry, tx, zoom } = r.view);
-    } else return void (canvas.style.display = 'none');
+    } else return void (canvas.style.display = 'none'); // the TAS goes into no room
     if (follow.checked && now !== where) for (const b of document.querySelectorAll('[data-view]')) b.classList.toggle('on', b.dataset.view === (now === 'back' ? '' : now));
     where = now;
     if (follow.checked) apply();
@@ -494,7 +491,7 @@
   const note = document.createElement('div');
   note.id = 'liveNote';
   document.body.append(note);
-  let game = null, lastLive = null, liveRoom = null;
+  let game = null, lastLive = null, liveRoom = null, pendingLink = null, roomVisit = null;
   const placeOfCam = (cam) => (cam < 1536 ? 'other half' : cam < 3072 ? 'start half' : cam < 3840 ? PASSAGE_NAMES[(cam - 3072) >> 8] : ROOM_NAMES[Math.min(2, (cam - 3840) >> 8)]);
   const localOf = (cam, x) => (cam < 1536 ? x : cam < 3072 ? x - 1536 : x - (cam < 3840 ? 3072 + ((cam - 3072) & ~255) : 3840 + Math.min(512, (cam - 3840) & ~255)));
   liveBtn.onclick = () => {
@@ -527,10 +524,21 @@
       const to = { place: where, x: localOf(cam, hx), y: hy };
       touch(from);
       if (!ROOM_NAMES.includes(from.place)) liveRoom = from;
-      setTimeout(() => (touch({ place: where, x: localOf(cam, ram[0x5d9] | (ram[0x5da] << 8)), y: hy }), paintDoors()), 0);
-      void to;
+      // The hero's place where he comes out is set a few frames on: the link kept then.
+      pendingLink = { from, to, at: d.frame };
+      if (ROOM_NAMES.includes(where) && !ROOM_NAMES.includes(from.place)) roomVisit = { door: snap(from), type: where, at: d.frame };
       try { localStorage.setItem('police-been', JSON.stringify([...been])); } catch { /* not kept */ }
       paintDoors();
+    }
+    if (pendingLink && d.frame - pendingLink.at >= 24) {
+      const { from } = pendingLink;
+      const to = { place: where, x: localOf(cam, hx), y: hy };
+      touch(to);
+      paintDoors();
+      const kept = (() => { try { return JSON.parse(localStorage.getItem('police-links') ?? '[]'); } catch { return []; } })();
+      kept.push({ a: from, b: to, n: 1 });
+      try { localStorage.setItem('police-links', JSON.stringify(kept)); } catch { /* not kept */ }
+      pendingLink = null;
     }
     lastLive = { cam, x: hx, y: hy };
     note.textContent = `${where}, x ${localOf(cam, hx)} — been: ${[...doorEls.keys()].filter((k) => k !== EXIT && been.has(k)).length} of ${doorEls.size - 1} doors`;
@@ -553,10 +561,23 @@
       passages.forEach((im, j) => (im.style.opacity = j === k ? '1' : '0.12'));
       if (follow.checked) ({ rx, ry, tx, zoom } = VIEWS[`p${k}`]), apply();
     } else {
-      // A room: the one of its name behind the door last gone through, else the first of the name.
-      const cands = ROOMS.filter((r) => r.name.startsWith(where));
-      const r = cands.find((q) => liveRoom && (q.name.includes('corridor') ? liveRoom.place === 'other half' : liveRoom.place !== 'other half')) ?? cands[0];
-      if (!r) return void (canvas.style.display = 'none');
+      // A room: the copy behind the door gone through (made now if it is new). Half a second in, its
+      // picture is taken from the game — with the things lying in it — and kept for that door.
+      const door = roomVisit?.door ?? (liveRoom && snap(liveRoom));
+      if (!door) return void (canvas.style.display = 'none');
+      const r = addRoom(door, where);
+      if (roomVisit && d.frame - roomVisit.at >= 30) {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 208;
+        c.getContext('2d').drawImage(canvas, 0, 0);
+        const pic = c.toDataURL();
+        roomPics[r.key] = { type: where, pic };
+        try { localStorage.setItem('police-rooms', JSON.stringify(roomPics)); } catch { /* not kept */ }
+        r.im.src = pic;
+        clearAround(r.im);
+        roomVisit = null;
+      }
       canvas.style.transformOrigin = '0 0';
       canvas.style.transform = `${r.at()} translate3d(0, 0, 1px)`;
       if (follow.checked) ({ rx, ry, tx, zoom } = r.view), apply();

@@ -26,7 +26,11 @@ const page = mountRunPage({
   spans: MARKS?.spans,
   levelWord: 'level',
   levels: MAPS.map((l) => ({ n: l.n, label: l.label })),
-  image: (n) => ({ w: MAPS[n - 1].w, h: MAPS[n - 1].h, pieces: MAPS[n - 1].pieces.map((p) => ({ src: LEVELS + p.src, x: p.x, y: p.y, w: p.w, h: p.h })) }),
+  // A level the take names but the maps do not (0 between levels): the first map, not a throw.
+  image: (n) => {
+    const l = MAPS[n - 1] ?? MAPS[0];
+    return { w: l.w, h: l.h, pieces: l.pieces.map((p) => ({ src: LEVELS + p.src, x: p.x, y: p.y, w: p.w, h: p.h })) };
+  },
   field: run.field,
   zoom: 'fitw',
   run,
