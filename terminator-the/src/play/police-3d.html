@@ -516,6 +516,7 @@
   }
   const itemEls = [];
   for (const r of ROOMS) {
+    if (r.name === 'fire') continue; // not compared (above): no count
     thingsOf(r).then((boxes) => {
       for (const q of boxes) {
         const el = document.createElement('div');
