@@ -21,3 +21,37 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
     `~/roms/tas/Alfred Chicken (USA) (iNES).nes` (MD5 `7d98e58e94078ab768a7ed3042f04501`).
   - Converted by `~/disassembler/game-kit/bin/bk2-to-fm2.mjs` (Predator's converter made general),
     `LEAD=1` (one empty frame in front), no `MEND` yet.
+
+## 2. The capture
+
+`capture.sh` with the iNES copy: frames 1..41010 captured (`fceux/movie_capture.play.txt`, the last
+`f` line = the movie's length). **The movie as converted (LEAD=1, no MEND) does not play the game
+through in FCEUX**: level 1 starts near frame 430, Alfred is lost there, the game is over by ~4 950
+(title, "last score 000050") and the rest of the movie restarts and loses again (titles at ~12 350,
+~18 750, ~31 700, 41 009). The level index `$AB` is 0 on every frame of the capture. The conversion
+is being lined up (LEAD/MEND), see §3.
+
+## 3. In step
+
+`npm run sync -- --quiet` on the movie above: `off 0: first bad frame 8, bad frames 138 of 41008` —
+each bad frame one cell, all scratch zero page ($0051-$0055, $0076), back the next frame; the last
+at 37 188. So this NES plays the capture as FCEUX did (and loses the same way): the search for the
+right conversion runs on this NES.
+
+## 4. The level format (bank 0, the loader `$D05C`)
+
+- **Stages** (`src/experiments/stage-table.ts`): `$C679` takes stage `$93`, pointer `$8263 + 2·$93`
+  to a 73-byte record; bytes 0-3 → `$60 $61 $5E $5F` (start place), byte 4 → `$98` and is pushed as
+  the **map level** for `$D05C` (`$C6AA PHA`, `$C6CB PLA`). Six records ($826F … $83AC): map levels
+  00, 10, 03, 0A, 15, 06.
+- **Levels** (`src/experiments/level-table.ts`): `$D05C` with A = level → `$AB`; header pointer
+  `$83B9,X` / `$83D1,X`, the map's PRG bank `$83E9,X` → `$AC` (24 entries). The 12-byte header:
+  [0] song (`JSR $CE3B`: bank 6's driver at `$8000`), [1-2] map pointer → `$25/$26`, [3] width shift
+  (row length `$23` = 8 << n metatiles), [4] height in metatiles → `$24`, [5] → `$0F`, [6-7] → `$CD/$CE`,
+  [8-9] → `$01AF/$01B0`, [10] → `$072C`, [11] the theme → `$1A`.
+- **Theme** `$1A` (`$D139`): CHR source bank `$8C95,X`; an 8-byte record at `$8C9B + 8·X`: [0-1] the
+  CHR data (copied by `$FDE9`, length `$03A4`?), [4-5] the metatile tables → `$29`, then `$2B/$2D/$2F`
+  = +`$F0` each (top-left, top-right, bottom-left, bottom-right tile of 240 metatiles), [6-7] → `$27/$28`.
+- **The map**: one byte per 16×16 metatile, rows of `$23` bytes from `$25/$26` in bank `$AC`
+  (`$D330-$D3D0` draws a screen: `($21) = map + $31 + row·$23`). Bytes `$80-$BB` are pickups:
+  `$DBB7` draws 0 instead once bit (b−$80) of `$009D…` is set (collected).
