@@ -98,3 +98,23 @@ bonus room 5 is behind a door of every stage (2 is the same map, left out); 4 (t
 are behind no door. 23 maps on the page, `src/maps.ts` ORDER: "Stage N", "Stage N, room k" (the game
 names only its stages: the card "stage 1"), "Bonus", "Level 4", "Level 6". The page: `maps-alfred-chicken`
 (:4321; started from Bash on 2026-12-05 — the app's five preview slots were taken).
+
+## 6. What this run cost (/game-v2 in a fresh session; 2026-12-05)
+
+Measured from the session's transcript as COST.md and Sky Shark's §6 (turns = model calls, context =
+tokens read per call). Maps only (the user's choice after both TASes failed), no objects, no hacks.
+
+| Part | Turns | Mean / peak context | Tokens read | Output |
+|---|---|---|---|---|
+| Main session (from the link to the xrom commit) | 195 | 196k / 301k | 38.3 M | 103k |
+| Subagent: the desync search (LEAD/MEND/flags) | 86 | 128k / 180k | 11.0 M | 56k |
+| Subagent: TASVideos lookup | 5 | 21k / 29k | 0.1 M | 3k |
+| Subagent: Twilight's bio | 5 | 64k / 68k | 0.3 M | 3k |
+| **All** | **291** | | **49.7 M** | **165k** |
+
+About $14-16 at the earlier runs' ratio ($0.28-0.32 per million read) — Sky Shark (maps only, no
+TAS, a session carrying ~400k from building the kit): 355 turns, 92.7 M, $27-30; the old /game's
+cheapest (Tom Sawyer): 295 turns, $27. Wall clock 1.5 h from the link to the xrom commit, the user's
+answers and the waits on them included. Where it went: a fresh session's context stayed under 300k
+(no /compact was run); ~11 M went into a TAS that could not be made to play (§2a) — the first thing
+to cut next time is that search, once the capture shows the run dying in a BizHawk movie.
