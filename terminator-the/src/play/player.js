@@ -8,6 +8,18 @@ import { ppuRun, sectionTicks, fetchJson, SECTION_TICKS_CSS, LEVELS, PUBLIC } fr
 
 const MAPS = (await fetchJson('maps.json')).levels;
 const MARKS = await fetchJson('run-marks.json');
+// Marks the take cannot give (it marks only frames on the map): in "Los Angeles, 1984 — part 4" the
+// TAS climbs out of a ladder through a wall and the next room's graphics come out garbled (AKheon's
+// notes to 1725M); src/check.ts: frames 11 579-11 784 under 1 % of the map, 11 785 on it again.
+const NOTES = { 9: [['glitch: the room garbled', 11579], ['the room drawn again', 11785]] };
+if (MARKS?.sections)
+  for (const [n, add] of Object.entries(NOTES)) MARKS.sections[n] = [...(MARKS.sections[n] ?? []), ...add].sort((a, b) => a[1] - b[1]);
+// A section is the record (src/place.ts): records 0-3 are the underground's floors, bottom up; any
+// other level is one record, its mark the run's start there.
+const tickNames = {
+  name: (k) => (typeof k === 'string' ? k : k < 4 ? `floor ${k + 1}` : 'start'),
+  short: (k) => (typeof k === 'string' ? '!' : k < 4 ? `${k + 1}` : '▸'),
+};
 // The field: lines 32-239, under the status bar (game.json maps.fieldTop; src/camera.ts).
 const run = ppuRun({ top: 32, h: 208 });
 
@@ -26,6 +38,6 @@ const page = mountRunPage({
   trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by AKheon (TASVideos 1725M), played in FCEUX and replayed here frame for frame' },
   runTitle: 'AKheon&#39;s TAS as the game plays it: the camera window shows the game&#39;s field (as the PPU draws it, from our replay of the movie)',
   css: SECTION_TICKS_CSS,
-  onPick: () => setTimeout(() => sectionTicks(page, MARKS)),
+  onPick: () => setTimeout(() => sectionTicks(page, MARKS, tickNames)),
 });
-sectionTicks(page, MARKS);
+sectionTicks(page, MARKS, tickNames);
