@@ -87,3 +87,14 @@ are left in a frame, not only on which frame a press lands.
 - **The older publication 3459M** (link_7777, BizHawk 1.12.1, 41 591 rows, the same SHA-1) on this
   NES (`movie-play.ts`, `deaths.ts`): LEAD=1 dies at 909; LEAD=0/2 miss the title's Start (the game
   starts ~4 500) and die at 5 131 in stage 1; game over by 9 000. Both TASes need NesHawk's timing.
+
+## 5. Maps only (the user's choice, 2026-12-05)
+
+Neither TAS plays through (§2a), so the page has no run (game.json `maps.run` false, `src/play/player.js`
+as Sky Shark's). The stage records (`src/experiments/stage-table.ts`): the start [y, x, level, $0E],
+a count, then 6-byte door entries of the same shape. Five stages: maps 0, 16, 3, 10, 21; their rooms
+(the doors' levels) 1 | 17 20 18 19 | 7 8 9 | 12 11 14 15 13 | 23 22 (22: the Monster Masher); the
+bonus room 5 is behind a door of every stage (2 is the same map, left out); 4 (the starry sky) and 6
+are behind no door. 23 maps on the page, `src/maps.ts` ORDER: "Stage N", "Stage N, room k" (the game
+names only its stages: the card "stage 1"), "Bonus", "Level 4", "Level 6". The page: `maps-alfred-chicken`
+(:4321; started from Bash on 2026-12-05 — the app's five preview slots were taken).
