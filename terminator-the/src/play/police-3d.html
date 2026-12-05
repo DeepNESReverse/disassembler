@@ -39,6 +39,13 @@
   #game { position: fixed; right: 12px; bottom: 12px; width: 512px; height: 480px; border: 2px solid var(--accent); border-radius: 8px; background: #000; z-index: 5; display: none; }
   #game.on { display: block; }
   #liveNote { position: fixed; left: 16px; bottom: 12px; z-index: 5; font: 600 15px system-ui; color: var(--accent); text-shadow: 0 1px 2px #000; }
+  #panel { position: fixed; top: 52px; left: 16px; z-index: 4; background: color-mix(in srgb, var(--bg) 88%, transparent); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 13px; display: grid; gap: 4px; }
+  #panel .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  #panel b { width: 70px; color: var(--dim); font-weight: 600; }
+  #panel label { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; }
+  .plane.hl { filter: drop-shadow(0 0 4px #ffd43b) drop-shadow(0 0 10px #ffd43b) brightness(1.25); }
+  .item { position: absolute; border: 2px solid #ff4dff; border-radius: 3px; box-shadow: 0 0 6px #ff4dff; pointer-events: none; display: none; }
+  .itemCount { position: absolute; font: 700 18px system-ui; color: #ff4dff; text-shadow: 0 1px 2px #000; white-space: nowrap; pointer-events: none; display: none; }
   #frame { position: absolute; image-rendering: pixelated; outline: 2px solid var(--accent); backface-visibility: visible; transform-origin: 0 0; }
   .label { position: absolute; font-size: 22px; font-weight: 600; color: var(--accent); white-space: nowrap; transform-style: preserve-3d; pointer-events: none; text-shadow: 0 1px 2px #000a; }
 </style>
@@ -59,6 +66,25 @@
   <label><input id="follow" type="checkbox" checked> follow</label>
   <span id="note">drag to turn · Space + drag to move · wheel to zoom</span>
 </header>
+<div id="panel">
+  <div class="row"><b>Rooms</b>
+    <label><input type="checkbox" data-room="desk" checked> desk</label>
+    <label><input type="checkbox" data-room="cabinets" checked> cabinets</label>
+    <label><input type="checkbox" data-room="fire" checked> fire</label>
+  </div>
+  <div class="row"><b>Highlight</b>
+    <label><input type="radio" name="hl" value="" checked> none</label>
+    <label><input type="radio" name="hl" value="desk"> desk</label>
+    <label><input type="radio" name="hl" value="cabinets"> cabinets</label>
+    <label><input type="radio" name="hl" value="fire"> fire</label>
+  </div>
+  <div class="row"><b>Show</b>
+    <label><input type="checkbox" id="showItems"> things in rooms</label>
+    <label><input type="checkbox" id="showJumps" checked> teleports</label>
+    <label><input type="checkbox" id="showPassages" checked> passages</label>
+    <label><input type="checkbox" id="showLabels" checked> captions</label>
+  </div>
+</div>
 <div id="view"><div id="world"></div></div>
 <script type="module">
   import { ppuRun, fetchJson } from '/libs/kit/maps/adapter.js';
@@ -447,6 +473,94 @@
   }
   // A door into a room has no mark (the user): its room stands behind it.
   for (const k of roomByDoor.keys()) doorEls.get(k)?.remove(), doorEls.delete(k);
+
+  // ------------------------------------------------------------------ the panel over the scene
+  // Rooms of a kind shown or hidden, a kind lit; the things lying in the rooms framed — each room's
+  // picture against its kind's empty room from the cartridge (src(ROOM_COLS)): what differs is a
+  // thing (the hearts…), framed by the pixels' boxes (8 px apart joined); the teleports, the passages,
+  // the captions shown or not. (The headless shots: every room of a kind holds the same — the desk one
+  // heart, the cabinets three.)
+  const loadPix = (url) => new Promise((done) => {
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 208;
+      c.getContext('2d').drawImage(im, 0, 0);
+      done(c.getContext('2d').getImageData(0, 0, 256, 208).data);
+    };
+    im.onerror = () => done(null);
+    im.src = url;
+  });
+  const empty = {};
+  async function thingsOf(r) {
+    const pic = roomPics[r.key]?.pic;
+    // The fire burns (its flames move): no empty room to tell things from — not compared.
+    if (!pic || r.name === 'fire') return [];
+    const { w: sw, out } = await roomShape;
+    empty[r.name] ??= loadPix(src(ROOM_COLS[r.name]));
+    const [a, b] = await Promise.all([loadPix(pic), empty[r.name]]);
+    if (!a || !b) return [];
+    // Different pixels, gathered into boxes: a pixel joins a box it is within 8 px of.
+    const boxes = [];
+    for (let y = 0; y < 208; y++)
+      for (let x = 0; x < 256; x++) {
+        const i = (y * 256 + x) * 4;
+        if (x >= sw || out[y * sw + x]) continue; // outside the room (the hero left under it)
+        if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) < 40) continue;
+        const bx = boxes.find((q) => x >= q.x0 - 8 && x <= q.x1 + 8 && y >= q.y0 - 8 && y <= q.y1 + 8);
+        if (bx) (bx.x0 = Math.min(bx.x0, x)), (bx.x1 = Math.max(bx.x1, x)), (bx.y0 = Math.min(bx.y0, y)), (bx.y1 = Math.max(bx.y1, y));
+        else boxes.push({ x0: x, x1: x, y0: y, y1: y });
+      }
+    return boxes.filter((q) => (q.x1 - q.x0 + 1) * (q.y1 - q.y0 + 1) >= 16);
+  }
+  const itemEls = [];
+  for (const r of ROOMS) {
+    thingsOf(r).then((boxes) => {
+      for (const q of boxes) {
+        const el = document.createElement('div');
+        el.className = 'item';
+        el.style.width = q.x1 - q.x0 + 4 + 'px';
+        el.style.height = q.y1 - q.y0 + 4 + 'px';
+        el.style.transformOrigin = '0 0';
+        el.style.transform = `${r.at()} translate3d(${q.x0 - 2}px, ${q.y0 - 2}px, 2px)`;
+        world.append(el);
+        itemEls.push(el);
+      }
+      const n = document.createElement('div');
+      n.className = 'itemCount';
+      n.textContent = `${boxes.length} ${boxes.length === 1 ? 'thing' : 'things'}`;
+      n.style.transformOrigin = '0 0';
+      n.style.transform = `${r.at()} translate3d(60px, 8px, 2px)`;
+      world.append(n);
+      itemEls.push(n);
+      showItems();
+    });
+  }
+  const showItems = () => {
+    const on = document.getElementById('showItems').checked;
+    for (const el of itemEls) el.style.display = on ? 'block' : 'none';
+  };
+  document.getElementById('showItems').onchange = showItems;
+  function paintRooms() {
+    const hl = document.querySelector('input[name=hl]:checked').value;
+    for (const r of ROOMS) {
+      const on = document.querySelector(`[data-room="${r.name}"]`).checked;
+      r.im.style.display = on ? '' : 'none';
+      r.im.classList.toggle('hl', r.name === hl);
+    }
+  }
+  for (const el of document.querySelectorAll('[data-room], input[name=hl]')) el.onchange = paintRooms;
+  document.getElementById('showJumps').onchange = (e) => {
+    for (const el of document.querySelectorAll('.mark, .link, .door')) el.style.visibility = e.target.checked ? '' : 'hidden';
+  };
+  document.getElementById('showPassages').onchange = (e) => {
+    for (const im of [...passages, ...passageCopies.map((c) => c.im)]) im.style.visibility = e.target.checked ? '' : 'hidden';
+  };
+  document.getElementById('showLabels').onchange = (e) => {
+    for (const el of document.querySelectorAll('.label')) el.style.visibility = e.target.checked ? '' : 'hidden';
+  };
+  paintRooms();
 
   // ------------------------------------------------------------------ the run on the scene
   // AKheon's TAS as the maps page has it (the kit's adapter, out/levels/take.bin.gz): each frame drawn
