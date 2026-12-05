@@ -18,6 +18,15 @@
    ]
   },
   {
+   "id": "one-hit",
+   "name": "One hit kills",
+   "note": "A punch, a kick or a shot takes $80 of the health, not $18 / $1E: the police fall at once.",
+   "genie": [
+    "EAXUOKAP",
+    "EAKUOUTP"
+   ]
+  },
+  {
    "id": "start-0",
    "name": "Start: The Skynet base: sewer 1",
    "pick": "start",

@@ -83,6 +83,11 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   frame 2 200 of the TAS: a heart lost without, all 8 full with. Found by hand in the player's
   recorded screens (127 → 111 → … → 15, a heart emptied each time). `$055B` is not the health (8 → 4
   over the TAS's start, no heart lost; likely the grenades).
+- **One hit kills**: `EAXUOKAP EAKUOUTP` — the hero's hits take $80, not $18 ($BC25-$BC2A, a punch or
+  a kick) / $1E ($BB34-$BB4A), from the struck one's health `$0701,Y` (every object's: `$0701` the
+  hero's, a policeman comes with $4F at $B4D3: four punches); under 0 is dead ($B1EE, $B813: BMI).
+  The TAS's first punch on a policeman, frame 7 313: $4F → $37 without, → $CF with (codes on from 7 300).
+  Shots in 2029 kill at once with it too.
 - **Record 11's second room by hand** (the user, 2026-12-05, "Record screens" in the player, ~/.cache/
   xrom-player/snapshots/…/2026-12-05T19-31-53-475Z.jsonl, src/experiments/snapshots-check.ts): at the
   camera 256 (frame 4 744 on) all 32 of the room's columns stand whole in the nametables — the room

@@ -5,6 +5,14 @@
  */
 import { writeFileSync } from 'node:fs';
 
+import { encode } from '../libs/kit/src/game-genie.ts';
+
+/** The hero's hits as $80 off the struck one's health, not $18 / $1E (cheats-prove.ts): one hit kills. */
+export const ONE_HIT = [
+  { address: 0xbc29, value: 0x80, compare: 0x18 },
+  { address: 0xbb49, value: 0x80, compare: 0x1e },
+];
+
 // The parts as the maps page names them (src/maps.ts, src/play/player.js), by record.
 const PARTS = [
   'The Skynet base: sewer 1', 'The Skynet base: sewer 2', 'The Skynet base: sewer 3', 'The Skynet base: sewer 4',
@@ -19,6 +27,12 @@ const cheats = [
     name: 'No damage',
     note: 'The health ($0701, 8 hearts) held full.',
     ram: [{ address: '$0701', value: 0x7f }],
+  },
+  {
+    id: 'one-hit',
+    name: 'One hit kills',
+    note: 'A punch, a kick or a shot takes $80 of the health, not $18 / $1E: the police fall at once.',
+    genie: ONE_HIT.map(encode),
   },
   ...PARTS.map((part, rec) => ({
     id: `start-${rec}`,

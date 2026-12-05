@@ -9,6 +9,8 @@
  *   node --experimental-strip-types --no-warnings src/experiments/cheats-prove.ts
  */
 import { Run } from '../../libs/kit/src/run.ts';
+import { encode, gameGenie } from '../../libs/kit/src/game-genie.ts';
+import { ONE_HIT } from '../cheats.ts';
 import { decodeColumn, record } from '../level.ts';
 
 
@@ -40,3 +42,20 @@ for (const on of [false, true]) {
   const hearts = Array.from({ length: 8 }, (_, k) => (v[2 * 32 + 10 + k] === 0x2a ? '♥' : v[2 * 32 + 10 + k] === 0x0d ? '·' : '?')).join('');
   console.log(`${on ? 'with $0701 held at $7F' : 'without'}: frame 2200 hearts ${hearts}, $0701 in RAM ${run.m.ram[0x701].toString(16)}`);
 }
+
+// One hit kills: the hero's hits take $18 (a punch or a kick, $BC25-$BC2A) or $1E ($BB34-$BB4A) from
+// the struck one's health $0701,Y; a policeman comes with $4F ($B4D3), so four punches. With both made
+// $80 the first hit leaves any health under 0 (dead, $B1EE/$B813: BMI). The TAS's first punch on a
+// policeman: frame 7 313, $0705 $4F → $37 without, → negative with.
+for (const on of [false, true]) {
+  const run = new Run();
+  // Switched on just before (from the start the run parts earlier: the shots of 2029 kill at once too).
+  run.to(7300);
+  if (on) gameGenie(run.m, ONE_HIT);
+  run.to(7312, { replay: true });
+  const before = run.m.ram[0x705];
+  run.to(7313, { replay: true });
+  const after = run.m.ram[0x705];
+  console.log(`${on ? `with ${ONE_HIT.map(encode).join(' ')}` : 'without'}: frame 7313 $0705 ${before.toString(16)} → ${after.toString(16)}${after & 0x80 ? ' (dead)' : ''}`);
+}
+
