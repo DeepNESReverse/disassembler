@@ -100,6 +100,9 @@ const scenes = {};
 let show3d = true;
 function sceneAt(f) {
   const file = PUBLIC ? null : SCENES[MAPS[page.cur - 1]?.label];
+  // The 3D switch only on a level that has a scene.
+  const sw = document.getElementById('v3d');
+  if (sw) sw.style.display = file ? '' : 'none';
   for (const [k, fr] of Object.entries(scenes)) fr.style.display = k === file && show3d ? 'block' : 'none';
   if (!file || !show3d) return;
   let fr = scenes[file];
@@ -125,6 +128,7 @@ if (!PUBLIC) {
     sceneAt();
   };
   document.getElementById('lvlNav')?.after(b);
+  sceneAt();
 }
 
 // The workshop only (never on xrom, PUBLIC): a button beside the level picker that copies the
