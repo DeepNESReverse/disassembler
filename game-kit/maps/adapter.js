@@ -39,7 +39,11 @@ const i16 = (lo, hi) => (((hi << 8) | lo) << 16) >> 16;
  * The run for mountRunPage. `top`: the field's first line (under a status bar), `h` its lines
  * (240 - top by default). The run's `field` is { w: 256, h } for mountRunPage's `field`.
  */
-export function ppuRun({ top = 0, h = 240 - top } = {}) {
+// `perVisit` (Defenders of Dynatron City, 2026-12-05; game.json `maps.spansPerVisit` packs the same):
+// a span for each visit of a level — the run back on a street it left — not one from the level's
+// first frame to its last on the map, which would play every place between two visits inside the
+// first one's frame as its cutscenes. Off: as before.
+export function ppuRun({ top = 0, h = 240 - top, perVisit = false } = {}) {
   const W = 256, TOP = top, H = h;
   let image, px;
   const bgOpaque = new Uint8Array(W * H);
@@ -118,7 +122,18 @@ export function ppuRun({ top = 0, h = 240 - top } = {}) {
         if (field[f] && st[0] && !startAt.has(st[0])) startAt.set(st[0], { frame: f, x: i16(st[MAP], st[MAP + 1]), y: i16(st[MAP + 2], st[MAP + 3]) });
       });
       onMap = [...startAt].map(([n, a]) => [n, a.frame, last.get(n)]).sort((p, q) => p[1] - q[1]);
-      const spans = [...first].map(([n, a]) => [n, a, last.get(n)]).sort((p, q) => p[1] - q[1]);
+      let spans = [...first].map(([n, a]) => [n, a, last.get(n)]).sort((p, q) => p[1] - q[1]);
+      if (perVisit) {
+        // A visit opens where the level turns to another; it ends at its last frame on the map.
+        const visits = [];
+        for (let f = 1; f < frames; f++) {
+          if (!level[f]) continue;
+          const v = visits[visits.length - 1];
+          if (!v || v[0] !== level[f]) visits.push([level[f], f, -1]);
+          if (field[f]) visits[visits.length - 1][2] = f;
+        }
+        spans = visits.filter((v) => v[2] >= 0);
+      }
       const shown = shownOf({ frames, spans, flag, lit });
       return { frames, spans, shown };
     },

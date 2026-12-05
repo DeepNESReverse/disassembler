@@ -17,7 +17,8 @@ if (new URLSearchParams(location.search).get('view') === 'run' && !/level=\d+/.t
 const OBJECTS = await fetchJson('objects.json');
 // The field: the lines under the status bar (game.json maps.fieldTop) — change both numbers.
 // The field is 24 rows (192 lines); the status bar under it is a raster split at line 190 (STATUS §4).
-const run = ppuRun({ top: 0, h: 192 });
+// A span per visit (game.json maps.spansPerVisit): the run comes back to C Street, 1st Ave and others.
+const run = ppuRun({ top: 0, h: 192, perVisit: true });
 
 const OBJ_CSS = '#objLayer{position:absolute;left:0;top:0;pointer-events:none}#objLayer img,#objLayer i{position:absolute;image-rendering:pixelated;pointer-events:auto}#objLayer img.list{filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 2px #f2b36b)}#objLayer img.script{filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 3px #ff7ad9)}#objLayer img.run{filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 3px #6bc8f2)}#objLayer i{box-sizing:border-box;border:2px solid #f2b36b;border-radius:50%;color:#fff;background:#0008;font:600 9px system-ui;font-style:normal;text-align:center}#objLayer i.script{border-color:#ff7ad9}#objLayer i.run{border-color:#6bc8f2}';
 
