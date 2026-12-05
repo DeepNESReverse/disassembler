@@ -26,11 +26,35 @@
     "levelCell": "80",
     "place": "src/place.ts",
     "player": "src/play/player.js",
-    "objects": "src/kinds-public.ts"
+    "objects": "src/kinds-public.ts",
+    "fieldLines": 192
   },
   "finish": {
     "previews": {
-      "runFrom": 600
+      "runFrom": 1300,
+      "mapsCard": {
+        "canvas": [
+          1792,
+          1078
+        ],
+        "scale": 0.4,
+        "quality": 82,
+        "pieces": [
+          {
+            "src": "city.png",
+            "crop": [
+              0,
+              200,
+              1792,
+              1078
+            ],
+            "at": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
     },
     "vgmaps": true
   }
