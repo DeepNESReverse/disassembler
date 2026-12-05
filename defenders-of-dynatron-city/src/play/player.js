@@ -8,6 +8,11 @@ import { ppuRun, sectionTicks, fetchJson, SECTION_TICKS_CSS, LEVELS, PUBLIC } fr
 
 const MAPS = (await fetchJson('maps.json')).levels;
 const MARKS = await fetchJson('run-marks.json');
+// The Run chapter (the site's frame passes `?view=run`) opens where the run begins, C Street, not on
+// level 1 — the whole city, which the run never plays on (its frames are on the streets' own levels).
+// The page follows `#level=n` (run-page.js); an address that names a level keeps it.
+if (new URLSearchParams(location.search).get('view') === 'run' && !/level=\d+/.test(location.hash) && MARKS?.spans?.length)
+  history.replaceState(null, '', `${location.pathname}${location.search}#level=${MARKS.spans[0][0]}`);
 // The things in each area (src/objects.ts → out/levels/objects.json), keyed by the area `$80`.
 const OBJECTS = await fetchJson('objects.json');
 // The field: the lines under the status bar (game.json maps.fieldTop) — change both numbers.
