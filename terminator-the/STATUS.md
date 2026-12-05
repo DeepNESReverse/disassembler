@@ -59,4 +59,12 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   0-3 glued one over another (the hero leaves each at its top and comes into the next at its bottom,
   same x; no shared rows). Named by the texts' words (the user's choice): The Skynet base (parts
   1-5), Los Angeles, 1984 (1-4), Hot pursuit, The police station, Get out of here, The factory (1-2).
+- **The drives** (records 5, 6): 128 columns (4096 px) of one fence-and-helicopter stretch over and
+  over, as the cartridge has them (the user: fine as the game holds it). The sky band (screen lines
+  31-81) scrolls apart from the ground (lines 82-239, = `$0738`): frame 5 400 sky 16 / ground 100,
+  frame 5 500 345 / 319 — the camera window's sky does not sit on the map's.
+- **Shown** (src/place.ts): a level is loaded once `$05BF/$05C0` holds any record's column table (the
+  TAS's ladder skip loads record 1's pointers in record 2, frames 2 508-2 678), and a frame stands on
+  the map from 30 % of the field (the half-drawn room after the skip, record 3). The sewer under the
+  ruins at x 1264 (maps.ts). take-pack: 21 025 of 22 741 frames on the maps.
 - **The hero**: `$05D9/$05DA` his x on the record's map, `$05E6` his screen y (horizontal records).
