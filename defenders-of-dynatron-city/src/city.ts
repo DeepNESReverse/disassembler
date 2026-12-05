@@ -14,7 +14,8 @@
  * left (its start, the 1ST AVE corner, at the bottom; its sky to the west), as the map draws streets
  * upright. Where they cross, the streets are drawn over the avenues (an avenue loses 192 px of each
  * 512-px block, a street would lose 192 of each 256 the other way round).
- *   node --experimental-strip-types --no-warnings src/city.ts   → out/levels/city.png (+ city.json)
+ * The sewers under them are laid out the same way (the map's marker uses the same formula there).
+ *   node --experimental-strip-types --no-warnings src/city.ts   → out/levels/city.png, sewers.png (+ .json)
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
@@ -45,16 +46,17 @@ export const AVENUES = [
 /** Where each area's picture lies on the city (its top-left, size, and whether it is turned). */
 export interface CityPiece { id: number; name: string; x: number; y: number; w: number; h: number; turned: boolean }
 
-export function layout(pad = 32) {
+/** `under` 1: the sewers under each (area + 1, the same marker formula: `$A150`, STATUS §4). */
+export function layout(pad = 32, under = 0) {
   const pieces: CityPiece[] = [];
   for (const s of STREETS) {
-    const { w } = draw(areaAt(s.id));
+    const { w } = draw(areaAt(s.id + under));
     // Turned a quarter left: the picture's x runs up (Y = BOTTOM − s), its y runs east.
-    pieces.push({ id: s.id, name: s.name, x: s.mapX * SCALE - WALK, y: BOTTOM - w, w: 192, h: w, turned: true });
+    pieces.push({ id: s.id + under, name: under ? `Sewers under ${s.name}` : s.name, x: s.mapX * SCALE - WALK, y: BOTTOM - w, w: 192, h: w, turned: true });
   }
   for (const a of AVENUES) {
-    const { w } = draw(areaAt(a.id));
-    pieces.push({ id: a.id, name: a.name, x: a.mapX0 * SCALE, y: a.mapY * SCALE - WALK, w, h: 192, turned: false });
+    const { w } = draw(areaAt(a.id + under));
+    pieces.push({ id: a.id + under, name: under ? `Sewers under ${a.name.replace(' Ave', ' Street')}` : a.name, x: a.mapX0 * SCALE, y: a.mapY * SCALE - WALK, w, h: 192, turned: false });
   }
   const x0 = Math.min(...pieces.map((p) => p.x)) - pad;
   const y0 = Math.min(...pieces.map((p) => p.y)) - pad;
@@ -64,8 +66,8 @@ export function layout(pad = 32) {
   return { pieces, W, H, origin: [x0, y0] as [number, number] };
 }
 
-export function drawCity(back = 0x101010, streetsOver = true) {
-  const { pieces, W, H, origin } = layout();
+export function drawCity(back = 0x101010, streetsOver = true, under = 0) {
+  const { pieces, W, H, origin } = layout(32, under);
   const px = new Uint32Array(W * H).fill(back);
   for (const p of [...pieces].sort((a, b) => (Number(a.turned) - Number(b.turned)) * (streetsOver ? 1 : -1))) {
     const img = draw(areaAt(p.id));
@@ -81,9 +83,11 @@ export function drawCity(back = 0x101010, streetsOver = true) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const { W, H, px, pieces, origin } = drawCity();
   mkdirSync('out/levels', { recursive: true });
-  writeFileSync('out/levels/city.png', encodePng(px, W, H, 1));
-  writeFileSync('out/levels/city.json', JSON.stringify({ w: W, h: H, origin, scale: SCALE, walk: WALK, pieces }, null, 1));
-  console.log(`city ${W}×${H}, ${pieces.length} pieces`);
+  for (const [under, name] of [[0, 'city'], [1, 'sewers']] as const) {
+    const { W, H, px, pieces, origin } = drawCity(0x101010, true, under);
+    writeFileSync(`out/levels/${name}.png`, encodePng(px, W, H, 1));
+    writeFileSync(`out/levels/${name}.json`, JSON.stringify({ w: W, h: H, origin, scale: SCALE, walk: WALK, pieces }, null, 1));
+    console.log(`${name} ${W}×${H}, ${pieces.length} pieces`);
+  }
 }

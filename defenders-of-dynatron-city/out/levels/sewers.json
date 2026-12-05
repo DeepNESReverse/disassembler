@@ -1,0 +1,102 @@
+{
+ "w": 1792,
+ "h": 1536,
+ "origin": [
+  48,
+  -16
+ ],
+ "scale": 8,
+ "walk": 176,
+ "pieces": [
+  {
+   "id": 23,
+   "name": "Sewers under A Street",
+   "x": 32,
+   "y": 208,
+   "w": 192,
+   "h": 1280,
+   "turned": true
+  },
+  {
+   "id": 3,
+   "name": "Sewers under B Street",
+   "x": 544,
+   "y": 464,
+   "w": 192,
+   "h": 1024,
+   "turned": true
+  },
+  {
+   "id": 31,
+   "name": "Sewers under C Street",
+   "x": 1056,
+   "y": 208,
+   "w": 192,
+   "h": 1280,
+   "turned": true
+  },
+  {
+   "id": 37,
+   "name": "Sewers under D Street",
+   "x": 1568,
+   "y": 208,
+   "w": 192,
+   "h": 1280,
+   "turned": true
+  },
+  {
+   "id": 41,
+   "name": "Sewers under 1st Street",
+   "x": 208,
+   "y": 1312,
+   "w": 1536,
+   "h": 192,
+   "turned": false
+  },
+  {
+   "id": 10,
+   "name": "Sewers under 2nd Street",
+   "x": 208,
+   "y": 1056,
+   "w": 1280,
+   "h": 192,
+   "turned": false
+  },
+  {
+   "id": 45,
+   "name": "Sewers under 3rd Street",
+   "x": 208,
+   "y": 800,
+   "w": 1536,
+   "h": 192,
+   "turned": false
+  },
+  {
+   "id": 52,
+   "name": "Sewers under 4th Street",
+   "x": 208,
+   "y": 544,
+   "w": 1536,
+   "h": 192,
+   "turned": false
+  },
+  {
+   "id": 57,
+   "name": "Sewers under 5th Street",
+   "x": 720,
+   "y": 288,
+   "w": 1024,
+   "h": 192,
+   "turned": false
+  },
+  {
+   "id": 61,
+   "name": "Sewers under 6th Street",
+   "x": 208,
+   "y": 32,
+   "w": 1536,
+   "h": 192,
+   "turned": false
+  }
+ ]
+}

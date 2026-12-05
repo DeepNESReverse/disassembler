@@ -42,10 +42,14 @@ export function compareField(m: M, id = m.ram[0x80], chrAt100?: number[]) {
   const map = decodeMap(a);
   const cam = r[0x14] * 256 + r[0x13];
   const sx = m.lineX[100];
-  let tiles = 0, pals = 0, n = 0;
+  // The world x the field shows: the camera moved to the scroll the PPU drew with (place.ts' rule) —
+  // the camera runs ahead of the scroll on some frames (check.ts: 1 152 single frames ~250 tiles off).
+  const d = ((((sx - cam) % 512) + 512 + 256) % 512) - 256;
+  const wx = cam + d;
+  let tiles = 0, pals = 0, n = 0, overlay = 0;
   const bad: string[] = [];
-  for (let k = 0; k < (cam & 7 ? 33 : 32); k++) {
-    const mc = (cam >> 3) + k;
+  for (let k = 0; k < (wx & 7 ? 33 : 32); k++) {
+    const mc = (wx >> 3) + k;
     if (mc >= map.w) continue;
     const pc = ((sx >> 3) + k) & 63;
     const nt = ppu.bank((pc >> 5) & 1);
@@ -56,6 +60,8 @@ export function compareField(m: M, id = m.ram[0x80], chrAt100?: number[]) {
       const p = (at >> (((row >> 1) & 1) * 4 + ((col >> 1) & 1) * 2)) & 3;
       n++;
       if (t === map.tiles[row * map.w + mc]) tiles++;
+      // `$CC94`'s overlay: tiles 5A 71 4F 06 put on rows 16-19 outside the map (level.ts).
+      else if (row >= 16 && row <= 19 && [0x5a, 0x71, 0x4f, 0x06].includes(t)) overlay++;
       else if (bad.length < 6) bad.push(`(${mc},${row}) ppu ${h(t)} map ${h(map.tiles[row * map.w + mc])}`);
       if (p === map.pal[row * map.w + mc]) pals++;
     }
@@ -67,7 +73,7 @@ export function compareField(m: M, id = m.ram[0x80], chrAt100?: number[]) {
     `area ${id} cam ${cam} (scroll x ${sx}, cam mod 512 ${cam & 511})  tiles ${tiles}/${n}  palettes ${pals}/${n}` +
     `  chr ppu ${chrNow.join('/')} map ${h(a.chr[0])}/${h(a.chr[1])}  palette ${palOk ? 'same' : 'differs: ppu ' + [...ppu.palette.subarray(0, 16)].map(h).join(' ')}` +
     (bad.length ? `\n   first misses: ${bad.join('; ')}` : '');
-  return { tiles, pals, n, chrOk, palOk, line };
+  return { tiles, pals, n, chrOk, palOk, line, ahead: -d, overlay };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

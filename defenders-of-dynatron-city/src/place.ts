@@ -6,7 +6,8 @@
  * maps.ts' levelOfArea. The menu (area 7, the run opens it 23 times on 6th Ave) and the City Map
  * screen (area 8) keep the street's level, not shown. Shown: rendering on and more than half of the
  * field's tiles are the area's map at the camera `$14:$13` moved to the scroll line 0 was drawn with. The hero: x `$0640:$0620`
- * (the object table's slot 0), y `$06A0` + 24 (hero-cells.ts: `$06A0` = `$78` on the sidewalk).
+ * (the object table's slot 0); y the middle of the OAM sprites within 24 px of his screen x
+ * (hero-box.ts: no RAM cell follows his sprites' lines — `$06A0` stays `$78`).
  */
 import { areaAt, decodeMap, type MapData } from './level.ts';
 import { levelOfArea, levels } from './maps.ts';
@@ -33,7 +34,14 @@ export function createPlace({ m, fieldTop, fieldMatch }: PlaceContext): (f: numb
     if (!(m.lineMask[100] & 0x08)) return { n: level.n, shown: false, x: 0, y: 0 };
     const x = cam + near(m.lineX[fieldTop] - cam, 512);
     if (fieldMatch(mapOf(area), x, 0) <= 0.5) return { n: level.n, shown: false, x: 0, y: 0 };
-    const hero: [number, number] = [r[0x620] | (r[0x640] << 8), r[0x6a0] + 24];
+    const hx = r[0x620] | (r[0x640] << 8);
+    const oam = (m.ppu as unknown as { oam: Uint8Array }).oam;
+    let top = 999, bottom = -1;
+    for (let i = 0; i < 64; i++) {
+      const y = oam[i * 4] + 1;
+      if (y < 240 && Math.abs(oam[i * 4 + 3] + 4 - (hx - cam)) <= 24) { top = Math.min(top, y); bottom = Math.max(bottom, y + 8); }
+    }
+    const hero: [number, number] = [hx, bottom < 0 ? 160 : (top + bottom) >> 1];
     return { n: level.n, shown: true, x, y: 0, hero };
   };
 }

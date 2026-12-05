@@ -79,7 +79,7 @@
     {
      "id": "city-22",
      "label": "A Street",
-     "src": "city-22.png",
+     "src": "turned-22.png",
      "x": 32,
      "y": 208,
      "w": 192,
@@ -90,7 +90,7 @@
     {
      "id": "city-02",
      "label": "B Street",
-     "src": "city-02.png",
+     "src": "turned-02.png",
      "x": 544,
      "y": 464,
      "w": 192,
@@ -101,7 +101,7 @@
     {
      "id": "city-30",
      "label": "C Street",
-     "src": "city-30.png",
+     "src": "turned-30.png",
      "x": 1056,
      "y": 208,
      "w": 192,
@@ -112,7 +112,7 @@
     {
      "id": "city-36",
      "label": "D Street",
-     "src": "city-36.png",
+     "src": "turned-36.png",
      "x": 1568,
      "y": 208,
      "w": 192,
@@ -125,6 +125,129 @@
   },
   {
    "n": 2,
+   "label": "The Sewers",
+   "area": null,
+   "w": 1792,
+   "h": 1536,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "sewers-41",
+     "label": "Sewers under 1st Street",
+     "src": "area-41.png",
+     "x": 208,
+     "y": 1312,
+     "w": 1536,
+     "h": 192,
+     "area": 41,
+     "turned": false
+    },
+    {
+     "id": "sewers-10",
+     "label": "Sewers under 2nd Street",
+     "src": "area-10.png",
+     "x": 208,
+     "y": 1056,
+     "w": 1280,
+     "h": 192,
+     "area": 10,
+     "turned": false
+    },
+    {
+     "id": "sewers-45",
+     "label": "Sewers under 3rd Street",
+     "src": "area-45.png",
+     "x": 208,
+     "y": 800,
+     "w": 1536,
+     "h": 192,
+     "area": 45,
+     "turned": false
+    },
+    {
+     "id": "sewers-52",
+     "label": "Sewers under 4th Street",
+     "src": "area-52.png",
+     "x": 208,
+     "y": 544,
+     "w": 1536,
+     "h": 192,
+     "area": 52,
+     "turned": false
+    },
+    {
+     "id": "sewers-57",
+     "label": "Sewers under 5th Street",
+     "src": "area-57.png",
+     "x": 720,
+     "y": 288,
+     "w": 1024,
+     "h": 192,
+     "area": 57,
+     "turned": false
+    },
+    {
+     "id": "sewers-61",
+     "label": "Sewers under 6th Street",
+     "src": "area-61.png",
+     "x": 208,
+     "y": 32,
+     "w": 1536,
+     "h": 192,
+     "area": 61,
+     "turned": false
+    },
+    {
+     "id": "sewers-23",
+     "label": "Sewers under A Street",
+     "src": "turned-23.png",
+     "x": 32,
+     "y": 208,
+     "w": 192,
+     "h": 1280,
+     "area": 23,
+     "turned": true
+    },
+    {
+     "id": "sewers-03",
+     "label": "Sewers under B Street",
+     "src": "turned-03.png",
+     "x": 544,
+     "y": 464,
+     "w": 192,
+     "h": 1024,
+     "area": 3,
+     "turned": true
+    },
+    {
+     "id": "sewers-31",
+     "label": "Sewers under C Street",
+     "src": "turned-31.png",
+     "x": 1056,
+     "y": 208,
+     "w": 192,
+     "h": 1280,
+     "area": 31,
+     "turned": true
+    },
+    {
+     "id": "sewers-37",
+     "label": "Sewers under D Street",
+     "src": "turned-37.png",
+     "x": 1568,
+     "y": 208,
+     "w": 192,
+     "h": 1280,
+     "area": 37,
+     "turned": true
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 3,
    "label": "City Map",
    "area": 8,
    "w": 256,
@@ -147,7 +270,7 @@
    "next": []
   },
   {
-   "n": 3,
+   "n": 4,
    "label": "A Street",
    "area": 22,
    "w": 1280,
@@ -167,10 +290,23 @@
      "area": 22
     }
    ],
-   "next": []
+   "next": [
+    "1st Ave",
+    "Gas Station (A Street)",
+    "A Street building",
+    "2nd Ave",
+    "TV Station",
+    "3rd Ave",
+    "Armand's Restaurant",
+    "4th Ave",
+    "Theater",
+    "Night Club",
+    "Motel",
+    "6th Ave"
+   ]
   },
   {
-   "n": 4,
+   "n": 5,
    "label": "B Street",
    "area": 2,
    "w": 1024,
@@ -190,10 +326,20 @@
      "area": 2
     }
    ],
-   "next": []
+   "next": [
+    "1st Ave",
+    "Barber",
+    "2nd Ave",
+    "City",
+    "3rd Ave",
+    "Hospital",
+    "4th Ave",
+    "Mega Mall",
+    "5th Ave"
+   ]
   },
   {
-   "n": 5,
+   "n": 6,
    "label": "C Street",
    "area": 30,
    "w": 1280,
@@ -213,10 +359,21 @@
      "area": 30
     }
    ],
-   "next": []
+   "next": [
+    "1st Ave",
+    "2nd Ave",
+    "Police",
+    "3rd Ave",
+    "DDC HQ",
+    "4th Ave",
+    "High School",
+    "5th Ave",
+    "Mega Mall",
+    "6th Ave"
+   ]
   },
   {
-   "n": 6,
+   "n": 7,
    "label": "D Street",
    "area": 36,
    "w": 1280,
@@ -236,10 +393,20 @@
      "area": 36
     }
    ],
-   "next": []
+   "next": [
+    "1st Ave",
+    "3rd Ave",
+    "Drugs",
+    "Matt's Meats",
+    "4th Ave",
+    "Hardware Express",
+    "5th Ave",
+    "Sewer Plant",
+    "6th Ave"
+   ]
   },
   {
-   "n": 7,
+   "n": 8,
    "label": "1st Ave",
    "area": 40,
    "w": 1536,
@@ -259,10 +426,19 @@
      "area": 40
     }
    ],
-   "next": []
+   "next": [
+    "A Street",
+    "Phone Co",
+    "Toy Store",
+    "Florist",
+    "B Street",
+    "Book Store",
+    "C Street",
+    "D Street"
+   ]
   },
   {
-   "n": 8,
+   "n": 9,
    "label": "2nd Ave",
    "area": 9,
    "w": 1024,
@@ -282,10 +458,18 @@
      "area": 9
     }
    ],
-   "next": []
+   "next": [
+    "A Street",
+    "Comics",
+    "Sporting Goods",
+    "B Street",
+    "Public Library",
+    "Donuts",
+    "C Street"
+   ]
   },
   {
-   "n": 9,
+   "n": 10,
    "label": "3rd Ave",
    "area": 44,
    "w": 1536,
@@ -305,10 +489,22 @@
      "area": 44
     }
    ],
-   "next": []
+   "next": [
+    "A Street",
+    "Get It & Get Out (3rd Ave)",
+    "Hospital",
+    "B Street",
+    "Supermarket",
+    "DDC HQ",
+    "C Street",
+    "Health Club",
+    "Beauty Parlor",
+    "Drugs",
+    "D Street"
+   ]
   },
   {
-   "n": 10,
+   "n": 11,
    "label": "4th Ave",
    "area": 51,
    "w": 1536,
@@ -328,10 +524,19 @@
      "area": 51
     }
    ],
-   "next": []
+   "next": [
+    "A Street",
+    "B Street",
+    "Fire Station",
+    "High School",
+    "C Street",
+    "Bank",
+    "Hardware Express",
+    "D Street"
+   ]
   },
   {
-   "n": 11,
+   "n": 12,
    "label": "5th Ave",
    "area": 56,
    "w": 1024,
@@ -351,10 +556,18 @@
      "area": 56
     }
    ],
-   "next": []
+   "next": [
+    "B Street",
+    "Mega Mall",
+    "C Street",
+    "Harry's Diner",
+    "News Stand",
+    "Sewer Plant",
+    "D Street"
+   ]
   },
   {
-   "n": 12,
+   "n": 13,
    "label": "6th Ave",
    "area": 60,
    "w": 1536,
@@ -374,10 +587,19 @@
      "area": 60
     }
    ],
-   "next": []
+   "next": [
+    "A Street",
+    "Auto Repair",
+    "Bus Station",
+    "Gas Station (6th Ave)",
+    "C Street",
+    "Ed's Fruit",
+    "Get It & Get Out (6th Ave)",
+    "D Street"
+   ]
   },
   {
-   "n": 13,
+   "n": 14,
    "label": "Sewers under A Street",
    "area": 23,
    "w": 1280,
@@ -397,10 +619,16 @@
      "area": 23
     }
    ],
-   "next": []
+   "next": [
+    "Sewers under 1st Street",
+    "Sewers under 2nd Street",
+    "Sewers under 3rd Street",
+    "Sewers under 4th Street",
+    "Sewers under 6th Street"
+   ]
   },
   {
-   "n": 14,
+   "n": 15,
    "label": "Sewers under B Street",
    "area": 3,
    "w": 1024,
@@ -420,10 +648,16 @@
      "area": 3
     }
    ],
-   "next": []
+   "next": [
+    "Sewers under 1st Street",
+    "Sewers under 2nd Street",
+    "Sewers under 3rd Street",
+    "Sewers under 4th Street",
+    "Sewers under 5th Street"
+   ]
   },
   {
-   "n": 15,
+   "n": 16,
    "label": "Sewers under C Street",
    "area": 31,
    "w": 1280,
@@ -443,10 +677,17 @@
      "area": 31
     }
    ],
-   "next": []
+   "next": [
+    "Sewers under 1st Street",
+    "Sewers under 2nd Street",
+    "Sewers under 3rd Street",
+    "Sewers under 4th Street",
+    "Sewers under 5th Street",
+    "Sewers under 6th Street"
+   ]
   },
   {
-   "n": 16,
+   "n": 17,
    "label": "Sewers under D Street",
    "area": 37,
    "w": 1280,
@@ -466,10 +707,16 @@
      "area": 37
     }
    ],
-   "next": []
+   "next": [
+    "Sewers under 1st Street",
+    "Sewers under 3rd Street",
+    "Sewers under 4th Street",
+    "Sewers under 5th Street",
+    "Sewers under 6th Street"
+   ]
   },
   {
-   "n": 17,
+   "n": 18,
    "label": "Sewers under 1st Street",
    "area": 41,
    "w": 1536,
@@ -489,10 +736,15 @@
      "area": 41
     }
    ],
-   "next": []
+   "next": [
+    "Sewers under A Street",
+    "Sewers under B Street",
+    "Sewers under C Street",
+    "Sewers under D Street"
+   ]
   },
   {
-   "n": 18,
+   "n": 19,
    "label": "Sewers under 2nd Street",
    "area": 10,
    "w": 1280,
@@ -512,10 +764,14 @@
      "area": 10
     }
    ],
-   "next": []
+   "next": [
+    "Sewers under A Street",
+    "Sewers under B Street",
+    "Sewers under C Street"
+   ]
   },
   {
-   "n": 19,
+   "n": 20,
    "label": "Sewers under 3rd Street",
    "area": 45,
    "w": 1536,
@@ -535,10 +791,15 @@
      "area": 45
     }
    ],
-   "next": []
+   "next": [
+    "Sewers under A Street",
+    "Sewers under B Street",
+    "Sewers under C Street",
+    "Sewers under D Street"
+   ]
   },
   {
-   "n": 20,
+   "n": 21,
    "label": "Sewers under 4th Street",
    "area": 52,
    "w": 1536,
@@ -558,10 +819,15 @@
      "area": 52
     }
    ],
-   "next": []
+   "next": [
+    "Sewers under A Street",
+    "Sewers under B Street",
+    "Sewers under C Street",
+    "Sewers under D Street"
+   ]
   },
   {
-   "n": 21,
+   "n": 22,
    "label": "Sewers under 5th Street",
    "area": 57,
    "w": 1024,
@@ -581,10 +847,14 @@
      "area": 57
     }
    ],
-   "next": []
+   "next": [
+    "Sewers under B Street",
+    "Sewers under C Street",
+    "Sewers under D Street"
+   ]
   },
   {
-   "n": 22,
+   "n": 23,
    "label": "Sewers under 6th Street",
    "area": 61,
    "w": 1536,
@@ -604,7 +874,1126 @@
      "area": 61
     }
    ],
+   "next": [
+    "Sewers under A Street",
+    "Sewers under C Street",
+    "Sewers under D Street"
+   ]
+  },
+  {
+   "n": 24,
+   "label": "Mega Mall",
+   "area": 15,
+   "w": 1792,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-15",
+     "label": "Mega Mall",
+     "src": "area-15.png",
+     "x": 0,
+     "y": 0,
+     "w": 1792,
+     "h": 192,
+     "area": 15
+    }
+   ],
+   "next": [
+    "B Street",
+    "5th Ave",
+    "C Street"
+   ]
+  },
+  {
+   "n": 25,
+   "label": "Mega Mall 2",
+   "area": 20,
+   "w": 1536,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-20",
+     "label": "Mega Mall 2",
+     "src": "area-20.png",
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 192,
+     "area": 20
+    }
+   ],
    "next": []
+  },
+  {
+   "n": 26,
+   "label": "Mega Mall 3",
+   "area": 21,
+   "w": 1792,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-21",
+     "label": "Mega Mall 3",
+     "src": "area-21.png",
+     "x": 0,
+     "y": 0,
+     "w": 1792,
+     "h": 192,
+     "area": 21
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 27,
+   "label": "Proto Cola Factory 1",
+   "area": 16,
+   "w": 1024,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-16",
+     "label": "Proto Cola Factory 1",
+     "src": "area-16.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 192,
+     "area": 16
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 28,
+   "label": "Proto Cola Factory 2",
+   "area": 17,
+   "w": 1024,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-17",
+     "label": "Proto Cola Factory 2",
+     "src": "area-17.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 192,
+     "area": 17
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 29,
+   "label": "Proto Cola Factory 3",
+   "area": 18,
+   "w": 1024,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-18",
+     "label": "Proto Cola Factory 3",
+     "src": "area-18.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 192,
+     "area": 18
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 30,
+   "label": "Proto Cola Factory 4",
+   "area": 19,
+   "w": 1024,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-19",
+     "label": "Proto Cola Factory 4",
+     "src": "area-19.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 192,
+     "area": 19
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 31,
+   "label": "Gas Station (A Street)",
+   "area": 24,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-24",
+     "label": "Gas Station (A Street)",
+     "src": "area-24.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 24
+    }
+   ],
+   "next": [
+    "A Street"
+   ]
+  },
+  {
+   "n": 32,
+   "label": "A Street building",
+   "area": 32,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-32",
+     "label": "A Street building",
+     "src": "area-32.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 32
+    }
+   ],
+   "next": [
+    "A Street"
+   ]
+  },
+  {
+   "n": 33,
+   "label": "TV Station",
+   "area": 25,
+   "w": 512,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-25",
+     "label": "TV Station",
+     "src": "area-25.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192,
+     "area": 25
+    }
+   ],
+   "next": [
+    "A Street"
+   ]
+  },
+  {
+   "n": 34,
+   "label": "Armand's Restaurant",
+   "area": 26,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-26",
+     "label": "Armand's Restaurant",
+     "src": "area-26.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 26
+    }
+   ],
+   "next": [
+    "A Street"
+   ]
+  },
+  {
+   "n": 35,
+   "label": "Theater",
+   "area": 27,
+   "w": 512,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-27",
+     "label": "Theater",
+     "src": "area-27.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192,
+     "area": 27
+    }
+   ],
+   "next": [
+    "A Street"
+   ]
+  },
+  {
+   "n": 36,
+   "label": "Night Club",
+   "area": 28,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-28",
+     "label": "Night Club",
+     "src": "area-28.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 28
+    }
+   ],
+   "next": [
+    "A Street"
+   ]
+  },
+  {
+   "n": 37,
+   "label": "Motel",
+   "area": 29,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-29",
+     "label": "Motel",
+     "src": "area-29.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 29
+    }
+   ],
+   "next": [
+    "A Street"
+   ]
+  },
+  {
+   "n": 38,
+   "label": "Barber",
+   "area": 4,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-04",
+     "label": "Barber",
+     "src": "area-04.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 4
+    }
+   ],
+   "next": [
+    "B Street"
+   ]
+  },
+  {
+   "n": 39,
+   "label": "City",
+   "area": 5,
+   "w": 512,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-05",
+     "label": "City",
+     "src": "area-05.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192,
+     "area": 5
+    }
+   ],
+   "next": [
+    "B Street"
+   ]
+  },
+  {
+   "n": 40,
+   "label": "Hospital",
+   "area": 6,
+   "w": 512,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-06",
+     "label": "Hospital",
+     "src": "area-06.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192,
+     "area": 6
+    }
+   ],
+   "next": [
+    "B Street"
+   ]
+  },
+  {
+   "n": 41,
+   "label": "Police",
+   "area": 33,
+   "w": 512,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-33",
+     "label": "Police",
+     "src": "area-33.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192,
+     "area": 33
+    }
+   ],
+   "next": [
+    "C Street"
+   ]
+  },
+  {
+   "n": 42,
+   "label": "DDC HQ",
+   "area": 34,
+   "w": 512,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-34",
+     "label": "DDC HQ",
+     "src": "area-34.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192,
+     "area": 34
+    }
+   ],
+   "next": [
+    "C Street"
+   ]
+  },
+  {
+   "n": 43,
+   "label": "High School",
+   "area": 35,
+   "w": 512,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-35",
+     "label": "High School",
+     "src": "area-35.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192,
+     "area": 35
+    }
+   ],
+   "next": [
+    "C Street"
+   ]
+  },
+  {
+   "n": 44,
+   "label": "Drugs",
+   "area": 50,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-50",
+     "label": "Drugs",
+     "src": "area-50.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 50
+    }
+   ],
+   "next": [
+    "D Street"
+   ]
+  },
+  {
+   "n": 45,
+   "label": "Matt's Meats",
+   "area": 38,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-38",
+     "label": "Matt's Meats",
+     "src": "area-38.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 38
+    }
+   ],
+   "next": [
+    "D Street"
+   ]
+  },
+  {
+   "n": 46,
+   "label": "Hardware Express",
+   "area": 55,
+   "w": 512,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-55",
+     "label": "Hardware Express",
+     "src": "area-55.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192,
+     "area": 55
+    }
+   ],
+   "next": [
+    "4th Ave"
+   ]
+  },
+  {
+   "n": 47,
+   "label": "Sewer Plant",
+   "area": 39,
+   "w": 512,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-39",
+     "label": "Sewer Plant",
+     "src": "area-39.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192,
+     "area": 39
+    }
+   ],
+   "next": [
+    "5th Ave"
+   ]
+  },
+  {
+   "n": 48,
+   "label": "Phone Co",
+   "area": 63,
+   "w": 512,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-63",
+     "label": "Phone Co",
+     "src": "area-63.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192,
+     "area": 63
+    }
+   ],
+   "next": [
+    "1st Ave"
+   ]
+  },
+  {
+   "n": 49,
+   "label": "Toy Store",
+   "area": 42,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-42",
+     "label": "Toy Store",
+     "src": "area-42.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 42
+    }
+   ],
+   "next": [
+    "1st Ave"
+   ]
+  },
+  {
+   "n": 50,
+   "label": "Florist",
+   "area": 69,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-69",
+     "label": "Florist",
+     "src": "area-69.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 69
+    }
+   ],
+   "next": [
+    "1st Ave"
+   ]
+  },
+  {
+   "n": 51,
+   "label": "Book Store",
+   "area": 43,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-43",
+     "label": "Book Store",
+     "src": "area-43.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 43
+    }
+   ],
+   "next": [
+    "1st Ave"
+   ]
+  },
+  {
+   "n": 52,
+   "label": "Comics",
+   "area": 11,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-11",
+     "label": "Comics",
+     "src": "area-11.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 11
+    }
+   ],
+   "next": [
+    "2nd Ave"
+   ]
+  },
+  {
+   "n": 53,
+   "label": "Sporting Goods",
+   "area": 12,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-12",
+     "label": "Sporting Goods",
+     "src": "area-12.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 12
+    }
+   ],
+   "next": [
+    "2nd Ave"
+   ]
+  },
+  {
+   "n": 54,
+   "label": "Public Library",
+   "area": 13,
+   "w": 512,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-13",
+     "label": "Public Library",
+     "src": "area-13.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192,
+     "area": 13
+    }
+   ],
+   "next": [
+    "2nd Ave"
+   ]
+  },
+  {
+   "n": 55,
+   "label": "Donuts",
+   "area": 14,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-14",
+     "label": "Donuts",
+     "src": "area-14.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 14
+    }
+   ],
+   "next": [
+    "2nd Ave"
+   ]
+  },
+  {
+   "n": 56,
+   "label": "Get It & Get Out (3rd Ave)",
+   "area": 46,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-46",
+     "label": "Get It & Get Out (3rd Ave)",
+     "src": "area-46.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 46
+    }
+   ],
+   "next": [
+    "3rd Ave"
+   ]
+  },
+  {
+   "n": 57,
+   "label": "Supermarket",
+   "area": 47,
+   "w": 512,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-47",
+     "label": "Supermarket",
+     "src": "area-47.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192,
+     "area": 47
+    }
+   ],
+   "next": [
+    "3rd Ave"
+   ]
+  },
+  {
+   "n": 58,
+   "label": "Health Club",
+   "area": 48,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-48",
+     "label": "Health Club",
+     "src": "area-48.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 48
+    }
+   ],
+   "next": [
+    "3rd Ave"
+   ]
+  },
+  {
+   "n": 59,
+   "label": "Beauty Parlor",
+   "area": 49,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-49",
+     "label": "Beauty Parlor",
+     "src": "area-49.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 49
+    }
+   ],
+   "next": [
+    "3rd Ave"
+   ]
+  },
+  {
+   "n": 60,
+   "label": "Fire Station",
+   "area": 53,
+   "w": 512,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-53",
+     "label": "Fire Station",
+     "src": "area-53.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192,
+     "area": 53
+    }
+   ],
+   "next": [
+    "4th Ave"
+   ]
+  },
+  {
+   "n": 61,
+   "label": "Bank",
+   "area": 54,
+   "w": 512,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-54",
+     "label": "Bank",
+     "src": "area-54.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192,
+     "area": 54
+    }
+   ],
+   "next": [
+    "4th Ave"
+   ]
+  },
+  {
+   "n": 62,
+   "label": "Harry's Diner",
+   "area": 58,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-58",
+     "label": "Harry's Diner",
+     "src": "area-58.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 58
+    }
+   ],
+   "next": [
+    "5th Ave"
+   ]
+  },
+  {
+   "n": 63,
+   "label": "News Stand",
+   "area": 59,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-59",
+     "label": "News Stand",
+     "src": "area-59.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 59
+    }
+   ],
+   "next": [
+    "5th Ave"
+   ]
+  },
+  {
+   "n": 64,
+   "label": "Auto Repair",
+   "area": 62,
+   "w": 512,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-62",
+     "label": "Auto Repair",
+     "src": "area-62.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192,
+     "area": 62
+    }
+   ],
+   "next": [
+    "6th Ave"
+   ]
+  },
+  {
+   "n": 65,
+   "label": "Bus Station",
+   "area": 64,
+   "w": 512,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-64",
+     "label": "Bus Station",
+     "src": "area-64.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192,
+     "area": 64
+    }
+   ],
+   "next": [
+    "6th Ave"
+   ]
+  },
+  {
+   "n": 66,
+   "label": "Gas Station (6th Ave)",
+   "area": 65,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-65",
+     "label": "Gas Station (6th Ave)",
+     "src": "area-65.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 65
+    }
+   ],
+   "next": [
+    "6th Ave"
+   ]
+  },
+  {
+   "n": 67,
+   "label": "Ed's Fruit",
+   "area": 66,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-66",
+     "label": "Ed's Fruit",
+     "src": "area-66.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 66
+    }
+   ],
+   "next": [
+    "6th Ave"
+   ]
+  },
+  {
+   "n": 68,
+   "label": "Get It & Get Out (6th Ave)",
+   "area": 67,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-67",
+     "label": "Get It & Get Out (6th Ave)",
+     "src": "area-67.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 67
+    }
+   ],
+   "next": [
+    "6th Ave"
+   ]
   }
  ]
 }

@@ -85,3 +85,45 @@ picking up an item (`$979B`). Its grid is the area-8 map at `$F83B` (6×8 blocks
 sprite at (`$6A`,`$6B`) from `$A150`: table `$A1A6` (PRG `0x121A6`, [x,y] per area by `$7F`), and for
 streets x fixed, y = `$B8` − hero x/8; for avenues y fixed, x = hero x/8 + `$20` (5TH + `$60`)
 (`citymap.ts`, runs/citymap-areas.png).
+
+### The page's levels (src/maps.ts → out/levels/maps.json)
+
+1. **Dynatron City** — the ten streets and avenues as one picture (src/city.ts), laid out by the city
+   map's own "YOU ARE HERE" formula (`$A150`): street j on the line X = 8·x_j (A `$20`, B `$60`, C `$A0`,
+   D `$E0`), its pixel s at Y = 8·`$B8` − s; avenue k on Y = 8·y_k (1ST `$B8`, 2ND `$98`, 3RD `$78`,
+   4TH `$58`, 5TH `$38`, 6TH `$18`), its pixel t at X = 8·`$20` + t (5TH 8·`$60` + t). Nothing fitted:
+   one map pixel is 8 of the game's. The streets are turned a quarter left (the 1ST AVE corner at the
+   bottom) and drawn over the avenues. The gaps are the map's: no 5th Ave between A and B (MEGA MALL),
+   no 2nd Ave between C and D (PROTO COLA), B and D Street end at 5th Ave.
+2. **The Sewers** — the ten sewers joined the same way (the marker formula is the same there).
+3. **City Map** — area 8.
+4-23. The streets, avenues and the sewers under each, named by the game's messages `$1B-$2E`.
+24-68. **The interiors** (45 areas), named by the sign over their door on the street pictures (the
+   door columns of the exit lists): Mega Mall (`$0F`, doors on B St, C St, 5th Ave) and its inner floors
+   `$14`, `$15` (no exit list leads there; numbered "Mega Mall 2/3"); the Proto Cola factory `$10-$13`
+   (kind 1, marker C0,98 = the map's PROTO COLA; numbered 1-4); Gas Station, TV Station, Armand's
+   Restaurant, Theater, Night Club, Motel (A St); Barber, "City" (the sign reads CITY), Hospital (B St);
+   Police, DDC HQ, High School (C St); Drugs, Matt's Meats, Hardware Express, Sewer Plant (D St); Phone
+   Co, Toy Store, Florist, Book Store (1st Ave); Comics, Sporting Goods, Public Library, Donuts (2nd
+   Ave); Get It & Get Out, Supermarket, Health Club, Beauty Parlor (3rd Ave); Fire Station, Bank (4th);
+   Harry's Diner, News Stand (5th); Auto Repair, Bus Station, Gas Station, Ed's Fruit, Get It & Get
+   Out (6th). `$20` (A St, col `$14`) has no sign: "A Street building". Each level's card lists where its
+   exits lead (`exits()` of area-exits.ts).
+
+### The run on the maps (src/place.ts)
+
+The level by `$80`; the menu (7) and the City Map screen (8) stay on the street the run is on (the
+page's slider gives each level one span; the map screen comes twice). The camera `$14:$13` moved to
+line 0's scroll; shown when more than half the field's tiles are the map's. The hero: x `$0640:$0620`,
+y the middle of his OAM sprites (`hero-box.ts`: `$06A0` stays `$78` while his sprites' bottom moves
+158-184, so no RAM cell was taken for his y).
+
+### The check (src/check.ts → out/check.json)
+
+Every frame of the run on a street (`$80` of kind 2, rendering on), the PPU's field against the map at
+the camera moved to the scroll the PPU drew with (place.ts' rule; the camera `$14:$13` runs ahead of
+the scroll on 4 910 frames): **30 849 frames checked, 18 714 all equal, 12 135 equal but for `$CC94`'s
+overlay** (tiles `$5A $71 $4F $06` on rows 16-19 at the column ranges of `$A5-$B0`, drawn at run time,
+22 or 44 tiles), **0 off**. Apart: 1 451 frames drawn all black (the fades back from the menu) and 80
+frames of another picture (the menu still in the nametables as `$80` turns to the street: 4162-4169,
+13175 …; place.ts does not show them either).
