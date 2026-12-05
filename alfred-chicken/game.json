@@ -1,0 +1,38 @@
+{
+  "slug": "alfred-chicken",
+  "title": "Alfred Chicken",
+  "rom": "~/roms/dendy/nes/Alfred Chicken (USA).nes",
+  "fm2": "fceux/induviel-alfred-chicken.fm2",
+  "tas": {
+    "id": "5767M",
+    "author": "Induviel",
+    "frames": 41010,
+    "url": "https://tasvideos.org/5767M"
+  },
+  "machine": {
+    "openBus": true
+  },
+  "run": {
+    "first": 0,
+    "stateEvery": 1000
+  },
+  "sync": {
+    "off": 0,
+    "at240": true,
+    "ignore": []
+  },
+  "maps": {
+    "port": 4321,
+    "levelWord": "level",
+    "fieldTop": 0,
+    "levelCell": "",
+    "place": "src/place.ts",
+    "player": "src/play/player.js"
+  },
+  "finish": {
+    "previews": {
+      "runFrom": 600
+    },
+    "vgmaps": true
+  }
+}

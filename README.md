@@ -41,6 +41,7 @@ One folder per game:
 | [`total-recall/`](total-recall) | MESHUGGAH's TAS captured in FCEUX and played on the headless NES in step with it, from the city to the reactor and the ending; the levels next. |
 | [`die-hard/`](die-hard) | ajfirecracker and Coiser's best-ending TAS converted from BizHawk and played on the headless NES in step with FCEUX, from floor 34 to the roof; the floors next. |
 | [`sky-shark/`](sky-shark) | Sky Shark: no TAS exists, so maps only — the levels drawn from the cartridge and checked against the game (/game-v2). |
+| [`alfred-chicken/`](alfred-chicken) | induviel's TAS of Alfred Chicken; the capture, the sync and the levels next (/game-v2). |
 
 ## Getting it
 
