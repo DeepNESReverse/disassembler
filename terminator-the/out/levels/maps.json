@@ -1,0 +1,626 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "label": "The Skynet base — part 1",
+   "chapter": "The Skynet base",
+   "records": [
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "cols": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tops": [
+    0,
+    208,
+    416,
+    624,
+    832
+   ],
+   "lefts": [
+    0,
+    1264,
+    1264,
+    1264,
+    1264
+   ],
+   "shade": [],
+   "w": 2320,
+   "h": 1040,
+   "pieces": [
+    {
+     "id": "record-04",
+     "label": "The Skynet base — part 1",
+     "src": "record-04.png",
+     "x": 0,
+     "y": 0,
+     "w": 2304,
+     "h": 208
+    },
+    {
+     "id": "record-03",
+     "label": "The Skynet base — part 1",
+     "src": "record-03.png",
+     "x": 1264,
+     "y": 208,
+     "w": 1056,
+     "h": 208
+    },
+    {
+     "id": "record-02",
+     "label": "The Skynet base — part 1",
+     "src": "record-02.png",
+     "x": 1264,
+     "y": 416,
+     "w": 1024,
+     "h": 208
+    },
+    {
+     "id": "record-01",
+     "label": "The Skynet base — part 1",
+     "src": "record-01.png",
+     "x": 1264,
+     "y": 624,
+     "w": 1024,
+     "h": 208
+    },
+    {
+     "id": "record-00",
+     "label": "The Skynet base — part 1",
+     "src": "record-00.png",
+     "x": 1264,
+     "y": 832,
+     "w": 1024,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "label": "The Skynet base — part 2",
+   "chapter": "The Skynet base",
+   "records": [
+    5
+   ],
+   "cols": [
+    null
+   ],
+   "tops": [
+    0
+   ],
+   "lefts": [
+    0
+   ],
+   "shade": [],
+   "w": 4096,
+   "h": 208,
+   "pieces": [
+    {
+     "id": "level-02",
+     "label": "The Skynet base — part 2",
+     "src": "level-02.png",
+     "x": 0,
+     "y": 0,
+     "w": 4096,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "label": "The Skynet base — part 3",
+   "chapter": "The Skynet base",
+   "records": [
+    6
+   ],
+   "cols": [
+    null
+   ],
+   "tops": [
+    0
+   ],
+   "lefts": [
+    0
+   ],
+   "shade": [],
+   "w": 4096,
+   "h": 208,
+   "pieces": [
+    {
+     "id": "level-03",
+     "label": "The Skynet base — part 3",
+     "src": "level-03.png",
+     "x": 0,
+     "y": 0,
+     "w": 4096,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "label": "The Skynet base — part 4",
+   "chapter": "The Skynet base",
+   "records": [
+    7
+   ],
+   "cols": [
+    null
+   ],
+   "tops": [
+    0
+   ],
+   "lefts": [
+    0
+   ],
+   "shade": [],
+   "w": 512,
+   "h": 208,
+   "pieces": [
+    {
+     "id": "level-04",
+     "label": "The Skynet base — part 4",
+     "src": "level-04.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "label": "Los Angeles, 1984",
+   "chapter": "Los Angeles, 1984",
+   "records": [
+    8,
+    9,
+    10,
+    11,
+    11,
+    11,
+    11
+   ],
+   "cols": [
+    null,
+    null,
+    null,
+    [
+     0,
+     32
+    ],
+    [
+     32,
+     64
+    ],
+    [
+     64,
+     96
+    ],
+    [
+     96,
+     192
+    ]
+   ],
+   "tops": [
+    552,
+    416,
+    208,
+    0,
+    208,
+    416,
+    624
+   ],
+   "lefts": [
+    1088,
+    0,
+    0,
+    1280,
+    1280,
+    1280,
+    1280
+   ],
+   "shade": [
+    {
+     "piece": 0,
+     "during": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "piece": 1,
+     "during": [
+      11
+     ]
+    },
+    {
+     "piece": 2,
+     "during": [
+      11
+     ]
+    },
+    {
+     "piece": 3,
+     "during": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "piece": 4,
+     "during": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "piece": 5,
+     "during": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "piece": 6,
+     "during": [
+      8,
+      9,
+      10
+     ]
+    }
+   ],
+   "w": 4672,
+   "h": 832,
+   "pieces": [
+    {
+     "id": "record-08",
+     "label": "Los Angeles, 1984",
+     "src": "record-08.png",
+     "x": 1088,
+     "y": 552,
+     "w": 3584,
+     "h": 208
+    },
+    {
+     "id": "record-09",
+     "label": "Los Angeles, 1984",
+     "src": "record-09.png",
+     "x": 0,
+     "y": 416,
+     "w": 1280,
+     "h": 208
+    },
+    {
+     "id": "record-0a",
+     "label": "Los Angeles, 1984",
+     "src": "record-0a.png",
+     "x": 0,
+     "y": 208,
+     "w": 1280,
+     "h": 208
+    },
+    {
+     "id": "record-0b-0",
+     "label": "Los Angeles, 1984",
+     "src": "record-0b-0.png",
+     "x": 1280,
+     "y": 0,
+     "w": 256,
+     "h": 208,
+     "user": {
+      "dx": 88,
+      "dy": 0
+     }
+    },
+    {
+     "id": "record-0b-256",
+     "label": "Los Angeles, 1984",
+     "src": "record-0b-256.png",
+     "x": 1280,
+     "y": 208,
+     "w": 256,
+     "h": 208,
+     "user": {
+      "dx": 88,
+      "dy": 0
+     }
+    },
+    {
+     "id": "record-0b-512",
+     "label": "Los Angeles, 1984",
+     "src": "record-0b-512.png",
+     "x": 1280,
+     "y": 416,
+     "w": 256,
+     "h": 208,
+     "user": {
+      "dx": 88,
+      "dy": 0
+     }
+    },
+    {
+     "id": "record-0b-768",
+     "label": "Los Angeles, 1984",
+     "src": "record-0b-768.png",
+     "x": 1280,
+     "y": 624,
+     "w": 768,
+     "h": 208,
+     "user": {
+      "dx": 88,
+      "dy": 0
+     }
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "label": "Hot pursuit",
+   "chapter": "Hot pursuit",
+   "records": [
+    12
+   ],
+   "cols": [
+    null
+   ],
+   "tops": [
+    0
+   ],
+   "lefts": [
+    0
+   ],
+   "shade": [],
+   "w": 256,
+   "h": 1440,
+   "pieces": [
+    {
+     "id": "level-06",
+     "label": "Hot pursuit",
+     "src": "level-06.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 1440
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "label": "The police station",
+   "chapter": "The police station",
+   "records": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+   ],
+   "cols": [
+    [
+     192,
+     384
+    ],
+    [
+     384,
+     416
+    ],
+    [
+     416,
+     448
+    ],
+    [
+     448,
+     480
+    ],
+    [
+     0,
+     192
+    ],
+    [
+     480,
+     512
+    ],
+    [
+     512,
+     544
+    ],
+    [
+     544,
+     580
+    ]
+   ],
+   "tops": [
+    208,
+    416,
+    416,
+    416,
+    624,
+    0,
+    0,
+    0
+   ],
+   "lefts": [
+    0,
+    1328,
+    1056,
+    544,
+    0,
+    768,
+    1024,
+    1280
+   ],
+   "shade": [],
+   "w": 1584,
+   "h": 832,
+   "pieces": [
+    {
+     "id": "record-0d-1536",
+     "label": "The police station",
+     "src": "record-0d-1536.png",
+     "x": 0,
+     "y": 208,
+     "w": 1536,
+     "h": 208
+    },
+    {
+     "id": "record-0d-3072",
+     "label": "The police station",
+     "src": "record-0d-3072.png",
+     "x": 1328,
+     "y": 416,
+     "w": 256,
+     "h": 208
+    },
+    {
+     "id": "record-0d-3328",
+     "label": "The police station",
+     "src": "record-0d-3328.png",
+     "x": 1056,
+     "y": 416,
+     "w": 256,
+     "h": 208
+    },
+    {
+     "id": "record-0d-3584",
+     "label": "The police station",
+     "src": "record-0d-3584.png",
+     "x": 544,
+     "y": 416,
+     "w": 256,
+     "h": 208
+    },
+    {
+     "id": "record-0d-0",
+     "label": "The police station",
+     "src": "record-0d-0.png",
+     "x": 0,
+     "y": 624,
+     "w": 1536,
+     "h": 208
+    },
+    {
+     "id": "record-0d-3840",
+     "label": "The police station",
+     "src": "record-0d-3840.png",
+     "x": 768,
+     "y": 0,
+     "w": 256,
+     "h": 208
+    },
+    {
+     "id": "record-0d-4096",
+     "label": "The police station",
+     "src": "record-0d-4096.png",
+     "x": 1024,
+     "y": 0,
+     "w": 256,
+     "h": 208
+    },
+    {
+     "id": "record-0d-4352",
+     "label": "The police station",
+     "src": "record-0d-4352.png",
+     "x": 1280,
+     "y": 0,
+     "w": 288,
+     "h": 208
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "label": "Get out of here",
+   "chapter": "Get out of here",
+   "records": [
+    14
+   ],
+   "cols": [
+    null
+   ],
+   "tops": [
+    0
+   ],
+   "lefts": [
+    0
+   ],
+   "shade": [],
+   "w": 256,
+   "h": 3120,
+   "pieces": [
+    {
+     "id": "level-08",
+     "label": "Get out of here",
+     "src": "level-08.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 3120
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "label": "The factory",
+   "chapter": "The factory",
+   "records": [
+    16,
+    15
+   ],
+   "cols": [
+    null,
+    null
+   ],
+   "tops": [
+    0,
+    104
+   ],
+   "lefts": [
+    0,
+    1280
+   ],
+   "shade": [],
+   "w": 2304,
+   "h": 312,
+   "pieces": [
+    {
+     "id": "record-10",
+     "label": "The factory",
+     "src": "record-10.png",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 208
+    },
+    {
+     "id": "record-0f",
+     "label": "The factory",
+     "src": "record-0f.png",
+     "x": 1280,
+     "y": 104,
+     "w": 1024,
+     "h": 208,
+     "user": {
+      "dx": 0,
+      "dy": 104
+     }
+    }
+   ]
+  }
+ ]
+}
