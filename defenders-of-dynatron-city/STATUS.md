@@ -127,7 +127,11 @@ streets x fixed, y = `$B8` − hero x/8; for avenues y fixed, x = hero x/8 + `$2
 The level by `$80`; the screens that are no place (the menu 7, the City Map 8, DDC HQ's messages 0,
 the cutscenes 1/44/78) stay on the place the run is on, as its cutscenes. game.json
 `maps.spansPerVisit` (the kit's flag, added for this game): a span per visit, 42 of them over 31 levels
-— the run comes back to C Street, 1st Ave, B Street, D Street, 6th Ave and the sewer under B Street. The
+— the run comes back to C Street, 1st Ave, B Street, D Street, 6th Ave and the sewer under B Street.
+The page needs the same from the kit's adapter (`ppuRun({ perVisit: true })`, player.js): without it the
+adapter made one span per level from the take, from C Street's first frame to its last (0-13 500), and
+played every place between the visits inside C Street's frame as its cutscenes — the user saw 6th Ave's
+ED'S FRUIT in the camera over C Street's map. The
 camera `$14:$13` moved to line 0's scroll; shown when more than half the field's tiles are the map's.
 The hero: x `$0640:$0620`, y the middle of his OAM sprites (`hero-box.ts`: no RAM cell follows them).
 take-pack: 26 966 of 37 642 frames shown on the maps.
