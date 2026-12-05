@@ -1,0 +1,36 @@
+{
+  "slug": "demon-sword",
+  "title": "Demon Sword",
+  "rom": "~/roms/dendy/nes/Demon Sword (USA).nes",
+  "fm2": "fceux/xipo-alyosha-demon-sword.fm2",
+  "tas": {
+    "id": "6782M",
+    "author": "Xipo & Alyosha",
+    "frames": 22070,
+    "url": "https://tasvideos.org/6782M"
+  },
+  "machine": {},
+  "run": {
+    "first": 0,
+    "stateEvery": 1000
+  },
+  "sync": {
+    "off": 0,
+    "at240": true,
+    "ignore": []
+  },
+  "maps": {
+    "port": 4336,
+    "levelWord": "level",
+    "fieldTop": 0,
+    "levelCell": "",
+    "place": "src/place.ts",
+    "player": "src/play/player.js"
+  },
+  "finish": {
+    "previews": {
+      "runFrom": 600
+    },
+    "vgmaps": true
+  }
+}
