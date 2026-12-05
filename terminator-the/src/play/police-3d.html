@@ -103,23 +103,30 @@
   // behind that passage; the same door of the other copy (1520) lets into it too, marked there. The
   // cabinets (3840): not seen yet.
   // Measured on the pictures (out/levels): the corridor's door x 1504-1535, y 128-175 (32 × 48) on the
-  // start's copy; the portraits' passage's door x 208-239, y 64-111; a room's doorway (on its right
-  // wall, in perspective) x 193-199, y 82-127 (46 high). The room as large as the door is (48/46), its
-  // doorway's middle and foot on the door's, right behind the wall (the doors one over the other).
-  const ROOM_SCALE = 48 / 46, ROOM_DEPTH = 4;
+  // start's copy; the portraits' passage's door x 208-239, y 64-111; a room's doorway x 193-199, y
+  // 82-127 (46 high), on its right wall right by its far wall (whose right edge is at x 196).
+  // That doorway IS the door it is entered by (the user, 2026-12-05): the room's right wall is the wall
+  // with the door, the picture (the room's far wall) stands square to it just past the door, its right
+  // edge on that wall, its doorway's foot on the door's, as large (48/46). So a room entered from the
+  // main corridor stands square to the corridor, one entered from a passage square to the passage —
+  // parallel to the corridors.
+  const ROOM_SCALE = 48 / 46;
   const RDX = 196, RFOOT = 127;
   const ROOMS = [
     {
+      // The door x 1504-1535 of the front wall (z 0); the room behind it (z < 0), looked into along +x:
+      // its far wall at x 1536, facing −x, its right (+z) edge at the wall.
       cols: 4352, name: 'fire',
-      at: () => `translate3d(${X(1520 - RDX * ROOM_SCALE)}px, ${Y + 175 - RFOOT * ROOM_SCALE}px, ${-ROOM_DEPTH}px) scale(${ROOM_SCALE})`,
-      view: { rx: -6, ry: -12, tx: -X(1520), zoom: 2.4 },
+      at: () => `translate3d(${X(1536)}px, ${Y + 175 - RFOOT * ROOM_SCALE}px, ${-RDX * ROOM_SCALE}px) rotateY(-90deg) scale(${ROOM_SCALE})`,
+      view: { rx: -8, ry: 90, tx: -X(1536 - 200), zoom: 2.2, through: true, fade: true },
     },
     {
-      // The portraits' passage stands at x = its door (1456), along z from −256 (its left end) to 0;
-      // its door's middle (x 224) at z −32. The desk right behind it (+x), turned as it is.
+      // The portraits' passage stands at x 1456 along z (−256 at its left end), its door x 208-239 at
+      // z −48…−17; the room past it (+x), looked into along +z: its far wall at z −17, facing −z, its
+      // right (−x) edge at the passage's wall.
       cols: 4096, name: 'desk',
-      at: () => `translate3d(${X(DOORS[0]) + ROOM_DEPTH}px, ${Y + DROP + 111 - RFOOT * ROOM_SCALE}px, ${-(DEPTH - 224) - RDX * ROOM_SCALE}px) rotateY(-90deg) scale(${ROOM_SCALE})`,
-      view: { rx: -6, ry: 90, tx: -X(DOORS[0]), zoom: 2.2, through: true },
+      at: () => `translate3d(${X(DOORS[0]) + RDX * ROOM_SCALE}px, ${Y + DROP + 111 - RFOOT * ROOM_SCALE}px, -17px) rotateY(180deg) scale(${ROOM_SCALE})`,
+      view: { rx: -8, ry: 180, tx: -X(DOORS[0] + 140), zoom: 2.2, through: true },
     },
   ];
   for (const r of ROOMS) {
@@ -154,6 +161,7 @@
     ty = 0;
     // A room behind a passage: the passages (all between the eye and it) faded to see through them.
     passages.forEach((im) => (im.style.opacity = VIEWS[name].through ? '0.15' : '1'));
+    front.style.opacity = VIEWS[name].fade ? '0.12' : '0.82';
     for (const b of document.querySelectorAll('[data-view]')) b.classList.toggle('on', b.dataset.view === name);
     apply();
   }
