@@ -129,6 +129,12 @@ if (!PUBLIC) {
   seamPicked = () => ((sel = -1), show());
   box.onchange = () => {
     ui.hidden = !box.checked;
+    // The camera window and the route stand where the run was packed (the maps as before the move,
+    // until Save re-packs it): hidden while the maps are moved, so only the maps are seen.
+    for (const id of ['live', 'trail']) {
+      const el = document.getElementById(id);
+      if (el) el.style.visibility = box.checked ? 'hidden' : '';
+    }
     sel = -1;
     show();
   };
