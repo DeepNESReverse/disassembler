@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los Angeles 3D</title>
+<!--
+  The Terminator's Los Angeles, 1984 in 3D on the kit's scene (libs/kit/maps/scene3d.js; the user,
+  2026-12-06): the street in front (record 8), the shop it is entered from and the floor over it
+  behind the street's front (records 9, 10), the building's far side behind them — the rooms the hero
+  comes down and the street they end on (record 11). Each piece at its place on the map (maps.json,
+  src/maps.ts), a depth by its record.
+-->
+</head>
+<body>
+<script type="module">
+  import { mountScene3d } from '/libs/kit/maps/scene3d.js';
+  // The depth of each record: the street, the shop and its upper floor, the building's far side.
+  const DEPTH = { 'record-08': 0, 'record-09': -256, 'record-0a': -256 };
+  await mountScene3d({
+    title: 'The Terminator — Los Angeles, 1984 in 3D (sketch)',
+    level: 'Los Angeles, 1984',
+    depth: (p) => DEPTH[p.id] ?? -512,
+    field: { top: 32, h: 208 },
+  });
+</script>
+</body>
+</html>
