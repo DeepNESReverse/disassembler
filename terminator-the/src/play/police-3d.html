@@ -139,8 +139,56 @@
       view: { rx: -8, ry: -90, tx: -X(1504 + 200), zoom: 2.2, through: true, fade: true },
     },
   ];
+  // A room's picture without the black around it (the user). The three rooms are one box drawn three
+  // ways; the desk's (4096) has it whole in grey, so its shape is found there — the black reached from
+  // its edges (a fill) — and every room is cut to it (the fire's dark inside stays); same size, so the
+  // doorway still stands on its door.
+  const roomShape = new Promise((done) => {
+    const pic = new Image();
+    pic.onload = () => {
+      const c = document.createElement('canvas');
+      const w = (c.width = pic.width), h = (c.height = pic.height);
+      const g = c.getContext('2d');
+      g.drawImage(pic, 0, 0);
+      const px = g.getImageData(0, 0, w, h).data;
+      const black = (i) => px[i * 4] < 8 && px[i * 4 + 1] < 8 && px[i * 4 + 2] < 8;
+      const out = new Uint8Array(w * h);
+      const stack = [];
+      for (let x = 0; x < w; x++) stack.push(x, (h - 1) * w + x);
+      for (let y = 0; y < h; y++) stack.push(y * w, y * w + w - 1);
+      while (stack.length) {
+        const i = stack.pop();
+        if (out[i] || !black(i)) continue;
+        out[i] = 1;
+        const x = i % w;
+        if (x > 0) stack.push(i - 1);
+        if (x < w - 1) stack.push(i + 1);
+        if (i >= w) stack.push(i - w);
+        if (i < w * (h - 1)) stack.push(i + w);
+      }
+      done({ w, h, out });
+    };
+    pic.src = src(4096);
+  });
+  function clearAround(im) {
+    const pic = new Image();
+    pic.onload = async () => {
+      const { w: sw, out } = await roomShape;
+      const c = document.createElement('canvas');
+      const w = (c.width = pic.width), h = (c.height = pic.height);
+      const g = c.getContext('2d');
+      g.drawImage(pic, 0, 0);
+      const d = g.getImageData(0, 0, w, h);
+      for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++) if (x >= sw || out[y * sw + x]) d.data[(y * w + x) * 4 + 3] = 0;
+      g.putImageData(d, 0, 0);
+      im.src = c.toDataURL();
+      im.style.outline = 'none';
+    };
+    pic.src = im.src;
+  }
   for (const r of ROOMS) {
-    plane(src(r.cols), DEPTH, r.at());
+    clearAround(plane(src(r.cols), DEPTH, r.at()));
     label(`room: ${r.name}`, `${r.at()} translate3d(20px, -50px, 0) scale(${1 / ROOM_SCALE})`);
   }
   label('door → room: desk', `translate3d(${X(DOORS[0]) - DEPTH + 222}px, ${Y + DROP - 60}px, 0) rotateY(-90deg)`);
