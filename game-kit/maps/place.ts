@@ -12,6 +12,12 @@ export interface Place {
   y: number;
   hero?: [number, number] | null;
   section?: number;
+  /**
+   * (optional) Changes to the frame's packed state before it is stored (layout.ts; `nt` = NT, the
+   * four logical nametables at nt + n × $400) — a room the run shows undrawn drawn from the
+   * cartridge (The Terminator). The run itself is not touched. None: as before.
+   */
+  patch?: (state: Uint8Array, nt: number) => void;
 }
 
 export interface PlaceContext {

@@ -183,6 +183,7 @@ export async function packTake(opts: PackOptions = {}) {
     bands();
     state[13] = FIELD_TOP;
     cur.set(state);
+    p.patch?.(cur, NT);
     const shown = p.shown ? 1 : 0;
     const at = shown ? { x: p.x, y: p.y } : { x: 0, y: 0 };
     cur[1] = shown;
