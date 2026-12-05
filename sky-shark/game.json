@@ -21,9 +21,9 @@
   },
   "maps": {
     "port": 4320,
-    "levelWord": "level",
+    "levelWord": "stage",
     "fieldTop": 0,
-    "levelCell": "",
+    "levelCell": "61",
     "place": "src/place.ts",
     "player": "src/play/player.js"
   },
