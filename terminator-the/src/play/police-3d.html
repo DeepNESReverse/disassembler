@@ -31,6 +31,13 @@
   .plane { transition: opacity .4s; position: absolute; image-rendering: pixelated; backface-visibility: visible; outline: 1px solid #0006; }
   .mark { position: absolute; font: 700 20px/1 system-ui, sans-serif; padding: 2px 6px; border-radius: 6px; color: #000; white-space: nowrap; transform-origin: 50% 50%; pointer-events: none; }
   .link { position: absolute; height: 3px; transform-origin: 0 50%; opacity: .85; pointer-events: none; }
+  .door { position: absolute; width: 34px; height: 50px; border: 3px solid; border-radius: 4px; transform-origin: 50% 50%; pointer-events: none; font: 700 22px/44px system-ui; text-align: center; }
+  .door.todo { border-color: #ff4d4f; color: #ff4d4f; background: #ff4d4f22; animation: blink 1.2s infinite; }
+  .door.done { border-color: #52c41a; color: transparent; background: #52c41a18; }
+  @keyframes blink { 50% { opacity: .35; } }
+  #game { position: fixed; right: 12px; bottom: 12px; width: 512px; height: 480px; border: 2px solid var(--accent); border-radius: 8px; background: #000; z-index: 5; display: none; }
+  #game.on { display: block; }
+  #liveNote { position: fixed; left: 16px; bottom: 12px; z-index: 5; font: 600 15px system-ui; color: var(--accent); text-shadow: 0 1px 2px #000; }
   #frame { position: absolute; image-rendering: pixelated; outline: 2px solid var(--accent); backface-visibility: visible; transform-origin: 0 0; }
   .label { position: absolute; font-size: 22px; font-weight: 600; color: var(--accent); white-space: nowrap; transform-style: preserve-3d; pointer-events: none; text-shadow: 0 1px 2px #000a; }
 </style>
@@ -47,6 +54,7 @@
   <button data-view="fire">Room: fire</button>
   <button data-view="desk">Room: desk</button>
   <button data-view="desk (corridor)">Room: desk (corridor)</button>
+  <button id="live">🎮 Play here</button>
   <button id="play">▶ Run</button>
   <input id="seek" type="range" min="0" max="1" value="0" style="width:220px">
   <span id="time" style="font-variant-numeric:tabular-nums">…</span>
@@ -333,6 +341,52 @@
     line(A.p, B.p, colour);
   }
 
+  // ------------------------------------------------------------------ every door, been or not
+  // Found on the pictures (out/levels/record-0d-*.png): the brown doors (32 × 48), the dark doorways
+  // of the lower floor (the passages' ways in), the blue lift; the same in both halves, one brown
+  // door in each passage (x 222) and a lift in the burning door's (x 40). A door is "been" when a link
+  // of the user's runs (police-doors.json) or of the play here has an end within 24 px of it.
+  const HALF_DOORS = [
+    ...[49, 225, 305, 481, 817, 993, 1329, 1505].map((x) => ({ x, up: true })),
+    ...[225, 353, 497, 609, 737, 865, 945, 1009, 1121, 1249, 1377, 1521].map((x) => ({ x, up: false })),
+    ...[152, 424, 664, 1176, 1448].map((x) => ({ x, up: false })),
+    { x: 728, up: true },
+  ];
+  const ALL_DOORS = [
+    ...['start half', 'other half'].flatMap((place) => HALF_DOORS.map((d) => ({ place, ...d }))),
+    ...PASSAGE_NAMES.map((place) => ({ place, x: 222, up: true })),
+    { place: 'burning door', x: 40, up: true },
+  ];
+  // The other half's upper doors stand a little apart from the start's (17 / 465 for 49 / 481).
+  for (const d of ALL_DOORS) if (d.place === 'other half' && d.up && d.x === 49) d.x = 17;
+  for (const d of ALL_DOORS) if (d.place === 'other half' && d.up && d.x === 481) d.x = 465;
+  const been = new Set();
+  const doorKey = (d) => `${d.place}@${d.x}/${d.up ? 'up' : 'low'}`;
+  function touch(end) {
+    const up = end.y < 160;
+    for (const d of ALL_DOORS) if (d.place === end.place && d.up === up && Math.abs(d.x - end.x) <= 24) been.add(doorKey(d));
+  }
+  for (const { a, b } of links) touch(a), touch(b);
+  try { for (const k of JSON.parse(localStorage.getItem('police-been') ?? '[]')) been.add(k); } catch { /* none kept */ }
+  const doorEls = new Map();
+  for (const d of ALL_DOORS) {
+    const at = doorAt({ place: d.place, x: d.x, y: d.up ? 104 : 216 });
+    if (!at) continue;
+    const el = document.createElement('div');
+    el.className = 'door';
+    el.style.transform = `translate3d(${at.p[0]}px, ${at.p[1]}px, ${at.p[2] + (at.turn ? 0 : 1)}px) ${at.turn} translate(-50%, -50%)`;
+    world.append(el);
+    doorEls.set(doorKey(d), el);
+  }
+  function paintDoors() {
+    for (const [k, el] of doorEls) {
+      const done = been.has(k);
+      el.className = `door ${done ? 'done' : 'todo'}`;
+      el.textContent = done ? '' : '?';
+    }
+  }
+  paintDoors();
+
   // ------------------------------------------------------------------ the run on the scene
   // AKheon's TAS as the maps page has it (the kit's adapter, out/levels/take.bin.gz): each frame drawn
   // into a canvas that stands on the wall its place is on — the map's piece under the frame (maps.json:
@@ -423,6 +477,85 @@
   }
   place();
   requestAnimationFrame(tick);
+
+  // ------------------------------------------------------------------ play here, seen on the scene
+  // The workshop's player in a window beside the scene (it sends every 4th frame's screen and RAM,
+  // @xromdev/player's share()); the frame stands where the hero is (the record 13's camera $0738/$0739:
+  // a half, a passage or a room), the scene following; a jump of the camera is a door gone through —
+  // its two ends become "been" (kept in this browser). The TAS's run stops while playing here.
+  const PLAYER = 'http://127.0.0.1:4327/?rom=Terminator%2C%20The%20%28USA%2C%20Europe%29.nes';
+  const liveBtn = document.getElementById('live');
+  const note = document.createElement('div');
+  note.id = 'liveNote';
+  document.body.append(note);
+  let game = null, lastLive = null, liveRoom = null;
+  const placeOfCam = (cam) => (cam < 1536 ? 'other half' : cam < 3072 ? 'start half' : cam < 3840 ? PASSAGE_NAMES[(cam - 3072) >> 8] : ROOM_NAMES[Math.min(2, (cam - 3840) >> 8)]);
+  const localOf = (cam, x) => (cam < 1536 ? x : cam < 3072 ? x - 1536 : x - (cam < 3840 ? 3072 + ((cam - 3072) & ~255) : 3840 + Math.min(512, (cam - 3840) & ~255)));
+  liveBtn.onclick = () => {
+    if (!game) {
+      game = document.createElement('iframe');
+      game.id = 'game';
+      game.src = PLAYER;
+      document.body.append(game);
+    }
+    const on = !game.classList.contains('on');
+    game.classList.toggle('on', on);
+    liveBtn.classList.toggle('on', on);
+    if (on) (playing = false), (playBtn.textContent = '▶ Run'), game.focus();
+  };
+  const liveCtx = ctx;
+  addEventListener('message', (e) => {
+    const d = e.data;
+    if (!d || !d.xromPlayer || !game?.classList.contains('on')) return;
+    const ram = d.ram;
+    const rec = ram[0x537], cam = ram[0x738] | (ram[0x739] << 8), hx = ram[0x5d9] | (ram[0x5da] << 8), hy = ram[0x5e6];
+    if (rec !== 13) {
+      note.textContent = `record ${rec}: not the police station (Start: The police station in the cheats)`;
+      canvas.style.display = 'none';
+      return;
+    }
+    const where = placeOfCam(cam);
+    // A door gone through: the camera jumped (not scrolled).
+    if (lastLive && Math.abs(cam - lastLive.cam) > 40) {
+      const from = { place: placeOfCam(lastLive.cam), x: localOf(lastLive.cam, lastLive.x), y: lastLive.y };
+      const to = { place: where, x: localOf(cam, hx), y: hy };
+      touch(from);
+      if (!ROOM_NAMES.includes(from.place)) liveRoom = from;
+      setTimeout(() => (touch({ place: where, x: localOf(cam, ram[0x5d9] | (ram[0x5da] << 8)), y: hy }), paintDoors()), 0);
+      void to;
+      try { localStorage.setItem('police-been', JSON.stringify([...been])); } catch { /* not kept */ }
+      paintDoors();
+    }
+    lastLive = { cam, x: hx, y: hy };
+    note.textContent = `${where}, x ${localOf(cam, hx)} — been: ${been.size} of ${doorEls.size} doors`;
+    // The field (lines 32-239) on the scene, as the run's frame is.
+    liveCtx.drawImage(d.bitmap, 0, 32, 256, 208, 0, 0, 256, 208);
+    d.bitmap.close?.();
+    canvas.style.display = '';
+    const lx = cam < 3072 ? cam % 1536 : 0;
+    if (where === 'start half' || where === 'other half') {
+      canvas.style.transformOrigin = '0 0';
+      canvas.style.transform = `translate3d(${X(lx)}px, ${Y}px, ${where === 'start half' ? 1 : -DEPTH + 1}px)`;
+      front.style.opacity = where === 'other half' ? '0.12' : '0.82';
+      passages.forEach((im) => (im.style.opacity = '1'));
+      if (follow.checked) (rx = -12), (ry = 0), (zoom = 1.5), (tx = -X(lx + 128)), apply();
+    } else if (PASSAGE_NAMES.includes(where)) {
+      const k = PASSAGE_NAMES.indexOf(where);
+      canvas.style.transformOrigin = '100% 50%';
+      canvas.style.transform = `translate3d(${X(DOORS[k]) - DEPTH}px, ${Y + DROP}px, 0) rotateY(-90deg) translate3d(0, 0, 1px)`;
+      front.style.opacity = '0.82';
+      passages.forEach((im, j) => (im.style.opacity = j === k ? '1' : '0.12'));
+      if (follow.checked) ({ rx, ry, tx, zoom } = VIEWS[`p${k}`]), apply();
+    } else {
+      // A room: the one of its name behind the door last gone through, else the first of the name.
+      const cands = ROOMS.filter((r) => r.name.startsWith(where));
+      const r = cands.find((q) => liveRoom && (q.name.includes('corridor') ? liveRoom.place === 'other half' : liveRoom.place !== 'other half')) ?? cands[0];
+      if (!r) return void (canvas.style.display = 'none');
+      canvas.style.transformOrigin = '0 0';
+      canvas.style.transform = `${r.at()} translate3d(0, 0, 1px)`;
+      if (follow.checked) ({ rx, ry, tx, zoom } = r.view), apply();
+    }
+  });
 </script>
 </body>
 </html>
