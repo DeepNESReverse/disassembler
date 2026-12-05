@@ -11,12 +11,14 @@
 //
 // Locally (src/play, served by serve.ts) the run is out/levels/take.bin.gz and the CHR is /chr, read
 // from the cartridge in place; on xrom.dev (public.ts sets window.CART_PACK) the run is take.pack.gz
-// and the CHR is cart.bin.gz — only the banks the run draws with, no PRG.
+// and the CHR is cart.bin.gz — only the banks the run draws with, no PRG. A take of a CHR RAM cart
+// (game.json maps.chrRam; its header's state size is layout.ts SIZE_CHR) carries the CHR itself: the
+// tiles are read from the frame's state, and neither /chr nor cart.bin.gz is fetched.
 import { NES_RGB } from '../libs/nes/src/palette.ts';
 import { litOf, shownOf } from '../libs/maps-run/src/shown.js';
 import { unpackTake } from '../libs/maps-run/src/take-codec.js';
 
-const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88, SCROLL = 4480;
+const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88, SCROLL = 4480, CHR = 4512, SIZE_CHR = CHR + 0x2000;
 export const PUBLIC = typeof window !== 'undefined' && !!window.CART_PACK;
 /** Where the page's files are: beside the page on xrom, /levels/ (out/levels) locally. */
 export const LEVELS = PUBLIC ? '' : '/levels/';
@@ -63,7 +65,8 @@ export function ppuRun({ top = 0, h = 240 - top } = {}) {
     for (let k = 1; k < state[SCROLL]; k++) if (state[SCROLL + 1 + 5 * k] <= line) b = SCROLL + 1 + 5 * k;
     return [state[b + 1] | (state[b + 2] << 8), state[b + 3] | (state[b + 4] << 8)];
   };
-  const chrAt = (bank, a) => chr[state[bank + (a >> 10)] * 0x400 + (a & 0x3ff)];
+  /** A byte of $0000-$1FFF: through the line's banks from the cart, or the take's own CHR RAM. */
+  let chrAt = (bank, a) => chr[state[bank + (a >> 10)] * 0x400 + (a & 0x3ff)];
   /** The frames' deltas applied to `s` one by one, `each(f, s)` after each. */
   const walk = (s, each) => {
     s.fill(0);
@@ -79,10 +82,11 @@ export function ppuRun({ top = 0, h = 240 - top } = {}) {
   const run = {
     field: { w: W, h: H },
     async load() {
-      chr = PUBLIC ? await gunzip(window.CART_PACK) : new Uint8Array(await (await fetch('/chr')).arrayBuffer());
       data = PUBLIC ? unpackTake(await gunzip('take.pack.gz')) : await gunzip(LEVELS + 'take.bin.gz');
       frames = (data[4] | (data[5] << 8) | (data[6] << 16) | (data[7] * 0x1000000)) + 1;
       size = data[8] | (data[9] << 8);
+      if (size === SIZE_CHR) chrAt = (bank, a) => state[CHR + a];
+      else chr = PUBLIC ? await gunzip(window.CART_PACK) : new Uint8Array(await (await fetch('/chr')).arrayBuffer());
       state = new Uint8Array(size);
       offsets = new Uint32Array(frames);
       keys = [];

@@ -8,7 +8,8 @@
  *
  * Writes ~/disassembler/<slug>/ (refuses if it exists):
  *   game.json            slug, title, the ROM read in place, the movie, the machine's flags for the
- *                        board (openBus on for boards without PRG RAM), a free maps port
+ *                        board (openBus on for boards without PRG RAM), a free maps port,
+ *                        maps.chrRam on for a cart with no CHR ROM (the take carries the CHR RAM)
  *   package.json, tsconfig.json, .gitignore
  *   libs/kit, libs/nes, libs/maps-run, src/maps-run   links into ~/disassembler/game-kit (one copy
  *                        for every v2 game; a game that must freeze replaces a link with a submodule)
@@ -150,7 +151,7 @@ put(
       machine: openBus ? { openBus: true } : {},
       run: { first: 0, stateEvery: 1000 },
       sync: { off: 0, at240: true, ignore: [] },
-      maps: { port, levelWord: 'level', fieldTop: 0, levelCell: '', place: 'src/place.ts', player: 'src/play/player.js', ...(noTas ? { run: false } : {}) },
+      maps: { port, levelWord: 'level', fieldTop: 0, levelCell: '', place: 'src/place.ts', player: 'src/play/player.js', ...(chrSize ? {} : { chrRam: true }), ...(noTas ? { run: false } : {}) },
       finish: { previews: { runFrom: 600 }, vgmaps: true },
     },
     null,

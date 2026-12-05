@@ -32,6 +32,7 @@ of the maps page (6 commits, nothing links it); `xrom-maps-run` (here in `libs/m
 | `src/game-genie.ts`, `shots.ts`, `replay.ts` | Genie codes on the machine, stills without the TAS, the movie straight from the `.fm2` |
 | `src/experiments/` | the common experiments (their README) |
 | `maps/take-pack.ts` + the game's `place(f)` | the run packed for the maps page (`maps/layout.ts`) |
+| game.json `maps.chrRam: true` | a CHR RAM cart (no CHR ROM, e.g. The Blues Brothers): the take carries the 8 KB of CHR RAM per frame as changed bytes, the page draws from it, public.ts writes no cart.bin.gz |
 | `maps/adapter.js` | the default run adapter of the maps page (the PPU drawn from the take) + the slider's section marks |
 | `maps/serve.ts` | the game's maps page on its port (`launch.json` "maps-&lt;slug&gt;") |
 | `maps/public.ts`, `maps/previews.ts`, `maps/vgmaps.py` | xrom's static maps (no ROM), the chapter cards' pictures, VGMaps' copies |

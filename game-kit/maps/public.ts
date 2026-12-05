@@ -10,7 +10,8 @@
  * and maps.json, the run (take.pack.gz, maps-run's take-codec), its route (tas.trail.gz), the
  * slider's marks (run-marks.json), objects.json and the Objects chapter's kinds.json + kinds/, the
  * sound's worklet, and levels.json (each map's name, size and the run's time on it, for the site's
- * text).
+ * text). A take that carries its CHR RAM (game.json maps.chrRam, layout.ts SIZE_CHR) needs no cart:
+ * no cart.bin.gz is written, and the CHR goes in take.pack.gz with the rest of the state.
  *
  * game.json `maps`: `player` (default src/play/player.js), `levelWord` ("level"), `objects` — a module
  * of the game's exporting `kindsPublic(levelsDir)` → the kinds.json object (xrom's objectKinds `Raw`),
@@ -23,7 +24,7 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { romFile } from '../src/rom.ts';
 import { game, inGame, isMain } from '../src/game.ts';
-import { BANKS, NT, OAM, PAL, SIZE } from './layout.ts';
+import { BANKS, NT, OAM, PAL, SIZE, SIZE_CHR } from './layout.ts';
 
 const KIT = resolve(import.meta.dirname, '..');
 
@@ -45,13 +46,16 @@ export async function buildPublic({ out, levels: levelsDir }: PublicOptions) {
   // page — no cart, no run, no route.
   const withRun = existsSync(resolve(levels, 'take.bin.gz')) && (g.maps as { run?: boolean } | undefined)?.run !== false;
   let take: Buffer = Buffer.alloc(0);
-  if (withRun) {
+  if (withRun) take = gunzipSync(readFileSync(resolve(levels, 'take.bin.gz')));
+  if (withRun && take.readUInt16LE(8) === SIZE_CHR) {
+    // The take carries the CHR RAM (maps.chrRam): no cart, nothing of the ROM but what the take holds.
+    console.log('the take carries its CHR RAM: no cart.bin.gz, no PRG');
+  } else if (withRun) {
   const rom = romFile();
   const prgStart = 16 + (rom[6] & 4 ? 512 : 0);
   const chr = rom.subarray(prgStart + rom[4] * 0x4000, prgStart + rom[4] * 0x4000 + rom[5] * 0x2000);
-  if (!chr.length) throw new Error('CHR RAM: the cart must carry the run’s CHR (Total Recall’s public.ts) — not done by the kit yet');
+  if (!chr.length) throw new Error('CHR RAM: set game.json maps.chrRam true and pack the take again (take-pack.ts)');
   const keep = new Uint8Array(chr.length / 0x400);
-  take = gunzipSync(readFileSync(resolve(levels, 'take.bin.gz')));
   const frames = take.readUInt32LE(4), size = take.readUInt16LE(8);
   if (size !== SIZE) throw new Error(`take.bin.gz state is ${size} bytes, the layout ${SIZE}`);
   const s = new Uint8Array(size);

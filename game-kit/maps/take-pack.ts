@@ -6,7 +6,8 @@
  *   node --experimental-strip-types --no-warnings libs/kit/maps/take-pack.ts [--out out/levels]
  *
  * game.json `maps`: `place` (the module, default src/place.ts), `fieldTop` (the field's first line,
- * under a status bar), `source` (tas.json's words). The place module exports
+ * under a status bar), `source` (tas.json's words), `chrRam` (true: the cart's tiles are in CHR RAM —
+ * the frame's 8 KB of it goes into the state, layout.ts `SIZE_CHR`, and no CHR banks). The place module exports
  *
  *   export function createPlace(ctx: PlaceContext): (f: number) => Place
  *
@@ -28,7 +29,7 @@ import { pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { Run } from '../src/run.ts';
 import { game, inGame, isMain } from '../src/game.ts';
-import { BANKS, MAP, NT, OAM, PAL, RUNS, SCROLL, SIZE, SNAP_LINE } from './layout.ts';
+import { BANKS, CHR, MAP, NT, OAM, PAL, RUNS, SCROLL, SIZE, SIZE_CHR, SNAP_LINE } from './layout.ts';
 import type { Place, PlaceContext, PpuView } from './place.ts';
 export type { Place, PlaceContext, PpuView };
 
@@ -43,16 +44,23 @@ export interface PackOptions {
 
 export async function packTake(opts: PackOptions = {}) {
   const g = game();
-  const cfg = (g.maps ?? {}) as { place?: string; fieldTop?: number; source?: string };
+  const cfg = (g.maps ?? {}) as { place?: string; fieldTop?: number; source?: string; chrRam?: boolean };
   const out = resolve(opts.out ?? inGame('out/levels'));
   const FIELD_TOP = opts.fieldTop ?? cfg.fieldTop ?? 0;
   const run = new Run();
   const m = run.m;
   const nes = m.nes as unknown as { oam: Uint8Array };
   const ppu = m.ppu as unknown as PpuView;
-  const mapper = m.nes.mapper as unknown as { chrAt(a: number): number };
+  const mapper = m.nes.mapper as unknown as { chrAt?(a: number): number };
+  // The CHR RAM (game.json maps.chrRam): the PPU's own 8 KB, carried in the state, no banks.
+  const chrRam = cfg.chrRam === true;
+  const ppuChr = m.ppu as unknown as { chrRam: boolean; chr: Uint8Array };
+  if (chrRam && !ppuChr.chrRam) throw new Error('game.json maps.chrRam: the cartridge has CHR ROM');
+  if (!chrRam && !mapper.chrAt)
+    throw new Error(ppuChr.chrRam ? 'the cartridge has CHR RAM: set game.json maps.chrRam true' : 'the mapper has no chrAt');
+  const STATE = chrRam ? SIZE_CHR : SIZE;
 
-  const state = new Uint8Array(SIZE);
+  const state = new Uint8Array(STATE);
   const writes: number[] = [];
   const write = m.hooks.write;
   m.hooks.write = (a, v) => {
@@ -69,8 +77,8 @@ export async function packTake(opts: PackOptions = {}) {
       lastBanks = '';
     }
     scanline(line);
-    if (line < 240) {
-      const banks = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (mapper.chrAt(i * 0x400) >> 10) & 0xff);
+    if (line < 240 && !chrRam) {
+      const banks = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (mapper.chrAt!(i * 0x400) >> 10) & 0xff);
       const k = banks.join(',');
       if (k !== lastBanks && runs < 8) {
         lastBanks = k;
@@ -85,6 +93,7 @@ export async function packTake(opts: PackOptions = {}) {
       state.set(nes.oam, OAM);
       state.set(ppu.palette, PAL);
       for (let n = 0; n < 4; n++) state.set(ppu.vram.subarray(ppu.bank(n), ppu.bank(n) + 0x400), NT + n * 0x400);
+      if (chrRam) state.set(ppuChr.chr, CHR);
     }
   };
 
@@ -140,9 +149,9 @@ export async function packTake(opts: PackOptions = {}) {
   const u16 = (v: number) => push(v & 255, (v >> 8) & 255);
   for (const ch of 'T2TK') push(ch.charCodeAt(0));
   push(total & 255, (total >> 8) & 255, (total >> 16) & 255, 0);
-  u16(SIZE);
-  const cur = new Uint8Array(SIZE);
-  const prev = new Uint8Array(SIZE);
+  u16(STATE);
+  const cur = new Uint8Array(STATE);
+  const prev = new Uint8Array(STATE);
   const shownCount = new Map<number, number>();
   const trails = new Map<number, [number, number, number][][]>();
   let lastPt: [number, number, number] | null = null;
@@ -171,7 +180,7 @@ export async function packTake(opts: PackOptions = {}) {
     cur[1] = shown;
     put16(2, at.x), put16(4, at.y), put16(MAP, at.x), put16(MAP + 2, at.y);
     const diff: number[] = [];
-    for (let i = 0; i < SIZE; i++) if (cur[i] !== prev[i]) diff.push(i);
+    for (let i = 0; i < STATE; i++) if (cur[i] !== prev[i]) diff.push(i);
     prev.set(cur);
     u16(diff.length);
     for (const i of diff) u16(i), push(cur[i]);
@@ -216,7 +225,7 @@ export async function packTake(opts: PackOptions = {}) {
       sections: Object.fromEntries([...sectionStarts].map(([n, s]) => [n, [...s].sort((p, q) => p[1] - q[1])])),
     }) + '\n',
   );
-  console.log(`${total} frames, ${shownFrames} shown on the maps; ${(raw.length / 1e6).toFixed(1)} MB raw → ${resolve(out, 'take.bin.gz')}`);
+  console.log(`${total} frames, ${shownFrames} shown on the maps${chrRam ? ', CHR RAM carried' : ''}; ${(raw.length / 1e6).toFixed(1)} MB raw → ${resolve(out, 'take.bin.gz')}`);
   for (const [n, k] of [...shownCount].sort((p, q) => p[0] - q[0])) console.log(`   page level ${n}: ${k} frames shown`);
 }
 

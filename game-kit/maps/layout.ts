@@ -10,8 +10,13 @@
  *   88-91 x, y (int16) on the page's level   96-351 the sprite memory   352-383 the palette
  *   384-4479 the four nametables (mirroring applied)   4480-4510 the scroll by lines: a count and up
  *   to 6 runs (first line, x u16, y at line 0 u16)
+ * With game.json `maps.chrRam` (a cart whose tiles live in CHR RAM) the state goes on: 4512-12703
+ * the 8 KB of CHR RAM at `SNAP_LINE` (no bank runs: 12 stays 0), so a frame is drawn with no ROM.
+ * The take's header gives the state's size: `SIZE_CHR` says the take carries its CHR.
  */
 export const SIZE = 4512;
+export const CHR = 4512;
+export const SIZE_CHR = CHR + 0x2000;
 export const BANKS = 16;
 export const MAP = 88;
 export const OAM = 96;
