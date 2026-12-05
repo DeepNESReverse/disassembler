@@ -86,3 +86,23 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   when camera y is not a multiple of 16 the view shows 16 metatile rows and the nametable holds 15, so
   the top and bottom rows share an attribute quadrant, and it holds the palette of the row 240 px away.
   Unexplained: 0. The nametables are never written but by the map's builders (no broken blocks).
+
+## 4a. How the run leaves chapters 1 and 2 (the TAS's glitch)
+
+- **The exit test** (`$E52E`-`$E545`, fixed bank 7): X = `$37`; the hero's cells `$03E6`,Y (his block
+  column) and `$03E8`,Y (his block row) against bank 6's tables `$B3EC`,X = 7F 7F 7F 79 74 and
+  `$B3F1`,X = 46 46 46 01 0F; equal → `$45` |= $10, and next frame `$E52A` → `$E555` (`LDA #$0A`,
+  `JMP $E0E2`) ends the chapter (`$E0FC INC $37`). Every chapter's exit cell: (127, 70) for chapters
+  1-3, (121, 1) for 4, (116, 15) for 5. The test always runs with bank 6 mapped (11 523 times;
+  `experiments/exit-check.ts`).
+- **Chapters 1 and 2: out past the map's left edge.** The hero stands at the left wall (x 17, y 1136
+  at 1562-1582 in chapter 1; x 16 at 2935 in chapter 2, the camera at x 0), then his x is 2040: it
+  went below 0 and wrapped to the map's right edge, column 127; he falls there to row 69-70 and the
+  test finds him in chapter 1's exit cell (127, 70) on frame 1602 (chapter 2: 2975), with the camera
+  still near the left edge (`experiments/exit-wrap.ts`). The map has no right-hand way out in the
+  bottom row, so this is the skip. What pushes him through the wall (`$45` = $08 just before, likely a
+  hit's knock-back: "takes damage to save time") is not traced yet.
+- Chapters 3, 4 and 5 end at their exit cells the normal way (the hero walks into them: x 2032 at
+  5323, 1938 at 8379, 1870 at 13082).
+- TASVideos' forum on the run (topic 8738): "I thought it desynced too"; "what you did with the first
+  stage" — the same skip, so the run on this NES is the published one.
