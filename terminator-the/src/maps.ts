@@ -80,11 +80,29 @@ type Item = number | { rec: number; x?: number; y?: number; shadeDuring?: number
 const TOP_ROOMS: [number, number][] = [[0, 32], [32, 64], [64, 96], [96, 192]];
 const TOP_X = SHOP_X + tile(1240 - 48);
 
+/**
+ * The police station (record 13, 4640 px) is four places side by side in the cartridge (the user,
+ * 2026-12-05): the long corridor of two floors (0-3071), then a hall of three screens shown one at a
+ * time (3072, 3328, 3584: the portraits, the lift, the burning door), then three rooms (3840, 4096,
+ * 4352: the cabinets, the desk, the fire). A doorway of the corridor leads into one of the hall's
+ * screens: the TAS goes in at x 2724 (frame 15 238) and stands in the lift's screen at x 3565, its
+ * right end (frame 15 300); it comes out at the same doorway (15 442). The lift's screen is drawn
+ * over the corridor with that spot over the doorway, the other two beside it; the rooms over them
+ * (the TAS goes into none; which doors lead where is the level script's, PRG $1AA90 on — not decoded
+ * yet). Placed by eye with the seams.
+ */
+const LIFT_X = tile(2724 - (3565 - 3328));
+const POLICE: Item[] = [
+  { rec: 13, cols: [0, 384] },
+  ...[0, 1, 2].map((k) => ({ rec: 13, cols: [384 + 32 * k, 416 + 32 * k] as [number, number], x: LIFT_X + (k - 1) * 256, y: -208 })),
+  ...[0, 1, 2].map((k) => ({ rec: 13, cols: [480 + 32 * k, k === 2 ? 580 : 512 + 32 * k] as [number, number], x: LIFT_X + (k - 1) * 256, y: -416 })),
+];
+
 const CHAPTERS: [string, Item[][]][] = [
   ['The Skynet base', [[4, ...[3, 2, 1, 0].map((rec) => ({ rec, x: SEWER_UNDER_RUINS }))], [5], [6], [7]]],
   ['Los Angeles, 1984', [[{ rec: 8, shadeDuring: [9, 10, 11] }, { rec: 9, x: SHOP_X, y: SHOP_Y, shadeDuring: [11] }, { rec: 10, x: SHOP_X, y: SHOP_Y - 208, shadeDuring: [11] }, ...TOP_ROOMS.map((cols, k) => ({ rec: 11, cols, x: TOP_X, shadeDuring: [8, 9, 10], ...(k ? {} : { y: SHOP_Y - 416 }) }))]]],
   ['Hot pursuit', [[12]]],
-  ['The police station', [[13]]],
+  ['The police station', [POLICE]],
   ['Get out of here', [[14]]],
   ['The factory', [[15], [16]]],
 ];

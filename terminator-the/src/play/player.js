@@ -62,6 +62,9 @@ sectionTicks(page, MARKS, tickNames);
 const shadeStyle = document.createElement('style');
 shadeStyle.textContent = '#pieces img { transition: filter .25s; z-index: 0 } #pieces img.now { z-index: 1 } #live, #trail { z-index: 3 }';
 document.head.append(shadeStyle);
+// A record cut into rooms (record 11's, the police station's): of its pieces the one under the camera
+// window is the room the run is in (the take's map place, layout.ts MAP = 88); the others are dark.
+const MAP_AT = 88;
 function shadeAt(f) {
   const level = MAPS[page.cur - 1];
   const imgs = document.getElementById('pieces')?.children ?? [];
@@ -69,11 +72,21 @@ function shadeAt(f) {
   const starts = (MARKS?.sections?.[level.n] ?? []).filter(([k]) => typeof k === 'number');
   let rec = starts[0]?.[0] ?? level.records[0];
   for (const [k, start] of starts) if (f !== undefined && start <= f) rec = k;
-  level.records.forEach((r, i) => imgs[i]?.classList.toggle('now', r === rec));
-  for (const { piece, during } of level.shade ?? []) {
-    const img = imgs[piece];
-    if (img) img.style.filter = during.includes(rec) ? 'brightness(0.45)' : '';
+  const st = f !== undefined ? run.state : null;
+  let room = -1;
+  if (st && st[1]) {
+    const cx = (st[MAP_AT] | (st[MAP_AT + 1] << 8)) + 128, cy = (st[MAP_AT + 2] | (st[MAP_AT + 3] << 8)) + 104;
+    room = level.pieces.findIndex((p, i) => level.records[i] === rec && cx >= p.x && cx < p.x + p.w && cy >= p.y && cy < p.y + p.h);
   }
+  const dark = new Set();
+  for (const { piece, during } of level.shade ?? []) if (during.includes(rec)) dark.add(piece);
+  const cut = level.records.filter((r) => r === rec).length > 1;
+  level.records.forEach((r, i) => {
+    const now = r === rec && (!cut || room < 0 || i === room);
+    imgs[i]?.classList.toggle('now', now);
+    if (cut && r === rec && room >= 0 && i !== room) dark.add(i);
+  });
+  level.records.forEach((_, i) => imgs[i] && (imgs[i].style.filter = dark.has(i) ? 'brightness(0.45)' : ''));
 }
 run.onFrame = (f) => shadeAt(f);
 
