@@ -1,0 +1,38 @@
+{
+  "slug": "blues-brothers-the",
+  "title": "The Blues Brothers",
+  "rom": "~/roms/dendy/nes/Blues Brothers, The (USA).nes",
+  "fm2": "fceux/j.y-blues-brothers-the.fm2",
+  "tas": {
+    "id": "1390M",
+    "author": "J.Y",
+    "frames": 13208,
+    "url": "https://tasvideos.org/1390M"
+  },
+  "machine": {
+    "openBus": true
+  },
+  "run": {
+    "first": 0,
+    "stateEvery": 1000
+  },
+  "sync": {
+    "off": 0,
+    "at240": true,
+    "ignore": []
+  },
+  "maps": {
+    "port": 4322,
+    "levelWord": "level",
+    "fieldTop": 0,
+    "levelCell": "",
+    "place": "src/place.ts",
+    "player": "src/play/player.js"
+  },
+  "finish": {
+    "previews": {
+      "runFrom": 600
+    },
+    "vgmaps": true
+  }
+}
