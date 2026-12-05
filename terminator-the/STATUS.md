@@ -73,3 +73,17 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   the map from 30 % of the field (the half-drawn room after the skip, record 3). The sewer under the
   ruins at x 1264 (maps.ts). take-pack: 21 025 of 22 741 frames on the maps.
 - **The hero**: `$05D9/$05DA` his x on the record's map, `$05E6` his screen y (horizontal records).
+
+## 6. Cheats (for the workshop's player; cheats.json from src/cheats.ts, src/experiments/cheats-prove.ts)
+
+- **Start at a part**: `$0537` held (17 picks, named as the maps). The game starts the record `$0537`
+  names ($803C, the table at $BE2D; $B5A7 clears it at power-on): held at 11, the TAS's start loads
+  record 11's first room (its 32 columns whole). Held, the part comes again when it ends.
+- **No damage**: `$0701` held at $7F — the health, 8 hearts of $10 ($B576 and $B8F7 take $10 a hit);
+  frame 2 200 of the TAS: a heart lost without, all 8 full with. Found by hand in the player's
+  recorded screens (127 → 111 → … → 15, a heart emptied each time). `$055B` is not the health (8 → 4
+  over the TAS's start, no heart lost; likely the grenades).
+- **Record 11's second room by hand** (the user, 2026-12-05, "Record screens" in the player, ~/.cache/
+  xrom-player/snapshots/…/2026-12-05T19-31-53-475Z.jsonl, src/experiments/snapshots-check.ts): at the
+  camera 256 (frame 4 744 on) all 32 of the room's columns stand whole in the nametables — the room
+  is as the map draws it from the cartridge; the TAS's garbage is that run's own.

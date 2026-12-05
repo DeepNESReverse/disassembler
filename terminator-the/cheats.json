@@ -9,9 +9,12 @@
   {
    "id": "no-damage",
    "name": "No damage",
-   "note": "The hits take no health ($F0E5 DEC $055B → LDA).",
-   "genie": [
-    "SXVYIEVK"
+   "note": "The health ($0701, 8 hearts) held full.",
+   "ram": [
+    {
+     "address": "$0701",
+     "value": 127
+    }
    ]
   },
   {

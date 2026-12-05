@@ -4,10 +4,6 @@
  *   node --experimental-strip-types --no-warnings src/cheats.ts   → cheats.json
  */
 import { writeFileSync } from 'node:fs';
-import { encode } from '../libs/kit/src/game-genie.ts';
-
-/** $F0E5 `DEC $055B` (the health) read as `LDA $055B`: the hits take none (cheats-prove.ts). */
-export const NO_DAMAGE = { address: 0xf0e5, value: 0xad, compare: 0xce };
 
 // The parts as the maps page names them (src/maps.ts, src/play/player.js), by record.
 const PARTS = [
@@ -21,8 +17,8 @@ const cheats = [
   {
     id: 'no-damage',
     name: 'No damage',
-    note: 'The hits take no health ($F0E5 DEC $055B → LDA).',
-    genie: [encode(NO_DAMAGE)],
+    note: 'The health ($0701, 8 hearts) held full.',
+    ram: [{ address: '$0701', value: 0x7f }],
   },
   ...PARTS.map((part, rec) => ({
     id: `start-${rec}`,
