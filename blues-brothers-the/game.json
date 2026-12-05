@@ -10,10 +10,11 @@
     "url": "https://tasvideos.org/1390M"
   },
   "machine": {
-    "openBus": true
+    "openBus": true,
+    "fceuxClock": false
   },
   "run": {
-    "first": 0,
+    "first": 1,
     "stateEvery": 1000
   },
   "sync": {
