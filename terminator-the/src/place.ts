@@ -8,10 +8,9 @@
  * (STATUS §4; in a vertical record the hero is not followed yet). The section: the record.
  */
 import { record } from './level.ts';
-import { levelMap, placeOf, type PageLevel } from './maps.ts';
+import { decoded, placeOf } from './maps.ts';
 import { cameraOf, FIELD_TOP } from './camera.ts';
 import type { Place, PlaceContext } from '../libs/kit/maps/place.ts';
-import type { MapData } from './render.ts';
 
 /**
  * How much of the field must be the map's for the frame to stand on it: 30 %, not the kit's usual
@@ -29,11 +28,6 @@ const MATCH = 0.3;
 const COLUMN_TABLES = new Set(Array.from({ length: 17 }, (_, i) => record(i).columns));
 
 export function createPlace({ m, fieldMatch }: PlaceContext): (f: number) => Place {
-  const maps = new Map<PageLevel, MapData>();
-  const mapOf = (l: PageLevel) => {
-    if (!maps.has(l)) maps.set(l, levelMap(l));
-    return maps.get(l)!;
-  };
   return () => {
     const r = m.ram;
     const rec = r[0x537];
@@ -48,7 +42,7 @@ export function createPlace({ m, fieldMatch }: PlaceContext): (f: number) => Pla
     // Record 3's first frames (2 679-2 682) stand at x 256, then 0: the game's own camera (the word
     // and the field's scroll agree), not an error of the map.
     const x = p.left + cam.x;
-    if (!(m.lineMask[140] & 0x08) || fieldMatch(mapOf(p.level), x, y) <= MATCH) return { n, shown: false, x: 0, y: 0 };
+    if (!(m.lineMask[140] & 0x08) || fieldMatch(decoded[rec], cam.x, cam.y) <= MATCH) return { n, shown: false, x: 0, y: 0 };
     const hero: [number, number] | null = rc.mode ? null : [p.left + (r[0x5d9] | (r[0x5da] << 8)), p.top + r[0x5e6] - FIELD_TOP];
     return { n, shown: true, x, y, hero, section: rec };
   };
