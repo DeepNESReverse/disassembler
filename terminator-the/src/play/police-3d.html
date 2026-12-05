@@ -299,8 +299,15 @@
       if (at && !roomDoors.has(key)) roomDoors.add(key), mark(`→ ${room.place}`, '#dee2e6', at);
       continue;
     }
+    // A passage's end and the doorway it stands at: seen by the passage itself touching it (the
+    // copies too) — no letter. Lettered: the stairs and the lifts, which jump.
+    const halfOf = (e) => e.place === 'start half' || e.place === 'other half';
+    const endOf = (e) => PASSAGE_NAMES.includes(e.place) && (e.x <= 32 || e.x >= 224) && e.y >= 160 - 56;
+    if ((halfOf(a) && endOf(b) && b.x !== 32 && b.x !== 48) || (halfOf(b) && endOf(a) && a.x !== 32 && a.x !== 48)) continue;
     // Both ways and near doubles (16 px apart) once.
-    const key = [a, b].map((s) => `${s.place}@${Math.round(s.x / 32)}/${s.y}`).sort().join('|');
+    // A passage's door is its lift (x 40) or its brown door (222): the hero's x there varies more.
+    const kx = (e) => (PASSAGE_NAMES.includes(e.place) ? (e.x < 128 ? 40 : 222) : Math.round(e.x / 32));
+    const key = [a, b].map((s) => `${s.place}@${kx(s)}/${s.y}`).sort().join('|');
     if (seen.has(key)) continue;
     seen.add(key);
     const A = doorAt(a), B = doorAt(b);
