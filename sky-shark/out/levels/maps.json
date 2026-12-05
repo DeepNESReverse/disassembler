@@ -1,0 +1,113 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "label": "Stage 1",
+   "w": 256,
+   "h": 4191,
+   "pieces": [
+    {
+     "id": "stage-1",
+     "label": "Stage 1",
+     "src": "stage-1.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 4191
+    }
+   ],
+   "camera": [
+    57087,
+    53090
+   ]
+  },
+  {
+   "n": 2,
+   "label": "Stage 2",
+   "w": 256,
+   "h": 4866,
+   "pieces": [
+    {
+     "id": "stage-2",
+     "label": "Stage 2",
+     "src": "stage-2.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 4866
+    }
+   ],
+   "camera": [
+    53090,
+    48418
+   ]
+  },
+  {
+   "n": 3,
+   "label": "Stage 3",
+   "w": 256,
+   "h": 4546,
+   "pieces": [
+    {
+     "id": "stage-3",
+     "label": "Stage 3",
+     "src": "stage-3.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 4546
+    }
+   ],
+   "camera": [
+    48418,
+    44066
+   ]
+  },
+  {
+   "n": 4,
+   "label": "Stage 4",
+   "w": 256,
+   "h": 5426,
+   "pieces": [
+    {
+     "id": "stage-4",
+     "label": "Stage 4",
+     "src": "stage-4.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 5426
+    }
+   ],
+   "camera": [
+    44066,
+    38834
+   ]
+  },
+  {
+   "n": 5,
+   "label": "Stage 5",
+   "w": 256,
+   "h": 6642,
+   "pieces": [
+    {
+     "id": "stage-5",
+     "label": "Stage 5",
+     "src": "stage-5.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 6642
+    }
+   ],
+   "camera": [
+    38834,
+    53090
+   ],
+   "wrap": [
+    32768,
+    53471
+   ]
+  }
+ ]
+}

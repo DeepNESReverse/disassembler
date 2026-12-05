@@ -10,7 +10,7 @@
  *   `$A0AC` makes `$F0-$F2` from the camera `$0028:$0027`. Checked here: the byte equals the CHR
  *   ROM's byte at `$19000 + (camera & $7FFF)` (the camera at that NMI).
  * - The metatile: `$A04F-$A0AB` (bank 2) takes the next ring slot `$2D`, its PPU address from the
- *   table at `$A201` (2 bytes a slot) and its attribute address from `$A3E1`, and the four tiles
+ *   table at `$A101 + 2·slot` and its attribute address from `$A2E2 + 2·slot` (STATUS §4), and the four tiles
  *   from the pages `($08)`, `($0A)`, `($0C)`, `($0E)` indexed by the metatile id (X), the palette bits
  *   from `($10)`; the NMI (`$DF92`, fixed bank) writes them to `$2000` or `$2800` on alternate frames.
  *   Checked here: `$32-$35` equal the bytes of bank 2 at those pages + id, and which pages they are.
