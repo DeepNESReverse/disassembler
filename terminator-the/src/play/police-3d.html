@@ -639,6 +639,11 @@
   if (new URLSearchParams(location.search).has('remote')) {
     document.querySelector('header').style.display = 'none';
     document.getElementById('panel').style.display = 'none';
+    // The run is clean (the user): no captions, letters, lines, door frames or thing frames — those
+    // stay on the scene's own page.
+    const clean = document.createElement('style');
+    clean.textContent = '.label, .mark, .link, .door, .item, .itemCount { display: none !important; }';
+    document.head.append(clean);
     addEventListener('message', (e) => {
       const g = e.data?.xromFrame;
       if (typeof g !== 'number' || g < 1) return;
