@@ -47,6 +47,25 @@ const page = mountRunPage({
 });
 sectionTicks(page, MARKS, tickNames);
 
+// A piece darkened while the run is in some other records of its level (maps.json `shade`, src/maps.ts):
+// Los Angeles' street while the hero is inside the shop and the floors over it. The record a frame
+// is in: the last of the level's sections (run-marks.json, the record's first frame) begun by then.
+const shadeStyle = document.createElement('style');
+shadeStyle.textContent = '#pieces img { transition: filter .25s }';
+document.head.append(shadeStyle);
+function shadeAt(f) {
+  const level = MAPS[page.cur - 1];
+  const imgs = document.getElementById('pieces')?.children ?? [];
+  if (!level?.shade?.length) return;
+  let rec = -1;
+  for (const [k, start] of MARKS?.sections?.[level.n] ?? []) if (typeof k === 'number' && f !== undefined && start <= f) rec = k;
+  for (const { piece, during } of level.shade) {
+    const img = imgs[piece];
+    if (img) img.style.filter = during.includes(rec) ? 'brightness(0.45)' : '';
+  }
+}
+run.onFrame = (f) => shadeAt(f);
+
 // The workshop only (never on xrom, PUBLIC): a button beside the level picker that copies the
 // level's name, as the picker shows it.
 if (!PUBLIC) {
