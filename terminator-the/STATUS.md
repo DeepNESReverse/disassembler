@@ -89,3 +89,9 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   is as the map draws it from the cartridge; the TAS's garbage is that run's own. The second session
   (2026-12-05T19-40-46-968Z.jsonl, with no damage): all four rooms (the camera at 0, 256, 512, 768)
   and the street to 894, 32 of 32 columns whole at every stop.
+- **The page shows those rooms drawn** (the user: "a normal run, not the garbage"): on the frames the TAS
+  shows a room undrawn (record 11's second room, 11 579-11 784; record 3's first, 2 679-2 850) the
+  packed field is the cartridge's room at the camera (src/place.ts UNDRAWN, the kit's `patch`); the
+  sprites and the status bar are the TAS's. The run itself is untouched (take-pack: 21 231 frames on
+  the maps).
+

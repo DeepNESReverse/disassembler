@@ -8,17 +8,6 @@ import { ppuRun, sectionTicks, fetchJson, SECTION_TICKS_CSS, LEVELS, PUBLIC } fr
 
 const MAPS = (await fetchJson('maps.json')).levels;
 const MARKS = await fetchJson('run-marks.json');
-// Marks the take cannot give (it marks only frames on the map): in "Los Angeles, 1984" (record 11) the
-// game never draws the second room (columns 32-63): the nametable keeps record 10's last screen (the
-// escalator, "ROOF 4") and shows it with record 11's tiles (frame 11 678). Why it skips the drawing
-// after the TAS's short way down the ladder is not known. src/check.ts: frames 11 579-11 784 under
-// 1 % of the map, 11 785 on it again. The room itself is on the map from the cartridge (record-0b-256).
-const NOTES = { 'Los Angeles, 1984': [['glitch: the room garbled', 11579], ['the room drawn again', 11785]] };
-if (MARKS?.sections)
-  for (const [label, add] of Object.entries(NOTES)) {
-    const n = MAPS.find((l) => l.label === label)?.n;
-    if (n) MARKS.sections[n] = [...(MARKS.sections[n] ?? []), ...add].sort((a, b) => a[1] - b[1]);
-  }
 // A section is the record (src/place.ts): records 0-3 are the sewer's floors, bottom up, record 4 the
 // ruins over it; records 8-11 Los Angeles' street, the shop (the user's word) and the two floors over
 // it; any other level is one record, its mark the run's start there.
