@@ -1,0 +1,222 @@
+{
+ "game": "The Terminator",
+ "for": "the USA/Europe cartridge",
+ "roms": [
+  "b57c4e9ce3212f4e75b71a733ff2907970521d40"
+ ],
+ "source": "STATUS §6, src/experiments/cheats-prove.ts",
+ "cheats": [
+  {
+   "id": "no-damage",
+   "name": "No damage",
+   "note": "The hits take no health ($F0E5 DEC $055B → LDA).",
+   "genie": [
+    "SXVYIEVK"
+   ]
+  },
+  {
+   "id": "start-0",
+   "name": "Start: The Skynet base: sewer 1",
+   "pick": "start",
+   "note": "The game starts record 0 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
+   "ram": [
+    {
+     "address": "$0537",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "id": "start-1",
+   "name": "Start: The Skynet base: sewer 2",
+   "pick": "start",
+   "note": "The game starts record 1 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
+   "ram": [
+    {
+     "address": "$0537",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "start-2",
+   "name": "Start: The Skynet base: sewer 3",
+   "pick": "start",
+   "note": "The game starts record 2 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
+   "ram": [
+    {
+     "address": "$0537",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "start-3",
+   "name": "Start: The Skynet base: sewer 4",
+   "pick": "start",
+   "note": "The game starts record 3 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
+   "ram": [
+    {
+     "address": "$0537",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "start-4",
+   "name": "Start: The Skynet base: the ruins",
+   "pick": "start",
+   "note": "The game starts record 4 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
+   "ram": [
+    {
+     "address": "$0537",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "start-5",
+   "name": "Start: The Skynet base: the drive",
+   "pick": "start",
+   "note": "The game starts record 5 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
+   "ram": [
+    {
+     "address": "$0537",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": "start-6",
+   "name": "Start: The Skynet base: the drive, the tank",
+   "pick": "start",
+   "note": "The game starts record 6 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
+   "ram": [
+    {
+     "address": "$0537",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "id": "start-7",
+   "name": "Start: The Skynet base: part 4",
+   "pick": "start",
+   "note": "The game starts record 7 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
+   "ram": [
+    {
+     "address": "$0537",
+     "value": 7
+    }
+   ]
+  },
+  {
+   "id": "start-8",
+   "name": "Start: Los Angeles, 1984: the street",
+   "pick": "start",
+   "note": "The game starts record 8 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
+   "ram": [
+    {
+     "address": "$0537",
+     "value": 8
+    }
+   ]
+  },
+  {
+   "id": "start-9",
+   "name": "Start: Los Angeles, 1984: the shop",
+   "pick": "start",
+   "note": "The game starts record 9 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
+   "ram": [
+    {
+     "address": "$0537",
+     "value": 9
+    }
+   ]
+  },
+  {
+   "id": "start-10",
+   "name": "Start: Los Angeles, 1984: over the shop",
+   "pick": "start",
+   "note": "The game starts record 10 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
+   "ram": [
+    {
+     "address": "$0537",
+     "value": 10
+    }
+   ]
+  },
+  {
+   "id": "start-11",
+   "name": "Start: Los Angeles, 1984: the top",
+   "pick": "start",
+   "note": "The game starts record 11 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
+   "ram": [
+    {
+     "address": "$0537",
+     "value": 11
+    }
+   ]
+  },
+  {
+   "id": "start-12",
+   "name": "Start: Hot pursuit",
+   "pick": "start",
+   "note": "The game starts record 12 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
+   "ram": [
+    {
+     "address": "$0537",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "id": "start-13",
+   "name": "Start: The police station",
+   "pick": "start",
+   "note": "The game starts record 13 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
+   "ram": [
+    {
+     "address": "$0537",
+     "value": 13
+    }
+   ]
+  },
+  {
+   "id": "start-14",
+   "name": "Start: Get out of here",
+   "pick": "start",
+   "note": "The game starts record 14 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
+   "ram": [
+    {
+     "address": "$0537",
+     "value": 14
+    }
+   ]
+  },
+  {
+   "id": "start-15",
+   "name": "Start: The factory: part 1",
+   "pick": "start",
+   "note": "The game starts record 15 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
+   "ram": [
+    {
+     "address": "$0537",
+     "value": 15
+    }
+   ]
+  },
+  {
+   "id": "start-16",
+   "name": "Start: The factory: part 2",
+   "pick": "start",
+   "note": "The game starts record 16 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
+   "ram": [
+    {
+     "address": "$0537",
+     "value": 16
+    }
+   ]
+  }
+ ]
+}
