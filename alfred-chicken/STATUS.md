@@ -62,3 +62,23 @@ right conversion runs on this NES.
   `maps.json`; levels 2 and 5 share one map ($8917). Level 23's map starts at `$7F80` (below the
   switched bank: its first row is not in the PRG) — to explain.
 - **Names**: the game's card "stage 1" (frame 380; text "stage" at PRG `$1BEFB`, letters = ASCII − 32).
+
+## 2a. Why the converted TAS loses (2026-12-05, a subagent's search)
+
+The game reads the pad once a pass of its main loop (`$8205` right after the NMI: `$12` held, `$14`
+pressed, `$15` released), and a pass often takes two frames: the run depends on how many CPU cycles
+are left in a frame, not only on which frame a press lands.
+- **LEAD** (`src/experiments/movie-play.ts`, `deaths.ts`; a death = `$00C0` becomes `0F`): 0, 2, 4
+  miss the title's one-frame Start (rows 302/347/379: the demo runs); 3 = 1 two frames later. LEAD=1
+  dies at 1 156, 2 914, 3 422, game over ~4 950.
+- **MEND** (`mend-search.ts`): one row in or out anywhere in rows 380-1 180 (+1/−1/+2): the first death
+  at best 3 277. The pad's line in the frame (`line-boundary.ts`, lines 0-261): nothing.
+- **The same inputs, DMA 512 vs 513 cycles** (`pass-compare.ts`): pass 372 (frame 825) parts — object
+  B (`$AB9A-$ABBD`) gets one update more with 512: `$063B $05DB $060B $051B $00C6`. Re-timing the
+  inputs per pass (`retime.ts`, 0 conflicts) still dies at 1 156.
+- Power-on RAM (0 / FF), `dmcStall`, `fceuxStatus`, `lazyClear`, `fceuxClock`, `nmiDelay` 0-8: no change.
+- **Only the CPU budget a frame matters**: `dmaCycles` 513 clears stage 1 ("stage clear", the bonus,
+  stage 2: the ABC blocks) and dies at 5 704 (high score 10 340); 513.5 (513/514 alternating): first
+  death 6 367; 513/514 by cycle parity: 5 703 or 1 156.
+- So NesHawk's timing is not FCEUX's old PPU nor these approximations: no row edit converts it.
+  Untried: FCEUX's new PPU (`FCEUX_ARGS="--newppu 1"` in capture.sh), which this NES does not model.
