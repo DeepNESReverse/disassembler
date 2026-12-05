@@ -148,3 +148,25 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   PUBLIC-aware (the adapter's `PUBLIC`: paths beside the maps, no play-here button, no door marks);
   Space or Shift + drag moves the scene along (the user's wording: "Shift with Space").
 
+
+## 8. What this run cost (/game-v2 in one session; 2026-12-05/06)
+
+Measured from the session's transcript as COST.md, Sky Shark's §6 and Alfred Chicken's §6 (turns =
+model calls, context = tokens read per call; no subagents). Maps with the user's shaping, the police
+station and Los Angeles in 3D, the cheats (known codes + ours, clips), xrom's Run, Maps, 3D and Hacks;
+no objects (the user's choice).
+
+| Part | Turns | Mean / peak context | Tokens read | Output |
+|---|---|---|---|---|
+| Main session (from the link to the xrom commit) | 893 | 470k / 966k | 419.6 M | 629k |
+
+About $117-134 at the earlier runs' ratio ($0.28-0.32 per million read). Wall clock 9.6 h, active
+5.9 h (gaps over 15 min cut). Against the others: Alfred Chicken (maps only) 291 turns, ~$15; Sky Shark
+355 turns, $27-30; COST.md's dearest old /game, The Punisher, 825 turns, 10.8 h, $103 — this run is
+the dearest yet. Where it went: not the kit's mechanical part (capture, sync, pack, finish were quick)
+but the work no skill covers — the maps shaped with the user screen by screen (Los Angeles' overlapping
+building, the TAS's undrawn rooms redrawn, the seams), and the police station's 3D scene built by hand
+over dozens of rounds (doors, passages, rooms, live play beside it); then the hacks. One session carried
+it all: the context stayed near 0.5-1 M a call (two compactions), so every turn re-read that. Next
+time: a fresh session (or /compact) at each phase change — maps done, 3D, hacks — would cut the
+tokens read several times over for the same work.
