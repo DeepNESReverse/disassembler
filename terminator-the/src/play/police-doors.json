@@ -1,0 +1,496 @@
+[
+ {
+  "a": {
+   "place": "start half",
+   "x": 1456,
+   "y": 216
+  },
+  "b": {
+   "place": "portraits",
+   "x": 240,
+   "y": 104
+  },
+  "n": 10
+ },
+ {
+  "a": {
+   "place": "portraits",
+   "x": 16,
+   "y": 104
+  },
+  "b": {
+   "place": "other half",
+   "x": 1456,
+   "y": 216
+  },
+  "n": 14
+ },
+ {
+  "a": {
+   "place": "other half",
+   "x": 1184,
+   "y": 216
+  },
+  "b": {
+   "place": "lift",
+   "x": 16,
+   "y": 104
+  },
+  "n": 6
+ },
+ {
+  "a": {
+   "place": "lift",
+   "x": 240,
+   "y": 104
+  },
+  "b": {
+   "place": "start half",
+   "x": 1184,
+   "y": 216
+  },
+  "n": 4
+ },
+ {
+  "a": {
+   "place": "other half",
+   "x": 672,
+   "y": 216
+  },
+  "b": {
+   "place": "burning door",
+   "x": 16,
+   "y": 104
+  },
+  "n": 4
+ },
+ {
+  "a": {
+   "place": "burning door",
+   "x": 240,
+   "y": 104
+  },
+  "b": {
+   "place": "start half",
+   "x": 672,
+   "y": 216
+  },
+  "n": 8
+ },
+ {
+  "a": {
+   "place": "start half",
+   "x": 1520,
+   "y": 216
+  },
+  "b": {
+   "place": "fire",
+   "x": 176,
+   "y": 104
+  },
+  "n": 4
+ },
+ {
+  "a": {
+   "place": "fire",
+   "x": 192,
+   "y": 216
+  },
+  "b": {
+   "place": "start half",
+   "x": 1520,
+   "y": 216
+  },
+  "n": 4
+ },
+ {
+  "a": {
+   "place": "portraits",
+   "x": 224,
+   "y": 104
+  },
+  "b": {
+   "place": "desk",
+   "x": 176,
+   "y": 104
+  },
+  "n": 3
+ },
+ {
+  "a": {
+   "place": "desk",
+   "x": 192,
+   "y": 216
+  },
+  "b": {
+   "place": "portraits",
+   "x": 224,
+   "y": 104
+  },
+  "n": 3
+ },
+ {
+  "a": {
+   "place": "other half",
+   "x": 1520,
+   "y": 216
+  },
+  "b": {
+   "place": "desk",
+   "x": 176,
+   "y": 104
+  },
+  "n": 5
+ },
+ {
+  "a": {
+   "place": "desk",
+   "x": 192,
+   "y": 216
+  },
+  "b": {
+   "place": "other half",
+   "x": 1520,
+   "y": 216
+  },
+  "n": 5
+ },
+ {
+  "a": {
+   "place": "other half",
+   "x": 1504,
+   "y": 104
+  },
+  "b": {
+   "place": "fire",
+   "x": 176,
+   "y": 104
+  },
+  "n": 1
+ },
+ {
+  "a": {
+   "place": "fire",
+   "x": 192,
+   "y": 216
+  },
+  "b": {
+   "place": "other half",
+   "x": 1504,
+   "y": 104
+  },
+  "n": 1
+ },
+ {
+  "a": {
+   "place": "lift",
+   "x": 224,
+   "y": 104
+  },
+  "b": {
+   "place": "desk",
+   "x": 176,
+   "y": 104
+  },
+  "n": 2
+ },
+ {
+  "a": {
+   "place": "desk",
+   "x": 192,
+   "y": 216
+  },
+  "b": {
+   "place": "lift",
+   "x": 224,
+   "y": 104
+  },
+  "n": 2
+ },
+ {
+  "a": {
+   "place": "start half",
+   "x": 1008,
+   "y": 216
+  },
+  "b": {
+   "place": "other half",
+   "x": 480,
+   "y": 104
+  },
+  "n": 1
+ },
+ {
+  "a": {
+   "place": "other half",
+   "x": 464,
+   "y": 104
+  },
+  "b": {
+   "place": "start half",
+   "x": 1008,
+   "y": 216
+  },
+  "n": 1
+ },
+ {
+  "a": {
+   "place": "burning door",
+   "x": 224,
+   "y": 104
+  },
+  "b": {
+   "place": "cabinets",
+   "x": 176,
+   "y": 104
+  },
+  "n": 2
+ },
+ {
+  "a": {
+   "place": "cabinets",
+   "x": 192,
+   "y": 216
+  },
+  "b": {
+   "place": "burning door",
+   "x": 224,
+   "y": 104
+  },
+  "n": 2
+ },
+ {
+  "a": {
+   "place": "burning door",
+   "x": 48,
+   "y": 104
+  },
+  "b": {
+   "place": "start half",
+   "x": 736,
+   "y": 104
+  },
+  "n": 1
+ },
+ {
+  "a": {
+   "place": "start half",
+   "x": 720,
+   "y": 104
+  },
+  "b": {
+   "place": "other half",
+   "x": 736,
+   "y": 104
+  },
+  "n": 2
+ },
+ {
+  "a": {
+   "place": "start half",
+   "x": 496,
+   "y": 216
+  },
+  "b": {
+   "place": "cabinets",
+   "x": 176,
+   "y": 104
+  },
+  "n": 2
+ },
+ {
+  "a": {
+   "place": "cabinets",
+   "x": 192,
+   "y": 216
+  },
+  "b": {
+   "place": "start half",
+   "x": 496,
+   "y": 216
+  },
+  "n": 2
+ },
+ {
+  "a": {
+   "place": "start half",
+   "x": 432,
+   "y": 216
+  },
+  "b": {
+   "place": "portraits",
+   "x": 240,
+   "y": 104
+  },
+  "n": 4
+ },
+ {
+  "a": {
+   "place": "other half",
+   "x": 1008,
+   "y": 216
+  },
+  "b": {
+   "place": "desk",
+   "x": 176,
+   "y": 104
+  },
+  "n": 1
+ },
+ {
+  "a": {
+   "place": "desk",
+   "x": 192,
+   "y": 216
+  },
+  "b": {
+   "place": "other half",
+   "x": 1008,
+   "y": 216
+  },
+  "n": 1
+ },
+ {
+  "a": {
+   "place": "other half",
+   "x": 496,
+   "y": 216
+  },
+  "b": {
+   "place": "desk",
+   "x": 176,
+   "y": 104
+  },
+  "n": 1
+ },
+ {
+  "a": {
+   "place": "desk",
+   "x": 192,
+   "y": 216
+  },
+  "b": {
+   "place": "other half",
+   "x": 496,
+   "y": 216
+  },
+  "n": 1
+ },
+ {
+  "a": {
+   "place": "other half",
+   "x": 160,
+   "y": 216
+  },
+  "b": {
+   "place": "lift",
+   "x": 16,
+   "y": 104
+  },
+  "n": 1
+ },
+ {
+  "a": {
+   "place": "lift",
+   "x": 240,
+   "y": 104
+  },
+  "b": {
+   "place": "start half",
+   "x": 160,
+   "y": 216
+  },
+  "n": 1
+ },
+ {
+  "a": {
+   "place": "burning door",
+   "x": 32,
+   "y": 104
+  },
+  "b": {
+   "place": "start half",
+   "x": 736,
+   "y": 104
+  },
+  "n": 1
+ },
+ {
+  "a": {
+   "place": "start half",
+   "x": 480,
+   "y": 104
+  },
+  "b": {
+   "place": "start half",
+   "x": 1504,
+   "y": 104
+  },
+  "n": 4
+ },
+ {
+  "a": {
+   "place": "start half",
+   "x": 992,
+   "y": 104
+  },
+  "b": {
+   "place": "fire",
+   "x": 176,
+   "y": 104
+  },
+  "n": 2
+ },
+ {
+  "a": {
+   "place": "fire",
+   "x": 192,
+   "y": 216
+  },
+  "b": {
+   "place": "start half",
+   "x": 992,
+   "y": 104
+  },
+  "n": 2
+ },
+ {
+  "a": {
+   "place": "other half",
+   "x": 720,
+   "y": 104
+  },
+  "b": {
+   "place": "start half",
+   "x": 736,
+   "y": 104
+  },
+  "n": 1
+ },
+ {
+  "a": {
+   "place": "start half",
+   "x": 224,
+   "y": 104
+  },
+  "b": {
+   "place": "desk",
+   "x": 176,
+   "y": 104
+  },
+  "n": 1
+ },
+ {
+  "a": {
+   "place": "desk",
+   "x": 192,
+   "y": 216
+  },
+  "b": {
+   "place": "start half",
+   "x": 224,
+   "y": 104
+  },
+  "n": 1
+ }
+]

@@ -5,7 +5,8 @@
  * the place (the police station's: the corridor's two copies, the hall's three screens, the rooms;
  * any other record: its x) and the hero's x, y where he went in and where he came out; then the
  * links counted, each once, both ways merged.
- *   node --experimental-strip-types --no-warnings src/experiments/doors.ts [record, 13] [file.jsonl …]
+ *   node --experimental-strip-types --no-warnings src/experiments/doors.ts [record, 13] [file.jsonl …] [--json]
+ * --json: the links into src/play/police-doors.json for the 3D sketch.
  * (no files: every session recorded for the cartridge)
  */
 import { readdirSync, readFileSync } from 'node:fs';
@@ -14,7 +15,7 @@ import { join } from 'node:path';
 
 const rec = Number(process.argv[2] ?? 13);
 const dir = join(homedir(), '.cache/xrom-player/snapshots/b57c4e9ce3212f4e75b71a733ff2907970521d40');
-const files = process.argv.slice(3).length ? process.argv.slice(3) : readdirSync(dir).filter((f) => f.endsWith('.jsonl')).map((f) => join(dir, f));
+const files = process.argv.slice(3).filter((a) => a !== '--json').length ? process.argv.slice(3).filter((a) => a !== '--json') : readdirSync(dir).filter((f) => f.endsWith('.jsonl')).map((f) => join(dir, f));
 
 /** The police station's places by the camera (STATUS §6). */
 function place(cam: number) {
@@ -33,6 +34,8 @@ function local(cam: number, x: number) {
 }
 
 const links = new Map<string, number>();
+/** The links for the 3D sketch: each side its place, x (to 16 px), floor (the hero's y). */
+const pairs = new Map<string, { a: { place: string; x: number; y: number }; b: { place: string; x: number; y: number }; n: number }>();
 for (const file of files) {
   const st = readFileSync(file, 'utf8').trim().split('\n').map((l) => {
     const r = JSON.parse(l);
@@ -52,7 +55,18 @@ for (const file of files) {
     console.log(`frame ${b.f}: ${from}  →  ${into}`);
     const key = [`${place(a.cam)}@${Math.round(local(a.cam, a.x) / 16) * 16}`, `${place(to.cam)}@${Math.round(local(to.cam, to.x) / 16) * 16}`].sort().join('  ↔  ');
     links.set(key, (links.get(key) ?? 0) + 1);
+    const side = (p: string, x: number, y: number) => ({ place: p, x: Math.round(x / 16) * 16, y: y < 160 ? 104 : 216 });
+    const A = side(place(a.cam), local(a.cam, a.x), a.y), B = side(place(to.cam), local(to.cam, to.x), to.y);
+    const k2 = [A, B].map((s) => `${s.place}@${s.x}/${s.y}`).sort().join('|');
+    const had = pairs.get(k2);
+    if (had) had.n++;
+    else pairs.set(k2, { a: A, b: B, n: 1 });
   }
+}
+if (process.argv.includes('--json')) {
+  const { writeFileSync } = await import('node:fs');
+  writeFileSync('src/play/police-doors.json', JSON.stringify([...pairs.values()], null, 1) + '\n');
+  console.log(`src/play/police-doors.json: ${pairs.size} links`);
 }
 console.log('\nlinks (to 16 px, both ways merged):');
 for (const [k, n] of [...links].sort()) console.log(`  ${k}   ×${n}`);

@@ -29,6 +29,8 @@
   #world.drag { transition: none; }
   #view, #view * { user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
   .plane { transition: opacity .4s; position: absolute; image-rendering: pixelated; backface-visibility: visible; outline: 1px solid #0006; }
+  .mark { position: absolute; font: 700 20px/1 system-ui, sans-serif; padding: 2px 6px; border-radius: 6px; color: #000; white-space: nowrap; transform-origin: 50% 50%; pointer-events: none; }
+  .link { position: absolute; height: 3px; transform-origin: 0 50%; opacity: .85; pointer-events: none; }
   #frame { position: absolute; image-rendering: pixelated; outline: 2px solid var(--accent); backface-visibility: visible; transform-origin: 0 0; }
   .label { position: absolute; font-size: 22px; font-weight: 600; color: var(--accent); white-space: nowrap; transform-style: preserve-3d; pointer-events: none; text-shadow: 0 1px 2px #000a; }
 </style>
@@ -270,6 +272,66 @@
   view.addEventListener('pointerup', stop);
   view.addEventListener('wheel', (e) => { e.preventDefault(); zoom = Math.max(0.2, Math.min(4, zoom * (e.deltaY < 0 ? 1.1 : 0.9))); world.classList.add('drag'); apply(); requestAnimationFrame(() => world.classList.remove('drag')); }, { passive: false });
   go('front');
+
+  // ------------------------------------------------------------------ the doors and where they lead
+  // The links found in the user's runs (src/experiments/doors.ts --json → src/play/police-doors.json):
+  // a passage's end or a stair door and the door it comes out of — one letter and one colour on both,
+  // a line between them; a door into a room (the rooms are one each, behind many doors) — "→ room".
+  const ROOM_NAMES = ['cabinets', 'desk', 'fire'];
+  const PASSAGE_NAMES = ['portraits', 'lift', 'burning door'];
+  /** A door's middle in the scene, and the turn of its wall (for its mark). */
+  function doorAt({ place, x, y }) {
+    const floor = y === 104 ? 40 : 152; // the door's middle on the upper or the lower floor
+    if (place === 'start half') return { p: [X(x), Y + floor, 3], turn: '' };
+    if (place === 'other half') return { p: [X(x), Y + floor, -DEPTH + 3], turn: '' };
+    const k = PASSAGE_NAMES.indexOf(place);
+    if (k >= 0) return { p: [X(DOORS[k]) - 3, Y + DROP + 88, -(DEPTH - x)], turn: 'rotateY(-90deg)' };
+    return null;
+  }
+  const COLOURS = ['#ff6b6b', '#ffd43b', '#69db7c', '#4dabf7', '#da77f2', '#ff922b', '#3bc9db', '#f783ac', '#a9e34b', '#e599f7', '#ffa8a8', '#74c0fc'];
+  function mark(text, colour, at) {
+    const el = document.createElement('div');
+    el.className = 'mark';
+    el.textContent = text;
+    el.style.background = colour;
+    el.style.transform = `translate3d(${at.p[0]}px, ${at.p[1]}px, ${at.p[2]}px) ${at.turn} translate(-50%, -50%)`;
+    world.append(el);
+  }
+  function line(a, b, colour) {
+    const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const L = Math.hypot(...d);
+    const pitch = Math.asin(d[1] / L), yaw = Math.atan2(-d[2], d[0]);
+    const el = document.createElement('div');
+    el.className = 'link';
+    el.style.width = L + 'px';
+    el.style.background = colour;
+    el.style.transform = `translate3d(${a[0]}px, ${a[1]}px, ${a[2]}px) rotateY(${yaw}rad) rotateZ(${pitch}rad)`;
+    world.append(el);
+  }
+  const links = (await (await fetch('/src/play/police-doors.json', { cache: 'no-store' })).json()) ?? [];
+  const seen = new Set(), roomDoors = new Set();
+  let letter = 0;
+  for (const { a, b } of links) {
+    const room = ROOM_NAMES.includes(a.place) ? a : ROOM_NAMES.includes(b.place) ? b : null;
+    if (room) {
+      const door = room === a ? b : a;
+      const at = doorAt(door);
+      const key = `${door.place}@${door.x}/${door.y}>${room.place}`;
+      if (at && !roomDoors.has(key)) roomDoors.add(key), mark(`→ ${room.place}`, '#dee2e6', at);
+      continue;
+    }
+    // Both ways and near doubles (16 px apart) once.
+    const key = [a, b].map((s) => `${s.place}@${Math.round(s.x / 32)}/${s.y}`).sort().join('|');
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const A = doorAt(a), B = doorAt(b);
+    if (!A || !B) continue;
+    const name = String.fromCharCode(65 + (letter % 26)), colour = COLOURS[letter % COLOURS.length];
+    letter++;
+    mark(name, colour, A);
+    mark(name, colour, B);
+    line(A.p, B.p, colour);
+  }
 
   // ------------------------------------------------------------------ the run on the scene
   // AKheon's TAS as the maps page has it (the kit's adapter, out/levels/take.bin.gz): each frame drawn
