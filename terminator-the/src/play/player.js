@@ -8,8 +8,8 @@ import { ppuRun, sectionTicks, fetchJson, SECTION_TICKS_CSS, LEVELS, PUBLIC } fr
 
 const MAPS = (await fetchJson('maps.json')).levels;
 const MARKS = await fetchJson('run-marks.json');
-// The field: the lines under the status bar (game.json maps.fieldTop) — change both numbers.
-const run = ppuRun({ top: 0, h: 240 });
+// The field: lines 32-239, under the status bar (game.json maps.fieldTop; src/camera.ts).
+const run = ppuRun({ top: 32, h: 208 });
 
 const page = mountRunPage({
   title: 'The Terminator',
@@ -22,8 +22,9 @@ const page = mountRunPage({
   run,
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
-  runName: 'the TAS',
-  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'The TAS (TASVideos …), played in FCEUX and replayed here frame for frame' },
+  runName: 'AKheon’s TAS',
+  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by AKheon (TASVideos 1725M), played in FCEUX and replayed here frame for frame' },
+  runTitle: 'AKheon&#39;s TAS as the game plays it: the camera window shows the game&#39;s field (as the PPU draws it, from our replay of the movie)',
   css: SECTION_TICKS_CSS,
   onPick: () => setTimeout(() => sectionTicks(page, MARKS)),
 });
