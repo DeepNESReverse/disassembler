@@ -58,8 +58,15 @@ export function level(n: number): Level {
   };
 }
 
-/** The metatile at column x, row y (raw: a pickup's byte as the map holds it). */
-export const cell = (l: Level, x: number, y: number) => at(l.bank, l.map + y * l.width + x);
+/**
+ * The metatile at column x, row y (raw: a pickup's byte as the map holds it). Below `$8000` (level
+ * 23's map starts at `$7F80`) this board has nothing: the CPU reads open bus, the address's high
+ * byte (`$7F`), as the machine's `openBus` flag does.
+ */
+export const cell = (l: Level, x: number, y: number) => {
+  const a = l.map + y * l.width + x;
+  return a < 0x8000 ? a >> 8 : at(l.bank, a);
+};
 
 /** The four tiles (TL, TR, BL, BR) and the palette of metatile `m` as drawn; `collected` hides a pickup. */
 export function metatile(l: Level, m: number, collected = false) {

@@ -23,11 +23,12 @@
   },
   "maps": {
     "port": 4321,
-    "levelWord": "level",
+    "levelWord": "stage",
     "fieldTop": 0,
-    "levelCell": "",
+    "levelCell": "ab",
     "place": "src/place.ts",
-    "player": "src/play/player.js"
+    "player": "src/play/player.js",
+    "run": false
   },
   "finish": {
     "previews": {
