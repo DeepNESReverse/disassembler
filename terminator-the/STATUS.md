@@ -86,4 +86,6 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
 - **Record 11's second room by hand** (the user, 2026-12-05, "Record screens" in the player, ~/.cache/
   xrom-player/snapshots/…/2026-12-05T19-31-53-475Z.jsonl, src/experiments/snapshots-check.ts): at the
   camera 256 (frame 4 744 on) all 32 of the room's columns stand whole in the nametables — the room
-  is as the map draws it from the cartridge; the TAS's garbage is that run's own.
+  is as the map draws it from the cartridge; the TAS's garbage is that run's own. The second session
+  (2026-12-05T19-40-46-968Z.jsonl, with no damage): all four rooms (the camera at 0, 256, 512, 768)
+  and the street to 894, 32 of 32 columns whole at every stop.
