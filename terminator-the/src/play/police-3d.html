@@ -131,11 +131,12 @@
     },
     {
       // The same desk from the other copy's door (its x 1504-1535 on the back wall, z −256; the user's
-      // run, frame 2 856): going into depth (the user) — parallel to the back wall, right behind it,
-      // facing us, its doorway on the door, as the desk behind the passage is.
+      // run, frame 2 856): as the fire is from the front wall, mirrored (the user) — square to the back
+      // wall, going in from it towards the front; looked into along −x: its far wall at x 1504, facing
+      // +x, its right (−z) edge on the back wall.
       cols: 4096, name: 'desk (corridor)',
-      at: () => `translate3d(${X(1520 - RDX * ROOM_SCALE)}px, ${Y + 175 - RFOOT * ROOM_SCALE}px, ${-DEPTH - 4}px) scale(${ROOM_SCALE})`,
-      view: { rx: -8, ry: 0, tx: -X(1520 - 100), zoom: 2.4, fade: true, fadeBack: true },
+      at: () => `translate3d(${X(1504)}px, ${Y + 175 - RFOOT * ROOM_SCALE}px, ${-DEPTH + RDX * ROOM_SCALE}px) rotateY(90deg) scale(${ROOM_SCALE})`,
+      view: { rx: -8, ry: -90, tx: -X(1504 + 200), zoom: 2.2, through: true, fade: true },
     },
   ];
   for (const r of ROOMS) {
