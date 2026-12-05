@@ -27,7 +27,8 @@
   #view:active { cursor: grabbing; }
   #world { position: absolute; left: 50%; top: 55%; width: 0; height: 0; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3,.7,.2,1); }
   #world.drag { transition: none; }
-  .plane { position: absolute; image-rendering: pixelated; backface-visibility: visible; outline: 1px solid #0006; }
+  .plane { transition: opacity .4s; position: absolute; image-rendering: pixelated; backface-visibility: visible; outline: 1px solid #0006; }
+  #frame { position: absolute; image-rendering: pixelated; outline: 2px solid var(--accent); backface-visibility: visible; transform-origin: 0 0; }
   .label { position: absolute; font-size: 22px; font-weight: 600; color: var(--accent); white-space: nowrap; transform-style: preserve-3d; pointer-events: none; text-shadow: 0 1px 2px #000a; }
 </style>
 </head>
@@ -40,10 +41,15 @@
   <button data-view="p1">Lift</button>
   <button data-view="p2">Burning door</button>
   <button data-view="back">Back</button>
+  <button id="play">▶ Run</button>
+  <input id="seek" type="range" min="0" max="1" value="0" style="width:220px">
+  <span id="time" style="font-variant-numeric:tabular-nums">…</span>
+  <label><input id="follow" type="checkbox" checked> follow</label>
   <span id="note">drag to turn · wheel to zoom</span>
 </header>
 <div id="view"><div id="world"></div></div>
-<script>
+<script type="module">
+  import { ppuRun, fetchJson } from '/libs/kit/maps/adapter.js';
   // Map pixels as CSS pixels; the corridor walls 1536 × 208, the passages 256 × 208 (a passage is as
   // deep as it is long: the walls stand its length apart).
   const W = 1536, H = 208, DEPTH = 256;
@@ -76,11 +82,13 @@
   const X = (x) => x - W / 2, Y = -H / 2;
   plane(src(0), W, `translate3d(${X(0)}px, ${Y}px, ${-DEPTH}px)`);
   label('the other half (columns 0-191)', `translate3d(${X(0)}px, ${Y - 36}px, ${-DEPTH}px)`);
+  const passages = [];
   DOORS.forEach((d, k) => {
     // Its right end at the front wall's door, its left end at the back wall's: turned −90° about
     // its right edge, which stands at x = door, z = 0.
     const im = plane(src(3072 + 256 * k), DEPTH, `translate3d(${X(d) - DEPTH}px, ${Y + DROP}px, 0) rotateY(-90deg)`);
     im.style.transformOrigin = '100% 50%';
+    passages.push(im);
     label(NAMES[k], `translate3d(${X(d)}px, ${Y + DROP - 36}px, ${-DEPTH / 2}px) rotateY(-90deg)`);
   });
   const front = plane(src(1536), W, `translate3d(${X(0)}px, ${Y}px, 0)`);
@@ -120,6 +128,86 @@
   view.addEventListener('pointerup', () => { drag = null; world.classList.remove('drag'); });
   view.addEventListener('wheel', (e) => { e.preventDefault(); zoom = Math.max(0.2, Math.min(4, zoom * (e.deltaY < 0 ? 1.1 : 0.9))); world.classList.add('drag'); apply(); requestAnimationFrame(() => world.classList.remove('drag')); }, { passive: false });
   go('front');
+
+  // ------------------------------------------------------------------ the run on the scene
+  // AKheon's TAS as the maps page has it (the kit's adapter, out/levels/take.bin.gz): each frame drawn
+  // into a canvas that stands on the wall its place is on — the map's piece under the frame (maps.json:
+  // record-0d-1536 the start's copy → the front wall, record-0d-0 the other → the back wall, record-0d-
+  // 3072/3328/3584 → the passages); off the map (the loads), the canvas hides. Following, the scene
+  // turns as the hero goes: along a passage while he is in it, the front wall faded while he is on the
+  // back one.
+  const run = ppuRun({ top: 32, h: 208 });
+  const { spans } = await run.load();
+  const maps = (await fetchJson('maps.json')).levels;
+  const level = maps.find((l) => l.label === 'The police station');
+  const span = spans.find((s) => s[0] === level.n);
+  const canvas = document.createElement('canvas');
+  canvas.id = 'frame';
+  canvas.width = 256;
+  canvas.height = 208;
+  world.append(canvas);
+  const ctx = canvas.getContext('2d');
+  const seek = document.getElementById('seek'), time = document.getElementById('time'), follow = document.getElementById('follow');
+  seek.min = span[1];
+  seek.max = span[2];
+  seek.value = span[1];
+  let f = span[1], playing = false, where = '';
+  run.seek(f);
+  function place() {
+    const at = run.draw(f, ctx);
+    const st = run.state;
+    time.textContent = `frame ${f}`;
+    if (!st[1] || !at) return void (canvas.style.display = 'none');
+    canvas.style.display = '';
+    const piece = level.pieces.find((p) => at.x + 128 >= p.x && at.x + 128 < p.x + p.w && at.y + 104 >= p.y && at.y + 104 < p.y + p.h);
+    if (!piece) return void (canvas.style.display = 'none');
+    const lx = at.x - piece.x;
+    const cols = Number(piece.id.split('-').pop());
+    let now;
+    if (cols === 1536 || cols === 0) {
+      const z = cols === 1536 ? 1 : -DEPTH + 1;
+      canvas.style.transformOrigin = '0 0';
+      canvas.style.transform = `translate3d(${X(lx)}px, ${Y}px, ${z}px)`;
+      now = cols === 1536 ? 'front' : 'back';
+      passages.forEach((im) => (im.style.opacity = '1'));
+      front.style.opacity = now === 'back' ? '0.12' : '0.82';
+      if (follow.checked) (rx = -12), (ry = 0), (zoom = 1.5), (tx = -X(lx + 128));
+    } else if (cols >= 3072 && cols < 3840) {
+      const k = (cols - 3072) / 256;
+      // On the passage's plane: its right edge at the door, its x along the passage from the back.
+      canvas.style.transformOrigin = '100% 50%';
+      canvas.style.transform = `translate3d(${X(DOORS[k]) - DEPTH + lx + 1}px, ${Y + DROP}px, 0) rotateY(-90deg)`;
+      now = `p${k}`;
+      front.style.opacity = '0.82';
+      // The passages nearer the eye than this one stand in its way: faded while he is in it.
+      passages.forEach((im, j) => (im.style.opacity = j === k ? '1' : '0.12'));
+      if (follow.checked) ({ rx, ry, tx, zoom } = VIEWS[now]);
+    } else return void (canvas.style.display = 'none');
+    if (follow.checked && now !== where) for (const b of document.querySelectorAll('[data-view]')) b.classList.toggle('on', b.dataset.view === (now === 'back' ? '' : now));
+    where = now;
+    if (follow.checked) apply();
+  }
+  seek.oninput = () => {
+    f = Number(seek.value);
+    run.seek(f);
+    place();
+  };
+  const playBtn = document.getElementById('play');
+  playBtn.onclick = () => ((playing = !playing), (playBtn.textContent = playing ? '❚❚ Pause' : '▶ Run'));
+  let last = performance.now(), debt = 0;
+  function tick(t) {
+    if (playing) {
+      debt += ((t - last) / 1000) * 60;
+      while (debt >= 1 && f < span[2]) (f++, run.apply(f), (debt -= 1));
+      if (f >= span[2]) (playing = false), (playBtn.textContent = '▶ Run');
+      seek.value = f;
+      place();
+    }
+    last = t;
+    requestAnimationFrame(tick);
+  }
+  place();
+  requestAnimationFrame(tick);
 </script>
 </body>
 </html>
