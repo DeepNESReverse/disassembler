@@ -74,14 +74,15 @@ type Item = number | { rec: number; x?: number; y?: number; shadeDuring?: number
  * Record 11 is four rooms side by side in the cartridge, shown one at a time (the camera stands at
  * 0, 256, 512, then 768-1281: frames 11 165, 11 578, 11 784, 12 099): the hero comes in at the top of
  * each and leaves at its bottom (x 164 → 140, 20 → 20, 164 → 188 in the room), the last room going on
- * to the street. Three floors of a building down, then the street: drawn one under another.
+ * to the street. Three floors of a building down, then the street: drawn one under another, darkened
+ * by the page until the run comes to them (the user: the building's far side, not reached yet).
  */
 const TOP_ROOMS: [number, number][] = [[0, 32], [32, 64], [64, 96], [96, 192]];
 const TOP_X = SHOP_X + tile(1240 - 48);
 
 const CHAPTERS: [string, Item[][]][] = [
   ['The Skynet base', [[4, ...[3, 2, 1, 0].map((rec) => ({ rec, x: SEWER_UNDER_RUINS }))], [5], [6], [7]]],
-  ['Los Angeles, 1984', [[{ rec: 8, shadeDuring: [9, 10] }, { rec: 9, x: SHOP_X, y: SHOP_Y }, { rec: 10, x: SHOP_X, y: SHOP_Y - 208 }, ...TOP_ROOMS.map((cols, k) => ({ rec: 11, cols, x: TOP_X, ...(k ? {} : { y: SHOP_Y - 416 }) }))]]],
+  ['Los Angeles, 1984', [[{ rec: 8, shadeDuring: [9, 10] }, { rec: 9, x: SHOP_X, y: SHOP_Y }, { rec: 10, x: SHOP_X, y: SHOP_Y - 208 }, ...TOP_ROOMS.map((cols, k) => ({ rec: 11, cols, x: TOP_X, shadeDuring: [8, 9, 10], ...(k ? {} : { y: SHOP_Y - 416 }) }))]]],
   ['Hot pursuit', [[12]]],
   ['The police station', [[13]]],
   ['Get out of here', [[14]]],
