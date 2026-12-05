@@ -3,7 +3,7 @@
 // src/place.ts). This file holds only the page's words and the game's own layers — the worked example
 // is ~/disassembler/predator/src/play/v2.js (objects from the levels' lists, the sections' names).
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
-import { mountRunPage } from '/src/maps-run/run-page.js';
+import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 import { ppuRun, sectionTicks, fetchJson, SECTION_TICKS_CSS, LEVELS, PUBLIC } from '/libs/kit/maps/adapter.js';
 
 const MAPS = (await fetchJson('maps.json')).levels;
@@ -25,6 +25,8 @@ const tickNames = {
   name: (k) => (typeof k === 'string' ? k : k < 4 ? `sewer ${k + 1}` : (SECTIONS[k] ?? 'start')),
   short: (k) => (typeof k === 'string' ? '!' : k < 4 ? `${k + 1}` : '▸'),
 };
+const SEAM_CSS = '#pieces img.sel { outline: 2px solid #4cc9f0; outline-offset: -2px; z-index: 2 } #pieces img.moved { outline: 1px dashed #4cc9f0aa; outline-offset: -1px } #seamUi button { margin-left: 4px }';
+let seamPicked = null;
 // The field: lines 32-239, under the status bar (game.json maps.fieldTop; src/camera.ts).
 const run = ppuRun({ top: 32, h: 208 });
 
@@ -42,8 +44,21 @@ const page = mountRunPage({
   runName: 'AKheon’s TAS',
   trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by AKheon (TASVideos 1725M), played in FCEUX and replayed here frame for frame' },
   runTitle: 'AKheon&#39;s TAS as the game plays it: the camera window shows the game&#39;s field (as the PPU draws it, from our replay of the movie)',
-  css: SECTION_TICKS_CSS,
-  onPick: () => setTimeout(() => sectionTicks(page, MARKS, tickNames)),
+  css: SECTION_TICKS_CSS + SEAM_CSS,
+  // The workshop's seams (never on xrom): a map's piece moved by eye, then saved (below).
+  headerHtml: PUBLIC
+    ? ''
+    : iconToggle({
+        id: 'seamBox',
+        label: 'seams',
+        colour: '#4cc9f0',
+        title: 'Set the seams by eye: click a map, move it with the arrows (8 px; with Shift 1 px, with Alt 64 px), then Save — the maps are laid anew and the run re-packed',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/><path d="M9 12h6M13 10l2 2-2 2"/></svg>',
+      }) + '<span id="seamUi" hidden><span id="seamInfo" class="legend"></span> <button id="seamSave">Save</button> <button id="seamUndo">Reset this map</button></span>',
+  onPick: () => {
+    setTimeout(() => sectionTicks(page, MARKS, tickNames));
+    seamPicked?.();
+  },
 });
 sectionTicks(page, MARKS, tickNames);
 
@@ -91,4 +106,100 @@ if (!PUBLIC) {
     };
     nav.append(copy);
   }
+}
+
+// ---------------------------------------------------------------- the seams, set by eye (workshop)
+// After Jackie Chan's (itself after Cliffhanger's), without its snap buttons: a map of several records
+// shows a piece per record (src/maps.ts); click one, move it with the arrows, Save sends every piece's
+// shift to the kit's server (POST /seams, game.json maps.seams): seams.json, maps.ts lays the maps
+// anew, the run is re-packed in the background (reload the page when it is done, ~1 min).
+if (!PUBLIC) {
+  const box = document.getElementById('seamBox');
+  const ui = document.getElementById('seamUi');
+  const info = document.getElementById('seamInfo');
+  const user = {};
+  for (const l of MAPS) for (const p of l.pieces) if (p.user) user[p.id] = { ...p.user };
+  const moved = new Set();
+  let sel = -1;
+  const imgs = () => [...document.querySelectorAll('#pieces img')];
+  const lv = () => MAPS[page.cur - 1];
+  const show = () => {
+    imgs().forEach((im, i) => {
+      im.classList.toggle('sel', box.checked && i === sel);
+      im.classList.toggle('moved', box.checked && !!user[lv().pieces[i]?.id]);
+    });
+    if (!box.checked) return void (info.textContent = '');
+    if (lv().pieces.length < 2) return void (info.textContent = 'one map here: nothing to move');
+    if (sel < 0) return void (info.textContent = 'click a map');
+    const p = lv().pieces[sel];
+    const u = user[p.id] ?? { dx: 0, dy: 0 };
+    info.textContent = `${p.id}: moved ${u.dx}, ${u.dy}${moved.size ? ` — ${moved.size} not saved` : ''}`;
+  };
+  seamPicked = () => ((sel = -1), show());
+  box.onchange = () => {
+    ui.hidden = !box.checked;
+    sel = -1;
+    show();
+  };
+  document.getElementById('stage').addEventListener('click', (e) => {
+    if (!box.checked) return;
+    const r = document.getElementById('stage').getBoundingClientRect();
+    const x = (e.clientX - r.left) / page.z, y = (e.clientY - r.top) / page.z;
+    const list = imgs();
+    sel = -1;
+    // The topmost map under the click: the later one where two overlap.
+    for (let i = list.length - 1; i >= 0; i--) {
+      const q = lv().pieces[i];
+      if (x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h) {
+        sel = i;
+        break;
+      }
+    }
+    show();
+  });
+  const move = (dx, dy) => {
+    const L = lv();
+    const p = L.pieces[sel];
+    const u = (user[p.id] ??= { dx: 0, dy: 0 });
+    u.dx += dx;
+    u.dy += dy;
+    moved.add(p.id);
+    p.x += dx;
+    p.y += dy;
+    // Past the map's top or left edge: every piece moves the other way (the server lays it anew on Save).
+    const gx = Math.max(0, -Math.min(...L.pieces.map((q) => q.x))), gy = Math.max(0, -Math.min(...L.pieces.map((q) => q.y)));
+    if (gx || gy) for (const q of L.pieces) (q.x += gx), (q.y += gy);
+    L.w = Math.max(...L.pieces.map((q) => q.x + q.w));
+    L.h = Math.max(...L.pieces.map((q) => q.y + q.h));
+    page.relayout();
+    show();
+  };
+  addEventListener('keydown', (e) => {
+    if (!box.checked || sel < 0 || !e.key.startsWith('Arrow')) return;
+    e.preventDefault();
+    const step = e.shiftKey ? 1 : e.altKey ? 64 : 8;
+    move(e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0, e.key === 'ArrowUp' ? -step : e.key === 'ArrowDown' ? step : 0);
+  });
+  document.getElementById('seamUndo').onclick = () => {
+    if (sel < 0) return;
+    const u = user[lv().pieces[sel].id];
+    if (u) move(-u.dx, -u.dy);
+  };
+  document.getElementById('seamSave').onclick = async () => {
+    const out = {};
+    for (const [id, u] of Object.entries(user)) if (u.dx || u.dy) out[id] = u;
+    info.textContent = 'saving…';
+    const r = await fetch('/seams', { method: 'POST', body: JSON.stringify(out) });
+    if (!r.ok) return void (info.textContent = `not saved: ${await r.text()}`);
+    const keep = lv().pieces[sel]?.id;
+    const fresh = (await (await fetch(LEVELS + 'maps.json', { cache: 'no-store' })).json()).levels;
+    MAPS.splice(0, MAPS.length, ...fresh);
+    for (const id of Object.keys(user)) delete user[id];
+    for (const l of MAPS) for (const p of l.pieces) if (p.user) user[p.id] = { ...p.user };
+    moved.clear();
+    page.relayout();
+    sel = lv().pieces.findIndex((p) => p.id === keep);
+    show();
+    info.textContent += ' — saved; the run re-packs in the background (~1 min), then reload the page';
+  };
 }

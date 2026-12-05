@@ -25,7 +25,8 @@
     "fieldTop": 32,
     "levelCell": "537",
     "place": "src/place.ts",
-    "player": "src/play/player.js"
+    "player": "src/play/player.js",
+    "seams": true
   },
   "finish": {
     "previews": {

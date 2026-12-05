@@ -16,7 +16,7 @@
  * share no tile row (check: overlap of 1-13 rows ≤ 46 %), so they touch without overlapping.
  *   node --experimental-strip-types --no-warnings src/maps.ts   → out/levels/maps.json + the pictures
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
 import { COUNT, record } from './level.ts';
 import { decodeMap, draw, type MapData } from './render.ts';
@@ -37,7 +37,7 @@ export interface PageLevel {
   shade: { piece: number; during: number[] }[];
   w: number;
   h: number;
-  pieces: { id: string; label: string; src: string; x: number; y: number; w: number; h: number }[];
+  pieces: { id: string; label: string; src: string; x: number; y: number; w: number; h: number; user?: { dx: number; dy: number } }[];
 }
 
 /**
@@ -75,6 +75,14 @@ const CHAPTERS: [string, Item[][]][] = [
   ['The factory', [[15], [16]]],
 ];
 
+/**
+ * The seams set by eye on the page (the workshop's seams mode, src/play/player.js → the kit's
+ * POST /seams → seams.json): a record's piece moved by { dx, dy } from the place given here; a record
+ * stacked under it (no y of its own) moves along.
+ */
+const SEAMS: Record<string, { dx: number; dy: number }> = existsSync('seams.json') ? JSON.parse(readFileSync('seams.json', 'utf8')) : {};
+export const pieceId = (rec: number) => `record-${rec.toString(16).padStart(2, '0')}`;
+
 export const decoded: MapData[] = Array.from({ length: COUNT }, (_, i) => decodeMap(record(i)));
 
 export const LEVELS: PageLevel[] = [];
@@ -86,8 +94,9 @@ for (const [chapter, groups] of CHAPTERS)
     let tops: number[] = [];
     let below = 0;
     for (const g of items) {
-      lefts.push(g.x ?? 0);
-      tops.push(g.y ?? below);
+      const seam = (recs.length > 1 && SEAMS[pieceId(g.rec)]) || { dx: 0, dy: 0 };
+      lefts.push((g.x ?? 0) + seam.dx);
+      tops.push((g.y ?? below) + seam.dy);
       below = tops[tops.length - 1] + decoded[g.rec].h * 8;
     }
     const x0 = Math.min(...lefts);
@@ -100,9 +109,11 @@ for (const [chapter, groups] of CHAPTERS)
     const label = groups.length > 1 ? `${chapter} — part ${k + 1}` : chapter;
     const id = `level-${String(n).padStart(2, '0')}`;
     const shade = items.flatMap((g, i) => (g.shadeDuring ? [{ piece: i, during: g.shadeDuring }] : []));
-    const pieces = shade.length
-      ? recs.map((r, i) => ({ id: `${id}-r${r}`, label, src: `${id}-r${r}.png`, x: lefts[i], y: tops[i], w: decoded[r].w * 8, h: decoded[r].h * 8 }))
-      : [{ id, label, src: `${id}.png`, x: 0, y: 0, w, h }];
+    // A map of several records: a piece per record (the page darkens and moves them one by one).
+    const pieces =
+      recs.length > 1
+        ? recs.map((r, i) => ({ id: pieceId(r), label, src: `${pieceId(r)}.png`, x: lefts[i], y: tops[i], w: decoded[r].w * 8, h: decoded[r].h * 8, user: SEAMS[pieceId(r)] }))
+        : [{ id, label, src: `${id}.png`, x: 0, y: 0, w, h }];
     LEVELS.push({ n, label, chapter, records: recs, tops, lefts, shade, w, h, pieces });
   });
 
@@ -121,11 +132,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const px = new Uint32Array(level.w * level.h);
     level.records.forEach((r, i) => {
       const p = draw(record(r), decoded[r]);
-      if (level.shade.length) writeFileSync(`out/levels/${level.pieces[i].src}`, encodePng(p.px, p.w, p.h, 1));
+      if (level.pieces.length > 1) writeFileSync(`out/levels/${level.pieces[i].src}`, encodePng(p.px, p.w, p.h, 1));
       for (let y = 0; y < p.h; y++) px.set(p.px.subarray(y * p.w, (y + 1) * p.w), (level.tops[i] + y) * level.w + level.lefts[i]);
     });
     // The whole level as one picture too (its pieces' own when it has several).
-    writeFileSync(`out/levels/${level.pieces[0].id.replace(/-r\d+$/, '')}.png`, encodePng(px, level.w, level.h, 1));
+    writeFileSync(`out/levels/level-${String(level.n).padStart(2, '0')}.png`, encodePng(px, level.w, level.h, 1));
     console.log(`${level.n} ${level.label}: records ${level.records.join(',')}, ${level.w}×${level.h}`);
   }
   writeFileSync('out/levels/maps.json', JSON.stringify({ levels: LEVELS }, null, 1) + '\n');
