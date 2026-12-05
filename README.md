@@ -44,6 +44,7 @@ One folder per game:
 | [`alfred-chicken/`](alfred-chicken) | Alfred Chicken: maps only — both TASes (BizHawk) lose stage 1 in FCEUX and on our NES; the five stages, their rooms and the bonus room drawn from the cartridge (/game-v2). Debt: objects, cheats. |
 | [`blues-brothers-the/`](blues-brothers-the) | J.Y's TAS of The Blues Brothers; the capture, the sync and the levels next (/game-v2). |
 | [`defenders-of-dynatron-city/`](defenders-of-dynatron-city) | ShesChardcore's TAS of Defenders of Dynatron City; the capture, the sync and the levels next (/game-v2). |
+| [`terminator-the/`](terminator-the) | AKheon's TAS of The Terminator; the capture, the sync and the levels next (/game-v2). |
 
 ## Getting it
 

@@ -1,0 +1,36 @@
+{
+  "slug": "terminator-the",
+  "title": "The Terminator",
+  "rom": "~/roms/dendy/nes/Terminator, The (USA, Europe).nes",
+  "fm2": "fceux/akheon-terminator.fm2",
+  "tas": {
+    "id": "1725M",
+    "author": "AKheon",
+    "frames": 22741,
+    "url": "https://tasvideos.org/1725M"
+  },
+  "machine": {},
+  "run": {
+    "first": 0,
+    "stateEvery": 1000
+  },
+  "sync": {
+    "off": 0,
+    "at240": true,
+    "ignore": []
+  },
+  "maps": {
+    "port": 4333,
+    "levelWord": "level",
+    "fieldTop": 0,
+    "levelCell": "",
+    "place": "src/place.ts",
+    "player": "src/play/player.js"
+  },
+  "finish": {
+    "previews": {
+      "runFrom": 600
+    },
+    "vgmaps": true
+  }
+}
