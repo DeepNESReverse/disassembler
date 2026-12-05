@@ -1,0 +1,270 @@
+00 -                          kind 3 pages 7 (2048 px) street# FF marker 00,00
+01 -                          kind 4 pages 0 (256 px) street# FF marker 00,00
+02 B STREET                   kind 2 pages 3 (1024 px) street# 00 marker 60,y=B8-hx/8
+     cols 02-07 → 28 1ST AVE @col 3C
+     cols 16-17 → 04 area 04 @col 16
+     cols 20-27 → 09 2ND AVE @col 3C
+     cols 32-35 → 05 area 05 @col 1C
+     cols 40-47 → 2C 3RD AVE @col 3C
+     cols 50-56 → 06* area 06 @col 1C
+     cols 60-65 → 33 4TH AVE @col 3C
+     cols 68-6B → 0F area 0F @col 10
+     cols 74-77 → 0F area 0F @col 10
+     cols 79-7D → 38 5TH AVE @col 04
+03 SEWERS UNDER B STREET      kind 1 pages 3 (1024 px) street# 00 marker 60,y=B8-hx/8
+     cols 0C-17 y90 → 29 SEWERS UNDER 1ST STREET @col 4B
+     cols 2C-33 y90 → 0A SEWERS UNDER 2ND STREET @col 4C
+     cols 50-57 y90 → 2D SEWERS UNDER 3RD STREET @col 50
+     cols 64-69 y50 → 34 SEWERS UNDER 4TH STREET @col 50
+     cols 74-79 y50 → 39 SEWERS UNDER 5TH STREET @col 11
+04 -                          kind 0 pages 0 (256 px) street# FF marker 54,A0
+     cols 14-15 → 02 B STREET @col 16
+05 -                          kind 0 pages 1 (512 px) street# 04 marker 54,88
+     cols 18-1F → 02 B STREET @col 33
+06 -                          kind 0 pages 1 (512 px) street# 05 marker 50,68
+     cols 18-1F → 02 B STREET @col 53
+07 -                          kind 5 pages 0 (256 px) street# FF marker 00,00
+08 -                          kind 6 pages 0 (256 px) street# FF marker 00,00
+09 2ND AVE                    kind 2 pages 3 (1024 px) street# 01 marker x=hx/8+20,98
+     cols 02-07 → 16 A STREET @col 1C
+     cols 16-17 → 0B area 0B @col 16
+     cols 22-25 → 0C area 0C @col 14
+     cols 3A-3F → 02 B STREET @col 24
+     cols 48-4B → 0D area 0D @col 0C
+     cols 54-57 → 0D area 0D @col 2A
+     cols 66-68 → 0E area 0E @col 0A
+     cols 7A-7D → 1E C STREET @col 22
+0A SEWERS UNDER 2ND STREET    kind 1 pages 4 (1280 px) street# 01 marker x=hx/8+20,98
+     cols 08-0F y90 → 17 SEWERS UNDER A STREET @col 34
+     cols 17-1B y90 → special FF 01
+     cols 44-4C y90 → 03 SEWERS UNDER B STREET @col 2F
+     cols 74-7B y90 → 1F SEWERS UNDER C STREET @col 38
+0B -                          kind 0 pages 0 (256 px) street# FF marker 38,88
+     cols 18-1B → 09 2ND AVE @col 16
+0C -                          kind 0 pages 0 (256 px) street# FF marker 48,88
+     cols 14-15 → 09 2ND AVE @col 22
+     cols 18-19 → 09 2ND AVE @col 24
+0D -                          kind 0 pages 1 (512 px) street# 03 marker 72,88
+     cols 12-18 → 09 2ND AVE @col 48
+     cols 28-2F → 09 2ND AVE @col 54
+0E -                          kind 0 pages 0 (256 px) street# FF marker 89,88
+     cols 04-07 → 09 2ND AVE @col 68
+0F -                          kind 0 pages 6 (1792 px) street# 00 marker 40,38
+     cols 02-07 → 02 B STREET @col 68
+     cols 62-67 → 38 5TH AVE @col 20
+     cols C2-C7 → 1E C STREET @col 88
+10 -                          kind 1 pages 3 (1024 px) street# 0A marker C0,98
+11 -                          kind 1 pages 3 (1024 px) street# 0B marker C0,98
+12 -                          kind 1 pages 3 (1024 px) street# 0C marker C0,98
+13 -                          kind 1 pages 3 (1024 px) street# 0D marker C0,98
+14 -                          kind 0 pages 5 (1536 px) street# 01 marker 40,38
+15 -                          kind 0 pages 6 (1792 px) street# 02 marker 40,38
+16 A STREET                   kind 2 pages 4 (1280 px) street# 02 marker 20,y=B8-hx/8
+     cols 01-05 → 28 1ST AVE @col 04
+     cols 0A-0B → 18 area 18 @col 10
+     cols 14-17 → 20 area 20 @col 06
+     cols 17-1F → 09 2ND AVE @col 04
+     cols 2E-31 → 19 area 19 @col 1E
+     cols 37-3F → 2C 3RD AVE @col 04
+     cols 54-57 → 1A area 1A @col 18
+     cols 59-5F → 33 4TH AVE @col 04
+     cols 68-6F → 1B area 1B @col 1E
+     cols 82-85 → 1C area 1C @col 0F
+     cols 94-97 → 1D area 1D @col 12
+     cols 99-9D → 3C 6TH AVE @col 04
+17 SEWERS UNDER A STREET      kind 1 pages 4 (1280 px) street# 02 marker 20,y=B8-hx/8
+     cols 11-18 y90 → 29 SEWERS UNDER 1ST STREET @col 0C
+     cols 28-37 y90 → 0A SEWERS UNDER 2ND STREET @col 0C
+     cols 51-57 y50 → 2D SEWERS UNDER 3RD STREET @col 1A
+     cols 75-7A y90 → 34 SEWERS UNDER 4TH STREET @col 14
+     cols 8E-97 y90 → 3D SEWERS UNDER 6TH STREET @col 14
+18 -                          kind 0 pages 0 (256 px) street# FF marker 18,B8
+     cols 03-07 → 16 A STREET @col 0A
+19 -                          kind 0 pages 1 (512 px) street# FF marker 18,88
+     cols 1D-23 → 16 A STREET @col 30
+1A -                          kind 0 pages 0 (256 px) street# FF marker 18,64
+     cols 17-1A → 16 A STREET @col 54
+1B -                          kind 0 pages 1 (512 px) street# FF marker 18,48
+     cols 1D-22 → 16 A STREET @col 6B
+1C -                          kind 0 pages 0 (256 px) street# FF marker 18,38
+     cols 0D-11 → 16 A STREET @col 84
+1D -                          kind 0 pages 0 (256 px) street# FF marker 18,20
+     cols 11-14 → 16 A STREET @col 94
+1E C STREET                   kind 2 pages 4 (1280 px) street# 03 marker A0,y=B8-hx/8
+     cols 02-07 → 28 1ST AVE @col 7E
+     cols 20-27 → 09 2ND AVE @col 7C
+     cols 32-35 → 21 area 21 @col 1E
+     cols 40-46 → 2C 3RD AVE @col 7C
+     cols 52-55 → 22* area 22 @col 20
+     cols 60-65 → 33 4TH AVE @col 7C
+     cols 68-6B → 23* area 23 @col 08
+     cols 78-7B → 23* area 23 @col 38
+     cols 80-85 → 38 5TH AVE @col 44
+     cols 8A-8D → 0F area 0F @col C4
+     cols 94-97 → 0F area 0F @col C4
+     cols 9A-9D → 3C 6TH AVE @col 7A
+1F SEWERS UNDER C STREET      kind 1 pages 4 (1280 px) street# 03 marker A0,y=B8-hx/8
+     cols 0B-12 y90 → 29 SEWERS UNDER 1ST STREET @col 9C
+     cols 34-3B y90 → 0A SEWERS UNDER 2ND STREET @col 68
+     cols 4E-52 y50 → 2D SEWERS UNDER 3RD STREET @col 85
+     cols 68-6F y90 → 34 SEWERS UNDER 4TH STREET @col 80
+     cols 74-7A y90 → 34 SEWERS UNDER 4TH STREET @col 8A
+     cols 88-8E y50 → 39 SEWERS UNDER 5TH STREET @col 2F
+     cols 95-9A y90 → 3D SEWERS UNDER 6TH STREET @col 8F
+20 -                          kind 0 pages 0 (256 px) street# FF marker 18,A8
+     cols 0C-13 → 16 A STREET @col 11
+21 -                          kind 0 pages 1 (512 px) street# FF marker 98,88
+     cols 18-1F → 1E C STREET @col 33
+22 -                          kind 0 pages 1 (512 px) street# FF marker 94,68
+     cols 1C-23 → 1E C STREET @col 51
+23 -                          kind 0 pages 1 (512 px) street# FF marker 90,48
+     cols 06-0C → 1E C STREET @col 66
+     cols 36-37 → 1E C STREET @col 76
+     cols 3A-3B → 1E C STREET @col 76
+24 D STREET                   kind 2 pages 4 (1280 px) street# 04 marker E0,y=B8-hx/8
+     cols 02-07 → 28 1ST AVE @col BC
+     cols 40-47 → 2C 3RD AVE @col BC
+     cols 4E-50 → 32* area 32 @col 0A
+     cols 56-57 → 26 area 26 @col 0A
+     cols 5E-64 → 33 4TH AVE @col BC
+     cols 68-6B → 37* area 37 @col 08
+     cols 7C-7F → 38 5TH AVE @col 7C
+     cols 88-93 → 27* area 27 @col 18
+     cols 98-9D → 3C 6TH AVE @col BC
+25 SEWERS UNDER D STREET      kind 1 pages 4 (1280 px) street# 04 marker E0,y=B8-hx/8
+     cols 0C-13 y90 → 29 SEWERS UNDER 1ST STREET @col B6
+     cols 44-4C y90 → 2D SEWERS UNDER 3RD STREET @col AC
+     cols 75-7A y50 → 34 SEWERS UNDER 4TH STREET @col AC
+     cols 85-89 y90 → 39 SEWERS UNDER 5TH STREET @col 78
+     cols 91-95 y90 → 3D SEWERS UNDER 6TH STREET @col B4
+26 -                          kind 0 pages 0 (256 px) street# FF marker D6,60
+     cols 09-0A → 24 D STREET @col 58
+27 -                          kind 0 pages 1 (512 px) street# FF marker CC,28
+     cols 1A-1C → 38 5TH AVE @col 6A
+     cols 1E-20 → 38 5TH AVE @col 70
+28 1ST AVE                    kind 2 pages 5 (1536 px) street# 05 marker x=hx/8+20,B8
+     cols 02-07 → 16 A STREET @col 04
+     cols 12-15 → 3F area 3F @col 1F
+     cols 22-23 → 2A area 2A @col 18
+     cols 36-37 → 45 area 45 @col 04
+     cols 3A-3F → 02 B STREET @col 08
+     cols 64-67 → 2B area 2B @col 10
+     cols 7C-7F → 1E C STREET @col 04
+     cols B8-BD → 24 D STREET @col 04
+29 SEWERS UNDER 1ST STREET    kind 1 pages 5 (1536 px) street# 05 marker x=hx/8+20,B8
+     cols 09-0F y90 → 17 SEWERS UNDER A STREET @col 14
+     cols 48-53 y90 → 03 SEWERS UNDER B STREET @col 0E
+     cols 98-9F y90 → 1F SEWERS UNDER C STREET @col 10
+     cols AB-AE y90 → special FF 00
+     cols B2-BA y90 → 25 SEWERS UNDER D STREET @col 10
+2A -                          kind 0 pages 0 (256 px) street# FF marker 40,A8
+     cols 18-19 → 28 1ST AVE @col 22
+2B -                          kind 0 pages 0 (256 px) street# FF marker 81,A8
+     cols 0E-13 → 28 1ST AVE @col 66
+2C 3RD AVE                    kind 2 pages 5 (1536 px) street# 06 marker x=hx/8+20,78
+     cols 02-07 → 16 A STREET @col 3C
+     cols 10-11 → 2E area 2E @col 06
+     cols 2A-2D → 06* area 06 @col 18
+     cols 38-3F → 02 B STREET @col 44
+     cols 42-45 → 2F area 2F @col 38
+     cols 5A-5D → 2F area 2F @col 08
+     cols 6A-6D → 22* area 22 @col 20
+     cols 78-7F → 1E C STREET @col 44
+     cols 88-8B → 30 area 30 @col 0E
+     cols 98-9A → 31 area 31 @col 0F
+     cols B2-B4 → 32* area 32 @col 0A
+     cols B8-BD → 24 D STREET @col 44
+2D SEWERS UNDER 3RD STREET    kind 1 pages 5 (1536 px) street# 06 marker x=hx/8+20,78
+     cols 08-0B y90 → special FF 02
+     cols 12-15 y90 → special FF 03
+     cols 18-20 y50 → 17 SEWERS UNDER A STREET @col 52
+     cols 54-5B y90 → 03 SEWERS UNDER B STREET @col 54
+     cols 84-89 y50 → 1F SEWERS UNDER C STREET @col 52
+     cols 93-97 y50 → special FF 04
+     cols A8-AF y90 → 25 SEWERS UNDER D STREET @col 48
+2E -                          kind 0 pages 0 (256 px) street# FF marker 2C,68
+     cols 05-07 → 2C 3RD AVE @col 10
+2F -                          kind 0 pages 1 (512 px) street# FF marker 74,68
+     cols 05-0B → 2C 3RD AVE @col 53
+     cols 35-3B → 2C 3RD AVE @col 43
+30 -                          kind 0 pages 0 (256 px) street# FF marker AA,68
+     cols 0C-0F → 2C 3RD AVE @col 89
+31 -                          kind 0 pages 0 (256 px) street# FF marker BA,68
+     cols 0E-11 → 2C 3RD AVE @col 98
+32 -                          kind 0 pages 0 (256 px) street# FF marker D6,70
+     cols 08-0B → 24 D STREET @col 4E
+33 4TH AVE                    kind 2 pages 5 (1536 px) street# 07 marker x=hx/8+20,58
+     cols 02-07 → 16 A STREET @col 5C
+     cols 38-3F → 02 B STREET @col 64
+     cols 50-53 → 35 area 35 @col 1C
+     cols 62-65 → 23* area 23 @col 08
+     cols 72-75 → 23* area 23 @col 38
+     cols 78-7F → 1E C STREET @col 64
+     cols 8E-93 → 36 area 36 @col 1D
+     cols A4-A7 → 37* area 37 @col 08
+     cols B4-B7 → 37* area 37 @col 38
+     cols B8-BD → 24 D STREET @col 62
+34 SEWERS UNDER 4TH STREET    kind 1 pages 5 (1536 px) street# 07 marker x=hx/8+20,58
+     cols 10-17 y90 → 17 SEWERS UNDER A STREET @col 78
+     cols 40-4F y50 → 03 SEWERS UNDER B STREET @col 67
+     cols 53-57 y50 → special FF 05
+     cols 82-86 y90 → 1F SEWERS UNDER C STREET @col 6C
+     cols A8-AF y50 → 25 SEWERS UNDER D STREET @col 77
+35 -                          kind 0 pages 1 (512 px) street# FF marker 70,48
+     cols 19-1F → 33 4TH AVE @col 52
+36 -                          kind 0 pages 1 (512 px) street# FF marker B0,50
+     cols 1A-1D → 33 4TH AVE @col 90
+37 -                          kind 0 pages 1 (512 px) street# FF marker D0,50
+     cols 05-0B → 33 4TH AVE @col A5
+     cols 35-3B → 33 4TH AVE @col B5
+38 5TH AVE                    kind 2 pages 3 (1024 px) street# 08 marker x=hx/8+60,38
+     cols 01-07 → 02 B STREET @col 7C
+     cols 0C-0F → 0F area 0F @col 60
+     cols 18-1B → 0F area 0F @col 60
+     cols 20-27 → 0F area 0F @col 60
+     cols 2C-2F → 0F area 0F @col 60
+     cols 38-3B → 0F area 0F @col 60
+     cols 40-45 → 1E C STREET @col 84
+     cols 52-53 → 3A area 3A @col 06
+     cols 58-59 → 3B area 3B @col 18
+     cols 68-69 → 27* area 27 @col 1A
+     cols 70-71 → 27* area 27 @col 1E
+     cols 76-7D → 24 D STREET @col 7E
+39 SEWERS UNDER 5TH STREET    kind 1 pages 3 (1024 px) street# 08 marker x=hx/8+60,38
+     cols 10-15 y50 → 03 SEWERS UNDER B STREET @col 79
+     cols 2D-32 y50 → 1F SEWERS UNDER C STREET @col 8C
+     cols 56-5A y90 → 25 SEWERS UNDER D STREET @col 7A
+3A -                          kind 0 pages 0 (256 px) street# FF marker AC,28
+     cols 05-08 → 38 5TH AVE @col 52
+3B -                          kind 0 pages 0 (256 px) street# FF marker B8,28
+     cols 18-1B → 38 5TH AVE @col 58
+3C 6TH AVE                    kind 2 pages 5 (1536 px) street# 09 marker x=hx/8+20,18
+     cols 01-07 → 16 A STREET @col 9C
+     cols 0E-12 → 3E area 3E @col 20
+     cols 2E-31 → 3E area 3E @col 15
+     cols 4E-51 → 40 area 40 @col 1F
+     cols 60-64 → 41 area 41 @col 06
+     cols 77-7D → 1E C STREET @col 9C
+     cols 88-8B → 42 area 42 @col 0E
+     cols A8-A9 → 43 area 43 @col 06
+     cols B7-BD → 24 D STREET @col 9C
+3D SEWERS UNDER 6TH STREET    kind 1 pages 5 (1536 px) street# 09 marker x=hx/8+20,18
+     cols 10-17 y90 → 17 SEWERS UNDER A STREET @col 98
+     cols 78-87 y90 → 1F SEWERS UNDER C STREET @col 98
+     cols B0-BB y90 → 25 SEWERS UNDER D STREET @col 90
+3E -                          kind 0 pages 1 (512 px) street# FF marker 40,14
+     cols 16-17 → 3C 6TH AVE @col 2F
+     cols 22-23 → 3C 6TH AVE @col 11
+3F -                          kind 0 pages 1 (512 px) street# FF marker 30,A8
+     cols 1E-21 → 28 1ST AVE @col 11
+40 -                          kind 0 pages 1 (512 px) street# FF marker 74,14
+     cols 1E-21 → 3C 6TH AVE @col 4F
+41 -                          kind 0 pages 0 (256 px) street# FF marker 88,14
+     cols 05-07 → 3C 6TH AVE @col 67
+42 -                          kind 0 pages 0 (256 px) street# FF marker AC,14
+     cols 0F-13 → 3C 6TH AVE @col 89
+43 -                          kind 0 pages 0 (256 px) street# FF marker CC,14
+     cols 05-07 → 3C 6TH AVE @col A8
+44 -                          kind 7 pages 0 (256 px) street# 0E marker 00,00
+45 -                          kind 0 pages 0 (256 px) street# 0F marker 50,A8
+     cols 04-07 → 28 1ST AVE @col 36

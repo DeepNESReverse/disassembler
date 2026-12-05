@@ -1,0 +1,610 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "label": "Dynatron City",
+   "area": null,
+   "w": 1792,
+   "h": 1536,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "city-40",
+     "label": "1st Ave",
+     "src": "area-40.png",
+     "x": 208,
+     "y": 1312,
+     "w": 1536,
+     "h": 192,
+     "area": 40,
+     "turned": false
+    },
+    {
+     "id": "city-09",
+     "label": "2nd Ave",
+     "src": "area-09.png",
+     "x": 208,
+     "y": 1056,
+     "w": 1024,
+     "h": 192,
+     "area": 9,
+     "turned": false
+    },
+    {
+     "id": "city-44",
+     "label": "3rd Ave",
+     "src": "area-44.png",
+     "x": 208,
+     "y": 800,
+     "w": 1536,
+     "h": 192,
+     "area": 44,
+     "turned": false
+    },
+    {
+     "id": "city-51",
+     "label": "4th Ave",
+     "src": "area-51.png",
+     "x": 208,
+     "y": 544,
+     "w": 1536,
+     "h": 192,
+     "area": 51,
+     "turned": false
+    },
+    {
+     "id": "city-56",
+     "label": "5th Ave",
+     "src": "area-56.png",
+     "x": 720,
+     "y": 288,
+     "w": 1024,
+     "h": 192,
+     "area": 56,
+     "turned": false
+    },
+    {
+     "id": "city-60",
+     "label": "6th Ave",
+     "src": "area-60.png",
+     "x": 208,
+     "y": 32,
+     "w": 1536,
+     "h": 192,
+     "area": 60,
+     "turned": false
+    },
+    {
+     "id": "city-22",
+     "label": "A Street",
+     "src": "city-22.png",
+     "x": 32,
+     "y": 208,
+     "w": 192,
+     "h": 1280,
+     "area": 22,
+     "turned": true
+    },
+    {
+     "id": "city-02",
+     "label": "B Street",
+     "src": "city-02.png",
+     "x": 544,
+     "y": 464,
+     "w": 192,
+     "h": 1024,
+     "area": 2,
+     "turned": true
+    },
+    {
+     "id": "city-30",
+     "label": "C Street",
+     "src": "city-30.png",
+     "x": 1056,
+     "y": 208,
+     "w": 192,
+     "h": 1280,
+     "area": 30,
+     "turned": true
+    },
+    {
+     "id": "city-36",
+     "label": "D Street",
+     "src": "city-36.png",
+     "x": 1568,
+     "y": 208,
+     "w": 192,
+     "h": 1280,
+     "area": 36,
+     "turned": true
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 2,
+   "label": "City Map",
+   "area": 8,
+   "w": 256,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-08",
+     "label": "City Map",
+     "src": "area-08.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 192,
+     "area": 8
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 3,
+   "label": "A Street",
+   "area": 22,
+   "w": 1280,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-22",
+     "label": "A Street",
+     "src": "area-22.png",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 192,
+     "area": 22
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 4,
+   "label": "B Street",
+   "area": 2,
+   "w": 1024,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-02",
+     "label": "B Street",
+     "src": "area-02.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 192,
+     "area": 2
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 5,
+   "label": "C Street",
+   "area": 30,
+   "w": 1280,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-30",
+     "label": "C Street",
+     "src": "area-30.png",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 192,
+     "area": 30
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 6,
+   "label": "D Street",
+   "area": 36,
+   "w": 1280,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-36",
+     "label": "D Street",
+     "src": "area-36.png",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 192,
+     "area": 36
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 7,
+   "label": "1st Ave",
+   "area": 40,
+   "w": 1536,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-40",
+     "label": "1st Ave",
+     "src": "area-40.png",
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 192,
+     "area": 40
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 8,
+   "label": "2nd Ave",
+   "area": 9,
+   "w": 1024,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-09",
+     "label": "2nd Ave",
+     "src": "area-09.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 192,
+     "area": 9
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 9,
+   "label": "3rd Ave",
+   "area": 44,
+   "w": 1536,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-44",
+     "label": "3rd Ave",
+     "src": "area-44.png",
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 192,
+     "area": 44
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 10,
+   "label": "4th Ave",
+   "area": 51,
+   "w": 1536,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-51",
+     "label": "4th Ave",
+     "src": "area-51.png",
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 192,
+     "area": 51
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 11,
+   "label": "5th Ave",
+   "area": 56,
+   "w": 1024,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-56",
+     "label": "5th Ave",
+     "src": "area-56.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 192,
+     "area": 56
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 12,
+   "label": "6th Ave",
+   "area": 60,
+   "w": 1536,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-60",
+     "label": "6th Ave",
+     "src": "area-60.png",
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 192,
+     "area": 60
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 13,
+   "label": "Sewers under A Street",
+   "area": 23,
+   "w": 1280,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-23",
+     "label": "Sewers under A Street",
+     "src": "area-23.png",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 192,
+     "area": 23
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 14,
+   "label": "Sewers under B Street",
+   "area": 3,
+   "w": 1024,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-03",
+     "label": "Sewers under B Street",
+     "src": "area-03.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 192,
+     "area": 3
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 15,
+   "label": "Sewers under C Street",
+   "area": 31,
+   "w": 1280,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-31",
+     "label": "Sewers under C Street",
+     "src": "area-31.png",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 192,
+     "area": 31
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 16,
+   "label": "Sewers under D Street",
+   "area": 37,
+   "w": 1280,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-37",
+     "label": "Sewers under D Street",
+     "src": "area-37.png",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 192,
+     "area": 37
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 17,
+   "label": "Sewers under 1st Street",
+   "area": 41,
+   "w": 1536,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-41",
+     "label": "Sewers under 1st Street",
+     "src": "area-41.png",
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 192,
+     "area": 41
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 18,
+   "label": "Sewers under 2nd Street",
+   "area": 10,
+   "w": 1280,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-10",
+     "label": "Sewers under 2nd Street",
+     "src": "area-10.png",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 192,
+     "area": 10
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 19,
+   "label": "Sewers under 3rd Street",
+   "area": 45,
+   "w": 1536,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-45",
+     "label": "Sewers under 3rd Street",
+     "src": "area-45.png",
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 192,
+     "area": 45
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 20,
+   "label": "Sewers under 4th Street",
+   "area": 52,
+   "w": 1536,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-52",
+     "label": "Sewers under 4th Street",
+     "src": "area-52.png",
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 192,
+     "area": 52
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 21,
+   "label": "Sewers under 5th Street",
+   "area": 57,
+   "w": 1024,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-57",
+     "label": "Sewers under 5th Street",
+     "src": "area-57.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 192,
+     "area": 57
+    }
+   ],
+   "next": []
+  },
+  {
+   "n": 22,
+   "label": "Sewers under 6th Street",
+   "area": 61,
+   "w": 1536,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "pieces": [
+    {
+     "id": "area-61",
+     "label": "Sewers under 6th Street",
+     "src": "area-61.png",
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 192,
+     "area": 61
+    }
+   ],
+   "next": []
+  }
+ ]
+}

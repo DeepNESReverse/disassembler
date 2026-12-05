@@ -1,0 +1,102 @@
+{
+ "w": 1792,
+ "h": 1536,
+ "origin": [
+  48,
+  -16
+ ],
+ "scale": 8,
+ "walk": 176,
+ "pieces": [
+  {
+   "id": 22,
+   "name": "A Street",
+   "x": 32,
+   "y": 208,
+   "w": 192,
+   "h": 1280,
+   "turned": true
+  },
+  {
+   "id": 2,
+   "name": "B Street",
+   "x": 544,
+   "y": 464,
+   "w": 192,
+   "h": 1024,
+   "turned": true
+  },
+  {
+   "id": 30,
+   "name": "C Street",
+   "x": 1056,
+   "y": 208,
+   "w": 192,
+   "h": 1280,
+   "turned": true
+  },
+  {
+   "id": 36,
+   "name": "D Street",
+   "x": 1568,
+   "y": 208,
+   "w": 192,
+   "h": 1280,
+   "turned": true
+  },
+  {
+   "id": 40,
+   "name": "1st Ave",
+   "x": 208,
+   "y": 1312,
+   "w": 1536,
+   "h": 192,
+   "turned": false
+  },
+  {
+   "id": 9,
+   "name": "2nd Ave",
+   "x": 208,
+   "y": 1056,
+   "w": 1024,
+   "h": 192,
+   "turned": false
+  },
+  {
+   "id": 44,
+   "name": "3rd Ave",
+   "x": 208,
+   "y": 800,
+   "w": 1536,
+   "h": 192,
+   "turned": false
+  },
+  {
+   "id": 51,
+   "name": "4th Ave",
+   "x": 208,
+   "y": 544,
+   "w": 1536,
+   "h": 192,
+   "turned": false
+  },
+  {
+   "id": 56,
+   "name": "5th Ave",
+   "x": 720,
+   "y": 288,
+   "w": 1024,
+   "h": 192,
+   "turned": false
+  },
+  {
+   "id": 60,
+   "name": "6th Ave",
+   "x": 208,
+   "y": 32,
+   "w": 1536,
+   "h": 192,
+   "turned": false
+  }
+ ]
+}

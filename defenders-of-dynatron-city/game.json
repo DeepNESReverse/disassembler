@@ -21,9 +21,9 @@
   },
   "maps": {
     "port": 4332,
-    "levelWord": "level",
+    "levelWord": "street",
     "fieldTop": 0,
-    "levelCell": "",
+    "levelCell": "80",
     "place": "src/place.ts",
     "player": "src/play/player.js"
   },

@@ -1,23 +1,39 @@
 /**
- * Where a frame of the run is on the maps — the game's part of the kit's take-pack
- * (libs/kit/maps/take-pack.ts; the worked example is ~/disassembler/predator/src/place.ts).
+ * Where a frame of ShesChardcore's run is on the maps (the game's part of the kit's take-pack,
+ * libs/kit/maps/take-pack.ts).
  *
- * Called after every movie frame with the machine as FCEUX had it. Return:
- *   n        the page level (maps.json's `n`, 1…) the frame belongs to — also on its card and loads
- *   shown    the frame is that level's field on its map at (x, y): the camera from RAM, moved to the
- *            scroll the field's first line was drawn with, and `fieldMatch(map, x, y) > 0.5`
- *   x, y     the field's top-left on the page level's map
- *   hero     [x, y] of the hero on the map (the route), or null
- *   section  a part of the level, for the slider's marks (optional)
- *
- *   node --experimental-strip-types --no-warnings libs/kit/maps/take-pack.ts
+ * The page level: the area in play, `$80` (STATUS §4) — the run plays C Street and 6th Ave — through
+ * maps.ts' levelOfArea. The menu (area 7, the run opens it 23 times on 6th Ave) and the City Map
+ * screen (area 8) keep the street's level, not shown. Shown: rendering on and more than half of the
+ * field's tiles are the area's map at the camera `$14:$13` moved to the scroll line 0 was drawn with. The hero: x `$0640:$0620`
+ * (the object table's slot 0), y `$06A0` + 24 (hero-cells.ts: `$06A0` = `$78` on the sidewalk).
  */
-import type { Place, PlaceContext } from '../libs/kit/maps/place.ts';
+import { areaAt, decodeMap, type MapData } from './level.ts';
+import { levelOfArea, levels } from './maps.ts';
+import { near, type Place, type PlaceContext } from '../libs/kit/maps/place.ts';
 
-export function createPlace({ m }: PlaceContext): (f: number) => Place {
+export function createPlace({ m, fieldTop, fieldMatch }: PlaceContext): (f: number) => Place {
+  const L = levels();
+  const maps = new Map<number, MapData>();
+  const mapOf = (id: number) => {
+    if (!maps.has(id)) maps.set(id, decodeMap(areaAt(id)));
+    return maps.get(id)!;
+  };
+  let last = 0;
   return () => {
     const r = m.ram;
-    void r; // TODO: the level cell, the camera, the hero (STATUS §4-§5)
-    return { n: 0, shown: false, x: 0, y: 0 };
+    const area = r[0x80];
+    const level = area < 70 ? levelOfArea(L, area) : null;
+    // The menu (7) and the City Map screen (8, after "THIS STREET IS CLEAR") stay on the street they
+    // come from: the page's slider gives each level one span, and the map screen comes twice (frames
+    // 2456 and 30216), so it is a cutscene of the street, not a level of the run.
+    if (!level || area === 8) return { n: area === 7 || area === 8 ? last : 0, shown: false, x: 0, y: 0 };
+    last = level.n;
+    const cam = r[0x13] | (r[0x14] << 8);
+    if (!(m.lineMask[100] & 0x08)) return { n: level.n, shown: false, x: 0, y: 0 };
+    const x = cam + near(m.lineX[fieldTop] - cam, 512);
+    if (fieldMatch(mapOf(area), x, 0) <= 0.5) return { n: level.n, shown: false, x: 0, y: 0 };
+    const hero: [number, number] = [r[0x620] | (r[0x640] << 8), r[0x6a0] + 24];
+    return { n: level.n, shown: true, x, y: 0, hero };
   };
 }
