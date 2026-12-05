@@ -93,24 +93,34 @@
     passages.push(im);
     label(NAMES[k], `translate3d(${X(d)}px, ${Y + DROP - 36}px, ${-DEPTH / 2}px) rotateY(-90deg)`);
   });
-  // The rooms behind doors (the user's run, 2026-12-05T20-57-14-570Z.jsonl): the door at 1520 of the
-  // start's copy (record x 3056) into the fire (4352), the same door of the other copy (1520) into the
-  // desk (4096). A room is a look into depth through its door (the user): its picture stands behind
-  // the wall, parallel to it, ROOM_SCALE as large, its own doorway (on its right wall: x 172, the
-  // doorway's foot at y 125) on the corridor's door (x 1520, the lower floor at y 184). The portraits'
-  // passage has a door into the desk too (x 222 in it), marked. The cabinets (3840): not seen yet.
+  // The rooms behind doors (the user's runs): a room is a look into depth through its door (its
+  // picture: the room's far wall), parallel to the corridor it is entered from, behind that corridor's
+  // wall, ROOM_SCALE as large, its own doorway (on its right wall: x 172, the doorway's foot at y 125)
+  // on the door (the user, 2026-12-05). The fire: from the door at 1520 of the start's copy (record x
+  // 3056) — behind the front wall. The desk: from the portraits' passage (its door at x 222 in it) —
+  // behind that passage; the same door of the other copy (1520) lets into it too, marked there. The
+  // cabinets (3840): not seen yet.
   const ROOM_SCALE = 0.55, ROOM_DEPTH = 120;
   const ROOMS = [
-    { cols: 4352, name: 'fire', door: 1520, wall: 'front' },
-    { cols: 4096, name: 'desk', door: 1520, wall: 'back' },
+    {
+      cols: 4352, name: 'fire',
+      at: () => `translate3d(${X(1520 - 172 * ROOM_SCALE)}px, ${Y + 184 - 125 * ROOM_SCALE}px, ${-ROOM_DEPTH}px) scale(${ROOM_SCALE})`,
+      view: { rx: -6, ry: -12, tx: -X(1520), zoom: 2.4 },
+    },
+    {
+      // The portraits' passage stands at x = its door (1456), along z from −256 (its left end) to 0;
+      // its door at x 222 is at z −34. The desk behind it (+x), turned as it is.
+      cols: 4096, name: 'desk',
+      at: () => `translate3d(${X(DOORS[0]) + ROOM_DEPTH}px, ${Y + DROP + 120 - 125 * ROOM_SCALE}px, ${-(DEPTH - 222) - 172 * ROOM_SCALE}px) rotateY(-90deg) scale(${ROOM_SCALE})`,
+      view: { rx: -6, ry: 90, tx: -X(DOORS[0]), zoom: 2.2, through: true },
+    },
   ];
-  const roomAt = (r) =>
-    `translate3d(${X(r.door - 172 * ROOM_SCALE)}px, ${Y + 184 - 125 * ROOM_SCALE}px, ${(r.wall === 'front' ? 0 : -DEPTH) - ROOM_DEPTH}px) scale(${ROOM_SCALE})`;
   for (const r of ROOMS) {
-    plane(src(r.cols), DEPTH, roomAt(r));
-    label(`room: ${r.name}`, `${roomAt(r)} translate3d(20px, -50px, 0) scale(${1 / ROOM_SCALE})`);
+    plane(src(r.cols), DEPTH, r.at());
+    label(`room: ${r.name}`, `${r.at()} translate3d(20px, -50px, 0) scale(${1 / ROOM_SCALE})`);
   }
   label('door → room: desk', `translate3d(${X(DOORS[0]) - DEPTH + 222}px, ${Y + DROP - 60}px, 0) rotateY(-90deg)`);
+  label('door → room: desk', `translate3d(${X(1520 - 60)}px, ${Y + 110}px, ${-DEPTH + 2}px)`);
   const front = plane(src(1536), W, `translate3d(${X(0)}px, ${Y}px, 0)`);
   front.style.opacity = '0.82';
   label('the start (columns 192-383)', `translate3d(${X(0)}px, ${Y + H + 8}px, 0)`);
@@ -127,30 +137,40 @@
   // to the middle.
   DOORS.forEach((d, k) => (VIEWS[`p${k}`] = { rx: -10, ry: 90, tx: -X(d), zoom: 1.6 }));
   // Looking through a room's door: straight at it, close.
-  VIEWS.fire = { rx: -6, ry: -12, tx: -X(1520), zoom: 2.4 };
-  VIEWS.desk = { rx: -6, ry: -12, tx: -X(1520), zoom: 2.4, fade: true };
+  for (const r of ROOMS) VIEWS[r.name] = r.view;
   function apply() {
     world.style.transform = `scale(${zoom}) rotateX(${rx}deg) rotateY(${ry}deg) translateX(${tx}px) translateZ(${DEPTH / 2}px)`;
   }
   function go(name) {
     Object.assign(window, {});
     ({ rx, ry, tx, zoom } = VIEWS[name]);
-    // The desk stands behind the back wall: the front one faded to see it.
-    if (typeof front !== 'undefined') front.style.opacity = VIEWS[name].fade ? '0.12' : '0.82';
+    // A room behind a passage: the passages (all between the eye and it) faded to see through them.
+    passages.forEach((im) => (im.style.opacity = VIEWS[name].through ? '0.15' : '1'));
     for (const b of document.querySelectorAll('[data-view]')) b.classList.toggle('on', b.dataset.view === name);
     apply();
   }
   for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => go(b.dataset.view);
   const view = document.getElementById('view');
   let drag = null;
-  view.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, rx, ry }; world.classList.add('drag'); view.setPointerCapture(e.pointerId); });
+  // Turned only while the left button is held: a press elsewhere, a lost capture or a release out
+  // of the window ends the turn.
+  const stop = () => ((drag = null), world.classList.remove('drag'));
+  view.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, rx, ry };
+    world.classList.add('drag');
+    view.setPointerCapture(e.pointerId);
+  });
+  view.addEventListener('pointercancel', stop);
+  view.addEventListener('lostpointercapture', stop);
   view.addEventListener('pointermove', (e) => {
     if (!drag) return;
+    if (!(e.buttons & 1)) return stop();
     ry = drag.ry + (e.clientX - drag.x) * 0.3;
     rx = Math.max(-85, Math.min(30, drag.rx - (e.clientY - drag.y) * 0.3));
     apply();
   });
-  view.addEventListener('pointerup', () => { drag = null; world.classList.remove('drag'); });
+  view.addEventListener('pointerup', stop);
   view.addEventListener('wheel', (e) => { e.preventDefault(); zoom = Math.max(0.2, Math.min(4, zoom * (e.deltaY < 0 ? 1.1 : 0.9))); world.classList.add('drag'); apply(); requestAnimationFrame(() => world.classList.remove('drag')); }, { passive: false });
   go('front');
 
@@ -210,11 +230,11 @@
     } else if (ROOMS.some((r) => r.cols === cols)) {
       const r = ROOMS.find((q) => q.cols === cols);
       canvas.style.transformOrigin = '0 0';
-      canvas.style.transform = `${roomAt(r)} translate3d(${lx}px, 0, 1px)`;
-      now = `room-${r.name}`;
-      front.style.opacity = '0.12';
-      passages.forEach((im) => (im.style.opacity = '1'));
-      if (follow.checked) (rx = -8), (ry = 0), (zoom = 2), (tx = -X(r.door));
+      canvas.style.transform = `${r.at()} translate3d(${lx}px, 0, 1px)`;
+      now = r.name;
+      front.style.opacity = r.name === 'fire' ? '0.12' : '0.82';
+      passages.forEach((im) => (im.style.opacity = r.view.through ? '0.15' : '1'));
+      if (follow.checked) ({ rx, ry, tx, zoom } = r.view);
     } else return void (canvas.style.display = 'none');
     if (follow.checked && now !== where) for (const b of document.querySelectorAll('[data-view]')) b.classList.toggle('on', b.dataset.view === (now === 'back' ? '' : now));
     where = now;
