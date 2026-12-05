@@ -92,10 +92,13 @@ async function step(name, body) {
 }
 
 const placeFile = join(GAME, game.maps?.place ?? 'src/place.ts');
+/** Maps only (no TAS: game.json maps.run false) — no pack, no Run chapter, no run.mp4. */
+const NO_RUN = game.maps?.run === false;
 const take = join(LEVELS, 'take.bin.gz');
 
 try {
   await step('pack', () => {
+    if (NO_RUN) return 'maps only: no run to pack';
     const ins = [join(GAME, 'game.json'), placeFile, join(LEVELS, 'maps.json'), join(GAME, game.fm2), join(KIT, 'maps/take-pack.ts'), join(KIT, 'src/machine.ts')];
     if (fresh([take, join(LEVELS, 'tas.json'), join(LEVELS, 'run-marks.json')], ins)) return 'up to date';
     return lastLine(run(TS[0], [...TS.slice(1), join(KIT, 'maps/take-pack.ts')]).split('\n   page level')[0]);
@@ -104,7 +107,7 @@ try {
   await step('public', () => {
     const player = join(GAME, game.maps?.player ?? 'src/play/player.js');
     const ins = [take, join(LEVELS, 'maps.json'), join(LEVELS, 'objects.json'), join(LEVELS, 'kinds.json'), player, join(KIT, 'maps/adapter.js'), join(KIT, 'maps/public.ts')].filter(existsSync);
-    if (fresh([join(MAPS_OUT, 'take.pack.gz'), join(MAPS_OUT, 'player.js'), join(MAPS_OUT, 'levels.json')], ins)) return 'up to date';
+    if (fresh([...(NO_RUN ? [] : [join(MAPS_OUT, 'take.pack.gz')]), join(MAPS_OUT, 'player.js'), join(MAPS_OUT, 'levels.json')], ins)) return 'up to date';
     const out = run(TS[0], [...TS.slice(1), join(KIT, 'maps/public.ts'), MAPS_OUT]);
     return out.split('\n').filter((l) => /^(cart|take\.pack)/.test(l)).join('; ');
   });
@@ -115,7 +118,7 @@ try {
     const want = [];
     const cfgTime = mtime(join(GAME, 'game.json'));
     const stale = (f) => FORCE || mtime(join(ART, f)) < Math.max(cfgTime, mtime(take));
-    if (stale('run.mp4') || stale('run.png')) want.push('run');
+    if (!NO_RUN && (stale('run.mp4') || stale('run.png'))) want.push('run');
     if (game.finish?.previews?.mapsCard && stale('maps.webp')) want.push('maps');
     if (existsSync(join(LEVELS, 'kinds.json')) && stale('objects.webp')) want.push('objects');
     if (!want.length) return 'up to date';
@@ -153,9 +156,9 @@ try {
       const q = (t) => `'${String(t).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
       const tas = game.tas ?? {};
       const chapters = [
-        `      {\n        slug: 'run',\n        title: 'Run',\n        blurb: 'TODO',\n        status: 'live',\n        maps: 'maps/${SLUG}',\n        view: 'run',\n        preview: 'art/${SLUG}/run.mp4',\n        credit: [\n          ${q(`Speedrun: the TAS by ${tas.author ?? 'TODO'} (TASVideos ${tas.id ?? 'TODO'}), played in FCEUX.`)},\n          ${q(tas.url || `https://tasvideos.org/${tas.id ?? ''}`)},\n        ],\n      },`,
+        NO_RUN ? null : `      {\n        slug: 'run',\n        title: 'Run',\n        blurb: 'TODO',\n        status: 'live',\n        maps: 'maps/${SLUG}',\n        view: 'run',\n        preview: 'art/${SLUG}/run.mp4',\n        credit: [\n          ${q(`Speedrun: the TAS by ${tas.author ?? 'TODO'} (TASVideos ${tas.id ?? 'TODO'}), played in FCEUX.`)},\n          ${q(tas.url || `https://tasvideos.org/${tas.id ?? ''}`)},\n        ],\n      },`,
         `      {\n        slug: 'maps',\n        title: 'Maps',\n        blurb: 'TODO',\n        status: 'live',\n        maps: 'maps/${SLUG}',\n        view: 'map',\n        preview: 'art/${SLUG}/maps.webp',\n      },`,
-      ];
+      ].filter(Boolean);
       if (existsSync(join(XROM, 'public/hacks', SLUG, 'hacks.json')))
         chapters.push(`      {\n        slug: 'hacks',\n        title: 'Hacks',\n        blurb: 'TODO',\n        status: 'live',\n        hacks: 'hacks/${SLUG}/hacks.json',\n        preview: 'TODO',\n      },`);
       if (existsSync(join(LEVELS, 'kinds.json')))
@@ -194,7 +197,7 @@ try {
           said.push(`${lang}: by hand`);
           continue;
         }
-        const chapters = Object.fromEntries(['run', 'maps', ...(existsSync(join(XROM, 'public/hacks', SLUG, 'hacks.json')) ? ['hacks'] : []), ...(existsSync(join(LEVELS, 'kinds.json')) ? ['objects'] : [])].map((c) => [c, 'TODO']));
+        const chapters = Object.fromEntries([...(NO_RUN ? [] : ['run']), 'maps', ...(existsSync(join(XROM, 'public/hacks', SLUG, 'hacks.json')) ? ['hacks'] : []), ...(existsSync(join(LEVELS, 'kinds.json')) ? ['objects'] : [])].map((c) => [c, 'TODO']));
         d[SLUG] = { blurb: 'TODO', chapters };
         writeFileSync(file, JSON.stringify(d, null, 2) + '\n');
         said.push(`${lang}: stub`);

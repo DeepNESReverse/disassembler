@@ -41,12 +41,17 @@ export async function buildPublic({ out, levels: levelsDir }: PublicOptions) {
   out = resolve(out);
   mkdirSync(resolve(out, 'maps-run'), { recursive: true });
 
+  // Maps only (no TAS: game.json maps.run false, no take.bin.gz): the pictures, maps.json and the
+  // page — no cart, no run, no route.
+  const withRun = existsSync(resolve(levels, 'take.bin.gz')) && (g.maps as { run?: boolean } | undefined)?.run !== false;
+  let take: Buffer = Buffer.alloc(0);
+  if (withRun) {
   const rom = romFile();
   const prgStart = 16 + (rom[6] & 4 ? 512 : 0);
   const chr = rom.subarray(prgStart + rom[4] * 0x4000, prgStart + rom[4] * 0x4000 + rom[5] * 0x2000);
   if (!chr.length) throw new Error('CHR RAM: the cart must carry the run’s CHR (Total Recall’s public.ts) — not done by the kit yet');
   const keep = new Uint8Array(chr.length / 0x400);
-  const take = gunzipSync(readFileSync(resolve(levels, 'take.bin.gz')));
+  take = gunzipSync(readFileSync(resolve(levels, 'take.bin.gz')));
   const frames = take.readUInt32LE(4), size = take.readUInt16LE(8);
   if (size !== SIZE) throw new Error(`take.bin.gz state is ${size} bytes, the layout ${SIZE}`);
   const s = new Uint8Array(size);
@@ -65,6 +70,7 @@ export async function buildPublic({ out, levels: levelsDir }: PublicOptions) {
   writeFileSync(resolve(out, 'cart.bin.gz'), gzipSync(chrOut, { level: 9 }));
   const kept = keep.reduce((a, b) => a + b, 0);
   console.log(`cart.bin.gz: ${kept} of ${keep.length} CHR banks kept (${((100 * kept) / keep.length).toFixed(0)} %), no PRG`);
+  } else console.log('maps only: no cart, no run');
 
   const maps = JSON.parse(readFileSync(resolve(levels, 'maps.json'), 'utf8')).levels as { n: number; label: string; w: number; h: number; pieces: { src: string }[] }[];
   for (const l of maps) for (const p of l.pieces) copyFileSync(resolve(levels, p.src), resolve(out, p.src));
@@ -78,6 +84,7 @@ export async function buildPublic({ out, levels: levelsDir }: PublicOptions) {
     for (const f of readdirSync(resolve(levels, 'kinds'))) copyFileSync(resolve(levels, 'kinds', f), resolve(out, 'kinds', f));
   }
   const mapsRun = resolve(KIT, 'libs/maps-run/src');
+  if (withRun) {
   const { packTrail } = await import(pathToFileURL(resolve(mapsRun, 'trail-codec.js')).href);
   const trail = gzipSync(packTrail(JSON.parse(readFileSync(resolve(levels, 'tas.json'), 'utf8'))), { level: 9 });
   writeFileSync(resolve(out, 'tas.trail.gz'), trail);
@@ -87,8 +94,9 @@ export async function buildPublic({ out, levels: levelsDir }: PublicOptions) {
   writeFileSync(resolve(out, 'take.pack.gz'), packed);
   console.log(`take.pack.gz: ${(packed.length / 1024) | 0} KB`);
   copyFileSync(resolve(mapsRun, 'sound.js'), resolve(out, 'maps-run/sound.js'));
+  }
 
-  const ways = JSON.parse(readFileSync(resolve(levels, 'tas.json'), 'utf8')).levels as Record<string, { frames: number }>;
+  const ways = (withRun ? JSON.parse(readFileSync(resolve(levels, 'tas.json'), 'utf8')).levels : {}) as Record<string, { frames: number }>;
   writeFileSync(
     resolve(out, 'levels.json'),
     JSON.stringify(

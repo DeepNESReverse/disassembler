@@ -25,11 +25,86 @@
     "fieldTop": 0,
     "levelCell": "61",
     "place": "src/place.ts",
-    "player": "src/play/player.js"
+    "player": "src/play/player.js",
+    "run": false
   },
   "finish": {
     "previews": {
-      "runFrom": 600
+      "mapsCard": {
+        "canvas": [
+          1296,
+          616
+        ],
+        "scale": 0.4,
+        "quality": 82,
+        "pieces": [
+          {
+            "src": "stage-1.png",
+            "crop": [
+              0,
+              1886,
+              256,
+              616
+            ],
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "src": "stage-2.png",
+            "crop": [
+              0,
+              2190,
+              256,
+              616
+            ],
+            "at": [
+              260,
+              0
+            ]
+          },
+          {
+            "src": "stage-3.png",
+            "crop": [
+              0,
+              2046,
+              256,
+              616
+            ],
+            "at": [
+              520,
+              0
+            ]
+          },
+          {
+            "src": "stage-4.png",
+            "crop": [
+              0,
+              2442,
+              256,
+              616
+            ],
+            "at": [
+              780,
+              0
+            ]
+          },
+          {
+            "src": "stage-5.png",
+            "crop": [
+              0,
+              2989,
+              256,
+              616
+            ],
+            "at": [
+              1040,
+              0
+            ]
+          }
+        ]
+      }
     },
     "vgmaps": true
   }

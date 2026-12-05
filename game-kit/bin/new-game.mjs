@@ -150,7 +150,7 @@ put(
       machine: openBus ? { openBus: true } : {},
       run: { first: 0, stateEvery: 1000 },
       sync: { off: 0, at240: true, ignore: [] },
-      maps: { port, levelWord: 'level', fieldTop: 0, levelCell: '', place: 'src/place.ts', player: 'src/play/player.js' },
+      maps: { port, levelWord: 'level', fieldTop: 0, levelCell: '', place: 'src/place.ts', player: 'src/play/player.js', ...(noTas ? { run: false } : {}) },
       finish: { previews: { runFrom: 600 }, vgmaps: true },
     },
     null,
