@@ -29,13 +29,14 @@ t.compare('the timer', [
   if (f === 7601 || f % 600 === 0 || f === 11200) a.seen.push(`${f}:${s}`);
 }, (a) => `$07FE$07FF ${a.seen.join(' ')}`);
 
-// C: the money: the menu (area 7, open 12 656-12 725) shows CASH from $0702 (×5 cents, $AB5A). Its
-// picture on frame 12 700 → out/hacks-work/cash-<label>.png.
+// C: the money: the menu (area 7) the run opens on 12 656 shows CASH = $0702 × 5 dollars ($AB5A), but only
+// ~65 frames after it opens: left open (no buttons from 12 657), its picture on frame 12 810 →
+// out/hacks-work/cash-<label>.png.
 for (const [label, set] of [['game', null], ['0702-FF', { ram: '0702:FF' }]] as const)
-  t.trial(set, 12650, 60, (f) => {
-    if (f === 12700) writeFileSync(`out/hacks-work/cash-${label}.png`, encodePng(t.m.ppu.pixels.subarray(0, 256 * 240), 256, 240, 1));
-  });
-console.log('the menu\'s CASH on frame 12 700: out/hacks-work/cash-game.png, cash-0702-FF.png');
+  t.trial(set, 12650, 160, (f) => {
+    if (f === 12810) writeFileSync(`out/hacks-work/cash-${label}.png`, encodePng(t.m.ppu.pixels.subarray(0, 256 * 240), 256, 240, 1));
+  }, { pads: (f) => (f > 12656 ? 0 : undefined) });
+console.log('the menu\'s CASH on frame 12 810: out/hacks-work/cash-game.png, cash-0702-FF.png');
 
 // D: the character cells held from 4700 (in play on 5TH AVE, Ms. Megawatt): which hero the game then runs.
 for (const [cell, name] of [[0xe7, 'Character Modifier (Rune)'], [0xe1, 'Fake Character Modifier (Rune)']] as const)

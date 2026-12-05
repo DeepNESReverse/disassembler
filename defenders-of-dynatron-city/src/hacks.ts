@@ -22,7 +22,6 @@ mkdirSync(out, { recursive: true });
 const file = JSON.parse(readFileSync(new URL('../cheats.json', import.meta.url), 'utf8')) as CheatFile;
 const only = process.argv[3]?.split(',');
 
-const A = 1, B = 2, U = 16;
 /** Movie frame f's buttons, or undefined for the run's own. */
 type Pads = (f: number) => number | undefined;
 
@@ -52,32 +51,37 @@ const HACKS: Hack[] = [
   {
     id: 'health', of: ['health'], group: 'The hero', name: 'Infinite health', gives: 'A hit takes nothing from HEALTH.',
     game: 'Each hit lowers HEALTH; at empty the hero falls and is captured.',
-    clip: { from: 4700, ram: { 0xeb: 2 }, show: [4790, 5000], poster: 4960, band: BAND, runs: [[], ['health']], caption: 'HEALTH put to 2 on frame 4 700 to show it: the run’s own hits on 6TH AVE empty the game’s on frame 4 815, the hero falls and the menu takes him away.' },
+    clip: { from: 31150, show: [31190, 31870], poster: 31860, band: BAND, runs: [[], ['health']], caption: 'The Proto Cola factory, Buzz Saw Girl: the run’s own hits take the game’s HEALTH from $59 to $35; with the code it stays at $59.' },
   },
   {
     id: 'no-capture', of: ['no-capture'], group: 'The hero', name: 'Never captured', gives: 'At empty HEALTH the hero neither falls nor is taken away: he plays on.',
     game: 'At empty HEALTH the hero falls, the menu opens and the next hero takes over; the fallen one is captured.',
-    clip: { from: 4700, ram: { 0xeb: 2 }, show: [4800, 5000], poster: 4960, band: BAND, runs: [[], ['no-capture']], caption: 'HEALTH put to 2 on frame 4 700; the run’s hits empty it on frame 4 815.' },
+    clip: { from: 31150, ram: { 0xeb: 4 }, show: [31170, 31400], poster: 31300, band: BAND, runs: [[], ['no-capture']], caption: 'HEALTH put to 4 on frame 31 150 (the Proto Cola factory); the run’s hit on 31 205 empties it: the game swaps Buzz Saw Girl for Ms. Megawatt at once.' },
   },
   {
     id: 'power', of: ['power'], group: 'The hero', name: 'Infinite power', gives: 'A new game starts with the POWER gauge full, and a power takes nothing from it.',
     game: 'A new game has no POWER (no gauge, a power fails) until the power juice; each use of a power drains the gauge.',
-    clip: { from: 4700, ram: { 0x9c: 0x40 }, pads: () => U | A, show: [4701, 5000], poster: 5000, band: BAND, runs: [[], ['power']], caption: 'POWER put at a quarter ($40) on frame 4 700 (the run never has any), Up+A held, Ms. Megawatt’s power: the game’s gauge falls to $22, the code’s stays (and refills to $46).' },
+    clip: { from: 17600, show: [17601, 17900], poster: 17890, band: BAND, runs: [[], ['power']], caption: 'The Mega Mall, Buzz Saw Girl’s powers as the run uses them: the game’s gauge FE → AE, the code’s stays full.' },
   },
   {
-    id: 'one-hit', of: ['one-hit'], group: 'Enemies', name: 'Enemies go down at one hit', gives: 'Any hit puts an enemy down.',
-    game: 'An enemy goes down when the hits it took add up to its toughness: 3 on the first streets, up to 8 on the last; a weak hit needs two or more.',
-    clip: { from: 6330, ram: { 0x7fa: 10 }, pads: (f) => (f % 10 < 2 ? B : 0), show: [6420, 6530], poster: 6470, band: BAND, runs: [[], ['one-hit']], caption: 'Buzz Saw Girl’s hit (7) against the toughness of the last streets (8), put on frame 6 330.' },
+    id: 'one-hit', of: ['one-hit'], group: 'Enemies', name: 'Enemies go down at one hit', gives: 'Any hit destroys a street robot at once.',
+    game: 'A hit as strong as the street’s toughness (3 on the first streets, up to 8) only knocks a robot down; a second hit while it lies there destroys it; a weaker hit does neither.',
+    clip: { from: 10450, show: [10490, 10600], poster: 10524, band: BAND, runs: [[], ['one-hit']], caption: '1ST AVE: the run’s hit on 10 514 only knocks the robot down (it is finished on 10 623); with the code it is destroyed at once.' },
+  },
+  {
+    id: 'clones', of: ['clones'], group: 'Enemies', name: 'Clones go down at one hit', gives: 'The heroes’ clones fall at the first hit.',
+    game: 'The clones take 25, 30 or 35 hits (Monkey Kid’s, Toolbox’s, Buzz Saw Girl’s).',
+    clip: { from: 28990, show: [29060, 29360], poster: 29300, band: BAND, runs: [[], ['clones']], caption: 'The Proto Cola factory: the run’s hits on a clone from 29 080 (ten by 29 344); with the code it falls at the first.' },
   },
   {
     id: 'time', of: ['time', 'time-seconds', 'time-minutes'], group: 'Time and money', name: 'Infinite time', gives: 'The clock in the status bar stops (or shows 99): the time never runs out.',
     game: 'The clock counts down; at the end TIMES UP, the hero is captured and the next one starts at 12:00.',
-    clip: { from: 4700, ram: { 0x7fe: 0xff, 0x7ff: 0xf5 }, show: [4701, 4960], poster: 4900, band: BAND, runs: [[], ['time'], ['time-seconds']], labels: ['the game', 'Ugetab’s code', '$07FF held'], caption: 'The clock put at its last seconds on frame 4 700 to show it.' },
+    clip: { from: 4300, ram: { 0x7fe: 0xff, 0x7ff: 0xf5 }, show: [4301, 4560], poster: 4520, band: BAND, runs: [[], ['time'], ['time-seconds']], labels: ['the game', 'Ugetab’s code', '$07FF held'], caption: 'The clock put at its last seconds on frame 4 300 (5TH AVE) to show it.' },
   },
   {
     id: 'money', of: ['money'], group: 'Time and money', name: 'Infinite money', gives: 'CASH 1275.00, all the time: the mall’s shops sell to you.',
-    game: 'CASH comes from the items picked up; the run has none (0.00).',
-    clip: { from: 12700, show: [12760, 12860], poster: 12800, band: BAND, runs: [[], ['money']] },
+    game: 'CASH comes from the items picked up: 20.00 when the run opens the menu on frame 12 656.',
+    clip: { from: 12650, pads: (f) => (f > 12656 ? 0 : undefined), show: [12740, 12820], poster: 12810, band: BAND, runs: [[], ['money']], caption: 'The menu the run opens on frame 12 656, left open (no buttons) so that it shows.' },
   },
 ];
 const STREET_STILLS = file.cheats.filter((c) => c.pick === 'street');

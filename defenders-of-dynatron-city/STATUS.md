@@ -179,31 +179,37 @@ and frame. Slot 0 is the hero; slot 16+k holds slot k's shot, kind + `$10` (`$D1
 - **Gathered** (`fceux/KNOWN-CODES.md`): GameHacking.org's "Defenders of Dynatron City (USA)" (CRC32
   `A725B2D3` = our PRG+CHR; read in the app's browser pane, scripts get 403): 3 Genie, 5 RAM codes.
   TASVideos has no resource page (404); TCRF and Data Crystal answer with a bot check (not read); no
-  Galoob book transcription found.
-- **Measured** (`src/experiments/known-codes.ts`): Ugetab's SZUXEGSA (`$AC38` `STA $EB` → LDA) keeps
-  HEALTH `$6E` over the run's six hits from 4 700 (without: `$68`); SZUIISVK (`$D535` `DEC $07FF` → LDA)
-  stops the clock at 10:03 (without 8:91 by 11 200); Hedstrom's XTUIISVK works differently (NOP +
-  `ISC $6007,X`: the minutes run down every 32 frames, then FF:F9 forever, cartridge RAM written — not
-  offered); `07FF:99`, `07FE:99` (Rune) stop the clock / show 99; `0702:FF` (Ugetab) CASH 1275.00;
-  `00E7:??` changes the status portrait only and blocks the menu's switch (not offered); `00E1:??`
-  nothing seen (not offered).
-- **The cells**: HEALTH `$EB` (others `$EC-$EE`, swapped by `$D310`); at 0 `$AA81` puts the hero down,
-  the menu takes him (`$D3F7` → `$D464`); POWER `$9C` (FF over the whole run: no gauge); the clock
-  `$07FE:$07FF`, one step every 32 frames (`$D4C9`), time up (`$D51A`) zeroes HEALTH and POWER; enemies'
-  damage summed in `$0540,Y` (`$B18A`), down at `$B1E0[$07FA]` (3…8 by streets cleared).
-- **Ours** (`our-codes.ts`, `attack-probe.ts`, `street-select.ts`): no capture EEEZXXUT EAESAKUT
-  (`$AA82`, `$D408` `LDA $EB` → `LDA $80`): at HEALTH 0 the hero plays on (the game: menu at 4 928);
-  infinite power VNEXTVNN VNXZGVNN GXOIALSA (a new game's POWER FE, `$40` held under Up+A; without
-  `$22` by 5 000); one hit ZEXULPET UUXUGPOU (`$B1AB/$B1AC` → `$BB02`: Buzz Saw Girl at `$07FA`=10 down
-  in 1 hit, not 2; every kill of the run is already one hit); street select, 9 codes (`$B414` area,
-  `$B3FC` the walk-in compare): each other street starts a new game, hero at x 614.
-- **Compares** (`addr-reads.ts`, frames 1-37 642): every code's byte only in its own bank (9 or 13) or
-  fixed.
-- **cheats.json** (`src/cheats.ts`): 17 cheats, every Genie code in `fceux/GAME-GENIE.md`. **Clips**
+  Galoob book found.
+- **Measured** (`src/experiments/known-codes.ts`, the mended run): Ugetab's SZUXEGSA (`$AC38`
+  `STA $EB` → LDA): the factory's hits from 31 150 leave HEALTH `$59` (without `$35`); SZUIISVK (`$D535`
+  `DEC $07FF` → LDA): from 7 600 the clock stays 10:59 (without 9:63 by 11 200); Hedstrom's XTUIISVK
+  works differently (NOP + `ISC $6007,X`: the minutes drop every 32 frames, then FF:F9 forever,
+  cartridge RAM written — not offered); `07FF:99` / `07FE:99` (Rune) stop the clock / show 99;
+  `0702:FF` (Ugetab) CASH 1275.00 (the run's 20.00 = `$0702` × 5, `$AB5A`); `00E7:??` changes only the
+  status portrait and blocks the menu's switch (not offered); `00E1:??` nothing seen (not offered).
+- **The cells**: HEALTH `$EB` (others `$EC-$EE`, swapped by `$D310`, max `$C48B`), damage `$5D` from
+  `$AD6B`; at 0 `$AA81` (bank 13) puts the hero down, then the menu takes him (`$D3F7` → `$D464`,
+  `$8173`); POWER `$9C` (FF = no gauge; cost `$D37E`, refill `$D3B6`); the clock `$07FE:$07FF` every 32
+  frames (`$D4C9`), time up (`$D51A`) zeroes HEALTH and POWER; a street robot hit standing sums the
+  damage in `$0540,Y` (`$B18A`) and at `$B1E0[$07FA]` (3…8 by streets cleared) is knocked down
+  (`$AF85`), hit again on the ground destroyed (`$AE22`); the clones count hits to 35/25/30 (`$ADA4`,
+  `$AE5A`, `$B069`); a new game's first scene `$07F6`=`$86`, rows `$B40E…$B478`.
+- **Ours** (`our-codes.ts`, `one-hit.ts`, `street-select.ts`): no capture EEEZXXUT EAESAKUT (`$AA82`,
+  `$D408` `LDA $EB` → `LDA $80`): HEALTH put to 4 on 31 150, emptied on 31 205, Buzzsaw Girl plays on
+  (the game swaps her on 31 206); infinite power VNEXTVNN VNXZGVNN GXOIALSA: the Mega Mall's powers from
+  17 600 leave FE (without AE); one hit ZEXULPET UUXUGPOU GKEZSYAX ZXEZVYPY VXEZNYOU (`$B1AB/$B1AC` →
+  `$BB02`, `$AF85` `JSR $B171` → `JMP $AE22`): 1st Ave's robot destroyed by the hit on 10 514 (without:
+  knocked down, finished 10 623) — the first version (the first two codes alone) changed nothing, the
+  knock-down still came first; clones PEXZSILZ PASXUVPP PAVUZETP (`$ADA5/$AE5B/$B06A` → 1): the
+  factory's first clone falls at 29 080 (without: 10 hits by 29 344); street select, 9 codes (`$B414`,
+  `$B3FC`): each other street starts a new game, hero at x 614.
+- **Compares** (`addr-reads.ts`, frames 1-37 641): every banked code's byte only in its own bank (9, or
+  13 for `$AA82`); `$D390`, `$D408`, `$D535` fixed.
+- **cheats.json** (`src/cheats.ts`): 18 cheats, every Genie code in `fceux/GAME-GENIE.md`. **Clips**
   (`src/hacks.ts` → `~/xrom/public/hacks/defenders-of-dynatron-city`): health, no-capture, power,
-  one-hit, time (3 rows), money; street select as 9 stills. Power, one-hit and time start from scenes
-  set in RAM (their captions say so). Not done: speed and jump (the hero moves through the shared
-  object routines `$D0F5/$D105`).
+  one-hit, clones, time (3 rows), money; street select as 9 stills. No-capture, time and money set
+  their scenes through RAM or buttons (their captions say so). Not done: speed and jump (the hero moves
+  through the shared object routines `$D0F5/$D105`).
 
 ## 7. On the local xrom (uncommitted there until /deploy-queue)
 
