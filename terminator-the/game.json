@@ -23,7 +23,7 @@
     "port": 4333,
     "levelWord": "level",
     "fieldTop": 0,
-    "levelCell": "",
+    "levelCell": "1e",
     "place": "src/place.ts",
     "player": "src/play/player.js"
   },
