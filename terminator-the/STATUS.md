@@ -31,3 +31,31 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
 - `npm run sync -- --quiet` (kit defaults, no flags): **off 0: first bad frame 3362, bad frames 38 of
   22739** — every one a single cell on a single frame that comes back the next frame
   (`--json runs/sync.json`, perFrame). `new Run(); run.to(f)` is FCEUX's game after movie frame f.
+
+## 4. The levels from the cartridge
+
+- **The records** (`src/level.ts`, `src/experiments/level-records.ts`): 17 level records of 40 bytes
+  at PRG `$002F6`, read by the loader at `$E7F5`; the TAS loads all 17 in order (record `$0B` four
+  times: the TAS's glitch, garbage on screen, frames 11 578-12 476). `$0537` = the record's number
+  (its byte +7): the page's level cell (game.json `maps.levelCell` "537"; `$001E` of §2 is the
+  record's byte +21, the high byte of a pointer).
+- **A column** (`$C6C4`, `$C868`): a relative word table at the record's +10, the column's bits MSB
+  first as 27 (33 in a vertical record) exp-Golomb-like codes into a 256-entry dictionary (+8);
+  the first symbol is the column's run mark (`mark n t` = n tiles t). 26 tiles: nametable rows 4-29
+  (the status bar is rows 0-3). Attributes: a word table at +12, 7 bytes a 32-px column (8 a row).
+  Palette: 16 bytes at +25. CHR: R0/R1 = +1/+2. Mode +24: 0 horizontal, 1 vertical (records `$0C`,
+  `$0E`, the top-down chases, rows top to bottom).
+  `src/experiments/column-match.ts 1000 0`: 53 of 64 nametable columns are decoded columns whole
+  (the rest not drawn yet).
+- **The camera** (`src/camera.ts`, `camera-find.ts`): `$0738/$0739`, moved to the scroll of line 40
+  (mod 256 / 240); a vertical record's field top is 134 px above it. `src/check.ts` over the run:
+  **20 084 of 22 332 frames in play at 90 % or more**; the rest: the loads between records (17-33
+  frames each), the title before the first load, record 3's first 170 frames (columns not drawn yet
+  after the jump in), the drives `$05-$07` (parallax: the ground scrolls apart from the fence),
+  record `$0B`'s glitch, a few frames of `$0D` (85 %).
+- **No level names**: the game shows six story texts between its parts (PRG `$133F9-$13550`,
+  `story-texts.ts`: frames 692, 6 948, 12 527, 14 902, 16 059; the factory's after `$0F`'s load) and
+  numbers nothing. The page's 14 levels (`src/maps.ts`) are grouped by them; the underground records
+  0-3 glued one over another (the hero leaves each at its top and comes into the next at its bottom,
+  same x; no shared rows). **Names to be chosen with the user.**
+- **The hero**: `$05D9/$05DA` his x on the record's map, `$05E6` his screen y (horizontal records).

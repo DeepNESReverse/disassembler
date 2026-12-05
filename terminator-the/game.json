@@ -22,8 +22,8 @@
   "maps": {
     "port": 4333,
     "levelWord": "level",
-    "fieldTop": 0,
-    "levelCell": "1e",
+    "fieldTop": 32,
+    "levelCell": "537",
     "place": "src/place.ts",
     "player": "src/play/player.js"
   },
