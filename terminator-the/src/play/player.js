@@ -44,3 +44,30 @@ const page = mountRunPage({
   onPick: () => setTimeout(() => sectionTicks(page, MARKS, tickNames)),
 });
 sectionTicks(page, MARKS, tickNames);
+
+// The workshop only (never on xrom, PUBLIC): a button beside the level picker that copies the
+// level's name, as the picker shows it.
+if (!PUBLIC) {
+  const nav = document.getElementById('lvlNav');
+  const pick = document.getElementById('lvl');
+  if (nav && pick) {
+    const copy = document.createElement('button');
+    copy.id = 'copyLvl';
+    copy.title = copy.ariaLabel = 'Copy the level’s name';
+    const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+    const done = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+    copy.innerHTML = icon;
+    copy.onclick = async () => {
+      const name = pick.options[pick.selectedIndex]?.text ?? '';
+      try {
+        await navigator.clipboard.writeText(name);
+        copy.innerHTML = done;
+        copy.title = `Copied: ${name}`;
+      } catch {
+        copy.title = 'Could not copy';
+      }
+      setTimeout(() => ((copy.innerHTML = icon), (copy.title = 'Copy the level’s name')), 1200);
+    };
+    nav.append(copy);
+  }
+}
