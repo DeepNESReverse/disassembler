@@ -51,7 +51,7 @@ const page = mountRunPage({
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/><path d="M9 12h6M13 10l2 2-2 2"/></svg>',
       }) + '<span id="seamUi" hidden><span id="seamInfo" class="legend"></span> <button id="seamSave">Save</button> <button id="seamUndo">Reset this map</button></span>',
   onPick: () => {
-    setTimeout(() => (sectionTicks(page, MARKS, tickNames), shadeAt()));
+    setTimeout(() => (sectionTicks(page, MARKS, tickNames), shadeAt(), sceneAt()));
     seamPicked?.();
   },
 });
@@ -92,7 +92,40 @@ function shadeAt(f) {
   });
   level.records.forEach((_, i) => imgs[i] && (imgs[i].style.filter = dark.has(i) ? 'brightness(0.45)' : ''));
 }
-run.onFrame = (f) => shadeAt(f);
+// Levels the run shows as a 3D scene (the workshop's; the scenes are not on xrom yet): the scene's page
+// in a frame over the map (?remote), fed the run's frame each time one is drawn — the main run turns
+// into the 3D scene there; the "3D" switch in the header puts the flat map back.
+const SCENES = { 'Los Angeles, 1984': 'la-3d.html', 'The police station': 'police-3d.html' };
+const scenes = {};
+let show3d = true;
+function sceneAt(f) {
+  const file = PUBLIC ? null : SCENES[MAPS[page.cur - 1]?.label];
+  for (const [k, fr] of Object.entries(scenes)) fr.style.display = k === file && show3d ? 'block' : 'none';
+  if (!file || !show3d) return;
+  let fr = scenes[file];
+  if (!fr) {
+    fr = document.createElement('iframe');
+    fr.src = `/src/play/${file}?remote`;
+    Object.assign(fr.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', border: '0', zIndex: 5, background: 'var(--bg, #111)' });
+    document.getElementById('mapBox').append(fr);
+    scenes[file] = fr;
+  }
+  if (f !== undefined) fr.contentWindow?.postMessage({ xromFrame: f }, '*');
+}
+run.onFrame = (f) => (shadeAt(f), sceneAt(f));
+if (!PUBLIC) {
+  const b = document.createElement('button');
+  b.id = 'v3d';
+  b.textContent = '3D';
+  b.title = 'Los Angeles and the police station as 3D scenes (off: the flat map)';
+  b.className = 'on';
+  b.onclick = () => {
+    show3d = !show3d;
+    b.classList.toggle('on', show3d);
+    sceneAt();
+  };
+  document.getElementById('lvlNav')?.after(b);
+}
 
 // The workshop only (never on xrom, PUBLIC): a button beside the level picker that copies the
 // level's name, as the picker shows it.

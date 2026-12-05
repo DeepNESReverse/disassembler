@@ -605,6 +605,8 @@
       canvas.style.transform = `translate3d(${X(lx)}px, ${Y}px, ${z}px)`;
       now = cols === 1536 ? 'front' : 'back';
       passages.forEach((im) => (im.style.opacity = '1'));
+      for (const c of passageCopies) c.im.style.opacity = '1';
+      for (const r of ROOMS) r.im.style.opacity = '1';
       front.style.opacity = now === 'back' ? '0.12' : '0.82';
       if (follow.checked) (rx = -12), (ry = 0), (zoom = 1.5), (tx = -X(lx + 128));
     } else if (cols >= 3072 && cols < 3840) {
@@ -618,6 +620,9 @@
       front.style.opacity = '0.82';
       // The passages nearer the eye than this one stand in its way: faded while he is in it.
       passages.forEach((im, j) => (im.style.opacity = j === k ? '1' : '0.12'));
+      // So do the passages' copies and the rooms.
+      for (const c of passageCopies) c.im.style.opacity = '0.12';
+      for (const r of ROOMS) r.im.style.opacity = '0.15';
       if (follow.checked) ({ rx, ry, tx, zoom } = VIEWS[now]);
     } else return void (canvas.style.display = 'none'); // the TAS goes into no room
     if (follow.checked && now !== where) for (const b of document.querySelectorAll('[data-view]')) b.classList.toggle('on', b.dataset.view === (now === 'back' ? '' : now));
@@ -629,6 +634,20 @@
     run.seek(f);
     place();
   };
+  // Inside the maps page's run (?remote, in an iframe over the map): no header, no panel; the frame
+  // comes from the maps page — postMessage({ xromFrame: f }) — the next one applied, any other sought.
+  if (new URLSearchParams(location.search).has('remote')) {
+    document.querySelector('header').style.display = 'none';
+    document.getElementById('panel').style.display = 'none';
+    addEventListener('message', (e) => {
+      const g = e.data?.xromFrame;
+      if (typeof g !== 'number' || g < 1) return;
+      if (g === f + 1) run.apply(g);
+      else if (g !== f) run.seek(g);
+      f = g;
+      place();
+    });
+  }
   const playBtn = document.getElementById('play');
   playBtn.onclick = () => ((playing = !playing), (playBtn.textContent = playing ? '❚❚ Pause' : '▶ Run'));
   let last = performance.now(), debt = 0;
