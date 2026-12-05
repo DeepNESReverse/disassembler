@@ -21,11 +21,12 @@
   },
   "maps": {
     "port": 4332,
-    "levelWord": "street",
+    "levelWord": "place",
     "fieldTop": 0,
     "levelCell": "80",
     "place": "src/place.ts",
-    "player": "src/play/player.js"
+    "player": "src/play/player.js",
+    "objects": "src/kinds-public.ts"
   },
   "finish": {
     "previews": {

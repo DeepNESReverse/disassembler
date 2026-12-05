@@ -1,0 +1,180 @@
+{
+ "game": "Defenders of Dynatron City",
+ "for": "the USA cartridge",
+ "roms": [
+  "7352efa485690b93e8fc1869696206ce06254385"
+ ],
+ "source": "defenders-of-dynatron-city/STATUS.md §6; the known codes from GameHacking.org (fceux/KNOWN-CODES.md), credited by author",
+ "cheats": [
+  {
+   "id": "health",
+   "name": "Infinite health",
+   "note": "Ugetab: a hit no longer stores the lowered HEALTH ($AC38 STA $EB → LDA; the run’s six hits from frame 4 700: $6E stays, without 6E → 68)",
+   "genie": [
+    "SZUXEGSA"
+   ]
+  },
+  {
+   "id": "no-capture",
+   "name": "Never captured",
+   "note": "ours: at HEALTH 0 the hero neither falls ($AA82) nor is taken away for the next hero ($D408): both `LDA $EB` → `LDA $80`",
+   "genie": [
+    "EEEZXXUT",
+    "EAESAKUT"
+   ]
+  },
+  {
+   "id": "time",
+   "name": "Infinite time",
+   "note": "Ugetab: the clock stops ($D535 DEC $07FF → LDA; from frame 7 600 it stays 10:03, without 8:91 by 11 200)",
+   "pick": "time",
+   "genie": [
+    "SZUIISVK"
+   ]
+  },
+  {
+   "id": "time-seconds",
+   "name": "Timer seconds held at 99",
+   "note": "Rune: $07FF held at 99 — the clock stops",
+   "pick": "time",
+   "ram": [
+    {
+     "address": "$07FF",
+     "value": 153
+    }
+   ]
+  },
+  {
+   "id": "time-minutes",
+   "name": "Timer minutes held at 99",
+   "note": "Rune: $07FE held at 99 — the clock shows 99 and never runs out",
+   "pick": "time",
+   "ram": [
+    {
+     "address": "$07FE",
+     "value": 153
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "name": "Infinite maximum money",
+   "note": "Ugetab: $0702 held at FF — the menu’s CASH 1275.00 (the cell ×5)",
+   "ram": [
+    {
+     "address": "$0702",
+     "value": 255
+    }
+   ]
+  },
+  {
+   "id": "power",
+   "name": "Infinite power",
+   "note": "ours: a new game’s POWER full ($A68E, $A6A4: FF, no gauge, → FE) and a power takes none ($D390 STA $9C → BIT)",
+   "genie": [
+    "VNEXTVNN",
+    "VNXZGVNN",
+    "GXOIALSA"
+   ]
+  },
+  {
+   "id": "one-hit",
+   "name": "Enemies go down at one hit",
+   "note": "ours: the kill check `CMP $B1E0,Y` ($B1AA, toughness 3 … 8 by streets cleared) pointed at $BB02, bytes ≤ 1",
+   "genie": [
+    "ZEXULPET",
+    "UUXUGPOU"
+   ]
+  },
+  {
+   "id": "street-16",
+   "name": "Start on A STREET",
+   "note": "ours: a new game starts on A STREET (area $16), not C STREET",
+   "pick": "street",
+   "genie": [
+    "TPOLGKTP",
+    "TONUGUTP"
+   ]
+  },
+  {
+   "id": "street-02",
+   "name": "Start on B STREET",
+   "note": "ours: a new game starts on B STREET (area $02), not C STREET",
+   "pick": "street",
+   "genie": [
+    "ZAOLGKTP",
+    "ZENUGUTP"
+   ]
+  },
+  {
+   "id": "street-24",
+   "name": "Start on D STREET",
+   "note": "ours: a new game starts on D STREET (area $24), not C STREET",
+   "pick": "street",
+   "genie": [
+    "GZOLGKTP",
+    "GXNUGUTP"
+   ]
+  },
+  {
+   "id": "street-28",
+   "name": "Start on 1ST AVE",
+   "note": "ours: a new game starts on 1ST AVE (area $28), not C STREET",
+   "pick": "street",
+   "genie": [
+    "AZOLGKTO",
+    "AXNUGUTO"
+   ]
+  },
+  {
+   "id": "street-09",
+   "name": "Start on 2ND AVE",
+   "note": "ours: a new game starts on 2ND AVE (area $09), not C STREET",
+   "pick": "street",
+   "genie": [
+    "PAOLGKTO",
+    "PENUGUTO"
+   ]
+  },
+  {
+   "id": "street-2c",
+   "name": "Start on 3RD AVE",
+   "note": "ours: a new game starts on 3RD AVE (area $2C), not C STREET",
+   "pick": "street",
+   "genie": [
+    "GZOLGKTO",
+    "GXNUGUTO"
+   ]
+  },
+  {
+   "id": "street-33",
+   "name": "Start on 4TH AVE",
+   "note": "ours: a new game starts on 4TH AVE (area $33), not C STREET",
+   "pick": "street",
+   "genie": [
+    "LLOLGKTP",
+    "LUNUGUTP"
+   ]
+  },
+  {
+   "id": "street-38",
+   "name": "Start on 5TH AVE",
+   "note": "ours: a new game starts on 5TH AVE (area $38), not C STREET",
+   "pick": "street",
+   "genie": [
+    "ALOLGKTO",
+    "AUNUGUTO"
+   ]
+  },
+  {
+   "id": "street-3c",
+   "name": "Start on 6TH AVE",
+   "note": "ours: a new game starts on 6TH AVE (area $3C), not C STREET",
+   "pick": "street",
+   "genie": [
+    "GLOLGKTO",
+    "GUNUGUTO"
+   ]
+  }
+ ]
+}

@@ -127,3 +127,62 @@ overlay** (tiles `$5A $71 $4F $06` on rows 16-19 at the column ranges of `$A5-$B
 22 or 44 tiles), **0 off**. Apart: 1 451 frames drawn all black (the fades back from the menu) and 80
 frames of another picture (the menu still in the nametables as `$80` turns to the street: 4162-4169,
 13175 …; place.ts does not show them either).
+
+## 5. Objects
+
+32 slots (rows of 32 from `$0300`; `$0600+k` the kind in its low 5 bits, bit 7 on screen; `$03C0` area,
+`$0640:$0620` x, `$0660` ground line + `$06A0` height = the drawer's anchor y, `$0680` bit 6 facing,
+`$06C0` animation, `$06E0` frame, `$03E0` graphics set). Slot 0 the hero, 1-15 the rest, 16+k what slot
+k throws (kind + `$10`, `$D156`). Handlers `$E681/$E6A1` + kind (dispatch `$A225`, bank 13); drawer
+bank 3 `$BCC6-$BE95`.
+
+- **The one spawn list**: 40 entries at bank 8, eight tables one byte per entry — `$993B` slot (`$FF`
+  ends), `$9964` area, `$998C` kind, `$99B4` `$06C0`, `$99D8` x high (XOR 1), `$9A00` x low, `$9A28`
+  `$06A0`, `$9A50` clear bit (`$8D`/`$8E`) — read by `$98C2` (from `$9AD5`) for the sewers 03 0A 17 1F
+  25 29 2D 34 39 3D and the Proto Cola Factory 1-3; **40 of 40 made by the game as listed**
+  (`placed-check.ts`, each area loaded through the game).
+- **The streets have no list**: `$9436` → `$94E2` makes monsters at random at the screen's edge
+  (x = camera − `$40` or + `$140`), kind `$9590,[$9586,[$07FA] & $9B]`; `$07FA` = streets cleared.
+  A place's own code puts a few: `$C2F2` (C Street, kind `$18`), `$9801` (the Monstermaker, sewer
+  under 2nd Street).
+- `$B8/$B9` (the loader's fourth pointer) is a per-column map into `$0100-$011F`, not objects (meaning
+  unproven).
+- **Kinds** (`objects-table.ts` → kinds.json + 15 pictures; a TAS pass plus the listed areas loaded
+  through the game): heroes `$07`, `$08`, `$09`, `$04` (the menu's `$E7` → `$D777`), the street
+  skeleton `$02`, the sewer lizard and flyer, the factory's three, shots (flame, banana, spark), the hit
+  flash, the doorway shade, the factory ring. `objects.ts` → objects.json (40 listed, 2 by a place's
+  code, 28 met by the run); `kinds-public.ts` for xrom; the page's "objects" layer in player.js.
+- Unproven: the heroes' names (read off their pictures), heroes `$01`/`$06` never drawn (the TAS never
+  picks them), the sewer flyer never drawn whole, `$8B90` (slot 7, areas `$0F-$15`), the boss maker
+  `$AE8E`.
+
+## 6. Hacks: the known codes first, then ours
+
+- **Gathered** (`fceux/KNOWN-CODES.md`): GameHacking.org's "Defenders of Dynatron City (USA)" (CRC32
+  `A725B2D3` = our PRG+CHR; read in the app's browser pane, scripts get 403): 3 Genie, 5 RAM codes.
+  TASVideos has no resource page (404); TCRF and Data Crystal answer with a bot check (not read); no
+  Galoob book transcription found.
+- **Measured** (`src/experiments/known-codes.ts`): Ugetab's SZUXEGSA (`$AC38` `STA $EB` → LDA) keeps
+  HEALTH `$6E` over the run's six hits from 4 700 (without: `$68`); SZUIISVK (`$D535` `DEC $07FF` → LDA)
+  stops the clock at 10:03 (without 8:91 by 11 200); Hedstrom's XTUIISVK works differently (NOP +
+  `ISC $6007,X`: the minutes run down every 32 frames, then FF:F9 forever, cartridge RAM written — not
+  offered); `07FF:99`, `07FE:99` (Rune) stop the clock / show 99; `0702:FF` (Ugetab) CASH 1275.00;
+  `00E7:??` changes the status portrait only and blocks the menu's switch (not offered); `00E1:??`
+  nothing seen (not offered).
+- **The cells**: HEALTH `$EB` (others `$EC-$EE`, swapped by `$D310`); at 0 `$AA81` puts the hero down,
+  the menu takes him (`$D3F7` → `$D464`); POWER `$9C` (FF over the whole run: no gauge); the clock
+  `$07FE:$07FF`, one step every 32 frames (`$D4C9`), time up (`$D51A`) zeroes HEALTH and POWER; enemies'
+  damage summed in `$0540,Y` (`$B18A`), down at `$B1E0[$07FA]` (3…8 by streets cleared).
+- **Ours** (`our-codes.ts`, `attack-probe.ts`, `street-select.ts`): no capture EEEZXXUT EAESAKUT
+  (`$AA82`, `$D408` `LDA $EB` → `LDA $80`): at HEALTH 0 the hero plays on (the game: menu at 4 928);
+  infinite power VNEXTVNN VNXZGVNN GXOIALSA (a new game's POWER FE, `$40` held under Up+A; without
+  `$22` by 5 000); one hit ZEXULPET UUXUGPOU (`$B1AB/$B1AC` → `$BB02`: Buzz Saw Girl at `$07FA`=10 down
+  in 1 hit, not 2; every kill of the run is already one hit); street select, 9 codes (`$B414` area,
+  `$B3FC` the walk-in compare): each other street starts a new game, hero at x 614.
+- **Compares** (`addr-reads.ts`, frames 1-37 642): every code's byte only in its own bank (9 or 13) or
+  fixed.
+- **cheats.json** (`src/cheats.ts`): 17 cheats, every Genie code in `fceux/GAME-GENIE.md`. **Clips**
+  (`src/hacks.ts` → `~/xrom/public/hacks/defenders-of-dynatron-city`): health, no-capture, power,
+  one-hit, time (3 rows), money; street select as 9 stills. Power, one-hit and time start from scenes
+  set in RAM (their captions say so). Not done: speed and jump (the hero moves through the shared
+  object routines `$D0F5/$D105`).
