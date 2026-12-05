@@ -44,6 +44,7 @@
   <button data-view="back">Back</button>
   <button data-view="fire">Room: fire</button>
   <button data-view="desk">Room: desk</button>
+  <button data-view="desk (corridor)">Room: desk (corridor)</button>
   <button id="play">▶ Run</button>
   <input id="seek" type="range" min="0" max="1" value="0" style="width:220px">
   <span id="time" style="font-variant-numeric:tabular-nums">…</span>
@@ -128,13 +129,19 @@
       at: () => `translate3d(${X(DOORS[0]) + RDX * ROOM_SCALE}px, ${Y + DROP + 111 - RFOOT * ROOM_SCALE}px, -17px) rotateY(180deg) scale(${ROOM_SCALE})`,
       view: { rx: -8, ry: 180, tx: -X(DOORS[0] + 140), zoom: 2.2, through: true },
     },
+    {
+      // The same desk from the other copy's door (its x 1504-1535 on the back wall, z −256; the user's
+      // run, frame 2 856): square to the back wall, behind it, as the fire is to the front one.
+      cols: 4096, name: 'desk (corridor)',
+      at: () => `translate3d(${X(1536)}px, ${Y + 175 - RFOOT * ROOM_SCALE}px, ${-DEPTH - RDX * ROOM_SCALE}px) rotateY(-90deg) scale(${ROOM_SCALE})`,
+      view: { rx: -8, ry: 90, tx: -X(1536 - 200), zoom: 2.2, through: true, fade: true },
+    },
   ];
   for (const r of ROOMS) {
     plane(src(r.cols), DEPTH, r.at());
     label(`room: ${r.name}`, `${r.at()} translate3d(20px, -50px, 0) scale(${1 / ROOM_SCALE})`);
   }
   label('door → room: desk', `translate3d(${X(DOORS[0]) - DEPTH + 222}px, ${Y + DROP - 60}px, 0) rotateY(-90deg)`);
-  label('door → room: desk', `translate3d(${X(1520 - 60)}px, ${Y + 110}px, ${-DEPTH + 2}px)`);
   const front = plane(src(1536), W, `translate3d(${X(0)}px, ${Y}px, 0)`);
   front.style.opacity = '0.82';
   label('the start (columns 192-383)', `translate3d(${X(0)}px, ${Y + H + 8}px, 0)`);
