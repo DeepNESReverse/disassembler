@@ -47,6 +47,9 @@
   // Map pixels as CSS pixels; the corridor walls 1536 × 208, the passages 256 × 208 (a passage is as
   // deep as it is long: the walls stand its length apart).
   const W = 1536, H = 208, DEPTH = 256;
+  // A passage's floor at the corridor's: the hero stands at screen y 216 on the corridor's lower floor
+  // and at 152 in a passage (the user's run, every door), so a passage stands 64 px lower.
+  const DROP = 216 - 152;
   const DOORS = [1456, 1184, 672];
   const NAMES = ['portraits', 'lift', 'burning door'];
   const world = document.getElementById('world');
@@ -76,9 +79,9 @@
   DOORS.forEach((d, k) => {
     // Its right end at the front wall's door, its left end at the back wall's: turned −90° about
     // its right edge, which stands at x = door, z = 0.
-    const im = plane(src(3072 + 256 * k), DEPTH, `translate3d(${X(d) - DEPTH}px, ${Y}px, 0) rotateY(-90deg)`);
+    const im = plane(src(3072 + 256 * k), DEPTH, `translate3d(${X(d) - DEPTH}px, ${Y + DROP}px, 0) rotateY(-90deg)`);
     im.style.transformOrigin = '100% 50%';
-    label(NAMES[k], `translate3d(${X(d)}px, ${Y - 36}px, ${-DEPTH / 2}px) rotateY(-90deg)`);
+    label(NAMES[k], `translate3d(${X(d)}px, ${Y + DROP - 36}px, ${-DEPTH / 2}px) rotateY(-90deg)`);
   });
   const front = plane(src(1536), W, `translate3d(${X(0)}px, ${Y}px, 0)`);
   front.style.opacity = '0.82';
