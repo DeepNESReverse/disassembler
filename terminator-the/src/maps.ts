@@ -85,17 +85,21 @@ const TOP_X = SHOP_X + tile(1240 - 48);
  * 2026-12-05): the long corridor of two floors (0-3071), then a hall of three screens shown one at a
  * time (3072, 3328, 3584: the portraits, the lift, the burning door), then three rooms (3840, 4096,
  * 4352: the cabinets, the desk, the fire). A doorway of the corridor leads into one of the hall's
- * screens: the TAS goes in at x 2724 (frame 15 238) and stands in the lift's screen at x 3565, its
- * right end (frame 15 300); it comes out at the same doorway (15 442). The lift's screen is drawn
- * over the corridor with that spot over the doorway, the other two beside it; the rooms over them
- * (the TAS goes into none; which doors lead where is the level script's, PRG $1AA90 on — not decoded
- * yet). Placed by eye with the seams.
+ * screens (the TAS: in at x 2724, frame 15 238, at the lift's right end; out at the same doorway).
  */
-const LIFT_X = tile(2724 - (3565 - 3328));
+// The corridor is one corridor drawn twice (columns k and k + 192 the same for 131 of 192), a
+// building like a П (the user, 2026-12-05): each hall screen is a passage between the same door of
+// the two copies — its left end at the door of the left copy, its right end at that door of the
+// right copy, 1536 px on (the user's own run: 1456 ↔ 2992 the portraits, 1184 ↔ 2720 the lift, 672 ↔
+// 2208 the burning door; frames 8 736-24 440 of 2026-12-05T19-40-46-968Z.jsonl). Drawn: the right copy
+// on top, the left copy at the bottom, its doors under the right copy's; each passage between them,
+// centred over its door; the three rooms over all (their doors not seen yet: placed by the seams).
+const DOORS = [1456, 1184, 672];
 const POLICE: Item[] = [
-  { rec: 13, cols: [0, 384] },
-  ...[0, 1, 2].map((k) => ({ rec: 13, cols: [384 + 32 * k, 416 + 32 * k] as [number, number], x: LIFT_X + (k - 1) * 256, y: -208 })),
-  ...[0, 1, 2].map((k) => ({ rec: 13, cols: [480 + 32 * k, k === 2 ? 580 : 512 + 32 * k] as [number, number], x: LIFT_X + (k - 1) * 256, y: -416 })),
+  { rec: 13, cols: [192, 384], x: 0, y: 0 },
+  ...DOORS.map((d, k) => ({ rec: 13, cols: [384 + 32 * k, 416 + 32 * k] as [number, number], x: tile(d - 128), y: 208 })),
+  { rec: 13, cols: [0, 192], x: 0, y: 416 },
+  ...[0, 1, 2].map((k) => ({ rec: 13, cols: [480 + 32 * k, k === 2 ? 580 : 512 + 32 * k] as [number, number], x: 768 + 256 * k, y: -208 })),
 ];
 
 const CHAPTERS: [string, Item[][]][] = [
@@ -170,14 +174,19 @@ for (const [chapter, groups] of CHAPTERS)
  * in rooms, the room the camera's left edge `camX` (record pixels) is in.
  */
 export function placeOf(rec: number, camX = 0): { level: PageLevel; top: number; left: number } | null {
-  for (const level of LEVELS)
-    for (let i = 0; i < level.records.length; i++) {
-      if (level.records[i] !== rec) continue;
+  for (const level of LEVELS) {
+    const at = level.records.flatMap((r, i) => (r === rec ? [i] : []));
+    if (!at.length) continue;
+    // The piece whose columns hold the camera's left edge; else the last one starting before it.
+    const holds = (i: number) => {
       const c = level.cols[i];
-      const last = !level.records.slice(i + 1).includes(rec);
-      if (c && camX >= c[1] * 8 && !last) continue;
-      return { level, top: level.tops[i], left: level.lefts[i] - (c ? c[0] * 8 : 0) };
-    }
+      return !c || (camX >= c[0] * 8 && camX < c[1] * 8);
+    };
+    const before = at.filter((i) => (level.cols[i]?.[0] ?? 0) * 8 <= camX).sort((p, q) => (level.cols[q]?.[0] ?? 0) - (level.cols[p]?.[0] ?? 0));
+    const i = at.find(holds) ?? before[0] ?? at[0];
+    const c = level.cols[i];
+    return { level, top: level.tops[i], left: level.lefts[i] - (c ? c[0] * 8 : 0) };
+  }
   return null;
 }
 

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Police station 3D</title>
+<!--
+  A sketch (the user, 2026-12-05): The Terminator's police station as the building it is — the
+  corridor drawn twice in the cartridge (record 13, columns 192-383 the copy the level starts in,
+  0-191 the other; src/maps.ts) stood as two walls, the start's in front, the other behind, the
+  doors of the two over each other; the hall's three screens as passages between them, at right
+  angles, each from a door of the front wall (its right end) to that door of the back wall (its left
+  end): the portraits at 1456, the lift at 1184, the burning door at 672 (the user's own run). Drag to
+  turn the scene; the buttons turn it to look along a passage, as the hero going in would.
+  The pictures are the maps page's pieces (out/levels/record-0d-*.png, src/maps.ts).
+-->
+<style>
+  :root { --bg: #111317; --fg: #e6e6e6; --dim: #8a8f98; --line: #2a2e35; --accent: #4cc9f0; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #f4f4f2; --fg: #1b1d21; --dim: #5b616b; --line: #d7d7d2; --accent: #0a7ea4; } }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
+  header { position: fixed; inset: 0 0 auto 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 16px; z-index: 2; background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--line); }
+  header b { margin-right: 8px; }
+  button { font: inherit; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  #note { color: var(--dim); font-size: 12px; margin-left: auto; }
+  #view { position: absolute; inset: 0; perspective: 1800px; perspective-origin: 50% 40%; cursor: grab; touch-action: none; }
+  #view:active { cursor: grabbing; }
+  #world { position: absolute; left: 50%; top: 55%; width: 0; height: 0; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3,.7,.2,1); }
+  #world.drag { transition: none; }
+  .plane { position: absolute; image-rendering: pixelated; backface-visibility: visible; outline: 1px solid #0006; }
+  .label { position: absolute; font-size: 22px; font-weight: 600; color: var(--accent); white-space: nowrap; transform-style: preserve-3d; pointer-events: none; text-shadow: 0 1px 2px #000a; }
+</style>
+</head>
+<body>
+<header>
+  <b>The Terminator — the police station in 3D (sketch)</b>
+  <button data-view="front" class="on">Front</button>
+  <button data-view="above">From above</button>
+  <button data-view="p0">Portraits</button>
+  <button data-view="p1">Lift</button>
+  <button data-view="p2">Burning door</button>
+  <button data-view="back">Back</button>
+  <span id="note">drag to turn · wheel to zoom</span>
+</header>
+<div id="view"><div id="world"></div></div>
+<script>
+  // Map pixels as CSS pixels; the corridor walls 1536 × 208, the passages 256 × 208 (a passage is as
+  // deep as it is long: the walls stand its length apart).
+  const W = 1536, H = 208, DEPTH = 256;
+  const DOORS = [1456, 1184, 672];
+  const NAMES = ['portraits', 'lift', 'burning door'];
+  const world = document.getElementById('world');
+  const src = (cols) => `/levels/record-0d-${cols}.png`;
+  function plane(file, w, transform) {
+    const im = document.createElement('img');
+    im.className = 'plane';
+    im.src = file;
+    im.width = w;
+    im.height = H;
+    im.style.transformOrigin = '0 0';
+    im.style.transform = transform;
+    world.append(im);
+    return im;
+  }
+  function label(text, transform) {
+    const el = document.createElement('div');
+    el.className = 'label';
+    el.textContent = text;
+    el.style.transform = transform;
+    world.append(el);
+  }
+  // The world's origin at the walls' middle: x from −W/2, the front wall at z 0, the back at −DEPTH.
+  const X = (x) => x - W / 2, Y = -H / 2;
+  plane(src(0), W, `translate3d(${X(0)}px, ${Y}px, ${-DEPTH}px)`);
+  label('the other half (columns 0-191)', `translate3d(${X(0)}px, ${Y - 36}px, ${-DEPTH}px)`);
+  DOORS.forEach((d, k) => {
+    // Its right end at the front wall's door, its left end at the back wall's: turned −90° about
+    // its right edge, which stands at x = door, z = 0.
+    const im = plane(src(3072 + 256 * k), DEPTH, `translate3d(${X(d) - DEPTH}px, ${Y}px, 0) rotateY(-90deg)`);
+    im.style.transformOrigin = '100% 50%';
+    label(NAMES[k], `translate3d(${X(d)}px, ${Y - 36}px, ${-DEPTH / 2}px) rotateY(-90deg)`);
+  });
+  const front = plane(src(1536), W, `translate3d(${X(0)}px, ${Y}px, 0)`);
+  front.style.opacity = '0.82';
+  label('the start (columns 192-383)', `translate3d(${X(0)}px, ${Y + H + 8}px, 0)`);
+
+  // The camera: a turn about the world's middle, a tilt, a zoom; the buttons ease to a view, a drag
+  // turns freely.
+  let rx = -14, ry = 0, zoom = 0.7, tx = 0;
+  const VIEWS = {
+    front: { rx: -14, ry: 0, tx: 0, zoom: 0.7 },
+    above: { rx: -62, ry: -18, tx: 0, zoom: 0.62 },
+    back: { rx: -14, ry: 180, tx: 0, zoom: 0.7 },
+  };
+  // Looking along a passage, as the hero who goes into it: the scene turned 90°, the passage brought
+  // to the middle.
+  DOORS.forEach((d, k) => (VIEWS[`p${k}`] = { rx: -10, ry: 90, tx: -X(d), zoom: 1.6 }));
+  function apply() {
+    world.style.transform = `scale(${zoom}) rotateX(${rx}deg) rotateY(${ry}deg) translateX(${tx}px) translateZ(${DEPTH / 2}px)`;
+  }
+  function go(name) {
+    Object.assign(window, {});
+    ({ rx, ry, tx, zoom } = VIEWS[name]);
+    for (const b of document.querySelectorAll('[data-view]')) b.classList.toggle('on', b.dataset.view === name);
+    apply();
+  }
+  for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => go(b.dataset.view);
+  const view = document.getElementById('view');
+  let drag = null;
+  view.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, rx, ry }; world.classList.add('drag'); view.setPointerCapture(e.pointerId); });
+  view.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    ry = drag.ry + (e.clientX - drag.x) * 0.3;
+    rx = Math.max(-85, Math.min(30, drag.rx - (e.clientY - drag.y) * 0.3));
+    apply();
+  });
+  view.addEventListener('pointerup', () => { drag = null; world.classList.remove('drag'); });
+  view.addEventListener('wheel', (e) => { e.preventDefault(); zoom = Math.max(0.2, Math.min(4, zoom * (e.deltaY < 0 ? 1.1 : 0.9))); world.classList.add('drag'); apply(); requestAnimationFrame(() => world.classList.remove('drag')); }, { passive: false });
+  go('front');
+</script>
+</body>
+</html>
