@@ -317,9 +317,11 @@
       if (follow.checked) (rx = -12), (ry = 0), (zoom = 1.5), (tx = -X(lx + 128));
     } else if (cols >= 3072 && cols < 3840) {
       const k = (cols - 3072) / 256;
-      // On the passage's plane: its right edge at the door, its x along the passage from the back.
+      // On the passage's plane, as its picture stands (its right edge at the door), then along the
+      // passage by lx and 1 px out of it towards the eye (the passage faces −x): in front of the
+      // picture, not behind it.
       canvas.style.transformOrigin = '100% 50%';
-      canvas.style.transform = `translate3d(${X(DOORS[k]) - DEPTH + lx + 1}px, ${Y + DROP}px, 0) rotateY(-90deg)`;
+      canvas.style.transform = `translate3d(${X(DOORS[k]) - DEPTH}px, ${Y + DROP}px, 0) rotateY(-90deg) translate3d(${lx}px, 0, 1px)`;
       now = `p${k}`;
       front.style.opacity = '0.82';
       // The passages nearer the eye than this one stand in its way: faded while he is in it.
