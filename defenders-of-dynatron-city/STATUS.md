@@ -186,3 +186,39 @@ bank 3 `$BCC6-$BE95`.
   one-hit, time (3 rows), money; street select as 9 stills. Power, one-hit and time start from scenes
   set in RAM (their captions say so). Not done: speed and jump (the hero moves through the shared
   object routines `$D0F5/$D105`).
+
+## 7. On the local xrom (uncommitted there until /deploy-queue)
+
+`finish.mjs`: public (cart.bin.gz: 45 of 128 CHR banks, no PRG; take.pack.gz 217 KB), repack (84
+pictures with a palette, 873 → 472 KB), previews (the run from frame 1 300 on C Street; maps.webp the
+whole city, game.json `finish.previews.mapsCard`; objects.webp), art by `src/art.py` (the logo off the
+title screen without the TAS, `shots.ts` frame 1 620; Jet Headstrong as the hero; 6th Ave the cover;
+og.png), tile, VGMaps (68 maps + `posts/vgmaps/xrom-maps-defenders-of-dynatron-city.zip`), games.ts
+(1992, Lucasfilm Games: the opening screen reads "Published by JVC Musical Industries, Inc. / Designed
+and developed by Lucasfilm Games / © and TM LucasArts 1991"), es/ru blurbs, RELEASES, the bio of
+Lucasfilm Games (`bios.ts`, one source, `checked: false`) and its logo off the power-on card
+(`public/art/studios/lucasfilm-games.png`), build, seo-check (0 errors; 2 warnings: the run and
+objects titles are 72 and 83 characters). The Run chapter opens on C Street (player.js: `?view=run`
+→ `#level=` of the run's first span). Checked on :4100: the game page, Run (plays), Maps, Hacks,
+Objects; no console errors.
+
+## 8. What this run cost (/game-v2, 2026-12-05)
+
+From this session's transcript and its subagents' (turns = model calls, context = tokens read per call):
+
+| Part | Turns | Mean / peak context | Tokens read | Output |
+|---|---|---|---|---|
+| Main session (link → xrom) | 231 | 234k / 361k | 54.1 M | 127k |
+| Subagent: street format, decoder | 71 | 141k / 212k | 10.0 M | 58k |
+| Subagent: city, exits, city map | 95 | 177k / 275k | 16.8 M | 65k |
+| Subagent: objects | 143 | 204k / 301k | 29.2 M | 100k |
+| Subagent: hacks | 158 | 196k / 307k | 31.1 M | 99k |
+| Subagent: Lucasfilm Games bio | 2 | 15k / 25k | 0.0 M | 5k |
+| **All** | **700** | | **141.2 M** | **457k** |
+
+About $40-45 at COST.md's ratio ($0.28-0.32 per million read). Model time ~1.5 h (calls less than 10
+min apart); wall clock 3.1 h from the link to the local xrom, the user's answers included. The whole
+/game (TAS, sync 0 frames off, 68 maps + two joined cities, objects, hacks, finish) — against COST.md's
+/game runs ($27-103, 295-825 turns) it sits by Battletoads & Double Dragon ($37) and under Total Recall
+($56); Sky Shark (maps only, no TAS) was 355 turns, 92.7 M, ~$27-30. No /compact was done: the main
+session's peak stayed at 361k because the long searches went to subagents.
