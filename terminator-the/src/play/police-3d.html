@@ -27,6 +27,7 @@
   #view:active { cursor: grabbing; }
   #world { position: absolute; left: 50%; top: 55%; width: 0; height: 0; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3,.7,.2,1); }
   #world.drag { transition: none; }
+  #view, #view * { user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
   .plane { transition: opacity .4s; position: absolute; image-rendering: pixelated; backface-visibility: visible; outline: 1px solid #0006; }
   #frame { position: absolute; image-rendering: pixelated; outline: 2px solid var(--accent); backface-visibility: visible; transform-origin: 0 0; }
   .label { position: absolute; font-size: 22px; font-weight: 600; color: var(--accent); white-space: nowrap; transform-style: preserve-3d; pointer-events: none; text-shadow: 0 1px 2px #000a; }
@@ -65,6 +66,7 @@
   function plane(file, w, transform) {
     const im = document.createElement('img');
     im.className = 'plane';
+    im.draggable = false;
     im.src = file;
     im.width = w;
     im.height = H;
@@ -155,8 +157,11 @@
   // Turned only while the left button is held: a press elsewhere, a lost capture or a release out
   // of the window ends the turn.
   const stop = () => ((drag = null), world.classList.remove('drag'));
+  // The browser's own drag of a picture would take the press: never.
+  view.addEventListener('dragstart', (e) => e.preventDefault());
   view.addEventListener('pointerdown', (e) => {
     if (e.button !== 0) return;
+    e.preventDefault();
     drag = { x: e.clientX, y: e.clientY, rx, ry };
     world.classList.add('drag');
     view.setPointerCapture(e.pointerId);
