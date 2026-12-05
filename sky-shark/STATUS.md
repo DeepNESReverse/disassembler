@@ -111,8 +111,8 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   point: `$5F,X` = `$5E`, `$47/$49,X` = camera + `$E0`, `$A001-$A020`), `$1-$E` metatile ids (the two
   control bytes are drawn as metatile `$FF`, `$A022`).
 - **The metatiles** (`map-source.ts`: 200 of 200): `$A04F-$A0AB` (bank 2) puts the next metatile in
-  the NMI's buffer: PPU address from the slot table at `$A201` (2 bytes a slot), the attribute byte's
-  address from `$A3E1`, the four tiles from the pages at `($08)`, `($0A)`, `($0C)`, `($0E)` + id and
+  the NMI's buffer: PPU address from the slot table at `$A101 + 2·slot` (2 bytes a slot; §4), the attribute byte's
+  address from `$A2E2 + 2·slot`, the four tiles from the pages at `($08)`, `($0A)`, `($0C)`, `($0E)` + id and
   the palette bits from `($10)` + id, merged with the masks at `$A4C1/$A4D1`. The NMI (`$DF92-$E035`,
   fixed bank) writes one metatile a frame, to `$2000-$23FF` on odd frames and its copy at
   `$2800-$2BFF` on even ones (`vram-origins.ts 1000 1100`: `$DFA3-$DFC1` and `$DFF4-$E011` read bank 2 `$8000-$83FF`,
@@ -148,3 +148,136 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   `$AC22`, `$97B2`), and the sections met on the way match it too (stage 2: `$02`, `$0A`, `$03`, `$04`,
   `$05`, `$0B`, `$05`, `$0B` in both). The whole game's map is camera `$DEFF` → `$8000` (24 320 px, 5 stages) and the round
   loops back to `$D0DF`.
+
+## 4. The map in the cartridge (`src/level.ts`)
+
+Read from the code (`dis.ts`) and every claim then held against the game (§5). Bank 2 and the fixed
+bank are read at PRG offset = CPU address.
+
+- **A row** is 16 map bytes = 16 camera steps = 16 px: row R is cameras `$8000 + 16R` … `+ 15`, CHR ROM
+  `$19000 + 16R`, R = 0-`$5FF`. The camera counts down, so a row's bytes are read from nibble `$F` to
+  `$0` (`$9F92-$A02A`, bank 2):
+  - nibble `$F` **the section byte** (`$9FD5`): 0 nothing; bit 7 set → the section `$5E` = byte & `$7F`
+    (`$9FDD`) and from its three tables `$13` (`$9E00`), `$12` (`$9E13`) and the five tile pages
+    `$09`, `$0B`, `$0D`, `$0F`, `$11` = `$9E26` + 0…4 (`$9FE2-$9FFC`); bit 7 clear → a restart point
+    (`$A001-$A020`: `$4B,X` raised to the byte, `$57,X` = `$59,X`, `$5F,X` = `$5E`, `$47/$49,X` = camera
+    + `$E0`). The rows read (`$5FD`-0) hold 29 section bytes with bit 7 (all 19 sections `$00`-`$12`, the
+    tables' length) and 46 restart points (`$01`-`$63`).
+  - nibbles `$E`-`$1` **metatile ids** (`$A026`).
+  - nibble `$0` **the palette byte** (`$9FAF`): 0 nothing, else `$59,X` = 2 × byte and the 17 bytes at the
+    word `$A501 + 2·byte` go to `$0100-$0110` (`$9FBB-$9FCD`). 39 palette bytes, values 1-14 (the
+    pointers `$A503-$A51E`; the palettes `$A51F` + 17 each).
+  - The two control columns are drawn as metatile `$FF` (`$A022`): x 0-15 and 240-255 are black in every
+    section.
+  - Rows `$5FE-$5FF` (`$DFE0-$DFFF`, `$FF` filler) lie above the new game's start `$DFDF` and are never read.
+- **Where a byte goes** (`$A04F-$A06B`): the ring slot `$2D` (`$EF` … 0, period 240) steps with the camera
+  and the loader starts it at `$DF` with the camera at `$xF` (`$9ECA`), so its low nibble is the camera's.
+  The word at `$A101 + 2·slot` is the metatile's PPU address: slot `$s0-$sF` is one metatile row, low nibble
+  n at x = 16n (`$2080 + 2n` for slot `$0n`) — **column n of a row is nibble n, left to right**; slots
+  `$00-$CF` are nametable `$2000` rows 4-29, `$D0-$EF` nametable `$2800` rows 0-3 (a 240-line ring at
+  plane y 32-271 that skips the status bar's rows; the NMI's even-frame copy to `$2800` + the same offset,
+  `$DFE2-$E035`, covers plane y 272-479 for slots `$00-$CF`). §3's `$A201`/`$A3E1` were wrong: `$A06B`
+  makes the pointer `$A100 + 2·slot + 1`.
+- **A metatile** id X in a section with pages P = `$9E26[section]`: tiles `P+0`[X] top left, `P+1`[X] top
+  right, `P+2`[X] bottom left, `P+3`[X] bottom right (the NMI writes `$32 $33` at the address, `$34 $35` 32
+  on), the palette group `P+4`[X], 0-3 in every page (`$A09A`; 1 536 bytes: 701 × 0, 176 × 1, 234 × 2,
+  425 × 3). A page `$PP` is PRG `$PP00`; the six page sets `$80`, `$85`, `$8A`, `$8F`, `$94`, `$99`.
+  The attribute byte: low `$A2E2 + 2·slot` (`$31`), high `$23`/`$2B` (`$DFC4`, `$E014`); the byte at
+  `$A2E1 + 2·slot` is the quadrant (0, 4, 8, `$C`), and quadrant | group indexes `$A4D1` (AND: `$FC`,
+  `$F3`, `$CF`, `$3F`) and `$A4C1` (OR: group << 0, 2, 4, 6): each metatile sets only its own two bits, so
+  every metatile has its own palette group.
+- **The sections** (`$9E00`/`$9E13`/`$9E26` + n, n = 0-`$12`): `$12` is the background's 4 KB CHR bank,
+  `$13` the sprites'. The NMI switches PPU `$1000` to `$12` every frame (`$D9CA`, `JSR $FFC7`: MMC1
+  register 2) and PPU `$0000` to `$13` (`$D9CF`, `$FFB3`: register 1); PPUCTRL bit 4 is set on every
+  field line (`src/experiments/field-banks.ts 1`: 504 594 field lines of frames 400-3 000, all bank 0 with
+  section 0). On the five visits (§5, 53 550 frames) the background bank on line 100 is `$12` on every
+  frame but the one after `$12` changes (the NMI switches the bank before its step reads the section
+  byte): banks `$00`-`$0B`, never the map's `$19`-`$1E`. On 3 936 of them it is not the bank of the row
+  on line 100: rows of the section before are still on the field (§5).
+- **The palette**: `$0100-$011F` go to PPU `$3F00-$3F1F` every NMI (`$D97E-$D98D`,
+  `field-banks.ts`: 14 432 bytes on frames 400-500), so the 17th byte `$0110` lands on `$3F10`, the mirror
+  of `$3F00`: the colours are `$3F00` = byte 16, `$3F01-$3F0F` = bytes 1-15 (byte 0 is overwritten;
+  bytes 4, 8, 12 too, by `$0114/$0118/$011C` through `$3F14/18/1C`, and never drawn: colour 0 is `$3F00`'s). The
+  status bar's split rewrites `$3F10` and `$3F05-$3F0B` mid-frame (`$DA65-$DAB9`), below the field.
+  One palette for the whole screen: a palette byte changes the field at once (§5's few transition
+  pixels).
+- **Decoded** (`decodeMap()`): from the new game's start (row `$5FD`, section 0, palette byte 1: `$801E`
+  zeroes `$5F`, the new game's `$59` = 2) row by row down, the section and the palette carried as the
+  camera step carries them; a row's metatiles use its own section byte, and the row is drawn with the
+  palette in effect once its own palette byte is read and its section's `$12`. The section and palette
+  the decode reaches at each stage's start are the game's own (§2's table: `$02`/`$12`, `$0B`/`$0E`,
+  `$08`/`$18`, `$09`/`$1A`). **The wrap**: after stage 5 the camera goes `$8000` → `$D0DF` and row `$50D`
+  is fetched into the ring right above row 0, so the decode goes on along an unwrapped row axis
+  (k < 0 = row k + `$50E`) to k = -32: the same tiles as rows `$50D`-`$4EE` before the wrap, but row 0's
+  palette (byte 9, `$8000`) carried into them, not stage 1's (byte 4, `$D4C0`) — the seam at the wrap
+  is invisible (sea and jungle on both sides).
+- **A map line** (`CAMERA_TO_FIELD`): the field's line L shows map line (camera & `$7FFF`) + 17 + L,
+  the camera taken as the NMI writes the field's scroll (`$DA0B`, `STA $2005` with `$25`; `$DC91` once the
+  plane lands, `$D9EF` → `$DC8A`), before the NMI's camera step (`$DA19`). `src/experiments/field-line.ts
+  1`: k = 17 with 0 tiles off on all 361 frames 340-700 and all 1 025 frames 8 070-9 094 (the landing and
+  the card), the line-0 plane y = `$25` (+ 240 when `$26` = 1). Taking the camera at line 100 instead
+  gives 18 on half the frames and 17 on the others (the step comes after the scroll write). The
+  fetched row (camera … its row's start) lies wholly above the field (17 > 15).
+
+## 5. The maps against the game
+
+**The pictures** (`src/maps.ts` → `out/levels/stage-<n>.png`, `maps.json`; `src/render.ts`): a stage
+from camera `from` (its first scrolling camera, the game's own) to `to` (its landing) is map lines
+[to + 17, from + 17 + 194), 256 px wide, the far end on top.
+
+| stage | camera | lines | picture |
+| --- | --- | --- | --- |
+| 1 | `$DEFF` → `$CF62` | 20 339-24 529 | 256 × 4 191 |
+| 2 | `$CF62` → `$BD22` | 15 667-20 532 | 256 × 4 866 |
+| 3 | `$BD22` → `$AC22` | 11 315-15 860 | 256 × 4 546 |
+| 4 | `$AC22` → `$97B2` | 6 083-11 508 | 256 × 5 426 |
+| 5 | `$97B2` → `$8000`, `$D0DF` → `$CF62` | -365-6 276 | 256 × 6 642 |
+
+- **The joins belong to both stages**: a stage lands on a runway and the next takes off from the same
+  camera (§3), so its top 194 lines (the last field) are the next stage's bottom 194 lines (its first
+  field) — the player sees that runway at the end of one and the start of the other.
+- **Stage 5 goes on past the bomber**: once it is destroyed the field flies to `$8000`, wraps and lands on
+  stage 1's last runway at `$CF62` (§3, visit.ts 5 --drain), so its picture ends with that runway (as
+  stage 1's and stage 2's do); `maps.json` gives `"wrap": [32768, 53471]`. Without the bomber destroyed
+  the field stops at `$82DF` (stage 5's picture lines 1 117-1 310 from the top).
+
+**The check** (`src/check.ts <n>`, stage 5 with `--drain`; runs/check/<n>.txt): every frame of each
+stage's visit (visit.ts' way in, the plane immortal) from its first scrolling frame to the frame
+`$0061` moves on — the flight, the landing, the "WELL DONE" card — every full tile row of the field (its
+plane y ≡ 0 mod 8), all 32 tiles, two points per tile at its corners (x, L) and (x + 7, L + 7), the
+nametable the PPU drew from (y 0-239 `$2000`, 240-479 `$2800`) against the decoded map at line
+cameraLine + 17 + L: tile number and attribute group.
+
+| stage | frames | tiles compared | differ | colours: pixels (every 3rd frame) | differ |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 339-9 094 (8 756) | 6 540 352 | 0 | 144 969 216 | 39 on 1 frame |
+| 2 | 339-10 470 (10 132) | 7 569 600 | 0 | 167 764 992 | 518 on 3 frames |
+| 3 | 339-9 830 (9 492) | 7 090 880 | 0 | 157 136 896 | 0 |
+| 4 | 339-11 590 (11 252) | 8 407 360 | 0 | 186 289 664 | 48 on 2 frames |
+| 5 (`--drain`) | 341-14 258 (13 918) | 10 401 664 | 0 | 230 391 296 | 438 291 on 125 frames |
+| all | 53 550 | 40 009 856 | **0** | 886 552 064 | 438 896 |
+
+- **Tiles: none differ.** Every tile and every attribute group the PPU drew on the field, on every frame
+  of all five stages (stage 5 through the bomber, the wrap and the landing on stage 1's last runway), is
+  the decoded map's — so the camera-to-line mapping (+ 17, the camera of the scroll write) holds on every
+  frame, and so do the column order, the `$FF` side columns, the sections' pages and the groups.
+- **Colours** (each field pixel: the snapshot's tile through the CHR the machine had on that line and the
+  PPU's palette at line 100, against `render.ts colorAt`), the differing pixels in three classes, each
+  traced to its writer:
+  - **A palette byte changes the whole field at once** (`$9FC9` writes `$0100-$0110` the step it reads
+    the byte; `palette-writers.ts`): rows below the switch, drawn with the palette before, show the new
+    one for a few frames — stage 1 frame 7 794 (39 px), stage 2 2 898 (448), 6 225 (48), stage 4
+    1 521-1 524 (48; the byte at `$A9E0` read on 1 519), stage 5 8 595 (382; `$87A0`) and 11 181-11 184
+    (11 332, the byte at `$82C0` after the bomber).
+  - **A section byte changes the background's CHR bank for the whole field at once** (`$12`, sent by the
+    NMI every frame): stage 2 frame 6 228 (22 px), stage 5 8 598-8 613 (852; `$879F` = `$87`, bank 6 over
+    section 5's bank 4) and 11 187-11 469 (310 104: `$82BF` = `$91` switches to section `$11`'s bank `$0B`
+    while the bomber's rows of section `$10`, bank `$0A`, scroll off — shown with bank `$0A` the whole
+    fight, as the picture has them). Elsewhere (3 936 frames with the row on line 100 in the previous
+    section) the field's tiles draw the same in both banks on every sampled frame.
+  - **The bomber's palettes** (stage 5): its hit flash `$800B` (bank 1) writes `$010A` (frame 11 028,
+    2 301 px) and its explosion `$95CA` (bank 1) writes `$0100-$010F` on frame 11 117 (11 121-11 178,
+    113 320 px) until the map's next palette byte (`$82C0`, frame 11 181) puts the map's back.
+  Nothing else differs: 0 unexplained pixels on the 17 851 sampled frames.
+- The pictures show each row as the stage shows it while it crosses the field: its own section's bank
+  and the palette in effect from its own palette byte on.
