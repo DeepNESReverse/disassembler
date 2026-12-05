@@ -33,7 +33,7 @@
   .link { position: absolute; height: 3px; transform-origin: 0 50%; opacity: .85; pointer-events: none; }
   .door { position: absolute; width: 34px; height: 50px; border: 3px solid; border-radius: 4px; transform-origin: 50% 50%; pointer-events: none; font: 700 22px/44px system-ui; text-align: center; }
   .door.todo { border-color: #ff4d4f; color: #ff4d4f; background: #ff4d4f22; animation: blink 1.2s infinite; }
-  .door.exit { border-color: #fcc419; color: #000; background: #fcc419; font-size: 11px; line-height: 13px; width: 70px; height: 50px; display: flex; align-items: center; justify-content: center; }
+  .door.exit { border-color: #fcc419; background: #fcc41933; }
   .door.done { border-color: #52c41a; color: transparent; background: #52c41a18; }
   @keyframes blink { 50% { opacity: .35; } }
   #game { position: fixed; right: 12px; bottom: 12px; width: 512px; height: 480px; border: 2px solid var(--accent); border-radius: 8px; background: #000; z-index: 5; display: none; }
@@ -296,7 +296,8 @@
       const door = room === a ? b : a;
       const at = doorAt(door);
       const key = `${door.place}@${door.x}/${door.y}>${room.place}`;
-      if (at && !roomDoors.has(key)) roomDoors.add(key), mark(`→ ${room.place}`, '#dee2e6', at);
+      // No caption (the user: the room itself stands behind the door).
+      if (at && !roomDoors.has(key)) roomDoors.add(key);
       continue;
     }
     // A passage's end and the doorway it stands at: seen by the passage itself touching it (the
@@ -363,7 +364,7 @@
     for (const [k, el] of doorEls) {
       if (k === EXIT) {
         el.className = 'door exit';
-        el.textContent = 'Sarah Connor → next level';
+        el.textContent = ''; // the way out: a gold frame, no caption (the user)
         continue;
       }
       const done = been.has(k);
