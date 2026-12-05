@@ -1,0 +1,184 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "label": "Stage 1-1",
+   "map": 0,
+   "w": 8192,
+   "h": 1440,
+   "pieces": [
+    {
+     "id": "map-0",
+     "label": "Stage 1-1",
+     "src": "map-00.png",
+     "x": 0,
+     "y": 0,
+     "w": 8192,
+     "h": 1440
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "label": "Stage 1-2",
+   "map": 1,
+   "w": 6144,
+   "h": 1920,
+   "pieces": [
+    {
+     "id": "map-1",
+     "label": "Stage 1-2",
+     "src": "map-01.png",
+     "x": 0,
+     "y": 0,
+     "w": 6144,
+     "h": 1920
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "label": "Stage 2-1",
+   "map": 2,
+   "w": 768,
+   "h": 3840,
+   "pieces": [
+    {
+     "id": "map-2",
+     "label": "Stage 2-1",
+     "src": "map-02.png",
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 3840
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "label": "Stage 2-2",
+   "map": 3,
+   "w": 6144,
+   "h": 1920,
+   "pieces": [
+    {
+     "id": "map-3",
+     "label": "Stage 2-2",
+     "src": "map-03.png",
+     "x": 0,
+     "y": 0,
+     "w": 6144,
+     "h": 1920
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "label": "Stage 3-1",
+   "map": 4,
+   "w": 1024,
+   "h": 4080,
+   "pieces": [
+    {
+     "id": "map-4",
+     "label": "Stage 3-1",
+     "src": "map-04.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 4080
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "label": "Stage 3-2",
+   "map": 5,
+   "w": 3072,
+   "h": 2400,
+   "pieces": [
+    {
+     "id": "map-5",
+     "label": "Stage 3-2",
+     "src": "map-05.png",
+     "x": 0,
+     "y": 0,
+     "w": 3072,
+     "h": 2400
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "label": "Stage 4",
+   "map": 6,
+   "w": 4096,
+   "h": 2880,
+   "pieces": [
+    {
+     "id": "map-6",
+     "label": "Stage 4",
+     "src": "map-06.png",
+     "x": 0,
+     "y": 0,
+     "w": 4096,
+     "h": 2880
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "label": "Statue room",
+   "map": 7,
+   "w": 256,
+   "h": 240,
+   "pieces": [
+    {
+     "id": "map-7",
+     "label": "Statue room",
+     "src": "map-07.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 240
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "label": "Blue room 1",
+   "map": 8,
+   "w": 512,
+   "h": 480,
+   "pieces": [
+    {
+     "id": "map-8",
+     "label": "Blue room 1",
+     "src": "map-08.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 480
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "label": "Blue room 2",
+   "map": 9,
+   "w": 512,
+   "h": 480,
+   "pieces": [
+    {
+     "id": "map-9",
+     "label": "Blue room 2",
+     "src": "map-09.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 480
+    }
+   ]
+  }
+ ]
+}

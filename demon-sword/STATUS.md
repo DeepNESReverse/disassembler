@@ -19,3 +19,51 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
     "baseline" goal = the whole game; its Comments say it was first made in FCEUX 9825 as an `.fm2`).
     `src/bk2-to-fm2.ts` writes the `.fm2` from its Input Log: one empty frame in front (`LEAD=1`,
     FCEUX's power-on), no mends. Pad 2 is never pressed; no four score.
+
+## 2. The capture
+
+- `capture.sh` (FCEUX 2.6, its own mute window) played the 22 070 rows: `fceux/movie_capture.play.txt`,
+  last frame 22 070, 5 713 lag frames.
+- **It is not the TAS's game.** The hero loses a life at 906 (lives `$7D` 2 → 1), the game is over at
+  ~3 450 and the movie then sits on the title and starts again (`runs/stills`, `run-stills.ts`).
+  The same in the kit at offsets −2…4 with `fceuxClock` on and off (`replay.ts --off N`,
+  `src/experiments/lead-flags.ts`). The author's own words: a console-verified BizHawk run.
+- The cause, as far as found: the main loop spins `$41 = $41·5 + $13` at `$DE63-$DE71` until the
+  NMI sets `$44` bit 7, so the random numbers are the count of spins in a frame — cycles that
+  NesHawk (and the console) and FCEUX count differently. `dmaCycles: 514` (the console's DMA on an
+  odd cycle) lives to 4 303; nothing tried plays through yet (STATUS §3).
+- Xipo's older run (1163M, FCEU 0.98.25 `.fcm`, on the GoodNES overdump) converted by
+  `src/fcm-to-fm2.ts` (`fceux/xipo-demon-sword-1163.fm2`, captured in `fceux/1163/`) does not
+  play either: it sits on the title. Its first 18 rows are 6782M's: the BizHawk run began from it.
+
+## 3. In step
+
+- FCEUX and the kit agree on the capture's game: `npm run sync` → `off 0: first bad frame 106, bad
+  frames 206 of 22068`, every one the single cell `$0041` (the spinning RNG above, read mid-spin
+  at FCEUX's frame end), back the next frame. But that game is not the TAS (§2): the run for the
+  maps waits on a machine that plays the BizHawk movie through (a subagent's search).
+
+## 4. The levels in the cartridge
+
+- The format: `src/level.ts` (every field with the address that reads it). Ten maps, `$57` = 0…9:
+  a header per map (width and height in screens, six pointers), a grid of screens, each screen a
+  64-byte attribute table and 240 blocks of 2×2 tiles; the field's CHR bank `$DD3C[$57]`.
+- `src/maps.ts` → `out/levels/map-00…09.png` + `maps.json`:
+
+  | n | map `$57` | label | screens | pixels |
+  |---|---|---|---|---|
+  | 1 | 0 | Stage 1-1 | 32×6 | 8192×1440 |
+  | 2 | 1 | Stage 1-2 | 24×8 | 6144×1920 |
+  | 3 | 2 | Stage 2-1 | 3×16 | 768×3840 |
+  | 4 | 3 | Stage 2-2 | 24×8 | 6144×1920 |
+  | 5 | 4 | Stage 3-1 | 4×17 | 1024×4080 |
+  | 6 | 5 | Stage 3-2 | 12×10 | 3072×2400 |
+  | 7 | 6 | Stage 4 | 16×12 | 4096×2880 |
+  | 8 | 7 | Statue room | 1×1 | 256×240 |
+  | 9 | 8 | Blue room 1 | 2×2 | 512×480 |
+  | 10 | 9 | Blue room 2 | 2×2 | 512×480 |
+
+- **Names**: the game names no level. Its only text is STAGE CLEAR, PLAYER READY, MISS MATCH and
+  GAME OVER (PRG `$1AB98-$1AC08`, letters from `$C0`). The stage is `$57 >> 1` (`$DEC1` → `$0210`);
+  after map 6 `$DEA2` branches to the end. Maps 7-9 are rooms entered from a stage and left back to
+  it (`$EF8C`: `$57` from `$0287`); their labels say what they show, not the game's words.
