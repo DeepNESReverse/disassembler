@@ -82,7 +82,7 @@ const TOP_X = SHOP_X + tile(1240 - 48);
 
 const CHAPTERS: [string, Item[][]][] = [
   ['The Skynet base', [[4, ...[3, 2, 1, 0].map((rec) => ({ rec, x: SEWER_UNDER_RUINS }))], [5], [6], [7]]],
-  ['Los Angeles, 1984', [[{ rec: 8, shadeDuring: [9, 10, 11] }, { rec: 9, x: SHOP_X, y: SHOP_Y }, { rec: 10, x: SHOP_X, y: SHOP_Y - 208 }, ...TOP_ROOMS.map((cols, k) => ({ rec: 11, cols, x: TOP_X, shadeDuring: [8, 9, 10], ...(k ? {} : { y: SHOP_Y - 416 }) }))]]],
+  ['Los Angeles, 1984', [[{ rec: 8, shadeDuring: [9, 10, 11] }, { rec: 9, x: SHOP_X, y: SHOP_Y, shadeDuring: [11] }, { rec: 10, x: SHOP_X, y: SHOP_Y - 208, shadeDuring: [11] }, ...TOP_ROOMS.map((cols, k) => ({ rec: 11, cols, x: TOP_X, shadeDuring: [8, 9, 10], ...(k ? {} : { y: SHOP_Y - 416 }) }))]]],
   ['Hot pursuit', [[12]]],
   ['The police station', [[13]]],
   ['Get out of here', [[14]]],
