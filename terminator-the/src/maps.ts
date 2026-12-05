@@ -2,7 +2,9 @@
  * The maps the page shows (its levels), in the game's order (STATUS §4). The game names no level and
  * numbers none: between its parts it shows six story texts (PRG $133F9-$13550; story-texts.ts gives
  * the frame each is shown and the record then). The page's levels are the 17 level records
- * (level.ts), each a map, grouped under the text that comes before them:
+ * (level.ts), each a map, grouped under the text that comes before them and named by its words (the
+ * user's choice, 2026-12-05): "SKYNET BASE", "LOS ANGELES, 1984", "HOT PURSUIT", "POLICE STATION",
+ * "GET OUT OF HERE", "FACTORY"; a text over several records gives "— part n":
  *   "FIGHT YOUR WAY TO THE SKYNET BASE…"        records 0-7  (2029)
  *   "YOU FIND THE TIME MACHINE… LOS ANGELES, 1984" records 8-11
  *   "YOU FIND SARAH, BUT THE TERMINATOR IS IN HOT PURSUIT!" record 12
@@ -33,7 +35,7 @@ export interface PageLevel {
 }
 
 const CHAPTERS: [string, number[][]][] = [
-  ['The Skynet base, 2029', [[3, 2, 1, 0], [4], [5], [6], [7]]],
+  ['The Skynet base', [[3, 2, 1, 0], [4], [5], [6], [7]]],
   ['Los Angeles, 1984', [[8], [9], [10], [11]]],
   ['Hot pursuit', [[12]]],
   ['The police station', [[13]]],

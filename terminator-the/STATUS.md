@@ -57,5 +57,6 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   `story-texts.ts`: frames 692, 6 948, 12 527, 14 902, 16 059; the factory's after `$0F`'s load) and
   numbers nothing. The page's 14 levels (`src/maps.ts`) are grouped by them; the underground records
   0-3 glued one over another (the hero leaves each at its top and comes into the next at its bottom,
-  same x; no shared rows). **Names to be chosen with the user.**
+  same x; no shared rows). Named by the texts' words (the user's choice): The Skynet base (parts
+  1-5), Los Angeles, 1984 (1-4), Hot pursuit, The police station, Get out of here, The factory (1-2).
 - **The hero**: `$05D9/$05DA` his x on the record's map, `$05E6` his screen y (horizontal records).
