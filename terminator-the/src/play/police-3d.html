@@ -48,7 +48,7 @@
   <input id="seek" type="range" min="0" max="1" value="0" style="width:220px">
   <span id="time" style="font-variant-numeric:tabular-nums">…</span>
   <label><input id="follow" type="checkbox" checked> follow</label>
-  <span id="note">drag to turn · wheel to zoom</span>
+  <span id="note">drag to turn · Space + drag to move · wheel to zoom</span>
 </header>
 <div id="view"><div id="world"></div></div>
 <script type="module">
@@ -129,7 +129,7 @@
 
   // The camera: a turn about the world's middle, a tilt, a zoom; the buttons ease to a view, a drag
   // turns freely.
-  let rx = -14, ry = 0, zoom = 0.7, tx = 0;
+  let rx = -14, ry = 0, zoom = 0.7, tx = 0, ty = 0;
   const VIEWS = {
     front: { rx: -14, ry: 0, tx: 0, zoom: 0.7 },
     above: { rx: -62, ry: -18, tx: 0, zoom: 0.62 },
@@ -141,11 +141,12 @@
   // Looking through a room's door: straight at it, close.
   for (const r of ROOMS) VIEWS[r.name] = r.view;
   function apply() {
-    world.style.transform = `scale(${zoom}) rotateX(${rx}deg) rotateY(${ry}deg) translateX(${tx}px) translateZ(${DEPTH / 2}px)`;
+    world.style.transform = `scale(${zoom}) rotateX(${rx}deg) rotateY(${ry}deg) translateX(${tx}px) translateY(${ty}px) translateZ(${DEPTH / 2}px)`;
   }
   function go(name) {
     Object.assign(window, {});
     ({ rx, ry, tx, zoom } = VIEWS[name]);
+    ty = 0;
     // A room behind a passage: the passages (all between the eye and it) faded to see through them.
     passages.forEach((im) => (im.style.opacity = VIEWS[name].through ? '0.15' : '1'));
     for (const b of document.querySelectorAll('[data-view]')) b.classList.toggle('on', b.dataset.view === name);
@@ -157,12 +158,26 @@
   // Turned only while the left button is held: a press elsewhere, a lost capture or a release out
   // of the window ends the turn.
   const stop = () => ((drag = null), world.classList.remove('drag'));
+  // Space held: dragging moves the scene instead of turning it.
+  let space = false;
+  addEventListener('keydown', (e) => {
+    if (e.code !== 'Space') return;
+    e.preventDefault();
+    space = true;
+    view.style.cursor = 'move';
+  });
+  addEventListener('keyup', (e) => {
+    if (e.code !== 'Space') return;
+    space = false;
+    view.style.cursor = '';
+  });
+  addEventListener('blur', () => ((space = false), (view.style.cursor = '')));
   // The browser's own drag of a picture would take the press: never.
   view.addEventListener('dragstart', (e) => e.preventDefault());
   view.addEventListener('pointerdown', (e) => {
     if (e.button !== 0) return;
     e.preventDefault();
-    drag = { x: e.clientX, y: e.clientY, rx, ry };
+    drag = { x: e.clientX, y: e.clientY, rx, ry, tx, ty };
     world.classList.add('drag');
     view.setPointerCapture(e.pointerId);
   });
@@ -171,6 +186,12 @@
   view.addEventListener('pointermove', (e) => {
     if (!drag) return;
     if (!(e.buttons & 1)) return stop();
+    // Space held: the scene moved along (its x, the corridors' way; and up and down), not turned.
+    if (space) {
+      tx = drag.tx + (e.clientX - drag.x) / zoom;
+      ty = drag.ty + (e.clientY - drag.y) / zoom;
+      return apply();
+    }
     ry = drag.ry + (e.clientX - drag.x) * 0.3;
     rx = Math.max(-85, Math.min(30, drag.rx - (e.clientY - drag.y) * 0.3));
     apply();
