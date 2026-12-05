@@ -40,6 +40,7 @@ One folder per game:
 | [`adventures-of-tom-sawyer/`](adventures-of-tom-sawyer) | Lobsterzelda and Alyosha's TAS converted from BizHawk and captured in FCEUX, played on the headless NES in step with it; the game's random numbers count the CPU's idle loops, so FCEUX's game parts from the TAS's — a NesHawk-like timing takes it to the castle. |
 | [`total-recall/`](total-recall) | MESHUGGAH's TAS captured in FCEUX and played on the headless NES in step with it, from the city to the reactor and the ending; the levels next. |
 | [`die-hard/`](die-hard) | ajfirecracker and Coiser's best-ending TAS converted from BizHawk and played on the headless NES in step with FCEUX, from floor 34 to the roof; the floors next. |
+| [`sky-shark/`](sky-shark) | Sky Shark: no TAS exists, so maps only — the levels drawn from the cartridge and checked against the game (/game-v2). |
 
 ## Getting it
 

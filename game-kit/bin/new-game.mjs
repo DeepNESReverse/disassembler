@@ -3,6 +3,8 @@
  * A /game-v2 game's folder from the template (COST.md point 3):
  *
  *   node ~/disassembler/game-kit/bin/new-game.mjs <slug> <rom> <fm2> [--title "Name"] [--author tompa] [--tas 6861M] [--dry-run]
+ *   node ~/disassembler/game-kit/bin/new-game.mjs <slug> <rom> -        (no TAS: maps only — fceux/own-<slug>.fm2,
+ *                                                                       our own pad script, empty to start)
  *
  * Writes ~/disassembler/<slug>/ (refuses if it exists):
  *   game.json            slug, title, the ROM read in place, the movie, the machine's flags for the
@@ -73,7 +75,12 @@ const PRG_RAM_BOARDS = new Set([1, 4, 5, 10, 16, 19, 21, 23, 24, 25, 26, 69, 73,
 const openBus = !PRG_RAM_BOARDS.has(mapper);
 
 // ---------------------------------------------------------------- the movie
-const fm2Text = readFileSync(resolve(fm2Arg.replace(/^~(?=\/)/, homedir())), 'utf8');
+// No TAS ('-'): our own movie, an .fm2 with the cartridge's header and no rows yet — the pad script the
+// game's own tools write (Run plays it like a TAS; an empty one is power-on and no pads).
+const noTas = fm2Arg === '-';
+const ownMovie = () =>
+  `version 3\nemuVersion 22020\nrerecordCount 0\npalFlag 0\nromFilename ${basename(romPath).replace(/\.nes$/i, '')}\nromChecksum base64:${md5Body.toString('base64')}\nguid 00000000-0000-0000-0000-000000000000\nfourscore 0\nmicrophone 0\nport0 1\nport1 0\nport2 0\nFDS 0\nNewPPU 0\ncomment author our own pad script (no TAS of this game exists), game-kit new-game.mjs\n`;
+const fm2Text = noTas ? ownMovie() : readFileSync(resolve(fm2Arg.replace(/^~(?=\/)/, homedir())), 'utf8');
 const header = {};
 let frames = 0, pad2 = 0, resets = 0;
 for (const line of fm2Text.split('\n')) {
@@ -89,8 +96,8 @@ for (const line of fm2Text.split('\n')) {
 }
 const sum = header.romChecksum?.replace(/^base64:/, '');
 const sumOk = sum ? Buffer.from(sum, 'base64').equals(md5Body) : null;
-const author = opt('--author', basename(fm2Arg).split('-')[0].toLowerCase());
-const fm2Name = basename(fm2Arg).toLowerCase().startsWith(`${author.toLowerCase()}-`) ? basename(fm2Arg) : `${author.toLowerCase()}-${slug}.fm2`;
+const author = noTas ? 'own' : opt('--author', basename(fm2Arg).split('-')[0].toLowerCase());
+const fm2Name = noTas ? `own-${slug}.fm2` : basename(fm2Arg).toLowerCase().startsWith(`${author.toLowerCase()}-`) ? basename(fm2Arg) : `${author.toLowerCase()}-${slug}.fm2`;
 
 // ---------------------------------------------------------------- the title
 function titleOf() {
@@ -189,7 +196,7 @@ proved by an experiment in \`src/experiments/\` or a kit tool (\`libs/kit/src/\`
   - The whole file: SHA-1 \`${hash('sha1', rom)}\`, MD5 \`${hash('md5', rom)}\`.
   - PRG+CHR: SHA-1 \`${hash('sha1', body)}\`, MD5 \`${hash('md5', body)}\`.
   - The machine: ${openBus ? '`openBus` on (this board has no PRG RAM at `$6000-$7FFF` in FCEUX)' : 'the kit\'s defaults (FCEUX gives this board PRG RAM)'}.
-- **The TAS**: \`fceux/${fm2Name}\`${opt('--tas') ? ` — TASVideos [${opt('--tas')}](https://tasvideos.org/${opt('--tas')})` : ''}, by ${opt('--author', author)}.
+${noTas ? `- **No TAS** of this game exists (TASVideos: no publication, no submission; ${today}). Maps only: the\n  levels drawn from the cartridge and checked against the game, which is driven by our own pad script\n  \`fceux/${fm2Name}\` (empty to start) and pokes on the headless NES. No Run chapter.\n` : ''}- **The ${noTas ? 'pad script' : 'TAS'}**: \`fceux/${fm2Name}\`${opt('--tas') ? ` — TASVideos [${opt('--tas')}](https://tasvideos.org/${opt('--tas')})` : ''}${noTas ? '' : `, by ${opt('--author', author)}`}.
   - ${frames} frames${resets ? `, ${resets} soft reset(s)` : ''}${pad2 ? `, pad 2 pressed on ${pad2} frames` : ''}${header.fourscore === '1' ? ', four score on' : ''}; rerecords ${header.rerecordCount ?? '?'}; emulator ${header.emuVersion ?? '?'}.
   - Its romChecksum ${sum ? `\`${header.romChecksum}\`` : '(none)'}: ${sumOk === null ? 'not given' : sumOk ? '**this cartridge\'s PRG+CHR**' : '**NOT this cartridge\'s PRG+CHR** — find the dump the TAS lists before the capture'}.
   - The ROM it names: ${header.romFilename ?? '(none)'}.
@@ -207,7 +214,8 @@ for (const [rel, text] of files) {
   writeFileSync(resolve(dir, rel), text);
 }
 mkdirSync(resolve(dir, 'fceux'), { recursive: true });
-copyFileSync(resolve(fm2Arg.replace(/^~(?=\/)/, homedir())), resolve(dir, 'fceux', fm2Name));
+if (noTas) writeFileSync(resolve(dir, 'fceux', fm2Name), fm2Text);
+else copyFileSync(resolve(fm2Arg.replace(/^~(?=\/)/, homedir())), resolve(dir, 'fceux', fm2Name));
 mkdirSync(resolve(dir, 'libs'), { recursive: true });
 // Relative links when the game sits beside the kit (the repo), absolute ones elsewhere (a trial).
 const kitFrom = (d) => (resolve(d, '..') === resolve(KIT, '..') ? '../game-kit' : KIT);
@@ -222,7 +230,9 @@ if (existsSync(resolve(KIT, 'node_modules'))) symlinkSync(kitFrom(dir) === KIT ?
 const readme = resolve(REPO, 'README.md');
 const rd = readFileSync(readme, 'utf8');
 if (!rd.includes(`[\`${slug}/\`](${slug})`)) {
-  const row = `| [\`${slug}/\`](${slug}) | ${opt('--author', author)}'s TAS of ${title}; the capture, the sync and the levels next (/game-v2). |\n`;
+  const row = noTas
+    ? `| [\`${slug}/\`](${slug}) | ${title}: no TAS exists, so maps only — the levels drawn from the cartridge and checked against the game (/game-v2). |\n`
+    : `| [\`${slug}/\`](${slug}) | ${opt('--author', author)}'s TAS of ${title}; the capture, the sync and the levels next (/game-v2). |\n`;
   const at = rd.indexOf('\n## Getting it');
   writeFileSync(readme, rd.slice(0, at).replace(/\n*$/, '\n') + row + rd.slice(at));
 }
