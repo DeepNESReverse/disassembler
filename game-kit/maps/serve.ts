@@ -8,9 +8,15 @@
  * game's modules (TypeScript stripped); /libs/… the game's libraries (libs/kit, libs/nes,
  * libs/maps-run); /xrom-libs/nes/… the NES library's palette and @xromdev/apu (older players' paths).
  * The game's launch.json entry (bin/new-game.mjs writes it) runs this with its port.
+ *
+ * game.json `maps.seams: true` (off by default; The Terminator): POST /seams — the maps moved by eye
+ * on the page ({ "<piece id>": { dx, dy } }) — writes the game's seams.json, lays the maps anew
+ * (`maps.mapsScript`, default src/maps.ts) and answers, then re-packs the run in the background
+ * (libs/kit/maps/take-pack.ts; one at a time, the last save wins).
  */
 import { createServer, type ServerResponse } from 'node:http';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import { extname, resolve, sep } from 'node:path';
 import { stripTypeScriptTypes } from 'node:module';
 import { romFile } from '../src/rom.ts';
@@ -43,12 +49,44 @@ function file(res: ServerResponse, root: string, rel: string) {
 
 export function serveMaps(port?: number) {
   const g = game();
-  const cfg = (g.maps ?? {}) as { port?: number; levels?: string; index?: string };
+  const cfg = (g.maps ?? {}) as { port?: number; levels?: string; index?: string; seams?: boolean; mapsScript?: string };
   const repo = g.dir;
   const xrom = resolve(repo, 'libs/nes');
   const at = port ?? cfg.port ?? 4300;
+  const node = (script: string) => [process.execPath, ['--experimental-strip-types', '--no-warnings', script]] as const;
+  let packing: ChildProcess | null = null;
+  let again = false;
+  const pack = () => {
+    if (packing) return void (again = true);
+    const [bin, args] = node('libs/kit/maps/take-pack.ts');
+    packing = spawn(bin, args, { cwd: repo, stdio: 'ignore' });
+    packing.on('exit', () => {
+      packing = null;
+      console.log('seams: the run re-packed');
+      if (again) (again = false), pack();
+    });
+  };
   createServer((req, res) => {
     const p = new URL(req.url ?? '/', 'http://localhost').pathname;
+    if (cfg.seams && p === '/seams' && req.method === 'POST') {
+      let body = '';
+      req.on('data', (c) => (body += c));
+      req.on('end', () => {
+        try {
+          const seams = JSON.parse(body) as Record<string, { dx: number; dy: number }>;
+          for (const [id, v] of Object.entries(seams))
+            if (!/^[\w-]+$/.test(id) || !Number.isInteger(v?.dx) || !Number.isInteger(v?.dy)) throw new Error(`bad seam ${id}`);
+          writeFileSync(resolve(repo, 'seams.json'), JSON.stringify(seams, null, 1) + '\n');
+          const [bin, args] = node(cfg.mapsScript ?? 'src/maps.ts');
+          execFileSync(bin, args, { cwd: repo, stdio: 'ignore' });
+          pack();
+          send(res, 200, 'saved; the run re-packs in the background');
+        } catch (e) {
+          send(res, 400, String((e as Error).message));
+        }
+      });
+      return;
+    }
     if (p === '/' || p === '/index.html') return send(res, 200, readFileSync(inGame(cfg.index ?? 'src/play/index.html')), TYPES['.html']);
     if (p.startsWith('/levels/')) return file(res, inGame(cfg.levels ?? 'out/levels'), p.slice('/levels'.length));
     if (p === '/rom') return send(res, 200, romFile(), 'application/octet-stream');

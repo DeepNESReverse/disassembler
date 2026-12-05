@@ -33,6 +33,7 @@ of the maps page (6 commits, nothing links it); `xrom-maps-run` (here in `libs/m
 | `src/experiments/` | the common experiments (their README) |
 | `maps/take-pack.ts` + the game's `place(f)` | the run packed for the maps page (`maps/layout.ts`) |
 | game.json `maps.chrRam: true` | a CHR RAM cart (no CHR ROM, e.g. The Blues Brothers): the take carries the 8 KB of CHR RAM per frame as changed bytes, the page draws from it, public.ts writes no cart.bin.gz |
+| game.json `maps.seams: true` | the maps page takes POST /seams (the maps moved by eye in the workshop, `{ "<piece id>": { dx, dy } }`): the game's seams.json, its src/maps.ts run anew, the run re-packed in the background (The Terminator's player.js has the page side) |
 | `maps/adapter.js` | the default run adapter of the maps page (the PPU drawn from the take) + the slider's section marks |
 | `maps/serve.ts` | the game's maps page on its port (`launch.json` "maps-&lt;slug&gt;") |
 | `maps/public.ts`, `maps/previews.ts`, `maps/vgmaps.py` | xrom's static maps (no ROM), the chapter cards' pictures, VGMaps' copies |
