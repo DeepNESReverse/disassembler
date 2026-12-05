@@ -1,8 +1,7 @@
 /**
  * Where a frame of AKheon's run is on the maps (the game's part of the kit's take-pack, /game-v2).
  *
- * The page level: the record `$0537` (maps.ts placeOf), once its loader has run — the level's
- * pointers stand in `$15/$16` (the dictionary) and `$05BF/$05C0` (the columns): before the first
+ * The page level: the record `$0537` (maps.ts placeOf), once a level is loaded (COLUMN_TABLES); before the first
  * load (the title, the first story text) `$0537` is 0 but nothing is loaded. Shown: rendering on and
  * more than 30 % of the field's tiles are the map's (MATCH) at the camera (camera.ts: `$0738/$0739` moved to
  * the field's scroll). The hero: `$05D9/$05DA` his x on the record's map, `$05E6` his screen y
@@ -22,6 +21,13 @@ import type { MapData } from './render.ts';
  */
 const MATCH = 0.3;
 
+/**
+ * A level is loaded once `$05BF/$05C0` holds some record's column table (power-on leaves `$ADD6`
+ * there until frame 742). Not "this record's": in the TAS's ladder skip the loader puts record 1's
+ * pointers in while `$0537` is 2 and the screen stays record 2's (frames 2 508-2 678: the climb).
+ */
+const COLUMN_TABLES = new Set(Array.from({ length: 17 }, (_, i) => record(i).columns));
+
 export function createPlace({ m, fieldMatch }: PlaceContext): (f: number) => Place {
   const maps = new Map<PageLevel, MapData>();
   const mapOf = (l: PageLevel) => {
@@ -34,7 +40,7 @@ export function createPlace({ m, fieldMatch }: PlaceContext): (f: number) => Pla
     const p = rec < 17 ? placeOf(rec) : null;
     if (!p) return { n: 0, shown: false, x: 0, y: 0 };
     const rc = record(rec);
-    const loaded = (r[0x15] | (r[0x16] << 8)) === rc.dict && (r[0x5bf] | (r[0x5c0] << 8)) === rc.columns;
+    const loaded = COLUMN_TABLES.has(r[0x5bf] | (r[0x5c0] << 8));
     if (!loaded) return { n: 0, shown: false, x: 0, y: 0 };
     const n = p.level.n;
     const cam = cameraOf(m as never, rec);
