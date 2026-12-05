@@ -9,8 +9,10 @@ import { ppuRun, sectionTicks, fetchJson, SECTION_TICKS_CSS, LEVELS, PUBLIC } fr
 const MAPS = (await fetchJson('maps.json')).levels;
 const MARKS = await fetchJson('run-marks.json');
 // Marks the take cannot give (it marks only frames on the map): in "Los Angeles, 1984" (record 11) the
-// TAS climbs out of a ladder through a wall and the next room's graphics come out garbled (AKheon's
-// notes to 1725M); src/check.ts: frames 11 579-11 784 under 1 % of the map, 11 785 on it again.
+// game never draws the second room (columns 32-63): the nametable keeps record 10's last screen (the
+// escalator, "ROOF 4") and shows it with record 11's tiles (frame 11 678). Why it skips the drawing
+// after the TAS's short way down the ladder is not known. src/check.ts: frames 11 579-11 784 under
+// 1 % of the map, 11 785 on it again. The room itself is on the map from the cartridge (record-0b-256).
 const NOTES = { 'Los Angeles, 1984': [['glitch: the room garbled', 11579], ['the room drawn again', 11785]] };
 if (MARKS?.sections)
   for (const [label, add] of Object.entries(NOTES)) {

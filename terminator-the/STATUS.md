@@ -36,7 +36,7 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
 
 - **The records** (`src/level.ts`, `src/experiments/level-records.ts`): 17 level records of 40 bytes
   at PRG `$002F6`, read by the loader at `$E7F5`; the TAS loads all 17 in order (record `$0B` four
-  times: the TAS's glitch, garbage on screen, frames 11 578-12 476). `$0537` = the record's number
+  times: its four rooms, shown one at a time — the camera at 0, 256, 512, 768+; maps.ts TOP_ROOMS). `$0537` = the record's number
   (its byte +7): the page's level cell (game.json `maps.levelCell` "537"; `$001E` of §2 is the
   record's byte +21, the high byte of a pointer).
 - **A column** (`$C6C4`, `$C868`): a relative word table at the record's +10, the column's bits MSB
@@ -52,7 +52,12 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   **20 084 of 22 332 frames in play at 90 % or more**; the rest: the loads between records (17-33
   frames each), the title before the first load, record 3's first 170 frames (columns not drawn yet
   after the jump in), the drives `$05-$07` (parallax: the ground scrolls apart from the fence),
-  record `$0B`'s glitch, a few frames of `$0D` (85 %).
+  record `$0B`'s second room, a few frames of `$0D` (85 %).
+- **Record `$0B`'s second room in the TAS** (frames 11 579-11 784): the game does not draw its columns
+  (32-63); the nametable keeps record `$0A`'s last screen (the escalator, "ROOF 4": 32 of 64 nametable
+  columns are record `$0A`'s whole, frame 11 700) under record `$0B`'s tiles — garbage on screen. Not
+  known why the drawing is skipped (the user, 2026-12-05: the TAS only takes a short way down to a
+  ladder; in a longplay the room looks as the cartridge has it). The map draws it from the cartridge.
 - **No level names**: the game shows six story texts between its parts (PRG `$133F9-$13550`,
   `story-texts.ts`: frames 692, 6 948, 12 527, 14 902, 16 059; the factory's after `$0F`'s load) and
   numbers nothing. The page's 14 levels (`src/maps.ts`) are grouped by them; the underground records
