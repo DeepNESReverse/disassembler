@@ -27,8 +27,49 @@ const MATCH = 0.3;
  */
 const COLUMN_TABLES = new Set(Array.from({ length: 17 }, (_, i) => record(i).columns));
 
+/**
+ * Rooms the TAS shows undrawn (the user, 2026-12-05: "a normal run, not the garbage"): after its short
+ * ways down the game leaves the room's columns undrawn — record 11's second room shows record 10's
+ * last screen under record 11's tiles (frames 11 579-11 784), record 3's first room comes in half
+ * drawn (2 679-2 850, until the scrolling has drawn it). Played by hand, the game draws them as the
+ * cartridge has them (STATUS §6, src/experiments/snapshots-check.ts). On these frames the packed
+ * field is the cartridge's room at the camera (the kit's `patch`); the sprites, the status bar and
+ * the run itself stay as the TAS has them.
+ */
+const UNDRAWN: { rec: number; from: number; to: number }[] = [
+  { rec: 11, from: 11579, to: 11784 },
+  { rec: 3, from: 2679, to: 2850 },
+];
+
+/** The record's tiles and palette groups at camera (x, y) written into the packed nametables. */
+function fieldFromMap(m: { lineX: ArrayLike<number>; lineY: ArrayLike<number> }, rec: number, cam: { x: number; y: number }) {
+  const map = decoded[rec];
+  const planeX = m.lineX[140];
+  const planeY = (((m.lineY[140] - 140) % 480) + 480) % 480;
+  return (state: Uint8Array, nt: number) => {
+    for (let r = 0; r < 26; r++) {
+      const wy = cam.y + r * 8;
+      const my = wy >> 3;
+      if (my < 0 || my >= map.h) continue;
+      const py = (planeY + FIELD_TOP + r * 8 - (wy & 7) + 480) % 480;
+      const tp = py >= 240 ? 2 : 0;
+      const row = (py % 240) >> 3;
+      for (let k = cam.x >> 3; k <= (cam.x >> 3) + 32; k++) {
+        if (k < 0 || k >= map.w) continue;
+        const px = (planeX + k * 8 - cam.x + 512) & 511;
+        const base = nt + (tp | (px >> 8)) * 0x400;
+        const cx = (px & 255) >> 3;
+        state[base + row * 32 + cx] = map.tiles[my * map.w + k];
+        const a = base + 0x3c0 + (row >> 2) * 8 + (cx >> 2);
+        const shift = ((row & 2) << 1) | (cx & 2);
+        state[a] = (state[a] & ~(3 << shift)) | (map.group[my * map.w + k] << shift);
+      }
+    }
+  };
+}
+
 export function createPlace({ m, fieldMatch }: PlaceContext): (f: number) => Place {
-  return () => {
+  return (f) => {
     const r = m.ram;
     const rec = r[0x537];
     if (rec >= 17 || !COLUMN_TABLES.has(r[0x5bf] | (r[0x5c0] << 8))) return { n: 0, shown: false, x: 0, y: 0 };
@@ -42,8 +83,9 @@ export function createPlace({ m, fieldMatch }: PlaceContext): (f: number) => Pla
     // Record 3's first frames (2 679-2 682) stand at x 256, then 0: the game's own camera (the word
     // and the field's scroll agree), not an error of the map.
     const x = p.left + cam.x;
-    if (!(m.lineMask[140] & 0x08) || fieldMatch(decoded[rec], cam.x, cam.y) <= MATCH) return { n, shown: false, x: 0, y: 0 };
+    const undrawn = UNDRAWN.some((u) => u.rec === rec && f >= u.from && f <= u.to);
+    if (!(m.lineMask[140] & 0x08) || (!undrawn && fieldMatch(decoded[rec], cam.x, cam.y) <= MATCH)) return { n, shown: false, x: 0, y: 0 };
     const hero: [number, number] | null = rc.mode ? null : [p.left + (r[0x5d9] | (r[0x5da] << 8)), p.top + r[0x5e6] - FIELD_TOP];
-    return { n, shown: true, x, y, hero, section: rec };
+    return { n, shown: true, x, y, hero, section: rec, ...(undrawn ? { patch: fieldFromMap(m, rec, cam) } : {}) };
   };
 }
