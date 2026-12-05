@@ -111,3 +111,9 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   corridor's door (x 1520) take the same corner of the building (x 1456-1660, depth −200…0, each room
   as large as its door): one goes through the other. With the walls set the passage's length (256)
   apart — an assumption, the game sets no such distance — the doors stand too close for both rooms.
+- **Every door gone into headless** (src/experiments/room-shots.ts; the hero is object 0: x $0659/$064D,
+  y $0671, on screen $0521; put at a door, Up held): start half 225↑ desk, 993↑ fire, 497↓ cabinets,
+  1521↓ fire, 481↑ ↔ 1505↑ stairs, 1009↓ ↔ other 465↑ stairs; other half 225↑ cabinets, 993↑ cabinets,
+  1505↑ fire, 497↓ / 1009↓ / 1521↓ desk; the lifts 728↑ ↔ 728↑; the passages' doors (222): portraits
+  and lift desk, burning door cabinets. Each room's screen taken with its things (the hearts differ
+  door to door): out/levels/rooms/*.png + rooms.json, drawn behind its door in the 3D sketch.

@@ -425,6 +425,16 @@
     roomByDoor.set(key, r);
     return r;
   }
+  // Every door into a room, gone into headless (src/experiments/room-shots.ts: the hero put at each
+  // door, Up held, the room's screen taken with the things lying in it, the hero out of the picture):
+  // out/levels/rooms/rooms.json — each door its own room's picture.
+  const shots = (await (await fetch('/levels/rooms/rooms.json', { cache: 'no-store' })).json().catch(() => [])) ?? [];
+  for (const { key, type, src: pic } of shots) {
+    const d = ALL_DOORS.find((q) => doorKey(q) === key);
+    if (!d) continue;
+    if (!roomPics[key]) roomPics[key] = { type, pic: `/levels/${pic}` };
+    addRoom(d, type);
+  }
   for (const { a, b } of links) {
     const room = ROOM_NAMES.includes(a.place) ? a : ROOM_NAMES.includes(b.place) ? b : null;
     if (!room) continue;
