@@ -16,6 +16,10 @@
 //     views: { name: { rx, ry, zoom, at: [x, y, z] } },  // (optional) buttons
 //   });
 //
+// Inside a maps page's run (the page opened with ?remote, in an iframe over the map): no header of its
+// own; the frame to show comes from the maps page — postMessage({ xromFrame: f }) — so the scene goes
+// with the main run frame for frame.
+//
 // The page: drag turns, Space + drag moves, the wheel zooms; ▶ Run plays the take over the level's
 // span; "follow" keeps the hero's frame in the middle. Served by the kit's maps server (serve.ts):
 // the pictures from /levels/, the take through the adapter (ppuRun). The police station's page
@@ -51,6 +55,8 @@ export async function mountScene3d(cfg) {
     <span id="note">drag to turn · Space + drag to move · wheel to zoom</span></header>
     <div id="view"><div id="world"></div></div>`;
   const $ = (id) => document.getElementById(id);
+  const remote = new URLSearchParams(location.search).has('remote');
+  if (remote) document.querySelector('header').style.display = 'none';
   const world = $('world'), view = $('view');
 
   const maps = (await fetchJson('maps.json')).levels;
@@ -143,6 +149,16 @@ export async function mountScene3d(cfg) {
     if (follow.checked) (tx = -X(cx)), (ty = -Y(cy)), (tz = -p.z), (zoom = Math.max(zoom, 1.2)), apply();
   }
   seek.oninput = () => ((f = Number(seek.value)), run.seek(f), place());
+  // Driven by the maps page: the next frame applied, any other sought.
+  if (remote)
+    addEventListener('message', (e) => {
+      const g = e.data?.xromFrame;
+      if (typeof g !== 'number' || g < 1) return;
+      if (g === f + 1) run.apply(g);
+      else if (g !== f) run.seek(g);
+      f = g;
+      place();
+    });
   playBtn.onclick = () => ((playing = !playing), (playBtn.textContent = playing ? '❚❚ Pause' : '▶ Run'));
   let last = performance.now(), debt = 0;
   (function tick(t) {
