@@ -42,6 +42,12 @@ TMNT II/III, Thexder, Front Line ran with `lazyClear: false`, `loopyY: false`, `
 - **A BizHawk movie** (`.bk2`) converted to `.fm2`: NesHawk reaches the first pad read a frame earlier
   (`LEAD=1`, Bart) and may count a frame more where a stage loads (Predator: `MEND=row:k`, twice in
   48 618 frames). `predator/src/bk2-to-fm2.ts`, `shift-search.ts`, `shift-play.ts`.
+  **Not always**: Defenders of Dynatron City's NesHawk movie needs **no** lead frame (`LEAD=0`). With
+  the default `LEAD=1` FCEUX and the headless NES agree frame for frame (sync.ts: 0 bad) on a game that
+  is not the TAS's — the hero stuck on the first street. sync.ts compares FCEUX with this NES, never
+  with BizHawk: **after the capture, check that the run goes where the TAS goes** (its levels in the
+  author's notes / the publication's length, the level cell's sequence with `replay.ts --watch`), and
+  try `--off -1/1` (`defenders-of-dynatron-city/src/experiments/mend-play.ts`) when it doesn't.
 - `Run.follow()` (FCEUX's RAM laid over this NES's) is a last resort: Bad Dudes' picture froze.
 
 A new FCEUX quirk goes into `src/machine.ts` **behind a new flag, off by default**, with a row here;

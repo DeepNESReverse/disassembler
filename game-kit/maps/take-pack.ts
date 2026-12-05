@@ -44,7 +44,7 @@ export interface PackOptions {
 
 export async function packTake(opts: PackOptions = {}) {
   const g = game();
-  const cfg = (g.maps ?? {}) as { place?: string; fieldTop?: number; source?: string; chrRam?: boolean };
+  const cfg = (g.maps ?? {}) as { place?: string; fieldTop?: number; source?: string; chrRam?: boolean; spansPerVisit?: boolean };
   const out = resolve(opts.out ?? inGame('out/levels'));
   const FIELD_TOP = opts.fieldTop ?? cfg.fieldTop ?? 0;
   const run = new Run();
@@ -158,6 +158,13 @@ export async function packTake(opts: PackOptions = {}) {
   let lastN = 0;
   let shownFrames = 0;
   const spanOf = new Map<number, [number, number]>();
+  // game.json `maps.spansPerVisit` (Defenders of Dynatron City, 2026-12-05): a span for each visit
+  // of a level (the run back on a street it left), not one from its first frame to its last shown
+  // one — run-page.js finds the level of a frame by the span holding it, so one span over several
+  // visits covers the levels between them. A visit opens where `n` turns to another level; it ends
+  // at its last shown frame; visits with no shown frame are left out. Off: as before.
+  const perVisit = cfg.spansPerVisit === true;
+  const visits: [number, number, number, boolean][] = [];
   const sectionStarts = new Map<number, Map<number, number>>();
   const put16 = (i: number, v: number) => ((cur[i] = v & 255), (cur[i + 1] = (v >> 8) & 255));
   const started = Date.now();
@@ -168,6 +175,7 @@ export async function packTake(opts: PackOptions = {}) {
     const n = p.n;
     state[0] = n;
     if (n && !spanOf.has(n)) spanOf.set(n, [f, f]);
+    if (perVisit && n && (!visits.length || visits[visits.length - 1][0] !== n)) visits.push([n, f, f, false]);
     state[12] = runs;
     const planeX = m.lineX[SNAP_LINE];
     const planeY = (((m.lineY[SNAP_LINE] - SNAP_LINE) % 480) + 480) % 480;
@@ -191,6 +199,7 @@ export async function packTake(opts: PackOptions = {}) {
     } else {
       shownFrames++;
       spanOf.set(n, [spanOf.get(n)![0], f]);
+      if (perVisit && visits.length) (visits[visits.length - 1][2] = f), (visits[visits.length - 1][3] = true);
       if (p.section !== undefined) {
         if (!sectionStarts.has(n)) sectionStarts.set(n, new Map());
         const starts = sectionStarts.get(n)!;
@@ -221,7 +230,9 @@ export async function packTake(opts: PackOptions = {}) {
   writeFileSync(
     resolve(out, 'run-marks.json'),
     JSON.stringify({
-      spans: [...spanOf].map(([n, [a, b]]) => [n, a, b]).sort((p, q) => p[1] - q[1]),
+      spans: perVisit
+        ? visits.filter((v) => v[3]).map(([n, a, b]) => [n, a, b])
+        : [...spanOf].map(([n, [a, b]]) => [n, a, b]).sort((p, q) => p[1] - q[1]),
       sections: Object.fromEntries([...sectionStarts].map(([n, s]) => [n, [...s].sort((p, q) => p[1] - q[1])])),
     }) + '\n',
   );
