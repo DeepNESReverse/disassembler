@@ -33,7 +33,43 @@
   },
   "finish": {
     "previews": {
-      "runFrom": 600
+      "runFrom": 600,
+      "mapsCard": {
+        "canvas": [
+          2048,
+          1152
+        ],
+        "scale": 0.5,
+        "quality": 82,
+        "pieces": [
+          {
+            "src": "chapter-1.png",
+            "crop": [
+              300,
+              0,
+              1020,
+              1152
+            ],
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "src": "chapter-3.png",
+            "crop": [
+              60,
+              0,
+              1020,
+              1152
+            ],
+            "at": [
+              1028,
+              0
+            ]
+          }
+        ]
+      }
     },
     "vgmaps": true
   }

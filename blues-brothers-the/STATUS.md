@@ -106,3 +106,44 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   5323, 1938 at 8379, 1870 at 13082).
 - TASVideos' forum on the run (topic 8738): "I thought it desynced too"; "what you did with the first
   stage" — the same skip, so the run on this NES is the published one.
+
+## 5. The local xrom (finish.mjs, 2026-12-05)
+
+- `finish.mjs`: take (12 736 of 13 208 frames on the maps, CHR RAM carried), public take.pack.gz
+  263 KB, 5 maps repacked (577 → 247 KB), run.mp4 + maps.webp (game.json `finish.previews.mapsCard`:
+  chapters 1 and 3), VGMaps copies + `posts/vgmaps/xrom-maps-blues-brothers-the.zip` (0.61 MB, made,
+  not sent), build, seo-check 0 errors / 0 warnings. Chapters on xrom: Run and Maps.
+- The card art: `src/art.ts` — the title (power-on, Start on frames 200-202, frame 320; the TAS skips
+  it) on its background layer for the logo, Jake (OAM 0-7, `experiments/title-layers.ts`), the cover
+  from the TAS's frame 4000 (chapter 3), og.png with chapters 1 and 3.
+- games.ts: year 1991 and developer Titus from the licence screen ("SOFTWARE COPYRIGHT 1991 TITUS
+  SOFTWARE CORP."); Wikipedia's article on the game says September 1992 (US release) — the user's call.
+  Titus' bio added to bios.ts, `checked: false`.
+
+## 6. Debt (the user, 2026-12-05): objects and cheats
+
+- **Objects** (§5 of the checklist): not started. Leads: the object slots start at `$03E6`-`$03F8`,Y
+  (the hero is slot 0 of two, `$B578` loads them); the chapter's objects come from bank 6 tables
+  indexed by `$37` beside the map tables at `$B477`.
+- **Cheats** (§6): not started — GameHacking.org / Game Genie codes first, then ours (lives `$0428`,X,
+  the exit test `$E52E` for a chapter skip).
+
+## 7. What this run cost (/game-v2, 2026-12-05)
+
+Measured from the session's transcript and its subagents' (turns = model calls, context = tokens read
+per call), from the link to the xrom build:
+
+| Part | Turns | Mean / peak context | Tokens read | Output |
+|---|---|---|---|---|
+| Main session | 192 | 173k / 270k | 33.3 M | 86k |
+| Subagent: the TAS's start (first 1, fceuxClock) | 71 | 121k / 171k | 8.6 M | 58k |
+| Subagent: the maps (level.ts, render, check) | 87 | 152k / 228k | 13.2 M | 75k |
+| Subagent: the kit's `maps.chrRam` | 30 | 108k / 135k | 3.3 M | 19k |
+| Subagent: Titus' bio | 3 | 62k / 64k | 0.2 M | 1k |
+| **All** | **383** | | **58.5 M** | **238k** |
+
+About $16-19 at COST.md's ratio ($0.28-0.32 per million read); ~1.7 h of active model time, 3.4 h
+of wall clock with the user's answers. Against COST.md's table (Tom Sawyer $27 … Punisher $103, mean
+context 199-493k) and Sky Shark ($27-30, 92.7 M, maps only): a TAS game with run + maps for about
+60% of Sky Shark's tokens, the main context under 270k all the way (no /compact needed). Objects
+and hacks are not in it (§6).
