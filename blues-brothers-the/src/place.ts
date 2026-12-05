@@ -19,13 +19,17 @@ export function createPlace({ m, fieldMatch }: PlaceContext): (f: number) => Pla
   const maps: MapData[] = CHAPTERS.map(decodeMap);
   let prev: Uint8Array | null = null;
   let prev2: Uint8Array | null = null;
+  let ended = false;
   return () => {
     const now = m.ram.slice();
     const r = prev ?? now;
     const r2 = prev2 ?? r;
     prev2 = prev;
     prev = now;
-    const n = Math.min(now[0x37], 4) + 1;
+    // `$37` = 6 is also the text screens before the title (frames 16-19, 41-54; experiments/early-37.ts):
+    // it is the band screen only after the ending (5).
+    if (now[0x37] === 5) ended = true;
+    const n = now[0x37] > 6 || (now[0x37] === 6 && !ended) ? 0 : Math.min(now[0x37], 4) + 1;
     const ch = r[0x37];
     if (r[0x1a] !== 7 || ch > 4 || ch + 1 !== n || !(m.lineMask[120] & 0x08)) return { n, shown: false, x: 0, y: 0 };
     const cam = shownCamera(m.lineX[0], m.lineY[0], cameraOf(r2), cameraOf(r), cameraOf(now));

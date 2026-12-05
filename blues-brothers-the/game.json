@@ -27,6 +27,7 @@
     "levelWord": "level",
     "fieldTop": 0,
     "levelCell": "",
+    "chrRam": true,
     "place": "src/place.ts",
     "player": "src/play/player.js"
   },
