@@ -230,21 +230,23 @@ Objects; no console errors.
 
 ## 8. What this run cost (/game-v2, 2026-12-05)
 
-From this session's transcript and its subagents' (turns = model calls, context = tokens read per call):
+From this session's transcript and its subagents' (turns = model calls, context = tokens read per call),
+the mend of the TAS and its redo included:
 
 | Part | Turns | Mean / peak context | Tokens read | Output |
 |---|---|---|---|---|
-| Main session (link → xrom) | 231 | 234k / 361k | 54.1 M | 127k |
+| Main session (link → xrom, then the mend) | 292 | 269k / 446k | 78.8 M | 170k |
 | Subagent: street format, decoder | 71 | 141k / 212k | 10.0 M | 58k |
 | Subagent: city, exits, city map | 95 | 177k / 275k | 16.8 M | 65k |
-| Subagent: objects | 143 | 204k / 301k | 29.2 M | 100k |
-| Subagent: hacks | 158 | 196k / 307k | 31.1 M | 99k |
-| Subagent: Lucasfilm Games bio | 2 | 15k / 25k | 0.0 M | 5k |
-| **All** | **700** | | **141.2 M** | **457k** |
+| Subagent: objects (twice) | 167 | 221k / 337k | 36.9 M | 120k |
+| Subagent: hacks (twice) | 205 | 230k / 376k | 47.3 M | 136k |
+| Subagent: mend the TAS | 19 | 87k / 101k | 1.7 M | 13k |
+| Subagents: the Lucasfilm Games bio, a page read | 4 | | 0.0 M | 8k |
+| **All** | **853** | | **191.6 M** | **573k** |
 
-About $40-45 at COST.md's ratio ($0.28-0.32 per million read). Model time ~1.5 h (calls less than 10
-min apart); wall clock 3.1 h from the link to the local xrom, the user's answers included. The whole
-/game (TAS, sync 0 frames off, 68 maps + two joined cities, objects, hacks, finish) — against COST.md's
-/game runs ($27-103, 295-825 turns) it sits by Battletoads & Double Dragon ($37) and under Total Recall
-($56); Sky Shark (maps only, no TAS) was 355 turns, 92.7 M, ~$27-30. No /compact was done: the main
-session's peak stayed at 361k because the long searches went to subagents.
+About $54-61 at COST.md's ratio ($0.28-0.32 per million read). Model time ~2.2 h (calls less than 10
+min apart); wall clock 3.9 h from the link, the user's answers included. Before the mend (the first
+pass on the desynced movie): 700 turns, 141 M, ~$40-45 — the wrong lead frame cost ~50 M tokens
+(~$15): a recapture, the run packed again, objects and hacks redone. Against COST.md's /game runs
+($27-103, 295-825 turns) it sits by Total Recall ($56); Sky Shark (maps only, no TAS) was 355 turns,
+92.7 M, ~$27-30. No /compact was done; the main session's peak rose to 446k with the redo.
