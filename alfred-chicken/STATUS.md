@@ -55,3 +55,10 @@ right conversion runs on this NES.
 - **The map**: one byte per 16×16 metatile, rows of `$23` bytes from `$25/$26` in bank `$AC`
   (`$D330-$D3D0` draws a screen: `($21) = map + $31 + row·$23`). Bytes `$80-$BB` are pickups:
   `$DBB7` draws 0 instead once bit (b−$80) of `$009D…` is set (collected).
+- **Any level on this NES** (`src/load-level.ts`): the TAS to frame 400, then `$D05C` entered with
+  A = the level; `src/experiments/try-load.ts` checks `$AB`, `$1A`, `$23`, `$24`, `$AC` against the
+  header (levels 0, 1, 3, 6, 10, 16, 21, 22, 23: all ok). The CHR RAM and palette are the game's.
+- **The maps** (`src/maps.ts`, `src/render.ts`): the 24 levels whole → `out/levels/level-<n>.png`,
+  `maps.json`; levels 2 and 5 share one map ($8917). Level 23's map starts at `$7F80` (below the
+  switched bank: its first row is not in the PRG) — to explain.
+- **Names**: the game's card "stage 1" (frame 380; text "stage" at PRG `$1BEFB`, letters = ASCII − 32).
