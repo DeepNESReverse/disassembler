@@ -342,24 +342,21 @@
   }
 
   // ------------------------------------------------------------------ every door, been or not
-  // Found on the pictures (out/levels/record-0d-*.png): the brown doors (32 × 48), the dark doorways
-  // of the lower floor (the passages' ways in), the blue lift; the same in both halves, one brown
-  // door in each passage (x 222) and a lift in the burning door's (x 40). A door is "been" when a link
-  // of the user's runs (police-doors.json) or of the play here has an end within 24 px of it.
-  const HALF_DOORS = [
-    ...[49, 225, 305, 481, 817, 993, 1329, 1505].map((x) => ({ x, up: true })),
-    ...[225, 353, 497, 609, 737, 865, 945, 1009, 1121, 1249, 1377, 1521].map((x) => ({ x, up: false })),
-    ...[152, 424, 664, 1176, 1448].map((x) => ({ x, up: false })),
-    { x: 728, up: true },
-  ];
+  // Found on the pictures (out/levels/record-0d-*.png): the brown doors (32 × 48) that open — a door
+  // with cracks cannot be gone into (the user), told apart by its black (155 pixels inside against 42)
+  // — the dark doorways of the lower floor (the passages' ways in), the blue lift; one door in each
+  // passage (x 222) and a lift in the burning door's (x 40). A door is "been" when a link of the
+  // user's runs (police-doors.json) or of the play here has an end within 24 px of it.
+  const OPENINGS = [152, 424, 664, 1176, 1448].map((x) => ({ x, up: false }));
+  const HALF = {
+    'start half': [...[225, 481, 993, 1505].map((x) => ({ x, up: true })), ...[497, 1009, 1521].map((x) => ({ x, up: false }))],
+    'other half': [...[17, 225, 465, 993, 1505].map((x) => ({ x, up: true })), ...[497, 1009, 1521].map((x) => ({ x, up: false }))],
+  };
   const ALL_DOORS = [
-    ...['start half', 'other half'].flatMap((place) => HALF_DOORS.map((d) => ({ place, ...d }))),
+    ...Object.entries(HALF).flatMap(([place, doors]) => [...doors, ...OPENINGS, { x: 728, up: true }].map((d) => ({ place, ...d }))),
     ...PASSAGE_NAMES.map((place) => ({ place, x: 222, up: true })),
     { place: 'burning door', x: 40, up: true },
   ];
-  // The other half's upper doors stand a little apart from the start's (17 / 465 for 49 / 481).
-  for (const d of ALL_DOORS) if (d.place === 'other half' && d.up && d.x === 49) d.x = 17;
-  for (const d of ALL_DOORS) if (d.place === 'other half' && d.up && d.x === 481) d.x = 465;
   const been = new Set();
   const doorKey = (d) => `${d.place}@${d.x}/${d.up ? 'up' : 'low'}`;
   function touch(end) {
