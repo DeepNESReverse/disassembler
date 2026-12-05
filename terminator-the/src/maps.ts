@@ -28,6 +28,8 @@ export interface PageLevel {
   chapter: string;
   /** The records on this map in drawing order (a later one over an earlier), and each one's place. */
   records: number[];
+  /** Each one's columns [from, to) when only a part of its record (a room), else null. */
+  cols: ([number, number] | null)[];
   tops: number[];
   lefts: number[];
   /**
@@ -63,12 +65,22 @@ const SHOP_X = tile(161 - 1247);
 const SHOP_Y = tile(82 - 216);
 
 /** One record on a map: x, y its place (default: x 0, right under the one before); darkened by the
- * page while the run is in the records `shadeDuring`. */
-type Item = number | { rec: number; x?: number; y?: number; shadeDuring?: number[] };
+ * page while the run is in the records `shadeDuring`; `cols` [from, to) only those columns of it — a
+ * record the game shows a screen at a time, as rooms of their own. */
+type Item = number | { rec: number; x?: number; y?: number; shadeDuring?: number[]; cols?: [number, number] };
+
+/**
+ * Record 11 is four rooms side by side in the cartridge, shown one at a time (the camera stands at
+ * 0, 256, 512, then 768-1281: frames 11 165, 11 578, 11 784, 12 099): the hero comes in at the top of
+ * each and leaves at its bottom (x 164 → 140, 20 → 20, 164 → 188 in the room), the last room going on
+ * to the street. Three floors of a building down, then the street: drawn one under another.
+ */
+const TOP_ROOMS: [number, number][] = [[0, 32], [32, 64], [64, 96], [96, 192]];
+const TOP_X = SHOP_X + tile(1240 - 48);
 
 const CHAPTERS: [string, Item[][]][] = [
   ['The Skynet base', [[4, ...[3, 2, 1, 0].map((rec) => ({ rec, x: SEWER_UNDER_RUINS }))], [5], [6], [7]]],
-  ['Los Angeles, 1984', [[{ rec: 8, shadeDuring: [9, 10, 11] }, { rec: 9, x: SHOP_X, y: SHOP_Y }, { rec: 10, x: SHOP_X, y: SHOP_Y - 208 }, { rec: 11, x: SHOP_X + tile(1240 - 48), y: SHOP_Y - 416 }]]],
+  ['Los Angeles, 1984', [[{ rec: 8, shadeDuring: [9, 10, 11] }, { rec: 9, x: SHOP_X, y: SHOP_Y }, { rec: 10, x: SHOP_X, y: SHOP_Y - 208 }, ...TOP_ROOMS.map((cols, k) => ({ rec: 11, cols, x: TOP_X, ...(k ? {} : { y: SHOP_Y - 416 }) }))]]],
   ['Hot pursuit', [[12]]],
   ['The police station', [[13]]],
   ['Get out of here', [[14]]],
@@ -81,48 +93,71 @@ const CHAPTERS: [string, Item[][]][] = [
  * stacked under it (no y of its own) moves along.
  */
 const SEAMS: Record<string, { dx: number; dy: number }> = existsSync('seams.json') ? JSON.parse(readFileSync('seams.json', 'utf8')) : {};
-export const pieceId = (rec: number) => `record-${rec.toString(16).padStart(2, '0')}`;
+export const pieceId = (rec: number, cols?: [number, number] | null) => `record-${rec.toString(16).padStart(2, '0')}${cols ? `-${cols[0] * 8}` : ''}`;
 
 export const decoded: MapData[] = Array.from({ length: COUNT }, (_, i) => decodeMap(record(i)));
+
+/** Columns [from, to) of a decoded map. */
+function sliceMap(m: MapData, cols: [number, number] | null): MapData {
+  if (!cols) return m;
+  const w = cols[1] - cols[0];
+  const tiles = new Uint8Array(w * m.h);
+  const group = new Uint8Array(w * m.h);
+  for (let y = 0; y < m.h; y++) {
+    tiles.set(m.tiles.subarray(y * m.w + cols[0], y * m.w + cols[1]), y * w);
+    group.set(m.group.subarray(y * m.w + cols[0], y * m.w + cols[1]), y * w);
+  }
+  return { w, h: m.h, tiles, group };
+}
 
 export const LEVELS: PageLevel[] = [];
 for (const [chapter, groups] of CHAPTERS)
   groups.forEach((group, k) => {
     const items = group.map((g) => (typeof g === 'number' ? { rec: g } : g));
     const recs = items.map((g) => g.rec);
+    const cols = items.map((g) => g.cols ?? null);
+    const maps = items.map((g) => sliceMap(decoded[g.rec], g.cols ?? null));
+    const ids = items.map((g) => pieceId(g.rec, g.cols));
     let lefts: number[] = [];
     let tops: number[] = [];
     let below = 0;
-    for (const g of items) {
-      const seam = (recs.length > 1 && SEAMS[pieceId(g.rec)]) || { dx: 0, dy: 0 };
+    items.forEach((g, i) => {
+      const seam = (items.length > 1 && SEAMS[ids[i]]) || { dx: 0, dy: 0 };
       lefts.push((g.x ?? 0) + seam.dx);
       tops.push((g.y ?? below) + seam.dy);
-      below = tops[tops.length - 1] + decoded[g.rec].h * 8;
-    }
+      below = tops[i] + maps[i].h * 8;
+    });
     const x0 = Math.min(...lefts);
     const y0 = Math.min(...tops);
     lefts = lefts.map((x) => x - x0);
     tops = tops.map((y) => y - y0);
-    const w = Math.max(...recs.map((r, i) => lefts[i] + decoded[r].w * 8));
-    const h = Math.max(...recs.map((r, i) => tops[i] + decoded[r].h * 8));
+    const w = Math.max(...maps.map((m, i) => lefts[i] + m.w * 8));
+    const h = Math.max(...maps.map((m, i) => tops[i] + m.h * 8));
     const n = LEVELS.length + 1;
     const label = groups.length > 1 ? `${chapter} — part ${k + 1}` : chapter;
     const id = `level-${String(n).padStart(2, '0')}`;
     const shade = items.flatMap((g, i) => (g.shadeDuring ? [{ piece: i, during: g.shadeDuring }] : []));
     // A map of several records: a piece per record (the page darkens and moves them one by one).
     const pieces =
-      recs.length > 1
-        ? recs.map((r, i) => ({ id: pieceId(r), label, src: `${pieceId(r)}.png`, x: lefts[i], y: tops[i], w: decoded[r].w * 8, h: decoded[r].h * 8, user: SEAMS[pieceId(r)] }))
+      items.length > 1
+        ? items.map((_, i) => ({ id: ids[i], label, src: `${ids[i]}.png`, x: lefts[i], y: tops[i], w: maps[i].w * 8, h: maps[i].h * 8, user: SEAMS[ids[i]] }))
         : [{ id, label, src: `${id}.png`, x: 0, y: 0, w, h }];
-    LEVELS.push({ n, label, chapter, records: recs, tops, lefts, shade, w, h, pieces });
+    LEVELS.push({ n, label, chapter, records: recs, cols, tops, lefts, shade, w, h, pieces });
   });
 
-/** The page level of a record, and where the record's map starts on it. */
-export function placeOf(rec: number): { level: PageLevel; top: number; left: number } | null {
-  for (const level of LEVELS) {
-    const i = level.records.indexOf(rec);
-    if (i >= 0) return { level, top: level.tops[i], left: level.lefts[i] };
-  }
+/**
+ * The page level of a record, and where on it the record's x 0 lies (left) and its top: for a record
+ * in rooms, the room the camera's left edge `camX` (record pixels) is in.
+ */
+export function placeOf(rec: number, camX = 0): { level: PageLevel; top: number; left: number } | null {
+  for (const level of LEVELS)
+    for (let i = 0; i < level.records.length; i++) {
+      if (level.records[i] !== rec) continue;
+      const c = level.cols[i];
+      const last = !level.records.slice(i + 1).includes(rec);
+      if (c && camX >= c[1] * 8 && !last) continue;
+      return { level, top: level.tops[i], left: level.lefts[i] - (c ? c[0] * 8 : 0) };
+    }
   return null;
 }
 
@@ -131,7 +166,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const level of LEVELS) {
     const px = new Uint32Array(level.w * level.h);
     level.records.forEach((r, i) => {
-      const p = draw(record(r), decoded[r]);
+      const p = draw(record(r), sliceMap(decoded[r], level.cols[i]));
       if (level.pieces.length > 1) writeFileSync(`out/levels/${level.pieces[i].src}`, encodePng(p.px, p.w, p.h, 1));
       for (let y = 0; y < p.h; y++) px.set(p.px.subarray(y * p.w, (y + 1) * p.w), (level.tops[i] + y) * level.w + level.lefts[i]);
     });

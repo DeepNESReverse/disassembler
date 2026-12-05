@@ -31,13 +31,13 @@ export function createPlace({ m, fieldMatch }: PlaceContext): (f: number) => Pla
   return () => {
     const r = m.ram;
     const rec = r[0x537];
-    const p = rec < 17 ? placeOf(rec) : null;
-    if (!p) return { n: 0, shown: false, x: 0, y: 0 };
+    if (rec >= 17 || !COLUMN_TABLES.has(r[0x5bf] | (r[0x5c0] << 8))) return { n: 0, shown: false, x: 0, y: 0 };
     const rc = record(rec);
-    const loaded = COLUMN_TABLES.has(r[0x5bf] | (r[0x5c0] << 8));
-    if (!loaded) return { n: 0, shown: false, x: 0, y: 0 };
-    const n = p.level.n;
     const cam = cameraOf(m as never, rec);
+    // A record in rooms (record 11, maps.ts TOP_ROOMS): the room the camera is in.
+    const p = placeOf(rec, cam.x);
+    if (!p) return { n: 0, shown: false, x: 0, y: 0 };
+    const n = p.level.n;
     const y = p.top + cam.y;
     // Record 3's first frames (2 679-2 682) stand at x 256, then 0: the game's own camera (the word
     // and the field's scroll agree), not an error of the map.

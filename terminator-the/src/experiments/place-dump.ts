@@ -6,7 +6,7 @@
 import { Run } from '../../libs/kit/src/run.ts';
 import { createPlace } from '../place.ts';
 import { cameraOf, FIELD_TOP } from '../camera.ts';
-import { levelMap, placeOf } from '../maps.ts';
+import { placeOf } from '../maps.ts';
 
 const from = Number(process.argv[2]);
 const to = Number(process.argv[3]);
@@ -40,6 +40,5 @@ for (let f = from + 1; f <= to; f++) {
   const rec = m.ram[0x537];
   const pl = placeOf(rec);
   const cam = pl ? cameraOf(m as never, rec) : { x: 0, y: 0 };
-  void levelMap;
   console.log(`${f} rec ${rec} n ${p.n} shown ${p.shown} at ${p.x},${p.y} cam ${cam.x},${cam.y} match ${(last * 100).toFixed(0)} hero ${p.hero ?? '-'}`);
 }
