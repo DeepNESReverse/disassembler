@@ -14,3 +14,21 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   - 13208 frames; rerecords 33700; emulator 9828.
   - Its romChecksum `base64:S3OgSZp5ikt1TPM3o9yikQ==`: **this cartridge's PRG+CHR**.
   - The ROM it names: Blues Brothers, The  (U).
+  - The publication: 3:39.77, FCE Ultra 0.98.28 (an `.fcm` converted to `.fm2`), replayed by TASVideos on
+    FCEUX 2.1.2; tags: deaths to save time, programming errors, luck. One pad (pad 2 never pressed).
+    The game's other movies on TASVideos (6:19, 4:51, 4:37, 4:27 = 1172M) are older and slower.
+
+## 2. The capture (FCEUX 2.6.6, `capture.sh`)
+
+- `fceux/movie_capture.play.txt`: last `f` frame 13208 = the movie's length; 574 lag frames.
+- **The movie does not play as recorded in FCEUX 2.6.6.** The `.fm2` presses Start on frames 37, 47
+  and 55 and plays from 125 (Right+B, Left+Down, A jumps up to 1477); in the capture the licence
+  screen stays until ~1500, the title ("JAKE") shows at 1548, chapter 1's text at 1650, play starts
+  at ~1760, and the hero then mostly stands at the street's start. At frame 13208 (and on to 20000
+  with no input) he is still in chapter 1's department store (`runs/stills`, `run-stills.ts --every 600`).
+
+## 3. In step
+
+- `npm run sync -- --quiet`: `off 0: first bad frame -1, bad frames 0 of 13206` — this NES is FCEUX
+  2.6.6 on every frame, with game.json's defaults (`openBus` only). So the fault is the start, not
+  the machine: see §2.
