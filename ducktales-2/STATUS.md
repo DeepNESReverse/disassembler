@@ -295,24 +295,100 @@ again** (8 288 `$0577`, 8 682, 31 998 `$0067`, 36 486 `$0028`, 40 262 `$0067`, 4
   camera window, Hacks with the clips and the groups, the Objects table. tsc and eslint have nothing on
   the changed files; the entry is prettier-clean.
 
-## Debt (2026-11-22)
+## 13. The debt closed (2026-12-05)
 
-- **The item shop**: the cartridge has an "ITEM SHOP" screen (bank 3 near `$B7C0`, the game's text:
-  CAKE, GOOD MOJO DOLL, SAFE, CONTINUE, GLOBE, EXIT). The run never goes there, and Select, Start, B and
-  the cursor on the world map after Niagara did not open it (`src/experiments/pads-try.ts 8420 …`); in
-  play a "POWER ITEM / SELECT ITEM" menu came up when the run parted from the movie (frame 8 420 with
-  `YNNKIAAK`). Where the shop is reached, its prices and what each thing does are not found yet.
-- **The CHR's unpacking** (`$D093-$D0AE`) is not decoded: the maps take each level's pattern table from
-  the PPU (§4).
-- **Music and effects apart** on the maps page: the sound's writes are not tagged by the driver's slot.
-- **Names**: many are "a guess from the picture" (`src/kind-names.ts`); what `$3B`'s `$52` is, what the
-  arrow blocks, the trapdoor and the pump do, are not followed.
-- **The rooms' hidden bottom 16 px** (§4): drawn by no column, not shown on the maps.
-- **`$CA` bit 6 and `$CB` bit 5**: Egypt's big chest `$6F` (left by the run) and `$D914`'s grant in
-  Scotland are read, not followed through.
-- **Known codes**: six bank-checked only (§10); the RAM codes not measured; the notes on GameHacking.org,
-  the Galoob book, TCRF, Data Crystal not read.
-- **The "never seen" layer** is the game's own hidden things, the map-piece chests and the breakable
-  blocks, not a camera search: rooms of the grid the run never shows are not marked (`run-seen.ts`).
-- **xrom**: no title animation (`art.title`), no share image for the maps; the hack clips are not yet
-  seen by the user.
+- **The item shop** (`src/experiments/map-cursor.ts`, `src/experiments/pads-try.ts`): the screen is
+  nametable data in bank 3 at `$B77F` (an RLE with an escape byte, `$CE6B-$CEB0`: escape, count, value;
+  escape, 0 the end) and comes up **after every level's tally**, before the world map: the run loads it at
+  8 292 (frame 8 300: "ITEM SHOP", the cursor on EXIT, $1 011 000) and leaves at once. The world map's
+  cursor goes round the five places only (left/right/up/down ×1-4 from 8 420: Niagara, Bermuda, Egypt,
+  Mu, Scotland). The shop's code (`$D7AF-$D914`): up/down move the cursor `$C3` in a column, left/right
+  change the column (`EOR #$04`); the six places hold a thing's number at `$BB + n` (the run: `00 02 0C FF
+  04 06 08`/`0A FF`); A buys: the price (bank 0 `$BD55,X`, five BCD digits of thousands, `$D27A`
+  compares, `$D258` subtracts from `$0300-$0304`) and the thing (`$D8DC,X`):
+
+  | place | thing | price | buying it (`$D8E8-$D91A`) | refused when (`$D83E-$D86C`) |
+  |---|---|---|---|---|
+  | 0 | CAKE | $150 000 | item 8 into the pocket `$D3 + $D2` | three things carried (`$D2` ≥ 3) |
+  | 1 | SAFE | $50 000 | item `$0A` into the pocket | the same |
+  | 4 | GOOD MOJO DOLL | $800 000 | a life (`INC $CE`) | 9 lives |
+  | 5 | CONTINUE GLOBE | $500 000 | item 9 into the pocket | three carried |
+  | 6 | SPECIAL ENERGY | $750 000 | one more dot (`$D0` + `$10`) | five dots (`$D0` ≥ `$50`) |
+  | 6, then | a piece of the map | $1 000 000 | `$CB` bit 5 (`$D914`) | the piece had |
+
+  The run buys twice (money drops, the FCEUX capture): SPECIAL ENERGY twice after Mu (32 062, 32 114:
+  `$D0` `$30` → `$40` → `$50`) — then place 6 sells the map piece (`$BB+6` = `$0A` at 40 300) — and **the
+  seventh piece of the map after Scotland** (40 329, $3 571 000 → $2 571 000, `$CB` `$CF` → `$FF`): the
+  `$CB | $A0` of §8 is this purchase. Place 2 is EXIT (`$C4` = 2 returns, `$D7F4-$D7FA`).
+- **The CHR's unpacking** (`src/chr.ts`): a level's list (bank 0's `$AE07 + 27 × level`, bank 5 `$BB28 +
+  8 × level`) gives eight chunk ids, one per KB of the CHR-RAM; bank 1's `$8000,X` gives each chunk's
+  bank and address; the chunk is an RLE with its own escape byte (`$CF3A-$CF8E`, `$D093-$D0AE`). Two
+  patch lists follow (`$AE19`, `$AE1B + 27 × level`; `[address / 16, chunk]`, the first into the
+  background's table: Egypt's and Mu's tiles `$70-$7F`). A chunk shorter than 1 KB leaves the screen
+  before it under it: before every level that is list `$BB18`, whose tiles `$A0-$BF` the underground's
+  short seventh chunk leaves. With these, `src/level-chr.ts` against the PPU 200 frames into each level:
+  **0 bytes differ, every level**. The palette is the cartridge's too (bank 0's `$AE09 + 27 × level`,
+  `$C212` → `$C7D0`, the fade-in's target): it differs from the PPU's only where the game cycles palette
+  3 (`$BF8F-$BF9E`, every 8 frames: Bermuda's, Egypt's and the ship's entries 13-15). The maps are now
+  drawn from the cartridge alone (`src/render.ts`): the same tiles; Bermuda's, Egypt's and the ship's
+  palette 3 at the cycle's start; `src/check.ts 200` as before.
+- **Music and effects apart** (`src/experiments/sound-writers.ts`, `src/take-pack.ts`): the driver (PRG bank
+  0) writes every voice from `$8159/$8168/$818F/$8198` with the stream in X — 0-3 the music (pulse 1, pulse
+  2, triangle, noise), 4-5 the effects (on pulse 2 and the noise); `$834D` silences the noise as an effect
+  starts; `$8233-$8252` clears the chip as a song starts. The take tags them: music 201 177 writes,
+  effects 66 790, 24 others (the reset's). The page's music and effects switches now take them apart.
+- **`$CA` and the key `$30`** (`$8AD0-$8B2A`, the big chests' handler): struck, `$6C` becomes the red
+  diamond `$2A`, `$6D` `$2E`, `$6E` the map piece `$2F` — or a diamond `$2B` when the level's piece is
+  had (`$CB`) — and `$6F` the key `$30` — or a diamond when its `$CA` bit is set (`$84FA`: Egypt `$40`,
+  Mu `$80`). The game reads `$CA` only by the level (`$8371`, `$8391`, `$87A1`, `$8520`, `$854D`: `AND
+  $D3A4,Y` with Y = `$C8`): bit 6 is also the ship's own (level 6); bit 7 is read by nothing but Mu's chest.
+- **The kinds left unclear** (`src/experiments/kind-moves.ts`): the arrow blocks `$7C-$82` are switches
+  — pressed, they go down 16 px (`$82`: 12) and `$7D-$7F` send the trapdoor `$89`; `$98` rolls 101 px (a
+  cart); `$73` and the hook's ring `$96` live together (12 371-12 930); `$3B` turns into `$52`, which
+  runs 131 px (the rat). The names (src/kind-names.ts) say so.
+- **The rooms' hidden 16 px** (`src/experiments/hidden-strip.ts`): every room's strip holds blocks of its
+  own (it differs from the block row above it in 33 of Niagara's 33 rooms; 134 breakable `$EC` there), no
+  list entry is ever placed in it, and the screen never shows it: on the map a room is its top 240.
+- **What the run never shows** (`src/run-seen.ts` → `out/levels/unseen.json`, the page's "not in the
+  run" layer, hatched): the field's window over every shown frame, 16 × 16 cells: Niagara 24.6 % of its
+  rooms' cells never on screen, Bermuda 28.7 %, Egypt 40.2 %, Mu 31.2 %, Scotland 22.3 %, the underground
+  58.0 %, the ship 85.3 % (it uses only two room rows). Each room's **top 48 px** are among them: with
+  the camera at a room's top, the status bar and the split cover lines 0-50.
+- **The developers' debug mode** (`src/experiments/debug-mode.ts`): the game reads `$D8` in three places
+  and no instruction of the cartridge writes it. Held at 1: the run's hits at 7 100 and 7 402 take
+  nothing (`$F211`); pad 2's A goes to the next level and B to the one before (`$C298-$C2C7`: from frame
+  1 000, presses at 1 200, 1 400, 1 600 → `$C8` 1, 2, 1, each level restarted); Select freezes the game
+  (`$C059-$C073`, `$D9`): from 2 000 to 2 100 Scrooge stays at x 430 (100 frames held at `$C075`) where
+  the game takes him to 577. A RAM cheat in cheats.json and GAME-GENIE.md ("debug").
+- **The known codes measured** (`src/experiments/hack-try.ts`):
+
+  | code | by | measured |
+  |---|---|---|
+  | ESKTNPSZ EIXTXZSZ | Cyperium | Niagara, Right from 2 000: the game stops at x 501 by 2 120, with them 548 (into the wall) |
+  | APOTOGZK SZEVVGVA | Cyperium | the run's fall into Mu's pit (29 144, `$9F` → `$42`): the game loses a life (2 → 1); with them Scrooge stands at the pit's bottom (y 1535, `$9F` 2), 2 lives |
+  | IEKSPLPA / PEKSPLPE | Galoob | the run's first small diamond (1 253): the level's money `$0309` 0 → 1, with them 5 / 9 |
+  | PAXSPZAA | Galoob | the new game's money cells `$0300-$0306` all 1 (the game's 0) |
+  | AEEGTEVP OZESYTEN | nolberto82 | from power-on with no pads: the screen after the copyright comes at frame 43 for 179 |
+  | `$00AF` = 2 | VisitntX | the run's hits at 7 100 and 7 402 take nothing (`$30` stays) |
+  | `$00CE` = 9 | Ugetab, Rune | Mu's death (29 240): the game's lives 2 → 1; held, they read 9 |
+  | `$00CF` = `$30`, `$00D0`/`$00CF` = `$48` | Rune, Ugetab | the hits: the energy reads `$30` / `$48` throughout |
+
+  The page's notes (the "Info/Note" buttons, read 2026-12-05 in the browser pane): the land money's
+  ("turn it off to pass the score tallying"), the RAM invincibility's ("character flickers"), the pits'
+  ("rarely you fall through and wrap to the top; quicksand can trap you") and the walls' ("you need the
+  cane to push against walls"). Ugetab's items (`$D2-$D5` = 3, 8, 9, `$0A`) and equipment (`$D1` = `$0B`)
+  are the shop's pocket and Gyro's bits (above, §8); not clipped.
+- **cheats.json** (`src/cheats.ts`): 18 cheats, 23 Genie codes and the debug mode's RAM cell; the Hacks
+  chapter (`src/hacks.ts`): 12 hacks, 7 clips (walls and pits new).
+- **xrom**: the title as the game plays it (`src/title-art.ts`: from power-on, Start at 300, frames 350-709,
+  48 different, 7 KB, `art.title`); the share picture `og.png` (`src/og.ts`: the logo, Scrooge, Niagara's
+  falls and Scotland's castle); the logo's cut keeps no line of the title's border (`src/xrom-art.ts`).
+
+## Debt (2026-12-05)
+
+- **Sources not read**: TCRF's and Data Crystal's pages for the game answer the app's browser with a
+  bot check ("Just a moment…", 403, 2026-12-05): not got round; the user can open
+  https://tcrf.net/DuckTales_2_(NES) and https://datacrystal.tcrf.net/wiki/DuckTales_2 in the browser pane
+  so they can be read. The Galoob code book's scans are not read.
+- **The hack clips** are not yet seen by the user (§11, the new walls and pits clips too).
+- **Names**: several are still "a guess from the picture" (src/kind-names.ts).

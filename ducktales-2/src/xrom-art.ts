@@ -9,6 +9,7 @@
  * is every colour but the backdrop. The cartridge's text has no Q, X or Z.
  *   node --experimental-strip-types --no-warnings src/xrom-art.ts <dir>   (~/xrom/public/art/ducktales-2)
  */
+import { execFileSync } from 'node:child_process';
 import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { encodePng } from '../libs/nes/src/png.ts';
@@ -17,6 +18,19 @@ import { Run } from './run.ts';
 const out = resolve(process.argv[2] ?? 'out/art');
 const prep = `${process.env.HOME}/xrom-art-prep/out/ducktales-2`;
 copyFileSync(`${prep}/logo.png`, resolve(out, 'logo.png'));
+// The title screen's border runs one line through the top of Scrooge's hat (row 1 of the cut): its
+// dark blue is taken out of the logo's top rows, the hat's own colours kept.
+execFileSync('python3', ['-c', `
+import sys
+from PIL import Image
+p = sys.argv[1]
+im = Image.open(p).convert('RGBA')
+line = im.getpixel((0, 1))
+for y in range(3):
+    for x in range(im.width):
+        if im.getpixel((x, y))[:3] == line[:3]: im.putpixel((x, y), (0, 0, 0, 0))
+im.save(p)
+`, resolve(out, 'logo.png')]);
 copyFileSync(resolve('out/levels/kinds/hero.png'), resolve(out, 'hero.png'));
 
 const LETTERS: Record<string, number> = {

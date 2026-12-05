@@ -135,6 +135,45 @@ const HACKS: Hack[] = [
     clip: { cheats: ['show-hidden'], from: 700, pads: [[200, -1]], show: [800, 860], poster: 845, band: [51, 189], compare: true },
   },
   {
+    id: 'walls',
+    of: ['walls'],
+    name: 'Walk through walls',
+    gives: 'Scrooge walks on into a wall and through it.',
+    game: 'A wall stops him.',
+    // Niagara, Right held from frame 2 000: the game stops at x 501 by 2 120, with the codes 548.
+    clip: { cheats: ['walls'], from: 1990, pads: [[10, -1], [140, 128]], show: [2040, 2130], poster: 2120, band: [51, 189], compare: true },
+  },
+  {
+    id: 'pits',
+    of: ['pits'],
+    name: 'Walk on endless pits',
+    gives: 'A fall into a pit stops at its bottom: no life is lost.',
+    game: 'A fall into a pit costs a life (the run’s own, in Mu at frame 29 144).',
+    clip: { cheats: ['pits'], from: 29090, pads: [[200, -1]], show: [29110, 29200], poster: 29185, band: [51, 189], compare: true },
+  },
+  {
+    id: 'cash',
+    of: ['cash-9'],
+    name: 'Small diamonds worth more',
+    gives: 'A small diamond adds $9,000 to the level’s money.',
+    game: 'A small diamond is worth $1,000 (the run’s first, Niagara at frame 1 253).',
+  },
+  {
+    id: 'skip-intro',
+    of: ['skip-intro'],
+    name: 'Skip the intro screens',
+    gives: 'The title comes at once after the copyright: frame 43 for 179.',
+    game: 'The copyright screen stays three seconds.',
+  },
+  {
+    id: 'debug',
+    of: ['debug'],
+    name: 'The developers’ debug mode',
+    gives: 'No hit hurts; pad 2’s A goes to the next level and B to the one before; Select freezes the game until pressed again.',
+    game: 'Left in the cartridge with no way to turn it on: no code ever writes the cell `$D8` the game reads for it. FCEUX holds it at 1 (a RAM cheat).',
+    fceuxOnly: 'a RAM cheat: `$00D8` held at 1',
+  },
+  {
     id: 'all-pieces',
     of: ['all-pieces'],
     name: 'All seven map pieces',
@@ -152,8 +191,13 @@ const GROUP_OF: Record<string, string> = {
   jumps: 'Scrooge',
   'show-hidden': 'The treasures',
   'all-pieces': 'The treasures',
+  walls: 'Scrooge',
+  pits: 'Scrooge',
+  cash: 'The treasures',
+  'skip-intro': 'Other',
+  debug: 'Other',
 };
-const GROUPS = ['Scrooge', 'The treasures'];
+const GROUPS = ['Scrooge', 'The treasures', 'Other'];
 
 const byId = new Map(file.cheats.map((c) => [c.id, c]));
 const withNeeds = (ids: string[]) => {

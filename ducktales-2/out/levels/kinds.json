@@ -591,7 +591,7 @@
   {
    "kind": 59,
    "id": "$3B",
-   "name": "A hidden thing",
+   "name": "A hidden rat",
    "group": "sign",
    "item": false,
    "worth": null,
@@ -599,7 +599,7 @@
    "sections": [
     2
    ],
-   "note": "never drawn until struck; then $52; handler $8941",
+   "note": "never drawn until struck; then the rat $52; handler $8941",
    "img": "kinds/never.png",
    "w": 16,
    "h": 16
@@ -951,7 +951,7 @@
    "sections": [
     2
    ],
-   "note": "a guess from the picture; handler $FAA8",
+   "note": "a guess from the picture; the hidden $3B becomes one, which runs 131 px; handler $FAA8",
    "img": "kinds/52.png",
    "w": 16,
    "h": 24
@@ -1646,7 +1646,7 @@
   {
    "kind": 124,
    "id": "$7C",
-   "name": "An arrow block",
+   "name": "A switch block",
    "group": "other",
    "item": false,
    "worth": null,
@@ -1654,7 +1654,7 @@
    "sections": [
     3
    ],
-   "note": "handler $A797",
+   "note": "pressed, it goes down (src/experiments/kind-moves.ts); handler $A797",
    "img": "kinds/7c.png",
    "w": 16,
    "h": 16
@@ -1662,7 +1662,7 @@
   {
    "kind": 125,
    "id": "$7D",
-   "name": "An arrow block",
+   "name": "A switch block",
    "group": "other",
    "item": false,
    "worth": null,
@@ -1670,7 +1670,7 @@
    "sections": [
     3
    ],
-   "note": "it sends the trapdoor $89; handler $A797",
+   "note": "pressed, it goes down 16 px and sends the trapdoor $89; handler $A797",
    "img": "kinds/7d.png",
    "w": 16,
    "h": 16
@@ -1678,7 +1678,7 @@
   {
    "kind": 126,
    "id": "$7E",
-   "name": "An arrow block",
+   "name": "A switch block",
    "group": "other",
    "item": false,
    "worth": null,
@@ -1686,7 +1686,7 @@
    "sections": [
     3
    ],
-   "note": "it sends the trapdoor $89; handler $A797",
+   "note": "pressed, it goes down 16 px and sends the trapdoor $89; handler $A797",
    "img": "kinds/7e.png",
    "w": 16,
    "h": 16
@@ -1694,7 +1694,7 @@
   {
    "kind": 127,
    "id": "$7F",
-   "name": "An arrow block",
+   "name": "A switch block",
    "group": "other",
    "item": false,
    "worth": null,
@@ -1702,7 +1702,7 @@
    "sections": [
     3
    ],
-   "note": "it sends the trapdoor $89; handler $A797",
+   "note": "pressed, it goes down 16 px and sends the trapdoor $89; handler $A797",
    "img": "kinds/7f.png",
    "w": 16,
    "h": 16
@@ -1710,7 +1710,7 @@
   {
    "kind": 128,
    "id": "$80",
-   "name": "An arrow block",
+   "name": "A switch block",
    "group": "other",
    "item": false,
    "worth": null,
@@ -1726,7 +1726,7 @@
   {
    "kind": 129,
    "id": "$81",
-   "name": "An arrow block",
+   "name": "A switch block",
    "group": "other",
    "item": false,
    "worth": null,
@@ -1742,7 +1742,7 @@
   {
    "kind": 130,
    "id": "$82",
-   "name": "An arrow block",
+   "name": "A switch block",
    "group": "other",
    "item": false,
    "worth": null,
@@ -1750,7 +1750,7 @@
    "sections": [
     5
    ],
-   "note": "handler $A797",
+   "note": "pressed, it goes down 12 px; handler $A797",
    "img": "kinds/82.png",
    "w": 16,
    "h": 16
@@ -1830,7 +1830,7 @@
    "sections": [
     3
    ],
-   "note": "a guess from the picture; handler $A805; sent by another object",
+   "note": "sent by the switch blocks $7D-$7F; it stays in place and opens (sub-types 2-10); handler $A805; sent by another object",
    "img": "kinds/89.png",
    "w": 16,
    "h": 24
@@ -2025,7 +2025,7 @@
    "sections": [
     2
    ],
-   "note": "a guess from the picture; handler $FE04",
+   "note": "it hangs on the chain $73 (both 12 371-12 930 in the run); handler $FE04",
    "img": "kinds/96.png",
    "w": 16,
    "h": 24
@@ -2049,7 +2049,7 @@
   {
    "kind": 152,
    "id": "$98",
-   "name": "A red cart",
+   "name": "A cart",
    "group": "other",
    "item": false,
    "worth": null,
@@ -2057,7 +2057,7 @@
    "sections": [
     6
    ],
-   "note": "a guess from the picture; handler $ACDD",
+   "note": "it rolls 101 px in the run; handler $ACDD",
    "img": "kinds/98.png",
    "w": 16,
    "h": 24

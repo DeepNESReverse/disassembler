@@ -12,7 +12,8 @@
       "note": "a hit takes nothing off the energy (VisitntX’s code, §10)",
       "genie": [
         "SZONTZSA"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "damage-less",
@@ -21,7 +22,8 @@
       "note": "half a dot a hit (Galoob’s code, §10)",
       "genie": [
         "GAONPXAA"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "damage-little",
@@ -30,7 +32,8 @@
       "note": "a quarter of a dot a hit (Galoob’s code, §10)",
       "genie": [
         "ZAONPXAA"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "damage-more",
@@ -39,7 +42,8 @@
       "note": "two dots a hit (Galoob’s code, §10)",
       "genie": [
         "APONPXAA"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "invincible",
@@ -47,7 +51,8 @@
       "note": "the blink after a hit never ends: nothing hurts (VisitntX’s code, §10)",
       "genie": [
         "ESOTVAEY"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "lives",
@@ -55,7 +60,8 @@
       "note": "a life lost is not counted (VisitntX’s code, §10)",
       "genie": [
         "SGXGZGVG"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "lives-9",
@@ -63,7 +69,8 @@
       "note": "a new game counts 8 in reserve for 2 (Galoob’s code, §10)",
       "genie": [
         "AAEKAPZE"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "energy-full",
@@ -71,7 +78,8 @@
       "note": "five dots from the start for three (Galoob’s code, §10)",
       "genie": [
         "ASNKPAAL"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "moon-jump",
@@ -79,7 +87,8 @@
       "note": "a second press goes on rising (Cyperium’s code, §10)",
       "genie": [
         "SXXTVLVG"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "roof",
@@ -87,7 +96,8 @@
       "note": "higher jumps (Cyperium’s code, §10)",
       "genie": [
         "AEOVELLA"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "air-jump",
@@ -98,7 +108,8 @@
         "ZKVVGOGK",
         "ENVVIPNP",
         "XOVVTPXT"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "all-pieces",
@@ -106,7 +117,8 @@
       "note": "the new game starts with every piece of the treasure map (§11)",
       "genie": [
         "YNNKIAAK"
-      ]
+      ],
+      "group": "The treasures"
     },
     {
       "id": "show-hidden",
@@ -114,7 +126,65 @@
       "note": "the diamonds and chests hidden in the levels come out without a strike (§11)",
       "genie": [
         "XTSENPAV"
-      ]
+      ],
+      "group": "The treasures"
+    },
+    {
+      "id": "walls",
+      "name": "Walk through walls",
+      "note": "Scrooge walks on into a wall (Cyperium’s codes, §10)",
+      "genie": [
+        "ESKTNPSZ",
+        "EIXTXZSZ"
+      ],
+      "group": "Scrooge"
+    },
+    {
+      "id": "pits",
+      "name": "Walk on endless pits",
+      "note": "a fall into a pit stops at its bottom: no life lost (Cyperium’s codes, §10)",
+      "genie": [
+        "APOTOGZK",
+        "SZEVVGVA"
+      ],
+      "group": "Scrooge"
+    },
+    {
+      "id": "cash-9",
+      "name": "$9,000 from small diamonds",
+      "note": "a small diamond is worth 9 thousand for 1 (Galoob’s code, §10)",
+      "genie": [
+        "PEKSPLPE"
+      ],
+      "group": "The treasures"
+    },
+    {
+      "id": "skip-intro",
+      "name": "Skip the intro screens",
+      "note": "the title comes at once after the copyright (nolberto82’s codes, §10)",
+      "genie": [
+        "AEEGTEVP",
+        "OZESYTEN"
+      ],
+      "group": "Other"
+    },
+    {
+      "id": "debug",
+      "name": "The developers’ debug mode",
+      "note": "no hit hurts, pad 2’s A and B switch the level, Select freezes the game: `$D8` held at 1 (§11)",
+      "genie": [],
+      "ram": [
+        {
+          "address": "$00D8",
+          "value": 1
+        }
+      ],
+      "group": "Other"
     }
+  ],
+  "groups": [
+    "Scrooge",
+    "The treasures",
+    "Other"
   ]
 }

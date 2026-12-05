@@ -72,3 +72,16 @@ SETS.allPieces = { codes: [P(0xc0fd, 0x7f, 0x40)], by: 'ours' };
  * as soon as the spot is placed (bank 6; no other bank holds `$60` at `$895F`).
  */
 SETS.showHidden = { codes: [P(0x895f, 0xea, 0x60)], by: 'ours' };
+/**
+ * The developers' debug mode: `$D8` held at 1. No code of the cartridge writes `$D8` (every
+ * `STA/STX/STY/INC $D8` searched for), but the game reads it in three places: `$F211` (a hit takes
+ * nothing), `$C298-$C2C7` (pad 2's A / B: the next / the level before, the level restarted at `$C11E`),
+ * `$C059-$C073` (pad 1's Select freezes the game until pressed again, `$D9`).
+ */
+SETS.debug = { ram: [[0xd8, 0x01]], by: 'ours' };
+// Held RAM of the known codes (GameHacking.org), measured in STATUS §10.
+SETS.invRam = { ram: [[0xaf, 0x02]], by: 'VisitntX' };
+SETS.livesRam = { ram: [[0xce, 0x09]], by: 'Ugetab, Rune' };
+SETS.healthRam = { ram: [[0xcf, 0x30]], by: 'Rune' };
+SETS.items = { ram: [[0xd2, 0x03], [0xd3, 0x08], [0xd4, 0x09], [0xd5, 0x0a]], by: 'Ugetab' };
+SETS.landMoney = { ram: [[0x306, 0x09]], by: 'Ugetab' };

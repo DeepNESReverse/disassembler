@@ -25,6 +25,8 @@ The codes are for the USA cartridge.
 | SXXTVLVG | Moon jump | Cyperium |
 | AEOVELLA | Jump through the roof: higher jumps | Cyperium |
 | PXVVPOVP ZKVVGOGK ENVVIPNP XOVVTPXT | Jump in midair (use all four) | nolberto82 |
+| ESKTNPSZ EIXTXZSZ | Walk through walls (use both) | Cyperium |
+| APOTOGZK SZEVVGVA | Walk on endless pits: a fall stops at the pit's bottom (use both) | Cyperium |
 
 ## The treasures
 
@@ -32,3 +34,16 @@ The codes are for the USA cartridge.
 |---|---|---|
 | YNNKIAAK | Start with all seven pieces of the treasure map | ours |
 | XTSENPAV | The hidden treasures show at once: no strike needed | ours |
+| PEKSPLPE | A small diamond is worth $9,000 for $1,000 | Galoob |
+
+## The game
+
+| code | what it does | by |
+|---|---|---|
+| AEEGTEVP OZESYTEN | Skip the intro screens (use both) | nolberto82 |
+
+## The developers' debug mode (an FCEUX RAM cheat, not a Genie code)
+
+Tools › Cheats… → Address `00D8`, Value `01`, Add. No hit hurts; pad 2's A goes to the next level and B to
+the one before; Select on pad 1 freezes the game until pressed again. Ours: no code of the cartridge ever
+turns it on (STATUS §11).

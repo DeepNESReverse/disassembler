@@ -183,16 +183,19 @@ const run = {
 /** What the levels' lists place to open, the hidden treasures and the breakable blocks (src/items.ts):
  *  where each lies, when the run uses it up; `hidden` ones go to the "never seen" layer. */
 const ITEMS = await fetch(LEVELS + 'items.json').then((r) => (r.ok ? r.json() : { items: [] })).then((j) => j.items);
+/** What of each map the run never puts on screen (src/run-seen.ts): boxes per page level. */
+const UNSEEN = await fetch(LEVELS + 'unseen.json').then((r) => (r.ok ? r.json() : { levels: {} })).then((j) => j.levels);
 
 let page = null;
 
 page = mountRunPage({
   title: 'DuckTales 2',
-  css: '.isp{position:absolute;image-rendering:pixelated;pointer-events:none}.isp.glow{filter:drop-shadow(0 0 2px #ffcf3a) drop-shadow(0 0 4px #ffcf3a)}.isp.hid{filter:drop-shadow(0 0 2px #d070ff) drop-shadow(0 0 4px #d070ff)}.item{position:absolute;border:3px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #0008,0 0 14px #ffcf3a;pointer-events:none}.item.hid{border-color:#d070ff;box-shadow:0 0 0 3px #0008,0 0 14px #d070ff}.item b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#ffcf3a;color:#000;font:bold 12px system-ui;padding:0 5px;border-radius:3px}.item.off{border-style:dashed;opacity:.8}.blk{position:absolute;box-sizing:border-box;border:2px solid #d070ff;box-shadow:0 0 6px #d070ff}.blk.up{border-style:dashed}',
-  layersBelow: '<div id="itemLayer"></div>',
+  css: '.isp{position:absolute;image-rendering:pixelated;pointer-events:none}.isp.glow{filter:drop-shadow(0 0 2px #ffcf3a) drop-shadow(0 0 4px #ffcf3a)}.isp.hid{filter:drop-shadow(0 0 2px #d070ff) drop-shadow(0 0 4px #d070ff)}.item{position:absolute;border:3px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #0008,0 0 14px #ffcf3a;pointer-events:none}.item.hid{border-color:#d070ff;box-shadow:0 0 0 3px #0008,0 0 14px #d070ff}.item b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#ffcf3a;color:#000;font:bold 12px system-ui;padding:0 5px;border-radius:3px}.item.off{border-style:dashed;opacity:.8}.blk{position:absolute;box-sizing:border-box;border:2px solid #d070ff;box-shadow:0 0 6px #d070ff}.blk.up{border-style:dashed}.uns{position:absolute;background:repeating-linear-gradient(45deg,#0007 0 6px,#0003 6px 12px);outline:1px dashed #9aa4}',
+  layersBelow: '<div id="unseenLayer"></div><div id="itemLayer"></div>',
   headerHtml:
     iconToggle({ id: 'itemBox', icon: `<img src="${LEVELS}kinds/66.png" alt="">`, label: 'items', colour: '#ffcf3a', count: 'itemN', checked: false, title: 'What the levels&#39; lists place to open: the chests and big chests as the game draws each, where it lies; numbered in the order McBobX&#39;s run opens them (a dashed ring: one the run leaves)' }) +
-    iconToggle({ id: 'hidBox', icon: `<img src="${LEVELS}kinds/2f.png" alt="">`, label: 'never seen', colour: '#d070ff', count: 'hidN', checked: false, title: 'What a player does not see: the hidden treasures (never drawn until the cane or the pogo strikes the spot: diamonds, ice cream, chests), the big chests that hold the pieces of the treasure map, and the breakable blocks (boxes; a dashed box: only after Gyro&#39;s upgrade)' }),
+    iconToggle({ id: 'hidBox', icon: `<img src="${LEVELS}kinds/2f.png" alt="">`, label: 'never seen', colour: '#d070ff', count: 'hidN', checked: false, title: 'What a player does not see: the hidden treasures (never drawn until the cane or the pogo strikes the spot: diamonds, ice cream, chests), the big chests that hold the pieces of the treasure map, and the breakable blocks (boxes; a dashed box: only after Gyro&#39;s upgrade)' }) +
+    iconToggle({ id: 'unsBox', icon: '<span style="display:inline-block;width:14px;height:14px;background:repeating-linear-gradient(45deg,#9aa 0 3px,#0000 3px 6px)"></span>', label: 'not in the run', colour: '#9aa4aa', count: 'unsN', checked: false, title: 'The parts of the map McBobX&#39;s run never puts on screen (the camera&#39;s window over every frame of the run joined): hatched' }),
   onPick: () => showItems(),
   onZoom: () => showItems(),
   levelWord: 'level',
@@ -233,6 +236,11 @@ function showItems() {
   const on = { item: document.getElementById('itemBox').checked, hid: document.getElementById('hidBox').checked };
   document.getElementById('itemN').textContent = `(${here.filter((it) => !it.hidden).length})`;
   document.getElementById('hidN').textContent = `(${here.filter((it) => it.hidden && it.kind !== -1).length} + ${here.filter((it) => it.kind === -1).length} blocks)`;
+  const uns = UNSEEN[page.cur] ?? [];
+  document.getElementById('unsN').textContent = `(${uns.length})`;
+  document.getElementById('unseenLayer').innerHTML = document.getElementById('unsBox').checked
+    ? uns.map(([x, y, w, h]) => `<div class="uns" style="left:${x * z}px;top:${y * z}px;width:${w * z}px;height:${h * z}px"></div>`).join('')
+    : '';
   const ring = Math.max(32, 32 * z);
   lay.innerHTML = here
     .filter((it) => (it.hidden ? on.hid : on.item))
@@ -253,4 +261,5 @@ function showItems() {
 }
 document.getElementById('itemBox').onchange = showItems;
 document.getElementById('hidBox').onchange = showItems;
+document.getElementById('unsBox').onchange = showItems;
 showItems();

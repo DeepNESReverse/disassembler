@@ -7,7 +7,7 @@
  * page level, shown, the field's place on the map, PPUCTRL and PPUMASK (line 140), the field's first
  * line, the field's scroll by lines, the sprite memory, the palette, the two nametables and the 8 KB
  * of CHR-RAM (the game unpacks its tiles there, STATUS §4); and the frame's sound-chip writes
- * (owner 0: music and effects are not told apart yet, STATUS debt).
+ * (owner $40 the music's, $80 an effect's, STATUS §6).
  *
  * The place: the camera (src/camera.ts) at the field's first line (line 51: the status bar, then
  * the split's three blank lines). Shown: the level is in play (level.ts inPlay), the background is
@@ -33,11 +33,32 @@ const ppu = m.ppu as unknown as { scanline(l: number): void; vram: Uint8Array; p
 
 const state = new Uint8Array(SIZE);
 const writes: number[] = [];
+// The sound's owners (STATUS §6): the driver (PRG bank 0) writes the chip from `$8159`, `$8168`,
+// `$818F`, `$8198` for the stream in X — 0-3 the music's (pulse 1, pulse 2, triangle, noise), 4-5 the
+// effects' (on pulse 2 and the noise); `$834D` silences the noise as an effect starts (`$832B-$834D`);
+// `$8233-$8252` silences the chip as a song starts. src/experiments/sound-writers.ts.
+let pc = 0;
+const cpu = m.nes.cpu as unknown as { x: number };
+const exec = m.hooks.exec;
+m.hooks.exec = (p) => {
+  exec?.(p);
+  pc = p;
+};
+const ownerCount = new Map<number, number>();
+const owner = () => {
+  const o = m.prgOffset(pc);
+  if (o === 0x159 || o === 0x168 || o === 0x18f || o === 0x198) return cpu.x < 4 ? 0x40 : 0x80;
+  if (o === 0x34d) return 0x80;
+  if (o >= 0x233 && o <= 0x252) return 0x40;
+  return 0;
+};
 const write = m.hooks.write;
 m.hooks.write = (a, v) => {
   write?.(a, v);
   if (a < 0x4000 || a > 0x4017 || a === 0x4014 || a === 0x4016) return;
-  writes.push(a - 0x4000, v);
+  const o = owner();
+  ownerCount.set(o, (ownerCount.get(o) ?? 0) + 1);
+  writes.push((a - 0x4000) | o, v);
 };
 const scanline = ppu.scanline.bind(ppu);
 ppu.scanline = (line) => {
@@ -173,6 +194,7 @@ writeFileSync(
   'out/levels/tas.json',
   JSON.stringify({ source: "McBobX's best-ending TAS (TASVideos 7098M), replayed on the headless NES in step with FCEUX", levels: paths }) + '\n',
 );
+console.log(`sound writes: ${[...ownerCount].map(([o, k]) => `${o === 0x40 ? 'music' : o === 0x80 ? 'effects' : 'other'} ${k}`).join(', ')}`);
 console.log(`field top: ${topOff} frames in play with line ${FIELD_TOP} blank`);
 console.log(`${total} frames, ${shownFrames} with the field shown; ${(raw.length / 1e6).toFixed(1)} MB raw -> out/levels/take.bin.gz`);
 for (const [k, c] of [...shownCount].sort((p, q) => p[0] - q[0])) console.log(`   level ${k}: ${c} frames shown, ${paths[k]?.segments.length ?? 0} path segments`);

@@ -25,7 +25,7 @@ if (take.readUInt16LE(8) !== SIZE) throw new Error(`take.bin.gz state is ${take.
 
 const maps = JSON.parse(readFileSync(resolve(levels, 'maps.json'), 'utf8')).levels as { n: number; label: string; src: string; w: number; h: number }[];
 for (const l of maps) copyFileSync(resolve(levels, l.src), resolve(out, l.src));
-for (const f of ['maps.json', 'kinds.json', 'items.json']) if (existsSync(resolve(levels, f))) copyFileSync(resolve(levels, f), resolve(out, f));
+for (const f of ['maps.json', 'kinds.json', 'items.json', 'unseen.json']) if (existsSync(resolve(levels, f))) copyFileSync(resolve(levels, f), resolve(out, f));
 const { packTrail } = await import(resolve(import.meta.dirname, 'maps-run/trail-codec.js'));
 const trailPacked = gzipSync(packTrail(JSON.parse(readFileSync(resolve(levels, 'tas.json'), 'utf8'))), { level: 9 });
 writeFileSync(resolve(out, 'tas.trail.gz'), trailPacked);

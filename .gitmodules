@@ -160,3 +160,9 @@
 [submodule "game-kit/libs/maps-run"]
 	path = game-kit/libs/maps-run
 	url = https://github.com/DeepNESReverse/xrom-maps-run
+[submodule "ducktales-2/libs/nes"]
+	path = ducktales-2/libs/nes
+	url = https://github.com/DeepNESReverse/xrom-nes
+[submodule "ducktales-2/libs/maps-run"]
+	path = ducktales-2/libs/maps-run
+	url = https://github.com/DeepNESReverse/xrom-maps-run
