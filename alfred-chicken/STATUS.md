@@ -82,3 +82,8 @@ are left in a frame, not only on which frame a press lands.
   death 6 367; 513/514 by cycle parity: 5 703 or 1 156.
 - So NesHawk's timing is not FCEUX's old PPU nor these approximations: no row edit converts it.
   Untried: FCEUX's new PPU (`FCEUX_ARGS="--newppu 1"` in capture.sh), which this NES does not model.
+- **FCEUX's new PPU** (`FCEUX_ARGS="--newppu 1"` capture.sh → runs/fceux-newppu): the same loss —
+  `$00C0` = 0F first on 1 156, `$AB` 0 to the end (deaths 1 156, 2 824, 3 414, 6 570 …).
+- **The older publication 3459M** (link_7777, BizHawk 1.12.1, 41 591 rows, the same SHA-1) on this
+  NES (`movie-play.ts`, `deaths.ts`): LEAD=1 dies at 909; LEAD=0/2 miss the title's Start (the game
+  starts ~4 500) and die at 5 131 in stage 1; game over by 9 000. Both TASes need NesHawk's timing.
