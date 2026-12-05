@@ -348,6 +348,9 @@
   try { for (const k of JSON.parse(localStorage.getItem('police-been') ?? '[]')) been.add(k); } catch { /* none kept */ }
   const doorEls = new Map();
   for (const d of ALL_DOORS) {
+    // The doorways into the passages get no mark (the user: it confuses) — the passage touching them
+    // shows where they lead.
+    if (OPENINGS.some((o) => o.x === d.x && o.up === d.up) && (d.place === 'start half' || d.place === 'other half')) continue;
     const at = doorAt({ place: d.place, x: d.x, y: d.up ? 104 : 216 });
     if (!at) continue;
     const el = document.createElement('div');
