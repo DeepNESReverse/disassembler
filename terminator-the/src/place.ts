@@ -30,10 +30,10 @@ export function createPlace({ m, fieldMatch }: PlaceContext): (f: number) => Pla
     if (!loaded) return { n: 0, shown: false, x: 0, y: 0 };
     const n = p.level.n;
     const cam = cameraOf(m as never, rec);
-    const x = cam.x;
+    const x = p.left + cam.x;
     const y = p.top + cam.y;
     if (!(m.lineMask[140] & 0x08) || fieldMatch(mapOf(p.level), x, y) <= 0.5) return { n, shown: false, x: 0, y: 0 };
-    const hero: [number, number] | null = rc.mode ? null : [r[0x5d9] | (r[0x5da] << 8), p.top + r[0x5e6] - FIELD_TOP];
+    const hero: [number, number] | null = rc.mode ? null : [p.left + (r[0x5d9] | (r[0x5da] << 8)), p.top + r[0x5e6] - FIELD_TOP];
     return { n, shown: true, x, y, hero, section: rec };
   };
 }
