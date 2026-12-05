@@ -4,12 +4,232 @@
  "roms": [
   "b57c4e9ce3212f4e75b71a733ff2907970521d40"
  ],
- "source": "STATUS §6, src/experiments/cheats-prove.ts",
+ "source": "STATUS §6, src/experiments/cheats-prove.ts, src/experiments/known-codes.ts",
+ "groups": [
+  "Parts",
+  "The hero",
+  "Weapons",
+  "Enemies"
+ ],
  "cheats": [
   {
-   "id": "no-damage",
-   "name": "No damage",
-   "note": "The health ($0701, 8 hearts) held full.",
+   "id": "start-1",
+   "name": "Start: The Skynet base: sewer 2",
+   "pick": "start",
+   "group": "Parts",
+   "note": "ours: a new game starts on record 1 (the part table's row 0 at $BE2D made row 1's).",
+   "genie": [
+    "TPXUSTVN",
+    "UAXUVTXA",
+    "NYXUNTAE"
+   ]
+  },
+  {
+   "id": "start-2",
+   "name": "Start: The Skynet base: sewer 3",
+   "pick": "start",
+   "group": "Parts",
+   "note": "ours: a new game starts on record 2 (the part table's row 0 at $BE2D made row 2's).",
+   "genie": [
+    "TGXUSTVY",
+    "UAXUVTXA",
+    "NYXUNTAE"
+   ]
+  },
+  {
+   "id": "start-3",
+   "name": "Start: The Skynet base: sewer 4",
+   "pick": "start",
+   "group": "Parts",
+   "note": "ours: a new game starts on record 3 (the part table's row 0 at $BE2D made row 3's).",
+   "genie": [
+    "TTXUSTVN",
+    "UAXUVTXA",
+    "NYXUNTAE"
+   ]
+  },
+  {
+   "id": "start-4",
+   "name": "Start: The Skynet base: the ruins",
+   "pick": "start",
+   "group": "Parts",
+   "note": "ours: a new game starts on record 4 (the part table's row 0 at $BE2D made row 4's).",
+   "genie": [
+    "VPXUSTVY",
+    "UAXUVTXA",
+    "NYXUNTAE"
+   ]
+  },
+  {
+   "id": "start-5",
+   "name": "Start: The Skynet base: the drive",
+   "pick": "start",
+   "group": "Parts",
+   "note": "ours: a new game starts on record 5 (the part table's row 0 at $BE2D made row 5's).",
+   "genie": [
+    "VLXUSTVN",
+    "UAXUVTXA",
+    "NYXUNTAE"
+   ]
+  },
+  {
+   "id": "start-6",
+   "name": "Start: The Skynet base: the drive, the tank",
+   "pick": "start",
+   "group": "Parts",
+   "note": "ours: a new game starts on record 6 (the part table's row 0 at $BE2D made row 6's).",
+   "genie": [
+    "VTXUSTVY",
+    "UAXUVTXA",
+    "NYXUNTAE"
+   ]
+  },
+  {
+   "id": "start-7",
+   "name": "Start: The Skynet base: part 4",
+   "pick": "start",
+   "group": "Parts",
+   "note": "ours: a new game starts on record 7 (the part table's row 0 at $BE2D made row 7's).",
+   "genie": [
+    "TAXUSTVN",
+    "KAXUVTXA",
+    "NYXUNTAE"
+   ]
+  },
+  {
+   "id": "start-8",
+   "name": "Start: Los Angeles, 1984: the street",
+   "pick": "start",
+   "group": "Parts",
+   "note": "ours: a new game starts on record 8 (the part table's row 0 at $BE2D made row 8's).",
+   "genie": [
+    "TLXUSTVY",
+    "KAXUVTXA",
+    "PAXUNTAA"
+   ]
+  },
+  {
+   "id": "start-9",
+   "name": "Start: Los Angeles, 1984: the shop",
+   "pick": "start",
+   "group": "Parts",
+   "note": "ours: a new game starts on record 9 (the part table's row 0 at $BE2D made row 9's).",
+   "genie": [
+    "TIXUSTVN",
+    "KAXUVTXA",
+    "NYXUNTAE"
+   ]
+  },
+  {
+   "id": "start-10",
+   "name": "Start: Los Angeles, 1984: over the shop",
+   "pick": "start",
+   "group": "Parts",
+   "note": "ours: a new game starts on record 10 (the part table's row 0 at $BE2D made row 10's).",
+   "genie": [
+    "VAXUSTVY",
+    "KAXUVTXA",
+    "NYXUNTAE"
+   ]
+  },
+  {
+   "id": "start-11",
+   "name": "Start: Los Angeles, 1984: the top",
+   "pick": "start",
+   "group": "Parts",
+   "note": "ours: a new game starts on record 11 (the part table's row 0 at $BE2D made row 11's).",
+   "genie": [
+    "VZXUSTVN",
+    "KAXUVTXA",
+    "NYXUNTAE"
+   ]
+  },
+  {
+   "id": "start-12",
+   "name": "Start: Hot pursuit",
+   "pick": "start",
+   "group": "Parts",
+   "note": "ours: a new game starts on record 12 (the part table's row 0 at $BE2D made row 12's).",
+   "genie": [
+    "VIXUSTVY",
+    "KAXUVTXA",
+    "ZAXUNTAA"
+   ]
+  },
+  {
+   "id": "start-13",
+   "name": "Start: The police station",
+   "pick": "start",
+   "group": "Parts",
+   "note": "ours: a new game starts on record 13 (the part table's row 0 at $BE2D made row 13's).",
+   "genie": [
+    "VYXUSTVN",
+    "KAXUVTXA",
+    "LAXUNTAA"
+   ]
+  },
+  {
+   "id": "start-14",
+   "name": "Start: Get out of here",
+   "pick": "start",
+   "group": "Parts",
+   "note": "ours: a new game starts on record 14 (the part table's row 0 at $BE2D made row 14's).",
+   "genie": [
+    "TZXUSTVY",
+    "SAXUVTXA",
+    "GAXUNTAA"
+   ]
+  },
+  {
+   "id": "start-15",
+   "name": "Start: The factory: part 1",
+   "pick": "start",
+   "group": "Parts",
+   "note": "ours: a new game starts on record 15 (the part table's row 0 at $BE2D made row 15's).",
+   "genie": [
+    "TGXUSTVN",
+    "SAXUVTXA",
+    "IAXUNTAA"
+   ]
+  },
+  {
+   "id": "start-16",
+   "name": "Start: The factory: part 2",
+   "pick": "start",
+   "group": "Parts",
+   "note": "ours: a new game starts on record 16 (the part table's row 0 at $BE2D made row 16's).",
+   "genie": [
+    "TYXUSTVY",
+    "SAXUVTXA",
+    "NYXUNTAE"
+   ]
+  },
+  {
+   "id": "skip",
+   "name": "Start skips the part",
+   "group": "Parts",
+   "note": "GameHacking.org, by Ramdemann: Start in play goes to the next part instead of pausing.",
+   "genie": [
+    "APSAPPEI",
+    "AUKALPEY"
+   ]
+  },
+  {
+   "id": "health",
+   "name": "Infinite health",
+   "group": "The hero",
+   "pick": "health",
+   "note": "GameHacking.org, by DocLathropBrown: the hit's STA $0701 made LDA ($B8F7).",
+   "genie": [
+    "SXNLNESE"
+   ]
+  },
+  {
+   "id": "health-ram",
+   "name": "Infinite health (RAM)",
+   "group": "The hero",
+   "pick": "health",
+   "note": "GameHacking.org, by VisitntX (\"Infinite Energy\"): $0701 held at $7F, 8 hearts.",
    "ram": [
     {
      "address": "$0701",
@@ -18,216 +238,88 @@
    ]
   },
   {
+   "id": "invincible",
+   "name": "Invincibility",
+   "group": "The hero",
+   "note": "GameHacking.org, by nolberto82.",
+   "genie": [
+    "ATKSZPIA",
+    "KGKSAOOU",
+    "APEVAYEI"
+   ]
+  },
+  {
+   "id": "lives",
+   "name": "Infinite lives",
+   "group": "The hero",
+   "pick": "lives",
+   "note": "GameHacking.org, by Ramdemann: DEC $0532 made LDA ($8024).",
+   "genie": [
+    "SZXAGEVK"
+   ]
+  },
+  {
+   "id": "lives-ram",
+   "name": "Infinite lives (RAM)",
+   "group": "The hero",
+   "pick": "lives",
+   "note": "GameHacking.org, by VisitntX: $0532 held at $1B.",
+   "ram": [
+    {
+     "address": "$0532",
+     "value": 27
+    }
+   ]
+  },
+  {
+   "id": "pits",
+   "name": "Pits don't kill",
+   "group": "The hero",
+   "note": "GameHacking.org, by Ramdemann: a fall below the screen sets the health to $7C, not $FF ($F73B).",
+   "genie": [
+    "GYUNLNNN"
+   ]
+  },
+  {
+   "id": "grenades",
+   "name": "Infinite grenades",
+   "group": "Weapons",
+   "pick": "grenades",
+   "note": "GameHacking.org, by DocLathropBrown: DEC $055B made LDA ($F0E5).",
+   "genie": [
+    "SXVYIEVK"
+   ]
+  },
+  {
+   "id": "grenades-ram",
+   "name": "Infinite grenades (RAM)",
+   "group": "Weapons",
+   "pick": "grenades",
+   "note": "GameHacking.org, by Rune: $055B held at 99.",
+   "ram": [
+    {
+     "address": "$055B",
+     "value": 99
+    }
+   ]
+  },
+  {
+   "id": "weapons",
+   "name": "Start with all weapons",
+   "group": "Weapons",
+   "note": "GameHacking.org, by Ramdemann: a life's weapon $0526 set to 5, not 2 ($B494).",
+   "genie": [
+    "IEOLGGZA"
+   ]
+  },
+  {
    "id": "one-hit",
    "name": "One hit kills",
-   "note": "A punch, a kick or a shot takes $80 of the health, not $18 / $1E: the police fall at once.",
+   "group": "Enemies",
+   "note": "ours: a punch, a kick or a shot takes $80 of the struck one's health, not $18 / $1E: the police fall at once.",
    "genie": [
     "EAXUOKAP",
     "EAKUOUTP"
-   ]
-  },
-  {
-   "id": "start-0",
-   "name": "Start: The Skynet base: sewer 1",
-   "pick": "start",
-   "note": "The game starts record 0 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
-   "ram": [
-    {
-     "address": "$0537",
-     "value": 0
-    }
-   ]
-  },
-  {
-   "id": "start-1",
-   "name": "Start: The Skynet base: sewer 2",
-   "pick": "start",
-   "note": "The game starts record 1 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
-   "ram": [
-    {
-     "address": "$0537",
-     "value": 1
-    }
-   ]
-  },
-  {
-   "id": "start-2",
-   "name": "Start: The Skynet base: sewer 3",
-   "pick": "start",
-   "note": "The game starts record 2 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
-   "ram": [
-    {
-     "address": "$0537",
-     "value": 2
-    }
-   ]
-  },
-  {
-   "id": "start-3",
-   "name": "Start: The Skynet base: sewer 4",
-   "pick": "start",
-   "note": "The game starts record 3 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
-   "ram": [
-    {
-     "address": "$0537",
-     "value": 3
-    }
-   ]
-  },
-  {
-   "id": "start-4",
-   "name": "Start: The Skynet base: the ruins",
-   "pick": "start",
-   "note": "The game starts record 4 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
-   "ram": [
-    {
-     "address": "$0537",
-     "value": 4
-    }
-   ]
-  },
-  {
-   "id": "start-5",
-   "name": "Start: The Skynet base: the drive",
-   "pick": "start",
-   "note": "The game starts record 5 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
-   "ram": [
-    {
-     "address": "$0537",
-     "value": 5
-    }
-   ]
-  },
-  {
-   "id": "start-6",
-   "name": "Start: The Skynet base: the drive, the tank",
-   "pick": "start",
-   "note": "The game starts record 6 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
-   "ram": [
-    {
-     "address": "$0537",
-     "value": 6
-    }
-   ]
-  },
-  {
-   "id": "start-7",
-   "name": "Start: The Skynet base: part 4",
-   "pick": "start",
-   "note": "The game starts record 7 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
-   "ram": [
-    {
-     "address": "$0537",
-     "value": 7
-    }
-   ]
-  },
-  {
-   "id": "start-8",
-   "name": "Start: Los Angeles, 1984: the street",
-   "pick": "start",
-   "note": "The game starts record 8 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
-   "ram": [
-    {
-     "address": "$0537",
-     "value": 8
-    }
-   ]
-  },
-  {
-   "id": "start-9",
-   "name": "Start: Los Angeles, 1984: the shop",
-   "pick": "start",
-   "note": "The game starts record 9 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
-   "ram": [
-    {
-     "address": "$0537",
-     "value": 9
-    }
-   ]
-  },
-  {
-   "id": "start-10",
-   "name": "Start: Los Angeles, 1984: over the shop",
-   "pick": "start",
-   "note": "The game starts record 10 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
-   "ram": [
-    {
-     "address": "$0537",
-     "value": 10
-    }
-   ]
-  },
-  {
-   "id": "start-11",
-   "name": "Start: Los Angeles, 1984: the top",
-   "pick": "start",
-   "note": "The game starts record 11 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
-   "ram": [
-    {
-     "address": "$0537",
-     "value": 11
-    }
-   ]
-  },
-  {
-   "id": "start-12",
-   "name": "Start: Hot pursuit",
-   "pick": "start",
-   "note": "The game starts record 12 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
-   "ram": [
-    {
-     "address": "$0537",
-     "value": 12
-    }
-   ]
-  },
-  {
-   "id": "start-13",
-   "name": "Start: The police station",
-   "pick": "start",
-   "note": "The game starts record 13 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
-   "ram": [
-    {
-     "address": "$0537",
-     "value": 13
-    }
-   ]
-  },
-  {
-   "id": "start-14",
-   "name": "Start: Get out of here",
-   "pick": "start",
-   "note": "The game starts record 14 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
-   "ram": [
-    {
-     "address": "$0537",
-     "value": 14
-    }
-   ]
-  },
-  {
-   "id": "start-15",
-   "name": "Start: The factory: part 1",
-   "pick": "start",
-   "note": "The game starts record 15 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
-   "ram": [
-    {
-     "address": "$0537",
-     "value": 15
-    }
-   ]
-  },
-  {
-   "id": "start-16",
-   "name": "Start: The factory: part 2",
-   "pick": "start",
-   "note": "The game starts record 16 ($0537 held): switch it on before Start on the title. Held, the part comes again when it ends.",
-   "ram": [
-    {
-     "address": "$0537",
-     "value": 16
-    }
    ]
   }
  ]

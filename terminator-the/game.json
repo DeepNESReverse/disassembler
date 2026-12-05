@@ -30,7 +30,69 @@
   },
   "finish": {
     "previews": {
-      "runFrom": 600
+      "runFrom": 600,
+      "mapsCard": {
+        "canvas": [
+          1024,
+          616
+        ],
+        "scale": 0.5,
+        "quality": 82,
+        "pieces": [
+          {
+            "src": "record-04.png",
+            "crop": [
+              256,
+              0,
+              764,
+              200
+            ],
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "src": "record-08.png",
+            "crop": [
+              1024,
+              0,
+              764,
+              200
+            ],
+            "at": [
+              0,
+              208
+            ]
+          },
+          {
+            "src": "record-0d-1536.png",
+            "crop": [
+              256,
+              0,
+              764,
+              200
+            ],
+            "at": [
+              0,
+              416
+            ]
+          },
+          {
+            "src": "record-0e.png",
+            "crop": [
+              0,
+              1400,
+              252,
+              616
+            ],
+            "at": [
+              772,
+              0
+            ]
+          }
+        ]
+      }
     },
     "vgmaps": true
   }

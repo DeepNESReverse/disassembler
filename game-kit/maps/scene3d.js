@@ -14,13 +14,14 @@
 //     cut: (piece) => false,                       // (optional) the black around the piece made clear
 //     field: { top: 32, h: 208 },                  // the take's field (as the game's player.js)
 //     views: { name: { rx, ry, zoom, at: [x, y, z] } },  // (optional) buttons
+//     links: [{ text, href }],                     // (optional) links in the header (another scene)
 //   });
 //
 // Inside a maps page's run (the page opened with ?remote, in an iframe over the map): no header of its
 // own; the frame to show comes from the maps page — postMessage({ xromFrame: f }) — so the scene goes
 // with the main run frame for frame.
 //
-// The page: drag turns, Space + drag moves, the wheel zooms; ▶ Run plays the take over the level's
+// The page: drag turns, Space (or Shift) + drag moves, the wheel zooms; ▶ Run plays the take over the level's
 // span; "follow" keeps the hero's frame in the middle. Served by the kit's maps server (serve.ts):
 // the pictures from /levels/, the take through the adapter (ppuRun). The police station's page
 // (terminator-the/src/play/police-3d.html) is the first, hand-made one: passages, doors, rooms, play.
@@ -32,6 +33,7 @@ const CSS = `
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
 header { position: fixed; inset: 0 0 auto 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 16px; z-index: 2; background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--line); }
 header b { margin-right: 8px; }
+header a { color: var(--accent); text-decoration: none; }
 button { font: inherit; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
 button.on { border-color: var(--accent); color: var(--accent); }
 #note { color: var(--dim); font-size: 12px; margin-left: auto; }
@@ -52,7 +54,8 @@ export async function mountScene3d(cfg) {
     <button id="play">▶ Run</button><input id="seek" type="range" min="0" max="1" value="0" style="width:220px">
     <span id="time" style="font-variant-numeric:tabular-nums">…</span>
     <label><input id="follow" type="checkbox" checked> follow</label>
-    <span id="note">drag to turn · Space + drag to move · wheel to zoom</span></header>
+    ${(cfg.links ?? []).map((l) => `<a href="${l.href}">${l.text}</a>`).join(' ')}
+    <span id="note">drag to turn · Space or Shift + drag to move along · wheel to zoom</span></header>
     <div id="view"><div id="world"></div></div>`;
   const $ = (id) => document.getElementById(id);
   const remote = new URLSearchParams(location.search).has('remote');
@@ -110,7 +113,7 @@ export async function mountScene3d(cfg) {
   view.addEventListener('pointermove', (e) => {
     if (!drag) return;
     if (!(e.buttons & 1)) return stop();
-    if (space) (tx = drag.tx + (e.clientX - drag.x) / zoom), (ty = drag.ty + (e.clientY - drag.y) / zoom);
+    if (space || e.shiftKey) (tx = drag.tx + (e.clientX - drag.x) / zoom), (ty = drag.ty + (e.clientY - drag.y) / zoom);
     else (ry = drag.ry + (e.clientX - drag.x) * 0.3), (rx = Math.max(-85, Math.min(30, drag.rx - (e.clientY - drag.y) * 0.3)));
     apply();
   });

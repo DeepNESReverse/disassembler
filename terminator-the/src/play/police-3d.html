@@ -20,6 +20,7 @@
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
   header { position: fixed; inset: 0 0 auto 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 16px; z-index: 2; background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--line); }
   header b { margin-right: 8px; }
+  header a { color: var(--accent); text-decoration: none; }
   button { font: inherit; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
   button.on { border-color: var(--accent); color: var(--accent); }
   #note { color: var(--dim); font-size: 12px; margin-left: auto; }
@@ -64,7 +65,8 @@
   <input id="seek" type="range" min="0" max="1" value="0" style="width:220px">
   <span id="time" style="font-variant-numeric:tabular-nums">…</span>
   <label><input id="follow" type="checkbox" checked> follow</label>
-  <span id="note">drag to turn · Space + drag to move · wheel to zoom</span>
+  <a id="other" href="la-3d.html">Los Angeles, 1984 →</a>
+  <span id="note">drag to turn · Space or Shift + drag to move along · wheel to zoom</span>
 </header>
 <div id="panel">
   <div class="row"><b>Rooms</b>
@@ -87,7 +89,18 @@
 </div>
 <div id="view"><div id="world"></div></div>
 <script type="module">
-  import { ppuRun, fetchJson } from '/libs/kit/maps/adapter.js';
+  import { ppuRun, fetchJson, LEVELS, PUBLIC } from '/libs/kit/maps/adapter.js';
+  // On xrom.dev (the game's src/public-3d.ts: the page in the maps folder's 3d/, its base the maps
+  // folder): the pictures and the links beside the maps; no play here (the workshop's player), no
+  // door marks (where the user still had to go), the other scene's page beside this one.
+  if (PUBLIC) {
+    document.getElementById('live').hidden = true;
+    document.querySelector('header b').textContent = 'The Terminator — the police station in 3D';
+    document.getElementById('other').href = '3d/la.html';
+    const style = document.createElement('style');
+    style.textContent = '.door { display: none !important; }';
+    document.head.append(style);
+  }
   // Map pixels as CSS pixels; the corridor walls 1536 × 208, the passages 256 × 208 (a passage is as
   // deep as it is long: the walls stand its length apart).
   const W = 1536, H = 208, DEPTH = 256;
@@ -97,7 +110,7 @@
   const DOORS = [1456, 1184, 672];
   const NAMES = ['portraits', 'lift', 'burning door'];
   const world = document.getElementById('world');
-  const src = (cols) => `/levels/record-0d-${cols}.png`;
+  const src = (cols) => `${LEVELS}record-0d-${cols}.png`;
   function plane(file, w, transform) {
     const im = document.createElement('img');
     im.className = 'plane';
@@ -262,8 +275,8 @@
   view.addEventListener('pointermove', (e) => {
     if (!drag) return;
     if (!(e.buttons & 1)) return stop();
-    // Space held: the scene moved along (its x, the corridors' way; and up and down), not turned.
-    if (space) {
+    // Space or Shift held: the scene moved along (its x, the corridors' way; and up and down), not turned.
+    if (space || e.shiftKey) {
       tx = drag.tx + (e.clientX - drag.x) / zoom;
       ty = drag.ty + (e.clientY - drag.y) / zoom;
       return apply();
@@ -311,7 +324,7 @@
     el.style.transform = `translate3d(${a[0]}px, ${a[1]}px, ${a[2]}px) rotateY(${yaw}rad) rotateZ(${pitch}rad)`;
     world.append(el);
   }
-  const links = (await (await fetch('/src/play/police-doors.json', { cache: 'no-store' })).json()) ?? [];
+  const links = (await (await fetch(PUBLIC ? 'police-doors.json' : '/src/play/police-doors.json', { cache: 'no-store' })).json()) ?? [];
   // And the ones gone through while playing here (kept in this browser).
   try { links.push(...JSON.parse(localStorage.getItem('police-links') ?? '[]')); } catch { /* none kept */ }
   const seen = new Set(), roomDoors = new Set();
@@ -458,11 +471,11 @@
   // Every door into a room, gone into headless (src/experiments/room-shots.ts: the hero put at each
   // door, Up held, the room's screen taken with the things lying in it, the hero out of the picture):
   // out/levels/rooms/rooms.json — each door its own room's picture.
-  const shots = (await (await fetch('/levels/rooms/rooms.json', { cache: 'no-store' })).json().catch(() => [])) ?? [];
+  const shots = (await (await fetch(`${LEVELS}rooms/rooms.json`, PUBLIC ? {} : { cache: 'no-store' })).json().catch(() => [])) ?? [];
   for (const { key, type, src: pic } of shots) {
     const d = ALL_DOORS.find((q) => doorKey(q) === key);
     if (!d) continue;
-    if (!roomPics[key]) roomPics[key] = { type, pic: `/levels/${pic}` };
+    if (!roomPics[key]) roomPics[key] = { type, pic: LEVELS + pic };
     addRoom(d, type);
   }
   for (const { a, b } of links) {

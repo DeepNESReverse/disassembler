@@ -78,7 +78,26 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
 
 - **Start at a part**: `$0537` held (17 picks, named as the maps). The game starts the record `$0537`
   names ($803C, the table at $BE2D; $B5A7 clears it at power-on): held at 11, the TAS's start loads
-  record 11's first room (its 32 columns whole). Held, the part comes again when it ends.
+  record 11's first room (its 32 columns whole). Held, the part comes again when it ends — so the
+  cheat is now Genie codes instead (2026-12-06): $803C takes the part from the table at $BE2D (bank
+  1; 3 bytes a part: the record's address, then the story text's number or $FF) and a new game reads
+  row 0 only (addr-reads: $BE2D bank 1 read once); row 0 made part N's — up to three codes, compare
+  row 0's F6 82 00 — and the part's record sets $0537 itself ($E826), so the game goes on from there
+  (records 4, 8, 11, 13, 16: power-on, Start at 1 150 and 1 500 → the part's camera and $0537 held
+  to 2 700). A first try on power-on's `LDA #$00` at $B5A5 broke the game: that A also clears
+  $051C-$05BD in a loop ($B5A7), so it filled them with the part's number (back to the title).
+- **The known codes** (fceux/KNOWN-CODES.md: GameHacking.org's page of this cartridge, CRC32 6272C549;
+  src/experiments/known-codes.ts; every address's reads over the whole run by bank in
+  out/known-addr-reads.txt — each compare byte its own bank's alone): pits GYUNLNNN ($0701 $7C not $FF
+  after a fall below y $E9), grenades SXVYIEVK and 055B:63 ($055B never under 8 over 100-4 000; it
+  is the grenades, 8 → 4 by 1 199), health SXNLNESE and 0701:7F (the lowest $7F against $6F at the
+  TAS's hit, 2 178; 0701:6F holds 7 hearts), invincibility ATKSZPIA KGKSAOOU APEVAYEI (the same),
+  lives SZXAGEVK and 0532:1B (the hero weakened at 2 170 dies at 2 178: $0532 27 → 26 without, 27
+  with), weapons IEOLGGZA ($0526 5 not 2 at 1 200), skip APSAPPEI AUKALPEY (Start at 1 500 → record
+  1). Jump in midair AANSEYLA: its compare holds ($DF78, bank 14), the effect not reproduced (pads given
+  to the run moved nobody at 1 500, 7 000, 7 300, 7 800, 9 800) — left out. The "No damage" of ours was
+  VisitntX's 0701:7F: credited to them now (`health-ram`).
+- **The Hacks chapter** (src/hacks.ts → ~/xrom/public/hacks/terminator-the): nine hacks, a clip each.
 - **No damage**: `$0701` held at $7F — the health, 8 hearts of $10 ($B576 and $B8F7 take $10 a hit);
   frame 2 200 of the TAS: a heart lost without, all 8 full with. Found by hand in the player's
   recorded screens (127 → 111 → … → 15, a heart emptied each time). `$055B` is not the health (8 → 4
@@ -117,3 +136,15 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   1505↑ fire, 497↓ / 1009↓ / 1521↓ desk; the lifts 728↑ ↔ 728↑; the passages' doors (222): portraits
   and lift desk, burning door cabinets. Each room's screen taken with its things (the hearts differ
   door to door): out/levels/rooms/*.png + rooms.json, drawn behind its door in the 3D sketch.
+
+## 7. xrom (2026-12-06)
+
+- Run and Maps by the kit's finish (libs/kit/bin/finish.mjs); the art by xrom's scripts/game-art.mjs
+  (recipe `terminator-the`: the logo's hollow letters kept by `cutBlack`, the font the story text's
+  letters, CHR bank $4B — the text is drawn below line 184 from $12800, the MMC3 switched mid-frame).
+- **3D** (the user: a chapter where one turns the camera and shows or hides rooms and things):
+  src/public-3d.ts → ~/xrom/public/maps/terminator-the/3d/ (index.html the police station, la.html Los
+  Angeles), run after the kit's public.ts. The pages are src/play/police-3d.html and la-3d.html,
+  PUBLIC-aware (the adapter's `PUBLIC`: paths beside the maps, no play-here button, no door marks);
+  Space or Shift + drag moves the scene along (the user's wording: "Shift with Space").
+

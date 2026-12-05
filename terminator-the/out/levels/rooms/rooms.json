@@ -1,0 +1,67 @@
+[
+ {
+  "key": "start half@225/up",
+  "type": "desk",
+  "src": "rooms/start-half-225-up.png"
+ },
+ {
+  "key": "start half@993/up",
+  "type": "fire",
+  "src": "rooms/start-half-993-up.png"
+ },
+ {
+  "key": "start half@497/low",
+  "type": "cabinets",
+  "src": "rooms/start-half-497-low.png"
+ },
+ {
+  "key": "start half@1521/low",
+  "type": "fire",
+  "src": "rooms/start-half-1521-low.png"
+ },
+ {
+  "key": "other half@225/up",
+  "type": "cabinets",
+  "src": "rooms/other-half-225-up.png"
+ },
+ {
+  "key": "other half@993/up",
+  "type": "cabinets",
+  "src": "rooms/other-half-993-up.png"
+ },
+ {
+  "key": "other half@1505/up",
+  "type": "fire",
+  "src": "rooms/other-half-1505-up.png"
+ },
+ {
+  "key": "other half@497/low",
+  "type": "desk",
+  "src": "rooms/other-half-497-low.png"
+ },
+ {
+  "key": "other half@1009/low",
+  "type": "desk",
+  "src": "rooms/other-half-1009-low.png"
+ },
+ {
+  "key": "other half@1521/low",
+  "type": "desk",
+  "src": "rooms/other-half-1521-low.png"
+ },
+ {
+  "key": "portraits@222/up",
+  "type": "desk",
+  "src": "rooms/portraits-222-up.png"
+ },
+ {
+  "key": "lift@222/up",
+  "type": "desk",
+  "src": "rooms/lift-222-up.png"
+ },
+ {
+  "key": "burning door@222/up",
+  "type": "cabinets",
+  "src": "rooms/burning-door-222-up.png"
+ }
+]

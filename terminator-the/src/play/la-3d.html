@@ -15,10 +15,12 @@
 <body>
 <script type="module">
   import { mountScene3d } from '/libs/kit/maps/scene3d.js';
+  import { PUBLIC } from '/libs/kit/maps/adapter.js';
   // The depth of each record: the street, the shop and its upper floor, the building's far side.
   const DEPTH = { 'record-08': 0, 'record-09': -256, 'record-0a': -256 };
   await mountScene3d({
-    title: 'The Terminator — Los Angeles, 1984 in 3D (sketch)',
+    title: PUBLIC ? 'The Terminator — Los Angeles, 1984 in 3D' : 'The Terminator — Los Angeles, 1984 in 3D (sketch)',
+    links: [{ text: '← The police station', href: PUBLIC ? '3d/index.html' : 'police-3d.html' }],
     level: 'Los Angeles, 1984',
     depth: (p) => DEPTH[p.id] ?? -512,
     field: { top: 32, h: 208 },
