@@ -8,8 +8,10 @@ t-0018 is frame 1 620, the heroes and the logo over the city), and the run's 6th
 The logo: the letters "DEFENDERS of DYNATRON CITY" (x 166-250, y 104-186 of the title): its three
 colours (red only beside the green and orange: the buildings behind are red too), and the black
 that touches them (the letters' outline); everything else transparent.
-The hero: Jet Headstrong as the game draws him (out/levels/kinds/k07.png, objects-table.ts).
-The cover: the run's frame 17 000 on 6th Ave, the field only (lines 0-191, the status bar left out).
+The hero: Ms. Megawatt, the run's hero on the streets, as the game draws her (out/levels/kinds/k07.png,
+objects-table.ts; menu `$E7` = 5 → kind `$07`, STATUS §5).
+The cover: the run's frame 1 450 on 6th Ave, the field only (lines 0-191, the status bar left out):
+    node --experimental-strip-types --no-warnings libs/kit/src/experiments/run-stills.ts 1450 --out runs/art
 """
 import json
 import os
@@ -48,7 +50,7 @@ hero = hero.crop(hero.getbbox())
 hero.save(os.path.join(out, 'hero.png'), optimize=True)
 print('hero', hero.size)
 
-cover = Image.open('runs/stills/f-17000.png').convert('RGB').crop((0, 0, 256, 192))
+cover = Image.open('runs/art/f-01450.png').convert('RGB').crop((0, 0, 256, 192))
 cover.save(os.path.join(out, 'cover.png'), optimize=True)
 print('cover', cover.size)
 

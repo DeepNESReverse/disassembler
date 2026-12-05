@@ -213,10 +213,12 @@ and frame. Slot 0 is the hero; slot 16+k holds slot k's shot, kind + `$10` (`$D1
 
 ## 7. On the local xrom (uncommitted there until /deploy-queue)
 
-`finish.mjs`: public (cart.bin.gz: 45 of 128 CHR banks, no PRG; take.pack.gz 217 KB), repack (84
-pictures with a palette, 873 → 472 KB), previews (the run from frame 1 300 on C Street; maps.webp the
+`finish.mjs` (again after the mend, `--force`): public (cart.bin.gz: 102 of 128 CHR banks, no PRG;
+take.pack.gz 417 KB), repack (97 pictures with a palette, 877 → 475 KB), previews (the run from frame
+1 300 on 6th Ave; maps.webp the
 whole city, game.json `finish.previews.mapsCard`; objects.webp), art by `src/art.py` (the logo off the
-title screen without the TAS, `shots.ts` frame 1 620; Jet Headstrong as the hero; 6th Ave the cover;
+title screen without the TAS, `shots.ts` frame 1 620; Ms. Megawatt as the hero; the run's 6th Ave at
+frame 1 450 the cover;
 og.png), tile, VGMaps (68 maps + `posts/vgmaps/xrom-maps-defenders-of-dynatron-city.zip`), games.ts
 (1992, Lucasfilm Games: the opening screen reads "Published by JVC Musical Industries, Inc. / Designed
 and developed by Lucasfilm Games / © and TM LucasArts 1991"), es/ru blurbs, RELEASES, the bio of
