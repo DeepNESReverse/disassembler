@@ -1,4 +1,4 @@
-// Terminator The's run for the shared maps page (libs/maps-run's run-page.js): the drawing is the kit's
+// The Terminator's run for the shared maps page (libs/maps-run's run-page.js): the drawing is the kit's
 // default adapter (libs/kit/maps/adapter.js, the take packed by libs/kit/maps/take-pack.ts with
 // src/place.ts). This file holds only the page's words and the game's own layers — the worked example
 // is ~/disassembler/predator/src/play/v2.js (objects from the levels' lists, the sections' names).
@@ -12,7 +12,7 @@ const MARKS = await fetchJson('run-marks.json');
 const run = ppuRun({ top: 0, h: 240 });
 
 const page = mountRunPage({
-  title: 'Terminator The',
+  title: 'The Terminator',
   spans: MARKS?.spans,
   levelWord: 'level',
   levels: MAPS.map((l) => ({ n: l.n, label: l.label })),

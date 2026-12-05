@@ -2,7 +2,7 @@
   "name": "terminator-the-levels",
   "private": true,
   "type": "module",
-  "description": "Terminator The: the levels drawn whole from the cartridge, with a TAS over them (/game-v2, ~/disassembler/game-kit).",
+  "description": "The Terminator: the levels drawn whole from the cartridge, with a TAS over them (/game-v2, ~/disassembler/game-kit).",
   "scripts": {
     "setup": "npm --prefix ../game-kit run setup && ln -sfn ../game-kit/node_modules node_modules",
     "sync": "node --experimental-strip-types --no-warnings libs/kit/src/sync.ts",

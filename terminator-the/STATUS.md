@@ -1,4 +1,4 @@
-# Terminator The — status
+# The Terminator — status
 
 Made by /game-v2 on 2026-12-05 (`~/disassembler/game-kit/bin/new-game.mjs`). Each section's claims are
 proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
