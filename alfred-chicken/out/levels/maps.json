@@ -1,0 +1,579 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "level": 0,
+   "label": "Stage 1",
+   "w": 256,
+   "h": 1152,
+   "pieces": [
+    {
+     "id": "level-0",
+     "label": "Stage 1",
+     "src": "level-0.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 1152
+    }
+   ],
+   "rom": {
+    "header": "$8425",
+    "bank": 3,
+    "map": "$8B57",
+    "theme": 1,
+    "song": 3
+   }
+  },
+  {
+   "n": 2,
+   "level": 1,
+   "label": "Stage 1, room 1",
+   "w": 512,
+   "h": 384,
+   "pieces": [
+    {
+     "id": "level-1",
+     "label": "Stage 1, room 1",
+     "src": "level-1.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 384
+    }
+   ],
+   "rom": {
+    "header": "$8431",
+    "bank": 3,
+    "map": "$8FB7",
+    "theme": 1,
+    "song": 3
+   }
+  },
+  {
+   "n": 3,
+   "level": 16,
+   "label": "Stage 2",
+   "w": 256,
+   "h": 1152,
+   "pieces": [
+    {
+     "id": "level-16",
+     "label": "Stage 2",
+     "src": "level-16.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 1152
+    }
+   ],
+   "rom": {
+    "header": "$843D",
+    "bank": 3,
+    "map": "$9297",
+    "theme": 2,
+    "song": 4
+   }
+  },
+  {
+   "n": 4,
+   "level": 17,
+   "label": "Stage 2, room 1",
+   "w": 256,
+   "h": 768,
+   "pieces": [
+    {
+     "id": "level-17",
+     "label": "Stage 2, room 1",
+     "src": "level-17.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 768
+    }
+   ],
+   "rom": {
+    "header": "$8449",
+    "bank": 3,
+    "map": "$96F7",
+    "theme": 2,
+    "song": 4
+   }
+  },
+  {
+   "n": 5,
+   "level": 20,
+   "label": "Stage 2, room 2",
+   "w": 256,
+   "h": 832,
+   "pieces": [
+    {
+     "id": "level-20",
+     "label": "Stage 2, room 2",
+     "src": "level-20.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 832
+    }
+   ],
+   "rom": {
+    "header": "$846D",
+    "bank": 3,
+    "map": "$9ED7",
+    "theme": 2,
+    "song": 4
+   }
+  },
+  {
+   "n": 6,
+   "level": 18,
+   "label": "Stage 2, room 3",
+   "w": 1024,
+   "h": 288,
+   "pieces": [
+    {
+     "id": "level-18",
+     "label": "Stage 2, room 3",
+     "src": "level-18.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 288
+    }
+   ],
+   "rom": {
+    "header": "$8455",
+    "bank": 3,
+    "map": "$9977",
+    "theme": 2,
+    "song": 4
+   }
+  },
+  {
+   "n": 7,
+   "level": 19,
+   "label": "Stage 2, room 4",
+   "w": 256,
+   "h": 288,
+   "pieces": [
+    {
+     "id": "level-19",
+     "label": "Stage 2, room 4",
+     "src": "level-19.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 288
+    }
+   ],
+   "rom": {
+    "header": "$8461",
+    "bank": 3,
+    "map": "$9DD7",
+    "theme": 2,
+    "song": 4
+   }
+  },
+  {
+   "n": 8,
+   "level": 3,
+   "label": "Stage 3",
+   "w": 256,
+   "h": 1152,
+   "pieces": [
+    {
+     "id": "level-3",
+     "label": "Stage 3",
+     "src": "level-3.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 1152
+    }
+   ],
+   "rom": {
+    "header": "$8479",
+    "bank": 3,
+    "map": "$AF47",
+    "theme": 3,
+    "song": 3
+   }
+  },
+  {
+   "n": 9,
+   "level": 7,
+   "label": "Stage 3, room 1",
+   "w": 256,
+   "h": 944,
+   "pieces": [
+    {
+     "id": "level-7",
+     "label": "Stage 3, room 1",
+     "src": "level-7.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 944
+    }
+   ],
+   "rom": {
+    "header": "$8485",
+    "bank": 3,
+    "map": "$B3A7",
+    "theme": 3,
+    "song": 3
+   }
+  },
+  {
+   "n": 10,
+   "level": 8,
+   "label": "Stage 3, room 2",
+   "w": 1024,
+   "h": 288,
+   "pieces": [
+    {
+     "id": "level-8",
+     "label": "Stage 3, room 2",
+     "src": "level-8.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 288
+    }
+   ],
+   "rom": {
+    "header": "$8491",
+    "bank": 3,
+    "map": "$B6D7",
+    "theme": 3,
+    "song": 3
+   }
+  },
+  {
+   "n": 11,
+   "level": 9,
+   "label": "Stage 3, room 3",
+   "w": 256,
+   "h": 544,
+   "pieces": [
+    {
+     "id": "level-9",
+     "label": "Stage 3, room 3",
+     "src": "level-9.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 544
+    }
+   ],
+   "rom": {
+    "header": "$849D",
+    "bank": 3,
+    "map": "$BB47",
+    "theme": 3,
+    "song": 3
+   }
+  },
+  {
+   "n": 12,
+   "level": 10,
+   "label": "Stage 4",
+   "w": 256,
+   "h": 1152,
+   "pieces": [
+    {
+     "id": "level-10",
+     "label": "Stage 4",
+     "src": "level-10.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 1152
+    }
+   ],
+   "rom": {
+    "header": "$84A9",
+    "bank": 3,
+    "map": "$A317",
+    "theme": 4,
+    "song": 4
+   }
+  },
+  {
+   "n": 13,
+   "level": 12,
+   "label": "Stage 4, room 1",
+   "w": 256,
+   "h": 288,
+   "pieces": [
+    {
+     "id": "level-12",
+     "label": "Stage 4, room 1",
+     "src": "level-12.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 288
+    }
+   ],
+   "rom": {
+    "header": "$84C1",
+    "bank": 3,
+    "map": "$A1F7",
+    "theme": 4,
+    "song": 4
+   }
+  },
+  {
+   "n": 14,
+   "level": 11,
+   "label": "Stage 4, room 2",
+   "w": 512,
+   "h": 512,
+   "pieces": [
+    {
+     "id": "level-11",
+     "label": "Stage 4, room 2",
+     "src": "level-11.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 512
+    }
+   ],
+   "rom": {
+    "header": "$84B5",
+    "bank": 1,
+    "map": "$B2D5",
+    "theme": 4,
+    "song": 4
+   }
+  },
+  {
+   "n": 15,
+   "level": 14,
+   "label": "Stage 4, room 3",
+   "w": 1024,
+   "h": 384,
+   "pieces": [
+    {
+     "id": "level-14",
+     "label": "Stage 4, room 3",
+     "src": "level-14.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 384
+    }
+   ],
+   "rom": {
+    "header": "$84D9",
+    "bank": 3,
+    "map": "$A817",
+    "theme": 4,
+    "song": 4
+   }
+  },
+  {
+   "n": 16,
+   "level": 15,
+   "label": "Stage 4, room 4",
+   "w": 256,
+   "h": 352,
+   "pieces": [
+    {
+     "id": "level-15",
+     "label": "Stage 4, room 4",
+     "src": "level-15.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 352
+    }
+   ],
+   "rom": {
+    "header": "$84E5",
+    "bank": 3,
+    "map": "$ADF7",
+    "theme": 4,
+    "song": 4
+   }
+  },
+  {
+   "n": 17,
+   "level": 13,
+   "label": "Stage 4, room 5",
+   "w": 256,
+   "h": 288,
+   "pieces": [
+    {
+     "id": "level-13",
+     "label": "Stage 4, room 5",
+     "src": "level-13.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 288
+    }
+   ],
+   "rom": {
+    "header": "$84CD",
+    "bank": 3,
+    "map": "$A777",
+    "theme": 4,
+    "song": 4
+   }
+  },
+  {
+   "n": 18,
+   "level": 21,
+   "label": "Stage 5",
+   "w": 512,
+   "h": 544,
+   "pieces": [
+    {
+     "id": "level-21",
+     "label": "Stage 5",
+     "src": "level-21.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 544
+    }
+   ],
+   "rom": {
+    "header": "$84F1",
+    "bank": 4,
+    "map": "$8860",
+    "theme": 5,
+    "song": 6
+   }
+  },
+  {
+   "n": 19,
+   "level": 23,
+   "label": "Stage 5, room 1",
+   "w": 2048,
+   "h": 288,
+   "pieces": [
+    {
+     "id": "level-23",
+     "label": "Stage 5, room 1",
+     "src": "level-23.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 288
+    }
+   ],
+   "rom": {
+    "header": "$8509",
+    "bank": 4,
+    "map": "$7F80",
+    "theme": 5,
+    "song": 6
+   }
+  },
+  {
+   "n": 20,
+   "level": 22,
+   "label": "Stage 5, room 2",
+   "w": 256,
+   "h": 480,
+   "pieces": [
+    {
+     "id": "level-22",
+     "label": "Stage 5, room 2",
+     "src": "level-22.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 480
+    }
+   ],
+   "rom": {
+    "header": "$84FD",
+    "bank": 6,
+    "map": "$A03E",
+    "theme": 5,
+    "song": 6
+   }
+  },
+  {
+   "n": 21,
+   "level": 5,
+   "label": "Bonus",
+   "w": 512,
+   "h": 272,
+   "pieces": [
+    {
+     "id": "level-5",
+     "label": "Bonus",
+     "src": "level-5.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 272
+    }
+   ],
+   "rom": {
+    "header": "$8401",
+    "bank": 3,
+    "map": "$8917",
+    "theme": 0,
+    "song": 8
+   }
+  },
+  {
+   "n": 22,
+   "level": 4,
+   "label": "Level 4",
+   "w": 256,
+   "h": 1280,
+   "pieces": [
+    {
+     "id": "level-4",
+     "label": "Level 4",
+     "src": "level-4.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 1280
+    }
+   ],
+   "rom": {
+    "header": "$840D",
+    "bank": 3,
+    "map": "$8437",
+    "theme": 0,
+    "song": 8
+   }
+  },
+  {
+   "n": 23,
+   "level": 6,
+   "label": "Level 6",
+   "w": 256,
+   "h": 1056,
+   "pieces": [
+    {
+     "id": "level-6",
+     "label": "Level 6",
+     "src": "level-6.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 1056
+    }
+   ],
+   "rom": {
+    "header": "$8515",
+    "bank": 1,
+    "map": "$B6B5",
+    "theme": 3,
+    "song": 8
+   }
+  }
+ ]
+}
