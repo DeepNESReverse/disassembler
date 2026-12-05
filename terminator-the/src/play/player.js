@@ -47,7 +47,7 @@ const page = mountRunPage({
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/><path d="M9 12h6M13 10l2 2-2 2"/></svg>',
       }) + '<span id="seamUi" hidden><span id="seamInfo" class="legend"></span> <button id="seamSave">Save</button> <button id="seamUndo">Reset this map</button></span>',
   onPick: () => {
-    setTimeout(() => sectionTicks(page, MARKS, tickNames));
+    setTimeout(() => (sectionTicks(page, MARKS, tickNames), shadeAt()));
     seamPicked?.();
   },
 });
@@ -56,16 +56,21 @@ sectionTicks(page, MARKS, tickNames);
 // A piece darkened while the run is in some other records of its level (maps.json `shade`, src/maps.ts):
 // Los Angeles' street while the hero is inside the shop and the floors over it. The record a frame
 // is in: the last of the level's sections (run-marks.json, the record's first frame) begun by then.
+// The pieces of the record the run is in are drawn over the others (the user, 2026-12-05: Los
+// Angeles' street at the start, not the far side of the building the hero comes down later); before
+// the run is played, the level's first record. The camera window and the route stay over all.
 const shadeStyle = document.createElement('style');
-shadeStyle.textContent = '#pieces img { transition: filter .25s }';
+shadeStyle.textContent = '#pieces img { transition: filter .25s; z-index: 0 } #pieces img.now { z-index: 1 } #live, #trail { z-index: 3 }';
 document.head.append(shadeStyle);
 function shadeAt(f) {
   const level = MAPS[page.cur - 1];
   const imgs = document.getElementById('pieces')?.children ?? [];
-  if (!level?.shade?.length) return;
-  let rec = -1;
-  for (const [k, start] of MARKS?.sections?.[level.n] ?? []) if (typeof k === 'number' && f !== undefined && start <= f) rec = k;
-  for (const { piece, during } of level.shade) {
+  if (!level || level.pieces.length < 2) return;
+  const starts = (MARKS?.sections?.[level.n] ?? []).filter(([k]) => typeof k === 'number');
+  let rec = starts[0]?.[0] ?? level.records[0];
+  for (const [k, start] of starts) if (f !== undefined && start <= f) rec = k;
+  level.records.forEach((r, i) => imgs[i]?.classList.toggle('now', r === rec));
+  for (const { piece, during } of level.shade ?? []) {
     const img = imgs[piece];
     if (img) img.style.filter = during.includes(rec) ? 'brightness(0.45)' : '';
   }

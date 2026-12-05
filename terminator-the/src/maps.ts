@@ -55,7 +55,8 @@ const SEWER_UNDER_RUINS = Math.round((2272 - 1012) / 8) * 8;
  * street he climbs into the shop at x 161, screen y 82 (frames 9 370-9 390); inside (record 9) the
  * game puts him at x 1247, screen y 216 (frame 9 462). The inside is drawn over the street with that
  * spot on that one, to whole tiles (x 161 − 1247 → −1088, y 82 − 216 → −136); the page darkens the
- * street while the run is inside (the user: only then). He leaves the inside up its left stairs at x 47 (frame 10 273) and comes into record 10
+ * street while the run is inside the shop and the floor over it (records 9-10; the user: only then —
+ * record 11 is the roof and the building's far side, outdoors). He leaves the inside up its left stairs at x 47 (frame 10 273) and comes into record 10
  * at x 44 at its bottom: record 10 right over record 9 (the user: part 3 over part 2). Record 10's
  * way out is up at its right end, x 1240 (frame 11 148), into record 11 at x 48 (frame 11 216):
  * record 11 right over record 10, that spot over that one (the user: part 4 over too).
@@ -80,7 +81,7 @@ const TOP_X = SHOP_X + tile(1240 - 48);
 
 const CHAPTERS: [string, Item[][]][] = [
   ['The Skynet base', [[4, ...[3, 2, 1, 0].map((rec) => ({ rec, x: SEWER_UNDER_RUINS }))], [5], [6], [7]]],
-  ['Los Angeles, 1984', [[{ rec: 8, shadeDuring: [9, 10, 11] }, { rec: 9, x: SHOP_X, y: SHOP_Y }, { rec: 10, x: SHOP_X, y: SHOP_Y - 208 }, ...TOP_ROOMS.map((cols, k) => ({ rec: 11, cols, x: TOP_X, ...(k ? {} : { y: SHOP_Y - 416 }) }))]]],
+  ['Los Angeles, 1984', [[{ rec: 8, shadeDuring: [9, 10] }, { rec: 9, x: SHOP_X, y: SHOP_Y }, { rec: 10, x: SHOP_X, y: SHOP_Y - 208 }, ...TOP_ROOMS.map((cols, k) => ({ rec: 11, cols, x: TOP_X, ...(k ? {} : { y: SHOP_Y - 416 }) }))]]],
   ['Hot pursuit', [[12]]],
   ['The police station', [[13]]],
   ['Get out of here', [[14]]],
