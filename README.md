@@ -43,6 +43,7 @@ One folder per game:
 | [`sky-shark/`](sky-shark) | Sky Shark: no TAS exists, so maps only — the levels drawn from the cartridge and checked against the game (/game-v2). |
 | [`alfred-chicken/`](alfred-chicken) | induviel's TAS of Alfred Chicken; the capture, the sync and the levels next (/game-v2). |
 | [`blues-brothers-the/`](blues-brothers-the) | J.Y's TAS of The Blues Brothers; the capture, the sync and the levels next (/game-v2). |
+| [`defenders-of-dynatron-city/`](defenders-of-dynatron-city) | ShesChardcore's TAS of Defenders of Dynatron City; the capture, the sync and the levels next (/game-v2). |
 
 ## Getting it
 

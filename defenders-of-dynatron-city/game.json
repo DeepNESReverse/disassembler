@@ -1,0 +1,36 @@
+{
+  "slug": "defenders-of-dynatron-city",
+  "title": "Defenders of Dynatron City",
+  "rom": "~/roms/dendy/nes/Defenders of Dynatron City (USA).nes",
+  "fm2": "fceux/sheschardcore-defenders-of-dynatron-city.fm2",
+  "tas": {
+    "id": "5035M",
+    "author": "ShesChardcore",
+    "frames": 37643,
+    "url": "https://tasvideos.org/5035M"
+  },
+  "machine": {},
+  "run": {
+    "first": 0,
+    "stateEvery": 1000
+  },
+  "sync": {
+    "off": 0,
+    "at240": true,
+    "ignore": []
+  },
+  "maps": {
+    "port": 4332,
+    "levelWord": "level",
+    "fieldTop": 0,
+    "levelCell": "",
+    "place": "src/place.ts",
+    "player": "src/play/player.js"
+  },
+  "finish": {
+    "previews": {
+      "runFrom": 600
+    },
+    "vgmaps": true
+  }
+}
