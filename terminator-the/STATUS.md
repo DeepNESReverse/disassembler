@@ -101,3 +101,8 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   burning door 672/2208); the door at 1520/3056 leads into the desk (4096) from the first copy and the
   fire (4352) from the second; the portraits' passage has a door into the desk (x 222 in it); the
   cabinets (3840) not seen yet. Drawn in 3D: src/play/police-3d.html (the TAS played on it).
+- **An impossible corner** (the user, 2026-12-05, in the 3D sketch): the desk entered from the portraits'
+  passage (its door at x 1456, 32 px from the passage's front end) and the fire entered from the
+  corridor's door (x 1520) take the same corner of the building (x 1456-1660, depth −200…0, each room
+  as large as its door): one goes through the other. With the walls set the passage's length (256)
+  apart — an assumption, the game sets no such distance — the doors stand too close for both rooms.
