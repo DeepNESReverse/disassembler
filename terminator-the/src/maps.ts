@@ -38,9 +38,10 @@ export interface PageLevel {
 /**
  * The ruins (record 4) lie over the sewer (records 3-0, the user, 2026-12-05): the hero climbs out of
  * the sewer's top floor by its ladder at x 1012 (frame 3449) and the game puts him in the ruins at
- * x 2272, the ruins' start (frame 3471) — the sewer is drawn with that ladder under that spot.
+ * x 2272, the ruins' start (frame 3471) — the sewer is drawn with that ladder under that spot, to
+ * the nearest whole tile (the maps are tile maps: 1260 → 1264).
  */
-const SEWER_UNDER_RUINS = 2272 - 1012;
+const SEWER_UNDER_RUINS = Math.round((2272 - 1012) / 8) * 8;
 
 /** A group is the records on one map, top to bottom; a number, or [record, x on the map]. */
 const CHAPTERS: [string, (number | [number, number])[][]][] = [
