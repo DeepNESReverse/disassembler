@@ -85,7 +85,7 @@
   }
   // The world's origin at the walls' middle: x from −W/2, the front wall at z 0, the back at −DEPTH.
   const X = (x) => x - W / 2, Y = -H / 2;
-  plane(src(0), W, `translate3d(${X(0)}px, ${Y}px, ${-DEPTH}px)`);
+  const back = plane(src(0), W, `translate3d(${X(0)}px, ${Y}px, ${-DEPTH}px)`);
   label('the other half (columns 0-191)', `translate3d(${X(0)}px, ${Y - 36}px, ${-DEPTH}px)`);
   const passages = [];
   DOORS.forEach((d, k) => {
@@ -131,10 +131,11 @@
     },
     {
       // The same desk from the other copy's door (its x 1504-1535 on the back wall, z −256; the user's
-      // run, frame 2 856): square to the back wall, behind it, as the fire is to the front one.
+      // run, frame 2 856): going into depth (the user) — parallel to the back wall, right behind it,
+      // facing us, its doorway on the door, as the desk behind the passage is.
       cols: 4096, name: 'desk (corridor)',
-      at: () => `translate3d(${X(1536)}px, ${Y + 175 - RFOOT * ROOM_SCALE}px, ${-DEPTH - RDX * ROOM_SCALE}px) rotateY(-90deg) scale(${ROOM_SCALE})`,
-      view: { rx: -8, ry: 90, tx: -X(1536 - 200), zoom: 2.2, through: true, fade: true },
+      at: () => `translate3d(${X(1520 - RDX * ROOM_SCALE)}px, ${Y + 175 - RFOOT * ROOM_SCALE}px, ${-DEPTH - 4}px) scale(${ROOM_SCALE})`,
+      view: { rx: -8, ry: 0, tx: -X(1520 - 100), zoom: 2.4, fade: true, fadeBack: true },
     },
   ];
   for (const r of ROOMS) {
@@ -169,6 +170,7 @@
     // A room behind a passage: the passages (all between the eye and it) faded to see through them.
     passages.forEach((im) => (im.style.opacity = VIEWS[name].through ? '0.15' : '1'));
     front.style.opacity = VIEWS[name].fade ? '0.12' : '0.82';
+    back.style.opacity = VIEWS[name].fadeBack ? '0.15' : '1';
     for (const b of document.querySelectorAll('[data-view]')) b.classList.toggle('on', b.dataset.view === name);
     apply();
   }
@@ -254,6 +256,7 @@
     if (!piece) return void (canvas.style.display = 'none');
     const lx = at.x - piece.x;
     const cols = Number(piece.id.split('-').pop());
+    if (follow.checked) back.style.opacity = '1';
     let now;
     if (cols === 1536 || cols === 0) {
       const z = cols === 1536 ? 1 : -DEPTH + 1;
