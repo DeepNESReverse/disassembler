@@ -281,3 +281,21 @@ cameraLine + 17 + L: tile number and attribute group.
   Nothing else differs: 0 unexplained pixels on the 17 851 sampled frames.
 - The pictures show each row as the stage shows it while it crosses the field: its own section's bank
   and the palette in effect from its own palette byte on.
+
+## 6. What this run cost (/game-v2, the first game on game-kit; 2026-12-05)
+
+Measured from the session's transcript as COST.md measured the earlier runs (turns = model calls,
+context = tokens read per call). Maps only: no TAS, so no capture and no sync; no objects, no hacks.
+
+| Part | Turns | Mean / peak context | Tokens read | Output |
+|---|---|---|---|---|
+| Main session (from the link to the xrom commit) | 76 | 421k / 460k | 32.0 M | 44k |
+| Subagent: into the stages, scroll, survival | 171 | 242k / 376k | 41.4 M | 127k |
+| Subagent: decode, render, check | 96 | 192k / 271k | 18.4 M | 104k |
+| Subagent: Software Creations' bio | 12 | 72k / 79k | 0.9 M | 6k |
+| **All** | **355** | | **92.7 M** | **281k** |
+
+About $27-30 at the earlier runs' own ratio of dollars to tokens read ($0.28-0.32 per million).
+Wall clock ~1.5 h from the link to the commit, the user's answers included. The main session
+carried ~400k of context from building game-kit before the game began (the skill's first rule is a
+fresh session per game: that alone would have cut ~25 M tokens).
