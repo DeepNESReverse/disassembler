@@ -95,3 +95,9 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   sprites and the status bar are the TAS's. The run itself is untouched (take-pack: 21 231 frames on
   the maps).
 
+- **The police station** (record 13; the user's runs 2026-12-05T19-40-46-968Z and 20-57-14-570Z): the
+  corridor drawn twice (0-1535, 1536-3071; 131 of 192 columns the same); the hall's three screens are
+  passages from a door of one copy to that door of the other (portraits 1456/2992, lift 1184/2720,
+  burning door 672/2208); the door at 1520/3056 leads into the desk (4096) from the first copy and the
+  fire (4352) from the second; the portraits' passage has a door into the desk (x 222 in it); the
+  cabinets (3840) not seen yet. Drawn in 3D: src/play/police-3d.html (the TAS played on it).

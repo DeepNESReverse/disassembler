@@ -91,6 +91,22 @@
     passages.push(im);
     label(NAMES[k], `translate3d(${X(d)}px, ${Y + DROP - 36}px, ${-DEPTH / 2}px) rotateY(-90deg)`);
   });
+  // The rooms behind doors (the user's run, 2026-12-05T20-57-14-570Z.jsonl): the door at 1520 of the
+  // start's copy (record x 3056) into the fire (4352), the same door of the other copy (1520) into the
+  // desk (4096); a room stands at its door going out of the building, square to the wall. The
+  // portraits' passage has a door into the desk too (x 222 in it), marked. The cabinets (3840): not
+  // seen yet.
+  const ROOMS = [
+    { cols: 4352, name: 'fire', door: 1520, wall: 'front' },
+    { cols: 4096, name: 'desk', door: 1520, wall: 'back' },
+  ];
+  const roomAt = (r) => `translate3d(${X(r.door)}px, ${Y + DROP}px, ${r.wall === 'front' ? 0 : -DEPTH}px) rotateY(${r.wall === 'front' ? -90 : 90}deg)`;
+  for (const r of ROOMS) {
+    const im = plane(src(r.cols), DEPTH, roomAt(r));
+    im.style.transformOrigin = '0 50%';
+    label(`room: ${r.name}`, `${roomAt(r)} translate3d(40px, -36px, 0)`);
+  }
+  label('door → room: desk', `translate3d(${X(DOORS[0]) - DEPTH + 222}px, ${Y + DROP - 60}px, 0) rotateY(-90deg)`);
   const front = plane(src(1536), W, `translate3d(${X(0)}px, ${Y}px, 0)`);
   front.style.opacity = '0.82';
   label('the start (columns 192-383)', `translate3d(${X(0)}px, ${Y + H + 8}px, 0)`);
@@ -182,6 +198,14 @@
       // The passages nearer the eye than this one stand in its way: faded while he is in it.
       passages.forEach((im, j) => (im.style.opacity = j === k ? '1' : '0.12'));
       if (follow.checked) ({ rx, ry, tx, zoom } = VIEWS[now]);
+    } else if (ROOMS.some((r) => r.cols === cols)) {
+      const r = ROOMS.find((q) => q.cols === cols);
+      canvas.style.transformOrigin = '0 50%';
+      canvas.style.transform = `${roomAt(r)} translate3d(${lx}px, 0, 1px)`;
+      now = `room-${r.name}`;
+      front.style.opacity = r.wall === 'back' ? '0.12' : '0.82';
+      passages.forEach((im) => (im.style.opacity = '1'));
+      if (follow.checked) (rx = -10), (ry = r.wall === 'front' ? -90 : 90), (zoom = 1.4), (tx = -X(r.door));
     } else return void (canvas.style.display = 'none');
     if (follow.checked && now !== where) for (const b of document.querySelectorAll('[data-view]')) b.classList.toggle('on', b.dataset.view === (now === 'back' ? '' : now));
     where = now;
