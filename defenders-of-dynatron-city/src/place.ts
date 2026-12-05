@@ -2,9 +2,10 @@
  * Where a frame of ShesChardcore's run is on the maps (the game's part of the kit's take-pack,
  * libs/kit/maps/take-pack.ts).
  *
- * The page level: the area in play, `$80` (STATUS §4) — the run plays C Street and 6th Ave — through
- * maps.ts' levelOfArea. The menu (area 7, the run opens it 23 times on 6th Ave) and the City Map
- * screen (area 8) keep the street's level, not shown. Shown: rendering on and more than half of the
+ * The page level: the area in play, `$80` (STATUS §4) — every street, the Mega Mall's three floors,
+ * the sewers, the Proto Cola factory, Dr. Mayhem on 1st Ave — through maps.ts' levelOfArea. The
+ * screens that are no place (the menu, the City Map, DDC HQ's messages, cutscenes) keep the level
+ * the run is on, not shown. Shown: rendering on and more than half of the
  * field's tiles are the area's map at the camera `$14:$13` moved to the scroll line 0 was drawn with. The hero: x `$0640:$0620`
  * (the object table's slot 0); y the middle of the OAM sprites within 24 px of his screen x
  * (hero-box.ts: no RAM cell follows his sprites' lines — `$06A0` stays `$78`).
@@ -25,10 +26,10 @@ export function createPlace({ m, fieldTop, fieldMatch }: PlaceContext): (f: numb
     const r = m.ram;
     const area = r[0x80];
     const level = area < 70 ? levelOfArea(L, area) : null;
-    // The menu (7) and the City Map screen (8, after "THIS STREET IS CLEAR") stay on the street they
-    // come from: the page's slider gives each level one span, and the map screen comes twice (frames
-    // 2456 and 30216), so it is a cutscene of the street, not a level of the run.
-    if (!level || area === 8) return { n: area === 7 || area === 8 ? last : 0, shown: false, x: 0, y: 0 };
+    // The screens that are no place — the menu (7), the City Map (8, after "THIS STREET IS CLEAR"),
+    // DDC HQ's urgent messages (0), the cutscenes (1, 44, 78) — stay on the place the run is on, as its
+    // cutscenes (game.json maps.spansPerVisit: a span per visit). Before the first place: none.
+    if (!level || area === 8) return { n: last, shown: false, x: 0, y: 0 };
     last = level.n;
     const cam = r[0x13] | (r[0x14] << 8);
     if (!(m.lineMask[100] & 0x08)) return { n: level.n, shown: false, x: 0, y: 0 };

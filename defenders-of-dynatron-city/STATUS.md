@@ -11,23 +11,30 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   - PRG+CHR: SHA-1 `7352efa485690b93e8fc1869696206ce06254385`, MD5 `6a63c8fbf5e574dc180bca95077e20a2`.
   - The machine: the kit's defaults (FCEUX gives this board PRG RAM).
 - **The TAS**: `fceux/sheschardcore-defenders-of-dynatron-city.fm2` — TASVideos [5035M](https://tasvideos.org/5035M), by ShesChardcore.
-  - 37643 frames; rerecords 0; emulator 22020.
+  - 37 642 frames (BizHawk's 37 642 rows, nothing in front); rerecords 0; emulator 22020.
   - Its romChecksum `base64:amPI+/XldNwYC8qVB34gog==`: **this cartridge's PRG+CHR**.
   - The ROM it names: Defenders of Dynatron City (USA).
   - Converted from BizHawk 2.8 / NesHawk (`sheschardcore-dodc.bk2`, 37 642 rows; its header SHA1
     `5A979137…` is this PRG+CHR under a plain iNES header; TASVideos lists this file's SHA-1 `e500c60f…`)
-    by `~/disassembler/game-kit/bin/bk2-to-fm2.mjs` with the default one empty frame in front (`LEAD=1`)
-    and no mends: 37 643 frames.
+    by `LEAD=0 node ~/disassembler/game-kit/bin/bk2-to-fm2.mjs <bk2> <rom> <fm2> --author ShesChardcore
+    --tas 5035M`: **no empty frame in front** and no mends, 37 642 frames. The kit's default `LEAD=1`
+    (Bart, Predator) desyncs this movie: the hero stays on C Street to frame 2 456 and the run ends on
+    6th Ave with 2 streets cleared; FCEUX and the headless NES agree on that wrong game frame for frame,
+    so sync.ts cannot see it — the first pass of this game went on with it, and the user saw the run
+    was wrong. `src/experiments/mend-play.ts` (any fm2, `--off`, `--mend row:k`): with LEAD=0 the run
+    clears C Street at 988 and the tenth street at 11 186 (`$07FA`), as the author's notes
+    (tasvideos.org/7912S) tell; LEAD=2 parts at Auto Repair (1 996 instead of 1 972). The old movie is
+    kept as `fceux/sheschardcore-defenders-of-dynatron-city.fm2.old`.
 
 ## 2. The capture
 
-`capture.sh` (FCEUX 2.6, 2026-12-05): `fceux/movie_capture.play.txt`, frames 1..37 643 (the movie's
-length), 3 769 lag frames. The cleared-streets mask `$00E1` fills bit by bit over the run
-(`capture-areas.ts e1`: 80, c0, e0 … ff), so the run plays through the game.
+`capture.sh` (FCEUX 2.6, 2026-12-05, the mended movie): `fceux/movie_capture.play.txt`, frames
+1..37 642 (the movie's length). The area `$80` goes through every street, the Mega Mall, the sewers,
+the Proto Cola factory and Dr. Mayhem on 1st Ave (`capture-areas.ts 80`).
 
 ## 3. In step
 
-`npm run sync -- --quiet --json out/sync.json`: **0 bad frames of 37 641**, the kit's default machine
+`npm run sync -- --quiet --json out/sync.json`: **0 bad frames of 37 640**, the kit's default machine
 (no flag, no mend). `new Run(); run.to(f)` is FCEUX's game after movie frame f.
 
 ## 4. The city
@@ -58,9 +65,14 @@ The game's city map (area 8) labels them "A ST" … "D ST", "1ST" … "6TH".
   `$8F53`), arrival column]; up/down there goes in, x = column·8 (`$8FB3`). Sewers (`$91FC`): 5 bytes
   [from, to, hero y `$50`/`$90`, area (`FF n` a special cell, `$C809`), arrival]. All 70 areas:
   `src/experiments/area-exits.ts` (out/area-exits.txt).
-- **The TAS visits two streets only**: C ST (frames 789-2455, 2648-4161) and 6TH AVE (4162-end), the
-  city map at 2456-2647 and 30216-30407, the menu (07) 23 times. No sewer, no room. `$E1` is not a
-  streets mask (it changes only on leaving the menu 07; unknown).
+- **The run** (the mended movie, `capture-areas.ts 80`): the ten streets in the order C St 788, 6th
+  1 305, A 2 298, 4th 2 862, B 3 504, 5th 4 175, D 5 021, 3rd 7 360, 2nd 8 695, 1st 10 110 (`$07FA` = 10 at
+  11 186), shops between them (Auto Repair, Hardware Express, Drugs, Toy Store), the blimp on C Street
+  (13 039-13 500), the Mega Mall's three floors (13 870-18 080), the Sewer Plant and the nine sewers
+  (18 336-27 087), the Monster Maker under 2nd Street (27 088-28 677), the factory's three floors
+  (28 870-34 917) and Dr. Mayhem on 1st Ave (35 110-37 569), then the ending (area 1 at 37 570).
+  Area 0 is DDC HQ's "URGENT MESSAGE" screens (11 395, 27 541), not a place. `$E1` is not a streets
+  mask (unknown).
 
 ### The format (src/level.ts, src/render.ts)
 
@@ -112,21 +124,26 @@ streets x fixed, y = `$B8` − hero x/8; for avenues y fixed, x = hero x/8 + `$2
 
 ### The run on the maps (src/place.ts)
 
-The level by `$80`; the menu (7) and the City Map screen (8) stay on the street the run is on (the
-page's slider gives each level one span; the map screen comes twice). The camera `$14:$13` moved to
-line 0's scroll; shown when more than half the field's tiles are the map's. The hero: x `$0640:$0620`,
-y the middle of his OAM sprites (`hero-box.ts`: `$06A0` stays `$78` while his sprites' bottom moves
-158-184, so no RAM cell was taken for his y).
+The level by `$80`; the screens that are no place (the menu 7, the City Map 8, DDC HQ's messages 0,
+the cutscenes 1/44/78) stay on the place the run is on, as its cutscenes. game.json
+`maps.spansPerVisit` (the kit's flag, added for this game): a span per visit, 42 of them over 31 levels
+— the run comes back to C Street, 1st Ave, B Street, D Street, 6th Ave and the sewer under B Street. The
+camera `$14:$13` moved to line 0's scroll; shown when more than half the field's tiles are the map's.
+The hero: x `$0640:$0620`, y the middle of his OAM sprites (`hero-box.ts`: no RAM cell follows them).
+take-pack: 26 966 of 37 642 frames shown on the maps.
 
-### The check (src/check.ts → out/check.json)
+### The check (src/check.ts → out/check.json, src/experiments/check-rows.ts)
 
-Every frame of the run on a street (`$80` of kind 2, rendering on), the PPU's field against the map at
-the camera moved to the scroll the PPU drew with (place.ts' rule; the camera `$14:$13` runs ahead of
-the scroll on 4 910 frames): **30 849 frames checked, 18 714 all equal, 12 135 equal but for `$CC94`'s
-overlay** (tiles `$5A $71 $4F $06` on rows 16-19 at the column ranges of `$A5-$B0`, drawn at run time,
-22 or 44 tiles), **0 off**. Apart: 1 451 frames drawn all black (the fades back from the menu) and 80
-frames of another picture (the menu still in the nametables as `$80` turns to the street: 4162-4169,
-13175 …; place.ts does not show them either).
+Every frame in a place (`$80` of kind 0-2, rendering on), the PPU's field against the map at the
+camera moved to the scroll the PPU drew with (place.ts' rule): **24 827 frames checked** (5 893 in
+interiors, 13 521 in the sewers and the factory, 10 333 on the streets), **12 667 all equal**, 2 488
+equal but for `$CC94`'s overlay (tiles `$5A $71 $4F $06` on rows 16-19 at the column ranges of
+`$A5-$B0`, 22 or 44 tiles). The other 9 672 frames, by `check-rows.ts`: the sewers' water, row 23,
+2-5 tiles animated (every sewer); the factory's machines, rows 7/17/21, 4-5 tiles (`$10-$12`); the
+blimp drawn into C Street's background (13 346-13 500) and the Monster Maker into the sewer under 2nd
+Street (28 521-28 677), rows 5-19; the first 1-12 frames after entering a place (14 691, 25 061,
+26 071), the old place's nametables still on screen. No frame shows another map. Apart: the frames
+drawn all black (fades) and the menu still in the nametables as `$80` turns (not shown on the maps).
 
 ## 5. Objects
 

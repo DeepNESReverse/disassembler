@@ -1,52 +1,319 @@
 {
- "checked": 30849,
- "equal": 18714,
- "overlaid": 12135,
- "dark": 1451,
- "other": 80,
+ "checked": 24827,
+ "equal": 12667,
+ "overlaid": 2488,
+ "dark": 4597,
+ "other": 323,
  "others": [
-  4162,
-  4163,
-  4164,
-  4165,
-  4166,
-  4167,
-  4168,
-  4169,
-  13175,
-  13176,
-  13177,
-  13178,
-  13179,
-  13180,
-  13181,
-  13182,
-  13581,
-  13582,
-  13583,
-  13584,
-  13585,
-  13586,
-  13587,
-  13588,
-  13799,
-  13800,
-  13801,
-  13802,
-  13803,
-  13804,
-  13805,
-  13806,
-  18266,
-  18267,
-  18268,
-  18269,
-  18270,
-  18271,
-  18272,
-  18273
+  1305,
+  1306,
+  1307,
+  1308,
+  1309,
+  1310,
+  1311,
+  1312,
+  1972,
+  1973,
+  1974,
+  1975,
+  1976,
+  1977,
+  1978,
+  1979,
+  2196,
+  2197,
+  2198,
+  2199,
+  2200,
+  2201,
+  2202,
+  2203,
+  2204,
+  2205,
+  2206,
+  2207,
+  2298,
+  2299,
+  2300,
+  2301,
+  2302,
+  2303,
+  2304,
+  2305,
+  2862,
+  2863,
+  2864,
+  2865
  ],
- "ahead": 4910,
- "bad": 0,
- "runs": []
+ "ahead": 6878,
+ "bad": 9672,
+ "runs": [
+  {
+   "from": 3580,
+   "to": 3580,
+   "area": 2,
+   "maxTiles": 22,
+   "maxPals": 0
+  },
+  {
+   "from": 5097,
+   "to": 5097,
+   "area": 36,
+   "maxTiles": 24,
+   "maxPals": 0
+  },
+  {
+   "from": 8646,
+   "to": 8646,
+   "area": 30,
+   "maxTiles": 24,
+   "maxPals": 0
+  },
+  {
+   "from": 13162,
+   "to": 13173,
+   "area": 30,
+   "maxTiles": 32,
+   "maxPals": 4
+  },
+  {
+   "from": 13346,
+   "to": 13500,
+   "area": 30,
+   "maxTiles": 312,
+   "maxPals": 106
+  },
+  {
+   "from": 14691,
+   "to": 14702,
+   "area": 20,
+   "maxTiles": 252,
+   "maxPals": 12
+  },
+  {
+   "from": 18575,
+   "to": 18998,
+   "area": 57,
+   "maxTiles": 33,
+   "maxPals": 0
+  },
+  {
+   "from": 19231,
+   "to": 19357,
+   "area": 57,
+   "maxTiles": 31,
+   "maxPals": 0
+  },
+  {
+   "from": 19544,
+   "to": 19960,
+   "area": 31,
+   "maxTiles": 33,
+   "maxPals": 0
+  },
+  {
+   "from": 20194,
+   "to": 20319,
+   "area": 31,
+   "maxTiles": 32,
+   "maxPals": 0
+  },
+  {
+   "from": 20384,
+   "to": 20843,
+   "area": 45,
+   "maxTiles": 32,
+   "maxPals": 0
+  },
+  {
+   "from": 21075,
+   "to": 21202,
+   "area": 45,
+   "maxTiles": 31,
+   "maxPals": 0
+  },
+  {
+   "from": 21259,
+   "to": 21702,
+   "area": 3,
+   "maxTiles": 33,
+   "maxPals": 0
+  },
+  {
+   "from": 21934,
+   "to": 22061,
+   "area": 3,
+   "maxTiles": 30,
+   "maxPals": 0
+  },
+  {
+   "from": 22118,
+   "to": 22578,
+   "area": 52,
+   "maxTiles": 27,
+   "maxPals": 0
+  },
+  {
+   "from": 22812,
+   "to": 22937,
+   "area": 52,
+   "maxTiles": 27,
+   "maxPals": 0
+  },
+  {
+   "from": 22994,
+   "to": 23150,
+   "area": 3,
+   "maxTiles": 33,
+   "maxPals": 0
+  },
+  {
+   "from": 23208,
+   "to": 23474,
+   "area": 41,
+   "maxTiles": 31,
+   "maxPals": 0
+  },
+  {
+   "from": 24046,
+   "to": 24046,
+   "area": 37,
+   "maxTiles": 5,
+   "maxPals": 0
+  },
+  {
+   "from": 24170,
+   "to": 24701,
+   "area": 37,
+   "maxTiles": 31,
+   "maxPals": 0
+  },
+  {
+   "from": 24935,
+   "to": 25027,
+   "area": 37,
+   "maxTiles": 24,
+   "maxPals": 0
+  },
+  {
+   "from": 25044,
+   "to": 25059,
+   "area": 37,
+   "maxTiles": 1,
+   "maxPals": 0
+  },
+  {
+   "from": 25061,
+   "to": 25068,
+   "area": 61,
+   "maxTiles": 358,
+   "maxPals": 152
+  },
+  {
+   "from": 25316,
+   "to": 25711,
+   "area": 61,
+   "maxTiles": 33,
+   "maxPals": 0
+  },
+  {
+   "from": 25943,
+   "to": 26070,
+   "area": 61,
+   "maxTiles": 29,
+   "maxPals": 0
+  },
+  {
+   "from": 26071,
+   "to": 26071,
+   "area": 23,
+   "maxTiles": 260,
+   "maxPals": 156
+  },
+  {
+   "from": 26136,
+   "to": 26151,
+   "area": 23,
+   "maxTiles": 1,
+   "maxPals": 0
+  },
+  {
+   "from": 26154,
+   "to": 26183,
+   "area": 23,
+   "maxTiles": 16,
+   "maxPals": 0
+  },
+  {
+   "from": 26307,
+   "to": 26728,
+   "area": 23,
+   "maxTiles": 27,
+   "maxPals": 0
+  },
+  {
+   "from": 26961,
+   "to": 27087,
+   "area": 23,
+   "maxTiles": 27,
+   "maxPals": 0
+  },
+  {
+   "from": 27088,
+   "to": 27088,
+   "area": 10,
+   "maxTiles": 12,
+   "maxPals": 4
+  },
+  {
+   "from": 27146,
+   "to": 27540,
+   "area": 10,
+   "maxTiles": 32,
+   "maxPals": 0
+  },
+  {
+   "from": 28181,
+   "to": 28397,
+   "area": 10,
+   "maxTiles": 38,
+   "maxPals": 0
+  },
+  {
+   "from": 28521,
+   "to": 28677,
+   "area": 10,
+   "maxTiles": 43,
+   "maxPals": 0
+  },
+  {
+   "from": 29039,
+   "to": 30714,
+   "area": 16,
+   "maxTiles": 32,
+   "maxPals": 0
+  },
+  {
+   "from": 30775,
+   "to": 31918,
+   "area": 17,
+   "maxTiles": 16,
+   "maxPals": 0
+  },
+  {
+   "from": 32193,
+   "to": 32581,
+   "area": 18,
+   "maxTiles": 13,
+   "maxPals": 0
+  },
+  {
+   "from": 34442,
+   "to": 34917,
+   "area": 18,
+   "maxTiles": 26,
+   "maxPals": 0
+  }
+ ]
 }

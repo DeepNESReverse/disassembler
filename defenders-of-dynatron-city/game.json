@@ -6,7 +6,7 @@
   "tas": {
     "id": "5035M",
     "author": "ShesChardcore",
-    "frames": 37643,
+    "frames": 37642,
     "url": "https://tasvideos.org/5035M"
   },
   "machine": {},
@@ -27,7 +27,8 @@
     "place": "src/place.ts",
     "player": "src/play/player.js",
     "objects": "src/kinds-public.ts",
-    "fieldLines": 192
+    "fieldLines": 192,
+    "spansPerVisit": true
   },
   "finish": {
     "previews": {

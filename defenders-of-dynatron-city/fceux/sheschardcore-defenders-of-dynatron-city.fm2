@@ -13,9 +13,8 @@ port2 0
 FDS 0
 NewPPU 0
 comment author ShesChardcore
-comment converted from TASVideos publication 5035M (BizHawk Version 2.8, NesHawk) by game-kit/bin/bk2-to-fm2.mjs, LEAD=1
-length 37643
-|0|........|........||
+comment converted from TASVideos publication 5035M (BizHawk Version 2.8, NesHawk) by game-kit/bin/bk2-to-fm2.mjs, LEAD=0
+length 37642
 |0|........|........||
 |0|........|........||
 |0|........|........||
