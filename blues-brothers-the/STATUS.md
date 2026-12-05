@@ -48,3 +48,41 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
 - **So the run is this NES's, not FCEUX 2.6.6's**: the capture (§2) is the wrong game from frame ~37,
   and `sync.ts` no longer applies. No FCEUX setting fixes it (RAM init plays no part); one leading row
   cut from the `.fm2` would give FCEUX the `first: 1` game, which dies in chapter 4.
+
+## 4. The levels in the cartridge
+
+- **One map per chapter**, `$37` = 0-4 (5 = the ending, 6 = a blank between screens). In this run the
+  chapters are played over frames 127-1698, 1800-3071, 3133-5420, 5474-8476 and 8580-13179; `$37` steps
+  at 1699, 3072, 5421, 8477 and 13180, as the chapter ends — the frames once noted as the chapters'
+  starts are their ends. Then "NOT BAD BUT…" (1720, 3093, 5442, 8498), the next chapter's card (frame
+  56 for chapter 1, then 1729, 3103, 5452, 8507) and the loader.
+- **The names** are the cards' ("CHAPTER 1 : STAIRWAY TO HEAVEN", bank 5, file offset `$171C5`),
+  read from the ROM by `level.ts titles()`. No chapter has areas of its own: the loader runs once,
+  and chapter 1's street is the bottom of the same map as the department store above it — nothing to glue.
+- **The format** (`src/level.ts`): bank 6 `$B477`-`$B4F5`, five-entry tables indexed by `$37` (loaders
+  `$B4FB`, `$B5A1`, `$FCA7`). Map bank `$99` = the chapter; map at `$8000`, 72 rows × 128 metatile
+  numbers (2048 × 1152 px); attributes at `$A400`, per 240-px page 8 rows × 64 bytes in the nametable's
+  own order (offset ((row + page) >> 1) × 64, `$F83E`); four metatile tables in bank 6 (`$91`-`$98`:
+  top-left, top-right, bottom-left, bottom-right; 117/114/96/125/128 metatiles). The column builder
+  `$F960`, the attribute builder `$F92F`, the NMI copies `$B9B4` and `$B7D2`.
+- **The CHR** is unpacked from the cartridge, not taken from a run: `$FCE7`-`$FDAD` unpacks the map
+  bank's `$B4E2`/`$B4E7` … `$B46D`/`$B472` stream (chapter 1 `$B132`-`$BC1B` in bank 0, the others from
+  `$AD80`) into `$1000`; `level.ts unpackChr` gives CHR RAM byte for byte but the tiles past the stream's
+  end, which no map uses (`unpack-chr.ts`, `chr-uploads.ts`). Tiles `$00`, `$01`, `$0A`, `$0B` are
+  animated in play from bank 5 `$BD4F`- (`chr-uploads.ts 1745 2600`); the maps show them as unpacked.
+- **The palette**: bank 5 `$BCB8` + 16 × `$31` (`$31` = `$37` in play), `$FF` = black (`$BBA8`).
+- **The pictures** (`src/render.ts`, `src/maps.ts`): `out/levels/chapter-1.png` … `chapter-5.png`,
+  2048 × 1152 each, and `out/levels/maps.json`.
+- **The camera**: `$07:$08` x, `$09:$0A` y (world px); the NMI scrolls by `$84`, `$3E` bit 0, `$85`.
+  The picture after frame f has the scroll of the RAM after f − 1 (`scroll-cells.ts`); the scroll
+  cells match it on all but 2 play frames, the camera cells on all but 147 (lag frames; a few frames
+  with `$09:$0A` caught mid-use, `camera-cells.ts`). `src/camera.ts shownCamera` lifts the PPU's scroll to
+  the place nearest the camera after f − 1 (f − 2 across a one-frame jump: 8 frames). Play = `$1A` = 7
+  (set by the loader `$B4FD`, 0 on the title and the cards; `play-cell.ts`).
+- **The hero**: x `$03EA:$03EC` (his middle), y `$03F0:$03F2` (his feet), world px, slot 0 of two (the
+  loader `$B578`; chapter 1 starts at 70, 1024).
+- **The check** (`src/check.ts`, 25 s): 12 740 play frames, 11.7 M tiles at two points each. Tiles: 0
+  mismatches in every chapter. Palettes: 0 / 659 / 1121 / 1883 / 1616 in chapters 1-5, all of one kind —
+  when camera y is not a multiple of 16 the view shows 16 metatile rows and the nametable holds 15, so
+  the top and bottom rows share an attribute quadrant, and it holds the palette of the row 240 px away.
+  Unexplained: 0. The nametables are never written but by the map's builders (no broken blocks).

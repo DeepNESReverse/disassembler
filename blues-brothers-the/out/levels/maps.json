@@ -1,0 +1,94 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "label": "Chapter 1: Stairway to Heaven",
+   "chapter": 0,
+   "w": 2048,
+   "h": 1152,
+   "pieces": [
+    {
+     "id": "chapter-1",
+     "label": "Chapter 1: Stairway to Heaven",
+     "src": "chapter-1.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 1152
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "label": "Chapter 2: Wear-House",
+   "chapter": 1,
+   "w": 2048,
+   "h": 1152,
+   "pieces": [
+    {
+     "id": "chapter-2",
+     "label": "Chapter 2: Wear-House",
+     "src": "chapter-2.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 1152
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "label": "Chapter 3: Jailhouse Rock",
+   "chapter": 2,
+   "w": 2048,
+   "h": 1152,
+   "pieces": [
+    {
+     "id": "chapter-3",
+     "label": "Chapter 3: Jailhouse Rock",
+     "src": "chapter-3.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 1152
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "label": "Chapter 4: Underworld",
+   "chapter": 3,
+   "w": 2048,
+   "h": 1152,
+   "pieces": [
+    {
+     "id": "chapter-4",
+     "label": "Chapter 4: Underworld",
+     "src": "chapter-4.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 1152
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "label": "Chapter 5: Demolition Experts",
+   "chapter": 4,
+   "w": 2048,
+   "h": 1152,
+   "pieces": [
+    {
+     "id": "chapter-5",
+     "label": "Chapter 5: Demolition Experts",
+     "src": "chapter-5.png",
+     "x": 0,
+     "y": 0,
+     "w": 2048,
+     "h": 1152
+    }
+   ]
+  }
+ ]
+}
