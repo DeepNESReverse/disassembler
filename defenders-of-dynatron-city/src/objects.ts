@@ -22,7 +22,8 @@
  *   - 'run': the streets' monsters, made at random by `$9436` (bank 8) at the screen's edge (x =
  *     camera − `$40` or + `$140`, `$06A0` = `$78`), kind `$9590,Y` with Y = `$9586,[$07FA]` AND
  *     `$9B` (0 = none): no list, so the page shows where the TAS met each one (out/levels/kinds.json
- *     `made`: the first frame its slot holds the kind).
+ *     `made`: the first frame its slot holds the kind) — and so for the bosses and the Robosaurs
+ *     (kinds in kind-names.ts `SHOWN`), but not for a listed monster, which the list shows.
  *   node --experimental-strip-types --no-warnings src/objects.ts
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -86,7 +87,8 @@ function build() {
   add(0x0a, { id: 'k18', x: 0x480, y: 0x30, how: 'script', slot: 9 });
   const table = existsSync('out/levels/kinds.json') ? JSON.parse(readFileSync('out/levels/kinds.json', 'utf8')) : { kinds: [], made: [] };
   for (const m of table.made as { kind: number; id: string; slot: number; area: number; frame: number; x: number; y: number }[])
-    if (SHOWN.has(m.kind) && m.slot > 0 && m.slot < 16) add(m.area, { id: m.id, x: m.x, y: m.y, how: 'run', frame: m.frame, slot: m.slot });
+    // A listed monster the run meets is the list's: shown once, from the list.
+    if (SHOWN.has(m.kind) && m.slot > 0 && m.slot < 16 && !(areas[m.area] ?? []).some((t) => t.how === 'list' && t.id === m.id)) add(m.area, { id: m.id, x: m.x, y: m.y, how: 'run', frame: m.frame, slot: m.slot });
 
   const count = new Map<string, number>(), listed = new Map<string, number>();
   for (const list of Object.values(areas))

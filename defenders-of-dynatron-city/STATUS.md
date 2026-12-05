@@ -147,31 +147,32 @@ drawn all black (fades) and the menu still in the nametables as `$80` turns (not
 
 ## 5. Objects
 
-32 slots (rows of 32 from `$0300`; `$0600+k` the kind in its low 5 bits, bit 7 on screen; `$03C0` area,
-`$0640:$0620` x, `$0660` ground line + `$06A0` height = the drawer's anchor y, `$0680` bit 6 facing,
-`$06C0` animation, `$06E0` frame, `$03E0` graphics set). Slot 0 the hero, 1-15 the rest, 16+k what slot
-k throws (kind + `$10`, `$D156`). Handlers `$E681/$E6A1` + kind (dispatch `$A225`, bank 13); drawer
-bank 3 `$BCC6-$BE95`.
+32 slots, rows of 32 from `$0300`: `$0600` kind in its low 5 bits (bit 7 on screen), `$03C0` area,
+`$0640:$0620` x, `$0660`+`$06A0` the drawer's anchor y, `$03E0` graphics set, `$06C0`/`$06E0` animation
+and frame. Slot 0 is the hero; slot 16+k holds slot k's shot, kind + `$10` (`$D156`). Handlers at
+`$E681/$E6A1` + kind (`$A225`); the drawer bank 3 `$BCC6-$BE95`, walking `$03A0`.
 
-- **The one spawn list**: 40 entries at bank 8, eight tables one byte per entry — `$993B` slot (`$FF`
-  ends), `$9964` area, `$998C` kind, `$99B4` `$06C0`, `$99D8` x high (XOR 1), `$9A00` x low, `$9A28`
-  `$06A0`, `$9A50` clear bit (`$8D`/`$8E`) — read by `$98C2` (from `$9AD5`) for the sewers 03 0A 17 1F
-  25 29 2D 34 39 3D and the Proto Cola Factory 1-3; **40 of 40 made by the game as listed**
-  (`placed-check.ts`, each area loaded through the game).
-- **The streets have no list**: `$9436` → `$94E2` makes monsters at random at the screen's edge
-  (x = camera − `$40` or + `$140`), kind `$9590,[$9586,[$07FA] & $9B]`; `$07FA` = streets cleared.
-  A place's own code puts a few: `$C2F2` (C Street, kind `$18`), `$9801` (the Monstermaker, sewer
-  under 2nd Street).
-- `$B8/$B9` (the loader's fourth pointer) is a per-column map into `$0100-$011F`, not objects (meaning
-  unproven).
-- **Kinds** (`objects-table.ts` → kinds.json + 15 pictures; a TAS pass plus the listed areas loaded
-  through the game): heroes `$07`, `$08`, `$09`, `$04` (the menu's `$E7` → `$D777`), the street
-  skeleton `$02`, the sewer lizard and flyer, the factory's three, shots (flame, banana, spark), the hit
-  flash, the doorway shade, the factory ring. `objects.ts` → objects.json (40 listed, 2 by a place's
-  code, 28 met by the run); `kinds-public.ts` for xrom; the page's "objects" layer in player.js.
-- Unproven: the heroes' names (read off their pictures), heroes `$01`/`$06` never drawn (the TAS never
-  picks them), the sewer flyer never drawn whole, `$8B90` (slot 7, areas `$0F-$15`), the boss maker
-  `$AE8E`.
+- **The one spawn list**: 40 entries in bank 8, tables `$993B` slot / `$9964` area / `$998C` kind /
+  `$99B4` animation / `$99D8` x high XOR 1 / `$9A00` x low / `$9A28` y / `$9A50` cleared bit, read by
+  `$98C2` for the sewers and Proto Cola Factory 1-3; **40 of 40 made by the game as listed**
+  (`placed-check.ts`, the forced load at the run's C Street → 6th Ave exit, frame 1 305).
+- **The streets have no list**: `$9436` makes robots at random at the screen's edge, kinds from
+  `$9586,[$07FA]` and `$9590` (`$07FA` = streets cleared, `INC` at `$94D6`).
+- **The bosses** are put by their places' own code: kind `$18` (a fixed target slot) for the blimp
+  (`$C2F2`), the Mutant Monster Maker (`$9801`), the mall boss's room and Factory 3 — the blimp and the
+  Monster Maker themselves are background tiles (§4's check); the mall boss `$05`; the clones (list
+  kinds `$03`/`$0D`/`$02`, sets `$10`/`$25`/`$00`); Dr. Mayhem `$0C` (set `$11`).
+- **The heroes**: menu `$E7` → kind `$D777`: 0 Toolbox, 1 Buzzsaw Girl (on her saw), 2 Monkey Kid,
+  3 Jet Headstrong (never picked by the run: unproven), 4 Radium Dog, 5 Ms. Megawatt — the run's `$E7`
+  against the author's notes (Megawatt on the streets and at the sewer birds, Toolbox at the blimp
+  13 238 and the Robosaurs, Buzzsaw at the mall boss 17 352, Radium Dog at Mayhem 35 449). The names
+  as the opening screen writes them (Monkey Kid is not on it).
+- `$B8/$B9` (the loader's fourth pointer) is a per-column map into `$0100-$011F`, not objects.
+- Files: `objects-table.ts` → kinds.json, 35 kinds pictured from the run (735 objects made; `$01`,
+  `$19` have no picture) and kinds/*.png; `objects.ts` → objects.json (40 listed, 2 by a place's code,
+  89 met by the run, 31 areas, 37 kinds); `kinds-public.ts` for xrom; the page's "objects" layer.
+- Unproven: `$E7` = 3 Jet Headstrong; the `$18` picture (the slot's own frame on C Street); the menu
+  icon `$0F`; the `$B8` column values.
 
 ## 6. Hacks: the known codes first, then ours
 

@@ -15,6 +15,8 @@ const count = (k: string) => n.set(k, (n.get(k) ?? 0) + 1);
 const hitsOn = new Map<number, number>();
 const downAfter = new Map<string, number>();
 const firstHits: string[] = [];
+const multi: string[] = [];
+const hitFrames = new Map<number, number[]>();
 m.hooks.exec = (pc) => {
   if (pc < 0xa000 || pc >= 0xc000 || m.bankAt(pc) !== 9) return;
   if (pc === 0xac38 || pc === 0xac60) count(`$${pc.toString(16)} HEALTH stored`);
@@ -22,6 +24,7 @@ m.hooks.exec = (pc) => {
   if (pc === 0xb18a) {
     const y = m.ram[0x88];
     hitsOn.set(y, (hitsOn.get(y) ?? 0) + 1);
+    hitFrames.set(y, [...(hitFrames.get(y) ?? []), run.frame + 1]);
     count('$B18A enemy hit');
     if (firstHits.length < 12) firstHits.push(`f${run.frame + 1} slot ${y} attacker kind ${(m.ram[0x600 + m.ram[0x89]] & 0x1f).toString(16)} $0540 ${m.ram[0x540 + y]} $07FA ${m.ram[0x7fa]}`);
   }
@@ -30,10 +33,13 @@ m.hooks.exec = (pc) => {
     count('$AE32 enemy down');
     const k = `${hitsOn.get(y) ?? 0} hit(s), $07FA ${m.ram[0x7fa]}`;
     downAfter.set(k, (downAfter.get(k) ?? 0) + 1);
+    if ((hitsOn.get(y) ?? 0) > 1) multi.push(`f${run.frame + 1} area $${m.ram[0x80].toString(16)} slot ${y} kind $${(m.ram[0x600 + y] & 0x1f).toString(16)} hits on ${hitFrames.get(y)!.join(',')}`);
     hitsOn.set(y, 0);
+    hitFrames.set(y, []);
   }
 };
 run.to(to);
 for (const [k, v] of n) console.log(`${k}: ${v}`);
 console.log('enemies down after:', [...downAfter].map(([k, v]) => `${k} ×${v}`).join('; '));
 console.log('first hits:', firstHits.join('\n  '));
+console.log('enemies down after more than one hit:\n  ' + multi.join('\n  '));

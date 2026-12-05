@@ -22,7 +22,7 @@
  *
  * Two passes: the TAS (frames 700 to the end), then the kinds the TAS never meets, each listed area
  * of the placed monsters' list (src/objects.ts) loaded by the game itself — the TAS's street exit at
- * frame 4162 with `$80` replaced (as src/experiments/placed-check.ts) — and played 900 frames (a
+ * frame 1305 with `$80` replaced (as src/experiments/placed-check.ts) — and played 900 frames (a
  * second of no buttons, then Left or Right (toward the area's middle) held
  * and let go by turns): the game makes its monsters and draws
  * them with that area's CHR.
@@ -112,7 +112,7 @@ function collect(run: Run, f: number, area: number, forced: boolean) {
 
 // The TAS.
 /** The objects the run makes: a slot whose kind turns new, where it is that frame. */
-const made: { kind: number; id: string; slot: number; area: number; frame: number; x: number; y: number }[] = [];
+const made: { kind: number; id: string; slot: number; area: number; frame: number; x: number; y: number; hero?: number }[] = [];
 const was = new Array(32).fill(0);
 const run = new Run();
 const m = run.m;
@@ -130,7 +130,7 @@ for (let f = from; f <= end; f++) {
   }
   for (let s = 0; s < 32; s++) {
     const k = r[0x600 + s] === 0 || r[0x3c0 + s] !== area ? 0 : (r[0x600 + s] & 0x1f) | 0x100;
-    if (k && k !== was[s]) made.push({ kind: k & 0x1f, id: kindId(k & 0x1f, r[0x3e0 + s]), slot: s, area, frame: f, x: r[0x620 + s] | (r[0x640 + s] << 8), y: (r[0x660 + s] + r[0x6a0 + s]) & 0xff });
+    if (k && k !== was[s]) made.push({ kind: k & 0x1f, id: kindId(k & 0x1f, r[0x3e0 + s]), slot: s, area, frame: f, x: r[0x620 + s] | (r[0x640 + s] << 8), y: (r[0x660 + s] + r[0x6a0 + s]) & 0xff, ...(s === 0 ? { hero: r[0xe7] } : {}) });
     was[s] = k;
   }
   collect(run, f, area, false);
@@ -138,7 +138,8 @@ for (let f = from; f <= end; f++) {
 const inRun = new Set(seen.keys());
 
 // The listed areas, loaded by the game itself.
-const AT = 4150;
+// The TAS's exit from C Street to 6th Ave (frame 1305): `$80` is replaced the moment it is written.
+const AT = 1290;
 const forcedAreas = [...new Set(placedList().map((e) => e.area))];
 const again = new Run();
 again.to(AT);

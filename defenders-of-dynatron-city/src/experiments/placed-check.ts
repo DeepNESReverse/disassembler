@@ -1,10 +1,10 @@
 /**
  * The placed monsters' list (`$98C2`, PRG bank 8: src/objects.ts `placedList`) against the game:
- * each listed area loaded by the game itself — the TAS's street exit at movie frame 4162 with `$80`
+ * each listed area loaded by the game itself — the TAS's street exit at movie frame 1305 (C Street → 6th Ave) with `$80`
  * replaced by the area the moment the exit writes it (as forced-load.ts) — and, `after` frames on,
  * every slot of the area compared with the list's entries for it (slot, kind, x, `$06A0`, the area
  * `$03C0`). Also prints which code wrote each slot's kind (the spawner's PC).
- *   node --experimental-strip-types --no-warnings src/experiments/placed-check.ts [area hex …] [--at 4150] [--after 40]
+ *   node --experimental-strip-types --no-warnings src/experiments/placed-check.ts [area hex …] [--at 1290] [--after 40]
  * Result (2026-12-05): see STATUS §5.
  */
 import { Run } from '../../libs/kit/src/run.ts';
@@ -13,7 +13,7 @@ import { placedList } from '../objects.ts';
 
 const args = process.argv.slice(2);
 const opt = (k: string, d: number) => (args.includes(k) ? Number(args[args.indexOf(k) + 1]) : d);
-const at = opt('--at', 4150);
+const at = opt('--at', 1290);
 const after = opt('--after', 40);
 const list = placedList();
 const asked = args.filter((a, i) => !a.startsWith('--') && !args[i - 1]?.startsWith('--')).map((a) => parseInt(a, 16));

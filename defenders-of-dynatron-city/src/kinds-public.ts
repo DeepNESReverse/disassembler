@@ -36,13 +36,13 @@ export function kindsPublic(levels: string) {
     };
   });
   const words = {
-    intro: 'Everything that walks, flies or is thrown in Dynatron City, kind by kind, read from the cartridge. The streets have no list: their monsters are made at random at the edge of the screen, more and of more kinds as streets are cleared. The sewers and the Proto Cola factory have one list, forty monsters with their places, made when the hero comes in and gone for good once the place is cleared. Each kind is drawn as the game draws it, slot by slot.',
+    intro: 'Everything that walks, flies or is thrown in Dynatron City, kind by kind, read from the cartridge and drawn as the game draws it on the TAS, which plays the whole game. The streets have no list: their robots are made at random at the edge of the screen, of more kinds as streets are cleared. The sewers and the Proto Cola factory have one list, forty monsters with their places, made when the hero comes in and gone for good once the place is cleared. The bosses are put by their places’ own code: the blimp and the Monster Maker are drawn in the background and hit through a fixed slot.',
     place: 'put by the list',
     where: 'map',
     groups: {
       hero: 'The heroes: the six the menu lets you switch between.',
       enemy: 'Dr. Mayhem’s monsters.',
-      boss: 'The fixed things a place’s own code puts.',
+      boss: 'The bosses: the blimp and the Mutant Monster Maker (their targets), the mall boss, the hero clones of the Proto Cola factory, Dr. Mayhem.',
       shot: 'What heroes and monsters throw: a slot’s shot lives in the slot 16 after it.',
       hazard: 'The Proto Cola factory’s rings.',
       effect: 'Flashes, and the shade over a hero in a doorway.',
