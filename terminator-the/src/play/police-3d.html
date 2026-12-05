@@ -102,18 +102,23 @@
   // 3056) — behind the front wall. The desk: from the portraits' passage (its door at x 222 in it) —
   // behind that passage; the same door of the other copy (1520) lets into it too, marked there. The
   // cabinets (3840): not seen yet.
-  const ROOM_SCALE = 0.55, ROOM_DEPTH = 120;
+  // Measured on the pictures (out/levels): the corridor's door x 1504-1535, y 128-175 (32 × 48) on the
+  // start's copy; the portraits' passage's door x 208-239, y 64-111; a room's doorway (on its right
+  // wall, in perspective) x 193-199, y 82-127 (46 high). The room as large as the door is (48/46), its
+  // doorway's middle and foot on the door's, right behind the wall (the doors one over the other).
+  const ROOM_SCALE = 48 / 46, ROOM_DEPTH = 4;
+  const RDX = 196, RFOOT = 127;
   const ROOMS = [
     {
       cols: 4352, name: 'fire',
-      at: () => `translate3d(${X(1520 - 172 * ROOM_SCALE)}px, ${Y + 184 - 125 * ROOM_SCALE}px, ${-ROOM_DEPTH}px) scale(${ROOM_SCALE})`,
+      at: () => `translate3d(${X(1520 - RDX * ROOM_SCALE)}px, ${Y + 175 - RFOOT * ROOM_SCALE}px, ${-ROOM_DEPTH}px) scale(${ROOM_SCALE})`,
       view: { rx: -6, ry: -12, tx: -X(1520), zoom: 2.4 },
     },
     {
       // The portraits' passage stands at x = its door (1456), along z from −256 (its left end) to 0;
-      // its door at x 222 is at z −34. The desk behind it (+x), turned as it is.
+      // its door's middle (x 224) at z −32. The desk right behind it (+x), turned as it is.
       cols: 4096, name: 'desk',
-      at: () => `translate3d(${X(DOORS[0]) + ROOM_DEPTH}px, ${Y + DROP + 120 - 125 * ROOM_SCALE}px, ${-(DEPTH - 222) - 172 * ROOM_SCALE}px) rotateY(-90deg) scale(${ROOM_SCALE})`,
+      at: () => `translate3d(${X(DOORS[0]) + ROOM_DEPTH}px, ${Y + DROP + 111 - RFOOT * ROOM_SCALE}px, ${-(DEPTH - 224) - RDX * ROOM_SCALE}px) rotateY(-90deg) scale(${ROOM_SCALE})`,
       view: { rx: -6, ry: 90, tx: -X(DOORS[0]), zoom: 2.2, through: true },
     },
   ];
