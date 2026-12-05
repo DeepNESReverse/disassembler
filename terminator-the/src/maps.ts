@@ -108,7 +108,11 @@ const CHAPTERS: [string, Item[][]][] = [
   ['Hot pursuit', [[12]]],
   ['The police station', [POLICE]],
   ['Get out of here', [[14]]],
-  ['The factory', [[15], [16]]],
+  // The hero leaves the factory's first part at its left end (x 16, frame 21 856) and comes into the
+  // second at its right end (x 1248, frame 21 876): the second part goes on to the left of the first.
+  // No columns join them (overlaps of 0-12 columns at most 23 % the same): side by side, tops even;
+  // the seams move them.
+  ['The factory', [[{ rec: 16, x: 0, y: 0 }, { rec: 15, x: 1280, y: 0 }]]],
 ];
 
 /**

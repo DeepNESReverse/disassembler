@@ -11,7 +11,7 @@ const MARKS = await fetchJson('run-marks.json');
 // A section is the record (src/place.ts): records 0-3 are the sewer's floors, bottom up, record 4 the
 // ruins over it; records 8-11 Los Angeles' street, the shop (the user's word) and the two floors over
 // it; any other level is one record, its mark the run's start there.
-const SECTIONS = { 4: 'the ruins', 8: 'the street', 9: 'the shop', 10: 'over the shop', 11: 'the top' };
+const SECTIONS = { 4: 'the ruins', 8: 'the street', 9: 'the shop', 10: 'over the shop', 11: 'the top', 15: 'part 1', 16: 'part 2' };
 const tickNames = {
   name: (k) => (typeof k === 'string' ? k : k < 4 ? `sewer ${k + 1}` : (SECTIONS[k] ?? 'start')),
   short: (k) => (typeof k === 'string' ? '!' : k < 4 ? `${k + 1}` : '▸'),
