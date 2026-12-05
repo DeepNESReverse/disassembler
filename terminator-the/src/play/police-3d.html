@@ -363,6 +363,33 @@
   }
   paintDoors();
 
+  // ------------------------------------------------------------------ a passage behind each doorway
+  // The passages are reused too (the user's runs): the lift's behind the doorway at 1176 and the arch
+  // at the left end (152), the portraits' behind 1448 and 424 — a copy of the passage behind each
+  // doorway it is entered from, as the first one stands (square to the halves, from the back to the
+  // front).
+  const passageCopies = [];
+  for (const { a, b } of links) {
+    const pa = PASSAGE_NAMES.includes(a.place) ? a : PASSAGE_NAMES.includes(b.place) ? b : null;
+    if (!pa) continue;
+    const half = pa === a ? b : a;
+    if (half.place !== 'start half' && half.place !== 'other half') continue;
+    const k = PASSAGE_NAMES.indexOf(pa.place);
+    const o = OPENINGS.find((d) => Math.abs(d.x - half.x) <= 24);
+    if (!o || Math.abs(DOORS[k] - o.x) <= 24 || passageCopies.some((c) => c.k === k && c.x === o.x + 8)) continue;
+    const x = o.x + 8; // as DOORS: the passage's door x a few px right of the doorway's middle
+    const im = plane(src(3072 + 256 * k), DEPTH, `translate3d(${X(x) - DEPTH}px, ${Y + DROP}px, 0) rotateY(-90deg)`);
+    im.style.transformOrigin = '100% 50%';
+    label(`${PASSAGE_NAMES[k]} (again)`, `translate3d(${X(x)}px, ${Y + DROP - 36}px, ${-DEPTH / 2}px) rotateY(-90deg)`);
+    passageCopies.push({ k, x, im });
+  }
+  /** The passage k's copy the hero went in by (the doorway last gone through), else its first. */
+  const passageX = (k) => {
+    const c = liveFrom && passageCopies.find((q) => q.k === k && Math.abs(q.x - 8 - liveFrom.x) <= 24);
+    return c ? c.x : DOORS[k];
+  };
+  let liveFrom = null;
+
   // ------------------------------------------------------------------ a room behind each room door
   const ROOM_COLS = { cabinets: 3840, desk: 4096, fire: 4352 };
   /** The door (ALL_DOORS) a link's end stands at: same place and floor, within 24 px. */
@@ -524,6 +551,7 @@
       const to = { place: where, x: localOf(cam, hx), y: hy };
       touch(from);
       if (!ROOM_NAMES.includes(from.place)) liveRoom = from;
+      if (from.place === 'start half' || from.place === 'other half') liveFrom = from;
       // The hero's place where he comes out is set a few frames on: the link kept then.
       pendingLink = { from, to, at: d.frame };
       if (ROOM_NAMES.includes(where) && !ROOM_NAMES.includes(from.place)) roomVisit = { door: snap(from), type: where, at: d.frame };
@@ -556,10 +584,11 @@
     } else if (PASSAGE_NAMES.includes(where)) {
       const k = PASSAGE_NAMES.indexOf(where);
       canvas.style.transformOrigin = '100% 50%';
-      canvas.style.transform = `translate3d(${X(DOORS[k]) - DEPTH}px, ${Y + DROP}px, 0) rotateY(-90deg) translate3d(0, 0, 1px)`;
+      const px = passageX(k);
+      canvas.style.transform = `translate3d(${X(px) - DEPTH}px, ${Y + DROP}px, 0) rotateY(-90deg) translate3d(0, 0, 1px)`;
       front.style.opacity = '0.82';
       passages.forEach((im, j) => (im.style.opacity = j === k ? '1' : '0.12'));
-      if (follow.checked) ({ rx, ry, tx, zoom } = VIEWS[`p${k}`]), apply();
+      if (follow.checked) ({ rx, ry, zoom } = VIEWS[`p${k}`]), (tx = -X(px)), apply();
     } else {
       // A room: the copy behind the door gone through (made now if it is new). Half a second in, its
       // picture is taken from the game — with the things lying in it — and kept for that door.
