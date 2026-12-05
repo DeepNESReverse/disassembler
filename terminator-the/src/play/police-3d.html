@@ -445,6 +445,8 @@
     const d = snap(room === a ? b : a);
     if (d) addRoom(d, room.place);
   }
+  // A door into a room has no mark (the user): its room stands behind it.
+  for (const k of roomByDoor.keys()) doorEls.get(k)?.remove(), doorEls.delete(k);
 
   // ------------------------------------------------------------------ the run on the scene
   // AKheon's TAS as the maps page has it (the kit's adapter, out/levels/take.bin.gz): each frame drawn
