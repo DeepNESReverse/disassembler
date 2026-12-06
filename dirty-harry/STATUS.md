@@ -294,17 +294,22 @@ from 102 on the right side / 79 to a column to 110 / 84.
 - The state-dependent strips (+1 ids: streets $2A/$35, corridors $3B/$3D, offices `$06A5`, sewer `$E198`)
   are drawn in their first state only.
 
-## 7. What this run cost (/game-v2, maps only; 2026-12-06)
+## 7. What this run cost (/game-v2, maps only, then 3D; 2026-12-06)
 
 Measured from the session's transcripts as COST.md does (turns = model calls, context = tokens read per
-call), from the game's name to the xrom commit. No TAS, so no capture and no sync; no objects, no hacks.
+call), from the game's name to the last xrom commit (d8049d2). No TAS, so no capture and no sync; no
+objects, no hacks. After the first Maps commit the user asked for the sewer in 2D, a pipe bot, level 1
+on one map, the 3D chapter, the offices as rooms, the rooms as boxes, the passages and the stairs.
 
 | Part | Turns | Mean / peak context | Tokens read | Output |
 |---|---|---|---|---|
-| Main session (decode, checks, maps, finish, xrom) | 204 | 236k / 379k | 48.1 M | 131k |
-| Subagent: the places' catalogue (rooms.ts, STATUS §4) | 114 | 161k / 259k | 18.4 M | 99k |
-| Subagent: the bios (Gray Matter, Samler, Delman) | 10 | 73k / 81k | 0.7 M | 5k |
-| **All** | **328** | | **67.2 M** | **235k** |
+| Main session | 466 | 420k / 787k | 195.8 M | 371k |
+| Subagent: the places' catalogue (rooms.ts) | 114 | 161k / 259k | 18.4 M | 99k |
+| Subagent: the pipe bot | 81 | 134k / 192k | 10.9 M | 78k |
+| Subagent: the 3D plan (corridors, floors, links) | 63 | 142k / 211k | 9.0 M | 85k |
+| Subagent: the bios | 10 | 73k / 81k | 0.7 M | 5k |
+| **All** | **734** | | **234.7 M** | **638k** |
 
-About $19-22 at the earlier runs' ratio of dollars to tokens read ($0.28-0.32 per million). The finish's
-xrom build waited once for another session's `next build`.
+About $66-75 at the earlier runs' ratio of dollars to tokens read ($0.28-0.32 per million); the first
+Maps chapter alone (to xrom 89cf745) was 328 turns, 67.2 M. The main session's context grew past
+700k in the 3D work: a fresh session per follow-up (the skill's first rule) would have kept it down.
