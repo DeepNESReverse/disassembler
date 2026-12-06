@@ -70,19 +70,95 @@
     return out;
   }
 
+  /** The inverse of a 3 × 3 homography given as [a, b, c, d, e, f, g, h] (i = 1). */
+  function invert([a, b, c, d, e, f, g, h]) {
+    const A = e - f * h, B = c * h - b, C = b * f - c * e, D = f * g - d, E = a - c * g, F = c * d - a * f, G = d * h - e * g, H = b * g - a * h, I = a * e - b * d;
+    return [A / I, B / I, C / I, D / I, E / I, F / I, G / I, H / I];
+  }
+  const same = (d, i, c) => d[i] === c[0] && d[i + 1] === c[1] && d[i + 2] === c[2];
+
+  /**
+   * The furniture standing on the floor in front of the back wall (x0-x1): the columns whose
+   * pixels go on below the wall's foot (wallFoot) onto the floor, grouped; each object from its feet up
+   * to the first row with nothing but wall in it. Returns the objects and a copy of the picture with
+   * them painted out (wall colour above the foot, floor colour below).
+   */
+  function furniture(img, x0, x1, wallFoot, floorY, wall, floor) {
+    const c = document.createElement('canvas');
+    c.width = img.width; c.height = img.height;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    const im = ctx.getImageData(0, 0, img.width, img.height), d = im.data, W = img.width;
+    const at = (x, y) => (y * W + x) * 4;
+    const foot = (x) => { let f = -1; for (let y = wallFoot; y <= floorY; y++) if (!same(d, at(x, y), floor)) f = y; return f; };
+    const runs = [];
+    for (let x = x0; x < x1; x++) {
+      const f = foot(x);
+      if (f > wallFoot + 1) {
+        const r = runs[runs.length - 1];
+        if (r && x - r.xb <= 2) (r.xb = x), (r.foot = Math.max(r.foot, f));
+        else runs.push({ xa: x, xb: x, foot: f });
+      }
+    }
+    const objects = [];
+    for (const r of runs) {
+      let top = wallFoot, empty = 0;
+      for (let y = wallFoot; y > 0 && empty < 2; y--) {
+        let n = 0;
+        for (let x = r.xa; x <= r.xb; x++) if (!same(d, at(x, y), wall)) n++;
+        empty = n ? 0 : empty + 1;
+        if (n) top = y;
+      }
+      const w = r.xb - r.xa + 1, h = r.foot - top + 1;
+      const o = document.createElement('canvas');
+      o.width = w; o.height = h;
+      const oc = o.getContext('2d'), od = oc.createImageData(w, h);
+      for (let y = top; y <= r.foot; y++)
+        for (let x = r.xa; x <= r.xb; x++) {
+          const i = at(x, y), k = ((y - top) * w + (x - r.xa)) * 4;
+          const bg = y <= wallFoot ? wall : floor;
+          if (same(d, i, bg)) continue;
+          od.data[k] = d[i]; od.data[k + 1] = d[i + 1]; od.data[k + 2] = d[i + 2]; od.data[k + 3] = 255;
+          d[i] = bg[0]; d[i + 1] = bg[1]; d[i + 2] = bg[2];
+        }
+      oc.putImageData(od, 0, 0);
+      o.className = 'face';
+      objects.push({ ...r, top, canvas: o });
+    }
+    ctx.putImageData(im, 0, 0);
+    return { objects, picture: c };
+  }
+
   /**
    * A room box W wide, H high, D deep, its open front at z 0, from the picture's quads: back (rectangle),
-   * left / right walls (front edge first), floor and ceiling (back edge on top).
+   * left / right walls (front edge first), floor (back edge on top); q.furniture: [x0, x1, wallFoot,
+   * floorY, wall colour] — the objects on the floor stood up where their feet touch it.
    */
   function box(img, q, W, H, D) {
     const el = document.createElement('div');
     el.className = 'box';
     const put = (c, t) => ((c.style.transform = t), el.append(c));
-    put(unwarp(img, q.back, W, H), `translate3d(0, 0, ${-D}px)`);
-    put(unwarp(img, q.floor, W, D, q.floorColour), `translate3d(0, ${H}px, ${-D}px) rotateX(90deg)`);
+    let pic = img, objects = [];
+    if (q.furniture) ({ objects, picture: pic } = furniture(img, ...q.furniture, q.floorColour));
+    put(unwarp(pic, q.back, W, H), `translate3d(0, 0, ${-D}px)`);
+    put(unwarp(pic, q.floor, W, D, q.floorColour), `translate3d(0, ${H}px, ${-D}px) rotateX(90deg)`);
     // No ceiling: open from above like a doll's house (the picture's ceiling band is the top strip).
-    put(unwarp(img, q.left, D, H), `rotateY(90deg)`);
-    put(unwarp(img, q.right, D, H), `translate3d(${W}px, 0, ${-D}px) rotateY(-90deg)`);
+    put(unwarp(pic, q.left, D, H), `rotateY(90deg)`);
+    put(unwarp(pic, q.right, D, H), `translate3d(${W}px, 0, ${-D}px) rotateY(-90deg)`);
+    // Each object: its feet's middle through the floor's homography to the floor's (u, v); its size by
+    // the floor's width in the picture at that row against the box's.
+    const toFloor = invert(squareToQuad(q.floor));
+    const [fl, fr] = [q.floor[3][0], q.floor[2][0]];
+    for (const o of objects) {
+      const px = (o.xa + o.xb + 1) / 2, py = o.foot + 1;
+      const [a, b, c, d, e, f, g, h] = toFloor;
+      const z = g * px + h * py + 1, u = (a * px + b * py + c) / z, v = (d * px + e * py + f) / z;
+      const t = (py - q.floor[0][1]) / (q.floor[3][1] - q.floor[0][1]);
+      const rowW = (q.floor[1][0] - q.floor[0][0]) + t * ((fr - fl) - (q.floor[1][0] - q.floor[0][0]));
+      const k = W / rowW;
+      const w = o.canvas.width * k, hgt = o.canvas.height * k;
+      put(o.canvas, `translate3d(${u * W - w / 2}px, ${H - hgt}px, ${-D + v * D}px) scale(${k})`);
+    }
     return el;
   }
   /** A flat piece of the picture (x, y, w, h) at the front plane. */
@@ -100,27 +176,28 @@
 
   // The office (272 × 112), its edges found by pixel (the walls' outlines are the floor's colour
   // (32,42,0); the walls and the ceiling are grey (84,84,84)): the back wall x 64-224 from its top line
-  // y 13 to its foot y 56 — taken down to y 64, as far as the furniture's feet come onto the floor; the
-  // side walls' top lines slope 1/4 (to y 2 at x 16 and x 268), their feet 1/2 (to y 80 at x 16 and
-  // x 272); the floor from the furniture's feet (y 64) to the picture's last floor row (y 87). Left of
-  // x 16 is the corner of the front wall, not drawn.
+  // y 13 to its foot y 56; the side walls' top lines slope 1/4 (to y 1 at x 16 and x 272), their feet
+  // 1/2 (to y 80); the floor from the back wall's foot to the picture's last floor row (y 87). The
+  // furniture whose feet come onto the floor (x 64-224) is cut out whole and stood on the floor where
+  // its feet are. Left of x 16 is the corner of the front wall, not drawn.
   const office = await load('level-1-office-03.png');
   const ob = box(office, {
-    back: [[64, 13], [224, 13], [240, 64], [48, 64]],
-    left: [[16, 1], [64, 13], [48, 64], [16, 80]],
-    right: [[224, 13], [272, 1], [272, 80], [240, 64]],
-    floor: [[48, 64], [240, 64], [286, 87], [2, 87]],
+    back: [[64, 13], [224, 13], [224, 56], [64, 56]],
+    left: [[16, 1], [64, 13], [64, 56], [16, 80]],
+    right: [[224, 13], [272, 1], [272, 80], [224, 56]],
+    floor: [[64, 56], [224, 56], [286, 87], [2, 87]],
     floorColour: [32, 42, 0],
-  }, 176, 51, 110);
-  ob.style.transform = `translate3d(${-200 * S}px, ${-26 * S}px, 0) scale(${S})`;
+    furniture: [64, 224, 56, 87, [84, 84, 84]],
+  }, 160, 43, 96);
+  ob.style.transform = `translate3d(${-200 * S}px, ${-22 * S}px, 0) scale(${S})`;
   world.append(ob);
 
   // The corridor floor (320 × 96): its front wall flat left (x 0-64) and right (x 256-320), tops at y 7;
   // the recess between them a box — back wall x 80-224, y 15-64; its side walls' tops slope 1/3, their
-  // feet 1 (to (64, 80) and (250, 90)); the floor (8,58,0) to y 95; the step in front of the recess
-  // (x 64-176, y 79-88) a flat piece at the front. The box is as wide as the front wall's opening (x 64-256)
-  // and as high as the front wall from its top (y 7) to the floor's front (y 79), so its side walls
-  // meet the front wall's edges and the step stands under the floor's front edge.
+  // feet 1 (to (64, 80) and (256, 96)); the floor (8,58,0) to y 95; the step in front of the recess
+  // (x 64-176, y 79-88) a flat piece at the front; the vending machine and the door stay on the back
+  // wall (their feet come 2-6 px onto the floor, and the wall's cracks would be cut out with them). The box is as wide as the front wall's opening and as high as the front wall
+  // from its top (y 7) to the floor's front (y 79), so its sides meet the front wall's edges.
   const corr = await load('level-1-corridor-05.png');
   const cb = document.createElement('div');
   cb.className = 'box';
