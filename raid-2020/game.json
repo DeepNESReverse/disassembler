@@ -23,7 +23,7 @@
   },
   "maps": {
     "port": 4346,
-    "levelWord": "level",
+    "levelWord": "mission",
     "fieldTop": 24,
     "levelCell": "501",
     "place": "src/place.ts",

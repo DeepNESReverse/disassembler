@@ -19,23 +19,32 @@ import { draw } from './render.ts';
 interface Part { id: string; label: string; x0: number; w: number; at: [number, number] }
 
 const GAP = 16;
+/**
+ * The levels' names. The game never titles a level: each one's briefing (ASCII at PRG `02833`'s
+ * pointers, STATUS §2) names the place, and the names are those words — 1 `02C75` "RID THE PIER",
+ * 2 `02D16` "A BACKUP BOAT IS HIDDEN IN THE SMALL DOCK" (the swamp ends at its docks), 3 `02DB7`
+ * "TECHNOPOLIS NEEDS YOUR HELP" (and TECHNOPOLIS on a sign in the map), 4 `02E58` "DESTROY HIS DRUG
+ * SATELLITE ON THE WAY", 5 `02EF9` "PITBULL'S EVIL HITECH CENTER", 6 `02F9A` "DESTROY THE CONTROL
+ * CENTER". The briefings call each level a mission ("MISSION BRIEFING", "NEXT MISSION").
+ */
+export const NAMES = ['', 'The Pier', 'The Small Dock', 'Technopolis', 'The Drug Satellite', 'The Hitech Center', 'The Control Center'];
 /** Per level the parts of its map: map x0, width, and where the piece goes on the level's canvas. */
 const PARTS: Record<number, Part[]> = {
   1: [
-    { id: 'level-1', label: 'Level 1', x0: 0, w: 1472, at: [0, 0] },
-    { id: 'level-1-shed', label: 'Level 1: the shed', x0: 1472, w: 256, at: [0, 192 + GAP] },
-    { id: 'level-1-piles', label: 'Level 1: the piles (no door found)', x0: 1728, w: 288, at: [256 + GAP, 192 + GAP] },
+    { id: 'level-1', label: 'The Pier', x0: 0, w: 1472, at: [0, 0] },
+    { id: 'level-1-shed', label: 'The Pier: the shed inside', x0: 1472, w: 256, at: [0, 192 + GAP] },
+    { id: 'level-1-piles', label: 'The Pier: piles over water (no door leads here)', x0: 1728, w: 288, at: [256 + GAP, 192 + GAP] },
   ],
 };
 
 export const LEVELS = [1, 2, 3, 4, 5, 6].map((n) => {
   const map = sceneMap(n);
-  const parts = PARTS[n] ?? [{ id: `level-${n}`, label: `Level ${n}`, x0: 0, w: map.w * 8, at: [0, 0] as [number, number] }];
+  const parts = PARTS[n] ?? [{ id: `level-${n}`, label: NAMES[n], x0: 0, w: map.w * 8, at: [0, 0] as [number, number] }];
   const h = map.h * 8;
   const pieces = parts.map((p) => ({ id: p.id, label: p.label, src: `${p.id}.png`, x: p.at[0], y: p.at[1], w: p.w, h, mapX: p.x0 }));
   return {
     n,
-    label: `Level ${n}`,
+    label: NAMES[n],
     scene: n,
     w: Math.max(...pieces.map((p) => p.x + p.w)),
     h: Math.max(...pieces.map((p) => p.y + p.h)),

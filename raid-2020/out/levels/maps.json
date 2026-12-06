@@ -2,7 +2,7 @@
  "levels": [
   {
    "n": 1,
-   "label": "Level 1",
+   "label": "The Pier",
    "scene": 1,
    "w": 1472,
    "h": 400,
@@ -16,7 +16,7 @@
    "pieces": [
     {
      "id": "level-1",
-     "label": "Level 1",
+     "label": "The Pier",
      "src": "level-1.png",
      "x": 0,
      "y": 0,
@@ -26,7 +26,7 @@
     },
     {
      "id": "level-1-shed",
-     "label": "Level 1: the shed",
+     "label": "The Pier: the shed inside",
      "src": "level-1-shed.png",
      "x": 0,
      "y": 208,
@@ -36,7 +36,7 @@
     },
     {
      "id": "level-1-piles",
-     "label": "Level 1: the piles (no door found)",
+     "label": "The Pier: piles over water (no door leads here)",
      "src": "level-1-piles.png",
      "x": 272,
      "y": 208,
@@ -48,7 +48,7 @@
   },
   {
    "n": 2,
-   "label": "Level 2",
+   "label": "The Small Dock",
    "scene": 2,
    "w": 1024,
    "h": 208,
@@ -62,7 +62,7 @@
    "pieces": [
     {
      "id": "level-2",
-     "label": "Level 2",
+     "label": "The Small Dock",
      "src": "level-2.png",
      "x": 0,
      "y": 0,
@@ -74,7 +74,7 @@
   },
   {
    "n": 3,
-   "label": "Level 3",
+   "label": "Technopolis",
    "scene": 3,
    "w": 1920,
    "h": 192,
@@ -88,7 +88,7 @@
    "pieces": [
     {
      "id": "level-3",
-     "label": "Level 3",
+     "label": "Technopolis",
      "src": "level-3.png",
      "x": 0,
      "y": 0,
@@ -100,7 +100,7 @@
   },
   {
    "n": 4,
-   "label": "Level 4",
+   "label": "The Drug Satellite",
    "scene": 4,
    "w": 512,
    "h": 192,
@@ -114,7 +114,7 @@
    "pieces": [
     {
      "id": "level-4",
-     "label": "Level 4",
+     "label": "The Drug Satellite",
      "src": "level-4.png",
      "x": 0,
      "y": 0,
@@ -126,7 +126,7 @@
   },
   {
    "n": 5,
-   "label": "Level 5",
+   "label": "The Hitech Center",
    "scene": 5,
    "w": 1800,
    "h": 192,
@@ -140,7 +140,7 @@
    "pieces": [
     {
      "id": "level-5",
-     "label": "Level 5",
+     "label": "The Hitech Center",
      "src": "level-5.png",
      "x": 0,
      "y": 0,
@@ -152,7 +152,7 @@
   },
   {
    "n": 6,
-   "label": "Level 6",
+   "label": "The Control Center",
    "scene": 6,
    "w": 256,
    "h": 216,
@@ -166,7 +166,7 @@
    "pieces": [
     {
      "id": "level-6",
-     "label": "Level 6",
+     "label": "The Control Center",
      "src": "level-6.png",
      "x": 0,
      "y": 0,
