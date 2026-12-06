@@ -106,6 +106,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const shot = (name: string) => writeFileSync(`${dir}/${n}-${name}.png`, encodePng(m.ppu.pixels, WIDTH, HEIGHT, 1));
   const h = (c: number) => m.ram[c].toString(16).padStart(2, '0');
   let scene = -1;
+  let briefAt = -1;
   let fieldFrom = -1;
   let endAt = -1;
   let lastCam = -1;
@@ -118,11 +119,20 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (s !== scene) {
       console.log(`${f}: scene $0501=${h(0x501)} (${s & 0x80 ? 'text ' + (s & 0x7f) : 'level ' + s})`);
       scene = s;
-      if (s === 0x80 + n) shot('briefing');
+      if (s === 0x80 + n) briefAt = f;
       if (s === n && fieldFrom < 0) fieldFrom = f;
       if (endAt > 0 && s !== n) { run.to(f + 300); shot('next'); break; }
     }
+    if (f === briefAt + 400) shot('briefing'); // typed out by then
     if (fieldFrom < 0 || endAt > 0) continue;
+    if (f === fieldFrom + 60) {
+      // The picture's lines in groups of one scroll (x, y in the nametable plane) and PPUMASK.
+      const g: string[] = [];
+      for (let l = 1, a = 0; l <= 240; l++)
+        if (l === 240 || m.lineX[l] !== m.lineX[a] || m.lineY[l] - m.lineY[a] !== l - a || m.lineMask[l] !== m.lineMask[a])
+          g.push(`${a}-${l - 1}: x ${m.lineX[a]} y ${m.lineY[a]} mask ${m.lineMask[a].toString(16)}`), (a = l);
+      console.log(`${f}: lines ${g.join(' | ')}`);
+    }
     const cam = camera(m.ram);
     if (f === fieldFrom + 8) shot('field');
     // The field scrolls in steps (5 px every 4 frames on level 1): "stops" = 60 frames without a change.
