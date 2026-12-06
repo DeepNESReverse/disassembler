@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 1 in 3D</title>
+<!--
+  Dirty Harry's level 1 in 3D on the kit's scene (libs/kit/maps/scene3d.js; the user, 2026-12-06, after
+  The Terminator's police station): the street in front, each building's corridors behind its doors,
+  floor over floor by their stairs, the offices behind the corridors' doors, the street's rooms behind
+  theirs, the sewer under the street — each piece of maps.json's "Level 1" moved to its place in
+  out/levels/level1-3d.json (src/level1-3d.ts, from the cartridge's door, stair and pipe tables), the
+  links between them drawn as lines. No run: no TAS of the game exists (noRun).
+-->
+</head>
+<body>
+<script type="module">
+  import { mountScene3d } from '/libs/kit/maps/scene3d.js';
+  import { fetchJson } from '/libs/kit/maps/adapter.js';
+
+  const plan = await fetchJson('level1-3d.json');
+  const at = (p) => plan.pieces[p.id];
+  const { pieces, world, X, Y } = await mountScene3d({
+    title: 'Dirty Harry — level 1 in 3D',
+    level: 'Level 1',
+    noRun: true,
+    depth: (p) => at(p)?.z ?? 0,
+    // Each piece from its place on the flat map to its place in the plan (scene3d translates to the
+    // flat place first; this moves it on from there).
+    turn: (p) => (at(p) ? `translate3d(${at(p).x - p.x}px, ${at(p).y - p.y}px, 0)` : ''),
+    // The plan's parts (out/levels/level1-3d.json): the street x 0-11 840 at y 0 (street B 336 px up),
+    // the buildings behind it to z −1 024, the sewer under it to y 4 808.
+    views: {
+      angled: { rx: -14, ry: -28, zoom: 0.12, at: [5900, 300, -400] },
+      street: { rx: -6, ry: -8, zoom: 0.14, at: [5900, 0, 0] },
+      buildings: { rx: -28, ry: -55, zoom: 0.16, at: [5900, 0, -600] },
+      above: { rx: -80, ry: -5, zoom: 0.12, at: [5900, 0, -500] },
+      sewer: { rx: -10, ry: -6, zoom: 0.13, at: [4500, 2500, 0] },
+    },
+  });
+  // The level is 12 000 px wide, the police station the kit's 1 800 px perspective was made for a few
+  // hundred: from this far the street's ends would swing past the eye.
+  document.getElementById('view').style.perspective = '20000px';
+  // The kit opens on "angled" without its point: open on it whole.
+  [...document.querySelectorAll('#views button')].find((b) => b.textContent === 'angled')?.click();
+  for (const p of pieces) if (!at(p)) p.im.style.display = 'none';
+
+  // The links: a line from one side's spot to the other's, coloured by kind.
+  const COLOUR = { door: '#4cc9f0', room: '#4cc9f0', stairs: '#f9c74f', office: '#90be6d', manhole: '#f94144', pipe: '#f8961e' };
+  const z = (id) => plan.pieces[id]?.z ?? 0;
+  for (const l of plan.links ?? []) {
+    if (!plan.pieces[l.from] || !plan.pieces[l.to]) continue;
+    const a = [X(l.fx), Y(l.fy), z(l.from)], b = [X(l.tx), Y(l.ty), z(l.to)];
+    const [dx, dy, dz] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const h = Math.hypot(dx, dz), len = Math.hypot(dx, dy, dz);
+    if (len < 1) continue;
+    const line = document.createElement('div');
+    line.title = `${l.kind} ${l.at ?? ''}`;
+    Object.assign(line.style, {
+      position: 'absolute', width: `${len}px`, height: '3px', background: COLOUR[l.kind] ?? '#fff', opacity: '0.8',
+      transformOrigin: '0 0', pointerEvents: 'none',
+      // +x turned onto the link: about z by its rise, then about y by its heading.
+      transform: `translate3d(${a[0]}px, ${a[1]}px, ${a[2]}px) rotateY(${Math.atan2(-dz, dx)}rad) rotateZ(${Math.atan2(dy, h)}rad)`,
+    });
+    world.append(line);
+  }
+</script>
+</body>
+</html>

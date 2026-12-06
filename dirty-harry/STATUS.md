@@ -73,6 +73,80 @@ line each); the doors were walked through on the machine with `src/experiments/d
   gives our decode on all 1000 columns (§5); level 3's section 3 palette inherits section 2's except $3F06/$3F0D-F (not seen on the
   machine); `$E6AA` (a second corridor palette) has no caller; `$D377` (`$CA` = 5, CHR $68) is a non-map screen.
 
+## 4b. Level 1 in 3D
+
+`src/level1-3d.ts` → `out/levels/level1-3d.json` (`{ pieces: {id: {x, y, z}}, links: [{kind, from, fx, fy, to,
+tx, ty, at, note?}] }`, world px: x right, y down, z toward the viewer): every piece of the maps' "Level 1"
+placed in space and every way between them, one link per record of the cartridge.
+
+**The corridors cut into floors** (`src/corridors.ts`): no corridor column is empty (unlike the sewer); two
+corridors are separated by a run of plain wall, bottom strips $15-$1C (opened by $17, closed by $16), 6-8
+columns. A floor opens with the corner strip $00 or the stairwell $4F and closes with $05 (or $4E/$62):
+**45 floors** at $000-$3B9; $3C0-$3DF after the last wall is no corridor (no record leads there). The maps'
+`level-1-corridors` is now `level-1-corridor-00` … `-44` (a floor and half of each wall run beside it) and
+`-45` (the unused end), at the same columns: the 46 pictures put side by side equal the old one pixel for
+pixel (all 96 rows of 16 000 px).
+
+**The graph** (370 links): door 51 (table 0 `$95B0` street A → corridor 12, street B → corridor 8; table 3
+`$97CA` corridor → street A 9, → street B 8, corridor → corridor /$80 14 = 7 doors both ways), stairs 48
+(table 4), office 124 (table 3 /$A0 47 into the 47 offices with a corridor door; table 2 exits: /$80 back
+to the corridor 47, /$A0 office → office 30 — 15 offices are reached only from another office), room 28
+(`$C739` 20; table 0 /$20 4, table 3 /$20 4: rooms 304, 384, 3C4, 3E4), manhole 9 (table 6 /$C0), pipe 110
+(table 6 inside the sewer). The 45 floors make **21 buildings** (joined by stairs, 1-4 floors each): 13
+have street A or B doors, 7 are reached only by a corridor's /$80 door (in its back wall, like an office's;
+walked both ways on the machine: door-visit `5D,A9,BA,FA`, corridor $0BA ↔ $0FA), 1 (corridors 32-33) only
+from street room 3E4 (`$95FC`/`$98BA`).
+
+**Which way the stairs go**: table 4's /$E0 records want Up, /$60 Down (`$DDD5-$DDF5`: the joypad byte `$05`
+bit 2 = Down, bit 3 = Up; /$E0 sets `$06A6`, /$60 `$06A7`, whose walk-in `$CD2C-$CD41` is also the one of
+leaving a corridor for street A, `$DD53`). On the machine (`src/experiments/stairs-visit.ts` →
+`out/levels/stairs-checked.json`): all 48 records fire with their key, `$05` = $08 for each /$E0 and $04 for
+each /$60; Harry's y (`$41`) on the walk-in goes 88 → 80 after an Up flight (29 of 30) and 94 → 88 after a
+Down one (24 of 30; the rest start from y 162) — so Up's target is the floor above. Every pair of records
+agrees (one Up, one Down per flight, no loop disagrees). A flight's two records land 3-6 columns apart
+(000 → 01C up, 01A → 002 down: foot at 000-003, head at 01A-01D): the plan takes their mean. Harry is
+object slot $0C (x `$1F`, y `$41`) on the street, in the corridors and offices; his sprites end 37 px under
+`$41` (street 162, corridor 88, office 103): the floor lines are 199 (street), 77 (corridor piece), 76
+(office piece).
+
+**The plan**: street A and B at their flat x, y 0, z 0; a building's ground floor (its lowest floor with
+street A doors, else with street B doors) at z −256 with its door column behind the street door's (the
+shift most of its doors agree on) and its floor line level with the street's; floors above 112 px higher
+each, shifted by their stairs; a building reached by a corridor door 96 px behind the floor it opens from,
+level with it; offices 256 px behind their corridor (z −512 for street buildings), level, the door column
+(the office's first + 2, where Harry enters) behind the corridor's door; an office reached only from
+another (/$A0 exits) 256 px behind that one; street rooms at z −256 behind their street B door (room
+column first + 29, `$C6CA-$C711`); the sewer's stretches at z 0 from y 288, sewer.ts' layout, each group
+of stretches shifted so most of its manholes meet (to 4 columns: its own pipes miss by up to 20).
+In x the links meet (to a column): office 124/124, door 42/51, pipe 84/110, room 12/28 (the street A
+doors and the corridor doors of rooms placed behind street B), manhole 3/9, stairs 48/48 to 3 columns.
+
+**Conflicts** (the cartridge keeps no single geometry):
+- **Street B is higher than street A.** Every building with a street A door has it on its lowest floor;
+  street B doors are 1-3 floors up: corridor 08 (A, `$95C8-$95D4`) → 11 (B, `$95D8`) 3 floors, 20 → 23
+  (`$95F0`) 3, 29 → 31 (`$95F8`) 2; and buildings with only street B doors have lower floors (corridors
+  02, 06, 40, 42-43 under the B floor: 1-2 floors). With both streets at y 0 those three B floors' doors
+  do not meet, and the B-only buildings hang 1-2 floors under the street.
+- Corridor 08's six street door records ask for shifts −69, −68, −61, −60 columns (doors $0A2 and $0A6 four
+  columns apart open street doors $05D/$05E and $069/$06A, twelve apart); −61 taken (3 of 6).
+- The sewer's manholes: group 1 (stretches 1-2) asks 23 and 15 columns (23 taken); group 2 (stretches
+  3-20) 127, 130, 5, 82, 71, 84 (84 taken, 2 within 4 columns): sewer.ts' layout (by pipes) and the street's
+  columns do not agree; group 3 (21-39) has one manhole.
+- Overlaps in one plane (38): street rooms with each other and with corridors at z −256 (street B's doors
+  are 18-52 columns apart, a room is 34 wide); neighbouring buildings (corridors 00/04, 01/05, 14/20,
+  15/21, 41/45); offices behind doors less than 17 columns apart (19 pairs).
+
+**The scene** (`src/play/level1-3d.html` on the kit's `scene3d.js` with its new `noRun` option, off by default;
+`src/public-3d.ts` → xrom's `public/maps/dirty-harry/3d/`): each piece of "Level 1" moved to its place in
+`out/levels/level1-3d.json`, the links drawn as lines (doors and rooms blue, stairs yellow, offices green,
+manholes red, pipes orange), the view's perspective 20 000 px (the kit's 1 800 px is for a scene of a few
+hundred). **Street B stands three floors (336 px) over street A** (the user's call): the buildings with
+doors on both open street B's on upper floors (corridor 08 → 11 and 20 → 23 three floors up, 29 → 31
+two), so street B, its rooms and the buildings entered from it alone go up with it; all eight street B
+door records then meet in height (one a floor off), but those three buildings, placed by their street A
+doors, have their street B doors 300-550 columns away — no one shift of street B fits them (street B is
+not where street A goes on), so those links stay long lines.
+
 ## 5. The maps against the game
 
 **The format** (`src/level.ts`, `src/render.ts`): a map column is 16 px, two bytes (the top strip id and the
@@ -125,7 +199,7 @@ numbers them, each place at its own columns with its own CHR (`$E7F4[$CA]`) and 
 
 | map | size | pieces |
 | --- | --- | --- |
-| Level 1: the street (stretch A, stretch B, 10 rooms); under it the 62 offices over the corridors, column for column; under them the sewer (lit, `$E6D7`), its 39 stretches laid out by its pipes | 16 960 × 5 096 | 12 + 62 + 1 + 39 |
+| Level 1: the street (stretch A, stretch B, 10 rooms); under it the 62 offices over the corridors (45 floors and the map's unused end, `src/corridors.ts`), column for column; under them the sewer (lit, `$E6D7`), its 39 stretches laid out by its pipes | 16 960 × 5 096 | 12 + 62 + 46 + 39 |
 | Level 2 | 7 200 × 224 | 1 |
 | Level 3 (sections 1-7 in the order `$07E2` counts them) | 13 344 × 224 | 7 |
 

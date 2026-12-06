@@ -143,11 +143,11 @@
             ]
           },
           {
-            "src": "level-1-corridors.png",
+            "src": "level-1-corridor-33.png",
             "crop": [
-              2300,
               0,
-              516,
+              0,
+              496,
               96
             ],
             "at": [

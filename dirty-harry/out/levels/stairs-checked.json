@@ -1,0 +1,2386 @@
+{
+ "records": [
+  {
+   "record": "$9914",
+   "from": "000",
+   "flag": "e0",
+   "to": "01c",
+   "key": "up",
+   "stood": "000",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80
+   ],
+   "after": "01c",
+   "ca": 3,
+   "yAfter": 80
+  },
+  {
+   "record": "$9914",
+   "from": "000",
+   "flag": "e0",
+   "to": "01c",
+   "key": "down",
+   "stood": "000",
+   "y0": 88,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9918",
+   "from": "01a",
+   "flag": "60",
+   "to": "002",
+   "key": "up",
+   "stood": "01c",
+   "y0": 162,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    162,
+    162,
+    162
+   ],
+   "walk": [
+    162
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 162
+  },
+  {
+   "record": "$9918",
+   "from": "01a",
+   "flag": "60",
+   "to": "002",
+   "key": "down",
+   "stood": "01c",
+   "y0": 162,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 2,
+   "yTrace": [
+    162,
+    162,
+    162
+   ],
+   "walk": [
+    162,
+    88
+   ],
+   "after": "002",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$991c",
+   "from": "02b",
+   "flag": "e0",
+   "to": "040",
+   "key": "up",
+   "stood": "02b",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "040",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$991c",
+   "from": "02b",
+   "flag": "e0",
+   "to": "040",
+   "key": "down",
+   "stood": "02b",
+   "y0": 88,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9920",
+   "from": "03f",
+   "flag": "60",
+   "to": "02e",
+   "key": "up",
+   "stood": "03f",
+   "y0": 88,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9920",
+   "from": "03f",
+   "flag": "60",
+   "to": "02e",
+   "key": "down",
+   "stood": "03f",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "02e",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9924",
+   "from": "051",
+   "flag": "e0",
+   "to": "06e",
+   "key": "up",
+   "stood": "051",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80
+   ],
+   "after": "06d",
+   "ca": 3,
+   "yAfter": 80
+  },
+  {
+   "record": "$9924",
+   "from": "051",
+   "flag": "e0",
+   "to": "06e",
+   "key": "down",
+   "stood": "051",
+   "y0": 88,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9928",
+   "from": "06c",
+   "flag": "60",
+   "to": "054",
+   "key": "up",
+   "stood": "06e",
+   "y0": 162,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    162,
+    162,
+    162
+   ],
+   "walk": [
+    162
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 162
+  },
+  {
+   "record": "$9928",
+   "from": "06c",
+   "flag": "60",
+   "to": "054",
+   "key": "down",
+   "stood": "06e",
+   "y0": 162,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    162,
+    162,
+    162
+   ],
+   "walk": [
+    162,
+    88
+   ],
+   "after": "054",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$992c",
+   "from": "081",
+   "flag": "e0",
+   "to": "094",
+   "key": "up",
+   "stood": "081",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "094",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$992c",
+   "from": "081",
+   "flag": "e0",
+   "to": "094",
+   "key": "down",
+   "stood": "081",
+   "y0": 88,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9930",
+   "from": "093",
+   "flag": "60",
+   "to": "082",
+   "key": "up",
+   "stood": "093",
+   "y0": 88,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9930",
+   "from": "093",
+   "flag": "60",
+   "to": "082",
+   "key": "down",
+   "stood": "093",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "082",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9934",
+   "from": "0a9",
+   "flag": "e0",
+   "to": "0c4",
+   "key": "up",
+   "stood": "0a9",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "0c4",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9934",
+   "from": "0a9",
+   "flag": "e0",
+   "to": "0c4",
+   "key": "down",
+   "stood": "0a9",
+   "y0": 88,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9938",
+   "from": "0c3",
+   "flag": "e0",
+   "to": "0d2",
+   "key": "up",
+   "stood": "0c3",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 5,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "0d2",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9938",
+   "from": "0c3",
+   "flag": "e0",
+   "to": "0d2",
+   "key": "down",
+   "stood": "0c3",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 5,
+   "yTrace": [
+    88,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "0aa",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$993c",
+   "from": "0c3",
+   "flag": "60",
+   "to": "0aa",
+   "key": "up",
+   "stood": "0c3",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 5,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "0d2",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$993c",
+   "from": "0c3",
+   "flag": "60",
+   "to": "0aa",
+   "key": "down",
+   "stood": "0c3",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 5,
+   "yTrace": [
+    88,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "0aa",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9940",
+   "from": "0d0",
+   "flag": "e0",
+   "to": "0ec",
+   "key": "up",
+   "stood": "0d0",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80
+   ],
+   "after": "0ec",
+   "ca": 3,
+   "yAfter": 80
+  },
+  {
+   "record": "$9940",
+   "from": "0d0",
+   "flag": "e0",
+   "to": "0ec",
+   "key": "down",
+   "stood": "0d0",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "0c4",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9944",
+   "from": "0d0",
+   "flag": "60",
+   "to": "0c4",
+   "key": "up",
+   "stood": "0d0",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80
+   ],
+   "after": "0ec",
+   "ca": 3,
+   "yAfter": 80
+  },
+  {
+   "record": "$9944",
+   "from": "0d0",
+   "flag": "60",
+   "to": "0c4",
+   "key": "down",
+   "stood": "0d0",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "0c4",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9948",
+   "from": "0eb",
+   "flag": "60",
+   "to": "0d2",
+   "key": "up",
+   "stood": "0ee",
+   "y0": 162,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    162,
+    162,
+    162
+   ],
+   "walk": [
+    162
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 162
+  },
+  {
+   "record": "$9948",
+   "from": "0eb",
+   "flag": "60",
+   "to": "0d2",
+   "key": "down",
+   "stood": "0ee",
+   "y0": 162,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 2,
+   "yTrace": [
+    162,
+    162,
+    162
+   ],
+   "walk": [
+    162,
+    88
+   ],
+   "after": "0d2",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$994c",
+   "from": "127",
+   "flag": "e0",
+   "to": "136",
+   "key": "up",
+   "stood": "127",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 5,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "136",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$994c",
+   "from": "127",
+   "flag": "e0",
+   "to": "136",
+   "key": "down",
+   "stood": "127",
+   "y0": 88,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9950",
+   "from": "134",
+   "flag": "60",
+   "to": "128",
+   "key": "up",
+   "stood": "134",
+   "y0": 88,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9950",
+   "from": "134",
+   "flag": "60",
+   "to": "128",
+   "key": "down",
+   "stood": "134",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "128",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9954",
+   "from": "162",
+   "flag": "e0",
+   "to": "176",
+   "key": "up",
+   "stood": "162",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 4,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "176",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9954",
+   "from": "162",
+   "flag": "e0",
+   "to": "176",
+   "key": "down",
+   "stood": "162",
+   "y0": 88,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9958",
+   "from": "175",
+   "flag": "60",
+   "to": "164",
+   "key": "up",
+   "stood": "175",
+   "y0": 88,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9958",
+   "from": "175",
+   "flag": "60",
+   "to": "164",
+   "key": "down",
+   "stood": "175",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 4,
+   "yTrace": [
+    88,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "164",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$995c",
+   "from": "17d",
+   "flag": "e0",
+   "to": "194",
+   "key": "up",
+   "stood": "17d",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 5,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80
+   ],
+   "after": "193",
+   "ca": 3,
+   "yAfter": 80
+  },
+  {
+   "record": "$995c",
+   "from": "17d",
+   "flag": "e0",
+   "to": "194",
+   "key": "down",
+   "stood": "17d",
+   "y0": 88,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9960",
+   "from": "191",
+   "flag": "60",
+   "to": "17e",
+   "key": "up",
+   "stood": "194",
+   "y0": 162,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    162,
+    162,
+    162
+   ],
+   "walk": [
+    162
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 162
+  },
+  {
+   "record": "$9960",
+   "from": "191",
+   "flag": "60",
+   "to": "17e",
+   "key": "down",
+   "stood": "194",
+   "y0": 162,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    162,
+    162,
+    162
+   ],
+   "walk": [
+    162,
+    88
+   ],
+   "after": "17e",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9964",
+   "from": "19e",
+   "flag": "e0",
+   "to": "1b4",
+   "key": "up",
+   "stood": "19e",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "1b4",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9964",
+   "from": "19e",
+   "flag": "e0",
+   "to": "1b4",
+   "key": "down",
+   "stood": "19e",
+   "y0": 88,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9968",
+   "from": "1b3",
+   "flag": "60",
+   "to": "1a0",
+   "key": "up",
+   "stood": "1b3",
+   "y0": 88,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9968",
+   "from": "1b3",
+   "flag": "60",
+   "to": "1a0",
+   "key": "down",
+   "stood": "1b3",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "1a0",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$996c",
+   "from": "1bf",
+   "flag": "e0",
+   "to": "1ce",
+   "key": "up",
+   "stood": "1bf",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "1ce",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$996c",
+   "from": "1bf",
+   "flag": "e0",
+   "to": "1ce",
+   "key": "down",
+   "stood": "1bf",
+   "y0": 88,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9970",
+   "from": "1cc",
+   "flag": "e0",
+   "to": "1e8",
+   "key": "up",
+   "stood": "1cc",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80
+   ],
+   "after": "1e8",
+   "ca": 3,
+   "yAfter": 80
+  },
+  {
+   "record": "$9970",
+   "from": "1cc",
+   "flag": "e0",
+   "to": "1e8",
+   "key": "down",
+   "stood": "1cc",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "1c0",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9974",
+   "from": "1cc",
+   "flag": "60",
+   "to": "1c0",
+   "key": "up",
+   "stood": "1cc",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80
+   ],
+   "after": "1e8",
+   "ca": 3,
+   "yAfter": 80
+  },
+  {
+   "record": "$9974",
+   "from": "1cc",
+   "flag": "60",
+   "to": "1c0",
+   "key": "down",
+   "stood": "1cc",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "1c0",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9978",
+   "from": "1e7",
+   "flag": "60",
+   "to": "1ce",
+   "key": "up",
+   "stood": "1ea",
+   "y0": 162,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    162,
+    162,
+    162
+   ],
+   "walk": [
+    162
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 162
+  },
+  {
+   "record": "$9978",
+   "from": "1e7",
+   "flag": "60",
+   "to": "1ce",
+   "key": "down",
+   "stood": "1ea",
+   "y0": 162,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    162,
+    162,
+    162
+   ],
+   "walk": [
+    162,
+    88
+   ],
+   "after": "1ce",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$997c",
+   "from": "1f7",
+   "flag": "e0",
+   "to": "20e",
+   "key": "up",
+   "stood": "1f7",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "20e",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$997c",
+   "from": "1f7",
+   "flag": "e0",
+   "to": "20e",
+   "key": "down",
+   "stood": "1f7",
+   "y0": 88,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9980",
+   "from": "20c",
+   "flag": "60",
+   "to": "1f8",
+   "key": "up",
+   "stood": "20c",
+   "y0": 88,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9980",
+   "from": "20c",
+   "flag": "60",
+   "to": "1f8",
+   "key": "down",
+   "stood": "20c",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "1f8",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9984",
+   "from": "21f",
+   "flag": "e0",
+   "to": "236",
+   "key": "up",
+   "stood": "21f",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "236",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9984",
+   "from": "21f",
+   "flag": "e0",
+   "to": "236",
+   "key": "down",
+   "stood": "21f",
+   "y0": 88,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9988",
+   "from": "234",
+   "flag": "e0",
+   "to": "248",
+   "key": "up",
+   "stood": "234",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "248",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9988",
+   "from": "234",
+   "flag": "e0",
+   "to": "248",
+   "key": "down",
+   "stood": "234",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "222",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$998c",
+   "from": "234",
+   "flag": "60",
+   "to": "222",
+   "key": "up",
+   "stood": "234",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "248",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$998c",
+   "from": "234",
+   "flag": "60",
+   "to": "222",
+   "key": "down",
+   "stood": "234",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "222",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9990",
+   "from": "247",
+   "flag": "60",
+   "to": "236",
+   "key": "up",
+   "stood": "247",
+   "y0": 88,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9990",
+   "from": "247",
+   "flag": "60",
+   "to": "236",
+   "key": "down",
+   "stood": "247",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "236",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9994",
+   "from": "25a",
+   "flag": "e0",
+   "to": "274",
+   "key": "up",
+   "stood": "25a",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "274",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9994",
+   "from": "25a",
+   "flag": "e0",
+   "to": "274",
+   "key": "down",
+   "stood": "25a",
+   "y0": 88,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9998",
+   "from": "272",
+   "flag": "60",
+   "to": "25c",
+   "key": "up",
+   "stood": "272",
+   "y0": 88,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$9998",
+   "from": "272",
+   "flag": "60",
+   "to": "25c",
+   "key": "down",
+   "stood": "272",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "25c",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$999c",
+   "from": "27a",
+   "flag": "e0",
+   "to": "28e",
+   "key": "up",
+   "stood": "27a",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "28e",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$999c",
+   "from": "27a",
+   "flag": "e0",
+   "to": "28e",
+   "key": "down",
+   "stood": "27a",
+   "y0": 88,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99a0",
+   "from": "28d",
+   "flag": "60",
+   "to": "27c",
+   "key": "up",
+   "stood": "28d",
+   "y0": 88,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99a0",
+   "from": "28d",
+   "flag": "60",
+   "to": "27c",
+   "key": "down",
+   "stood": "28d",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "27c",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99a4",
+   "from": "299",
+   "flag": "e0",
+   "to": "2b8",
+   "key": "up",
+   "stood": "299",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "2b8",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99a4",
+   "from": "299",
+   "flag": "e0",
+   "to": "2b8",
+   "key": "down",
+   "stood": "299",
+   "y0": 88,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99a8",
+   "from": "2b6",
+   "flag": "60",
+   "to": "29c",
+   "key": "up",
+   "stood": "2b6",
+   "y0": 88,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99a8",
+   "from": "2b6",
+   "flag": "60",
+   "to": "29c",
+   "key": "down",
+   "stood": "2b6",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "29c",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99ac",
+   "from": "2e5",
+   "flag": "e0",
+   "to": "2fc",
+   "key": "up",
+   "stood": "2e8",
+   "y0": 162,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    162,
+    162,
+    162
+   ],
+   "walk": [
+    162,
+    88
+   ],
+   "after": "2fc",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99ac",
+   "from": "2e5",
+   "flag": "e0",
+   "to": "2fc",
+   "key": "down",
+   "stood": "2e8",
+   "y0": 162,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    162,
+    162,
+    162
+   ],
+   "walk": [
+    162
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 162
+  },
+  {
+   "record": "$99b0",
+   "from": "2f9",
+   "flag": "e0",
+   "to": "318",
+   "key": "up",
+   "stood": "2f9",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "318",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99b0",
+   "from": "2f9",
+   "flag": "e0",
+   "to": "318",
+   "key": "down",
+   "stood": "2f9",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94
+   ],
+   "after": "2e5",
+   "ca": 3,
+   "yAfter": 94
+  },
+  {
+   "record": "$99b4",
+   "from": "2f9",
+   "flag": "60",
+   "to": "2e6",
+   "key": "up",
+   "stood": "2f9",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "318",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99b4",
+   "from": "2f9",
+   "flag": "60",
+   "to": "2e6",
+   "key": "down",
+   "stood": "2f9",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94
+   ],
+   "after": "2e5",
+   "ca": 3,
+   "yAfter": 94
+  },
+  {
+   "record": "$99b8",
+   "from": "316",
+   "flag": "60",
+   "to": "2fc",
+   "key": "up",
+   "stood": "316",
+   "y0": 88,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99b8",
+   "from": "316",
+   "flag": "60",
+   "to": "2fc",
+   "key": "down",
+   "stood": "316",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 4,
+   "yTrace": [
+    88,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "2fc",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99bc",
+   "from": "35c",
+   "flag": "e0",
+   "to": "372",
+   "key": "up",
+   "stood": "35c",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "372",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99bc",
+   "from": "35c",
+   "flag": "e0",
+   "to": "372",
+   "key": "down",
+   "stood": "35c",
+   "y0": 88,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99c0",
+   "from": "371",
+   "flag": "60",
+   "to": "35e",
+   "key": "up",
+   "stood": "371",
+   "y0": 88,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99c0",
+   "from": "371",
+   "flag": "60",
+   "to": "35e",
+   "key": "down",
+   "stood": "371",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "35e",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99c4",
+   "from": "37d",
+   "flag": "e0",
+   "to": "39e",
+   "key": "up",
+   "stood": "37d",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80,
+    88
+   ],
+   "after": "39e",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99c4",
+   "from": "37d",
+   "flag": "e0",
+   "to": "39e",
+   "key": "down",
+   "stood": "37d",
+   "y0": 88,
+   "fired": false,
+   "joy": "04",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99c8",
+   "from": "39b",
+   "flag": "e0",
+   "to": "3b0",
+   "key": "up",
+   "stood": "39b",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80
+   ],
+   "after": "3af",
+   "ca": 3,
+   "yAfter": 80
+  },
+  {
+   "record": "$99c8",
+   "from": "39b",
+   "flag": "e0",
+   "to": "3b0",
+   "key": "down",
+   "stood": "39b",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "380",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99cc",
+   "from": "39b",
+   "flag": "60",
+   "to": "380",
+   "key": "up",
+   "stood": "39b",
+   "y0": 88,
+   "fired": true,
+   "joy": "08",
+   "set": "06A6",
+   "framesToFire": 1,
+   "yTrace": [
+    88,
+    88,
+    88
+   ],
+   "walk": [
+    88,
+    80
+   ],
+   "after": "3af",
+   "ca": 3,
+   "yAfter": 80
+  },
+  {
+   "record": "$99cc",
+   "from": "39b",
+   "flag": "60",
+   "to": "380",
+   "key": "down",
+   "stood": "39b",
+   "y0": 88,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    94,
+    94,
+    94
+   ],
+   "walk": [
+    94,
+    88
+   ],
+   "after": "380",
+   "ca": 3,
+   "yAfter": 88
+  },
+  {
+   "record": "$99d0",
+   "from": "3ae",
+   "flag": "60",
+   "to": "39e",
+   "key": "up",
+   "stood": "3b0",
+   "y0": 162,
+   "fired": false,
+   "joy": "08",
+   "set": "",
+   "framesToFire": null,
+   "yTrace": [
+    162,
+    162,
+    162
+   ],
+   "walk": [
+    162
+   ],
+   "after": null,
+   "ca": 3,
+   "yAfter": 162
+  },
+  {
+   "record": "$99d0",
+   "from": "3ae",
+   "flag": "60",
+   "to": "39e",
+   "key": "down",
+   "stood": "3b0",
+   "y0": 162,
+   "fired": true,
+   "joy": "04",
+   "set": "06A7",
+   "framesToFire": 1,
+   "yTrace": [
+    162,
+    162,
+    162
+   ],
+   "walk": [
+    162,
+    88
+   ],
+   "after": "39e",
+   "ca": 3,
+   "yAfter": 88
+  }
+ ]
+}

@@ -15,6 +15,8 @@
 //     field: { top: 32, h: 208 },                  // the take's field (as the game's player.js)
 //     views: { name: { rx, ry, zoom, at: [x, y, z] } },  // (optional) buttons
 //     links: [{ text, href }],                     // (optional) links in the header (another scene)
+//     noRun: true,                                 // (optional, off by default) no run: a maps-only
+//                                                  //   game (no take) — the scene alone, no ▶ Run/seek
 //   });
 //
 // Inside a maps page's run (the page opened with ?remote, in an iframe over the map): no header of its
@@ -120,6 +122,12 @@ export async function mountScene3d(cfg) {
   for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) view.addEventListener(ev, stop);
   view.addEventListener('wheel', (e) => (e.preventDefault(), (zoom = Math.max(0.1, Math.min(4, zoom * (e.deltaY < 0 ? 1.1 : 0.9)))), world.classList.add('drag'), apply(), requestAnimationFrame(() => world.classList.remove('drag'))), { passive: false });
 
+  // A maps-only game (cfg.noRun, Dirty Harry 2026-12-06): no take to load, no run controls.
+  if (cfg.noRun) {
+    for (const id of ['play', 'seek', 'time']) $(id).style.display = 'none';
+    $('follow').parentElement.style.display = 'none';
+    return { pieces, world, X, Y };
+  }
   // The run: the take's frames over the level's span, each on the piece it stands on.
   const run = ppuRun(cfg.field ?? { top: 0, h: 240 });
   const { spans } = await run.load();

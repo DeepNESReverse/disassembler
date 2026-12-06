@@ -1,0 +1,4736 @@
+{
+ "pieces": {
+  "level-1-street-00": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "level-1-street-01": {
+   "x": 5920,
+   "y": -336,
+   "z": 0
+  },
+  "level-1-street-02": {
+   "x": 11232,
+   "y": -336,
+   "z": -256
+  },
+  "level-1-street-03": {
+   "x": 10784,
+   "y": -336,
+   "z": -256
+  },
+  "level-1-street-04": {
+   "x": 10304,
+   "y": -336,
+   "z": -256
+  },
+  "level-1-street-05": {
+   "x": 9472,
+   "y": -336,
+   "z": -256
+  },
+  "level-1-street-06": {
+   "x": 9056,
+   "y": -336,
+   "z": -256
+  },
+  "level-1-street-07": {
+   "x": 8256,
+   "y": -336,
+   "z": -256
+  },
+  "level-1-street-08": {
+   "x": 7968,
+   "y": -336,
+   "z": -256
+  },
+  "level-1-street-09": {
+   "x": 7456,
+   "y": -336,
+   "z": -256
+  },
+  "level-1-street-10": {
+   "x": 6368,
+   "y": -336,
+   "z": -256
+  },
+  "level-1-street-11": {
+   "x": 5984,
+   "y": -336,
+   "z": -256
+  },
+  "level-1-office-00": {
+   "x": 512,
+   "y": 123,
+   "z": -512
+  },
+  "level-1-office-01": {
+   "x": 320,
+   "y": 11,
+   "z": -512
+  },
+  "level-1-office-02": {
+   "x": 320,
+   "y": 11,
+   "z": -768
+  },
+  "level-1-office-03": {
+   "x": 448,
+   "y": 11,
+   "z": -512
+  },
+  "level-1-office-04": {
+   "x": 11584,
+   "y": -101,
+   "z": -512
+  },
+  "level-1-office-05": {
+   "x": 10992,
+   "y": -101,
+   "z": -768
+  },
+  "level-1-office-06": {
+   "x": 592,
+   "y": 123,
+   "z": -512
+  },
+  "level-1-office-07": {
+   "x": 456,
+   "y": 11,
+   "z": -512
+  },
+  "level-1-office-08": {
+   "x": 10992,
+   "y": -101,
+   "z": -512
+  },
+  "level-1-office-09": {
+   "x": 592,
+   "y": 123,
+   "z": -1024
+  },
+  "level-1-office-10": {
+   "x": 11040,
+   "y": -101,
+   "z": -512
+  },
+  "level-1-office-11": {
+   "x": 1584,
+   "y": 11,
+   "z": -512
+  },
+  "level-1-office-12": {
+   "x": 1584,
+   "y": 11,
+   "z": -768
+  },
+  "level-1-office-13": {
+   "x": 1832,
+   "y": -101,
+   "z": -512
+  },
+  "level-1-office-14": {
+   "x": 1600,
+   "y": 11,
+   "z": -608
+  },
+  "level-1-office-15": {
+   "x": 1648,
+   "y": 11,
+   "z": -608
+  },
+  "level-1-office-16": {
+   "x": 1832,
+   "y": -101,
+   "z": -608
+  },
+  "level-1-office-17": {
+   "x": 2016,
+   "y": 123,
+   "z": -512
+  },
+  "level-1-office-18": {
+   "x": 2200,
+   "y": 11,
+   "z": -512
+  },
+  "level-1-office-19": {
+   "x": 2248,
+   "y": 11,
+   "z": -512
+  },
+  "level-1-office-20": {
+   "x": 9688,
+   "y": -101,
+   "z": -608
+  },
+  "level-1-office-21": {
+   "x": 9824,
+   "y": -213,
+   "z": -608
+  },
+  "level-1-office-22": {
+   "x": 9792,
+   "y": -325,
+   "z": -608
+  },
+  "level-1-office-23": {
+   "x": 9792,
+   "y": -325,
+   "z": -864
+  },
+  "level-1-office-24": {
+   "x": 2288,
+   "y": 123,
+   "z": -512
+  },
+  "level-1-office-25": {
+   "x": 2264,
+   "y": 11,
+   "z": -512
+  },
+  "level-1-office-26": {
+   "x": 2480,
+   "y": -101,
+   "z": -512
+  },
+  "level-1-office-27": {
+   "x": 2360,
+   "y": 11,
+   "z": -608
+  },
+  "level-1-office-28": {
+   "x": 2304,
+   "y": -101,
+   "z": -608
+  },
+  "level-1-office-29": {
+   "x": 3008,
+   "y": 123,
+   "z": -512
+  },
+  "level-1-office-30": {
+   "x": 2984,
+   "y": 11,
+   "z": -512
+  },
+  "level-1-office-31": {
+   "x": 2992,
+   "y": -101,
+   "z": -512
+  },
+  "level-1-office-32": {
+   "x": 3312,
+   "y": 123,
+   "z": -512
+  },
+  "level-1-office-33": {
+   "x": 3360,
+   "y": 123,
+   "z": -512
+  },
+  "level-1-office-34": {
+   "x": 3280,
+   "y": 11,
+   "z": -768
+  },
+  "level-1-office-35": {
+   "x": 3280,
+   "y": 11,
+   "z": -512
+  },
+  "level-1-office-36": {
+   "x": 6568,
+   "y": 235,
+   "z": -864
+  },
+  "level-1-office-37": {
+   "x": 6568,
+   "y": 235,
+   "z": -608
+  },
+  "level-1-office-38": {
+   "x": 6384,
+   "y": 123,
+   "z": -608
+  },
+  "level-1-office-39": {
+   "x": 6544,
+   "y": 123,
+   "z": -608
+  },
+  "level-1-office-40": {
+   "x": 6576,
+   "y": 11,
+   "z": -800
+  },
+  "level-1-office-41": {
+   "x": 6432,
+   "y": 123,
+   "z": -704
+  },
+  "level-1-office-42": {
+   "x": 6432,
+   "y": 123,
+   "z": -960
+  },
+  "level-1-office-43": {
+   "x": 6576,
+   "y": 11,
+   "z": -704
+  },
+  "level-1-office-44": {
+   "x": 6456,
+   "y": -101,
+   "z": -800
+  },
+  "level-1-office-45": {
+   "x": 4880,
+   "y": 123,
+   "z": -512
+  },
+  "level-1-office-46": {
+   "x": 4944,
+   "y": 123,
+   "z": -512
+  },
+  "level-1-office-47": {
+   "x": 6568,
+   "y": -101,
+   "z": -512
+  },
+  "level-1-office-48": {
+   "x": 6680,
+   "y": -101,
+   "z": -512
+  },
+  "level-1-office-49": {
+   "x": 6680,
+   "y": -101,
+   "z": -768
+  },
+  "level-1-office-50": {
+   "x": 6120,
+   "y": 11,
+   "z": -512
+  },
+  "level-1-office-51": {
+   "x": 6184,
+   "y": 11,
+   "z": -512
+  },
+  "level-1-office-52": {
+   "x": 6184,
+   "y": 11,
+   "z": -768
+  },
+  "level-1-office-53": {
+   "x": 6280,
+   "y": 11,
+   "z": -512
+  },
+  "level-1-office-54": {
+   "x": 6104,
+   "y": -101,
+   "z": -512
+  },
+  "level-1-office-55": {
+   "x": 6104,
+   "y": -101,
+   "z": -768
+  },
+  "level-1-office-56": {
+   "x": 592,
+   "y": 123,
+   "z": -768
+  },
+  "level-1-office-57": {
+   "x": 1600,
+   "y": 11,
+   "z": -864
+  },
+  "level-1-office-58": {
+   "x": 2264,
+   "y": 11,
+   "z": -768
+  },
+  "level-1-office-59": {
+   "x": 2992,
+   "y": -101,
+   "z": -768
+  },
+  "level-1-office-60": {
+   "x": 2960,
+   "y": -101,
+   "z": -512
+  },
+  "level-1-office-61": {
+   "x": 6616,
+   "y": -101,
+   "z": -512
+  },
+  "level-1-corridor-00": {
+   "x": 416,
+   "y": 122,
+   "z": -256
+  },
+  "level-1-corridor-01": {
+   "x": 256,
+   "y": 10,
+   "z": -256
+  },
+  "level-1-corridor-02": {
+   "x": 11456,
+   "y": -102,
+   "z": -256
+  },
+  "level-1-corridor-03": {
+   "x": 11472,
+   "y": -214,
+   "z": -256
+  },
+  "level-1-corridor-04": {
+   "x": 464,
+   "y": 122,
+   "z": -256
+  },
+  "level-1-corridor-05": {
+   "x": 360,
+   "y": 10,
+   "z": -256
+  },
+  "level-1-corridor-06": {
+   "x": 10944,
+   "y": -102,
+   "z": -256
+  },
+  "level-1-corridor-07": {
+   "x": 10992,
+   "y": -214,
+   "z": -256
+  },
+  "level-1-corridor-08": {
+   "x": 1520,
+   "y": 122,
+   "z": -256
+  },
+  "level-1-corridor-09": {
+   "x": 1456,
+   "y": 10,
+   "z": -256
+  },
+  "level-1-corridor-10": {
+   "x": 1656,
+   "y": -102,
+   "z": -256
+  },
+  "level-1-corridor-11": {
+   "x": 1584,
+   "y": -214,
+   "z": -256
+  },
+  "level-1-corridor-12": {
+   "x": 1488,
+   "y": 10,
+   "z": -352
+  },
+  "level-1-corridor-13": {
+   "x": 1720,
+   "y": -102,
+   "z": -352
+  },
+  "level-1-corridor-14": {
+   "x": 1952,
+   "y": 122,
+   "z": -256
+  },
+  "level-1-corridor-15": {
+   "x": 2072,
+   "y": 10,
+   "z": -256
+  },
+  "level-1-corridor-16": {
+   "x": 9632,
+   "y": -214,
+   "z": -256
+  },
+  "level-1-corridor-17": {
+   "x": 9624,
+   "y": -102,
+   "z": -352
+  },
+  "level-1-corridor-18": {
+   "x": 9632,
+   "y": -214,
+   "z": -352
+  },
+  "level-1-corridor-19": {
+   "x": 9728,
+   "y": -326,
+   "z": -352
+  },
+  "level-1-corridor-20": {
+   "x": 2176,
+   "y": 122,
+   "z": -256
+  },
+  "level-1-corridor-21": {
+   "x": 2168,
+   "y": 10,
+   "z": -256
+  },
+  "level-1-corridor-22": {
+   "x": 2352,
+   "y": -102,
+   "z": -256
+  },
+  "level-1-corridor-23": {
+   "x": 2248,
+   "y": -214,
+   "z": -256
+  },
+  "level-1-corridor-24": {
+   "x": 2152,
+   "y": 10,
+   "z": -352
+  },
+  "level-1-corridor-25": {
+   "x": 2192,
+   "y": -102,
+   "z": -352
+  },
+  "level-1-corridor-26": {
+   "x": 2848,
+   "y": 122,
+   "z": -256
+  },
+  "level-1-corridor-27": {
+   "x": 2856,
+   "y": 10,
+   "z": -256
+  },
+  "level-1-corridor-28": {
+   "x": 2864,
+   "y": -102,
+   "z": -256
+  },
+  "level-1-corridor-29": {
+   "x": 3184,
+   "y": 122,
+   "z": -256
+  },
+  "level-1-corridor-30": {
+   "x": 3184,
+   "y": 10,
+   "z": -256
+  },
+  "level-1-corridor-31": {
+   "x": 3224,
+   "y": -102,
+   "z": -256
+  },
+  "level-1-corridor-32": {
+   "x": 6440,
+   "y": 234,
+   "z": -352
+  },
+  "level-1-corridor-33": {
+   "x": 6304,
+   "y": 122,
+   "z": -352
+  },
+  "level-1-corridor-34": {
+   "x": 6512,
+   "y": 10,
+   "z": -544
+  },
+  "level-1-corridor-35": {
+   "x": 6368,
+   "y": 122,
+   "z": -448
+  },
+  "level-1-corridor-36": {
+   "x": 6448,
+   "y": 10,
+   "z": -448
+  },
+  "level-1-corridor-37": {
+   "x": 6344,
+   "y": -102,
+   "z": -448
+  },
+  "level-1-corridor-38": {
+   "x": 6360,
+   "y": -102,
+   "z": -544
+  },
+  "level-1-corridor-39": {
+   "x": 4800,
+   "y": 122,
+   "z": -256
+  },
+  "level-1-corridor-40": {
+   "x": 6504,
+   "y": -102,
+   "z": -256
+  },
+  "level-1-corridor-41": {
+   "x": 6624,
+   "y": -214,
+   "z": -256
+  },
+  "level-1-corridor-42": {
+   "x": 5992,
+   "y": 10,
+   "z": -256
+  },
+  "level-1-corridor-43": {
+   "x": 5976,
+   "y": -102,
+   "z": -256
+  },
+  "level-1-corridor-44": {
+   "x": 5984,
+   "y": -214,
+   "z": -256
+  },
+  "level-1-corridor-45": {
+   "x": 6336,
+   "y": -214,
+   "z": -256
+  },
+  "level-1-sewer-00": {
+   "x": 848,
+   "y": 1152,
+   "z": 0
+  },
+  "level-1-sewer-01": {
+   "x": 816,
+   "y": 1368,
+   "z": 0
+  },
+  "level-1-sewer-02": {
+   "x": 1824,
+   "y": 1800,
+   "z": 0
+  },
+  "level-1-sewer-03": {
+   "x": 1344,
+   "y": 2016,
+   "z": 0
+  },
+  "level-1-sewer-04": {
+   "x": 1344,
+   "y": 2232,
+   "z": 0
+  },
+  "level-1-sewer-05": {
+   "x": 2640,
+   "y": 2232,
+   "z": 0
+  },
+  "level-1-sewer-06": {
+   "x": 1664,
+   "y": 720,
+   "z": 0
+  },
+  "level-1-sewer-07": {
+   "x": 2512,
+   "y": 720,
+   "z": 0
+  },
+  "level-1-sewer-08": {
+   "x": 1920,
+   "y": 936,
+   "z": 0
+  },
+  "level-1-sewer-09": {
+   "x": 2480,
+   "y": 1584,
+   "z": 0
+  },
+  "level-1-sewer-10": {
+   "x": 2448,
+   "y": 2448,
+   "z": 0
+  },
+  "level-1-sewer-11": {
+   "x": 4368,
+   "y": 720,
+   "z": 0
+  },
+  "level-1-sewer-12": {
+   "x": 4784,
+   "y": 720,
+   "z": 0
+  },
+  "level-1-sewer-13": {
+   "x": 3424,
+   "y": 936,
+   "z": 0
+  },
+  "level-1-sewer-14": {
+   "x": 3888,
+   "y": 936,
+   "z": 0
+  },
+  "level-1-sewer-15": {
+   "x": 4496,
+   "y": 936,
+   "z": 0
+  },
+  "level-1-sewer-16": {
+   "x": 3632,
+   "y": 1152,
+   "z": 0
+  },
+  "level-1-sewer-17": {
+   "x": 4720,
+   "y": 288,
+   "z": 0
+  },
+  "level-1-sewer-18": {
+   "x": 5136,
+   "y": 288,
+   "z": 0
+  },
+  "level-1-sewer-19": {
+   "x": 4720,
+   "y": 504,
+   "z": 0
+  },
+  "level-1-sewer-20": {
+   "x": 5680,
+   "y": 2880,
+   "z": 0
+  },
+  "level-1-sewer-21": {
+   "x": 5600,
+   "y": 3096,
+   "z": 0
+  },
+  "level-1-sewer-22": {
+   "x": 5632,
+   "y": 3312,
+   "z": 0
+  },
+  "level-1-sewer-23": {
+   "x": 6304,
+   "y": 3096,
+   "z": 0
+  },
+  "level-1-sewer-24": {
+   "x": 7392,
+   "y": 2880,
+   "z": 0
+  },
+  "level-1-sewer-25": {
+   "x": 5584,
+   "y": 3528,
+   "z": 0
+  },
+  "level-1-sewer-26": {
+   "x": 7424,
+   "y": 3312,
+   "z": 0
+  },
+  "level-1-sewer-27": {
+   "x": 5584,
+   "y": 4392,
+   "z": 0
+  },
+  "level-1-sewer-28": {
+   "x": 5936,
+   "y": 3744,
+   "z": 0
+  },
+  "level-1-sewer-29": {
+   "x": 6144,
+   "y": 3744,
+   "z": 0
+  },
+  "level-1-sewer-30": {
+   "x": 6208,
+   "y": 3744,
+   "z": 0
+  },
+  "level-1-sewer-31": {
+   "x": 6656,
+   "y": 3744,
+   "z": 0
+  },
+  "level-1-sewer-32": {
+   "x": 7328,
+   "y": 3528,
+   "z": 0
+  },
+  "level-1-sewer-33": {
+   "x": 6000,
+   "y": 4608,
+   "z": 0
+  },
+  "level-1-sewer-34": {
+   "x": 6144,
+   "y": 3960,
+   "z": 0
+  },
+  "level-1-sewer-35": {
+   "x": 6224,
+   "y": 3960,
+   "z": 0
+  },
+  "level-1-sewer-36": {
+   "x": 7328,
+   "y": 3744,
+   "z": 0
+  },
+  "level-1-sewer-37": {
+   "x": 6208,
+   "y": 4176,
+   "z": 0
+  },
+  "level-1-sewer-38": {
+   "x": 7248,
+   "y": 3960,
+   "z": 0
+  }
+ },
+ "links": [
+  {
+   "kind": "door",
+   "from": "level-1-street-00",
+   "fx": 520,
+   "fy": 199,
+   "to": "level-1-corridor-00",
+   "tx": 520,
+   "ty": 199,
+   "at": "$95b0"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-03",
+   "fx": 11048,
+   "fy": -133,
+   "to": "level-1-corridor-02",
+   "tx": 11688,
+   "ty": -25,
+   "at": "$95b4"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-01",
+   "fx": 11640,
+   "fy": -137,
+   "to": "level-1-corridor-03",
+   "tx": 11640,
+   "ty": -137,
+   "at": "$95b8"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-00",
+   "fx": 680,
+   "fy": 199,
+   "to": "level-1-corridor-04",
+   "tx": 680,
+   "ty": 199,
+   "at": "$95bc"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-04",
+   "fx": 10664,
+   "fy": -133,
+   "to": "level-1-corridor-06",
+   "tx": 11192,
+   "ty": -25,
+   "at": "$95c0"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-01",
+   "fx": 11112,
+   "fy": -137,
+   "to": "level-1-corridor-07",
+   "tx": 11112,
+   "ty": -137,
+   "at": "$95c4"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-00",
+   "fx": 1496,
+   "fy": 199,
+   "to": "level-1-corridor-08",
+   "tx": 1624,
+   "ty": 199,
+   "at": "$95c8"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-00",
+   "fx": 1512,
+   "fy": 199,
+   "to": "level-1-corridor-08",
+   "tx": 1624,
+   "ty": 199,
+   "at": "$95cc"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-00",
+   "fx": 1688,
+   "fy": 199,
+   "to": "level-1-corridor-08",
+   "tx": 1688,
+   "ty": 199,
+   "at": "$95d0"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-00",
+   "fx": 1704,
+   "fy": 199,
+   "to": "level-1-corridor-08",
+   "tx": 1688,
+   "ty": 199,
+   "at": "$95d4"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-01",
+   "fx": 10504,
+   "fy": -137,
+   "to": "level-1-corridor-11",
+   "tx": 1704,
+   "ty": -137,
+   "at": "$95d8"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-00",
+   "fx": 2120,
+   "fy": 199,
+   "to": "level-1-corridor-14",
+   "tx": 2120,
+   "ty": 199,
+   "at": "$95dc"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-01",
+   "fx": 9800,
+   "fy": -137,
+   "to": "level-1-corridor-16",
+   "tx": 9800,
+   "ty": -137,
+   "at": "$95e0"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-00",
+   "fx": 2376,
+   "fy": 199,
+   "to": "level-1-corridor-20",
+   "tx": 2376,
+   "ty": 199,
+   "at": "$95e4"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-07",
+   "fx": 8664,
+   "fy": -133,
+   "to": "level-1-corridor-22",
+   "tx": 2584,
+   "ty": -25,
+   "at": "$95e8"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-00",
+   "fx": 3032,
+   "fy": 199,
+   "to": "level-1-corridor-26",
+   "tx": 3032,
+   "ty": 199,
+   "at": "$95ec"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-01",
+   "fx": 9112,
+   "fy": -137,
+   "to": "level-1-corridor-23",
+   "tx": 2368,
+   "ty": -137,
+   "at": "$95f0"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-00",
+   "fx": 3448,
+   "fy": 199,
+   "to": "level-1-corridor-29",
+   "tx": 3448,
+   "ty": 199,
+   "at": "$95f4"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-01",
+   "fx": 8200,
+   "fy": -137,
+   "to": "level-1-corridor-31",
+   "tx": 3344,
+   "ty": -25,
+   "at": "$95f8"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-10",
+   "fx": 6712,
+   "fy": -133,
+   "to": "level-1-corridor-33",
+   "tx": 6712,
+   "ty": 199,
+   "at": "$95fc"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-00",
+   "fx": 5064,
+   "fy": 199,
+   "to": "level-1-corridor-39",
+   "tx": 5064,
+   "ty": 199,
+   "at": "$9600"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-00",
+   "fx": 5080,
+   "fy": 199,
+   "to": "level-1-corridor-39",
+   "tx": 5064,
+   "ty": 199,
+   "at": "$9604"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-01",
+   "fx": 6744,
+   "fy": -137,
+   "to": "level-1-corridor-41",
+   "tx": 6744,
+   "ty": -137,
+   "at": "$9608"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-street-01",
+   "fx": 6184,
+   "fy": -137,
+   "to": "level-1-corridor-44",
+   "tx": 6184,
+   "ty": -137,
+   "at": "$960c"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-00",
+   "fx": 520,
+   "fy": 199,
+   "to": "level-1-street-00",
+   "tx": 520,
+   "ty": 199,
+   "at": "$97ca"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-00",
+   "fx": 552,
+   "fy": 199,
+   "to": "level-1-office-00",
+   "tx": 552,
+   "ty": 199,
+   "at": "$97ce"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-01",
+   "fx": 376,
+   "fy": 87,
+   "to": "level-1-office-01",
+   "tx": 376,
+   "ty": 87,
+   "at": "$97d2"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-01",
+   "fx": 504,
+   "fy": 87,
+   "to": "level-1-office-03",
+   "tx": 504,
+   "ty": 87,
+   "at": "$97d6"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-02",
+   "fx": 11640,
+   "fy": -25,
+   "to": "level-1-office-04",
+   "tx": 11640,
+   "ty": -25,
+   "at": "$97da"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-corridor-02",
+   "fx": 11704,
+   "fy": -25,
+   "to": "level-1-street-03",
+   "tx": 11048,
+   "ty": -133,
+   "at": "$97de"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-03",
+   "fx": 11640,
+   "fy": -137,
+   "to": "level-1-street-01",
+   "tx": 11640,
+   "ty": -137,
+   "at": "$97e2"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-04",
+   "fx": 648,
+   "fy": 199,
+   "to": "level-1-office-06",
+   "tx": 648,
+   "ty": 199,
+   "at": "$97e6"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-04",
+   "fx": 680,
+   "fy": 199,
+   "to": "level-1-street-00",
+   "tx": 680,
+   "ty": 199,
+   "at": "$97ea"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-05",
+   "fx": 512,
+   "fy": 87,
+   "to": "level-1-office-07",
+   "tx": 512,
+   "ty": 87,
+   "at": "$97ee"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-06",
+   "fx": 11048,
+   "fy": -25,
+   "to": "level-1-office-08",
+   "tx": 11048,
+   "ty": -25,
+   "at": "$97f2"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-06",
+   "fx": 11096,
+   "fy": -25,
+   "to": "level-1-office-10",
+   "tx": 11096,
+   "ty": -25,
+   "at": "$97f6"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-corridor-06",
+   "fx": 11208,
+   "fy": -25,
+   "to": "level-1-street-04",
+   "tx": 10664,
+   "ty": -133,
+   "at": "$97fa"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-07",
+   "fx": 11112,
+   "fy": -137,
+   "to": "level-1-street-01",
+   "tx": 11112,
+   "ty": -137,
+   "at": "$97fe"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-08",
+   "fx": 1624,
+   "fy": 199,
+   "to": "level-1-street-00",
+   "tx": 1496,
+   "ty": 199,
+   "at": "$9802"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-08",
+   "fx": 1688,
+   "fy": 199,
+   "to": "level-1-street-00",
+   "tx": 1688,
+   "ty": 199,
+   "at": "$9806"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-09",
+   "fx": 1592,
+   "fy": 87,
+   "to": "level-1-corridor-12",
+   "tx": 1592,
+   "ty": 87,
+   "at": "$980a"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-09",
+   "fx": 1640,
+   "fy": 87,
+   "to": "level-1-office-11",
+   "tx": 1640,
+   "ty": 87,
+   "at": "$980e"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-10",
+   "fx": 1840,
+   "fy": -25,
+   "to": "level-1-corridor-13",
+   "tx": 1840,
+   "ty": -25,
+   "at": "$9812"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-10",
+   "fx": 1888,
+   "fy": -25,
+   "to": "level-1-office-13",
+   "tx": 1888,
+   "ty": -25,
+   "at": "$9816"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-11",
+   "fx": 1704,
+   "fy": -137,
+   "to": "level-1-street-01",
+   "tx": 10504,
+   "ty": -137,
+   "at": "$981a"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-12",
+   "fx": 1592,
+   "fy": 87,
+   "to": "level-1-corridor-09",
+   "tx": 1592,
+   "ty": 87,
+   "at": "$981e"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-12",
+   "fx": 1656,
+   "fy": 87,
+   "to": "level-1-office-14",
+   "tx": 1656,
+   "ty": 87,
+   "at": "$9822"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-12",
+   "fx": 1704,
+   "fy": 87,
+   "to": "level-1-office-15",
+   "tx": 1704,
+   "ty": 87,
+   "at": "$9826"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-13",
+   "fx": 1840,
+   "fy": -25,
+   "to": "level-1-corridor-10",
+   "tx": 1840,
+   "ty": -25,
+   "at": "$982a"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-13",
+   "fx": 1888,
+   "fy": -25,
+   "to": "level-1-office-16",
+   "tx": 1888,
+   "ty": -25,
+   "at": "$982e"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-14",
+   "fx": 2072,
+   "fy": 199,
+   "to": "level-1-office-17",
+   "tx": 2072,
+   "ty": 199,
+   "at": "$9832"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-14",
+   "fx": 2120,
+   "fy": 199,
+   "to": "level-1-street-00",
+   "tx": 2120,
+   "ty": 199,
+   "at": "$9836"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-15",
+   "fx": 2256,
+   "fy": 87,
+   "to": "level-1-office-18",
+   "tx": 2256,
+   "ty": 87,
+   "at": "$983a"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-15",
+   "fx": 2304,
+   "fy": 87,
+   "to": "level-1-office-19",
+   "tx": 2304,
+   "ty": 87,
+   "at": "$983e"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-16",
+   "fx": 9752,
+   "fy": -137,
+   "to": "level-1-corridor-18",
+   "tx": 9752,
+   "ty": -137,
+   "at": "$9842"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-16",
+   "fx": 9800,
+   "fy": -137,
+   "to": "level-1-street-01",
+   "tx": 9800,
+   "ty": -137,
+   "at": "$9846"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-17",
+   "fx": 9744,
+   "fy": -25,
+   "to": "level-1-office-20",
+   "tx": 9744,
+   "ty": -25,
+   "at": "$984a"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-18",
+   "fx": 9752,
+   "fy": -137,
+   "to": "level-1-corridor-16",
+   "tx": 9752,
+   "ty": -137,
+   "at": "$984e"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-18",
+   "fx": 9880,
+   "fy": -137,
+   "to": "level-1-office-21",
+   "tx": 9880,
+   "ty": -137,
+   "at": "$9852"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-19",
+   "fx": 9848,
+   "fy": -249,
+   "to": "level-1-office-22",
+   "tx": 9848,
+   "ty": -249,
+   "at": "$9856"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-20",
+   "fx": 2344,
+   "fy": 199,
+   "to": "level-1-office-24",
+   "tx": 2344,
+   "ty": 199,
+   "at": "$985a"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-20",
+   "fx": 2376,
+   "fy": 199,
+   "to": "level-1-street-00",
+   "tx": 2376,
+   "ty": 199,
+   "at": "$985e"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-21",
+   "fx": 2320,
+   "fy": 87,
+   "to": "level-1-office-25",
+   "tx": 2320,
+   "ty": 87,
+   "at": "$9862"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-21",
+   "fx": 2368,
+   "fy": 87,
+   "to": "level-1-corridor-24",
+   "tx": 2368,
+   "ty": 87,
+   "at": "$9866"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-22",
+   "fx": 2536,
+   "fy": -25,
+   "to": "level-1-office-26",
+   "tx": 2536,
+   "ty": -25,
+   "at": "$986a"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-corridor-22",
+   "fx": 2600,
+   "fy": -25,
+   "to": "level-1-street-07",
+   "tx": 8664,
+   "ty": -133,
+   "at": "$986e"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-23",
+   "fx": 2368,
+   "fy": -137,
+   "to": "level-1-street-01",
+   "tx": 9112,
+   "ty": -137,
+   "at": "$9872"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-24",
+   "fx": 2368,
+   "fy": 87,
+   "to": "level-1-corridor-21",
+   "tx": 2368,
+   "ty": 87,
+   "at": "$9876"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-24",
+   "fx": 2416,
+   "fy": 87,
+   "to": "level-1-office-27",
+   "tx": 2416,
+   "ty": 87,
+   "at": "$987a"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-25",
+   "fx": 2360,
+   "fy": -25,
+   "to": "level-1-office-28",
+   "tx": 2360,
+   "ty": -25,
+   "at": "$987e"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-26",
+   "fx": 3032,
+   "fy": 199,
+   "to": "level-1-street-00",
+   "tx": 3032,
+   "ty": 199,
+   "at": "$9882"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-26",
+   "fx": 3064,
+   "fy": 199,
+   "to": "level-1-office-29",
+   "tx": 3064,
+   "ty": 199,
+   "at": "$9886"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-27",
+   "fx": 3040,
+   "fy": 87,
+   "to": "level-1-office-30",
+   "tx": 3040,
+   "ty": 87,
+   "at": "$988a"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-28",
+   "fx": 3016,
+   "fy": -25,
+   "to": "level-1-office-60",
+   "tx": 3016,
+   "ty": -25,
+   "at": "$988e"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-28",
+   "fx": 3048,
+   "fy": -25,
+   "to": "level-1-office-31",
+   "tx": 3048,
+   "ty": -25,
+   "at": "$9892"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-29",
+   "fx": 3368,
+   "fy": 199,
+   "to": "level-1-office-32",
+   "tx": 3368,
+   "ty": 199,
+   "at": "$9896"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-29",
+   "fx": 3416,
+   "fy": 199,
+   "to": "level-1-office-33",
+   "tx": 3416,
+   "ty": 199,
+   "at": "$989a"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-29",
+   "fx": 3448,
+   "fy": 199,
+   "to": "level-1-street-00",
+   "tx": 3448,
+   "ty": 199,
+   "at": "$989e"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-30",
+   "fx": 3336,
+   "fy": 87,
+   "to": "level-1-office-35",
+   "tx": 3336,
+   "ty": 87,
+   "at": "$98a2"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-31",
+   "fx": 3344,
+   "fy": -25,
+   "to": "level-1-street-01",
+   "tx": 8200,
+   "ty": -137,
+   "at": "$98a6"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-32",
+   "fx": 6624,
+   "fy": 311,
+   "to": "level-1-office-37",
+   "tx": 6624,
+   "ty": 311,
+   "at": "$98aa"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-33",
+   "fx": 6440,
+   "fy": 199,
+   "to": "level-1-office-38",
+   "tx": 6440,
+   "ty": 199,
+   "at": "$98ae"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-33",
+   "fx": 6600,
+   "fy": 199,
+   "to": "level-1-office-39",
+   "tx": 6600,
+   "ty": 199,
+   "at": "$98b2"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-33",
+   "fx": 6648,
+   "fy": 199,
+   "to": "level-1-corridor-35",
+   "tx": 6648,
+   "ty": 199,
+   "at": "$98b6"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-corridor-33",
+   "fx": 6728,
+   "fy": 199,
+   "to": "level-1-street-10",
+   "tx": 6712,
+   "ty": -133,
+   "at": "$98ba"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-34",
+   "fx": 6632,
+   "fy": 87,
+   "to": "level-1-office-40",
+   "tx": 6632,
+   "ty": 87,
+   "at": "$98be"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-34",
+   "fx": 6680,
+   "fy": 87,
+   "to": "level-1-corridor-36",
+   "tx": 6680,
+   "ty": 87,
+   "at": "$98c2"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-35",
+   "fx": 6488,
+   "fy": 199,
+   "to": "level-1-office-41",
+   "tx": 6488,
+   "ty": 199,
+   "at": "$98c6"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-35",
+   "fx": 6648,
+   "fy": 199,
+   "to": "level-1-corridor-33",
+   "tx": 6648,
+   "ty": 199,
+   "at": "$98ca"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-36",
+   "fx": 6632,
+   "fy": 87,
+   "to": "level-1-office-43",
+   "tx": 6632,
+   "ty": 87,
+   "at": "$98ce"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-36",
+   "fx": 6680,
+   "fy": 87,
+   "to": "level-1-corridor-34",
+   "tx": 6680,
+   "ty": 87,
+   "at": "$98d2"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-37",
+   "fx": 6464,
+   "fy": -25,
+   "to": "level-1-corridor-38",
+   "tx": 6464,
+   "ty": -25,
+   "at": "$98d6"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-38",
+   "fx": 6464,
+   "fy": -25,
+   "to": "level-1-corridor-37",
+   "tx": 6464,
+   "ty": -25,
+   "at": "$98da"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-38",
+   "fx": 6512,
+   "fy": -25,
+   "to": "level-1-office-44",
+   "tx": 6512,
+   "ty": -25,
+   "at": "$98de"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-39",
+   "fx": 4936,
+   "fy": 199,
+   "to": "level-1-office-45",
+   "tx": 4936,
+   "ty": 199,
+   "at": "$98e2"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-39",
+   "fx": 5000,
+   "fy": 199,
+   "to": "level-1-office-46",
+   "tx": 5000,
+   "ty": 199,
+   "at": "$98e6"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-39",
+   "fx": 5064,
+   "fy": 199,
+   "to": "level-1-street-00",
+   "tx": 5064,
+   "ty": 199,
+   "at": "$98ea"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-40",
+   "fx": 6624,
+   "fy": -25,
+   "to": "level-1-office-47",
+   "tx": 6624,
+   "ty": -25,
+   "at": "$98ee"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-40",
+   "fx": 6672,
+   "fy": -25,
+   "to": "level-1-office-61",
+   "tx": 6672,
+   "ty": -25,
+   "at": "$98f2"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-40",
+   "fx": 6736,
+   "fy": -25,
+   "to": "level-1-office-48",
+   "tx": 6736,
+   "ty": -25,
+   "at": "$98f6"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-41",
+   "fx": 6744,
+   "fy": -137,
+   "to": "level-1-street-01",
+   "tx": 6744,
+   "ty": -137,
+   "at": "$98fa"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-42",
+   "fx": 6176,
+   "fy": 87,
+   "to": "level-1-office-50",
+   "tx": 6176,
+   "ty": 87,
+   "at": "$98fe"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-42",
+   "fx": 6240,
+   "fy": 87,
+   "to": "level-1-office-51",
+   "tx": 6240,
+   "ty": 87,
+   "at": "$9902"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-42",
+   "fx": 6336,
+   "fy": 87,
+   "to": "level-1-office-53",
+   "tx": 6336,
+   "ty": 87,
+   "at": "$9906"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-corridor-43",
+   "fx": 6160,
+   "fy": -25,
+   "to": "level-1-office-54",
+   "tx": 6160,
+   "ty": -25,
+   "at": "$990a"
+  },
+  {
+   "kind": "door",
+   "from": "level-1-corridor-44",
+   "fx": 6184,
+   "fy": -137,
+   "to": "level-1-street-01",
+   "tx": 6184,
+   "ty": -137,
+   "at": "$990e"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-00",
+   "fx": 552,
+   "fy": 199,
+   "to": "level-1-corridor-00",
+   "tx": 552,
+   "ty": 199,
+   "at": "$9612",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-01",
+   "fx": 376,
+   "fy": 87,
+   "to": "level-1-corridor-01",
+   "tx": 376,
+   "ty": 87,
+   "at": "$9619",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-01",
+   "fx": 376,
+   "fy": 87,
+   "to": "level-1-office-02",
+   "tx": 376,
+   "ty": 87,
+   "at": "$9619",
+   "note": "exit B"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-02",
+   "fx": 376,
+   "fy": 87,
+   "to": "level-1-office-01",
+   "tx": 376,
+   "ty": 87,
+   "at": "$9620",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-03",
+   "fx": 504,
+   "fy": 87,
+   "to": "level-1-corridor-01",
+   "tx": 504,
+   "ty": 87,
+   "at": "$9627",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-04",
+   "fx": 11640,
+   "fy": -25,
+   "to": "level-1-corridor-02",
+   "tx": 11640,
+   "ty": -25,
+   "at": "$962e",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-05",
+   "fx": 11048,
+   "fy": -25,
+   "to": "level-1-office-08",
+   "tx": 11048,
+   "ty": -25,
+   "at": "$9635",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-06",
+   "fx": 648,
+   "fy": 199,
+   "to": "level-1-corridor-04",
+   "tx": 648,
+   "ty": 199,
+   "at": "$963c",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-06",
+   "fx": 648,
+   "fy": 199,
+   "to": "level-1-office-56",
+   "tx": 648,
+   "ty": 199,
+   "at": "$963c",
+   "note": "exit B"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-07",
+   "fx": 512,
+   "fy": 87,
+   "to": "level-1-corridor-05",
+   "tx": 512,
+   "ty": 87,
+   "at": "$9643",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-08",
+   "fx": 11048,
+   "fy": -25,
+   "to": "level-1-corridor-06",
+   "tx": 11048,
+   "ty": -25,
+   "at": "$964a",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-08",
+   "fx": 11048,
+   "fy": -25,
+   "to": "level-1-office-05",
+   "tx": 11048,
+   "ty": -25,
+   "at": "$964a",
+   "note": "exit B"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-09",
+   "fx": 648,
+   "fy": 199,
+   "to": "level-1-office-56",
+   "tx": 648,
+   "ty": 199,
+   "at": "$9651",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-10",
+   "fx": 11096,
+   "fy": -25,
+   "to": "level-1-corridor-06",
+   "tx": 11096,
+   "ty": -25,
+   "at": "$9658",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-56",
+   "fx": 648,
+   "fy": 199,
+   "to": "level-1-office-06",
+   "tx": 648,
+   "ty": 199,
+   "at": "$965f",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-56",
+   "fx": 648,
+   "fy": 199,
+   "to": "level-1-office-09",
+   "tx": 648,
+   "ty": 199,
+   "at": "$965f",
+   "note": "exit B"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-11",
+   "fx": 1640,
+   "fy": 87,
+   "to": "level-1-corridor-09",
+   "tx": 1640,
+   "ty": 87,
+   "at": "$9666",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-11",
+   "fx": 1640,
+   "fy": 87,
+   "to": "level-1-office-12",
+   "tx": 1640,
+   "ty": 87,
+   "at": "$9666",
+   "note": "exit B"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-12",
+   "fx": 1640,
+   "fy": 87,
+   "to": "level-1-office-11",
+   "tx": 1640,
+   "ty": 87,
+   "at": "$966d",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-13",
+   "fx": 1888,
+   "fy": -25,
+   "to": "level-1-corridor-10",
+   "tx": 1888,
+   "ty": -25,
+   "at": "$9674",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-14",
+   "fx": 1656,
+   "fy": 87,
+   "to": "level-1-corridor-12",
+   "tx": 1656,
+   "ty": 87,
+   "at": "$967b",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-14",
+   "fx": 1656,
+   "fy": 87,
+   "to": "level-1-office-57",
+   "tx": 1656,
+   "ty": 87,
+   "at": "$967b",
+   "note": "exit B"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-15",
+   "fx": 1704,
+   "fy": 87,
+   "to": "level-1-corridor-12",
+   "tx": 1704,
+   "ty": 87,
+   "at": "$9682",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-16",
+   "fx": 1888,
+   "fy": -25,
+   "to": "level-1-corridor-13",
+   "tx": 1888,
+   "ty": -25,
+   "at": "$9689",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-57",
+   "fx": 1656,
+   "fy": 87,
+   "to": "level-1-office-14",
+   "tx": 1656,
+   "ty": 87,
+   "at": "$9690",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-17",
+   "fx": 2072,
+   "fy": 199,
+   "to": "level-1-corridor-14",
+   "tx": 2072,
+   "ty": 199,
+   "at": "$9697",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-18",
+   "fx": 2256,
+   "fy": 87,
+   "to": "level-1-corridor-15",
+   "tx": 2256,
+   "ty": 87,
+   "at": "$969e",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-19",
+   "fx": 2304,
+   "fy": 87,
+   "to": "level-1-corridor-15",
+   "tx": 2304,
+   "ty": 87,
+   "at": "$96a5",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-20",
+   "fx": 9744,
+   "fy": -25,
+   "to": "level-1-corridor-17",
+   "tx": 9744,
+   "ty": -25,
+   "at": "$96ac",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-21",
+   "fx": 9880,
+   "fy": -137,
+   "to": "level-1-corridor-18",
+   "tx": 9880,
+   "ty": -137,
+   "at": "$96b3",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-22",
+   "fx": 9848,
+   "fy": -249,
+   "to": "level-1-corridor-19",
+   "tx": 9848,
+   "ty": -249,
+   "at": "$96ba",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-22",
+   "fx": 9848,
+   "fy": -249,
+   "to": "level-1-office-23",
+   "tx": 9848,
+   "ty": -249,
+   "at": "$96ba",
+   "note": "exit B"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-23",
+   "fx": 9848,
+   "fy": -249,
+   "to": "level-1-office-22",
+   "tx": 9848,
+   "ty": -249,
+   "at": "$96c1",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-24",
+   "fx": 2344,
+   "fy": 199,
+   "to": "level-1-corridor-20",
+   "tx": 2344,
+   "ty": 199,
+   "at": "$96c8",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-25",
+   "fx": 2320,
+   "fy": 87,
+   "to": "level-1-corridor-21",
+   "tx": 2320,
+   "ty": 87,
+   "at": "$96cf",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-25",
+   "fx": 2320,
+   "fy": 87,
+   "to": "level-1-office-58",
+   "tx": 2320,
+   "ty": 87,
+   "at": "$96cf",
+   "note": "exit B"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-26",
+   "fx": 2536,
+   "fy": -25,
+   "to": "level-1-corridor-22",
+   "tx": 2536,
+   "ty": -25,
+   "at": "$96d6",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-27",
+   "fx": 2416,
+   "fy": 87,
+   "to": "level-1-corridor-24",
+   "tx": 2416,
+   "ty": 87,
+   "at": "$96dd",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-28",
+   "fx": 2360,
+   "fy": -25,
+   "to": "level-1-corridor-25",
+   "tx": 2360,
+   "ty": -25,
+   "at": "$96e4",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-58",
+   "fx": 2320,
+   "fy": 87,
+   "to": "level-1-office-25",
+   "tx": 2320,
+   "ty": 87,
+   "at": "$96eb",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-29",
+   "fx": 3064,
+   "fy": 199,
+   "to": "level-1-corridor-26",
+   "tx": 3064,
+   "ty": 199,
+   "at": "$96f2",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-30",
+   "fx": 3040,
+   "fy": 87,
+   "to": "level-1-corridor-27",
+   "tx": 3040,
+   "ty": 87,
+   "at": "$96f9",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-31",
+   "fx": 3048,
+   "fy": -25,
+   "to": "level-1-corridor-28",
+   "tx": 3048,
+   "ty": -25,
+   "at": "$9700",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-31",
+   "fx": 3048,
+   "fy": -25,
+   "to": "level-1-office-59",
+   "tx": 3048,
+   "ty": -25,
+   "at": "$9700",
+   "note": "exit B"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-59",
+   "fx": 3048,
+   "fy": -25,
+   "to": "level-1-office-31",
+   "tx": 3048,
+   "ty": -25,
+   "at": "$9707",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-32",
+   "fx": 3368,
+   "fy": 199,
+   "to": "level-1-corridor-29",
+   "tx": 3368,
+   "ty": 199,
+   "at": "$970e",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-33",
+   "fx": 3416,
+   "fy": 199,
+   "to": "level-1-corridor-29",
+   "tx": 3416,
+   "ty": 199,
+   "at": "$9715",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-34",
+   "fx": 3336,
+   "fy": 87,
+   "to": "level-1-office-35",
+   "tx": 3336,
+   "ty": 87,
+   "at": "$971c",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-35",
+   "fx": 3336,
+   "fy": 87,
+   "to": "level-1-corridor-30",
+   "tx": 3336,
+   "ty": 87,
+   "at": "$9723",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-35",
+   "fx": 3336,
+   "fy": 87,
+   "to": "level-1-office-34",
+   "tx": 3336,
+   "ty": 87,
+   "at": "$9723",
+   "note": "exit B"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-36",
+   "fx": 6624,
+   "fy": 311,
+   "to": "level-1-office-37",
+   "tx": 6624,
+   "ty": 311,
+   "at": "$972a",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-37",
+   "fx": 6624,
+   "fy": 311,
+   "to": "level-1-corridor-32",
+   "tx": 6624,
+   "ty": 311,
+   "at": "$9731",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-37",
+   "fx": 6624,
+   "fy": 311,
+   "to": "level-1-office-36",
+   "tx": 6624,
+   "ty": 311,
+   "at": "$9731",
+   "note": "exit B"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-38",
+   "fx": 6440,
+   "fy": 199,
+   "to": "level-1-corridor-33",
+   "tx": 6440,
+   "ty": 199,
+   "at": "$9738",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-39",
+   "fx": 6600,
+   "fy": 199,
+   "to": "level-1-corridor-33",
+   "tx": 6600,
+   "ty": 199,
+   "at": "$973f",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-40",
+   "fx": 6632,
+   "fy": 87,
+   "to": "level-1-corridor-34",
+   "tx": 6632,
+   "ty": 87,
+   "at": "$9746",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-41",
+   "fx": 6488,
+   "fy": 199,
+   "to": "level-1-corridor-35",
+   "tx": 6488,
+   "ty": 199,
+   "at": "$974d",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-41",
+   "fx": 6488,
+   "fy": 199,
+   "to": "level-1-office-42",
+   "tx": 6488,
+   "ty": 199,
+   "at": "$974d",
+   "note": "exit B"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-42",
+   "fx": 6488,
+   "fy": 199,
+   "to": "level-1-office-41",
+   "tx": 6488,
+   "ty": 199,
+   "at": "$9754",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-43",
+   "fx": 6632,
+   "fy": 87,
+   "to": "level-1-corridor-36",
+   "tx": 6632,
+   "ty": 87,
+   "at": "$975b",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-44",
+   "fx": 6512,
+   "fy": -25,
+   "to": "level-1-corridor-38",
+   "tx": 6512,
+   "ty": -25,
+   "at": "$9762",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-45",
+   "fx": 4936,
+   "fy": 199,
+   "to": "level-1-corridor-39",
+   "tx": 4936,
+   "ty": 199,
+   "at": "$9769",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-46",
+   "fx": 5000,
+   "fy": 199,
+   "to": "level-1-corridor-39",
+   "tx": 5000,
+   "ty": 199,
+   "at": "$9770",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-47",
+   "fx": 6624,
+   "fy": -25,
+   "to": "level-1-corridor-40",
+   "tx": 6624,
+   "ty": -25,
+   "at": "$9777",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-48",
+   "fx": 6736,
+   "fy": -25,
+   "to": "level-1-corridor-40",
+   "tx": 6736,
+   "ty": -25,
+   "at": "$977e",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-48",
+   "fx": 6736,
+   "fy": -25,
+   "to": "level-1-office-49",
+   "tx": 6736,
+   "ty": -25,
+   "at": "$977e",
+   "note": "exit B"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-49",
+   "fx": 6736,
+   "fy": -25,
+   "to": "level-1-office-48",
+   "tx": 6736,
+   "ty": -25,
+   "at": "$9785",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-50",
+   "fx": 6176,
+   "fy": 87,
+   "to": "level-1-corridor-42",
+   "tx": 6176,
+   "ty": 87,
+   "at": "$978c",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-51",
+   "fx": 6240,
+   "fy": 87,
+   "to": "level-1-corridor-42",
+   "tx": 6240,
+   "ty": 87,
+   "at": "$9793",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-51",
+   "fx": 6240,
+   "fy": 87,
+   "to": "level-1-office-52",
+   "tx": 6240,
+   "ty": 87,
+   "at": "$9793",
+   "note": "exit B"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-52",
+   "fx": 6240,
+   "fy": 87,
+   "to": "level-1-office-51",
+   "tx": 6240,
+   "ty": 87,
+   "at": "$979a",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-53",
+   "fx": 6336,
+   "fy": 87,
+   "to": "level-1-corridor-42",
+   "tx": 6336,
+   "ty": 87,
+   "at": "$97a1",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-54",
+   "fx": 6160,
+   "fy": -25,
+   "to": "level-1-corridor-43",
+   "tx": 6160,
+   "ty": -25,
+   "at": "$97a8",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-54",
+   "fx": 6160,
+   "fy": -25,
+   "to": "level-1-office-55",
+   "tx": 6160,
+   "ty": -25,
+   "at": "$97a8",
+   "note": "exit B"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-55",
+   "fx": 6160,
+   "fy": -25,
+   "to": "level-1-office-54",
+   "tx": 6160,
+   "ty": -25,
+   "at": "$97af",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-60",
+   "fx": 3016,
+   "fy": -25,
+   "to": "level-1-corridor-28",
+   "tx": 3016,
+   "ty": -25,
+   "at": "$97b6",
+   "note": "exit A"
+  },
+  {
+   "kind": "office",
+   "from": "level-1-office-61",
+   "fx": 6672,
+   "fy": -25,
+   "to": "level-1-corridor-40",
+   "tx": 6672,
+   "ty": -25,
+   "at": "$97bd",
+   "note": "exit A"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-00",
+   "fx": 184,
+   "fy": 199,
+   "to": "level-1-street-02",
+   "tx": 11304,
+   "ty": -133,
+   "at": "$c739"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-01",
+   "fx": 11720,
+   "fy": -137,
+   "to": "level-1-street-02",
+   "tx": 11720,
+   "ty": -133,
+   "at": "$c74d"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-00",
+   "fx": 568,
+   "fy": 199,
+   "to": "level-1-street-03",
+   "tx": 10856,
+   "ty": -133,
+   "at": "$c73b"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-01",
+   "fx": 11272,
+   "fy": -137,
+   "to": "level-1-street-03",
+   "tx": 11272,
+   "ty": -133,
+   "at": "$c74f"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-00",
+   "fx": 984,
+   "fy": 199,
+   "to": "level-1-street-04",
+   "tx": 10376,
+   "ty": -133,
+   "at": "$c73d"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-01",
+   "fx": 10792,
+   "fy": -137,
+   "to": "level-1-street-04",
+   "tx": 10792,
+   "ty": -133,
+   "at": "$c751"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-00",
+   "fx": 1832,
+   "fy": 199,
+   "to": "level-1-street-05",
+   "tx": 9544,
+   "ty": -133,
+   "at": "$c73f"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-01",
+   "fx": 9960,
+   "fy": -137,
+   "to": "level-1-street-05",
+   "tx": 9960,
+   "ty": -133,
+   "at": "$c753"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-00",
+   "fx": 2232,
+   "fy": 199,
+   "to": "level-1-street-06",
+   "tx": 9128,
+   "ty": -133,
+   "at": "$c741"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-01",
+   "fx": 9544,
+   "fy": -137,
+   "to": "level-1-street-06",
+   "tx": 9544,
+   "ty": -133,
+   "at": "$c755"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-00",
+   "fx": 2840,
+   "fy": 199,
+   "to": "level-1-street-07",
+   "tx": 8328,
+   "ty": -133,
+   "at": "$c743"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-01",
+   "fx": 8744,
+   "fy": -137,
+   "to": "level-1-street-07",
+   "tx": 8744,
+   "ty": -133,
+   "at": "$c757"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-00",
+   "fx": 3208,
+   "fy": 199,
+   "to": "level-1-street-08",
+   "tx": 8040,
+   "ty": -133,
+   "at": "$c745"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-01",
+   "fx": 8456,
+   "fy": -137,
+   "to": "level-1-street-08",
+   "tx": 8456,
+   "ty": -133,
+   "at": "$c759"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-00",
+   "fx": 3880,
+   "fy": 199,
+   "to": "level-1-street-09",
+   "tx": 7528,
+   "ty": -133,
+   "at": "$c747"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-01",
+   "fx": 7944,
+   "fy": -137,
+   "to": "level-1-street-09",
+   "tx": 7944,
+   "ty": -133,
+   "at": "$c75b"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-00",
+   "fx": 4840,
+   "fy": 199,
+   "to": "level-1-street-10",
+   "tx": 6440,
+   "ty": -133,
+   "at": "$c749"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-01",
+   "fx": 6856,
+   "fy": -137,
+   "to": "level-1-street-10",
+   "tx": 6856,
+   "ty": -133,
+   "at": "$c75d"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-00",
+   "fx": 5336,
+   "fy": 199,
+   "to": "level-1-street-11",
+   "tx": 6056,
+   "ty": -133,
+   "at": "$c74b"
+  },
+  {
+   "kind": "room",
+   "from": "level-1-street-01",
+   "fx": 6472,
+   "fy": -137,
+   "to": "level-1-street-11",
+   "tx": 6472,
+   "ty": -133,
+   "at": "$c75f"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-00",
+   "fx": 424,
+   "fy": 199,
+   "to": "level-1-corridor-01",
+   "tx": 456,
+   "ty": 87,
+   "at": "$9914",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-01",
+   "fx": 424,
+   "fy": 87,
+   "to": "level-1-corridor-00",
+   "tx": 456,
+   "ty": 199,
+   "at": "$9918",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-02",
+   "fx": 11528,
+   "fy": -25,
+   "to": "level-1-corridor-03",
+   "tx": 11560,
+   "ty": -137,
+   "at": "$991c",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-03",
+   "fx": 11544,
+   "fy": -137,
+   "to": "level-1-corridor-02",
+   "tx": 11576,
+   "ty": -25,
+   "at": "$9920",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-04",
+   "fx": 536,
+   "fy": 199,
+   "to": "level-1-corridor-05",
+   "tx": 576,
+   "ty": 87,
+   "at": "$9924",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-05",
+   "fx": 544,
+   "fy": 87,
+   "to": "level-1-corridor-04",
+   "tx": 584,
+   "ty": 199,
+   "at": "$9928",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-06",
+   "fx": 11144,
+   "fy": -25,
+   "to": "level-1-corridor-07",
+   "tx": 11160,
+   "ty": -137,
+   "at": "$992c",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-07",
+   "fx": 11144,
+   "fy": -137,
+   "to": "level-1-corridor-06",
+   "tx": 11160,
+   "ty": -25,
+   "at": "$9930",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-08",
+   "fx": 1736,
+   "fy": 199,
+   "to": "level-1-corridor-09",
+   "tx": 1752,
+   "ty": 87,
+   "at": "$9934",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-09",
+   "fx": 1736,
+   "fy": 87,
+   "to": "level-1-corridor-10",
+   "tx": 1760,
+   "ty": -25,
+   "at": "$9938",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-09",
+   "fx": 1736,
+   "fy": 87,
+   "to": "level-1-corridor-08",
+   "tx": 1752,
+   "ty": 199,
+   "at": "$993c",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-10",
+   "fx": 1728,
+   "fy": -25,
+   "to": "level-1-corridor-11",
+   "tx": 1752,
+   "ty": -137,
+   "at": "$9940",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-10",
+   "fx": 1728,
+   "fy": -25,
+   "to": "level-1-corridor-09",
+   "tx": 1752,
+   "ty": 87,
+   "at": "$9944",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-11",
+   "fx": 1736,
+   "fy": -137,
+   "to": "level-1-corridor-10",
+   "tx": 1760,
+   "ty": -25,
+   "at": "$9948",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-14",
+   "fx": 2152,
+   "fy": 199,
+   "to": "level-1-corridor-15",
+   "tx": 2176,
+   "ty": 87,
+   "at": "$994c",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-15",
+   "fx": 2144,
+   "fy": 87,
+   "to": "level-1-corridor-14",
+   "tx": 2168,
+   "ty": 199,
+   "at": "$9950",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-17",
+   "fx": 9792,
+   "fy": -25,
+   "to": "level-1-corridor-18",
+   "tx": 9816,
+   "ty": -137,
+   "at": "$9954",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-18",
+   "fx": 9800,
+   "fy": -137,
+   "to": "level-1-corridor-17",
+   "tx": 9824,
+   "ty": -25,
+   "at": "$9958",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-18",
+   "fx": 9928,
+   "fy": -137,
+   "to": "level-1-corridor-19",
+   "tx": 9960,
+   "ty": -249,
+   "at": "$995c",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-19",
+   "fx": 9912,
+   "fy": -249,
+   "to": "level-1-corridor-18",
+   "tx": 9944,
+   "ty": -137,
+   "at": "$9960",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-20",
+   "fx": 2232,
+   "fy": 199,
+   "to": "level-1-corridor-21",
+   "tx": 2256,
+   "ty": 87,
+   "at": "$9964",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-21",
+   "fx": 2240,
+   "fy": 87,
+   "to": "level-1-corridor-20",
+   "tx": 2264,
+   "ty": 199,
+   "at": "$9968",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-21",
+   "fx": 2432,
+   "fy": 87,
+   "to": "level-1-corridor-22",
+   "tx": 2456,
+   "ty": -25,
+   "at": "$996c",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-22",
+   "fx": 2424,
+   "fy": -25,
+   "to": "level-1-corridor-23",
+   "tx": 2448,
+   "ty": -137,
+   "at": "$9970",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-22",
+   "fx": 2424,
+   "fy": -25,
+   "to": "level-1-corridor-21",
+   "tx": 2448,
+   "ty": 87,
+   "at": "$9974",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-23",
+   "fx": 2432,
+   "fy": -137,
+   "to": "level-1-corridor-22",
+   "tx": 2456,
+   "ty": -25,
+   "at": "$9978",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-24",
+   "fx": 2272,
+   "fy": 87,
+   "to": "level-1-corridor-25",
+   "tx": 2296,
+   "ty": -25,
+   "at": "$997c",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-25",
+   "fx": 2264,
+   "fy": -25,
+   "to": "level-1-corridor-24",
+   "tx": 2288,
+   "ty": 87,
+   "at": "$9980",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-26",
+   "fx": 2920,
+   "fy": 199,
+   "to": "level-1-corridor-27",
+   "tx": 2960,
+   "ty": 87,
+   "at": "$9984",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-27",
+   "fx": 2928,
+   "fy": 87,
+   "to": "level-1-corridor-28",
+   "tx": 2952,
+   "ty": -25,
+   "at": "$9988",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-27",
+   "fx": 2928,
+   "fy": 87,
+   "to": "level-1-corridor-26",
+   "tx": 2968,
+   "ty": 199,
+   "at": "$998c",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-28",
+   "fx": 2936,
+   "fy": -25,
+   "to": "level-1-corridor-27",
+   "tx": 2960,
+   "ty": 87,
+   "at": "$9990",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-29",
+   "fx": 3256,
+   "fy": 199,
+   "to": "level-1-corridor-30",
+   "tx": 3288,
+   "ty": 87,
+   "at": "$9994",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-30",
+   "fx": 3256,
+   "fy": 87,
+   "to": "level-1-corridor-29",
+   "tx": 3288,
+   "ty": 199,
+   "at": "$9998",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-30",
+   "fx": 3384,
+   "fy": 87,
+   "to": "level-1-corridor-31",
+   "tx": 3408,
+   "ty": -25,
+   "at": "$999c",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-31",
+   "fx": 3392,
+   "fy": -25,
+   "to": "level-1-corridor-30",
+   "tx": 3416,
+   "ty": 87,
+   "at": "$99a0",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-32",
+   "fx": 6496,
+   "fy": 311,
+   "to": "level-1-corridor-33",
+   "tx": 6536,
+   "ty": 199,
+   "at": "$99a4",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-33",
+   "fx": 6504,
+   "fy": 199,
+   "to": "level-1-corridor-32",
+   "tx": 6544,
+   "ty": 311,
+   "at": "$99a8",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-35",
+   "fx": 6536,
+   "fy": 199,
+   "to": "level-1-corridor-36",
+   "tx": 6568,
+   "ty": 87,
+   "at": "$99ac",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-36",
+   "fx": 6520,
+   "fy": 87,
+   "to": "level-1-corridor-37",
+   "tx": 6560,
+   "ty": -25,
+   "at": "$99b0",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-36",
+   "fx": 6520,
+   "fy": 87,
+   "to": "level-1-corridor-35",
+   "tx": 6552,
+   "ty": 199,
+   "at": "$99b4",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-37",
+   "fx": 6528,
+   "fy": -25,
+   "to": "level-1-corridor-36",
+   "tx": 6568,
+   "ty": 87,
+   "at": "$99b8",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-40",
+   "fx": 6816,
+   "fy": -25,
+   "to": "level-1-corridor-41",
+   "tx": 6840,
+   "ty": -137,
+   "at": "$99bc",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-41",
+   "fx": 6824,
+   "fy": -137,
+   "to": "level-1-corridor-40",
+   "tx": 6848,
+   "ty": -25,
+   "at": "$99c0",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-42",
+   "fx": 6048,
+   "fy": 87,
+   "to": "level-1-corridor-43",
+   "tx": 6096,
+   "ty": -25,
+   "at": "$99c4",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-43",
+   "fx": 6048,
+   "fy": -25,
+   "to": "level-1-corridor-44",
+   "tx": 6088,
+   "ty": -137,
+   "at": "$99c8",
+   "note": "up"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-43",
+   "fx": 6048,
+   "fy": -25,
+   "to": "level-1-corridor-42",
+   "tx": 6096,
+   "ty": 87,
+   "at": "$99cc",
+   "note": "down"
+  },
+  {
+   "kind": "stairs",
+   "from": "level-1-corridor-44",
+   "fx": 6056,
+   "fy": -137,
+   "to": "level-1-corridor-43",
+   "tx": 6096,
+   "ty": -25,
+   "at": "$99d0",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-00",
+   "fx": 1032,
+   "fy": 1352,
+   "to": "level-1-sewer-01",
+   "tx": 952,
+   "ty": 1368,
+   "at": "$9bb9",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-00",
+   "fx": 1144,
+   "fy": 1352,
+   "to": "level-1-sewer-01",
+   "tx": 1160,
+   "ty": 1368,
+   "at": "$9bbd",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-00",
+   "fx": 1336,
+   "fy": 1352,
+   "to": "level-1-sewer-01",
+   "tx": 1320,
+   "ty": 1368,
+   "at": "$9bc1",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-00",
+   "fx": 2056,
+   "fy": 1352,
+   "to": "level-1-sewer-01",
+   "tx": 1816,
+   "ty": 1368,
+   "at": "$9bc5",
+   "note": "down"
+  },
+  {
+   "kind": "manhole",
+   "from": "level-1-street-00",
+   "fx": 2184,
+   "fy": 199,
+   "to": "level-1-sewer-00",
+   "tx": 2184,
+   "ty": 1152,
+   "at": "$9bc9"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-01",
+   "fx": 952,
+   "fy": 1368,
+   "to": "level-1-sewer-00",
+   "tx": 1032,
+   "ty": 1352,
+   "at": "$9bcd",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-01",
+   "fx": 1160,
+   "fy": 1368,
+   "to": "level-1-sewer-00",
+   "tx": 1144,
+   "ty": 1352,
+   "at": "$9bd1",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-01",
+   "fx": 1320,
+   "fy": 1368,
+   "to": "level-1-sewer-00",
+   "tx": 1336,
+   "ty": 1352,
+   "at": "$9bd5",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-01",
+   "fx": 1816,
+   "fy": 1368,
+   "to": "level-1-sewer-00",
+   "tx": 2056,
+   "ty": 1352,
+   "at": "$9bd9",
+   "note": "up"
+  },
+  {
+   "kind": "manhole",
+   "from": "level-1-street-00",
+   "fx": 936,
+   "fy": 199,
+   "to": "level-1-sewer-00",
+   "tx": 1064,
+   "ty": 1152,
+   "at": "$9bdd"
+  },
+  {
+   "kind": "manhole",
+   "from": "level-1-street-00",
+   "fx": 2584,
+   "fy": 199,
+   "to": "level-1-sewer-02",
+   "tx": 1896,
+   "ty": 1800,
+   "at": "$9be1"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-02",
+   "fx": 1960,
+   "fy": 2000,
+   "to": "level-1-sewer-03",
+   "tx": 2008,
+   "ty": 2016,
+   "at": "$9be5",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-02",
+   "fx": 2264,
+   "fy": 2000,
+   "to": "level-1-sewer-03",
+   "tx": 2264,
+   "ty": 2016,
+   "at": "$9be9",
+   "note": "down"
+  },
+  {
+   "kind": "manhole",
+   "from": "level-1-street-00",
+   "fx": 3144,
+   "fy": 199,
+   "to": "level-1-sewer-02",
+   "tx": 2408,
+   "ty": 1800,
+   "at": "$9bed"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-02",
+   "fx": 2520,
+   "fy": 2000,
+   "to": "level-1-sewer-03",
+   "tx": 2504,
+   "ty": 2016,
+   "at": "$9bf1",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-03",
+   "fx": 1400,
+   "fy": 2216,
+   "to": "level-1-sewer-04",
+   "tx": 1400,
+   "ty": 2232,
+   "at": "$9bf5",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-03",
+   "fx": 2008,
+   "fy": 2016,
+   "to": "level-1-sewer-02",
+   "tx": 1960,
+   "ty": 2000,
+   "at": "$9bf9",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-03",
+   "fx": 2056,
+   "fy": 2216,
+   "to": "level-1-sewer-04",
+   "tx": 1800,
+   "ty": 2232,
+   "at": "$9bfd",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-03",
+   "fx": 2264,
+   "fy": 2016,
+   "to": "level-1-sewer-02",
+   "tx": 2264,
+   "ty": 2000,
+   "at": "$9c01",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-03",
+   "fx": 2344,
+   "fy": 2216,
+   "to": "level-1-sewer-04",
+   "tx": 2408,
+   "ty": 2232,
+   "at": "$9c05",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-03",
+   "fx": 2504,
+   "fy": 2016,
+   "to": "level-1-sewer-02",
+   "tx": 2520,
+   "ty": 2000,
+   "at": "$9c09",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-03",
+   "fx": 2664,
+   "fy": 2216,
+   "to": "level-1-sewer-05",
+   "tx": 2664,
+   "ty": 2232,
+   "at": "$9c0d",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-04",
+   "fx": 1400,
+   "fy": 2232,
+   "to": "level-1-sewer-03",
+   "tx": 1400,
+   "ty": 2216,
+   "at": "$9c11",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-04",
+   "fx": 1800,
+   "fy": 2232,
+   "to": "level-1-sewer-03",
+   "tx": 2056,
+   "ty": 2216,
+   "at": "$9c15",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-04",
+   "fx": 2408,
+   "fy": 2232,
+   "to": "level-1-sewer-03",
+   "tx": 2344,
+   "ty": 2216,
+   "at": "$9c19",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-05",
+   "fx": 2664,
+   "fy": 2432,
+   "to": "level-1-sewer-10",
+   "tx": 2664,
+   "ty": 2448,
+   "at": "$9c1d",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-05",
+   "fx": 2664,
+   "fy": 2232,
+   "to": "level-1-sewer-03",
+   "tx": 2664,
+   "ty": 2216,
+   "at": "$9c21",
+   "note": "up"
+  },
+  {
+   "kind": "manhole",
+   "from": "level-1-street-00",
+   "fx": 488,
+   "fy": 199,
+   "to": "level-1-sewer-06",
+   "tx": 1752,
+   "ty": 720,
+   "at": "$9c25"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-06",
+   "fx": 1992,
+   "fy": 920,
+   "to": "level-1-sewer-08",
+   "tx": 1992,
+   "ty": 936,
+   "at": "$9c29",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-07",
+   "fx": 2584,
+   "fy": 920,
+   "to": "level-1-sewer-08",
+   "tx": 2584,
+   "ty": 936,
+   "at": "$9c2d",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-07",
+   "fx": 3480,
+   "fy": 920,
+   "to": "level-1-sewer-13",
+   "tx": 3480,
+   "ty": 936,
+   "at": "$9c31",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-08",
+   "fx": 1992,
+   "fy": 936,
+   "to": "level-1-sewer-06",
+   "tx": 1992,
+   "ty": 920,
+   "at": "$9c35",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-08",
+   "fx": 2504,
+   "fy": 1136,
+   "to": "level-1-sewer-09",
+   "tx": 2504,
+   "ty": 1584,
+   "at": "$9c39",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-08",
+   "fx": 2584,
+   "fy": 936,
+   "to": "level-1-sewer-07",
+   "tx": 2584,
+   "ty": 920,
+   "at": "$9c3d",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-09",
+   "fx": 2504,
+   "fy": 1784,
+   "to": "level-1-sewer-10",
+   "tx": 2504,
+   "ty": 2448,
+   "at": "$9c41",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-09",
+   "fx": 2504,
+   "fy": 1584,
+   "to": "level-1-sewer-08",
+   "tx": 2504,
+   "ty": 1136,
+   "at": "$9c45",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-10",
+   "fx": 2504,
+   "fy": 2448,
+   "to": "level-1-sewer-09",
+   "tx": 2504,
+   "ty": 1784,
+   "at": "$9c49",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-10",
+   "fx": 2664,
+   "fy": 2448,
+   "to": "level-1-sewer-05",
+   "tx": 2664,
+   "ty": 2432,
+   "at": "$9c4d",
+   "note": "up"
+  },
+  {
+   "kind": "manhole",
+   "from": "level-1-street-00",
+   "fx": 4392,
+   "fy": 199,
+   "to": "level-1-sewer-11",
+   "tx": 4424,
+   "ty": 720,
+   "at": "$9c51"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-11",
+   "fx": 4568,
+   "fy": 920,
+   "to": "level-1-sewer-15",
+   "tx": 4568,
+   "ty": 936,
+   "at": "$9c55",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-12",
+   "fx": 4840,
+   "fy": 920,
+   "to": "level-1-sewer-15",
+   "tx": 4840,
+   "ty": 936,
+   "at": "$9c59",
+   "note": "down"
+  },
+  {
+   "kind": "manhole",
+   "from": "level-1-street-00",
+   "fx": 4776,
+   "fy": 199,
+   "to": "level-1-sewer-12",
+   "tx": 4984,
+   "ty": 720,
+   "at": "$9c5d"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-13",
+   "fx": 3480,
+   "fy": 936,
+   "to": "level-1-sewer-07",
+   "tx": 3480,
+   "ty": 920,
+   "at": "$9c61",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-13",
+   "fx": 3688,
+   "fy": 1136,
+   "to": "level-1-sewer-16",
+   "tx": 3688,
+   "ty": 1152,
+   "at": "$9c65",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-14",
+   "fx": 3944,
+   "fy": 1136,
+   "to": "level-1-sewer-16",
+   "tx": 3944,
+   "ty": 1152,
+   "at": "$9c69",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-15",
+   "fx": 4568,
+   "fy": 936,
+   "to": "level-1-sewer-11",
+   "tx": 4568,
+   "ty": 920,
+   "at": "$9c6d",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-15",
+   "fx": 4600,
+   "fy": 1136,
+   "to": "level-1-sewer-16",
+   "tx": 4600,
+   "ty": 1152,
+   "at": "$9c71",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-15",
+   "fx": 4840,
+   "fy": 936,
+   "to": "level-1-sewer-12",
+   "tx": 4840,
+   "ty": 920,
+   "at": "$9c75",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-16",
+   "fx": 3688,
+   "fy": 1152,
+   "to": "level-1-sewer-13",
+   "tx": 3688,
+   "ty": 1136,
+   "at": "$9c79",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-16",
+   "fx": 3944,
+   "fy": 1152,
+   "to": "level-1-sewer-14",
+   "tx": 3944,
+   "ty": 1136,
+   "at": "$9c7d",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-16",
+   "fx": 4600,
+   "fy": 1152,
+   "to": "level-1-sewer-15",
+   "tx": 4600,
+   "ty": 1136,
+   "at": "$9c81",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-16",
+   "fx": 4776,
+   "fy": 1152,
+   "to": "level-1-sewer-19",
+   "tx": 4776,
+   "ty": 704,
+   "at": "$9c85",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-17",
+   "fx": 4824,
+   "fy": 488,
+   "to": "level-1-sewer-19",
+   "tx": 4824,
+   "ty": 504,
+   "at": "$9c89",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-17",
+   "fx": 4920,
+   "fy": 488,
+   "to": "level-1-sewer-19",
+   "tx": 4936,
+   "ty": 504,
+   "at": "$9c8d",
+   "note": "down"
+  },
+  {
+   "kind": "manhole",
+   "from": "level-1-street-00",
+   "fx": 5256,
+   "fy": 199,
+   "to": "level-1-sewer-18",
+   "tx": 5256,
+   "ty": 288,
+   "at": "$9c91"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-18",
+   "fx": 5544,
+   "fy": 488,
+   "to": "level-1-sewer-19",
+   "tx": 5544,
+   "ty": 504,
+   "at": "$9c95",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-19",
+   "fx": 4776,
+   "fy": 704,
+   "to": "level-1-sewer-16",
+   "tx": 4776,
+   "ty": 1152,
+   "at": "$9c99",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-19",
+   "fx": 4824,
+   "fy": 504,
+   "to": "level-1-sewer-17",
+   "tx": 4824,
+   "ty": 488,
+   "at": "$9c9d",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-19",
+   "fx": 4936,
+   "fy": 504,
+   "to": "level-1-sewer-17",
+   "tx": 4920,
+   "ty": 488,
+   "at": "$9ca1",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-19",
+   "fx": 5544,
+   "fy": 504,
+   "to": "level-1-sewer-18",
+   "tx": 5544,
+   "ty": 488,
+   "at": "$9ca5",
+   "note": "up"
+  },
+  {
+   "kind": "manhole",
+   "from": "level-1-street-00",
+   "fx": 5736,
+   "fy": 199,
+   "to": "level-1-sewer-20",
+   "tx": 5736,
+   "ty": 2880,
+   "at": "$9ca9"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-20",
+   "fx": 5880,
+   "fy": 3080,
+   "to": "level-1-sewer-21",
+   "tx": 5784,
+   "ty": 3096,
+   "at": "$9cad",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-20",
+   "fx": 6008,
+   "fy": 3080,
+   "to": "level-1-sewer-21",
+   "tx": 5992,
+   "ty": 3096,
+   "at": "$9cb1",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-20",
+   "fx": 6120,
+   "fy": 3080,
+   "to": "level-1-sewer-21",
+   "tx": 6136,
+   "ty": 3096,
+   "at": "$9cb5",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-21",
+   "fx": 5784,
+   "fy": 3096,
+   "to": "level-1-sewer-20",
+   "tx": 5880,
+   "ty": 3080,
+   "at": "$9cb9",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-21",
+   "fx": 5880,
+   "fy": 3296,
+   "to": "level-1-sewer-22",
+   "tx": 5880,
+   "ty": 3312,
+   "at": "$9cbd",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-21",
+   "fx": 5992,
+   "fy": 3096,
+   "to": "level-1-sewer-20",
+   "tx": 6008,
+   "ty": 3080,
+   "at": "$9cc1",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-21",
+   "fx": 6136,
+   "fy": 3096,
+   "to": "level-1-sewer-20",
+   "tx": 6120,
+   "ty": 3080,
+   "at": "$9cc5",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-22",
+   "fx": 5768,
+   "fy": 3512,
+   "to": "level-1-sewer-25",
+   "tx": 5832,
+   "ty": 3528,
+   "at": "$9cc9",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-22",
+   "fx": 5880,
+   "fy": 3312,
+   "to": "level-1-sewer-21",
+   "tx": 5880,
+   "ty": 3296,
+   "at": "$9ccd",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-22",
+   "fx": 5912,
+   "fy": 3512,
+   "to": "level-1-sewer-25",
+   "tx": 5912,
+   "ty": 3528,
+   "at": "$9cd1",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-23",
+   "fx": 6376,
+   "fy": 3296,
+   "to": "level-1-sewer-25",
+   "tx": 6376,
+   "ty": 3528,
+   "at": "$9cd5",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-23",
+   "fx": 7560,
+   "fy": 3096,
+   "to": "level-1-sewer-24",
+   "tx": 7560,
+   "ty": 3080,
+   "at": "$9cd9",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-23",
+   "fx": 7592,
+   "fy": 3296,
+   "to": "level-1-sewer-26",
+   "tx": 7592,
+   "ty": 3312,
+   "at": "$9cdd",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-23",
+   "fx": 7960,
+   "fy": 3096,
+   "to": "level-1-sewer-24",
+   "tx": 8088,
+   "ty": 3080,
+   "at": "$9ce1",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-24",
+   "fx": 7560,
+   "fy": 3080,
+   "to": "level-1-sewer-23",
+   "tx": 7560,
+   "ty": 3096,
+   "at": "$9ce5",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-24",
+   "fx": 8088,
+   "fy": 3080,
+   "to": "level-1-sewer-23",
+   "tx": 7960,
+   "ty": 3096,
+   "at": "$9ce9",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-25",
+   "fx": 5640,
+   "fy": 3728,
+   "to": "level-1-sewer-27",
+   "tx": 5640,
+   "ty": 4392,
+   "at": "$9ced",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-25",
+   "fx": 5832,
+   "fy": 3528,
+   "to": "level-1-sewer-22",
+   "tx": 5768,
+   "ty": 3512,
+   "at": "$9cf1",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-25",
+   "fx": 5912,
+   "fy": 3528,
+   "to": "level-1-sewer-22",
+   "tx": 5912,
+   "ty": 3512,
+   "at": "$9cf5",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-25",
+   "fx": 5960,
+   "fy": 3728,
+   "to": "level-1-sewer-28",
+   "tx": 5960,
+   "ty": 3744,
+   "at": "$9cf9",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-25",
+   "fx": 6168,
+   "fy": 3728,
+   "to": "level-1-sewer-29",
+   "tx": 6168,
+   "ty": 3744,
+   "at": "$9cfd",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-25",
+   "fx": 6280,
+   "fy": 3728,
+   "to": "level-1-sewer-30",
+   "tx": 6328,
+   "ty": 3744,
+   "at": "$9d01",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-25",
+   "fx": 6376,
+   "fy": 3528,
+   "to": "level-1-sewer-23",
+   "tx": 6376,
+   "ty": 3296,
+   "at": "$9d05",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-25",
+   "fx": 6440,
+   "fy": 3728,
+   "to": "level-1-sewer-30",
+   "tx": 6440,
+   "ty": 3744,
+   "at": "$9d09",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-26",
+   "fx": 7480,
+   "fy": 3512,
+   "to": "level-1-sewer-32",
+   "tx": 7480,
+   "ty": 3528,
+   "at": "$9d0d",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-26",
+   "fx": 7592,
+   "fy": 3312,
+   "to": "level-1-sewer-23",
+   "tx": 7592,
+   "ty": 3296,
+   "at": "$9d11",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-27",
+   "fx": 5640,
+   "fy": 4392,
+   "to": "level-1-sewer-25",
+   "tx": 5640,
+   "ty": 3728,
+   "at": "$9d15",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-27",
+   "fx": 6056,
+   "fy": 4592,
+   "to": "level-1-sewer-33",
+   "tx": 6056,
+   "ty": 4608,
+   "at": "$9d19",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-27",
+   "fx": 6184,
+   "fy": 4592,
+   "to": "level-1-sewer-33",
+   "tx": 6328,
+   "ty": 4608,
+   "at": "$9d1d",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-28",
+   "fx": 5960,
+   "fy": 3944,
+   "to": "level-1-sewer-33",
+   "tx": 6520,
+   "ty": 4608,
+   "at": "$9d21",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-28",
+   "fx": 5960,
+   "fy": 3744,
+   "to": "level-1-sewer-25",
+   "tx": 5960,
+   "ty": 3728,
+   "at": "$9d25",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-29",
+   "fx": 6168,
+   "fy": 3944,
+   "to": "level-1-sewer-34",
+   "tx": 6168,
+   "ty": 3960,
+   "at": "$9d29",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-29",
+   "fx": 6168,
+   "fy": 3744,
+   "to": "level-1-sewer-25",
+   "tx": 6168,
+   "ty": 3728,
+   "at": "$9d2d",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-30",
+   "fx": 6328,
+   "fy": 3944,
+   "to": "level-1-sewer-35",
+   "tx": 6328,
+   "ty": 3960,
+   "at": "$9d31",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-30",
+   "fx": 6328,
+   "fy": 3744,
+   "to": "level-1-sewer-25",
+   "tx": 6280,
+   "ty": 3728,
+   "at": "$9d35",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-30",
+   "fx": 6440,
+   "fy": 3744,
+   "to": "level-1-sewer-25",
+   "tx": 6440,
+   "ty": 3728,
+   "at": "$9d39",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-30",
+   "fx": 6472,
+   "fy": 3944,
+   "to": "level-1-sewer-35",
+   "tx": 6472,
+   "ty": 3960,
+   "at": "$9d3d",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-31",
+   "fx": 6712,
+   "fy": 3944,
+   "to": "level-1-sewer-35",
+   "tx": 6696,
+   "ty": 3960,
+   "at": "$9d41",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-31",
+   "fx": 6792,
+   "fy": 3944,
+   "to": "level-1-sewer-35",
+   "tx": 6808,
+   "ty": 3960,
+   "at": "$9d45",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-32",
+   "fx": 7384,
+   "fy": 3728,
+   "to": "level-1-sewer-36",
+   "tx": 7384,
+   "ty": 3744,
+   "at": "$9d49",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-32",
+   "fx": 7480,
+   "fy": 3528,
+   "to": "level-1-sewer-26",
+   "tx": 7480,
+   "ty": 3512,
+   "at": "$9d4d",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-33",
+   "fx": 6056,
+   "fy": 4608,
+   "to": "level-1-sewer-27",
+   "tx": 6056,
+   "ty": 4592,
+   "at": "$9d51",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-33",
+   "fx": 6328,
+   "fy": 4608,
+   "to": "level-1-sewer-27",
+   "tx": 6184,
+   "ty": 4592,
+   "at": "$9d55",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-33",
+   "fx": 6520,
+   "fy": 4608,
+   "to": "level-1-sewer-28",
+   "tx": 5960,
+   "ty": 3944,
+   "at": "$9d59",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-34",
+   "fx": 6168,
+   "fy": 4160,
+   "to": "level-1-sewer-37",
+   "tx": 6264,
+   "ty": 4176,
+   "at": "$9d5d",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-34",
+   "fx": 6168,
+   "fy": 3960,
+   "to": "level-1-sewer-29",
+   "tx": 6168,
+   "ty": 3944,
+   "at": "$9d61",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-35",
+   "fx": 6280,
+   "fy": 4160,
+   "to": "level-1-sewer-37",
+   "tx": 6376,
+   "ty": 4176,
+   "at": "$9d65",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-35",
+   "fx": 6328,
+   "fy": 3960,
+   "to": "level-1-sewer-30",
+   "tx": 6328,
+   "ty": 3944,
+   "at": "$9d69",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-35",
+   "fx": 6488,
+   "fy": 4160,
+   "to": "level-1-sewer-37",
+   "tx": 6488,
+   "ty": 4176,
+   "at": "$9d6d",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-35",
+   "fx": 6472,
+   "fy": 3960,
+   "to": "level-1-sewer-30",
+   "tx": 6472,
+   "ty": 3944,
+   "at": "$9d71",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-35",
+   "fx": 6696,
+   "fy": 3960,
+   "to": "level-1-sewer-31",
+   "tx": 6712,
+   "ty": 3944,
+   "at": "$9d75",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-35",
+   "fx": 6808,
+   "fy": 3960,
+   "to": "level-1-sewer-31",
+   "tx": 6792,
+   "ty": 3944,
+   "at": "$9d79",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-36",
+   "fx": 7384,
+   "fy": 3744,
+   "to": "level-1-sewer-32",
+   "tx": 7384,
+   "ty": 3728,
+   "at": "$9d7d",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-36",
+   "fx": 7864,
+   "fy": 3944,
+   "to": "level-1-sewer-38",
+   "tx": 7864,
+   "ty": 3960,
+   "at": "$9d81",
+   "note": "down"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-37",
+   "fx": 6264,
+   "fy": 4176,
+   "to": "level-1-sewer-34",
+   "tx": 6168,
+   "ty": 4160,
+   "at": "$9d85",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-37",
+   "fx": 6376,
+   "fy": 4176,
+   "to": "level-1-sewer-35",
+   "tx": 6280,
+   "ty": 4160,
+   "at": "$9d89",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-37",
+   "fx": 6488,
+   "fy": 4176,
+   "to": "level-1-sewer-35",
+   "tx": 6488,
+   "ty": 4160,
+   "at": "$9d8d",
+   "note": "up"
+  },
+  {
+   "kind": "pipe",
+   "from": "level-1-sewer-38",
+   "fx": 7864,
+   "fy": 3960,
+   "to": "level-1-sewer-36",
+   "tx": 7864,
+   "ty": 3944,
+   "at": "$9d91",
+   "note": "up"
+  }
+ ]
+}

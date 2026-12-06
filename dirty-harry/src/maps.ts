@@ -18,6 +18,7 @@ import { encodePng } from '../libs/kit/libs/nes/src/png.ts';
 import { tilesOf, draw } from './render.ts';
 import { catalogue, type PlaceDef } from './rooms.ts';
 import { layout, stretches } from './sewer.ts';
+import { pieces as corridorSpans } from './corridors.ts';
 
 const OUT = resolve(import.meta.dirname, '../out/levels');
 mkdirSync(OUT, { recursive: true });
@@ -54,7 +55,7 @@ const level = (label: string, pieces: Piece[]) => {
 
 // Level 1 is one map, as the game numbers it: the street (stretch A, bank 0; stretch B and its ten
 // rooms, bank 1) on top; under it the 62 offices (CA 1, the shared map's top strips) over the
-// corridors (CA 3, its bottom strips), column for column; under them the sewer (CA 2, lit, `$06DA`
+// corridors (CA 3, its bottom strips, one piece a floor), column for column; under them the sewer (CA 2, lit, `$06DA`
 // set), its stretches laid out in two dimensions by its own pipe table (sewer.ts), rows 216 px apart.
 const street = of((p) => p.level === 1 && (p.group === 'street' || p.group === 'street rooms'));
 const streetPieces = street.map((p, i) =>
@@ -66,8 +67,12 @@ const offices = of((p) => p.level === 1 && p.group === 'offices').sort((a, b) =>
 const corridors = of((p) => p.group === 'corridors')[0];
 const officePieces = offices.map((p, i) => piece(p, `level-1-office-${String(i).padStart(2, '0')}`, `Office ${i + 1}`, yOffices));
 const officeH = Math.max(...officePieces.map((p) => p.h));
-const corridorPiece = piece(corridors, 'level-1-corridors', 'Corridors', yOffices + officeH + 16);
-const ySewer = corridorPiece.y + corridorPiece.h + GAP;
+// The corridors cut into floors (corridors.ts: a floor and half of each wall run beside it), each at its
+// own columns, so the row looks as the one picture did.
+const corridorPieces = corridorSpans.map((sp) =>
+  piece({ ...corridors, drawn: [sp.c0, sp.c1] }, `level-1-corridor-${String(sp.n).padStart(2, '0')}`, sp.floor ? `Corridor ${sp.n + 1}` : 'Corridors, past the last floor', yOffices + officeH + 16),
+);
+const ySewer = corridorPieces[0].y + corridorPieces[0].h + GAP;
 const sewer = of((p) => p.group === 'sewer')[0];
 const { placed } = layout();
 const sewerPieces = stretches.map((st) => {
@@ -75,7 +80,7 @@ const sewerPieces = stretches.map((st) => {
   const at = placed.get(st.n)!;
   return { ...pc, x: at.ox + st.c0 * 16, y: ySewer + at.row * 216 };
 });
-level('Level 1', [...streetPieces, ...officePieces, corridorPiece, ...sewerPieces]);
+level('Level 1', [...streetPieces, ...officePieces, ...corridorPieces, ...sewerPieces]);
 
 // Level 2: one street.
 level('Level 2', [piece(of((p) => p.level === 2)[0], 'level-2', 'Level 2')]);

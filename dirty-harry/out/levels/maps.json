@@ -673,12 +673,417 @@
      "h": 112
     },
     {
-     "id": "level-1-corridors",
-     "label": "Corridors",
-     "src": "level-1-corridors.png",
+     "id": "level-1-corridor-00",
+     "label": "Corridor 1",
+     "src": "level-1-corridor-00.png",
      "x": 0,
      "y": 416,
-     "w": 16000,
+     "w": 256,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-01",
+     "label": "Corridor 2",
+     "src": "level-1-corridor-01.png",
+     "x": 256,
+     "y": 416,
+     "w": 368,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-02",
+     "label": "Corridor 3",
+     "src": "level-1-corridor-02.png",
+     "x": 624,
+     "y": 416,
+     "w": 320,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-03",
+     "label": "Corridor 4",
+     "src": "level-1-corridor-03.png",
+     "x": 944,
+     "y": 416,
+     "w": 288,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-04",
+     "label": "Corridor 5",
+     "src": "level-1-corridor-04.png",
+     "x": 1232,
+     "y": 416,
+     "w": 320,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-05",
+     "label": "Corridor 6",
+     "src": "level-1-corridor-05.png",
+     "x": 1552,
+     "y": 416,
+     "w": 320,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-06",
+     "label": "Corridor 7",
+     "src": "level-1-corridor-06.png",
+     "x": 1872,
+     "y": 416,
+     "w": 336,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-07",
+     "label": "Corridor 8",
+     "src": "level-1-corridor-07.png",
+     "x": 2208,
+     "y": 416,
+     "w": 288,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-08",
+     "label": "Corridor 9",
+     "src": "level-1-corridor-08.png",
+     "x": 2496,
+     "y": 416,
+     "w": 352,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-09",
+     "label": "Corridor 10",
+     "src": "level-1-corridor-09.png",
+     "x": 2848,
+     "y": 416,
+     "w": 416,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-10",
+     "label": "Corridor 11",
+     "src": "level-1-corridor-10.png",
+     "x": 3264,
+     "y": 416,
+     "w": 352,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-11",
+     "label": "Corridor 12",
+     "src": "level-1-corridor-11.png",
+     "x": 3616,
+     "y": 416,
+     "w": 288,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-12",
+     "label": "Corridor 13",
+     "src": "level-1-corridor-12.png",
+     "x": 3904,
+     "y": 416,
+     "w": 336,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-13",
+     "label": "Corridor 14",
+     "src": "level-1-corridor-13.png",
+     "x": 4240,
+     "y": 416,
+     "w": 288,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-14",
+     "label": "Corridor 15",
+     "src": "level-1-corridor-14.png",
+     "x": 4528,
+     "y": 416,
+     "w": 336,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-15",
+     "label": "Corridor 16",
+     "src": "level-1-corridor-15.png",
+     "x": 4864,
+     "y": 416,
+     "w": 352,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-16",
+     "label": "Corridor 17",
+     "src": "level-1-corridor-16.png",
+     "x": 5216,
+     "y": 416,
+     "w": 288,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-17",
+     "label": "Corridor 18",
+     "src": "level-1-corridor-17.png",
+     "x": 5504,
+     "y": 416,
+     "w": 304,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-18",
+     "label": "Corridor 19",
+     "src": "level-1-corridor-18.png",
+     "x": 5808,
+     "y": 416,
+     "w": 432,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-19",
+     "label": "Corridor 20",
+     "src": "level-1-corridor-19.png",
+     "x": 6240,
+     "y": 416,
+     "w": 336,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-20",
+     "label": "Corridor 21",
+     "src": "level-1-corridor-20.png",
+     "x": 6576,
+     "y": 416,
+     "w": 320,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-21",
+     "label": "Corridor 22",
+     "src": "level-1-corridor-21.png",
+     "x": 6896,
+     "y": 416,
+     "w": 400,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-22",
+     "label": "Corridor 23",
+     "src": "level-1-corridor-22.png",
+     "x": 7296,
+     "y": 416,
+     "w": 320,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-23",
+     "label": "Corridor 24",
+     "src": "level-1-corridor-23.png",
+     "x": 7616,
+     "y": 416,
+     "w": 320,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-24",
+     "label": "Corridor 25",
+     "src": "level-1-corridor-24.png",
+     "x": 7936,
+     "y": 416,
+     "w": 384,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-25",
+     "label": "Corridor 26",
+     "src": "level-1-corridor-25.png",
+     "x": 8320,
+     "y": 416,
+     "w": 304,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-26",
+     "label": "Corridor 27",
+     "src": "level-1-corridor-26.png",
+     "x": 8624,
+     "y": 416,
+     "w": 336,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-27",
+     "label": "Corridor 28",
+     "src": "level-1-corridor-27.png",
+     "x": 8960,
+     "y": 416,
+     "w": 304,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-28",
+     "label": "Corridor 29",
+     "src": "level-1-corridor-28.png",
+     "x": 9264,
+     "y": 416,
+     "w": 304,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-29",
+     "label": "Corridor 30",
+     "src": "level-1-corridor-29.png",
+     "x": 9568,
+     "y": 416,
+     "w": 384,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-30",
+     "label": "Corridor 31",
+     "src": "level-1-corridor-30.png",
+     "x": 9952,
+     "y": 416,
+     "w": 336,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-31",
+     "label": "Corridor 32",
+     "src": "level-1-corridor-31.png",
+     "x": 10288,
+     "y": 416,
+     "w": 304,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-32",
+     "label": "Corridor 33",
+     "src": "level-1-corridor-32.png",
+     "x": 10592,
+     "y": 416,
+     "w": 320,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-33",
+     "label": "Corridor 34",
+     "src": "level-1-corridor-33.png",
+     "x": 10912,
+     "y": 416,
+     "w": 496,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-34",
+     "label": "Corridor 35",
+     "src": "level-1-corridor-34.png",
+     "x": 11408,
+     "y": 416,
+     "w": 288,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-35",
+     "label": "Corridor 36",
+     "src": "level-1-corridor-35.png",
+     "x": 11696,
+     "y": 416,
+     "w": 416,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-36",
+     "label": "Corridor 37",
+     "src": "level-1-corridor-36.png",
+     "x": 12112,
+     "y": 416,
+     "w": 352,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-37",
+     "label": "Corridor 38",
+     "src": "level-1-corridor-37.png",
+     "x": 12464,
+     "y": 416,
+     "w": 320,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-38",
+     "label": "Corridor 39",
+     "src": "level-1-corridor-38.png",
+     "x": 12784,
+     "y": 416,
+     "w": 288,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-39",
+     "label": "Corridor 40",
+     "src": "level-1-corridor-39.png",
+     "x": 13072,
+     "y": 416,
+     "w": 384,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-40",
+     "label": "Corridor 41",
+     "src": "level-1-corridor-40.png",
+     "x": 13456,
+     "y": 416,
+     "w": 448,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-41",
+     "label": "Corridor 42",
+     "src": "level-1-corridor-41.png",
+     "x": 13904,
+     "y": 416,
+     "w": 336,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-42",
+     "label": "Corridor 43",
+     "src": "level-1-corridor-42.png",
+     "x": 14240,
+     "y": 416,
+     "w": 464,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-43",
+     "label": "Corridor 44",
+     "src": "level-1-corridor-43.png",
+     "x": 14704,
+     "y": 416,
+     "w": 304,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-44",
+     "label": "Corridor 45",
+     "src": "level-1-corridor-44.png",
+     "x": 15008,
+     "y": 416,
+     "w": 352,
+     "h": 96
+    },
+    {
+     "id": "level-1-corridor-45",
+     "label": "Corridors, past the last floor",
+     "src": "level-1-corridor-45.png",
+     "x": 15360,
+     "y": 416,
+     "w": 640,
      "h": 96
     },
     {
