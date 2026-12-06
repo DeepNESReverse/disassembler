@@ -120,16 +120,38 @@ nametable row the PPU read (a hit's screen shake moves the y scroll: level 3 fra
   falls into the water, so the camera check covers only the first screens of each level — the column check
   covers every column of every map.
 
-**The pictures** (`src/maps.ts` → `out/levels/maps.json` + one PNG per place): five maps, each place at its own
-columns of its map with its own CHR (`$E7F4[$CA]`) and palette (rooms.ts):
+**The pictures** (`src/maps.ts` → `out/levels/maps.json` + one PNG per place): one map per level, as the game
+numbers them, each place at its own columns with its own CHR (`$E7F4[$CA]`) and palette (rooms.ts):
 
 | map | size | pieces |
 | --- | --- | --- |
-| Level 1 (the street: stretch A, stretch B, 10 rooms) | 16 960 × 224 | 12 |
-| Level 1 offices and corridors (62 offices over the corridors) | 16 000 × 224 | 63 |
-| Level 1 sewer (lit, `$E6D7`) | 27 920 × 200 | 1 |
+| Level 1: the street (stretch A, stretch B, 10 rooms); under it the 62 offices over the corridors, column for column; under them the sewer (lit, `$E6D7`), its 39 stretches laid out by its pipes | 16 960 × 5 096 | 12 + 62 + 1 + 39 |
 | Level 2 | 7 200 × 224 | 1 |
 | Level 3 (sections 1-7 in the order `$07E2` counts them) | 13 344 × 224 | 7 |
+
+(Level 1 was three maps first; the site's headings number a chapter's maps "Level n map", so its sewer
+showed as "Level 3 map": the user's game levels and the page's maps are now one to one.)
+
+**The sewer in two dimensions** (`src/sewer.ts`, asked for by the user): the sewer map is 39 stretches of
+tunnel one after another (a column of at most 256 drawn pixels between them; column $05A's line of 128
+pixels does not join two), and the game moves Harry between them by its pipe table 6 (bank 5 `$9BB9`,
+120 records: the column Harry leaves at, the column the camera goes to, flags):
+- `$C19A-$C1F9`: climbing a ladder past the screen's top (y `$45` < $10) or bottom (≥ $B4/$C8) in the
+  sewer goes to `$DF96`, which takes the record whose first column is Harry's (`$CC4E`: `$E6` + x / 16)
+  or one either side (`$DFAF-$DFD2`); a record flagged `$80` holds only while Harry is low (`$C1` ≥ $64,
+  `$DFE8-$DFF4`); `/$C0` in the target is a way back to the street (9 records);
+- the camera goes to the target column (`$DFF6-$E007`), Harry to the top of the screen when he went
+  down, to its bottom when he went up (`$E032-$E03E`; `$BE19`).
+The records come in pairs (00c → 063, 063 → 00c): one pipe both ways, so a stretch goes at
+ox_B = ox_A + (from − to) × 16 — the pipe going down at $00C over the pipe coming in at $063 — a row
+under when the map's pipe column reaches the bottom edge, over when it reaches the top. The game keeps
+no exact geometry: one pair of stretches' records disagree by up to 20 columns (Harry is put in the
+screen's middle whatever the pipe's column) and a few lead up where the pair's others lead down. So
+each pair takes the shift most of its records agree with to a column, the records' majority
+direction, and the stretches are placed along the pairs with the most records first; one that would
+overlap another goes a row further. Of the 110 records between stretches, 102 lead to the side their
+stretch is on and 79 of those meet it to a column. Two groups: stretches 1-20 (from the street's
+first manholes) and 21-39, no pipe between them.
 
 ## 6. Debt
 

@@ -5,8 +5,8 @@
  *   node --experimental-strip-types --no-warnings src/maps.ts
  *
  * The game names its levels by number only ("the password for level 2 is misty", PRG $3D963), so
- * the page's maps are "Level 1" … "Level 3"; level 1, a street over a block of offices and
- * corridors and a sewer under it, is three maps, one per world ($CA 0, 1 + 3, 2). Each piece is a
+ * the page's maps are "Level 1" … "Level 3", one each; level 1's three worlds ($CA 0 the street,
+ * 1 + 3 the offices and corridors, 2 the sewer) are stacked on its one map. Each piece is a
  * place the camera can be in (rooms.ts), laid at its own columns of its map — places that follow
  * each other in a map follow each other on the page (the street's two stretches and its rooms;
  * level 3's sections), the offices (top strips) over the corridors (bottom strips) of the map they
@@ -17,6 +17,7 @@ import { resolve } from 'node:path';
 import { encodePng } from '../libs/kit/libs/nes/src/png.ts';
 import { tilesOf, draw } from './render.ts';
 import { catalogue, type PlaceDef } from './rooms.ts';
+import { layout, stretches } from './sewer.ts';
 
 const OUT = resolve(import.meta.dirname, '../out/levels');
 mkdirSync(OUT, { recursive: true });
@@ -39,6 +40,7 @@ function piece(p: PlaceDef, id: string, label: string, y0 = 0): Piece {
 
 const levels: { n: number; label: string; w: number; h: number; pieces: Piece[] }[] = [];
 const level = (label: string, pieces: Piece[]) => {
+  // The street's, offices' and corridors' x are their map columns; the sewer's start at 0.
   const x0 = Math.min(...pieces.map((p) => p.x));
   for (const p of pieces) p.x -= x0;
   levels.push({
@@ -50,23 +52,30 @@ const level = (label: string, pieces: Piece[]) => {
   });
 };
 
-// Level 1, the street: stretch A (bank 0), stretch B and its ten rooms (bank 1) — one map.
+// Level 1 is one map, as the game numbers it: the street (stretch A, bank 0; stretch B and its ten
+// rooms, bank 1) on top; under it the 62 offices (CA 1, the shared map's top strips) over the
+// corridors (CA 3, its bottom strips), column for column; under them the sewer (CA 2, lit, `$06DA`
+// set), its stretches laid out in two dimensions by its own pipe table (sewer.ts), rows 216 px apart.
 const street = of((p) => p.level === 1 && (p.group === 'street' || p.group === 'street rooms'));
-level(
-  'Level 1',
-  street.map((p, i) => piece(p, `level-1-street-${String(i).padStart(2, '0')}`, p.group === 'street' ? `Street, stretch ${p.name.slice(-1)}` : `Street room ${i - 1}`)),
+const streetPieces = street.map((p, i) =>
+  piece(p, `level-1-street-${String(i).padStart(2, '0')}`, p.group === 'street' ? `Street, stretch ${p.name.slice(-1)}` : `Street room ${i - 1}`),
 );
-
-// Level 1, inside: the 62 offices (CA 1, the map's top strips) over the corridors (CA 3, its bottom
-// strips), column for column, 16 px apart.
+const GAP = 64;
+const yOffices = Math.max(...streetPieces.map((p) => p.y + p.h)) + GAP;
 const offices = of((p) => p.level === 1 && p.group === 'offices').sort((a, b) => a.drawn[0] - b.drawn[0]);
 const corridors = of((p) => p.group === 'corridors')[0];
-const officePieces = offices.map((p, i) => piece(p, `level-1-office-${String(i).padStart(2, '0')}`, `Office ${i + 1}`));
+const officePieces = offices.map((p, i) => piece(p, `level-1-office-${String(i).padStart(2, '0')}`, `Office ${i + 1}`, yOffices));
 const officeH = Math.max(...officePieces.map((p) => p.h));
-level('Level 1 offices and corridors', [...officePieces, piece(corridors, 'level-1-corridors', 'Corridors', officeH + 16)]);
-
-// Level 1, the sewer (CA 2), lit (`$06DA` set).
-level('Level 1 sewer', [piece(of((p) => p.group === 'sewer')[0], 'level-1-sewer', 'Sewer')]);
+const corridorPiece = piece(corridors, 'level-1-corridors', 'Corridors', yOffices + officeH + 16);
+const ySewer = corridorPiece.y + corridorPiece.h + GAP;
+const sewer = of((p) => p.group === 'sewer')[0];
+const { placed } = layout();
+const sewerPieces = stretches.map((st) => {
+  const pc = piece({ ...sewer, drawn: [st.c0, st.c1] }, `level-1-sewer-${String(st.n).padStart(2, '0')}`, `Sewer ${st.n + 1}`);
+  const at = placed.get(st.n)!;
+  return { ...pc, x: at.ox + st.c0 * 16, y: ySewer + at.row * 216 };
+});
+level('Level 1', [...streetPieces, ...officePieces, corridorPiece, ...sewerPieces]);
 
 // Level 2: one street.
 level('Level 2', [piece(of((p) => p.level === 2)[0], 'level-2', 'Level 2')]);

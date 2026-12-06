@@ -104,9 +104,9 @@
             ]
           },
           {
-            "src": "level-1-sewer.png",
+            "src": "level-1-sewer-00.png",
             "crop": [
-              1450,
+              400,
               0,
               516,
               200
