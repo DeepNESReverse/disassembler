@@ -86,11 +86,6 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   | 9 | 8 | Blue room 1 | 2×2 | 512×480 |
   | 10 | 9 | Blue room 2 | 2×2 | 512×480 |
 
-- **The page's levels** (`src/pages.ts`, the user 2026-12-06: "1-1 and 1-2 are one level, side by
-  side"): Stage 1 = map 0 + map 1, map 1 to the right of map 0 and 66 px higher — the game's
-  hand-over: in the 1163M capture the hero leaves map 0 at (8141, 302) and starts map 1 at
-  (128, 368) (`src/experiments/map-joins.ts`). The two do not continue each other (another
-  palette, a scene change between). `src/place.ts` moves the camera and the hero by the same.
 - **Names**: the game names no level. Its only text is STAGE CLEAR, PLAYER READY, MISS MATCH and
   GAME OVER (PRG `$1AB98-$1AC08`, letters from `$C0`). The stage is `$57 >> 1` (`$DEC1` → `$0210`);
   after map 6 `$DEA2` branches to the end. Maps 7-9 are rooms entered from a stage and left back to
