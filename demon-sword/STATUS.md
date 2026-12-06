@@ -67,3 +67,13 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   GAME OVER (PRG `$1AB98-$1AC08`, letters from `$C0`). The stage is `$57 >> 1` (`$DEC1` → `$0210`);
   after map 6 `$DEA2` branches to the end. Maps 7-9 are rooms entered from a stage and left back to
   it (`$EF8C`: `$57` from `$0287`); their labels say what they show, not the game's words.
+- **The camera** (`src/camera.ts`): `$25`·256 + `$23`, `$28`·240 + `$26` (`$DA9C` hands them to the
+  column writer), already the next frame's when FCEUX's frame ends: it leads the drawn scroll by
+  0-3 px, so it is moved back to the scroll of the field's line 16 (one-screen mirroring: the
+  nametable is 256×240). `src/check.ts` on frames 170-880 (every 10th, the stretch where the run
+  is still the TAS's): 72 frames, 205 344 points, 454 wrong (0.2 %), all on the row or column the
+  game is writing at the edge as it scrolls. The field is 23 tile rows (184 lines); the left 8
+  pixels are hidden (`$2001` = `$18` at `$DE5E`) and not compared.
+- **The hero**: `$83:$82` (x), `$85:$84` (y, screens of 240), restored together by `$EF80` when a
+  room is left; ~145 px from the camera's left (`src/experiments/hero-cells.ts`, `hero-vs-camera.ts`).
+- `src/place.ts`: page level = `$57` + 1, shown = `fieldMatch` > 0.5, the camera and the hero above.

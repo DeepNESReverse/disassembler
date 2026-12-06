@@ -24,7 +24,6 @@ export const LABELS: string[] = [
   'Blue room 1',
   'Blue room 2',
 ];
-void MAPS;
 
 const dir = 'out/levels';
 mkdirSync(dir, { recursive: true });

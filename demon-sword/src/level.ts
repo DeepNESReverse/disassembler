@@ -106,3 +106,21 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(`map ${n}: bank ${m.bank} header $${m.header.toString(16)} ${m.w}×${m.h} screens, CHR ${m.chrBank}, screens used ${new Set(m.grid.flat()).size}`);
   }
 }
+
+/** The map as 8×8 tile numbers (w, h in tiles), for the kit's `fieldMatch` and src/check.ts. */
+export function tileMap(n: number): { w: number; h: number; tiles: Uint8Array } {
+  const m = readMap(n);
+  const w = m.w * 32;
+  const h = m.h * 30;
+  const tiles = new Uint8Array(w * h);
+  for (let r = 0; r < m.h; r++)
+    for (let c = 0; c < m.w; c++) {
+      const { blocks } = m.screen(m.grid[r][c]);
+      for (let by = 0; by < 15; by++)
+        for (let bx = 0; bx < 16; bx++) {
+          const b = m.block(blocks[by * 16 + bx]);
+          for (let q = 0; q < 4; q++) tiles[(r * 30 + by * 2 + (q >> 1)) * w + c * 32 + bx * 2 + (q & 1)] = b[q];
+        }
+    }
+  return { w, h, tiles };
+}
