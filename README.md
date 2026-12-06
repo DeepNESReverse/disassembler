@@ -46,6 +46,7 @@ One folder per game:
 | [`defenders-of-dynatron-city/`](defenders-of-dynatron-city) | ShesChardcore's TAS of Defenders of Dynatron City; the capture, the sync and the levels next (/game-v2). |
 | [`terminator-the/`](terminator-the) | AKheon's TAS of The Terminator; the capture, the sync and the levels next (/game-v2). |
 | [`demon-sword/`](demon-sword) | Xipo & Alyosha's TAS of Demon Sword; the capture, the sync and the levels next (/game-v2). |
+| [`dirty-harry/`](dirty-harry) | Dirty Harry: no TAS exists, so maps only — the levels drawn from the cartridge and checked against the game (/game-v2). |
 
 ## Getting it
 

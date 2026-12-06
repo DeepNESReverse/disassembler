@@ -1,0 +1,37 @@
+{
+  "slug": "dirty-harry",
+  "title": "Dirty Harry",
+  "rom": "~/roms/dendy/nes/Dirty Harry (USA).nes",
+  "fm2": "fceux/own-dirty-harry.fm2",
+  "tas": {
+    "id": "",
+    "author": "own",
+    "frames": 0,
+    "url": ""
+  },
+  "machine": {},
+  "run": {
+    "first": 0,
+    "stateEvery": 1000
+  },
+  "sync": {
+    "off": 0,
+    "at240": true,
+    "ignore": []
+  },
+  "maps": {
+    "port": 4343,
+    "levelWord": "level",
+    "fieldTop": 0,
+    "levelCell": "",
+    "place": "src/place.ts",
+    "player": "src/play/player.js",
+    "run": false
+  },
+  "finish": {
+    "previews": {
+      "runFrom": 600
+    },
+    "vgmaps": true
+  }
+}
