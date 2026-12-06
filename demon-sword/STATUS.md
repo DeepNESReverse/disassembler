@@ -100,3 +100,23 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
 - **The hero**: `$83:$82` (x), `$85:$84` (y, screens of 240), restored together by `$EF80` when a
   room is left; ~145 px from the camera's left (`src/experiments/hero-cells.ts`, `hero-vs-camera.ts`).
 - `src/place.ts`: page level = `$57` + 1, shown = `fieldMatch` > 0.5, the camera and the hero above.
+
+## Debt (put aside by the user, 2026-12-06: "maps only for now")
+
+- **The run.** TAS 6782M (BizHawk/NesHawk, console-verified) does not play on FCEUX 2.6 nor on the
+  kit's machine (§2-§3): the RNG `$41` is spun in the main loop until the NMI, the NMI waits for
+  sprite 0, and NesHawk's timing gives other spin counts. Best so far: game.json `machine.seed`
+  (`$41` = `$FC` at `$DE63`) → stage 1-1 to its boss, first life lost at 3 269. The page is maps only
+  (game.json `maps.run: false`); `src/place.ts` and `src/check.ts` are ready for a run.
+- **The way on**, cheapest first:
+  1. A console-accurate `$2002`/sprite-0 model in `game-kit/src/machine.ts` behind a new flag, off by
+     default (the hit at dot x+1/x+2 of its line, the `$2002` read on BIT's last cycle, the flag
+     cleared at line 261 dot 1, the odd-frame dot skipped only while rendering is on); search its
+     alignment with the 16 RNG offsets (`src/experiments/d-grid.ts`, `par-grid.sh`) and the
+     power-on seed again. Then every v2 game's sync once more (the flag is off for them).
+  2. Or BizHawk/Mesen on this Mac (none now: no mono): play the bk2 there and capture its RAM per
+     frame, then lay that over the kit (`Run.follow()`, DESYNC.md's last resort).
+  3. Or the RNG steered: the TAS's pads with `$41` shifted where the run parts (`rng-shift.ts`,
+     `course.ts --shifts`: +3 at 2 700 or +4 at 2 900 reaches stage 1-2) — the TAS's route, but not a
+     game the console plays; the page would have to say so.
+- **Objects** (§5) and **hacks** (§6): not started.
