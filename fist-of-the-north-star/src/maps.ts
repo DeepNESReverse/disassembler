@@ -24,7 +24,8 @@ export function build(out = 'out/levels') {
     const { w, h, pixels } = render(s);
     const id = `stage-${String(n).padStart(2, '0')}`;
     writeFileSync(`${out}/${id}.png`, encodePng(pixels, w, h));
-    const label = `Stage ${n + 1}: ${NAMES[n]}`;
+    // The name alone: the page puts "Stage n map" before it already.
+    const label = NAMES[n];
     levels.push({
       n: n + 1,
       label,
@@ -37,9 +38,9 @@ export function build(out = 'out/levels') {
       halves: s.route.length,
       pages: s.pages.length,
       pieces: [{ id, label, src: `${id}.png`, x: 0, y: 0, w, h }],
-      next: n + 1 < STAGES ? [`Stage ${n + 2}: ${NAMES[n + 1]}`] : [],
+      next: n + 1 < STAGES ? [NAMES[n + 1]] : [],
     });
-    console.log(`${label}: ${w}×${h}, ${s.route.length} halves of ${s.pages.length} pages; card ${cardText(n).join(' / ')}`);
+    console.log(`Stage ${n + 1}, ${label}: ${w}×${h}, ${s.route.length} halves of ${s.pages.length} pages; card ${cardText(n).join(' / ')}`);
   }
   writeFileSync(`${out}/maps.json`, JSON.stringify({ levels }, null, 1) + '\n');
 }

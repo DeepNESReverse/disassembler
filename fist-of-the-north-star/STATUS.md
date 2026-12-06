@@ -79,3 +79,41 @@ table `$803A`, record `$EE`; the stills at the cards: frames 3030 / 6560 / 9540 
   name as stages 1-4 again; `$EE` = 8 starts the ending (`$C1BE`). Never reached in the run.
 - The camera: `$27:$26` is the field's left edge in the world (± 2 px); check.ts and place.ts use the
   scroll of line 48 against `$28`. The hero: `$30` (screen x of his middle), `$32` (his bottom).
+
+## 5. Published on the local xrom (not pushed)
+
+`finish.mjs`: public/maps (take.pack.gz 196 KB, the 8 maps repacked 312 → 120 KB), previews (run.mp4
+from frame 600; maps.webp from game.json `finish.previews.mapsCard`: a 256×192 piece of each stage),
+the card art (`scripts/game-art.mjs fist-of-the-north-star`: the title screen's logo, frame 120;
+Kenshiro and the cover at stage 1's start, frame 425; the font A = tile $0B, 0 = tile $01), the
+home page tile, VGMaps copies (`posts/vgmaps/fist-of-the-north-star/` + `xrom-maps-fist-of-the-north-star.zip`),
+games.ts (Run + Maps; developer Bear's — the title screen says Shouei System, whose games Bear's
+made: the existing bio), es/ru, RELEASES, the build, seo-check 0 errors. Checked on :4100.
+
+## 6. Debt
+
+- **§5 objects** and **§6 hacks** (known codes first): not done (not asked for in this session).
+- The current publication 4563M (Lucky_Bacon, BizHawk): a `MEND` search where NesHawk and FCEUX part
+  was not tried; the run is 2873M.
+- The last rooms of stage 2 (halves 60-63, the red room) and stage 6 (halves 108-115, the brick
+  room): drawn from the route lists, never on screen in the run — check them in a normal playthrough.
+- The route lists 8-11 (`$EE` 8-11, pages 0-3 of set 7): what reaches them.
+- The other v2 games' sync was not run again after `livePad` (the flag is off by default).
+
+## 7. What this run cost (/game-v2 in a fresh session; 2026-12-06)
+
+Measured from the session's transcript by `src/experiments/cost.py` (turns = model calls, context =
+tokens read per call), as Alfred Chicken's and Demon Sword's. §0-§4 and the local publication; no
+objects, no hacks; no stop at checkpoint 1 (the user's brief).
+
+| Part | Turns | Mean / peak context | Tokens read | Output |
+|---|---|---|---|---|
+| Main session (the brief to the xrom commit) | 254 | 236k / 366k | 60.0 M | 127k |
+| Subagent: the desync on the bk2 (stopped once 2873M was chosen) | 40 | 98k / 131k | 3.9 M | 19k |
+| Subagent: the desync on 2873M (found `livePad`) | 70 | 131k / 180k | 9.2 M | 44k |
+| **All** | **364** | | **73.1 M** | **190k** |
+
+About $20-23 at the earlier runs' ratio ($0.28-0.32 per million read). Wall clock about 0.8 h.
+Where it went: no /compact (one sitting), so the main context grew past 300k by §4's end; the first
+subagent was wasted on a movie that never played in FCEUX — checking the stage cell over the capture
+first (`cell-values.ts ee`) would have shown it in one call.
