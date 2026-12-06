@@ -154,6 +154,25 @@ layers of rooms behind it; an office opened only from another office joins that 
 street's rooms stand between the street and the buildings (z −128, 48 px deeper where two would
 overlap). Overlaps left in one plane: 9, all between neighbouring buildings.
 
+**The rooms as boxes** (the user, 2026-12-06; `src/play/box3d.js`, the trial `room-proto.html`, the look-over
+`rooms-gallery.html?kind=office|corridor`): every office and corridor floor in the scene is folded from its
+own pseudo-3D picture into a box — back wall, side walls, floor (no ceiling, like a doll's house) — each
+face's quad unwarped onto a rectangle by its inverse homography, pixel by pixel. The game keeps no one
+perspective (its floor lines meet at (144, 16), its ceiling lines elsewhere), so each face is unwarped
+alone: drawings across a corner (cracks, an open door) part when the box is turned far from the game's
+view, and a side wall's back part stretches few pixels — left so (the user's call).
+- Offices: built of the same blocks, so the rows are fixed — back wall y 13-56, floor's front y 87
+  (59 of 62 offices measured the same); across, the back wall is the outline's run at y 13 round the
+  middle (x 64-224; 48-208, 64-240, 64-160, 48-192 in four), the common x 64-224 where stripes of
+  fallen plaster hide the line (offices 1, 9, 16); side walls 48 px out, feet slope 1/2, tops 1/4, cut
+  at the black past a narrow room. The floor keeps the floor's colour alone; the furniture whose feet
+  come onto the floor is cut out whole and stood up where its feet touch the floor (its place through
+  the floor's homography).
+- Corridor floors: the front wall flat where the outline is highest from either edge, the hall a box
+  as wide as the opening, the back wall at the outline's commonest lower row; its side walls the short
+  slants next to the front wall (taken as 16 px where a passage going back is further in — the
+  passages stay drawn on the back wall); depth at most 64 px. Piece 45 (no corridor) stays flat.
+
 ## 5. The maps against the game
 
 **The format** (`src/level.ts`, `src/render.ts`): a map column is 16 px, two bytes (the top strip id and the

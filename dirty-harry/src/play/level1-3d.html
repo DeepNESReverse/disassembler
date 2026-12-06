@@ -17,6 +17,7 @@
 <script type="module">
   import { mountScene3d } from '/libs/kit/maps/scene3d.js';
   import { fetchJson } from '/libs/kit/maps/adapter.js';
+  import { officeBox, corridorBox, BOX_CSS } from '/src/play/box3d.js';
 
   const plan = await fetchJson('level1-3d.json');
   const at = (p) => plan.pieces[p.id];
@@ -36,6 +37,8 @@
       buildings: { rx: -28, ry: -55, zoom: 0.16, at: [5900, 0, -600] },
       above: { rx: -80, ry: -5, zoom: 0.12, at: [5900, 0, -500] },
       sewer: { rx: -10, ry: -6, zoom: 0.13, at: [4500, 2500, 0] },
+      // A close look at the rooms: the block round x 6 400, its floors 32-40 and their offices.
+      rooms: { rx: -16, ry: -24, zoom: 1.1, at: [6560, 0, -500] },
     },
   });
   // The level is 12 000 px wide, the police station the kit's 1 800 px perspective was made for a few
@@ -44,6 +47,38 @@
   // The kit opens on "angled" without its point: open on it whole.
   [...document.querySelectorAll('#views button')].find((b) => b.textContent === 'angled')?.click();
   for (const p of pieces) if (!at(p)) p.im.style.display = 'none';
+
+  // The offices and the corridor floors as boxes folded from their own pictures (box3d.js; the user,
+  // 2026-12-06): each flat piece swapped for its box at the same place; a piece whose walls the
+  // measures do not find stays flat.
+  const style = document.createElement('style');
+  style.textContent = BOX_CSS;
+  document.head.append(style);
+  let boxed = 0, kept = [];
+  for (const p of pieces) {
+    const kind = /level-1-(office|corridor)-/.exec(p.id)?.[1];
+    // Corridor piece 45 is no corridor (no record leads there: rooms.ts), it stays flat.
+    if (!kind || !at(p) || p.id === 'level-1-corridor-45') continue;
+    if (!p.im.complete) await new Promise((ok) => ((p.im.onload = ok), (p.im.onerror = ok)));
+    let b = null;
+    try {
+      b = kind === 'office' ? officeBox(p.im) : corridorBox(p.im);
+    } catch (e) {
+      console.warn(p.id, e);
+    }
+    if (!b) {
+      kept.push(p.id);
+      continue;
+    }
+    const wrap = document.createElement('div');
+    wrap.className = 'box3d';
+    wrap.style.transform = p.t;
+    wrap.append(b);
+    world.append(wrap);
+    p.im.style.display = 'none';
+    boxed++;
+  }
+  console.log(`boxes: ${boxed}; flat: ${kept.join(' ')}`);
 
   // The links: a line from one side's spot to the other's, coloured by kind.
   const COLOUR = { door: '#4cc9f0', room: '#4cc9f0', stairs: '#f9c74f', office: '#90be6d', manhole: '#f94144', pipe: '#f8961e' };

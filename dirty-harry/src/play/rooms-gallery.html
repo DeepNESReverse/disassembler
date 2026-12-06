@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooms as boxes, all</title>
+<!-- Every office and corridor floor of level 1 as its box (box3d.js), in rows, to look over by eye. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #111317; color: #8a8f98; font: 12px system-ui, sans-serif; overflow: hidden; }
+  #view { position: absolute; inset: 0; perspective: 3000px; cursor: grab; touch-action: none; }
+  #world { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
+  .tag { position: absolute; color: #f9c74f; font: 10px monospace; }
+</style>
+</head>
+<body>
+<div id="view"><div id="world"></div></div>
+<script type="module">
+  import { officeBox, corridorBox, BOX_CSS } from '/src/play/box3d.js';
+  const s = document.createElement('style');
+  s.textContent = BOX_CSS;
+  document.head.append(s);
+  const BASE = new URLSearchParams(location.search).get('base') ?? '../';
+  const kind = new URLSearchParams(location.search).get('kind') ?? 'office';
+  const n = kind === 'office' ? 62 : 45;
+  const world = document.getElementById('world');
+  const COLS = kind === 'office' ? 8 : 4, CW = kind === 'office' ? 300 : 700, RH = 160;
+  for (let i = 0; i < n; i++) {
+    const im = new Image();
+    im.src = `${BASE}level-1-${kind}-${String(i).padStart(2, '0')}.png`;
+    await new Promise((ok) => ((im.onload = ok), (im.onerror = ok)));
+    const b = kind === 'office' ? officeBox(im) : corridorBox(im);
+    const x = (i % COLS) * CW - (COLS * CW) / 2, y = Math.floor(i / COLS) * RH - 400;
+    const t = document.createElement('div');
+    t.className = 'tag';
+    t.textContent = `${kind} ${i}${b ? '' : ' (flat)'}`;
+    t.style.transform = `translate3d(${x}px, ${y - 14}px, 0)`;
+    world.append(t);
+    if (!b) continue;
+    const w = document.createElement('div');
+    w.className = 'box3d';
+    w.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    w.append(b);
+    world.append(w);
+  }
+  const qs = new URLSearchParams(location.search);
+  let rx = Number(qs.get('rx') ?? -20), ry = Number(qs.get('ry') ?? -25), zoom = Number(qs.get('zoom') ?? 0.45);
+  const apply = () => (world.style.transform = `scale(${zoom}) rotateX(${rx}deg) rotateY(${ry}deg)`);
+  apply();
+  const view = document.getElementById('view');
+  let drag = null;
+  view.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, rx, ry }; view.setPointerCapture(e.pointerId); });
+  view.addEventListener('pointermove', (e) => { if (!drag) return; ry = drag.ry + (e.clientX - drag.x) * 0.3; rx = Math.max(-85, Math.min(60, drag.rx - (e.clientY - drag.y) * 0.3)); apply(); });
+  for (const ev of ['pointerup', 'pointercancel']) view.addEventListener(ev, () => (drag = null));
+  view.addEventListener('wheel', (e) => { e.preventDefault(); zoom = Math.max(0.1, Math.min(5, zoom * (e.deltaY < 0 ? 1.1 : 0.9))); apply(); }, { passive: false });
+</script>
+</body>
+</html>
