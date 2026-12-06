@@ -9,7 +9,17 @@
     "frames": 22070,
     "url": "https://tasvideos.org/6782M"
   },
-  "machine": {},
+  "machine": {
+    "seed": {
+      "at": 56931,
+      "cells": [
+        65
+      ],
+      "values": [
+        252
+      ]
+    }
+  },
   "run": {
     "first": 0,
     "stateEvery": 1000
@@ -23,7 +33,7 @@
     "port": 4336,
     "levelWord": "level",
     "fieldTop": 0,
-    "levelCell": "",
+    "levelCell": "57",
     "place": "src/place.ts",
     "player": "src/play/player.js"
   },

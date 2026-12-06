@@ -41,7 +41,30 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
 - FCEUX and the kit agree on the capture's game: `npm run sync` → `off 0: first bad frame 106, bad
   frames 206 of 22068`, every one the single cell `$0041` (the spinning RNG above, read mid-spin
   at FCEUX's frame end), back the next frame. But that game is not the TAS (§2): the run for the
-  maps waits on a machine that plays the BizHawk movie through (a subagent's search).
+  maps waits on a machine that plays the BizHawk movie through.
+- **The search for one** (a subagent, ~30 min; `src/experiments/d-grid.ts`, `rng-shift.ts`,
+  `course.ts`, `rng-*.ts`, `nmi-*.ts`, `lag-cmp.ts`; results in `runs/`, not kept):
+  - Only the RNG's low 4 bits matter (read through `$E25C`: `$EBF1`/`$EDB1` `AND #$0F`, `$F9E8`
+    `AND #$03`): the spin count mod 16.
+  - The NMI handler waits for sprite 0 every frame (`$DF50` BVS / `$DF55` BVC on `$2002`), which ties
+    each frame back to the hit: DMA length and frame length hardly move the count. Only the power-on
+    frames 0-22 (1 168 spins) have no such wait, so most of NesHawk's difference is one offset at
+    power-on.
+  - Best found, now in game.json: the kit's defaults + `seed` `$41` = `$FC` when `$DE63` first runs
+    (12 steps from 0). The run plays stage 1-1 to its boss (5 kills, camera x `$1FE9` at 3 000) and
+    loses its first life at **3 269**, in the boss fight. A further shift (+3 at 2 700, +4 at
+    2 900/3 000) kills the boss and starts stage 1-2 (`$57` = 1) by ~4 000, then the run sticks at
+    x ~`$0A07` from ~5 000-6 000 and dies at 11 000-15 600: FCEUX's sprite-0/`$2002` timing is near
+    NesHawk's but not the same, and drifts.
+  - Lag frames are not the cause (459 of the first 900 lag alike on every machine tried); LEAD=1 and
+    offset 0 are right.
+  - Ruled out (each with the 16 RNG offsets): `sprite0Dot` −15/−12, a machine with every FCEUX timing
+    flag off, `fceuxClock` off + DMA parity — all die at 905; `dmaCycles` 513/514 and DMA by parity
+    reach 2 600 only stuck at the cliff x `$0A77`. (The DMA-parity flag tried was taken out of the
+    kit again: it cured nothing.)
+  - Next, if wanted: a console-accurate `$2002`/sprite-0 model in the kit behind a new flag (hit at
+    dot x+1/x+2, `$2002` read on BIT's last cycle, the flag cleared at line 261 dot 1, the odd-frame
+    dot skipped only while rendering), its alignment searched with the 16 offsets.
 
 ## 4. The levels in the cartridge
 
