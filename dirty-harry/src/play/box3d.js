@@ -258,30 +258,88 @@ export function corridorBox(img) {
   while (X1 > X0 && m.line[X1 - 1] !== backTop) X1--;
   if (X1 - X0 < 16) return null;
   // The hall's side walls are the short slants next to the front wall (16-32 px); a corner further in
-  // is a passage going back (drawn on the back wall), so the slant is taken as 16 px there.
+  // is a passage going back, so the hall's own slant is taken as 16 px there.
   if (X0 - LF > 40) X0 = LF + 16;
   if (RF - X1 > 40) X1 = RF - 16;
   const foot = mode(m.first.slice(X0, X1));
   const front = Math.max(...m.last.slice(LF, RF));
   const kL = X0 - LF, kR = RF - X1;
-  const W = RF - LF, H = front - frontTop, D = Math.min(64, 2 * Math.max(kL, kR, 12));
-  const el = makeBox(p, {
-    bx: LF, by: frontTop, W, H, D,
-    back: [[X0, backTop], [X1, backTop], [X1, foot], [X0, foot]],
-    left: kL > 0 ? [[LF, frontTop], [X0, backTop], [X0, foot], [LF, foot + kL]] : null,
-    right: kR > 0 ? [[X1, backTop], [RF, frontTop], [RF, foot + kR], [X1, foot]] : null,
-    floorQuad: [[X0, foot], [X1, foot], [X1 + (front - foot), front], [X0 - (front - foot), front]],
-    floor: m.floor,
-  });
-  el.style.transform = '';
+  const W = RF - LF, H = front - frontTop, D1 = Math.min(64, 2 * Math.max(kL, kR, 12));
+  // The back plane's x in the box for a picture column (the hall's back corners X0, X1 at 0 and W).
+  const xb = (px) => ((px - X0) * W) / (X1 - X0);
+
+  // The passages going back (the stairwells): runs of columns where the floor shows higher than the
+  // back wall's foot. In each, the far wall is the run's highest floor; its walls run from the back
+  // plane's opening to the far wall's corners; one in a corner carries the hall's side wall on back.
+  // Its depth from the picture: the far wall as wide against the opening as the scale there against
+  // the back plane's (a straight tunnel), the scale ∝ 1 / distance, the front plane at scale 1.
+  const passages = [];
+  for (let x = LF, run = null; x <= RF; x++) {
+    const deep = x < RF && m.first[x] >= 0 && m.first[x] <= foot - 4;
+    if (deep) run ? (run.b = x) : (run = { a: x, b: x });
+    if ((!deep || x === RF) && run) {
+      if (run.b - run.a >= 10) passages.push(run);
+      run = null;
+    }
+  }
+  const s1 = (X1 - X0) / W;
+  const Z0 = s1 < 0.98 ? D1 / (1 / s1 - 1) : 160;
+  for (const ps of passages) {
+    const fmin = Math.min(...m.first.slice(ps.a, ps.b + 1).filter((y) => y >= 0));
+    const far = [];
+    for (let x = ps.a; x <= ps.b; x++) if (m.first[x] >= 0 && m.first[x] <= fmin + 2) far.push(x);
+    ps.fa = far[0];
+    ps.fb = far[far.length - 1] + 1;
+    ps.farTop = mode(m.line.slice(ps.fa, ps.fb));
+    ps.farFoot = fmin;
+    ps.cornerL = ps.a - LF <= kL + 8;
+    ps.cornerR = RF - (ps.b + 1) <= kR + 8;
+    ps.pa = ps.cornerL ? X0 : ps.a;
+    ps.pb = ps.cornerR ? X1 : ps.b + 1;
+    const s2 = (s1 * (ps.fb - ps.fa)) / Math.max(1, ps.pb - ps.pa);
+    ps.D2 = Math.min(400, Math.max(D1 + 32, Z0 * (1 / s2 - 1)));
+  }
+
+  const box = document.createElement('div');
+  box.className = 'box3d';
+  box.style.transform = `translate3d(${LF}px, ${frontTop}px, 0)`;
+  const put = (c, t) => ((c.style.transform = t), box.append(c));
+  const cornerL = passages.find((s) => s.cornerL), cornerR = passages.find((s) => s.cornerR);
+  // The back wall: the back plane less the passages' openings.
+  let from = X0;
+  for (const ps of [...passages].sort((a, b) => a.pa - b.pa)) {
+    if (ps.pa - from >= 2) put(unwarp(p, [[from, backTop], [ps.pa, backTop], [ps.pa, foot], [from, foot]], xb(ps.pa) - xb(from), H), `translate3d(${xb(from)}px, 0, ${-D1}px)`);
+    from = Math.max(from, ps.pb);
+  }
+  if (X1 - from >= 2) put(unwarp(p, [[from, backTop], [X1, backTop], [X1, foot], [from, foot]], xb(X1) - xb(from), H), `translate3d(${xb(from)}px, 0, ${-D1}px)`);
+  put(unwarp(p, [[X0, foot], [X1, foot], [X1 + (front - foot), front], [X0 - (front - foot), front]], W, D1, m.floor), `translate3d(0, ${H}px, ${-D1}px) rotateX(90deg)`);
+  // The hall's side walls, or the long ones a corner passage carries back to its far wall.
+  if (cornerL) put(unwarp(p, [[LF, frontTop], [cornerL.fa, cornerL.farTop], [cornerL.fa, cornerL.farFoot], [LF, foot + kL]], cornerL.D2, H), 'rotateY(90deg)');
+  else if (kL > 0) put(unwarp(p, [[LF, frontTop], [X0, backTop], [X0, foot], [LF, foot + kL]], D1, H), 'rotateY(90deg)');
+  if (cornerR) put(unwarp(p, [[cornerR.fb, cornerR.farTop], [RF, frontTop], [RF, foot + kR], [cornerR.fb, cornerR.farFoot]], cornerR.D2, H), `translate3d(${W}px, 0, ${-cornerR.D2}px) rotateY(-90deg)`);
+  else if (kR > 0) put(unwarp(p, [[X1, backTop], [RF, frontTop], [RF, foot + kR], [X1, foot]], D1, H), `translate3d(${W}px, 0, ${-D1}px) rotateY(-90deg)`);
+  // Each passage: its floor, its far wall, its own side walls (those not carried by the hall's).
+  for (const ps of passages) {
+    const a = xb(ps.pa), b = xb(ps.pb), w = b - a, d = ps.D2 - D1;
+    put(unwarp(p, [[ps.fa, ps.farFoot], [ps.fb, ps.farFoot], [ps.pb, foot], [ps.pa, foot]], w, d, m.floor), `translate3d(${a}px, ${H}px, ${-ps.D2}px) rotateX(90deg)`);
+    put(unwarp(p, [[ps.fa, ps.farTop], [ps.fb, ps.farTop], [ps.fb, ps.farFoot], [ps.fa, ps.farFoot]], w, H), `translate3d(${a}px, 0, ${-ps.D2}px)`);
+    if (!ps.cornerL) put(unwarp(p, [[ps.pa, backTop], [ps.fa, ps.farTop], [ps.fa, ps.farFoot], [ps.pa, foot]], d, H), `translate3d(${a}px, 0, ${-D1}px) rotateY(90deg)`);
+    if (!ps.cornerR) put(unwarp(p, [[ps.fb, ps.farTop], [ps.pb, backTop], [ps.pb, foot], [ps.fb, ps.farFoot]], d, H), `translate3d(${b}px, 0, ${-ps.D2}px) rotateY(-90deg)`);
+  }
+
   const g = document.createElement('div');
   g.className = 'box3d';
-  const inside = el;
-  inside.style.transform = `translate3d(${LF}px, ${frontTop}px, 0)`;
-  g.append(inside);
+  g.append(box);
   if (LF > 0) g.append(flat(p, 0, 0, LF, p.h));
   if (RF < p.w) g.append(flat(p, RF, 0, p.w - RF, p.h));
   if (front + 1 < p.h) g.append(flat(p, LF, front + 1, RF - LF, p.h - front - 1));
+  // For the scene's stairs: the floor's line and depth, and each passage's span and depth, in the
+  // picture's own coordinates (x from its left, y from its top, z 0 at the front).
+  g.meta = {
+    floorY: frontTop + H,
+    D1,
+    passages: passages.map((s) => ({ x0: LF + xb(s.pa), x1: LF + xb(s.pb), D2: s.D2 })),
+  };
   return g;
 }
 

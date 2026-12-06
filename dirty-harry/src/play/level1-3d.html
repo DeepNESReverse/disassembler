@@ -10,7 +10,8 @@
   floor over floor by their stairs, the offices behind the corridors' doors, the street's rooms behind
   theirs, the sewer under the street — each piece of maps.json's "Level 1" moved to its place in
   out/levels/level1-3d.json (src/level1-3d.ts, from the cartridge's door, stair and pipe tables), the
-  links between them drawn as lines. No run: no TAS of the game exists (noRun).
+  links between them drawn as lines — the stairs as flights of steps from the corridors' passages, cut
+  open into tunnels (box3d.js). No run: no TAS of the game exists (noRun).
 -->
 </head>
 <body>
@@ -55,6 +56,7 @@
   style.textContent = BOX_CSS;
   document.head.append(style);
   let boxed = 0, kept = [];
+  const metaOf = new Map();
   for (const p of pieces) {
     const kind = /level-1-(office|corridor)-/.exec(p.id)?.[1];
     // Corridor piece 45 is no corridor (no record leads there: rooms.ts), it stays flat.
@@ -76,6 +78,7 @@
     wrap.append(b);
     world.append(wrap);
     p.im.style.display = 'none';
+    if (b.meta) metaOf.set(p.id, b.meta);
     boxed++;
   }
   console.log(`boxes: ${boxed}; flat: ${kept.join(' ')}`);
@@ -84,7 +87,7 @@
   const COLOUR = { door: '#4cc9f0', room: '#4cc9f0', stairs: '#f9c74f', office: '#90be6d', manhole: '#f94144', pipe: '#f8961e' };
   const z = (id) => plan.pieces[id]?.z ?? 0;
   for (const l of plan.links ?? []) {
-    if (!plan.pieces[l.from] || !plan.pieces[l.to]) continue;
+    if (!plan.pieces[l.from] || !plan.pieces[l.to] || l.kind === 'stairs') continue;
     const a = [X(l.fx), Y(l.fy), z(l.from)], b = [X(l.tx), Y(l.ty), z(l.to)];
     const [dx, dy, dz] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
     const h = Math.hypot(dx, dz), len = Math.hypot(dx, dy, dz);
@@ -99,6 +102,56 @@
     });
     world.append(line);
   }
+
+  // The stairs: each flight (the two records between a pair of corridor floors, one each way) one
+  // ribbon of steps — from the lower floor's passage's far end (its tunnel, where the stairs go up)
+  // or, with no passage there, from behind its back wall, up to behind the upper floor's back wall
+  // where the flight lands. No stairs are drawn in the game: the steps (the walls' two greys, 8 px a
+  // step) stand for the link, as the lines do.
+  const P = (id) => plan.pieces[id];
+  const flights = new Map();
+  for (const l of plan.links ?? []) {
+    if (l.kind !== 'stairs' || !P(l.from) || !P(l.to)) continue;
+    const k = [l.from, l.to].sort().join(' ');
+    if (!flights.has(k)) flights.set(k, { ids: [l.from, l.to].sort(), xs: new Map() });
+    const f = flights.get(k);
+    for (const [id, x] of [[l.from, l.fx], [l.to, l.tx]]) f.xs.set(id, [...(f.xs.get(id) ?? []), x - P(id).x]);
+  }
+  const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  let drawn = 0;
+  for (const f of flights.values()) {
+    const [lo, up] = [...f.ids].sort((a, b) => P(b).y - P(a).y);
+    const ml = metaOf.get(lo), mu = metaOf.get(up);
+    if (!ml || !mu) continue;
+    const lx = mean(f.xs.get(lo)), ux = mean(f.xs.get(up));
+    const ps = ml.passages.find((s) => lx >= s.x0 - 24 && lx <= s.x1 + 24);
+    const a0 = ps ? [(ps.x0 + ps.x1) / 2, ml.floorY, -ps.D2 + 16] : [lx, ml.floorY, -ml.D1 - 16];
+    const b0 = [ux, mu.floorY, -mu.D1 - 16];
+    const A = [X(P(lo).x + a0[0]), Y(P(lo).y + a0[1]), P(lo).z + a0[2]];
+    const B = [X(P(up).x + b0[0]), Y(P(up).y + b0[1]), P(up).z + b0[2]];
+    const [dx, dy, dz] = [B[0] - A[0], B[1] - A[1], B[2] - A[2]];
+    const len = Math.hypot(dx, dy, dz), wide = 40;
+    if (len < 1) continue;
+    const steps = document.createElement('canvas');
+    steps.width = wide;
+    steps.height = Math.max(8, Math.round(len));
+    const sc = steps.getContext('2d');
+    for (let y = 0; y < steps.height; y += 8) {
+      sc.fillStyle = (y / 8) % 2 ? 'rgb(84,84,84)' : 'rgb(160,162,160)';
+      sc.fillRect(0, y, wide, 8);
+    }
+    steps.title = `stairs ${lo} → ${up}`;
+    // Its +y onto A → B (about x by the climb, then about y by the heading), its width level across.
+    const psi = Math.atan2(dx, dz), theta = Math.atan2(Math.hypot(dx, dz), dy);
+    const ox = (-wide / 2) * Math.cos(psi), oz = (wide / 2) * Math.sin(psi);
+    Object.assign(steps.style, {
+      position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', imageRendering: 'pixelated', backfaceVisibility: 'visible',
+      transform: `translate3d(${A[0] + ox}px, ${A[1]}px, ${A[2] + oz}px) rotateY(${psi}rad) rotateX(${theta}rad)`,
+    });
+    world.append(steps);
+    drawn++;
+  }
+  console.log(`stair flights: ${drawn} of ${flights.size}`);
 </script>
 </body>
 </html>

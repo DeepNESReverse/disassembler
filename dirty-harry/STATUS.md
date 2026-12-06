@@ -173,6 +173,18 @@ view, and a side wall's back part stretches few pixels — left so (the user's c
   slants next to the front wall (taken as 16 px where a passage going back is further in — the
   passages stay drawn on the back wall); depth at most 64 px. Piece 45 (no corridor) stays flat.
 
+**Passages and stairs** (the user, 2026-12-06; trial `src/play/stairs-proto.html`): a corridor floor's
+passages going back — the stairwells — are found as runs of columns where the floor shows higher than
+the back wall's foot (at least 4 rows, 10 columns); the far wall is the run's highest floor, the
+passage's walls run from the back plane's opening to its corners, and one in a corner carries the
+hall's side wall on back (corridor 04: the left wall from x 64 to the far wall at x 96). Each is cut out
+of the back wall and stands as a tunnel: its depth from the picture, the far wall as wide against the
+opening as the scale there (a straight tunnel; scale ∝ 1/distance), at most 400. Each flight (the two
+stairs records between a pair of floors, one each way) is one ribbon of steps from the lower floor's
+tunnel's far end (or from behind its back wall where no passage is near the flight) up to behind the
+upper floor's back wall where it lands; the stairs' lines are no longer drawn. No stairs are drawn in
+the game: the steps (the walls' two greys) stand for the link. 24 flights.
+
 ## 5. The maps against the game
 
 **The format** (`src/level.ts`, `src/render.ts`): a map column is 16 px, two bytes (the top strip id and the
