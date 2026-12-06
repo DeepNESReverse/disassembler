@@ -30,7 +30,8 @@
     "levelCell": "ee",
     "place": "src/place.ts",
     "player": "src/play/player.js",
-    "chrRam": true
+    "chrRam": true,
+    "fieldLines": 192
   },
   "finish": {
     "previews": {

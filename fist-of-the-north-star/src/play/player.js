@@ -9,7 +9,7 @@ import { ppuRun, sectionTicks, fetchJson, SECTION_TICKS_CSS, LEVELS, PUBLIC } fr
 const MAPS = (await fetchJson('maps.json')).levels;
 const MARKS = await fetchJson('run-marks.json');
 // The field: the lines under the status bar (game.json maps.fieldTop) — change both numbers.
-const run = ppuRun({ top: 0, h: 240 });
+const run = ppuRun({ top: 48, h: 192 }); // the field: lines 48-239, under the status bar (STATUS §4)
 
 const page = mountRunPage({
   title: 'Fist of the North Star',
