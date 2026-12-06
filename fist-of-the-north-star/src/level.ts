@@ -149,3 +149,37 @@ export function chr(s: Stage): Uint8Array {
   out.set(PRG.subarray(src, src + 0x800), 0x800);
   return out;
 }
+
+/**
+ * The stage's sections (`$2D`, `$D3FE`): per section the camera's pages from `$1C` + 1 to `$1D`
+ * (table `$D41A[$EE]`, a pair a section; `$FF` = from page 0). A section is the route's pixels
+ * [(lo + 1) × 256, (hi + 1) × 256); together they are the whole route (stage 2: 10 sections,
+ * 64 halves; stage 6: 7, 116).
+ */
+export interface Section { k: number; from: number; to: number }
+export function sections(n: number): Section[] {
+  const p = fixedWord(0xd41a + 2 * n);
+  const next = fixedWord(0xd41a + 2 * (n + 1));
+  const count = Math.max(1, (next - p) / 2);
+  return Array.from({ length: count }, (_, k) => {
+    const lo = fixed(p + 2 * k), hi = fixed(p + 2 * k + 1);
+    return { k, from: lo === 0xff ? 0 : (lo + 1) * 256, to: (hi + 1) * 256 };
+  });
+}
+
+/**
+ * The stairs and doors (`$E1F7`): a list a stage at `$E359[$EE]` (none for `$EE` 0, 3, 4: `$E20A`),
+ * 4 bytes each — the page and x where it stands, the section it leads to, its kind (`$E0`: 0 up —
+ * the hero leaves the field's top, `$32` < `$2F`; 1 down — its bottom, `$32` ≥ `$F0`; 2 a door —
+ * Up held, `$E287`); `$FF` ends it. Where it leads (`$E2A0`): `$E305[$EE]`, 2 bytes an entry, the
+ * camera's page (`$27`, `$28` = page × 2) and the hero's screen x (`$30`); `$2D` = the section.
+ */
+export interface Stair { i: number; x: number; to: number; kind: 0 | 1 | 2; page: number; heroX: number }
+export function stairs(n: number): Stair[] {
+  if (n === 0 || n === 3 || n === 4 || n > 6) return [];
+  const list = fixedWord(0xe359 + 2 * n), dest = fixedWord(0xe305 + 2 * n);
+  const out: Stair[] = [];
+  for (let i = 0, a = list; fixed(a) !== 0xff && i < 64; i++, a += 4)
+    out.push({ i, x: fixed(a) * 256 + fixed(a + 1), to: fixed(a + 2), kind: fixed(a + 3) as 0 | 1 | 2, page: fixed(dest + 2 * i), heroX: fixed(dest + 2 * i + 1) });
+  return out;
+}

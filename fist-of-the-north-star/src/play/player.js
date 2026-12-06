@@ -23,8 +23,14 @@ const page = mountRunPage({
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
   runName: 'the TAS',
-  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'The TAS (TASVideos …), played in FCEUX and replayed here frame for frame' },
+  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by Alyosha & Kaylee (TASVideos 2873M), played in FCEUX and replayed here frame for frame' },
   css: SECTION_TICKS_CSS,
-  onPick: () => setTimeout(() => sectionTicks(page, MARKS)),
+  onPick: () => setTimeout(() => sectionTicks(page, MARKS, tickNames)),
 });
-sectionTicks(page, MARKS);
+// A stage laid out floor over floor (src/layout.ts): its sections' names on the slider's marks.
+const tickNames = {
+  word: 'section',
+  name: (k) => MAPS[page.cur - 1]?.sections?.[k] ?? `section ${k + 1}`,
+  short: (k) => { const s = MAPS[page.cur - 1]?.sections?.[k]; return s ? (s.startsWith('room') ? `R${s.slice(5)}` : s === 'ground floor' ? 'G' : s[0]) : `${k + 1}`; },
+};
+sectionTicks(page, MARKS, tickNames);

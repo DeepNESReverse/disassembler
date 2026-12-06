@@ -80,6 +80,27 @@ table `$803A`, record `$EE`; the stills at the cards: frames 3030 / 6560 / 9540 
 - The camera: `$27:$26` is the field's left edge in the world (± 2 px); check.ts and place.ts use the
   scroll of line 48 against `$28`. The hero: `$30` (screen x of his middle), `$32` (his bottom).
 
+### 4a. Floors and rooms (2026-12-06, the user: Gayler's City Group and Jakko's Army as the game walks them)
+
+- **Sections** (`$2D`): the camera's pages per section, `$D41A[$EE]` → pairs (`$1C`, `$1D`), the
+  camera from page `$1C`+1 to `$1D` (`$D3EF`/`$D3FE`); together the whole route. Stage 2: 10
+  (halves 0-12, 12-16, 16-20, 20-36, 36-40, 40-44, 44-56, 56-60, 60-62, 62-64); stage 6: 7
+  (0-22, 22-44, 44-66, 66-88, 88-108, 108-112, 112-116). Stages 3, 5, 7 have 3 each; 1, 4, 8 one.
+- **Stairs and doors** (`$E1F7`): `$E359[$EE]` → 4 bytes each, the page and x, the section it leads
+  to, the kind (0 up: the hero leaves the field's top, `$32` < `$2F`; 1 down: the bottom, `$32` ≥
+  `$F0`; 2 a door: Up held); none for `$EE` 0, 3, 4. Where it leads (`$E2A0`): `$E305[$EE]`, the
+  camera's page (`$27`, `$28` = × 2) and the hero's x (`$30`); `$2D` = the section. Stage 2: 14
+  stairs (up 1-2-3, down 3-2-1-0 on the far side, up to a short 1st floor at the end) and 4 doors
+  to the two red rooms (60-61 from the ground floor, 62-63 from the 1st); stage 6: 4 stairs up,
+  and 4 doors to two brick rooms (108-111 from the 2nd floor, 112-115 from the 3rd). Stage 3 has 3
+  doors, stage 7 one stair up and one down (laid out as strips still).
+- **The layout** (`src/layout.ts`, stages 2 and 6): a piece a section; up = a floor higher, down =
+  lower; across, the stair's two ends one over the other (the stair up's x on A under the stair
+  down back's x on B: the staircases join as switchbacks, checked by eye on stage 2's left tower);
+  the rooms below the ground, a row each, under their door. Stage 2: 4368×1216; stage 6: 13280×1408.
+  The pieces `stage-01-s<k>.png`, `stage-05-s<k>.png`. place.ts: the camera's section → its piece.
+- The rooms the run never shows (§4's table) are these door rooms: the TAS takes no door.
+
 ## 5. Published on the local xrom (not pushed)
 
 `finish.mjs`: public/maps (take.pack.gz 196 KB, the 8 maps repacked 312 → 120 KB), previews (run.mp4
