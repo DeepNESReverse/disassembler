@@ -193,4 +193,42 @@ VRAM queue, with the instruction that filled the queue slot.
   debug pad (`$05CF` set, B+Select: `$FD98`, scene + 1 up to 14) are the only ways found to them.
 - **Levels 2-6 do not end** under visit.ts (no level-end entry matched yet: `$E4B0`, `$E51C`, `$E561`,
   `$E600`, `$E857`, `$E96A`, `$EA6D`); level 2 is fully scrolled at 768, level 5 waits at camera 0.
-- The levels' names (the user sets them), VGMaps copies (finish.mjs), and the cave maps' place.
+- The cave maps' place (scenes 7-14).
+
+## 7. Names, publication
+
+- **The names** (`src/maps.ts` `NAMES`): the game never titles a level; each briefing (ASCII, the
+  pointers at PRG `02833`) names the place, and the briefings call the levels missions ("MISSION
+  BRIEFING", "NEXT MISSION"; game.json `maps.levelWord` "mission"). 1 The Pier (`02C75` "RID THE PIER"),
+  2 The Small Dock (`02D16` "A BACKUP BOAT IS HIDDEN IN THE SMALL DOCK"), 3 Technopolis (`02DB7`
+  "TECHNOPOLIS NEEDS YOUR HELP", and the TECHNOPOLIS sign in the map), 4 The Drug Satellite (`02E58`
+  "DESTROY HIS DRUG SATELLITE ON THE WAY"), 5 The Hitech Center (`02EF9` "PITBULL'S EVIL HITECH
+  CENTER"), 6 The Control Center (`02F9A` "DESTROY THE CONTROL CENTER").
+- **finish.mjs** (2026-12-06): maps only (no pack), public, repack, the maps card (game.json
+  `finish.previews.mapsCard`), art from `~/xrom/scripts/game-art.mjs raid-2020 --rom …` (the library has
+  the .nes alone), the tile, VGMaps copies (6 maps, `posts/vgmaps/xrom-maps-raid-2020.zip`), games.ts /
+  es / ru, build, seo-check 0 errors. Checked on local xrom :4100 (`/games/raid-2020`, `/maps`: every
+  picture 200; `run-marks.json` 404 as on every maps-only game). xrom commit `3777580`, not pushed.
+
+## Debt
+
+- **Run**: no TAS of Raid 2020 exists (TASVideos: no game entry, no publication, no submission;
+  2026-12-06), so no capture, no sync and no Run chapter.
+- **The walk**: level 3 past camera 637 (the pit), levels 2-6 to their ends (§6 Open).
+- **Objects (§5 of /game-v2)** and **hacks (§6)**: not done.
+- `~/xrom/scripts/game-art.mjs`' raid-2020 recipe is in the working tree only: the file's committed
+  version predates the recipes it sits among (other games' uncommitted work); commit it with them.
+
+## Cost (/game-v2, maps only; 2026-12-06)
+
+Measured from the transcripts (turns = model calls, context = tokens read per call).
+
+| Part | Turns | Mean / peak context | Tokens read | Output |
+|---|---|---|---|---|
+| Main session (the link to the xrom commit) | 102 | 153k / 201k | 15.7 M | 45k |
+| Subagent: into the levels, RAM, visit.ts | 128 | 150k / 228k | 19.3 M | 85k |
+| Subagent: decode, render, check | 89 | 150k / 215k | 13.4 M | 75k |
+| **All** | **319** | | **48.4 M** | **205k** |
+
+About $14-16 at COST.md's ratio of dollars to tokens read ($0.28-0.32 per million). Wall clock 51 min
+from the link to the xrom commit, no user answers needed (19:11-20:02 UTC).
