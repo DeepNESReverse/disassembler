@@ -104,8 +104,12 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
 ### Open (the effort cap was reached here)
 
 - **Levels 2-6 are entered but not finished** by visit.ts (`--max` frames, no end): level 2 stops at
-  camera 768 (hero x `$E0`: the "small dock"? no `door` known), level 3 at 637 (hero stuck at x `$8E`,
-  a gap in the street — a jump, A?), level 4's camera moves both ways (0-506, `$03E2/$03FC` may not be
+  camera 768 (hero x `$E0`: the "small dock"? no `door` known), level 3 at 637: **the street has pits**
+  — the hero's feet `$05E1` (= y + `$20`) reach the level's floor limit `$050C` (`$C1` on level 3) at
+  hero x `$8E`, y `$A1`, the fall test `$DC4B` calls `$DF13`, and with the death skipped he stays in the
+  pit, no pad moves him (`level-end-try.ts 1900 400 … --level 3`); without help he dies first at
+  camera 397 (lives 3 → 2, the level restarts at camera 0: `visit.ts 3 --mortal --cells 505,5e1,50c`).
+  The walk must jump there (A untried) or the fall test be skipped as well, level 4's camera moves both ways (0-506, `$03E2/$03FC` may not be
   its camera: a shooter), level 5 starts at camera 1 536 (page 6) and moves 8 px (rooms behind its EXIT
   doors?), level 6 stays at 0 (one screen). Each level's end entry (`$E4B0`, `$E51C`, `$E561`,
   `$E600`, `$E857`, `$E96A`, `$EA6D`) is to be matched to its level.
