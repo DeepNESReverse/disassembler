@@ -92,14 +92,16 @@ function shadeAt(f) {
   });
   level.records.forEach((_, i) => imgs[i] && (imgs[i].style.filter = dark.has(i) ? 'brightness(0.45)' : ''));
 }
-// Levels the run shows as a 3D scene (the workshop's; the scenes are not on xrom yet): the scene's page
-// in a frame over the map (?remote), fed the run's frame each time one is drawn — the main run turns
+// Levels the run shows as a 3D scene: the scene's page (the workshop's src/play/*-3d.html; on xrom
+// the maps folder's 3d/, src/public-3d.ts) in a frame over the map (?remote), fed the run's frame each time one is drawn — the main run turns
 // into the 3D scene there; the "3D" switch in the header puts the flat map back.
-const SCENES = { 'Los Angeles, 1984': 'la-3d.html', 'The police station': 'police-3d.html' };
+const SCENES = PUBLIC
+  ? { 'Los Angeles, 1984': '3d/la.html', 'The police station': '3d/index.html' }
+  : { 'Los Angeles, 1984': '/src/play/la-3d.html', 'The police station': '/src/play/police-3d.html' };
 const scenes = {};
 let show3d = true;
 function sceneAt(f) {
-  const file = PUBLIC ? null : SCENES[MAPS[page.cur - 1]?.label];
+  const file = SCENES[MAPS[page.cur - 1]?.label];
   // The 3D switch only on a level that has a scene.
   const sw = document.getElementById('v3d');
   if (sw) sw.style.display = file ? '' : 'none';
@@ -108,7 +110,7 @@ function sceneAt(f) {
   let fr = scenes[file];
   if (!fr) {
     fr = document.createElement('iframe');
-    fr.src = `/src/play/${file}?remote`;
+    fr.src = `${file}?remote`;
     Object.assign(fr.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', border: '0', zIndex: 5, background: 'var(--bg, #111)' });
     document.getElementById('mapBox').append(fr);
     scenes[file] = fr;
@@ -116,7 +118,7 @@ function sceneAt(f) {
   if (f !== undefined) fr.contentWindow?.postMessage({ xromFrame: f }, '*');
 }
 run.onFrame = (f) => (shadeAt(f), sceneAt(f));
-if (!PUBLIC) {
+{
   const b = document.createElement('button');
   b.id = 'v3d';
   b.textContent = '3D';

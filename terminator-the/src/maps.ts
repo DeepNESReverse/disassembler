@@ -91,14 +91,15 @@ const TOP_X = SHOP_X + tile(1240 - 48);
 // building like a П (the user, 2026-12-05): each hall screen is a passage between the same door of
 // the two copies — its left end at the door of the left copy, its right end at that door of the
 // right copy, 1536 px on (the user's own run: 1456 ↔ 2992 the portraits, 1184 ↔ 2720 the lift, 672 ↔
-// 2208 the burning door; frames 8 736-24 440 of 2026-12-05T19-40-46-968Z.jsonl). Drawn: the right copy
-// on top, the left copy at the bottom, its doors under the right copy's; each passage between them,
-// centred over its door; the three rooms over all (their doors not seen yet: placed by the seams).
+// 2208 the burning door; frames 8 736-24 440 of 2026-12-05T19-40-46-968Z.jsonl). Drawn as the 3D
+// scene stands them (the user, 2026-12-06): the right copy — the one the level starts in, the scene's
+// front wall — at the bottom, the left copy (the back wall) on top, its doors over the start's; each
+// passage between them, centred over its door; the three rooms over all.
 const DOORS = [1456, 1184, 672];
 const POLICE: Item[] = [
-  { rec: 13, cols: [192, 384], x: 0, y: 0 },
+  { rec: 13, cols: [0, 192], x: 0, y: 0 },
   ...DOORS.map((d, k) => ({ rec: 13, cols: [384 + 32 * k, 416 + 32 * k] as [number, number], x: tile(d - 128), y: 208 })),
-  { rec: 13, cols: [0, 192], x: 0, y: 416 },
+  { rec: 13, cols: [192, 384], x: 0, y: 416 },
   ...[0, 1, 2].map((k) => ({ rec: 13, cols: [480 + 32 * k, k === 2 ? 580 : 512 + 32 * k] as [number, number], x: 768 + 256 * k, y: -208 })),
 ];
 

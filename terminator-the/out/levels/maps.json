@@ -413,8 +413,8 @@
    ],
    "cols": [
     [
-     192,
-     384
+     0,
+     192
     ],
     [
      384,
@@ -429,8 +429,8 @@
      480
     ],
     [
-     0,
-     192
+     192,
+     384
     ],
     [
      480,
@@ -470,9 +470,9 @@
    "h": 832,
    "pieces": [
     {
-     "id": "record-0d-1536",
+     "id": "record-0d-0",
      "label": "The police station",
-     "src": "record-0d-1536.png",
+     "src": "record-0d-0.png",
      "x": 0,
      "y": 208,
      "w": 1536,
@@ -506,9 +506,9 @@
      "h": 208
     },
     {
-     "id": "record-0d-0",
+     "id": "record-0d-1536",
      "label": "The police station",
-     "src": "record-0d-0.png",
+     "src": "record-0d-1536.png",
      "x": 0,
      "y": 624,
      "w": 1536,
