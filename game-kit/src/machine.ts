@@ -58,6 +58,13 @@ export interface MachineOptions {
   dmaCycles: number;
   /** The random seed put in place the first time `seed.at` runs (Terminator 2: at `$A52D`, cells `$06FC/$06FD` = 02/02). */
   seed: { at: number; cells: number[]; values: number[] } | null;
+  /**
+   * The pads as FCEUX reads them (`ReadGP`): each `$4016/$4017` read takes its bit from the pad as
+   * it is at that read, counted from the strobe's falling edge — not from a copy latched at the
+   * strobe. With `run.padsAt: 240` (the movie's pad from FCEUX's frame start): a pad read that
+   * straddles line 240 gets the old pad's low bits and the new pad's high ones (Fist of the North Star).
+   */
+  livePad: boolean;
 }
 
 /** Predator's machine (STATUS §3: 23 of 48 619 frames one cell off and back). */
@@ -81,6 +88,7 @@ export const DEFAULTS: MachineOptions = {
   preDot: 256,
   dmaCycles: 512,
   seed: null,
+  livePad: false,
 };
 
 /** The environment's overrides: `OPEN_BUS=1`, `FCEUX_CLOCK=0`, `SPRITE0_DOT=line`, … (the names the games used). */
@@ -97,6 +105,7 @@ function fromEnv(): Partial<MachineOptions> {
     ['fceuxClock', bool('FCEUX_CLOCK')],
     ['fceuxFrame', bool('FCEUX_FRAME')],
     ['dmcStall', bool('DMC_STALL')],
+    ['livePad', bool('LIVE_PAD')],
     ['loopyY', bool('LOOPY_Y')],
     ['lazyClear', bool('LAZY_CLEAR')],
     ['flagLead', num('FLAG_LEAD')],
@@ -164,6 +173,10 @@ export class Machine {
   buttons2 = 0;
   private pad2 = 0;
   private strobe2 = 0;
+  /** `livePad`: the reads since the strobe fell, per pad (FCEUX's `joy_readbit`), and the last strobe written. */
+  private padBit1 = 0;
+  private padBit2 = 0;
+  private padStrobe = 0;
   /**
    * Called at the start of line 240, where FCEUX's frame starts: a game that reads the pad in its
    * main loop needs the movie's next pads from there (Front Line, movie frame 7444; Thexder's run).
@@ -230,6 +243,16 @@ export class Machine {
         v = 0x40 | (this.strobe2 ? this.buttons2 & 1 : this.pad2 & 1);
         if (!this.strobe2) this.pad2 = (this.pad2 >> 1) | 0x80;
       }
+      // FCEUX reads the pad live: Fist of the North Star reads it in its main loop until two reads
+      // agree, and on movie frame 6 885 the read straddled line 240, where FCEUX's next pad comes in
+      // (`run.padsAt: 240`): FCEUX's first pass got 0x90 (the new Up from the fifth bit on) and agreed
+      // on the second; a latched pad gave 0x80, then 0x90, a third pass — the main loop a pass late,
+      // and 39 frames on the NMI caught it a frame's work behind (DESYNC.md).
+      if (o.livePad && (a === 0x4016 || a === 0x4017)) {
+        const two = a === 0x4017;
+        const k = two ? this.padBit2++ : this.padBit1++;
+        v = (v & ~1) | (k < 8 ? ((two ? this.buttons2 : this.nes.buttons) >> k) & 1 : 1);
+      }
       if (ppuBus && a >= 0x2000 && a < 0x4000) {
         const r = a & 7;
         if (r === 2) v = (v & 0xe0) | (this.ppuLatch & 0x1f);
@@ -250,6 +273,8 @@ export class Machine {
       if (a === 0x4016) {
         this.strobe2 = v & 1;
         if (this.strobe2) this.pad2 = this.buttons2;
+        if (this.padStrobe & 1 && !(v & 1)) this.padBit1 = this.padBit2 = 0;
+        this.padStrobe = v;
       }
       if (a >= 0x4010 && a <= 0x4015) this.dmc.write(a, v);
       const p = this.ppu as unknown as { w: number; mask: number };

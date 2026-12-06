@@ -24,6 +24,7 @@ Read this only when sync.ts reports a desync. Find the first bad frame, then:
 | A raster split a row off after a mid-line `$2006` | `fixY: true`, `fixYDot: 253` (defaults) | Battletoads & Double Dragon (frame 42 209) |
 | A scroll Y of `$F0-$FF` (rows 30-31) draws the wrong rows; a sprite-0 wait never ends | `loopyY: true` (default) | TMNT (frame 701) |
 | The game reads its pad in the main loop and is off by a frame on some frames | game.json `run.padsAt: 240` (pads at FCEUX's frame start) | Front Line (frame 7 444), Thexder |
+| A main loop that runs over a frame (never idles) drifts off FCEUX by a few cycles where the pad changes, and tens of frames later the NMI catches it a frame's work behind (the scroll 2 px off); `padsAt: 240` alone makes it worse | `livePad: true` **with** `run.padsAt: 240` (FCEUX's `ReadGP`: every `$4016/$4017` read takes the pad as it is then, not a copy latched at the strobe; a read straddling line 240 gets the new pad's high bits). Find it with `frame-ends.ts` `DRIFT=1` (the first frame off 0) and a `CAPTURE_TRACE_REGS=1` trace of the pad loop | Fist of the North Star (`$D212`, read until two agree; frame 6 885: 13 419 → 111 of 26 547, all one cell) |
 | The movie has a soft reset (an `.fm2` row with `1` in its first field) | nothing: `softReset()` is pressed by Run and sync.ts | Bad Dudes (frame 5) |
 | Two-player movie | nothing: pad 2 is read from the movie (`buttons2`) | TMNT III, BT&DD |
 | Sprite DMA timing | `dmaCycles: 512` (default) | Bad Dudes |
