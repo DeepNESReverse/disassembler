@@ -120,3 +120,12 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
      `course.ts --shifts`: +3 at 2 700 or +4 at 2 900 reaches stage 1-2) — the TAS's route, but not a
      game the console plays; the page would have to say so.
 - **Objects** (§5) and **hacks** (§6): not started.
+
+## 7. On the local xrom (2026-12-06, maps only)
+
+- `finish.mjs`: public/maps/demon-sword (10 maps, 2052 KB → 748 KB with a palette), the VGMaps copies
+  (`posts/vgmaps/xrom-maps-demon-sword.zip`, 1.76 MB, made, not sent), the build, seo-check 0 errors.
+- The card art: `src/art.ts` → logo (the title's DEMON and SWORD on one line, power on, frame 900),
+  hero and cover (frame 400 of the TAS, stage 1-1), og.png; the maps card from game.json
+  `finish.previews.mapsCard` (stages 1-1, 2-2, 3-1, 3-2, 4). Year 1989 and Taito from the title
+  screen ("© 1989 TAITO AMERICA CORP.").
