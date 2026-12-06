@@ -153,6 +153,24 @@ overlap another goes a row further. Of the 110 records between stretches, 102 le
 stretch is on and 79 of those meet it to a column. Two groups: stretches 1-20 (from the street's
 first manholes) and 21-39, no pipe between them.
 
+**Every pipe on the machine** (`src/experiments/pipe-bot.ts` → `out/levels/pipes-checked.json`): into the
+sewer by the street's own manhole path (Up runs `$AFC5-$AFEC`, which enters `$DEA0` when the object under
+Harry is a manhole, `$043B,X` = $8B; the bot sets that byte at `$AFE5` and gives `$DEB0` street column
+$03A, record `$9BDD`), then for each of the 111 inner records Harry stood at its from column on a screen
+the game drew itself (one warp with the camera put to that column at `$E009`; moving the camera under
+him alone does not move what he climbs on) and Up and Down held from his rests. 108 records fired, each
+one way only (54 up, 54 down): 80 by a climb (`$C1C7`/`$C1F9`), 28 by a drop (Down where the game stood
+him steps him off into a shaft: the fall `$BCE2` past $B4, `$BD00`), the seven `$80` records down and
+the six with a partner at their column ($1A9 … $61D) up. 3 did not: $27A → $1A9 (a camera limit stands Harry at $27C, outside the ±1),
+$398 → $362 and $5D5 → $646 (no ladder or drop found either way). Harry's column after the warp is the
+record's to column in 105 of 108 (camera limits: $1A9 → $27C, $63F → $5D5; the end $6C4 → $6C3). 8
+directions differ from the map-edge guess (063→00c, 51b→43a, 617→5ab, 61d→5b1, 628→5bd, 631→5c6,
+680→61d, 68e→632); `sewer.ts` now takes the machine's direction where it has one. The offset rule:
+the table's from − to keeps all 110 reciprocal records cancelling exactly; Harry's measured columns
+(before − after) cancel 105 exactly, 107 within a column, and meet 82 — so the table's rule stays. The
+stretches' placement is unchanged (each join keeps its majority direction and shift); `meeting()` goes
+from 102 on the right side / 79 to a column to 110 / 84.
+
 ## 6. Debt
 
 - **No run**: no TAS of Dirty Harry exists (TASVideos, 2026-12-06), so no Run chapter, no take-pack, no
