@@ -2,7 +2,7 @@
  "levels": [
   {
    "n": 1,
-   "label": "Stage 1: Bask's County Capital",
+   "label": "Bask's County Capital",
    "stage": 0,
    "name": "Bask's County Capital",
    "card": [
@@ -20,7 +20,7 @@
    "pieces": [
     {
      "id": "stage-00",
-     "label": "Stage 1: Bask's County Capital",
+     "label": "Bask's County Capital",
      "src": "stage-00.png",
      "x": 0,
      "y": 0,
@@ -29,12 +29,12 @@
     }
    ],
    "next": [
-    "Stage 2: Gayler's City Group"
+    "Gayler's City Group"
    ]
   },
   {
    "n": 2,
-   "label": "Stage 2: Gayler's City Group",
+   "label": "Gayler's City Group",
    "stage": 1,
    "name": "Gayler's City Group",
    "card": [
@@ -51,7 +51,7 @@
    "pieces": [
     {
      "id": "stage-01",
-     "label": "Stage 2: Gayler's City Group",
+     "label": "Gayler's City Group",
      "src": "stage-01.png",
      "x": 0,
      "y": 0,
@@ -60,12 +60,12 @@
     }
    ],
    "next": [
-    "Stage 3: Traitor Concentration Camp"
+    "Traitor Concentration Camp"
    ]
   },
   {
    "n": 3,
-   "label": "Stage 3: Traitor Concentration Camp",
+   "label": "Traitor Concentration Camp",
    "stage": 2,
    "name": "Traitor Concentration Camp",
    "card": [
@@ -83,7 +83,7 @@
    "pieces": [
     {
      "id": "stage-02",
-     "label": "Stage 3: Traitor Concentration Camp",
+     "label": "Traitor Concentration Camp",
      "src": "stage-02.png",
      "x": 0,
      "y": 0,
@@ -92,12 +92,12 @@
     }
    ],
    "next": [
-    "Stage 4: Solia's Army"
+    "Solia's Army"
    ]
   },
   {
    "n": 4,
-   "label": "Stage 4: Solia's Army",
+   "label": "Solia's Army",
    "stage": 3,
    "name": "Solia's Army",
    "card": [
@@ -114,7 +114,7 @@
    "pieces": [
     {
      "id": "stage-03",
-     "label": "Stage 4: Solia's Army",
+     "label": "Solia's Army",
      "src": "stage-03.png",
      "x": 0,
      "y": 0,
@@ -123,12 +123,12 @@
     }
    ],
    "next": [
-    "Stage 5: The Imperial Capital Gate"
+    "The Imperial Capital Gate"
    ]
   },
   {
    "n": 5,
-   "label": "Stage 5: The Imperial Capital Gate",
+   "label": "The Imperial Capital Gate",
    "stage": 4,
    "name": "The Imperial Capital Gate",
    "card": [
@@ -145,7 +145,7 @@
    "pieces": [
     {
      "id": "stage-04",
-     "label": "Stage 5: The Imperial Capital Gate",
+     "label": "The Imperial Capital Gate",
      "src": "stage-04.png",
      "x": 0,
      "y": 0,
@@ -154,12 +154,12 @@
     }
    ],
    "next": [
-    "Stage 6: Jakko's Army"
+    "Jakko's Army"
    ]
   },
   {
    "n": 6,
-   "label": "Stage 6: Jakko's Army",
+   "label": "Jakko's Army",
    "stage": 5,
    "name": "Jakko's Army",
    "card": [
@@ -176,7 +176,7 @@
    "pieces": [
     {
      "id": "stage-05",
-     "label": "Stage 6: Jakko's Army",
+     "label": "Jakko's Army",
      "src": "stage-05.png",
      "x": 0,
      "y": 0,
@@ -185,12 +185,12 @@
     }
    ],
    "next": [
-    "Stage 7: Kenshiro vs. Falco"
+    "Kenshiro vs. Falco"
    ]
   },
   {
    "n": 7,
-   "label": "Stage 7: Kenshiro vs. Falco",
+   "label": "Kenshiro vs. Falco",
    "stage": 6,
    "name": "Kenshiro vs. Falco",
    "card": [
@@ -208,7 +208,7 @@
    "pieces": [
     {
      "id": "stage-06",
-     "label": "Stage 7: Kenshiro vs. Falco",
+     "label": "Kenshiro vs. Falco",
      "src": "stage-06.png",
      "x": 0,
      "y": 0,
@@ -217,12 +217,12 @@
     }
    ],
    "next": [
-    "Stage 8: Kenshiro vs. Shula"
+    "Kenshiro vs. Shula"
    ]
   },
   {
    "n": 8,
-   "label": "Stage 8: Kenshiro vs. Shula",
+   "label": "Kenshiro vs. Shula",
    "stage": 7,
    "name": "Kenshiro vs. Shula",
    "card": [
@@ -240,7 +240,7 @@
    "pieces": [
     {
      "id": "stage-07",
-     "label": "Stage 8: Kenshiro vs. Shula",
+     "label": "Kenshiro vs. Shula",
      "src": "stage-07.png",
      "x": 0,
      "y": 0,
