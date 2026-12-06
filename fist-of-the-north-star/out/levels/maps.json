@@ -1,0 +1,254 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "label": "Stage 1: Bask's County Capital",
+   "stage": 0,
+   "name": "Bask's County Capital",
+   "card": [
+    "BASK'S",
+    "COUNTY",
+    "CAPITAL"
+   ],
+   "w": 4096,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "halves": 32,
+   "pages": 7,
+   "pieces": [
+    {
+     "id": "stage-00",
+     "label": "Stage 1: Bask's County Capital",
+     "src": "stage-00.png",
+     "x": 0,
+     "y": 0,
+     "w": 4096,
+     "h": 192
+    }
+   ],
+   "next": [
+    "Stage 2: Gayler's City Group"
+   ]
+  },
+  {
+   "n": 2,
+   "label": "Stage 2: Gayler's City Group",
+   "stage": 1,
+   "name": "Gayler's City Group",
+   "card": [
+    "GAYLER'S",
+    "CITY GROUP"
+   ],
+   "w": 8192,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "halves": 64,
+   "pages": 6,
+   "pieces": [
+    {
+     "id": "stage-01",
+     "label": "Stage 2: Gayler's City Group",
+     "src": "stage-01.png",
+     "x": 0,
+     "y": 0,
+     "w": 8192,
+     "h": 192
+    }
+   ],
+   "next": [
+    "Stage 3: Traitor Concentration Camp"
+   ]
+  },
+  {
+   "n": 3,
+   "label": "Stage 3: Traitor Concentration Camp",
+   "stage": 2,
+   "name": "Traitor Concentration Camp",
+   "card": [
+    "TRAITOR",
+    "CONCENTRA-",
+    "TION CAMP"
+   ],
+   "w": 5120,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "halves": 40,
+   "pages": 6,
+   "pieces": [
+    {
+     "id": "stage-02",
+     "label": "Stage 3: Traitor Concentration Camp",
+     "src": "stage-02.png",
+     "x": 0,
+     "y": 0,
+     "w": 5120,
+     "h": 192
+    }
+   ],
+   "next": [
+    "Stage 4: Solia's Army"
+   ]
+  },
+  {
+   "n": 4,
+   "label": "Stage 4: Solia's Army",
+   "stage": 3,
+   "name": "Solia's Army",
+   "card": [
+    "SOLIA'S",
+    "ARMY"
+   ],
+   "w": 1536,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "halves": 12,
+   "pages": 2,
+   "pieces": [
+    {
+     "id": "stage-03",
+     "label": "Stage 4: Solia's Army",
+     "src": "stage-03.png",
+     "x": 0,
+     "y": 0,
+     "w": 1536,
+     "h": 192
+    }
+   ],
+   "next": [
+    "Stage 5: The Imperial Capital Gate"
+   ]
+  },
+  {
+   "n": 5,
+   "label": "Stage 5: The Imperial Capital Gate",
+   "stage": 4,
+   "name": "The Imperial Capital Gate",
+   "card": [
+    "THE IMPERIAL",
+    "CAPITAL GATE"
+   ],
+   "w": 6656,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "halves": 52,
+   "pages": 6,
+   "pieces": [
+    {
+     "id": "stage-04",
+     "label": "Stage 5: The Imperial Capital Gate",
+     "src": "stage-04.png",
+     "x": 0,
+     "y": 0,
+     "w": 6656,
+     "h": 192
+    }
+   ],
+   "next": [
+    "Stage 6: Jakko's Army"
+   ]
+  },
+  {
+   "n": 6,
+   "label": "Stage 6: Jakko's Army",
+   "stage": 5,
+   "name": "Jakko's Army",
+   "card": [
+    "JAKKO'S",
+    "ARMY"
+   ],
+   "w": 14848,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "halves": 116,
+   "pages": 7,
+   "pieces": [
+    {
+     "id": "stage-05",
+     "label": "Stage 6: Jakko's Army",
+     "src": "stage-05.png",
+     "x": 0,
+     "y": 0,
+     "w": 14848,
+     "h": 192
+    }
+   ],
+   "next": [
+    "Stage 7: Kenshiro vs. Falco"
+   ]
+  },
+  {
+   "n": 7,
+   "label": "Stage 7: Kenshiro vs. Falco",
+   "stage": 6,
+   "name": "Kenshiro vs. Falco",
+   "card": [
+    "KENSHIRO",
+    "V.S.",
+    "FALCO"
+   ],
+   "w": 5120,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "halves": 40,
+   "pages": 6,
+   "pieces": [
+    {
+     "id": "stage-06",
+     "label": "Stage 7: Kenshiro vs. Falco",
+     "src": "stage-06.png",
+     "x": 0,
+     "y": 0,
+     "w": 5120,
+     "h": 192
+    }
+   ],
+   "next": [
+    "Stage 8: Kenshiro vs. Shula"
+   ]
+  },
+  {
+   "n": 8,
+   "label": "Stage 8: Kenshiro vs. Shula",
+   "stage": 7,
+   "name": "Kenshiro vs. Shula",
+   "card": [
+    "KENSHIRO",
+    "V.S.",
+    "SHULA"
+   ],
+   "w": 512,
+   "h": 192,
+   "tops": [
+    0
+   ],
+   "halves": 4,
+   "pages": 5,
+   "pieces": [
+    {
+     "id": "stage-07",
+     "label": "Stage 8: Kenshiro vs. Shula",
+     "src": "stage-07.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192
+    }
+   ],
+   "next": []
+  }
+ ]
+}
