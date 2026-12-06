@@ -321,6 +321,51 @@ for (let pass = 0; pass < 4; pass++)
     pos.set(o.id, { x: fp.x + (from.fc - col0.get(from.from)!) * 16 - (o.first + 2 - col0.get(o.id)!) * 16, y: fp.y, z: fp.z - 256 });
   }
 for (const o of offices) if (!pos.has(o.id)) conflicts.push(`${o.id} (office ${hex(o.first)}): no way in found`);
+// The offices as rooms of their building (the user, 2026-12-06): each corridor floor's offices right
+// behind it, level with it, each at its own door's column; where two would overlap the later one (in
+// their doors' order) goes one layer deeper, ROOM_Z apart — a floor's rooms one or two layers deep
+// behind its corridor. An office opened only from another office goes in that office's floor.
+const ROOM_Z = 128;
+const homeOf = new Map<string, string>();
+for (const o of offices) {
+  const l = links.find((k) => k.kind === 'office' && k.to === o.id && k.from.startsWith('level-1-corridor') && pos.has(k.from));
+  if (l && pos.has(o.id)) homeOf.set(o.id, l.from);
+}
+for (let pass = 0; pass < 4; pass++)
+  for (const o of offices) {
+    if (homeOf.has(o.id) || !pos.has(o.id)) continue;
+    const l = links.find((k) => k.kind === 'office' && k.to === o.id && homeOf.has(k.from));
+    if (l) homeOf.set(o.id, homeOf.get(l.from)!);
+  }
+const rows = new Map<string, string[]>();
+for (const [o, c] of homeOf) rows.set(c, [...(rows.get(c) ?? []), o]);
+let deep = 0;
+for (const [c, row] of rows) {
+  const cp = pos.get(c)!;
+  row.sort((a, b) => pos.get(a)!.x - pos.get(b)!.x);
+  const layers: [number, number][][] = [];
+  for (const o of row) {
+    const x0 = pos.get(o)!.x, x1 = x0 + flat.get(o)!.w;
+    let k = 0;
+    while (layers[k]?.some(([a, b]) => x0 < b && a < x1)) k++;
+    (layers[k] ??= []).push([x0, x1]);
+    if (k) deep++;
+    pos.set(o, { x: x0, y: cp.y + C_FLOOR - O_FLOOR, z: cp.z - ROOM_Z * (k + 1) });
+  }
+}
+// The street's rooms between the street and the buildings (z −128), each at its door; one that would
+// overlap another goes 48 px deeper.
+{
+  const layers: [number, number][][] = [];
+  for (const r of [...rooms].sort((a, b) => pos.get(a.id)!.x - pos.get(b.id)!.x)) {
+    const p = pos.get(r.id)!, x0 = p.x, x1 = x0 + flat.get(r.id)!.w;
+    let k = 0;
+    while (layers[k]?.some(([a, b]) => x0 < b && a < x1)) k++;
+    (layers[k] ??= []).push([x0, x1]);
+    pos.set(r.id, { ...p, z: -128 - 48 * k });
+  }
+}
+notes.push(`offices as rooms: ${homeOf.size} offices behind ${rows.size} corridor floors, ${deep} in a second or deeper layer`);
 // The sewer: sewer.ts' layout, each group (stretches joined by pipes) shifted so its manholes' street
 // columns lie over their sewer columns.
 const { placed } = layout();

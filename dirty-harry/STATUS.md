@@ -147,6 +147,13 @@ door records then meet in height (one a floor off), but those three buildings, p
 doors, have their street B doors 300-550 columns away — no one shift of street B fits them (street B is
 not where street A goes on), so those links stay long lines.
 
+**Offices as the buildings' rooms** (the user, 2026-12-06): each corridor floor's offices stand right behind
+it, level with it, each at its own door's column (all 124 office links meet to a column); where two
+would overlap the later goes one layer deeper (128 px apart), so a floor is its corridor and one or two
+layers of rooms behind it; an office opened only from another office joins that office's floor. The
+street's rooms stand between the street and the buildings (z −128, 48 px deeper where two would
+overlap). Overlaps left in one plane: 9, all between neighbouring buildings.
+
 ## 5. The maps against the game
 
 **The format** (`src/level.ts`, `src/render.ts`): a map column is 16 px, two bytes (the top strip id and the
