@@ -2,18 +2,20 @@
   "slug": "fist-of-the-north-star",
   "title": "Fist of the North Star",
   "rom": "~/roms/dendy/nes/Fist of the North Star (USA).nes",
-  "fm2": "fceux/lucky_bacon-fist-of-the-north-star.fm2",
+  "fm2": "fceux/alyosha_kyman-fist-of-the-north-star.fm2",
   "tas": {
-    "id": "4563M",
-    "author": "Lucky_Bacon",
-    "frames": 22174,
-    "url": "https://tasvideos.org/4563M"
+    "id": "2873M",
+    "author": "Alyosha & Kaylee",
+    "frames": 26549,
+    "url": "https://tasvideos.org/2873M"
   },
   "machine": {
-    "openBus": true
+    "openBus": true,
+    "livePad": true
   },
   "run": {
     "first": 0,
+    "padsAt": 240,
     "stateEvery": 1000
   },
   "sync": {
@@ -23,9 +25,9 @@
   },
   "maps": {
     "port": 4345,
-    "levelWord": "level",
-    "fieldTop": 0,
-    "levelCell": "",
+    "levelWord": "stage",
+    "fieldTop": 48,
+    "levelCell": "ee",
     "place": "src/place.ts",
     "player": "src/play/player.js",
     "chrRam": true
