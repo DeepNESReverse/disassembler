@@ -1,0 +1,123 @@
+{
+ "game": "Fist of the North Star",
+ "for": "the USA cartridge",
+ "roms": [
+  "f9809d020bc0aff976cd657e3f923d81ebd6c6b1"
+ ],
+ "source": "STATUS §4a (the health cell from the bk2 capture's deaths; the timer from $E63E; the start from $C0A2)",
+ "groups": [
+  "Start",
+  "Kenshiro"
+ ],
+ "picks": {
+  "start": "Start on"
+ },
+ "cheats": [
+  {
+   "id": "health",
+   "name": "Health held",
+   "group": "Kenshiro",
+   "note": "ours: $0073, the KEN bar (7 × 8 = 56), falls to 0 before each death (the bk2 capture's frames 2223, 5194, 8321); held full, he cannot die.",
+   "ram": [
+    {
+     "address": "$0073",
+     "value": 56
+    }
+   ]
+  },
+  {
+   "id": "time",
+   "name": "Time held",
+   "group": "Kenshiro",
+   "note": "ours: the timer's digits $0065 (tens) and $0064 (ones), drawn into the status bar by $E63E; held at 99.",
+   "ram": [
+    {
+     "address": "$0064",
+     "value": 9
+    },
+    {
+     "address": "$0065",
+     "value": 9
+    }
+   ]
+  },
+  {
+   "id": "start-2",
+   "name": "Start on stage 2: Gayler's City Group",
+   "pick": "start",
+   "group": "Start",
+   "note": "ours: $00FF ≠ 0 at a new game sets the stage $EE = $FF ($C0A2).",
+   "ram": [
+    {
+     "address": "$00FF",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "start-3",
+   "name": "Start on stage 3: Traitor Concentration Camp",
+   "pick": "start",
+   "group": "Start",
+   "note": "ours: $00FF ≠ 0 at a new game sets the stage $EE = $FF ($C0A2).",
+   "ram": [
+    {
+     "address": "$00FF",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "start-4",
+   "name": "Start on stage 4: Solia's Army",
+   "pick": "start",
+   "group": "Start",
+   "note": "ours: $00FF ≠ 0 at a new game sets the stage $EE = $FF ($C0A2).",
+   "ram": [
+    {
+     "address": "$00FF",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "start-5",
+   "name": "Start on stage 5: The Imperial Capital Gate",
+   "pick": "start",
+   "group": "Start",
+   "note": "ours: $00FF ≠ 0 at a new game sets the stage $EE = $FF ($C0A2).",
+   "ram": [
+    {
+     "address": "$00FF",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "start-6",
+   "name": "Start on stage 6: Jakko's Army",
+   "pick": "start",
+   "group": "Start",
+   "note": "ours: $00FF ≠ 0 at a new game sets the stage $EE = $FF ($C0A2).",
+   "ram": [
+    {
+     "address": "$00FF",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": "start-7",
+   "name": "Start on stage 7: Kenshiro vs. Falco",
+   "pick": "start",
+   "group": "Start",
+   "note": "ours: $00FF ≠ 0 at a new game sets the stage $EE = $FF ($C0A2).",
+   "ram": [
+    {
+     "address": "$00FF",
+     "value": 6
+    }
+   ]
+  }
+ ]
+}

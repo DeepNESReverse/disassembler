@@ -1,11 +1,13 @@
 /**
  * A stage with stairs laid out as the game walks it, not as one strip: each section of the route
  * (level.ts `sections`) is a piece; a stair up puts the section it leads to a floor higher, a stair
- * down a floor lower, and its x so that the stair's two ends stand one over the other: the place
- * where the hero walks off the field's top on A (the stair up's x) right under the place where he
- * walks off the bottom on B (the stair down back to A's x) — off[B] − off[A] = x(A→B) − x(B→A).
- * Where a stair has no partner back, the hero's arrival (the camera's page × 256 + his screen x)
- * stands for it; the game does not keep his place across a stair. The sections
+ * down a floor lower, and its x so that the hero comes out right above (below) where he went in:
+ * off[B] − off[A] = (the stair's x on A, where he walks off the field) − (his arrival on B: the
+ * camera's page × 256 + his screen x), the stair he takes into B. The game does not keep his place
+ * across a stair — he leaves at the top of a staircase and comes out in the middle of the next
+ * floor, not on its stairs (the user's own play, 2026-12-06, src/experiments/play-stairs.ts: the
+ * 7 stairs he took left and arrived within 8-17 px of the tables) — so the drawn staircases do not
+ * meet; the hero's way does. The sections
  * behind doors (kind 2: a room, Gayler's City Group's two red rooms, Jakko's Army's two brick
  * rooms) go below the ground, a row each, under their door the same way.
  *
@@ -34,8 +36,7 @@ export function layout(n: number): Layout | null {
   const kinds = new Map<string, number>();
   for (const s of st) {
     const a = secOf(s.x).k, b = s.to;
-    const back = st.find((t) => t.to === a && secOf(t.x).k === b);
-    const arrive = back ? back.x : s.page * 256 + s.heroX;
+    const arrive = s.page * 256 + s.heroX;
     const key = `${a}>${b}`;
     (deltas.get(key) ?? deltas.set(key, []).get(key)!).push(s.x - arrive);
     kinds.set(key, s.kind);

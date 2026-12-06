@@ -96,7 +96,15 @@ table `$803A`, record `$EE`; the stills at the cards: frames 3030 / 6560 / 9540 
   doors, stage 7 one stair up and one down (laid out as strips still).
 - **The layout** (`src/layout.ts`, stages 2 and 6): a piece a section; up = a floor higher, down =
   lower; across, the stair's two ends one over the other (the stair up's x on A under the stair
-  down back's x on B: the staircases join as switchbacks, checked by eye on stage 2's left tower);
+  down back's x on B: the staircases join as switchbacks, checked by eye on stage 2's left tower)
+  — **replaced the same day**: the hero's arrival right above (below) where he left, off[B] − off[A]
+  = the stair's x on A − (the camera's page × 256 + his screen x) on B. The user's own play in the
+  workshop's player (cheats.json: health `$73` held, the timer `$64/$65` held, the start `$FF`;
+  "Record screens", ~/.cache/xrom-player/snapshots/f9809d02…/2026-12-06T16-39-47-211Z.jsonl,
+  `src/experiments/play-stairs.ts`): 7 stairs taken (ground → 1 → ground → 1 → 2 → 3 → 2 → 1), each
+  left within 4-12 px of the table's x and arrived within 0-17 px of its arrival — and he comes out
+  in the middle of the next floor, not on a staircase: the game teleports, the drawn stairs never
+  meet. The TAS over the new layout: the hero 15-20 px aside across each stair (was up to 450);
   the rooms below the ground, a row each, under their door. Stage 2: 4368×1216; stage 6: 13280×1408.
   The pieces `stage-01-s<k>.png`, `stage-05-s<k>.png`. place.ts: the camera's section → its piece.
 - The rooms the run never shows (§4's table) are these door rooms: the TAS takes no door.
