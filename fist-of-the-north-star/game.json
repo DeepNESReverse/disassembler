@@ -1,0 +1,39 @@
+{
+  "slug": "fist-of-the-north-star",
+  "title": "Fist of the North Star",
+  "rom": "~/roms/dendy/nes/Fist of the North Star (USA).nes",
+  "fm2": "fceux/lucky_bacon-fist-of-the-north-star.fm2",
+  "tas": {
+    "id": "4563M",
+    "author": "Lucky_Bacon",
+    "frames": 22174,
+    "url": "https://tasvideos.org/4563M"
+  },
+  "machine": {
+    "openBus": true
+  },
+  "run": {
+    "first": 0,
+    "stateEvery": 1000
+  },
+  "sync": {
+    "off": 0,
+    "at240": true,
+    "ignore": []
+  },
+  "maps": {
+    "port": 4345,
+    "levelWord": "level",
+    "fieldTop": 0,
+    "levelCell": "",
+    "place": "src/place.ts",
+    "player": "src/play/player.js",
+    "chrRam": true
+  },
+  "finish": {
+    "previews": {
+      "runFrom": 600
+    },
+    "vgmaps": true
+  }
+}
