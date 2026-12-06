@@ -1,0 +1,180 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "label": "Level 1",
+   "scene": 1,
+   "w": 1472,
+   "h": 400,
+   "map": {
+    "prg": 35409,
+    "w": 252,
+    "h": 24,
+    "chr": 0,
+    "palette": 50261
+   },
+   "pieces": [
+    {
+     "id": "level-1",
+     "label": "Level 1",
+     "src": "level-1.png",
+     "x": 0,
+     "y": 0,
+     "w": 1472,
+     "h": 192,
+     "mapX": 0
+    },
+    {
+     "id": "level-1-shed",
+     "label": "Level 1: the shed",
+     "src": "level-1-shed.png",
+     "x": 0,
+     "y": 208,
+     "w": 256,
+     "h": 192,
+     "mapX": 1472
+    },
+    {
+     "id": "level-1-piles",
+     "label": "Level 1: the piles (no door found)",
+     "src": "level-1-piles.png",
+     "x": 272,
+     "y": 208,
+     "w": 288,
+     "h": 192,
+     "mapX": 1728
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "label": "Level 2",
+   "scene": 2,
+   "w": 1024,
+   "h": 208,
+   "map": {
+    "prg": 55885,
+    "w": 128,
+    "h": 26,
+    "chr": 8192,
+    "palette": 50337
+   },
+   "pieces": [
+    {
+     "id": "level-2",
+     "label": "Level 2",
+     "src": "level-2.png",
+     "x": 0,
+     "y": 0,
+     "w": 1024,
+     "h": 208,
+     "mapX": 0
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "label": "Level 3",
+   "scene": 3,
+   "w": 1920,
+   "h": 192,
+   "map": {
+    "prg": 47583,
+    "w": 240,
+    "h": 24,
+    "chr": 16384,
+    "palette": 50418
+   },
+   "pieces": [
+    {
+     "id": "level-3",
+     "label": "Level 3",
+     "src": "level-3.png",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 192,
+     "mapX": 0
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "label": "Level 4",
+   "scene": 4,
+   "w": 512,
+   "h": 192,
+   "map": {
+    "prg": 59440,
+    "w": 64,
+    "h": 24,
+    "chr": 12288,
+    "palette": 50456
+   },
+   "pieces": [
+    {
+     "id": "level-4",
+     "label": "Level 4",
+     "src": "level-4.png",
+     "x": 0,
+     "y": 0,
+     "w": 512,
+     "h": 192,
+     "mapX": 0
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "label": "Level 5",
+   "scene": 5,
+   "w": 1800,
+   "h": 192,
+   "map": {
+    "prg": 41838,
+    "w": 225,
+    "h": 24,
+    "chr": 24576,
+    "palette": 50299
+   },
+   "pieces": [
+    {
+     "id": "level-5",
+     "label": "Level 5",
+     "src": "level-5.png",
+     "x": 0,
+     "y": 0,
+     "w": 1800,
+     "h": 192,
+     "mapX": 0
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "label": "Level 6",
+   "scene": 6,
+   "w": 256,
+   "h": 216,
+   "map": {
+    "prg": 34486,
+    "w": 32,
+    "h": 27,
+    "chr": 24576,
+    "palette": 50383
+   },
+   "pieces": [
+    {
+     "id": "level-6",
+     "label": "Level 6",
+     "src": "level-6.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 216,
+     "mapX": 0
+    }
+   ]
+  }
+ ]
+}

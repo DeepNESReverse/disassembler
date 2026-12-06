@@ -23,6 +23,7 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { Run } from '../libs/kit/src/run.ts';
+import { romFile } from './rom.ts';
 import { encodePng } from '../libs/nes/src/png.ts';
 import { HEIGHT, WIDTH } from '../libs/nes/src/ppu.ts';
 import { flag, opt, positional } from '../libs/kit/src/experiments/args.ts';
@@ -36,7 +37,29 @@ export interface Cheats {
   fire?: boolean;
   /** The walking pad (right, B, up+right when stuck) from movie frame 490 on. Default on. */
   walk?: boolean;
+  /** The hero is put at this screen x and Up is held on movie frames 510-599: a door near the
+   * field's start (level 1's first shed, x $18: experiments/doors.ts). */
+  enter?: number;
+  /** Enter scene n (7-14: the caves, no briefing of their own) by writing n itself to `$0500`. */
+  direct?: boolean;
 }
+
+/**
+ * Per level, how the walk is helped to cover the map (check.ts): `left` walks left (level 5 starts at
+ * the map's right end, camera 1544 = `$A4AA` 193 tiles), `jump` presses A for `jump[1]` frames every
+ * `jump[0]` frames, `glide` moves the camera on by a poke once the walk is stuck (level 3).
+ */
+export const VISITS: Record<number, { left?: boolean; jump?: [number, number]; glide?: boolean; up?: boolean }> = {
+  // Level 3: the hero falls into a pit at camera 637 (the fall test `$DC4B`; immortal, he stays
+  // there and nothing moves him). Tried and dropped: A every 24 frames (no jump over), lifting him out
+  // (his own place `$05E0` x / `$05E1` feet, `$B5/$B6` follow: he stays frozen), skipping the scroll
+  // stop of a kind-`$24` object (`$FB2A-$FB3E`), pinning the scroll limit `$05D4` (`$E926`/`$FAF9`).
+  // `glide` (a poke): once the camera has stood still 90 frames it is moved 4 px a frame
+  // (`$03E2:$03E1`, the camera; `$03FC` is the fine byte the NMI writes to $2005) up to the map's
+  // width - 256; the game's own column streamer draws the columns.
+  // Also tried: Up every 4th frame (along the street's top): he falls at camera 582. No help kept.
+  5: { left: true },
+};
 
 /** Per level: the door the hero walks up into to leave it once the field stops (hero x `$00B5`, y `$00B6`). */
 export const LEVELS: { n: number; door?: { x: number; y: number } }[] = [{ n: 1, door: { x: 0xd0, y: 0x67 } }];
@@ -48,7 +71,7 @@ const at = (m: Run['m'], pc: number, prg: number) => pc === (0x8000 | (prg & 0x7
 
 /** Power-on → briefing n → level n, with the cheats; `run.to(f)` plays on. */
 export function intoLevel(n: number, cheats: Cheats = {}): Run {
-  const { immortal = true, pass = true, fire = true, walk = true } = cheats;
+  const { immortal = true, pass = true, fire = true, walk = true, direct = n > 6, enter } = cheats;
   const run = new Run();
   const m = run.m;
   let poked = n === 1;
@@ -58,7 +81,7 @@ export function intoLevel(n: number, cheats: Cheats = {}): Run {
     if (pass && at(m, pc, 0x6566)) m.nes.cpu.pc = 0xe575;
     if (!poked && at(m, pc, 0x4eef) && m.ram[0x500] === 0x81) {
       poked = true;
-      m.ram[0x500] = 0x80 + n;
+      m.ram[0x500] = direct ? n : 0x80 + n;
     }
   };
   if (immortal) {
@@ -66,6 +89,8 @@ export function intoLevel(n: number, cheats: Cheats = {}): Run {
   }
   let still = 0;
   let lastCam = -1;
+  let gliding = false;
+  const glideTo = (romFile()[16 + 0x24b9 + n] ?? 32) * 8 - 256; // `$A4B9,X`: the map's width in tiles
   const door = LEVELS[n - 1]?.door;
   let lastY = -1;
   let yStill = 0;
@@ -79,10 +104,25 @@ export function intoLevel(n: number, cheats: Cheats = {}): Run {
     const y = m.ram[0xb6];
     yStill = y === lastY ? yStill + 1 : 0;
     lastY = y;
-    let b = 0x80 | (fire && run.frame % 2 ? 0x02 : 0);
+    if (enter !== undefined && run.frame >= 510 && run.frame < 600) {
+      m.ram[0xb5] = enter;
+      m.nes.buttons = 0x10;
+      return;
+    }
+    const v = VISITS[n] ?? {};
+    let b = (v.left ? 0x40 : 0x80) | (fire && run.frame % 2 ? 0x02 : 0);
+    if (v.jump && run.frame % v.jump[0] < v.jump[1]) b |= 0x01;
+    if (v.up && run.frame % 4 === 0) b |= 0x10;
     // Stuck where the field stops (not before it first scrolls: the first shed has a door too): up
     // (the pad's up is $10 here, $08 in the game's own $038D), no fire. Level 1's BOAT SHOP: the walk
     // stops at hero x $F0; walked up and left the hero is let in at x $D0, y $67 (level-end-try.ts).
+    if (v.glide && (gliding || still > 90)) {
+      gliding = true;
+      const c = Math.min(m.ram[0x3e2] * 256 + m.ram[0x3e1] + 4, glideTo);
+      m.ram[0x3e2] = c >> 8;
+      m.ram[0x3e1] = c & 0xff;
+      m.ram[0x3fc] = c & 0xff;
+    }
     if (still > 90 && cam > 0 && door !== undefined) {
       // The thugs crowd the door and push the hero about: he is put at the door (x, y) every 30 frames.
       if (still % 30 === 0) (m.ram[0xb5] = door.x), (m.ram[0xb6] = door.y);
