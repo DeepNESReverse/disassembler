@@ -129,3 +129,20 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   hero and cover (frame 400 of the TAS, stage 1-1), og.png; the maps card from game.json
   `finish.previews.mapsCard` (stages 1-1, 2-2, 3-1, 3-2, 4). Year 1989 and Taito from the title
   screen ("© 1989 TAITO AMERICA CORP.").
+
+## 8. What this run cost (/game-v2 in a fresh session; 2026-12-06)
+
+Measured from the session's transcript as Alfred Chicken's §6 (turns = model calls, context = tokens
+read per call). Maps only (the user's choice after the TAS would not play), no objects, no hacks.
+
+| Part | Turns | Mean / peak context | Tokens read | Output |
+|---|---|---|---|---|
+| Main session (from the brief to the xrom commit and the push) | 253 | 229k / 381k | 58.0 M | 143k |
+| Subagent: the desync search (machines × the 16 RNG offsets, shifts) | 89 | 134k / 181k | 11.9 M | 66k |
+| **All** | **342** | | **69.9 M** | **209k** |
+
+About $20-22 at the earlier runs' ratio ($0.28-0.32 per million read). Wall clock 7.9 h, the night's
+wait for the user's answers included. Where it went: no /compact was run and the context passed 300k
+in the maps and the publishing; ~20 M went into a TAS that could not be made to play (the replays,
+the flag grids, the subagent). Next time: once the capture shows a BizHawk run dying, try the 16 RNG
+offsets once and go to the maps.
