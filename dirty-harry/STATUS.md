@@ -141,3 +141,18 @@ columns of its map with its own CHR (`$E7F4[$CA]`) and palette (rooms.ts):
 - Level 3 sections were not visited on the machine (their palettes come from the code, `$E755-$E794`).
 - The state-dependent strips (+1 ids: streets $2A/$35, corridors $3B/$3D, offices `$06A5`, sewer `$E198`)
   are drawn in their first state only.
+
+## 7. What this run cost (/game-v2, maps only; 2026-12-06)
+
+Measured from the session's transcripts as COST.md does (turns = model calls, context = tokens read per
+call), from the game's name to the xrom commit. No TAS, so no capture and no sync; no objects, no hacks.
+
+| Part | Turns | Mean / peak context | Tokens read | Output |
+|---|---|---|---|---|
+| Main session (decode, checks, maps, finish, xrom) | 204 | 236k / 379k | 48.1 M | 131k |
+| Subagent: the places' catalogue (rooms.ts, STATUS §4) | 114 | 161k / 259k | 18.4 M | 99k |
+| Subagent: the bios (Gray Matter, Samler, Delman) | 10 | 73k / 81k | 0.7 M | 5k |
+| **All** | **328** | | **67.2 M** | **235k** |
+
+About $19-22 at the earlier runs' ratio of dollars to tokens read ($0.28-0.32 per million). The finish's
+xrom build waited once for another session's `next build`.
