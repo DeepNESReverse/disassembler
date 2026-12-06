@@ -47,3 +47,35 @@ NesHawk and FCEUX part (`MEND`) was not tried. The previous publication 2873M (A
   on the second; the kit's latched pad gave 0x80, then 0x90, a third pass. A FCEUX trace with registers
   of frames 6883-6886 (`fceux/trace/`, CAPTURE_TRACE) shows it.
 - The fix: the kit's new flag `machine.livePad` (off by default, DESYNC.md) with `run.padsAt: 240`.
+
+## 4. The maps (from the cartridge)
+
+`src/level.ts` (the format, every table with its routine), `src/render.ts`, `src/maps.ts` →
+`out/levels/maps.json` + `stage-0n.png`; the field only (nametable rows 6-29, 192 px; rows 0-5 are
+the status bar), one strip a stage, 128 px a route half. Names from the stage cards (bank 5's text
+table `$803A`, record `$EE`; the stills at the cards: frames 3030 / 6560 / 9540 / 10770 / 14990).
+
+| Stage | Name (card) | Size | Route halves / pages | Seen in the run (check.ts) |
+|---|---|---|---|---|
+| 1 | Bask's County Capital | 4096×192 | 32 / 7 | all |
+| 2 | Gayler's City Group | 8192×192 | 64 / 6 | 0-7682 (the red room at the end, halves 60-63, not) |
+| 3 | Traitor Concentration Camp | 5120×192 | 40 / 6 | all |
+| 4 | Solia's Army | 1536×192 | 12 / 2 | all |
+| 5 | The Imperial Capital Gate | 6656×192 | 52 / 6 | all |
+| 6 | Jakko's Army | 14848×192 | 116 / 7 | 0-13824 (the brick room at the end, halves 108-115, not) |
+| 7 | Kenshiro vs. Falco | 5120×192 | 40 / 6 | all |
+| 8 | Kenshiro vs. Shula | 512×192 | 4 / 5 | all |
+
+- The CHR: level.ts' pattern table = the CHR RAM in play, 0 of 4 096 bytes off, stages 1-6
+  (`src/experiments/chr-check.ts` 1500 4000 8000 9800 12000 15500). The palettes: `src/experiments/stage-palettes.ts`.
+- **check.ts** (every frame, two points per tile on the 24 field rows, the camera from the scroll and
+  `$28`): stage 1 2 796 frames clean; 2: 3 322 of 3 353 (31 frames scrolling left at x 2262-2302: the
+  column coming in on the left is drawn a frame late — `$D474` draws `$28` − 2 then — 2 px of it);
+  3: 2 791 clean (1 526 with broken blocks); 4: 1 048; 5: 4 018 (925 with a boss bar); 6: 7 996
+  (302 broken blocks); 7: 2 728; 8: 402. The game's own changes, not counted, by who wrote them:
+  `$DBC0` (NMI) a block the hero breaks, 2×2 tiles of `$4C` and `$FF` in the block cache `$0500`;
+  `$DFF6` a boss's bar, 18 tiles down a nametable column (`$2000` = `$0C`) from `$E07B`.
+- Not drawn: the route lists 8-11 (`$D60F`…, pages 0-3 of set 7) for `$EE` 8-11, which the cards
+  name as stages 1-4 again; `$EE` = 8 starts the ending (`$C1BE`). Never reached in the run.
+- The camera: `$27:$26` is the field's left edge in the world (± 2 px); check.ts and place.ts use the
+  scroll of line 48 against `$28`. The hero: `$30` (screen x of his middle), `$32` (his bottom).
