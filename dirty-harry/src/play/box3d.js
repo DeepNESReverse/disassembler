@@ -37,7 +37,7 @@ export function pixels(img) {
 }
 
 /** A canvas w × h holding the picture's quad (top-left, top-right, bottom-right, bottom-left of the face). */
-function unwarp(p, quad, w, h, clean = null) {
+export function unwarp(p, quad, w, h, clean = null) {
   w = Math.max(1, Math.round(w));
   h = Math.max(1, Math.round(h));
   const out = document.createElement('canvas');
@@ -64,7 +64,7 @@ function unwarp(p, quad, w, h, clean = null) {
 }
 
 /** A flat piece of the picture (x, y, w, h) at (x, y, z). */
-function flat(p, x, y, w, h, z = 0) {
+export function flat(p, x, y, w, h, z = 0) {
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stairs trial</title>
+<!--
+  A trial (the user, 2026-12-06): a corridor floor's passage going back cut open into a tunnel, and the
+  stairs it leads to as one flight up to the floor above. Corridor 04 (its passage in the left corner)
+  and corridor 05 over it, placed as out/levels/level1-3d.json places them (04 at (464, 122), 05 at
+  (360, 10), both z −256); their stairs ($9924, $9928) land 04's x 72-120 on 05's 184-216.
+  Corridor 04's passage, measured by pixel (the outline's row and the floor's first row per column):
+  the left wall one plane from the front wall (x 64, top y 7, foot y 80) to the far wall (x 96, top 23,
+  foot 40); the far wall x 96-120, y 23-40; the passage's right wall from the far wall to the hall's
+  back wall's corner (x 144, y 15-64); the hall's back wall x 144-240, y 15-64 (its left corner, were
+  the passage not there, x 80: the hall's side walls are 16 px slants); the passage's floor the V
+  from the far wall's foot to the hall's back line. Sizes in the box: the hall 32 deep, the tunnel
+  288 (the far wall is 24 px across where the opening is 64: three times as far, by the picture).
+  The flight: a ribbon of steps (the walls' two greys, 8 px a step — no stairs are drawn in the
+  game, this stands for the link) from the tunnel's end up to behind corridor 05's back wall.
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #111317; color: #8a8f98; font: 13px system-ui, sans-serif; overflow: hidden; }
+  header { position: fixed; inset: 0 0 auto 0; padding: 10px 16px; z-index: 2; }
+  header b { color: #e6e6e6; margin-right: 12px; }
+  #view { position: absolute; inset: 0; perspective: 1600px; cursor: grab; touch-action: none; }
+  #world { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
+</style>
+</head>
+<body>
+<header><b>Dirty Harry — stairs trial</b>corridor 04 (its passage a tunnel) and corridor 05 above, the flight between · drag to turn · wheel to zoom</header>
+<div id="view"><div id="world"></div></div>
+<script type="module">
+  import { pixels, unwarp, flat, corridorBox, BOX_CSS } from '/src/play/box3d.js';
+  const s = document.createElement('style');
+  s.textContent = BOX_CSS;
+  document.head.append(s);
+  const BASE = new URLSearchParams(location.search).get('base') ?? '../';
+  const load = (src) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.src = BASE + src; });
+  const world = document.getElementById('world');
+  const group = (x, y, z) => {
+    const g = document.createElement('div');
+    g.className = 'box3d';
+    g.style.transform = `translate3d(${x}px, ${y}px, ${z}px)`;
+    world.append(g);
+    return g;
+  };
+  const put = (parent, el, t) => ((el.style.transform = t), parent.append(el));
+  // The world's origin at corridor 04's middle.
+  const O = [464 + 160, 122 + 48, -256];
+  const at = (x, y, z) => [x - O[0], y - O[1], z - O[2]];
+
+  // Corridor 04 with its tunnel, in its picture's coordinates (the box from (64, 7)).
+  const c04 = await load('level-1-corridor-04.png');
+  const p = pixels(c04);
+  const floor = [8, 58, 0];
+  const LF = 64, RF = 256, TOP = 7, FRONT = 95;
+  const W = RF - LF, H = FRONT - TOP, D1 = 32, D2 = 288;
+  const xb = (px) => ((px - 80) * W) / 160; // the back plane's x in the box
+  const g04 = group(...at(464, 122, -256));
+  const box = document.createElement('div');
+  box.className = 'box3d';
+  box.style.transform = `translate3d(${LF}px, ${TOP}px, 0)`;
+  g04.append(box);
+  const open = xb(144); // the passage's opening, 0 … open on the back plane
+  put(box, unwarp(p, [[144, 15], [240, 15], [240, 64], [144, 64]], W - open, H), `translate3d(${open}px, 0, ${-D1}px)`);
+  put(box, unwarp(p, [[80, 64], [240, 64], [240 + 31, 95], [80 - 31, 95]], W, D1, floor), `translate3d(0, ${H}px, ${-D1}px) rotateX(90deg)`);
+  put(box, unwarp(p, [[240, 15], [256, 7], [256, 96], [240, 64]], D1, H), `translate3d(${W}px, 0, ${-D1}px) rotateY(-90deg)`);
+  put(box, unwarp(p, [[64, 7], [96, 23], [96, 40], [64, 80]], D2, H), 'rotateY(90deg)');
+  put(box, unwarp(p, [[120, 23], [144, 15], [144, 64], [120, 40]], D2 - D1, H), `translate3d(${open}px, 0, ${-D2}px) rotateY(-90deg)`);
+  put(box, unwarp(p, [[96, 23], [120, 23], [120, 40], [96, 40]], open, H), `translate3d(0, 0, ${-D2}px)`);
+  put(box, unwarp(p, [[96, 40], [120, 40], [144, 64], [80, 64]], open, D2 - D1, floor), `translate3d(0, ${H}px, ${-D2}px) rotateX(90deg)`);
+  g04.append(flat(p, 0, 0, LF, p.h), flat(p, RF, 0, p.w - RF, p.h));
+
+  // Corridor 05, as the scene builds it.
+  const c05 = await load('level-1-corridor-05.png');
+  const g05 = group(...at(360, 10, -256));
+  g05.append(corridorBox(c05));
+
+  // The flight: from the tunnel's end (its floor, the middle of the passage) up to behind corridor 05's
+  // back wall where its stairs land (x 184-216 of its picture, the floor's line y 64 there).
+  const A = at(464 + LF + open / 2, 122 + TOP + H, -256 - D2 + 24);
+  const B = at(360 + 200, 10 + 64, -256 - 32 - 24);
+  const [dy, dz] = [B[1] - A[1], B[2] - A[2]];
+  const len = Math.hypot(dy, dz), wide = open * 0.8;
+  const steps = document.createElement('canvas');
+  steps.width = Math.round(wide);
+  steps.height = Math.round(len);
+  const sc = steps.getContext('2d');
+  for (let y = 0; y < steps.height; y += 8) {
+    sc.fillStyle = (y / 8) % 2 ? 'rgb(84,84,84)' : 'rgb(160,162,160)';
+    sc.fillRect(0, y, steps.width, 8);
+  }
+  Object.assign(steps.style, { position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', imageRendering: 'pixelated' });
+  // +y of the canvas turned onto A → B (about x by its slope), its width across in x.
+  steps.style.transform = `translate3d(${A[0] - wide / 2}px, ${A[1]}px, ${A[2]}px) rotateX(${Math.atan2(dz, dy)}rad)`;
+  world.append(steps);
+
+  const qs = new URLSearchParams(location.search);
+  let rx = Number(qs.get('rx') ?? -14), ry = Number(qs.get('ry') ?? -32), zoom = Number(qs.get('zoom') ?? 1.6);
+  const apply = () => (world.style.transform = `scale(${zoom}) rotateX(${rx}deg) rotateY(${ry}deg)`);
+  apply();
+  const view = document.getElementById('view');
+  let drag = null;
+  view.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, rx, ry }; view.setPointerCapture(e.pointerId); });
+  view.addEventListener('pointermove', (e) => { if (!drag) return; ry = drag.ry + (e.clientX - drag.x) * 0.3; rx = Math.max(-85, Math.min(60, drag.rx - (e.clientY - drag.y) * 0.3)); apply(); });
+  for (const ev of ['pointerup', 'pointercancel']) view.addEventListener(ev, () => (drag = null));
+  view.addEventListener('wheel', (e) => { e.preventDefault(); zoom = Math.max(0.2, Math.min(6, zoom * (e.deltaY < 0 ? 1.1 : 0.9))); apply(); }, { passive: false });
+</script>
+</body>
+</html>
