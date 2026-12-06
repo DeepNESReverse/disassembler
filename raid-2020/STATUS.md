@@ -101,17 +101,96 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   levels 2 and 4 CHR 1, level 3 CHR 2, levels 5 and 6 CHR 3. The background palette changes 17-64
   times per level (flashes), 3 on levels 3 and 5.
 
-### Open (the effort cap was reached here)
+- **Correction (§4):** the camera the scroll code moves is **`$03E2:$03E1`** (`$FA90-$FB66`: the step
+  `$05E0` (the hero's own x) − `$96`, at most 8 px); `$03FC` is its fine byte as the NMI writes it to
+  `$2005`. The hero's own place is `$05E0` (x) / `$05E1` (feet = y + `$20`); `$B5/$B6` follow it.
 
-- **Levels 2-6 are entered but not finished** by visit.ts (`--max` frames, no end): level 2 stops at
-  camera 768 (hero x `$E0`: the "small dock"? no `door` known), level 3 at 637: **the street has pits**
-  — the hero's feet `$05E1` (= y + `$20`) reach the level's floor limit `$050C` (`$C1` on level 3) at
-  hero x `$8E`, y `$A1`, the fall test `$DC4B` calls `$DF13`, and with the death skipped he stays in the
-  pit, no pad moves him (`level-end-try.ts 1900 400 … --level 3`); without help he dies first at
-  camera 397 (lives 3 → 2, the level restarts at camera 0: `visit.ts 3 --mortal --cells 505,5e1,50c`).
-  The walk must jump there (A untried) or the fall test be skipped as well, level 4's camera moves both ways (0-506, `$03E2/$03FC` may not be
-  its camera: a shooter), level 5 starts at camera 1 536 (page 6) and moves 8 px (rooms behind its EXIT
-  doors?), level 6 stays at 0 (one screen). Each level's end entry (`$E4B0`, `$E51C`, `$E561`,
-  `$E600`, `$E857`, `$E96A`, `$EA6D`) is to be matched to its level.
-- Rooms/doors (level 1's first shed has a door too; level 5's EXIT doors), and whether the field ever
-  scrolls vertically, are not yet proved.
+## 4. The level format
+
+- **Scenes, not levels.** `$0501` 1-14 each have a map (`src/level.ts`, `experiments/level-table.ts`);
+  the game's order (`$A86D`) plays 1-6. Scene 9 is level 5's map again started from its left end
+  (`$A4AA` 32 tiles instead of 193); 7 and 14 share a 1024×128 cave map, 8/10/11/12/13 are one-screen
+  caves (11 and 12 the same map, 12 with a brown palette `$C55D`). Nothing found leads to 7-14 (Open).
+- **The start** `$D032`: `$D4EF` sets the CHR and palettes per scene — background 4 KB CHR half
+  `$A6AA,X` (× `$1000` into the CHR ROM: level 1 `$0000`, 2 `$2000`, 3 `$4000`, 4 `$3000`, 5-6 `$6000`),
+  sprites `$A6B9,X`, background palette record `$A6C8,X×2` (3 bytes `$0382-$0384`, then 16 colours,
+  uploaded by the NMI at `$956D`), sprite record `$A6E6,X×2`. Then the map pointer **`$A46E,X×2`** to
+  the loader `$8556` (bit 15 clear = in PRG bank 1, `$FF94` → the same loader at `$FBAC`).
+- **A map** = 3 header bytes, W × H tile numbers row by row, then ((H+3)>>2) rows of (W+3)>>2 attribute
+  bytes (the PPU's own format). Byte 0 → `$03EB` (1 in every map, never read), byte 1 = W → `$03EC`
+  (and `$03E0` = (W+3)>>2), byte 2 = H → `$03ED`; `$03D2/$03D3` = the attributes' start (`$85C4`). No
+  compression: the column streamer (`$FDD8-$FF4D` bank 1, copy at `$9A6B` bank 0) reads column c with
+  stride `$03EC` into the VRAM queue `$0300` (`$FE60`), the NMI's `$9DDE` copies it to `$2007` (`$9E13`;
+  `experiments/stream-origins.ts`: every nametable byte of level 1's scroll comes from bank 1 `$8A51+`).
+  The maps lie end to end in bank 1 (each ends where the next starts; the title's 32×26 at `$8000`).
+- **Placement**: map row r = nametable row r = screen line 24 + 8r (y scroll 216); column c = plane
+  column c mod 64 (vertical mirroring).
+- **Per scene** `$A4B9,X` = the map's width in tiles (`$05D1`, the camera limit is `$05D1` − 32 →
+  `$05D4`), 0 for level 4 (`$B3` = `$FF`: the 64-tile map is loaded whole into both nametables and the
+  camera wraps on it); `$A4AA,X` + `$A49B,X` the start camera in tiles (`$D159`; level 5 193 = 1544,
+  the map's right end).
+- **Doors are teleports inside the map**: object records per scene at `$B3D6,X×2` (4 bytes each); kind
+  `$16` with byte 2 = the camera in tiles, byte 3 = the hero (x hi nibble, y lo): `$E4DC` sets camera
+  `$05D2` + `$05A9` and redraws (`$D8A4`). Level 1's two shed doors (records 3-4: `16 91 B8 BA`) lead to
+  camera 184 tiles = 1472, the shed's inside (`experiments/doors.ts 1 18 --follow`: camera 0 → 1472 on
+  frame 578, `runs/doors/1-18.png`).
+- **Palettes**: the record's 16 colours are the field's (`experiments/scene-start.ts`: equal on levels
+  1, 2, 3, 5 at +60/+600 frames); levels 4 and 6 (record byte 0 = 1) cycle group 3's colours.
+
+## 5. The maps
+
+`src/maps.ts` → `out/levels/*.png` (1:1, background only) + `out/levels/maps.json` (labels "Level n",
+names to be set):
+
+| Level | size (px) | pieces |
+| --- | --- | --- |
+| 1 | 1472 × 400 | the pier 1472×192 (map x 0-1471) at (0,0); the shed's inside 256×192 (map 1472-1727) at (0,208); the piles over water 288×192 (map 1728-2015, no door found) at (272,208) |
+| 2 | 1024 × 208 | the swamp, whole map |
+| 3 | 1920 × 192 | Technopolis, whole map |
+| 4 | 512 × 192 | the space backdrop the camera wraps on |
+| 5 | 1800 × 192 | the hitech center, whole map (walked right to left) |
+| 6 | 256 × 216 | the control center, one screen |
+
+## 6. The check
+
+`src/check.ts <n>` plays visit.ts' walk (immortal, the end's "all killed" test skipped) and on every
+frame the field is up compares each tile of each whole nametable row at two points near its corners
+with the map (tile number and attribute group), camera = the last 2-frame-stable RAM camera put on the
+PPU's x scroll by continuity (≤ 32 px a frame; a door's jump by RAM). Writers are tagged, through the
+VRAM queue, with the instruction that filled the queue slot.
+
+| Level | frames | tiles | mismatched | coverage of the map's width |
+| --- | --- | --- | --- | --- |
+| 1 (walk, 484-1807) | 1 324 | 1 037 064 | 420 on 52 frames (1691-1742) | x 0-1479 |
+| 1 `--enter 18` (the shed door) | 713 | 547 584 | 0 | x 0-255, 1472-1727 |
+| 1 together | | | | 216 / 252 columns = 85.7 % (the piles 1728-2015 unseen) |
+| 2 (to frame 5000) | 4 516 | 3 765 840 | 0 | 100 % (camera 0-768) |
+| 3 (to 5000) | 4 517 | 3 570 048 | 0 | 46.7 % (x 0-895: the pit at camera 637) |
+| 4 (to 5000) | 4 514 | 3 574 704 | 0 | 100 % (the camera wraps; 0-8 994 unwrapped) |
+| 5 (to 5000, walking left) | 4 517 | 3 487 584 | 1 088 on 68 frames (487-554) | 100 % (camera 1544 → 0) |
+| 6 (to 5000) | 4 517 | 3 901 824 | 0 | 100 % |
+
+- **Level 1's 420**: map (1441,113) and around, the BOAT SHOP's doorway, tile `$FA` instead of the
+  door: written by `$E00E` (the queue writer) from `$E006`/`$DFF3`, the door drawn open as the hero walks
+  in (the level's end, frame 1807).
+- **Level 5's 1 088**: map (1761,129) and around, the EXIT door at the map's right end, tile `$81`
+  instead of `$80`, by `$E00E`: the door's frames while the hero comes in through it at the start.
+- **The walk's help** (visit.ts `VISITS`, `enter`): level 5 walks left; level 1 `--enter 18` is the
+  game's own door (Up at the first shed). No poke of the camera was needed where coverage is 100 %.
+
+### Open
+
+- **Level 3 stops at camera 637**: the hero falls into a pit (the falling state `$DC2C` moves him down
+  until `$05E1` ≥ `$050C`, then `$DF13`; immortal, he stays). Tried in visit.ts and dropped: A every 24
+  frames, Up every 4th frame (falls at 582), lifting him out (`$05E0/$05E1`: frozen), skipping a kind-
+  `$24` object's scroll stop (`$FB2A-$FB3E`), pinning the scroll limit `$05D4`, and moving the camera
+  `$03E2:$03E1` by a poke (RAM moves, the PPU's scroll stays at 637: the frame's scroll comes from
+  elsewhere while he falls). Next: find what puts the hero in the falling state (a pit object? `$050B`
+  `$E43A`) and skip it. Level 3's record 4 (`26 00 C0 C1`, kind `$26`) may be a door to camera 1536.
+- **Level 1's piles** (map 1728-2015): no level-1 record leads there (kind `$26` record 1 has `FF`).
+- **Scenes 7-14** (caves, and level 5's map from the left): drawn by `src/render.ts` into
+  `runs/maps/`, not in maps.json; the object kind `$1C` (`$E721`, next scene = this one + 1) and the
+  debug pad (`$05CF` set, B+Select: `$FD98`, scene + 1 up to 14) are the only ways found to them.
+- **Levels 2-6 do not end** under visit.ts (no level-end entry matched yet: `$E4B0`, `$E51C`, `$E561`,
+  `$E600`, `$E857`, `$E96A`, `$EA6D`); level 2 is fully scrolled at 768, level 5 waits at camera 0.
+- The levels' names (the user sets them), VGMaps copies (finish.mjs), and the cave maps' place.
