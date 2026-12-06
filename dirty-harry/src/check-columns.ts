@@ -40,7 +40,10 @@ const map = mapPointer(ca, level - 1);
 const t = tilesOf(map, bank, c0, c1);
 let tilesBad = 0, attrBad = 0, cols = 0;
 const firstBad: string[] = [];
-const rows = ca === 1 ? [0, 14] : ca === 3 ? [14, 28] : [0, 28];
+// CA 1 (offices) builds the top strip only, its map rows 0-13 at buffer (and nametable) rows 8-21;
+// CA 3 (corridors) the bottom one only, map rows 14-25 at rows 6-17 (rooms.ts `rows`).
+const rows = ca === 1 ? [0, 14] : ca === 3 ? [14, 26] : [0, 28];
+const shift = ca === 1 ? 8 : ca === 3 ? -8 : 0;
 for (let c = c0; c < c1; c++) {
   for (const half of [0, 1]) {
     r.set(keep);
@@ -51,24 +54,28 @@ for (let c = c0; c < c1; c++) {
     r[0xe6] = c & 255;
     r[0xe7] = c >> 8;
     r[0x7a3] = half ? 8 : 0;
+    // The sewer's switched strips (`$A80F-$A858`, table `$E198`) as on entering it: `$DEEE-$DEF6`
+    // clears their flags `$04F0-$0516`.
+    if (ca === 2) r.fill(0, 0x4f0, 0x517);
     call(m, 0xa56e);
     const x = (c - c0) * 2 + half;
     for (let y = rows[0]; y < rows[1]; y++) {
-      if (r[0x542 + y] !== t.tiles[y * t.w + x]) {
+      if (r[0x542 + y + shift] !== t.tiles[y * t.w + x]) {
         tilesBad++;
-        if (firstBad.length < 12) firstBad.push(`col ${c} half ${half} row ${y}: game ${r[0x542 + y].toString(16)} ours ${t.tiles[y * t.w + x].toString(16)}`);
+        if (firstBad.length < 12) firstBad.push(`col ${c} half ${half} row ${y}: game ${r[0x542 + y + shift].toString(16)} ours ${t.tiles[y * t.w + x].toString(16)}`);
       }
     }
-    // The attribute bytes: byte k covers rows 4k..4k+3; its quadrant for this column (bits 2-3 / 6-7
-    // for the right column, `$0598` = 0; shifted to 0-1 / 4-5 for the left one) holds the palettes
-    // of the two blocks.
-    for (let k = rows[0] / 4; k < Math.min(7, rows[1] / 4); k++) {
-      const g = r[0x582 + k];
-      const sh = r[0x598] ? 0 : 2;
-      const top = (g >> sh) & 3, bot = (g >> (sh + 4)) & 3;
-      if (top !== t.pals[k * 4 * t.w + x] || (k * 4 + 2 < 28 && bot !== t.pals[(k * 4 + 2) * t.w + x])) {
+    // The attribute bytes: nametable row n's palette is byte n >> 2 of `$0582-$0589`, its top or
+    // bottom quadrant by n & 2 (bits 2-3 / 6-7 for the right column, `$0598` = 0; 0-1 / 4-5 for the
+    // left one) — for each map row shown, at its nametable row y + shift.
+    for (let y = rows[0]; y < rows[1]; y += 2) {
+      const n = y + shift;
+      const g = r[0x582 + (n >> 2)];
+      const sh = (r[0x598] ? 0 : 2) + (n & 2 ? 4 : 0);
+      const game = (g >> sh) & 3, ours = t.pals[y * t.w + x];
+      if (game !== ours) {
         attrBad++;
-        if (firstBad.length < 12) firstBad.push(`col ${c} attr ${k}: game ${top}/${bot} ours ${t.pals[k * 4 * t.w + x]}/${t.pals[(k * 4 + 2) * t.w + x]}`);
+        if (firstBad.length < 12) firstBad.push(`col ${c} half ${half} map row ${y}: game palette ${game} ours ${ours}`);
       }
     }
   }

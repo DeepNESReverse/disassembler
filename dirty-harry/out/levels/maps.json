@@ -1,0 +1,800 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "label": "Level 1",
+   "w": 16960,
+   "h": 224,
+   "pieces": [
+    {
+     "id": "level-1-street-00",
+     "label": "Street, stretch A",
+     "src": "level-1-street-00.png",
+     "x": 0,
+     "y": 0,
+     "w": 5920,
+     "h": 224
+    },
+    {
+     "id": "level-1-street-01",
+     "label": "Street, stretch B",
+     "src": "level-1-street-01.png",
+     "x": 5920,
+     "y": 0,
+     "w": 5920,
+     "h": 224
+    },
+    {
+     "id": "level-1-street-02",
+     "label": "Street room 1",
+     "src": "level-1-street-02.png",
+     "x": 11824,
+     "y": 0,
+     "w": 544,
+     "h": 224
+    },
+    {
+     "id": "level-1-street-03",
+     "label": "Street room 2",
+     "src": "level-1-street-03.png",
+     "x": 12336,
+     "y": 0,
+     "w": 544,
+     "h": 224
+    },
+    {
+     "id": "level-1-street-04",
+     "label": "Street room 3",
+     "src": "level-1-street-04.png",
+     "x": 15408,
+     "y": 0,
+     "w": 544,
+     "h": 224
+    },
+    {
+     "id": "level-1-street-05",
+     "label": "Street room 4",
+     "src": "level-1-street-05.png",
+     "x": 13360,
+     "y": 0,
+     "w": 544,
+     "h": 224
+    },
+    {
+     "id": "level-1-street-06",
+     "label": "Street room 5",
+     "src": "level-1-street-06.png",
+     "x": 14896,
+     "y": 0,
+     "w": 544,
+     "h": 224
+    },
+    {
+     "id": "level-1-street-07",
+     "label": "Street room 6",
+     "src": "level-1-street-07.png",
+     "x": 14384,
+     "y": 0,
+     "w": 544,
+     "h": 224
+    },
+    {
+     "id": "level-1-street-08",
+     "label": "Street room 7",
+     "src": "level-1-street-08.png",
+     "x": 12848,
+     "y": 0,
+     "w": 544,
+     "h": 224
+    },
+    {
+     "id": "level-1-street-09",
+     "label": "Street room 8",
+     "src": "level-1-street-09.png",
+     "x": 13872,
+     "y": 0,
+     "w": 544,
+     "h": 224
+    },
+    {
+     "id": "level-1-street-10",
+     "label": "Street room 9",
+     "src": "level-1-street-10.png",
+     "x": 15920,
+     "y": 0,
+     "w": 544,
+     "h": 224
+    },
+    {
+     "id": "level-1-street-11",
+     "label": "Street room 10",
+     "src": "level-1-street-11.png",
+     "x": 16432,
+     "y": 0,
+     "w": 528,
+     "h": 224
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "label": "Level 1 offices and corridors",
+   "w": 16000,
+   "h": 224,
+   "pieces": [
+    {
+     "id": "level-1-office-00",
+     "label": "Office 1",
+     "src": "level-1-office-00.png",
+     "x": 0,
+     "y": 0,
+     "w": 256,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-01",
+     "label": "Office 2",
+     "src": "level-1-office-01.png",
+     "x": 240,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-02",
+     "label": "Office 3",
+     "src": "level-1-office-02.png",
+     "x": 496,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-03",
+     "label": "Office 4",
+     "src": "level-1-office-03.png",
+     "x": 752,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-04",
+     "label": "Office 5",
+     "src": "level-1-office-04.png",
+     "x": 1008,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-05",
+     "label": "Office 6",
+     "src": "level-1-office-05.png",
+     "x": 1264,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-06",
+     "label": "Office 7",
+     "src": "level-1-office-06.png",
+     "x": 1520,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-07",
+     "label": "Office 8",
+     "src": "level-1-office-07.png",
+     "x": 1776,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-08",
+     "label": "Office 9",
+     "src": "level-1-office-08.png",
+     "x": 2032,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-09",
+     "label": "Office 10",
+     "src": "level-1-office-09.png",
+     "x": 2288,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-10",
+     "label": "Office 11",
+     "src": "level-1-office-10.png",
+     "x": 2544,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-11",
+     "label": "Office 12",
+     "src": "level-1-office-11.png",
+     "x": 2800,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-12",
+     "label": "Office 13",
+     "src": "level-1-office-12.png",
+     "x": 3056,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-13",
+     "label": "Office 14",
+     "src": "level-1-office-13.png",
+     "x": 3312,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-14",
+     "label": "Office 15",
+     "src": "level-1-office-14.png",
+     "x": 3568,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-15",
+     "label": "Office 16",
+     "src": "level-1-office-15.png",
+     "x": 3824,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-16",
+     "label": "Office 17",
+     "src": "level-1-office-16.png",
+     "x": 4080,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-17",
+     "label": "Office 18",
+     "src": "level-1-office-17.png",
+     "x": 4336,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-18",
+     "label": "Office 19",
+     "src": "level-1-office-18.png",
+     "x": 4592,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-19",
+     "label": "Office 20",
+     "src": "level-1-office-19.png",
+     "x": 4848,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-20",
+     "label": "Office 21",
+     "src": "level-1-office-20.png",
+     "x": 5104,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-21",
+     "label": "Office 22",
+     "src": "level-1-office-21.png",
+     "x": 5360,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-22",
+     "label": "Office 23",
+     "src": "level-1-office-22.png",
+     "x": 5616,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-23",
+     "label": "Office 24",
+     "src": "level-1-office-23.png",
+     "x": 5872,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-24",
+     "label": "Office 25",
+     "src": "level-1-office-24.png",
+     "x": 6128,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-25",
+     "label": "Office 26",
+     "src": "level-1-office-25.png",
+     "x": 6384,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-26",
+     "label": "Office 27",
+     "src": "level-1-office-26.png",
+     "x": 6640,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-27",
+     "label": "Office 28",
+     "src": "level-1-office-27.png",
+     "x": 6896,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-28",
+     "label": "Office 29",
+     "src": "level-1-office-28.png",
+     "x": 7152,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-29",
+     "label": "Office 30",
+     "src": "level-1-office-29.png",
+     "x": 7408,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-30",
+     "label": "Office 31",
+     "src": "level-1-office-30.png",
+     "x": 7664,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-31",
+     "label": "Office 32",
+     "src": "level-1-office-31.png",
+     "x": 7920,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-32",
+     "label": "Office 33",
+     "src": "level-1-office-32.png",
+     "x": 8176,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-33",
+     "label": "Office 34",
+     "src": "level-1-office-33.png",
+     "x": 8432,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-34",
+     "label": "Office 35",
+     "src": "level-1-office-34.png",
+     "x": 8688,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-35",
+     "label": "Office 36",
+     "src": "level-1-office-35.png",
+     "x": 8944,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-36",
+     "label": "Office 37",
+     "src": "level-1-office-36.png",
+     "x": 9200,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-37",
+     "label": "Office 38",
+     "src": "level-1-office-37.png",
+     "x": 9456,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-38",
+     "label": "Office 39",
+     "src": "level-1-office-38.png",
+     "x": 9712,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-39",
+     "label": "Office 40",
+     "src": "level-1-office-39.png",
+     "x": 9968,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-40",
+     "label": "Office 41",
+     "src": "level-1-office-40.png",
+     "x": 10224,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-41",
+     "label": "Office 42",
+     "src": "level-1-office-41.png",
+     "x": 10480,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-42",
+     "label": "Office 43",
+     "src": "level-1-office-42.png",
+     "x": 10736,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-43",
+     "label": "Office 44",
+     "src": "level-1-office-43.png",
+     "x": 10992,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-44",
+     "label": "Office 45",
+     "src": "level-1-office-44.png",
+     "x": 11248,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-45",
+     "label": "Office 46",
+     "src": "level-1-office-45.png",
+     "x": 11504,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-46",
+     "label": "Office 47",
+     "src": "level-1-office-46.png",
+     "x": 11760,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-47",
+     "label": "Office 48",
+     "src": "level-1-office-47.png",
+     "x": 12016,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-48",
+     "label": "Office 49",
+     "src": "level-1-office-48.png",
+     "x": 12272,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-49",
+     "label": "Office 50",
+     "src": "level-1-office-49.png",
+     "x": 12528,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-50",
+     "label": "Office 51",
+     "src": "level-1-office-50.png",
+     "x": 12784,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-51",
+     "label": "Office 52",
+     "src": "level-1-office-51.png",
+     "x": 13040,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-52",
+     "label": "Office 53",
+     "src": "level-1-office-52.png",
+     "x": 13296,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-53",
+     "label": "Office 54",
+     "src": "level-1-office-53.png",
+     "x": 13552,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-54",
+     "label": "Office 55",
+     "src": "level-1-office-54.png",
+     "x": 13808,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-55",
+     "label": "Office 56",
+     "src": "level-1-office-55.png",
+     "x": 14064,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-56",
+     "label": "Office 57",
+     "src": "level-1-office-56.png",
+     "x": 14320,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-57",
+     "label": "Office 58",
+     "src": "level-1-office-57.png",
+     "x": 14576,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-58",
+     "label": "Office 59",
+     "src": "level-1-office-58.png",
+     "x": 14832,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-59",
+     "label": "Office 60",
+     "src": "level-1-office-59.png",
+     "x": 15088,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-60",
+     "label": "Office 61",
+     "src": "level-1-office-60.png",
+     "x": 15344,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-office-61",
+     "label": "Office 62",
+     "src": "level-1-office-61.png",
+     "x": 15600,
+     "y": 0,
+     "w": 272,
+     "h": 112
+    },
+    {
+     "id": "level-1-corridors",
+     "label": "Corridors",
+     "src": "level-1-corridors.png",
+     "x": 0,
+     "y": 128,
+     "w": 16000,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "label": "Level 1 sewer",
+   "w": 27920,
+   "h": 200,
+   "pieces": [
+    {
+     "id": "level-1-sewer",
+     "label": "Sewer",
+     "src": "level-1-sewer.png",
+     "x": 0,
+     "y": 0,
+     "w": 27920,
+     "h": 200
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "label": "Level 2",
+   "w": 7200,
+   "h": 224,
+   "pieces": [
+    {
+     "id": "level-2",
+     "label": "Level 2",
+     "src": "level-2.png",
+     "x": 0,
+     "y": 0,
+     "w": 7200,
+     "h": 224
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "label": "Level 3",
+   "w": 13344,
+   "h": 224,
+   "pieces": [
+    {
+     "id": "level-3-section-0",
+     "label": "Section 1",
+     "src": "level-3-section-0.png",
+     "x": 0,
+     "y": 0,
+     "w": 2592,
+     "h": 224
+    },
+    {
+     "id": "level-3-section-1",
+     "label": "Section 2",
+     "src": "level-3-section-1.png",
+     "x": 10864,
+     "y": 0,
+     "w": 2480,
+     "h": 224
+    },
+    {
+     "id": "level-3-section-2",
+     "label": "Section 3",
+     "src": "level-3-section-2.png",
+     "x": 2592,
+     "y": 0,
+     "w": 3648,
+     "h": 224
+    },
+    {
+     "id": "level-3-section-3",
+     "label": "Section 4",
+     "src": "level-3-section-3.png",
+     "x": 6224,
+     "y": 0,
+     "w": 1104,
+     "h": 224
+    },
+    {
+     "id": "level-3-section-4",
+     "label": "Section 5",
+     "src": "level-3-section-4.png",
+     "x": 7312,
+     "y": 0,
+     "w": 336,
+     "h": 224
+    },
+    {
+     "id": "level-3-section-5",
+     "label": "Section 6",
+     "src": "level-3-section-5.png",
+     "x": 7616,
+     "y": 0,
+     "w": 1664,
+     "h": 224
+    },
+    {
+     "id": "level-3-section-6",
+     "label": "Section 7",
+     "src": "level-3-section-6.png",
+     "x": 9328,
+     "y": 0,
+     "w": 1520,
+     "h": 224
+    }
+   ]
+  }
+ ]
+}

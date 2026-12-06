@@ -30,7 +30,146 @@
   },
   "finish": {
     "previews": {
-      "runFrom": 600
+      "mapsCard": {
+        "canvas": [
+          1296,
+          452
+        ],
+        "scale": 0.4,
+        "quality": 82,
+        "pieces": [
+          {
+            "src": "level-1-street-00.png",
+            "crop": [
+              1650,
+              0,
+              256,
+              224
+            ],
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "src": "level-2.png",
+            "crop": [
+              1150,
+              0,
+              256,
+              224
+            ],
+            "at": [
+              260,
+              0
+            ]
+          },
+          {
+            "src": "level-3-section-0.png",
+            "crop": [
+              300,
+              0,
+              256,
+              224
+            ],
+            "at": [
+              520,
+              0
+            ]
+          },
+          {
+            "src": "level-3-section-1.png",
+            "crop": [
+              1200,
+              0,
+              256,
+              224
+            ],
+            "at": [
+              780,
+              0
+            ]
+          },
+          {
+            "src": "level-3-section-5.png",
+            "crop": [
+              700,
+              0,
+              256,
+              224
+            ],
+            "at": [
+              1040,
+              0
+            ]
+          },
+          {
+            "src": "level-1-sewer.png",
+            "crop": [
+              1450,
+              0,
+              516,
+              200
+            ],
+            "at": [
+              0,
+              240
+            ]
+          },
+          {
+            "src": "level-1-office-03.png",
+            "crop": [
+              8,
+              0,
+              256,
+              112
+            ],
+            "at": [
+              520,
+              228
+            ]
+          },
+          {
+            "src": "level-1-office-10.png",
+            "crop": [
+              8,
+              0,
+              256,
+              112
+            ],
+            "at": [
+              780,
+              228
+            ]
+          },
+          {
+            "src": "level-1-corridors.png",
+            "crop": [
+              2300,
+              0,
+              516,
+              96
+            ],
+            "at": [
+              520,
+              344
+            ]
+          },
+          {
+            "src": "level-1-street-07.png",
+            "crop": [
+              100,
+              0,
+              256,
+              224
+            ],
+            "at": [
+              1040,
+              228
+            ]
+          }
+        ]
+      }
     },
     "vgmaps": true
   }
