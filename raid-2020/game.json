@@ -1,0 +1,39 @@
+{
+  "slug": "raid-2020",
+  "title": "Raid 2020",
+  "rom": "~/roms/dendy/nes/Raid 2020 (USA) (Unl).nes",
+  "fm2": "fceux/own-raid-2020.fm2",
+  "tas": {
+    "id": "",
+    "author": "own",
+    "frames": 0,
+    "url": ""
+  },
+  "machine": {
+    "openBus": true
+  },
+  "run": {
+    "first": 0,
+    "stateEvery": 1000
+  },
+  "sync": {
+    "off": 0,
+    "at240": true,
+    "ignore": []
+  },
+  "maps": {
+    "port": 4346,
+    "levelWord": "level",
+    "fieldTop": 0,
+    "levelCell": "",
+    "place": "src/place.ts",
+    "player": "src/play/player.js",
+    "run": false
+  },
+  "finish": {
+    "previews": {
+      "runFrom": 600
+    },
+    "vgmaps": true
+  }
+}
