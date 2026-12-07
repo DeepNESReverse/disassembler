@@ -14,7 +14,8 @@
  * - `pass` (default): a level's end checks whether a "must be killed" object is left (`$E54B-$E575`)
  *   and if so goes to the level's retry text (`$05AA`, e.g. `$89` "...THE PIER IS STILL INFESTED")
  *   instead of the next briefing (`$05A9`); the failing branch `$E566` is jumped over (`--fail` keeps it).
- * - The pad: right held, B (fire) every other frame; when the camera has not moved for 90 frames,
+ * - The pad: right held, B every other frame (B is the JUMP: `$FCBE`; the hero fires with A, `$D41F` /
+ *   `$FC75`, src/ends/level-4.ts and level-6.ts); when the camera has not moved for 90 frames,
  *   up+left then up+right (no fire) are held for 30 frames each (level 1 ends by walking up into the
  *   BOAT SHOP's door).
  * - Prints the camera (`$03E2` page, `$03FC` fine) every --every frames, the frames the field
@@ -27,13 +28,14 @@ import { romFile } from './rom.ts';
 import { encodePng } from '../libs/nes/src/png.ts';
 import { HEIGHT, WIDTH } from '../libs/nes/src/ppu.ts';
 import { flag, opt, positional } from '../libs/kit/src/experiments/args.ts';
+import { HELPS } from './ends/index.ts';
 
 export interface Cheats {
   /** The death routine $DF13 skipped and the health $0507 read as 20. Default on. */
   immortal?: boolean;
   /** A level's end goes to the next briefing even if a "must be killed" object is left. Default on. */
   pass?: boolean;
-  /** B every other frame. Default on. */
+  /** B (the jump) every other frame. Default on. */
   fire?: boolean;
   /** The walking pad (right, B, up+right when stuck) from movie frame 490 on. Default on. */
   walk?: boolean;
@@ -45,19 +47,13 @@ export interface Cheats {
 }
 
 /**
+ * Per level, the helps that reach the level's end (by its own end condition) live in src/ends/level-<n>.ts.
  * Per level, how the walk is helped to cover the map (check.ts): `left` walks left (level 5 starts at
- * the map's right end, camera 1544 = `$A4AA` 193 tiles), `jump` presses A for `jump[1]` frames every
+ * the map's right end, camera 1544 = `$A4AA` 193 tiles), `jump` presses A (named when A was taken for the jump: A fires) for `jump[1]` frames every
  * `jump[0]` frames, `glide` moves the camera on by a poke once the walk is stuck (level 3).
  */
 export const VISITS: Record<number, { left?: boolean; jump?: [number, number]; glide?: boolean; up?: boolean }> = {
-  // Level 3: the hero falls into a pit at camera 637 (the fall test `$DC4B`; immortal, he stays
-  // there and nothing moves him). Tried and dropped: A every 24 frames (no jump over), lifting him out
-  // (his own place `$05E0` x / `$05E1` feet, `$B5/$B6` follow: he stays frozen), skipping the scroll
-  // stop of a kind-`$24` object (`$FB2A-$FB3E`), pinning the scroll limit `$05D4` (`$E926`/`$FAF9`).
-  // `glide` (a poke): once the camera has stood still 90 frames it is moved 4 px a frame
-  // (`$03E2:$03E1`, the camera; `$03FC` is the fine byte the NMI writes to $2005) up to the map's
-  // width - 256; the game's own column streamer draws the columns.
-  // Also tried: Up every 4th frame (along the street's top): he falls at camera 582. No help kept.
+  // Level 3's pit is crossed by its help (src/ends/level-3.ts), not here.
   5: { left: true },
 };
 
@@ -75,7 +71,9 @@ export function intoLevel(n: number, cheats: Cheats = {}): Run {
   const run = new Run();
   const m = run.m;
   let poked = n === 1;
+  const help = walk ? HELPS[n] : undefined;
   m.hooks.exec = (pc) => {
+    help?.exec?.(run, pc);
     if (m.pins.has(0xa7)) m.pins.delete(0xa7);
     if (immortal && at(m, pc, 0x5f13)) m.pins.set(0xa7, 1);
     if (pass && at(m, pc, 0x6566)) m.nes.cpu.pc = 0xe575;
@@ -128,6 +126,7 @@ export function intoLevel(n: number, cheats: Cheats = {}): Run {
       if (still % 30 === 0) (m.ram[0xb5] = door.x), (m.ram[0xb6] = door.y);
       b = 0x10;
     }
+    if (help?.frame) b = help.frame(run, b);
     m.nes.buttons = b;
   };
   return run;

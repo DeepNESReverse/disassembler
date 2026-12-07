@@ -29,7 +29,7 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
   484. `new Run(); run.to(f)` is level 1 for every f ≥ 480 (the scene cell below reads 1 from 480).
 - **The game pad**: read at `$8306-$832B` (bank 0) into `$038D` (held) and `$038F` (new presses), in the
   game's own bit order A `$80`, B `$40`, Select `$20`, Start `$10`, Up `$08`, Down `$04`, Left `$02`,
-  Right `$01` (the NES pad's bits are the other way round). B fires, Up walks into doors.
+  Right `$01` (the NES pad's bits are the other way round). A fires (`$D41F`, `$FC75`), B jumps (`$FCBE`), Up walks into doors.
 - **The scene cell `$0500`** (next scene) / **`$0501`** (the scene being played) / **`$0502`** (= 2 ×
   scene & $7F). `who-writes.ts 1 490 500 502`: `$0500` is written when a scene ends and read at `$CEEF`
   (PRG 4EEF), which copies it to `$0501` and clears it (`$D301`). Bit 7 set = a text screen (`$CF8C`:
@@ -79,6 +79,34 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
 - **The walk** (visit.ts): right held, B every other frame; when the camera has stood still 90 frames
   (and has moved before) Up is held and the hero is put at the level's door every 30 frames (thugs
   crowd it). Level 1: field 480, scroll 600-1 572, end 1 807 (`$0500` = `$82`), briefing 2 on 1 810.
+- **Each level's end** (2026-12-07; `src/ends/level-<n>.ts`, the help visit.ts and check.ts play):
+  every scene has one 4-byte record per map column (`$B3D6,X×2`, loaded by `$D1EE`: kind → `$0600,col`,
+  byte 1 → `$05A8` row/flags, byte 2 → `$0700,col` / `$05A9`, byte 3 → `$05AA`). `$E1ED` runs the kind's
+  handler (`$E279` + 2 × kind) when `$E2EF,kind` AND the trigger `$05D7` (set at `$E168-$E1DF`: 1 the hero
+  enters the column `$0508`, 2 a column scrolls in, 8 the hero in the air `$05EB`, …) is not 0, and the
+  record's row (`$05A8 & $1F`) lies in the hero's rows `$0534..$0533` (`$E22D`).
+  `src/experiments/end-all-records.ts <scene>` lists them.
+  | Level | The end (the game's own condition) | The help | visit.ts |
+  | --- | --- | --- | --- |
+  | 1 | kind `$0F` door (`$E516`), Up with the feet row in 1 of `$13` (`$E5C9`) at the BOAT SHOP | the hero put at the door, Up | 1 807 → `$82` |
+  | 2 | column 108 `37 41 83 8B`: kind `$37` (`$EA3C`, mask `$0D`, row 1), the boat at the top of the screen; `$EA63` = the "all killed" test of this entry | to camera 768, Up to feet `$18`, Up+Left back into column 108; `$EA63` jumped to `$EA72` (this entry's `pass`) | 1 401 → `$83` |
+  | 3 | columns 229-230 `0F 93 84 8A`: the same kind `$0F` door (`experiments/end-3-door.ts`) | over the pits by a poke (below), no B from column 214, Up from 226 | 2 159 → `$84` |
+  | 4 | column 25 (kind `$21`) makes the satellite (type `$0D`, 20 hit points `$0560,X`); columns 15-18 (kind `$22`, `$E833`) set `$B1 = $85`, `$B2 = 25`; each hit `$EBF4` −1, at 0 `$EE3C` → `$E4D0` with column 25 = `$B2` → `$E4B0` writes `$0589 = $85` (`end-4-satellite.ts`) | pad only: the ship to the satellite's height, 48 px left of it, A every other frame | 2 057 → `$85` |
+  | 5 | the EXIT door at columns 87-88 `0F 93 86 24` (`$E516`/`$E5C9`, Up); it then needs item 4 `$0587` ≥ 2 (the card and the key) and takes them (`$E52E-$E545`), else returns before `$D7B7` (`end-5-door.ts`) | left to camera 0, right back to 87-88, `$0587 = 2` poked (the two pickups `$E8E3` counts), Up | 2 715 → `$86` |
+  | 6 | the INSERT CARD console, column 8 `2F 0C 05 00` (`$E989`): item 5 `$0588` (the card) ≠ 0 → `$D7D5` via `$D319` → the ending `$87`; the card is Pitbull's drop: column 28 `21 80 16 0F` makes type `$16` (health `$0560,X` = 20, a shot −1 `$DDEF` → `$EBDE`, death `$EFF1` → `$EC60` → `$ED50`), drop `$A3C5,$16` = `$85` (item 5), taken at `$DD7E-$DDAA` → `$E8E3` (`end-6-pitbull.ts`) | pad only: after Pitbull, A 8 of 16 frames; with the card to x `$44`, Up/Down | 1 831 → `$87`, CONGRATULATIONS SHADOW! |
+- **Level 3's pits**: kind `$1F` records (`$E737`) at columns 89-102 and 153-169; the street's feet are
+  `$A0-$BF`, columns 157-161 want ≥ `$C0` and 162-166 ≤ `$9F`: the hero must stay in the air over 7
+  columns, and the jump (B: 40 px, ~55 frames, ~8.5 columns, lands at its take-off feet) falls at columns
+  96-99 from every lane (`end-3-pit.ts`). How a player gets over is not found; the help jumps `$E749` to
+  its RTS `$E761` — the test the game itself skips while the hero is in the air (`$E740-$E747`).
+- **Level 5's items**: item 4 (`$0587`, limit `$A463,4` = 4) is given by two enemy types (`$A3C5` =
+  `$84`): type `$21` at scene 5 column 5 (`21 00 21 07`, high, y `$38`; shots don't hurt it,
+  `$A197,$21` = `$10`, the hero's touch does, `$DDBF` → `$DD72`) and type `$06` in cave scene 8, column
+  22 (`20 80 06 0C`). The game's way goes through the caves: the EXIT door at columns 43-44 (`0F 93 07
+  00`) → scene 7, its kind `$25` holes (Down, `$E845`; column 54) → scene 8, its kind `$0C` records at
+  columns 30-31 (`$E49B`: `STA $0500`) → scene 9, level 5's map again from the left. Level 5's own in-map
+  doors are kind `$1D` (`$E72B`, Up): columns 3-4 → camera 1048, 146-147 back, 51-52 and 221-222 → `$DE`.
+
 
 ## 3. The level RAM
 
@@ -164,35 +192,33 @@ VRAM queue, with the instruction that filled the queue slot.
 | 1 (walk, 484-1807) | 1 324 | 1 037 064 | 420 on 52 frames (1691-1742) | x 0-1479 |
 | 1 `--enter 18` (the shed door) | 713 | 547 584 | 0 | x 0-255, 1472-1727 |
 | 1 together | | | | 216 / 252 columns = 85.7 % (the piles 1728-2015 unseen) |
-| 2 (to frame 5000) | 4 516 | 3 765 840 | 0 | 100 % (camera 0-768) |
-| 3 (to 5000) | 4 517 | 3 570 048 | 0 | 46.7 % (x 0-895: the pit at camera 637) |
-| 4 (to 5000) | 4 514 | 3 574 704 | 0 | 100 % (the camera wraps; 0-8 994 unwrapped) |
-| 5 (to 5000, walking left) | 4 517 | 3 487 584 | 1 088 on 68 frames (487-554) | 100 % (camera 1544 → 0) |
-| 6 (to 5000) | 4 517 | 3 901 824 | 0 | 100 % |
+| 2 (to its end, 1401) | 917 | 771 472 | 0 | 100 % (camera 0-768) |
+| 3 (to its end, 2159) | 1 676 | | 832 on 52 frames (2043-2094) | 100 % (240 / 240 columns; was 46.7 % before the pits' help) |
+| 4 (to its end, 2057) | 1 571 | 1 229 640 | 0 | 100 % |
+| 5 (left, then back right to its end, 2715) | 2 232 | 1 740 000 | 2 960: 1 088 on 487-554, 1 872 on 2599-2715 | 100 % (camera 1544 → 0) |
+| 6 (to its end, 1831) | 1 348 | 1 163 808 | 16 416 on 430 frames (1402-1831) | 100 % |
 
 - **Level 1's 420**: map (1441,113) and around, the BOAT SHOP's doorway, tile `$FA` instead of the
   door: written by `$E00E` (the queue writer) from `$E006`/`$DFF3`, the door drawn open as the hero walks
   in (the level's end, frame 1807).
 - **Level 5's 1 088**: map (1761,129) and around, the EXIT door at the map's right end, tile `$81`
   instead of `$80`, by `$E00E`: the door's frames while the hero comes in through it at the start.
+- **Level 3's 832**: map (1825,129), tile `$81` instead of `$80` by `$E00E`: the end door drawn open as the
+  hero walks in. **Level 5's 1 872**: map (689,129), the end EXIT door (columns 87-88) opening, `$E00E`.
+- **Level 6's 16 416**: from map (33,17) on, after Pitbull dies: `$D646-$D68E` puts 2 × 2 tiles from
+  `$CE86-$CE89` (tile 0) into the VRAM queue, 4 104 times each — the game blanking the room's pictures.
+  The game's own change of the screen, not the map's.
 - **The walk's help** (visit.ts `VISITS`, `enter`): level 5 walks left; level 1 `--enter 18` is the
   game's own door (Up at the first shed). No poke of the camera was needed where coverage is 100 %.
 
 ### Open
 
-- **Level 3 stops at camera 637**: the hero falls into a pit (the falling state `$DC2C` moves him down
-  until `$05E1` ≥ `$050C`, then `$DF13`; immortal, he stays). Tried in visit.ts and dropped: A every 24
-  frames, Up every 4th frame (falls at 582), lifting him out (`$05E0/$05E1`: frozen), skipping a kind-
-  `$24` object's scroll stop (`$FB2A-$FB3E`), pinning the scroll limit `$05D4`, and moving the camera
-  `$03E2:$03E1` by a poke (RAM moves, the PPU's scroll stays at 637: the frame's scroll comes from
-  elsewhere while he falls). Next: find what puts the hero in the falling state (a pit object? `$050B`
-  `$E43A`) and skip it. Level 3's record 4 (`26 00 C0 C1`, kind `$26`) may be a door to camera 1536.
+- **Level 3's pits**: how a player crosses columns 157-166 (§2); the walk skips the test.
+- **Level 5 the game's way** (through caves 7 → 8 → 9, the two item-4 enemies) instead of the `$0587` poke: visit.ts and check.ts play one scene.
 - **Level 1's piles** (map 1728-2015): no level-1 record leads there (kind `$26` record 1 has `FF`).
 - **Scenes 7-14** (caves, and level 5's map from the left): drawn by `src/render.ts` into
   `runs/maps/`, not in maps.json; the object kind `$1C` (`$E721`, next scene = this one + 1) and the
   debug pad (`$05CF` set, B+Select: `$FD98`, scene + 1 up to 14) are the only ways found to them.
-- **Levels 2-6 do not end** under visit.ts (no level-end entry matched yet: `$E4B0`, `$E51C`, `$E561`,
-  `$E600`, `$E857`, `$E96A`, `$EA6D`); level 2 is fully scrolled at 768, level 5 waits at camera 0.
 - The cave maps' place (scenes 7-14).
 
 ## 7. Names, publication
@@ -214,7 +240,7 @@ VRAM queue, with the instruction that filled the queue slot.
 
 - **Run**: no TAS of Raid 2020 exists (TASVideos: no game entry, no publication, no submission;
   2026-12-06), so no capture, no sync and no Run chapter.
-- **The walk**: level 3 past camera 637 (the pit), levels 2-6 to their ends (§6 Open).
+- **The walk**: every level ends (2026-12-07, §2); left: level 3's pits and level 5's items by a poke (§6 Open).
 - **Objects (§5 of /game-v2)** and **hacks (§6)**: not done.
 - `~/xrom/scripts/game-art.mjs`' raid-2020 recipe is in the working tree only: the file's committed
   version predates the recipes it sits among (other games' uncommitted work); commit it with them.
@@ -232,3 +258,14 @@ Measured from the transcripts (turns = model calls, context = tokens read per ca
 
 About $14-16 at COST.md's ratio of dollars to tokens read ($0.28-0.32 per million). Wall clock 51 min
 from the link to the xrom commit, no user answers needed (19:11-20:02 UTC).
+
+### The walk to every level's end (2026-12-07)
+
+| Part | Turns | Mean / peak context | Tokens read | Output |
+|---|---|---|---|---|
+| Main session | 29 | 130k / 149k | 3.8 M | 17k |
+| Subagent: levels 2-4 | 76 | 165k / 238k | 12.6 M | 73k |
+| Subagent: levels 5-6 | 77 | 146k / 203k | 11.3 M | 58k |
+| Total | 182 | | 27.7 M | 148k |
+
+About $8-9, 25 minutes (05:36-06:00).
