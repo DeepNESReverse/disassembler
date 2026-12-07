@@ -138,7 +138,8 @@ proved by an experiment in `src/experiments/` or a kit tool (`libs/kit/src/`).
 - **Scenes, not levels.** `$0501` 1-14 each have a map (`src/level.ts`, `experiments/level-table.ts`);
   the game's order (`$A86D`) plays 1-6. Scene 9 is level 5's map again started from its left end
   (`$A4AA` 32 tiles instead of 193); 7 and 14 share a 1024×128 cave map, 8/10/11/12/13 are one-screen
-  caves (11 and 12 the same map, 12 with a brown palette `$C55D`). Nothing found leads to 7-14 (Open).
+  caves (11 and 12 the same map, 12 with a brown palette `$C55D`). Level 5's EXIT door at columns
+  43-44 leads to 7, and holes in the caves to the rest (§5b).
 - **The start** `$D032`: `$D4EF` sets the CHR and palettes per scene — background 4 KB CHR half
   `$A6AA,X` (× `$1000` into the CHR ROM: level 1 `$0000`, 2 `$2000`, 3 `$4000`, 4 `$3000`, 5-6 `$6000`),
   sprites `$A6B9,X`, background palette record `$A6C8,X×2` (3 bytes `$0382-$0384`, then 16 colours,
@@ -176,8 +177,56 @@ names to be set):
 | 2 | 1024 × 208 | the swamp, whole map |
 | 3 | 1920 × 192 | Technopolis, whole map |
 | 4 | 512 × 192 | the space backdrop the camera wraps on |
-| 5 | 1800 × 192 | the hitech center, whole map (walked right to left) |
+| 5 | 1800 × 544 | the hitech center, whole map (walked right to left); under it the caves, scenes 7, 14, 8, 10-13 (§5b) |
 | 6 | 256 × 216 | the control center, one screen |
+
+## 5b. The caves
+
+Scenes 7-14 but 9 are caves under level 5, the hitech center. The records (`$B3D6,X×2`, X = `$0502` = 2 ×
+scene, `$D1EE`; checked against `$0600/$0700` in RAM, `end-5-records.ts 7 --ram`) are shared: scene 6
+and 7 both point at `$C228` (6 reads 32 columns, 7 reads 96), 14 at `$C328` (= 7's columns 64-95), and 8,
+10, 11, 12, 13 all at `$C3A8`. The table index is right; the data is reused. No record of kind `$1C`
+exists in any scene; kind `$27` (`$E88D`) does not touch `$0500`/`$0589`.
+
+**Into each cave** (`src/experiments/caves-graph.ts <scenes> [--kinds]`: from 30 frames after the scene is
+up, the hero walks to the column and holds the pad; `caves-hole-rows.ts`: the hero put on a hole's column
+and row by a poke, Down held):
+
+| Cave | Map | Entered from | Record | Proof |
+| --- | --- | --- | --- | --- |
+| 7 | the cave map x 0-767 (`$A4B9` 96 tiles) | scene 5 (level 5), the EXIT door at columns 43-44 | `0F 93 07 00` (Up, `$E516`) | walk: `$0589` = 7 on frame 1744, lands at column 1, camera 0 |
+| 8 | one screen | scene 7, holes at columns 54 and 92 | `25 07 08 20`, `25 0B 08 20` (Down, `$E845`) | walk: col 54 → 8 (frame 412), col 92 → 8 (652); lands at column 13 |
+| 10 | one screen | scene 7, hole at column 17 | `25 05 0A 20` | walk: → 10 on frame 180, lands at column 13 |
+| 11 | one screen | scene 7, hole at column 87; scene 10's hole at column 14 (byte 2 = 0: this scene + 1) | `25 0B 0B 20`, `25 13 00 20` | records only: neither the walk nor the poke got the hero's rows onto row 11 at column 87 or onto 10's column 14 (its column 16 hole fired first) |
+| 12 | 11's map, palette `$C55D` | scene 11's hole at column 14 | `25 13 00 20` | poke: `$0589` = `$0C` → scene 12 |
+| 13 | one screen | scene 12's hole at column 14 | `25 13 00 20` | poke: `$0589` = `$0D` → scene 13 |
+| 14 | the cave map x 768-1023 (`$A49B` 96: camera 768) | scene 7, hole at column 73 | `25 09 0E 20` | poke (the walk did not get into its row): → 14, lands at column 3 (map x 792), camera 768 |
+
+A hole's handler (`$E845`) wants the pad held exactly Down (`$038D|$038E` = `$04`) and the record's row
+(byte 1 & `$1F`) within the hero's rows `$0534..$0533` (`$E22D`; trigger 1, set each frame, `$E1A6`);
+it writes `$0589` = byte 2 (0 → this scene + 1) and the timer `$0513` = byte 3. The way back falls out of
+the same runs: the rooms' hole at column 16 (`25 07 09 20`) and the kind-`$0C` exits at columns 30-31
+(`0C 00 09 00`, walked into) lead to scene 9, level 5's map at camera 256, the hero at column 51. Room
+column 1 (`0C 00 08 00`) leads to scene 8. Every cave is reached from level 5; none needs the debug pad.
+Scene 6's copy of the column-17 hole (`25 05 0A 20`) was not tried.
+
+**Placement** (`src/maps.ts`, level 5's canvas 1800 × 544): the level at (0,0); `level-5-cave` (scene 7,
+768×128) at (344,208), under the EXIT door at map x 344-359; `level-5-deep` (scene 14, the same map's
+x 768-1023, 256×128) at (1128,208), beside it as on the map; the rooms `level-5-room8`, `-room10`,
+`-room11`, `-room12`, `-room13` (256×192 each) in a row at y 352 from x 344, 16 px apart. Pieces from
+another scene carry `scene` in maps.json. Scene 9 is not drawn again.
+
+**Check** (`src/check.ts <scene> --max 2500`, entered directly, visit.ts' right walk):
+
+| Scene | frames | tiles | mismatched | coverage |
+| --- | --- | --- | --- | --- |
+| 7 | 2 031 (470-2500) | 1 043 968 | 0 | x 0-767, camera 0-512: 96 of the map's 128 columns (all scene 7 shows) |
+| 14 | 2 031 | 1 039 872 | 0 | x 768-1023, camera 768: the other 32; 7 + 14 = 128 / 128 |
+| 8, 10, 11, 12, 13 | 2 031 each | 1 559 808 each | 0 | 100 % (one screen, camera 0) |
+
+visit.ts `direct` now holds the pad script back once it has written the scene (the Start on movie frame
+478, meant for briefing 1, paused a cave that is up from frame ~40, so the walk never moved); levels
+1-6 are untouched. The walk is right only: it does not take the holes, so no check leaves its cave.
 
 ## 6. The check
 
@@ -197,6 +246,8 @@ VRAM queue, with the instruction that filled the queue slot.
 | 4 (to its end, 2057) | 1 571 | 1 229 640 | 0 | 100 % |
 | 5 (left, then back right to its end, 2715) | 2 232 | 1 740 000 | 2 960: 1 088 on 487-554, 1 872 on 2599-2715 | 100 % (camera 1544 → 0) |
 | 6 (to its end, 1831) | 1 348 | 1 163 808 | 16 416 on 430 frames (1402-1831) | 100 % |
+| caves 7, 14 (direct, --max 2500) | 2 031 each | 1 043 968 / 1 039 872 | 0 | 128 / 128 columns of the shared map (7: x 0-767, 14: 768-1023) |
+| caves 8, 10, 11, 12, 13 (direct, --max 2500) | 2 031 each | 1 559 808 each | 0 | 100 % |
 
 - **Level 1's 420**: map (1441,113) and around, the BOAT SHOP's doorway, tile `$FA` instead of the
   door: written by `$E00E` (the queue writer) from `$E006`/`$DFF3`, the door drawn open as the hero walks
@@ -216,10 +267,9 @@ VRAM queue, with the instruction that filled the queue slot.
 - **Level 3's pits**: how a player crosses columns 157-166 (§2); the walk skips the test.
 - **Level 5 the game's way** (through caves 7 → 8 → 9, the two item-4 enemies) instead of the `$0587` poke: visit.ts and check.ts play one scene.
 - **Level 1's piles** (map 1728-2015): no level-1 record leads there (kind `$26` record 1 has `FF`).
-- **Scenes 7-14** (caves, and level 5's map from the left): drawn by `src/render.ts` into
-  `runs/maps/`, not in maps.json; the object kind `$1C` (`$E721`, next scene = this one + 1) and the
-  debug pad (`$05CF` set, B+Select: `$FD98`, scene + 1 up to 14) are the only ways found to them.
-- The cave maps' place (scenes 7-14).
+- **Scenes 7-14**: placed under level 5 (§5b). Open: cave 11's two entries (scene 7 column 87, scene
+  10 column 14) are read from the records only; 12 and 13 were entered by a poke, 14 too (the walk did
+  not reach its row); scene 6's copy of the hole to 10 (column 17) not tried.
 
 ## 7. Names, publication
 

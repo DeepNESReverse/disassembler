@@ -42,7 +42,8 @@ export interface Cheats {
   /** The hero is put at this screen x and Up is held on movie frames 510-599: a door near the
    * field's start (level 1's first shed, x $18: experiments/doors.ts). */
   enter?: number;
-  /** Enter scene n (7-14: the caves, no briefing of their own) by writing n itself to `$0500`. */
+  /** Enter scene n (7-14: the caves, no briefing of their own) by writing n itself to `$0500` when the
+   * game first reads it (movie frame 30); the pad script's later presses are then held back. */
   direct?: boolean;
 }
 
@@ -95,6 +96,9 @@ export function intoLevel(n: number, cheats: Cheats = {}): Run {
   const prev = m.nes.beforeVblank!;
   m.nes.beforeVblank = () => {
     prev();
+    // A scene entered directly is up from about movie frame 40: the pad script's Start on 478 (meant for
+    // briefing 1) would pause it, so from the poke on the movie's pad is not let through.
+    if (direct && poked && (!walk || run.frame < 489)) m.nes.buttons = 0;
     if (!walk || run.frame < 489) return;
     const cam = camera(m.ram);
     still = cam === lastCam ? still + 1 : 0;

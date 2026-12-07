@@ -8,6 +8,12 @@
  *   Up at the first shed, experiments/doors.ts), and a stretch of pier piles over water (1728-2015) that
  *   no door record of level 1 leads to (STATUS Open). They are laid apart: the pier on top, the shed
  *   under the first shed's door, the piles beside it.
+ * - Level 5 (the hitech center) also holds the caves, scenes 7-14 but 9 (STATUS §5b): the EXIT door at
+ *   its columns 43-44 (`0F 93 07 00`) leads to scene 7, whose holes (kind `$25`, Down) lead to scenes
+ *   8, 10, 11 and 14, and the one-screen rooms' holes (byte 2 = 0: this scene + 1) to 12 and 13; the
+ *   rooms lead back to scene 9 (level 5's own map from the left, not drawn again). Scenes 7 and 14 share
+ *   a 1024-px map: 7 shows map x 0-767 (`$A4B9` 96 tiles), 14 map x 768-1023 (`$A49B` 96). The caves
+ *   are laid under the level: scene 7 under the door, 14 beside it, the rooms in a row below.
  * - Levels 2-6: one piece, the whole map (level 4's 512 px is the space backdrop the camera wraps on).
  *   node --experimental-strip-types --no-warnings src/maps.ts   → out/levels/*.png + maps.json
  */
@@ -16,7 +22,8 @@ import { encodePng } from '../libs/nes/src/png.ts';
 import { sceneMap } from './level.ts';
 import { draw } from './render.ts';
 
-interface Part { id: string; label: string; x0: number; w: number; at: [number, number] }
+/** A piece: map x0 and width of scene `scene` (default the level's own), where it goes on the canvas. */
+interface Part { id: string; label: string; x0: number; w: number; at: [number, number]; scene?: number }
 
 const GAP = 16;
 /**
@@ -35,13 +42,31 @@ const PARTS: Record<number, Part[]> = {
     { id: 'level-1-shed', label: 'The Pier: the shed inside', x0: 1472, w: 256, at: [0, 192 + GAP] },
     { id: 'level-1-piles', label: 'The Pier: piles over water (no door leads here)', x0: 1728, w: 288, at: [256 + GAP, 192 + GAP] },
   ],
+  5: [
+    { id: 'level-5', label: 'The Hitech Center', x0: 0, w: 1800, at: [0, 0] },
+    // Under the EXIT door at map x 344-359 (columns 43-44, `0F 93 07 00`).
+    { id: 'level-5-cave', label: 'The Hitech Center: the cave behind the EXIT door', scene: 7, x0: 0, w: 768, at: [344, 192 + GAP] },
+    { id: 'level-5-deep', label: "The Hitech Center: the cave's far end (the cave's hole at column 73)", scene: 14, x0: 768, w: 256, at: [344 + 768 + GAP, 192 + GAP] },
+    ...[
+      [8, 'the cave room under the holes at the cave\'s columns 54 and 92'],
+      [10, 'the cave room under the hole at the cave\'s column 17'],
+      [11, 'the cave room under the hole at the cave\'s column 87'],
+      [12, 'the cave room under the deep hole of room 11 (its map, another palette)'],
+      [13, 'the cave room under the deep hole of room 12'],
+    ].map(([n, what], i) => ({
+      id: `level-5-room${n}`, label: `The Hitech Center: ${what}`, scene: n as number, x0: 0, w: 256,
+      at: [344 + i * (256 + GAP), 192 + GAP + 128 + GAP] as [number, number],
+    })),
+  ],
 };
 
 export const LEVELS = [1, 2, 3, 4, 5, 6].map((n) => {
   const map = sceneMap(n);
   const parts = PARTS[n] ?? [{ id: `level-${n}`, label: NAMES[n], x0: 0, w: map.w * 8, at: [0, 0] as [number, number] }];
-  const h = map.h * 8;
-  const pieces = parts.map((p) => ({ id: p.id, label: p.label, src: `${p.id}.png`, x: p.at[0], y: p.at[1], w: p.w, h, mapX: p.x0 }));
+  const pieces = parts.map((p) => ({
+    id: p.id, label: p.label, src: `${p.id}.png`, x: p.at[0], y: p.at[1], w: p.w, h: sceneMap(p.scene ?? n).h * 8, mapX: p.x0,
+    ...(p.scene ? { scene: p.scene } : {}),
+  }));
   return {
     n,
     label: NAMES[n],
@@ -56,9 +81,8 @@ export const LEVELS = [1, 2, 3, 4, 5, 6].map((n) => {
 if (import.meta.url === `file://${process.argv[1]}`) {
   mkdirSync('out/levels', { recursive: true });
   for (const l of LEVELS) {
-    const map = sceneMap(l.n);
     for (const p of l.pieces) {
-      const { w, h, px } = draw(map, p.mapX, 0, p.w, p.h);
+      const { w, h, px } = draw(sceneMap(('scene' in p && p.scene) || l.n), p.mapX, 0, p.w, p.h);
       writeFileSync(`out/levels/${p.src}`, encodePng(px, w, h, 1));
       console.log(`${p.src}: map x ${p.mapX}-${p.mapX + w - 1}, ${w}×${h} at (${p.x}, ${p.y})`);
     }
