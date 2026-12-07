@@ -1885,3 +1885,121 @@ area only.
 - **xrom:** the mod is `boozers-day.lua` in a Mods section (xrom.dev/mods, the chapter /games/terminator-2-judgment-day/
   boozers-day); the Text chapter got the line, and "T-1000 NEUTRALIZED." moved from after level 4 to the ending,
   where the game shows it. Queued, not pushed.
+
+## §61 Levels 3 and 4 in 3D around the game being played (`src/world.ts` → `world.json`, 2026-12-07)
+
+The user's "augmented reality" (the browser player `~/xrom-libs/player`, its `src/scene3d.ts`): the live
+game in its window, the hospital and Cyberdyne around it as a building whose walls and floors are pieces
+of out/levels/2.png, 1.png, 4.png, 7.png. `node --experimental-strip-types --no-warnings src/world.ts`.
+- Six floors each, a floor 96 px: the corridors' wall at z 0, the rooms' (offices, labs) at z −128 (a
+  door keeps x and y, §11, §13), the slab under the feet laid flat from z +64 to −128, the shaft a column
+  (hospital x 330-406, Cyberdyne 498-562) with the slabs crossing it as beams.
+- Where the picture stands by `$D1`: 3/5 the corridors' wall, 2/7 the rooms' (the corridors faded), 4 the
+  hospital's shaft (black see-through, the lines above 32 cut, the corridors dimmed). The shaft's player Y
+  starts at the floor's feet and goes 48 px a floor: world y = E − 2 (E − s), E the Y the ride began at
+  (with the elevator cheat the car goes on up floor after floor; the top floor's feet 96).
+- Found while playing it (`$E8`): 14 at a Cyberdyne lab's door is a red screen (SEARCH PROGRAM, LOCATE AND
+  DEPOSIT 10 BARRELS; A goes in), 16 is the Cyberdyne elevator — a red screen with the floor, the bombs
+  held and left; Up/Down ride, the camera following through the corridors themselves (no area of its own).
+  Both keep the picture on the corridors' wall.
+- Marks: the hospital's elevator doors, the five card offices of the TAS (gone as `$0736` reaches each),
+  the way out; Cyberdyne's ten bombs (bombs.json, gone when touched), the deposit, the way out. A mark
+  behind the corridors' wall shows on it dashed.
+- Walls between rooms (the user: "внутри должны быть перегородки"): found on the rooms' plans by
+  `roomWalls` — columns that differ from their rows' commonest colour on ≥ 85 % of a floor's rows, runs
+  5-8 px (the offices' dark pillars: 2-6 a floor) or 10-14 px (the labs' light walls: 2 in all — the labs
+  are halls); stood from the corridors' wall back to the rooms', the floor's barest 24 px of wall their
+  picture, plus the building's two ends. In a room the ones within the picture's width fade (`clip`).
+- The hospital shows the same red screen at an office's door (`$E8` = 14) as Cyberdyne: kept in 3D.
+- Through a door or a lift the level cell changes, and the player's 2D check starts over (the map hidden
+  until the field agrees); the 3D scene used to go with it — the whole building black through every door
+  (the user). Now it stays up while the level cell stays in the same scene and the field has not yet had its
+  say (`judged` in world.ts: agreed, or disagreed for a second). Sampled every 20 ms through an office's door,
+  back and the elevator: never hidden.
+- Checked in the browser on the live game (start cheats): corridor, office, elevator ride, Cyberdyne's
+  corridor, a lab, its elevator; Alien 3's 2D unchanged. Not committed.
+
+## §62 Level 2 in 3D: the flood channel laid flat (`src/world.ts` `channel()`, 2026-12-07)
+
+The user: "сделай так же уровень 4 и 2" (level 4 had its scene; its doors and lift checked again, never hidden).
+The game draws the channel at an angle: along it 2 px right for 1 up, across it 2 right for 1 down, height
+straight up. The inverse lays the corridor's map flat: map (x, y) → floor (x/2 − y, x/2 + y) (`ground` of the
+scene, a CSS matrix under a rotateX(90°)), along the channel the floor's x. Seen from 45° round and 30° down,
+×√2, it is the game's own picture — the live one lies on it with no seam (its black clear, the same map under
+it); turned 90° the channel runs off ahead of the bike. The map (12 056 × 6 144) is cut into 46 tiles of 512
+px (out/levels/channel/, its black outside the band — reached from the edges — clear). Level cell `$D1` = 1,
+no flat map (too large for the player's per-pixel check): its place is shown while `$A6` = $A1 (the channel's
+tile tables; the mission's screens before and after have others). Camera = `$C4-$C7` + (16 − 416, 0) (the
+corridor's map starts at the world's x 416). Checked on the live game (start on the bike): the picture on the
+channel, the scene following 960 px along in 4 s.
+- **The walls stood up** (the user, same day). Unsheared, the cross-section is one all along: the fence
+  (rows 5872-5932 of the floor's fy, standing on 5932, 60 px high), the rail and the walkway on the ground,
+  the trough from 6017 to 6174 in five lengths ([-6017, -5124] … [419, 6038] of fy's fx; 114 px of ground
+  between two, found by the far bank's white panels). The banks slope: their joints, square to the channel,
+  lean 23 px in 56 rows unsheared — 2/3 across a px down; the trough is 67 / (5/3) ≈ 40 px deep. A px of
+  height in the drawing is K = 1 / (cos 30° · √2) of the scene (so the default view stays the game's
+  picture). Textures in the floor's space (out/levels/channel/wall-, floor-, fence-*.png: the banks with
+  their joints square, the floor where the drawing hides it under the near bank going on from its last
+  row, the fence's holes clear), each plane by its own matrix3d; what stands or sinks cut out of the ground
+  tiles. The near bank, never drawn, takes the far one's picture; the lengths' ends are plain.
+- The live picture there is the PPU's sprite layer only (`sprites` of the place; the player's World.after
+  gets `m.ppu.sprites`): the bike, the trucks, the bikers, laid on the trough's floor (the map shifted
+  DROP up and DROP·K down), the energy bar (above line 32) left out. Checked riding: the bike on the
+  floor between the banks; turned 90°, the trough runs ahead with its ends and the fence beside it.
+- **The gates** (the user: "самих ворот нет, створок с решёткой"). A length's far end is a bridge's face: in
+  the map a wall with two grilles and the way through (out/levels/channel/gate-0.png, unsheared, clear outside
+  the trough's cross-section) — now on both ends of every length (the first were plain grey), the trough going
+  on dark under the bridges. The leaves are sprites (`$34`, §22's "grate"), drawn on that face with black sprites
+  over the way through (to hide the bike passing behind the bridge). Laid on the trough's floor with the other
+  sprites they went behind the end wall, under the bridge's deck: now the place's `decals` (the player's
+  scene3d.ts) take the sprite pixels falling in each gate's face (fx b − 44 … b + 14 of the drawing's floor
+  coordinates) onto that wall's plane (scene x = X, y = X/2 − b, z = K (X/2 − Y − b)), the black ones dropped
+  (the bridge itself hides the bike here). Checked at the first gate (fx −5 124): grille, leaves, grille, as the
+  game's frame 9 639 shows them; turned, the gate stands ahead under the bridge.
+
+## §63 Level 1 in 3D: the bar turned 90° behind its door (`src/world.ts` `roadhouse()`, 2026-12-07)
+
+The user: as the T-800 reaches the bar's door the game should turn 90°, the bar not just lying on after the truck
+stop but entered through the door. The truck stop (`$D1` 6, 5.png) a wall with its road laid flat before it; the
+bar (`$D1` 8, 8.png) its back wall standing square to the street at the door (x 2 512: the door takes the T-800 at
+x $09C0-$09CF, §31), running in (−z), at 74/112 with its top at 128 − 66·74/112 (§10: its ceiling and floor on the
+porch's), its floor laid toward the room's open side. In the bar the picture goes onto that wall (the place's
+`frame`: the bar's pixel (s, t) → (2 512, DY + K t, −K s)), and the camera turns 68° more round (−22° − 68° = −90°:
+the wall faced) and comes 112/74 closer, eased over a second (the place's `turn`, `zoom`; the player's scene3d.ts).
+Both levels have their flat maps too (shift 16, 0). Checked on the live game (immortal, unlock, walk-fast): the
+truck stop in 3D with the live picture on it; up on the step at x 2 456→ the bar (frame 1 626), the scene turned,
+the picture on the bar's wall with no seam, the truck stop off to the side behind it.
+- The user, same day: in the game the truck stop is strictly level and not turned by hand — the scene's
+  `locked` (the player only: no drag-turn, no Shift/Space move, the wheel still zooms, Space left to the page's
+  pause) and its view 0°, 0°; only the scene turns, 90° at the bar's door. The scene itself stays as it is: a
+  page of the site may let it be turned. Checked: a drag leaves rotateX/Y at 0; at the door the turn eases in.
+- Then: no road laid out before the truck stop nor a floor before the bar's wall (seen level they lay over the
+  picture's own road: two floors), and no mark on the bar's door (plain where to go).
+
+## §64 The elevator's key card: where it is (2026-12-07)
+
+The user: the doors lit on level 3 hid no card (they were the TAS's). The card is object `$2D`, made as the player
+goes into any office by `$FC87` (fixed bank): with `$0736` cards held (0-4: the floor the next lies on, from the
+bottom) its x is the word at `$FCC7 + 8·$0736 + $072F`, its y `$FCEF/$FCF4,$0736` (560, 480, 392, 296, 200);
+`$072F` = (RNG & 3) × 2 (`$FC7E`, at the elevator). So each floor has four places — x 400 656 896 1321 / 640 832
+1236 1477 / 456 880 1146 1304 / 232 664 924 1428 / 32 970 1032 1328 — drawn anew each game: the TAS's 0 0 6 0 4
+(doors 224, 480, 1232, 272, 1072, every one as it went); a game from the hospital cheat had 2 on the first floor.
+world.json's hospital marks: per place the office's door (between the offices' walls) and the card in the
+office, each shown only while `$0736` and `$072F` (the mark's `when`) say it is that one. Checked live: `$072F`
+2 → the door at 544 lit; in that office the object `$2D` at 656, 560; taken, the light went to floor 2's place.
+- Also (§61): the scene stays up within its scene while the field is against the map for under 5 s (100 checks):
+  through the bar's "GET READY" it never went out (sampled every 20 ms, 7 s).
+
+## §65 The 3D chapter on xrom (`src/public-3d.ts`, `src/play/t2-3d.*`, `src/ram3d.ts`, 2026-12-07)
+
+The user: the 3D scenes as a chapter of their own on xrom, the run going through them, as for The Terminator and
+Dirty Harry (the Run chapter stays flat). xrom has no ROM: the page draws each frame from the take (take.pack.gz
+and cart.bin.gz of the maps folder, as src/play/player.js draws it, its sprites apart for the channel) and
+reads the RAM the scenes need from `src/ram3d.ts`'s track (out/levels/ram3d.bin.gz: 13 cells a frame — `$D1`,
+the camera, the player, `$E8`, `$A6`, `$0736`, `$072F` — 140 KB). The field is laid at the take's own place
+(its maps' place) but in the bar and on a ride (the camera cells there). The scenes are the player's scene3d.ts
+bundled by esbuild; on the site the truck stop may be turned (`locked` dropped). Levels 1-4 (STATUS §12's
+stretches), buttons per level, play/pause, seek. `node … src/public-3d.ts ~/xrom/public/maps/terminator-2-judgment-day`
+→ 3d/ (1.3 MB); xrom's games.ts chapter `3d` (maps 'maps/terminator-2-judgment-day/3d', preview art/…/3d.webp),
+its ru/es words. Checked on the local xrom: each level plays, the bar turns, the channel's bike on its floor, the
+hospital's card door lit as the TAS's.

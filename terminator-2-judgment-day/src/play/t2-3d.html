@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Terminator 2 in 3D: levels 1-4, goofydylan8's TAS going through them (src/play/t2-3d.js). Built for
+     xrom.dev by src/public-3d.ts into public/maps/terminator-2-judgment-day/3d/. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminator 2: Judgment Day in 3D</title>
+<style>
+  :root { --bg: #0d0f12; --fg: #e6e6e6; --dim: #8a8f98; --line: #2a2e35; --accent: #4cc9f0; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #0d0f12; } }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 13px/1.4 system-ui, sans-serif; overflow: hidden; }
+  header { position: fixed; inset: 0 0 auto 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 14px; background: color-mix(in srgb, var(--bg) 86%, transparent); border-bottom: 1px solid var(--line); }
+  header b { margin-right: 6px; }
+  button { font: inherit; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 7px; padding: 3px 9px; cursor: pointer; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  #levels { display: flex; gap: 4px; }
+  #seek { flex: 1; min-width: 120px; max-width: 360px; accent-color: var(--accent); }
+  #time { color: var(--dim); font-variant-numeric: tabular-nums; }
+  #credit { color: var(--dim); margin-left: auto; font-size: 12px; }
+  #credit a { color: var(--accent); text-decoration: none; }
+  #stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #screen { position: relative; image-rendering: pixelated; visibility: hidden; }
+</style>
+</head>
+<body>
+<header>
+  <b>Terminator 2 in 3D</b>
+  <span id="levels" title="Level"></span>
+  <button id="play" title="Play / pause">❚❚</button>
+  <input id="seek" type="range" min="0" max="1" value="0">
+  <span id="time">loading…</span>
+  <span id="credit">goofydylan8’s TAS (<a href="https://tasvideos.org/2123M" target="_blank" rel="noopener">TASVideos 2123M</a>)</span>
+</header>
+<main id="stage"><canvas id="screen" width="256" height="240"></canvas></main>
+<script type="module" src="/src/play/t2-3d.js"></script>
+</body>
+</html>
