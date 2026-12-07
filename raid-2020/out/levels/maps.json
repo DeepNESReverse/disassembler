@@ -129,7 +129,7 @@
    "label": "The Hitech Center",
    "scene": 5,
    "w": 1800,
-   "h": 192,
+   "h": 544,
    "map": {
     "prg": 41838,
     "w": 225,
@@ -147,6 +147,83 @@
      "w": 1800,
      "h": 192,
      "mapX": 0
+    },
+    {
+     "id": "level-5-cave",
+     "label": "The Hitech Center: the cave behind the EXIT door",
+     "src": "level-5-cave.png",
+     "x": 344,
+     "y": 208,
+     "w": 768,
+     "h": 128,
+     "mapX": 0,
+     "scene": 7
+    },
+    {
+     "id": "level-5-deep",
+     "label": "The Hitech Center: the cave's far end (the cave's hole at column 73)",
+     "src": "level-5-deep.png",
+     "x": 1128,
+     "y": 208,
+     "w": 256,
+     "h": 128,
+     "mapX": 768,
+     "scene": 14
+    },
+    {
+     "id": "level-5-room8",
+     "label": "The Hitech Center: the cave room under the holes at the cave's columns 54 and 92",
+     "src": "level-5-room8.png",
+     "x": 344,
+     "y": 352,
+     "w": 256,
+     "h": 192,
+     "mapX": 0,
+     "scene": 8
+    },
+    {
+     "id": "level-5-room10",
+     "label": "The Hitech Center: the cave room under the hole at the cave's column 17",
+     "src": "level-5-room10.png",
+     "x": 616,
+     "y": 352,
+     "w": 256,
+     "h": 192,
+     "mapX": 0,
+     "scene": 10
+    },
+    {
+     "id": "level-5-room11",
+     "label": "The Hitech Center: the cave room under the hole at the cave's column 87",
+     "src": "level-5-room11.png",
+     "x": 888,
+     "y": 352,
+     "w": 256,
+     "h": 192,
+     "mapX": 0,
+     "scene": 11
+    },
+    {
+     "id": "level-5-room12",
+     "label": "The Hitech Center: the cave room under the deep hole of room 11 (its map, another palette)",
+     "src": "level-5-room12.png",
+     "x": 1160,
+     "y": 352,
+     "w": 256,
+     "h": 192,
+     "mapX": 0,
+     "scene": 12
+    },
+    {
+     "id": "level-5-room13",
+     "label": "The Hitech Center: the cave room under the deep hole of room 12",
+     "src": "level-5-room13.png",
+     "x": 1432,
+     "y": 352,
+     "w": 256,
+     "h": 192,
+     "mapX": 0,
+     "scene": 13
     }
    ]
   },
