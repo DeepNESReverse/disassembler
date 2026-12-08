@@ -2003,3 +2003,10 @@ stretches), buttons per level, play/pause, seek. `node … src/public-3d.ts ~/xr
 → 3d/ (1.3 MB); xrom's games.ts chapter `3d` (maps 'maps/terminator-2-judgment-day/3d', preview art/…/3d.webp),
 its ru/es words. Checked on the local xrom: each level plays, the bar turns, the channel's bike on its floor, the
 hospital's card door lit as the TAS's.
+- Redone 2026-12-08 (the user: "ты просто ран засунул в 3D-сцены"): as The Terminator's. The 3D chapter opens on
+  the scenes' pictures (3d/: out/levels/3d-thumbs, shot from each scene's still view); a scene (3d/?s=roadhouse,
+  channel, hospital, cyberdyne) opens still, turned by hand, its views as buttons (world.json `views`, the
+  engine's `still`); ▶ Run loads the take and plays that level's stretch through it, only when pressed. The Run
+  chapter got the "3D" switch beside its levels (src/play/player.js, xrom only): on levels 1-4 the scene's page
+  in a frame over the map (3d/?s=…&remote) fed each drawn frame (postMessage xromFrame), as terminator-the's.
+  The engine (scene3d.ts): a mark with `when` starts hidden (a still scene showed all twenty card places).

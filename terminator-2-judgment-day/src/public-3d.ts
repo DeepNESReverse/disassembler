@@ -7,9 +7,10 @@
  *   node --experimental-strip-types --no-warnings src/public-3d.ts ~/xrom/public/maps/terminator-2-judgment-day
  *
  * <dir>/3d/: index.html, t2-3d.js (the page's module bundled by esbuild with the player's scene3d.ts),
- * world.json, ram3d.bin.gz, and every picture world.json names (out/levels/… → 3d/…).
+ * world.json, ram3d.bin.gz, thumbs/ (out/levels/3d-thumbs), and every picture world.json names
+ * (out/levels/… → 3d/…); and <dir>/player.js, the Run chapter's module, whose "3D" switch shows them.
  */
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 
@@ -33,6 +34,9 @@ for (const p of pictures) {
   copyFileSync(resolve(REPO, p), to);
 }
 copyFileSync(resolve(REPO, 'out/levels/ram3d.bin.gz'), resolve(dir, 'ram3d.bin.gz'));
+// The scenes' pictures for the chapter's first page (shot from the scenes, out/levels/3d-thumbs).
+mkdirSync(resolve(dir, 'thumbs'), { recursive: true });
+for (const f of readdirSync(resolve(REPO, 'out/levels/3d-thumbs'))) copyFileSync(resolve(REPO, 'out/levels/3d-thumbs', f), resolve(dir, 'thumbs', f));
 
 const esbuild = createRequire(resolve(REPO, 'libs/nes/package.json'))('esbuild');
 await esbuild.build({
@@ -43,6 +47,17 @@ await esbuild.build({
   outfile: resolve(dir, 't2-3d.js'),
   logLevel: 'warning',
   target: 'es2022',
+});
+// The Run chapter's module again (as src/public.ts bundles it): its "3D" switch opens these scenes.
+await esbuild.build({
+  entryPoints: [resolve(REPO, 'src/play/player.js')],
+  bundle: true, format: 'esm', minify: true, outfile: resolve(out, 'player.js'), logLevel: 'warning', target: 'es2022',
+  plugins: [{
+    name: 'roots',
+    setup(b: { onResolve: (o: { filter: RegExp }, f: (a: { path: string }) => { path: string }) => void }) {
+      b.onResolve({ filter: /^\/(src|libs)\// }, (a) => ({ path: resolve(REPO, a.path.slice(1)) }));
+    },
+  }],
 });
 const page = readFileSync(resolve(REPO, 'src/play/t2-3d.html'), 'utf8')
   .replace(/<!--[\s\S]*?-->\n?/, '')

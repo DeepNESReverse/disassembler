@@ -405,3 +405,47 @@ function placeOverlay(o = overlayPiece) {
 
 document.getElementById('bombBox').onchange = showBombs;
 showBombs();
+
+// Levels 1-4 as 3D scenes (the user, 2026-12-08: as The Terminator's Run has it): the scene's page
+// (src/play/t2-3d.*, on xrom the maps folder's 3d/, src/public-3d.ts) in a frame over the map
+// (?remote), fed the run's frame each time one is drawn — the run goes on inside the scene; the "3D"
+// switch beside the levels puts the flat map back. On xrom only (the workshop's page has no build of
+// the scenes beside it).
+const SCENE_OF = { 1: 'roadhouse', 2: 'channel', 3: 'hospital', 4: 'cyberdyne' };
+const frames3d = {};
+let show3d = true;
+function sceneAt(f) {
+  const key = PUBLIC ? SCENE_OF[page?.cur] : undefined;
+  const sw = document.getElementById('v3d');
+  if (sw) sw.style.display = key ? '' : 'none';
+  for (const [k, fr] of Object.entries(frames3d)) fr.style.display = k === key && show3d ? 'block' : 'none';
+  if (!key || !show3d) return;
+  let fr = frames3d[key];
+  if (!fr) {
+    fr = document.createElement('iframe');
+    fr.src = `3d/index.html?s=${key}&remote`;
+    fr.title = '3D';
+    Object.assign(fr.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', border: '0', zIndex: 5, background: 'var(--bg, #111)' });
+    document.getElementById('mapBox').append(fr);
+    frames3d[key] = fr;
+  }
+  if (f !== undefined) fr.contentWindow?.postMessage({ xromFrame: f }, '*');
+}
+if (PUBLIC) {
+  const drawn = run.onFrame.bind(run);
+  run.onFrame = (f) => (drawn(f), sceneAt(f));
+  const b = document.createElement('button');
+  b.id = 'v3d';
+  b.textContent = '3D';
+  b.title = 'The level as a 3D scene, the run going through it (off: the flat map)';
+  b.className = 'on';
+  b.onclick = () => {
+    show3d = !show3d;
+    b.classList.toggle('on', show3d);
+    sceneAt();
+    b.blur();
+  };
+  document.getElementById('lvlNav')?.after(b);
+  document.getElementById('lvl')?.addEventListener('change', () => sceneAt());
+  sceneAt();
+}

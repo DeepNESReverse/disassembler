@@ -228,6 +228,8 @@ const hospital = {
     { kind: 'exit', x: 1470, y: 44, w: 50, h: 52, z: 0, label: 'exit', title: 'The way out: Sarah, the end of the level' },
   ],
   view: { rx: -8, ry: -22 },
+  // The still views of the 3D chapter (the first is the one it opens on): `at` the point looked at.
+  views: { overview: { rx: -16, ry: -32, zoom: 0.42, at: [768, 304, -64] }, offices: { rx: -6, ry: -62, zoom: 0.7, at: [300, 450, -64] } },
 };
 
 const cyberdyne = {
@@ -256,6 +258,7 @@ const cyberdyne = {
     { kind: 'exit', x: 30, y: 528, w: 48, h: 48, z: 0, label: 'exit', title: 'The way out once the bombs are set' },
   ],
   view: { rx: -8, ry: -22 },
+  views: { overview: { rx: -16, ry: -32, zoom: 0.42, at: [768, 296, -64] }, labs: { rx: -6, ry: -62, zoom: 0.7, at: [400, 440, -64] } },
 };
 
 /**
@@ -443,6 +446,8 @@ function channel() {
     },
     marks: [],
     view: { rx: -30, ry: 45, zoom: Math.SQRT2 },
+    // The still views (the floor's point in the map's pixels): as the game draws it, and along the channel.
+    views: { 'as the game': { rx: -30, ry: 45, zoom: 0.9, at: [1100, 5560, 0] }, chase: { rx: -14, ry: 90, zoom: 1.4, at: [1000, 5600, -30] } },
   };
 }
 
@@ -487,6 +492,7 @@ function roadhouse() {
     // turned by hand either (`locked`: the player's only; the scene itself may be turned elsewhere, a page
     // of the site); only the scene turns, at the bar's door.
     view: { rx: 0, ry: 0 },
+    views: { overview: { rx: -12, ry: -58, zoom: 0.42, at: [2250, 120, -200] }, bar: { rx: -4, ry: -90, zoom: 0.8, at: [2512, 157, -250] } },
     locked: true,
   };
 }

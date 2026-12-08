@@ -1,11 +1,16 @@
-// Terminator 2's levels 1-4 in 3D with goofydylan8's TAS going through them (the user, 2026-12-07: the 3D
-// chapter on xrom.dev, the way of The Terminator's and Dirty Harry's). The scenes are the browser
-// player's (~/xrom-libs/player/src/scene3d.ts, world.json made by src/world.ts): the truck stop and the
-// bar turned 90° behind its door, the flood channel laid flat with its banks and gates stood up, the
-// hospital and Cyberdyne as buildings — offices and labs behind the corridors, the elevators' shafts.
-// xrom has no ROM to run, so the run is the take (take.pack.gz: what the PPU drew, frame by frame,
-// drawn here as the maps' page draws it; its sprites apart for the channel) and the RAM the scenes read
-// (src/ram3d.ts → ram3d.bin.gz). Built for xrom by src/public-3d.ts into public/maps/<slug>/3d/.
+// Terminator 2's 3D scenes on xrom.dev (the user, 2026-12-07/08: as The Terminator's 3D chapter — the
+// scenes are there to be turned by hand; the run only when asked). The scenes are the browser
+// player's (~/xrom-libs/player/src/scene3d.ts, world.json made by src/world.ts): the truck stop with
+// the bar turned 90° behind its door, the flood channel laid flat with its banks and gates stood up,
+// the hospital and Cyberdyne as buildings. Three ways in:
+//   3d/                      the scenes, a picture each: click one to go in
+//   3d/?s=<scene>            the scene still, yours to turn, move and zoom; ▶ Run plays goofydylan8's
+//                            TAS through it (its level's stretch), only when pressed
+//   3d/?s=<scene>&remote     no header: in a frame over the Run chapter's map (its "3D" switch), the
+//                            frame to show sent by it — postMessage({ xromFrame: f })
+// xrom has no ROM to run, so the run is the take (../take.pack.gz: what the PPU drew, drawn here as the
+// maps' page draws it, its sprites apart for the channel) and the RAM the scenes read (src/ram3d.ts →
+// ram3d.bin.gz). Built for xrom by src/public-3d.ts into public/maps/<slug>/3d/.
 import { Scene3d } from '../../../../xrom-libs/player/src/scene3d.ts';
 import { NES_RGB } from '../../libs/nes/src/palette.ts';
 import { unpackTake } from '../maps-run/take-codec.js';
@@ -13,14 +18,16 @@ import { unpackTake } from '../maps-run/take-codec.js';
 const $ = (id) => document.getElementById(id);
 const W = 256, H = 220, TRANSPARENT = 0x1000000;
 const BANKS = 16, MAP = 88, OAM = 96, PAL = 352, NT = 384;
-/** The levels' stretches of the run (STATUS §12): the screens between them left out. */
-const LEVELS = [
-  { n: 1, name: 'Level 1 — the truck stop and the bar', from: 1310, to: 9017 },
-  { n: 2, name: 'Level 2 — the flood channel', from: 9237, to: 12433 },
-  { n: 3, name: 'Level 3 — the hospital', from: 12770, to: 17442 },
-  { n: 4, name: 'Level 4 — Cyberdyne', from: 18686, to: 34246 },
+/** The scenes, each with the stretch of the run it is (STATUS §12: the screens between levels left out). */
+export const SCENES = [
+  { key: 'roadhouse', name: 'The truck stop and the bar', level: 1, from: 1310, to: 9017 },
+  { key: 'channel', name: 'The flood channel', level: 2, from: 9237, to: 12433 },
+  { key: 'hospital', name: 'The hospital', level: 3, from: 12770, to: 17442 },
+  { key: 'cyberdyne', name: 'Cyberdyne', level: 4, from: 18686, to: 34246 },
 ];
 const HERE = new URL('.', import.meta.url).href;
+const q = new URLSearchParams(location.search);
+const REMOTE = q.has('remote');
 
 async function gunzip(url) {
   const res = await fetch(url);
@@ -44,18 +51,25 @@ async function loadTake() {
     o += 2 + 2 * (data[o] | (data[o + 1] << 8));
     if (f % 600 === 0) keys.push(s.slice());
   }
+  let at = -1;
   const apply = (f) => {
     let p = offsets[f];
     const count = data[p] | (data[p + 1] << 8);
     p += 2;
     for (let k = 0; k < count; k++, p += 3) state[data[p] | (data[p + 1] << 8)] = data[p + 2];
+    at = f;
   };
-  const seek = (f) => {
+  /** The state of frame f: the next one applied, any other sought from its key state. */
+  const go = (f) => {
+    f = Math.max(0, Math.min(frames - 1, f));
+    if (f === at) return;
+    if (f === at + 1) return apply(f);
     const k = Math.floor(f / 600);
     state.set(keys[k]);
-    for (let g = k * 600 + 1; g <= f; g++) apply(g);
+    at = k * 600;
+    for (let g = at + 1; g <= f; g++) apply(g);
   };
-  return { chr, state, frames, apply, seek };
+  return { chr, state, frames, go };
 }
 
 /** The frame's field as the PPU drew it (src/play/player.js's draw), and its sprites apart. */
@@ -123,19 +137,33 @@ function drawer(take) {
 }
 
 /** The RAM track (src/ram3d.ts): its cells' bytes, frame by frame, into a RAM the scenes read. */
-async function loadRam() {
+async function loadRam(ram) {
   const b = await gunzip(new URL('ram3d.bin.gz', HERE));
   const dv = new DataView(b.buffer);
   const frames = dv.getUint32(4, true), n = b[8];
   const cells = Array.from({ length: n }, (_, k) => dv.getUint16(9 + 2 * k, true));
   const at = 9 + 2 * n;
-  const ram = new Uint8Array(0x800);
-  return { ram, frames, fill: (f) => cells.forEach((a, k) => (ram[a] = b[at + Math.min(f, frames - 1) * n + k])) };
+  return (f) => cells.forEach((a, k) => (ram[a] = b[at + Math.min(f, frames - 1) * n + k]));
 }
 
-async function main() {
-  const [file, take, track] = await Promise.all([fetch(new URL('world.json', HERE)).then((r) => r.json()), loadTake(), loadRam()]);
-  // On the site the truck stop may be turned too (the user: in the game it is level, here one turns it).
+/** The scenes' pictures, one to click each. */
+function gallery() {
+  document.title = 'Terminator 2: Judgment Day — 3D scenes';
+  $('bar').innerHTML = '<b>Terminator 2 in 3D</b><span class="dim">levels 1-4 stood up from the cartridge’s maps — pick one</span>';
+  const g = document.createElement('div');
+  g.id = 'gallery';
+  for (const s of SCENES) {
+    const a = document.createElement('a');
+    a.href = `?s=${s.key}`;
+    a.innerHTML = `<img src="thumbs/${s.key}.webp" alt=""><span><b>${s.name}</b><small>Level ${s.level}</small></span>`;
+    g.append(a);
+  }
+  $('stage').replaceWith(g);
+}
+
+async function scene(pick) {
+  const file = await fetch(new URL('world.json', HERE)).then((r) => r.json());
+  // On the site any scene may be turned (in the player the truck stop is held level).
   for (const s of Object.values(file.scenes)) delete s.locked;
   const stage = $('stage'), screen = $('screen');
   const fit = () => {
@@ -144,67 +172,98 @@ async function main() {
   };
   addEventListener('resize', fit);
   fit();
-  const scene = new Scene3d(stage, screen, file, (p) => new URL(p.replace(/^out\/levels\//, ''), HERE).href, track.ram);
-  scene.setBright(0.7);
-  scene.setMarks(true);
-  const draw = drawer(take);
-  const word = (lo, hi) => ((track.ram[lo] | (track.ram[hi] << 8)) << 16) >> 16;
-  const st = take.state;
-  let f = LEVELS[0].from, level = LEVELS[0], playing = true;
-  const seekTo = (g) => { f = g; take.seek(f); };
-  seekTo(f);
-  const show = () => {
-    track.fill(f);
+  const ram = new Uint8Array(0x800);
+  const sc = new Scene3d(stage, screen, file, (p) => new URL(p.replace(/^out\/levels\//, ''), HERE).href, ram);
+  sc.setBright(0.75);
+  sc.setMarks(true);
+  const views = file.scenes[pick.key].views ?? {};
+  if (!REMOTE) {
+    document.title = `Terminator 2: Judgment Day — ${pick.name} in 3D`;
+    $('bar').innerHTML = `<a href="./" title="All the scenes">← 3D</a><b>${pick.name}</b><span id="views"></span>
+      <button id="play" title="goofydylan8’s TAS through this level">▶ Run</button><input id="seek" type="range" min="${pick.from}" max="${pick.to}" value="${pick.from}" hidden>
+      <span id="time" class="dim"></span>
+      <span id="credit" class="dim">goofydylan8’s TAS (<a href="https://tasvideos.org/2123M" target="_blank" rel="noopener">TASVideos 2123M</a>)</span>`;
+    for (const [name, v] of Object.entries(views)) {
+      const b = document.createElement('button');
+      b.textContent = name;
+      b.onclick = () => { if (running) stop(); sc.still(pick.key, v); b.blur(); };
+      $('views').append(b);
+    }
+  }
+  // The still view to turn by hand — not inside the Run chapter, whose frames come at once.
+  if (!REMOTE) sc.still(pick.key);
+  /** The camera as the game's (the scene's own view, the picture its size): for the run. */
+  const playView = () => { const v = file.scenes[pick.key].view ?? { rx: -8, ry: -22 }; sc.turn(v.rx, v.ry, v.zoom ?? 1); };
+  // The run, loaded the first time it is asked for.
+  let take = null, draw = null, fill = null, running = false, playing = false, f = pick.from;
+  const ready = async () => {
+    if (take) return;
+    take = await loadTake();
+    draw = drawer(take);
+    fill = await loadRam(ram);
+  };
+  const word = (lo, hi) => ((ram[lo] | (ram[hi] << 8)) << 16) >> 16;
+  const i16 = (lo, hi) => (((hi << 8) | lo) << 16) >> 16;
+  /** Frame g drawn into the scene. */
+  const show = (g) => {
+    take.go(g);
+    fill(g);
+    const st = take.state;
     const { pixels, sprites } = draw();
-    const key = String(track.ram[0xd1]);
+    const key = String(ram[0xd1]);
     const shift = file.levels[key]?.shift ?? [0, 0];
     const raw = { x: word(0xc4, 0xc5), y: word(0xc6, 0xc7) };
-    // The field's place: the take's own (its maps' place, exact) where the scene's map is the maps'
-    // one; the bar (laid elsewhere on the maps' page) and the shaft (a ride) by the camera cells.
+    // The field's place: the take's own (exact) where the scene's map is the maps' one; the bar (laid
+    // elsewhere on the maps' page) and the shaft (a ride) by the camera cells.
     const exact = st[1] && key !== '8' && key !== '4';
-    const i16 = (lo, hi) => (((hi << 8) | lo) << 16) >> 16;
     const cam = exact ? { x: i16(st[MAP], st[MAP + 1]), y: i16(st[MAP + 2], st[MAP + 3]) } : { x: raw.x + shift[0], y: raw.y + shift[1] };
-    scene.frame(key, cam, raw, pixels, !!st[1], true, sprites);
-    $('time').textContent = `${level.name} · frame ${f}`;
-    $('seek').value = String(f);
+    sc.frame(key, cam, raw, pixels, !!st[1], true, sprites);
   };
-  const pick = (l) => {
-    level = l;
-    $('seek').min = String(l.from);
-    $('seek').max = String(l.to);
-    seekTo(l.from);
-    document.querySelectorAll('#levels button').forEach((b) => b.classList.toggle('on', Number(b.dataset.n) === l.n));
+  const stop = () => {
+    running = playing = false;
+    $('play').textContent = '▶ Run';
+    $('seek').hidden = true;
+    $('time').textContent = '';
   };
-  for (const l of LEVELS) {
-    const b = document.createElement('button');
-    b.textContent = String(l.n);
-    b.title = l.name;
-    b.dataset.n = String(l.n);
-    b.onclick = () => { pick(l); show(); b.blur(); };
-    $('levels').append(b);
+  if (REMOTE) {
+    // Driven by the Run chapter: each frame it draws, this one draws too.
+    await ready();
+    addEventListener('message', (e) => {
+      const g = e.data?.xromFrame;
+      if (typeof g === 'number' && g >= 0) show(g);
+    });
+    return;
   }
-  pick(LEVELS[0]);
-  $('seek').oninput = () => { seekTo(Number($('seek').value)); show(); };
-  $('play').onclick = () => { playing = !playing; $('play').textContent = playing ? '❚❚' : '▶'; $('play').blur(); };
+  $('play').onclick = async () => {
+    $('play').blur();
+    if (!running) {
+      $('play').textContent = '…';
+      await ready();
+      running = playing = true;
+      $('seek').hidden = false;
+      show(f);
+      playView();
+    } else playing = !playing;
+    $('play').textContent = playing ? '❚❚' : '▶';
+  };
+  $('seek').oninput = () => { f = Number($('seek').value); if (running) show(f); };
   let last = performance.now(), debt = 0;
   (function tick(t) {
-    if (playing) {
+    if (running && playing) {
       debt += Math.min(0.25, (t - last) / 1000) * 60;
-      while (debt >= 1) {
-        debt -= 1;
-        if (f >= level.to) {
-          const next = LEVELS[LEVELS.indexOf(level) + 1] ?? LEVELS[0];
-          pick(next);
-        } else take.apply(++f);
-      }
+      let moved = false;
+      while (debt >= 1) { debt -= 1; f = f >= pick.to ? pick.from : f + 1; moved = true; }
+      if (moved) { show(f); $('seek').value = String(f); $('time').textContent = `frame ${f}`; }
     }
     last = t;
-    show();
     requestAnimationFrame(tick);
   })(performance.now());
 }
 
-main().catch((e) => {
-  $('time').textContent = String(e);
+const pick = SCENES.find((s) => s.key === q.get('s'));
+if (REMOTE) document.body.classList.add('remote');
+(pick ? scene(pick) : Promise.resolve(gallery())).catch((e) => {
+  const t = $('time') ?? $('bar');
+  if (t) t.textContent = String(e);
   console.error(e);
 });
