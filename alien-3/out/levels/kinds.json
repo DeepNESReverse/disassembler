@@ -1,0 +1,436 @@
+{
+ "words": {
+  "intro": "Everything the twelve levels hold, kind by kind, read from the cartridge. Each level has a table of 32 objects — where each stands and its kind — all loaded when the level starts, and a table of up to 16 items beside it. Drawn as the game draws them, sprite by sprite, from Randil’s TAS; the eggs, which the run never wakes on screen, from a flight with no clip. The id is the kind byte of the tables; aliens of kind $02 that start lying or rearing up are shown apart ($02.4, $02.3: the animation they start in).",
+  "place": "in the tables",
+  "where": "level",
+  "groups": {
+   "hero": "Ripley has slot 0.",
+   "boss": "The big alien of the boss rooms: 200 points of damage on level 3, 210 on 6, 220 on 9, 230 on 12.",
+   "shot": "What the boss spits, five at a time.",
+   "enemy": "They come at her. Every alien takes 5 points of damage on levels 1–3, 6 on 4–6, 8 on 7–9 and 10 on 10–12; a pulse rifle round does 2, a launcher shell 4.",
+   "hazard": "They sit on ledges, two or three together.",
+   "family": "The ones Ripley has come for: a touch frees each.",
+   "platform": "The yellow-and-black platforms.",
+   "effect": "Where a grenade launcher shell hits.",
+   "gear": "The items: ammo for the four weapons, the motion tracker and first aid."
+  },
+  "titles": {
+   "family": "Prisoners",
+   "platform": "Lifts",
+   "shot": "Spit",
+   "hazard": "Eggs",
+   "gear": "Items"
+  }
+ },
+ "objects": [
+  {
+   "id": "slot 0",
+   "name": "Ripley",
+   "group": "hero",
+   "worth": null,
+   "count": null,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "note": "slot 0: the level table’s first entry is where she starts",
+   "img": "kinds/hero-1.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "id": "$0D",
+   "name": "the boss alien",
+   "group": "boss",
+   "worth": null,
+   "count": 5,
+   "sections": [
+    3,
+    6,
+    9,
+    12
+   ],
+   "note": "the boss rooms’ (levels 3, 6, 9, 12; two on 12)",
+   "img": "kinds/td-a2-3.png",
+   "w": 40,
+   "h": 40
+  },
+  {
+   "id": "$0E",
+   "name": "the boss’s spit",
+   "group": "shot",
+   "worth": null,
+   "count": 20,
+   "sections": [
+    3,
+    6,
+    9,
+    12
+   ],
+   "note": "five slots a boss room, parked out of the room until it spits",
+   "img": "kinds/te-3.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "id": "$02",
+   "name": "alien",
+   "group": "enemy",
+   "worth": null,
+   "count": 28,
+   "sections": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11
+   ],
+   "note": "wakes when Ripley comes near and runs at her",
+   "img": "kinds/t2-1.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "id": "$02.4",
+   "name": "alien lying in wait",
+   "group": "enemy",
+   "worth": null,
+   "count": 21,
+   "sections": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11
+   ],
+   "note": "kind $02 started flat (animation 4): it gets up as she comes",
+   "img": "kinds/t2-a4-1.png",
+   "w": 32,
+   "h": 24
+  },
+  {
+   "id": "$02.3",
+   "name": "alien rearing up",
+   "group": "enemy",
+   "worth": null,
+   "count": 3,
+   "sections": [
+    1,
+    5,
+    7
+   ],
+   "note": "kind $02 started in animation 3",
+   "img": "kinds/t2-a3-5.png",
+   "w": 16,
+   "h": 24
+  },
+  {
+   "id": "$0C",
+   "name": "alien",
+   "group": "enemy",
+   "worth": null,
+   "count": 24,
+   "sections": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11
+   ],
+   "note": "walks and runs as $02 does (the same handler and walk); a kind of its own in the tables",
+   "img": "kinds/tc-1.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "id": "$07",
+   "name": "crouching alien",
+   "group": "enemy",
+   "worth": null,
+   "count": 41,
+   "sections": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11
+   ],
+   "note": "low on its legs; it shares the climbing and rising animations with $08 and $09",
+   "img": "kinds/t7-1.png",
+   "w": 32,
+   "h": 24
+  },
+  {
+   "id": "$09",
+   "name": "alien on a ladder",
+   "group": "enemy",
+   "worth": null,
+   "count": 5,
+   "sections": [
+    1,
+    2,
+    4,
+    5,
+    7
+   ],
+   "img": "kinds/t9-1.png",
+   "w": 24,
+   "h": 32
+  },
+  {
+   "id": "$08",
+   "name": "thing on the ceiling",
+   "group": "enemy",
+   "worth": null,
+   "count": 1,
+   "sections": [
+    1
+   ],
+   "note": "a stub under a pipe that opens its claws as Ripley passes below (animation 2), then closes; level 1 only",
+   "img": "kinds/t8-1.png",
+   "w": 24,
+   "h": 16
+  },
+  {
+   "id": "$01",
+   "name": "egg",
+   "group": "hazard",
+   "worth": null,
+   "count": 8,
+   "sections": [
+    1,
+    2,
+    4,
+    8
+   ],
+   "note": "drawn open; it opens when Ripley comes within two blocks (64 px); one point of damage. The run never wakes one on screen: drawn from a flight with no clip",
+   "img": "kinds/t1-a2-1.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "id": "$06",
+   "name": "prisoner",
+   "group": "family",
+   "worth": null,
+   "count": 41,
+   "sections": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11
+   ],
+   "note": "freed at a touch; “Pr:” on the status bar counts those left",
+   "img": "kinds/t6-1.png",
+   "w": 16,
+   "h": 32
+  },
+  {
+   "id": "$03",
+   "name": "lift",
+   "group": "platform",
+   "worth": null,
+   "count": 26,
+   "sections": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11
+   ],
+   "img": "kinds/t3-1.png",
+   "w": 32,
+   "h": 8
+  },
+  {
+   "id": "$0A",
+   "name": "blast",
+   "group": "effect",
+   "worth": null,
+   "count": 12,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "note": "one slot a level, parked out of the world until a launcher shell hits",
+   "img": "kinds/ta-1.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "id": "item 0",
+   "name": "pulse rifle ammo",
+   "group": "gear",
+   "worth": null,
+   "count": 9,
+   "sections": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    8,
+    9,
+    12
+   ],
+   "note": "+100 rounds for the rifle (up to 99)",
+   "img": "kinds/i0-2.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "id": "item 1",
+   "name": "grenade launcher shells",
+   "group": "gear",
+   "worth": null,
+   "count": 17,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "note": "+50 for the launcher",
+   "img": "kinds/i1-2.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "id": "item 2",
+   "name": "flamethrower fuel",
+   "group": "gear",
+   "worth": null,
+   "count": 16,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "note": "+100 for the flamethrower",
+   "img": "kinds/i2-2.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "id": "item 5",
+   "name": "hand grenades",
+   "group": "gear",
+   "worth": null,
+   "count": 16,
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "note": "+50 grenades",
+   "img": "kinds/i5-2.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "id": "item 3",
+   "name": "motion tracker",
+   "group": "gear",
+   "worth": null,
+   "count": 10,
+   "sections": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11
+   ],
+   "note": "+110 charge (up to 99); one goes every 50 frames while it shows what moves around her",
+   "img": "kinds/i3-1.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "id": "item 4",
+   "name": "first-aid kit",
+   "group": "gear",
+   "worth": null,
+   "count": 10,
+   "sections": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10
+   ],
+   "note": "+8 life (of 24), a point a frame",
+   "img": "kinds/i4-1.png",
+   "w": 16,
+   "h": 16
+  }
+ ]
+}

@@ -108,6 +108,9 @@ console.log(`cart.bin.gz: ${levels.length} levels, sprite banks ${[...banks].sor
 for (let n = 1; n <= LEVELS; n++) copyFileSync(resolve(levelsDir, `${String(n).padStart(2, '0')}.png`), resolve(out, `${String(n).padStart(2, '0')}.png`));
 cpSync(resolve(levelsDir, 'prisoners'), resolve(out, 'prisoners'), { recursive: true });
 for (const f of ['run-seen.json', 'visible.json']) copyFileSync(resolve(levelsDir, f), resolve(out, f));
+// The Objects chapter's table and its pictures (src/kinds-public.ts).
+copyFileSync(resolve(levelsDir, 'kinds.json'), resolve(out, 'kinds.json'));
+cpSync(resolve(levelsDir, 'kinds-xrom'), resolve(out, 'kinds'), { recursive: true });
 // The run's path packed (maps-run's trail-codec.js): the same points, ~1 % of the JSON once gzipped.
 const { packTrail } = await import(resolve(repo, 'src/maps-run/trail-codec.js'));
 const trailPacked = gzipSync(packTrail(JSON.parse(readFileSync(resolve(levelsDir, 'tas-randil.json'), 'utf8'))), { level: 9 });

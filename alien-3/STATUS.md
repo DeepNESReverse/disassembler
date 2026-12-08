@@ -521,3 +521,84 @@ Frames: the level shown from 263, no-clip from 961 (the fight made 300 frames lo
 short's opening: the fight, the whole map, back into the game), the boss room's wall passed at
 1065, in the room at 1377, let go at 1564, 2 474 in all. Let go at X 930 instead, he fell through
 the room's bottom: there is no floor there.
+
+## 32. Enemies and items ahead: object slots in RAM, the item table in the cartridge (the player's ahead.ts)
+
+Found on Randil's TAS played on the game-kit machine (frames' OAM against the RAM), 2026-12-08.
+- **Object slots** `$0400-$04FF`: 32 slots, a byte array a field — state `$0400`, X `$0420`/`$0440`,
+  Y `$0460`/`$0480`, type `$04E0` (§14). The loader fills all 32 from the level's object table at the
+  level's start, so every enemy of the level is in RAM before the camera comes near. State: 0 asleep
+  (X/Y as in the table), 1 awake off screen (the game moves it there: X/Y live), 3 on screen,
+  8 prisoner rescued, 9 killed, 10 boss killed, 11 dying.
+- Types by look (crops at the first frame each slot stood in the field): 2, 7, $0C aliens on floors,
+  9 an alien on a ladder, $0D a boss, $0E its parts (boss levels 3, 6, 9, 12); 6 prisoners; 3 the
+  lifts (the yellow-black stripes are their sprites, 32 × 8 at X+8, Y+9); $04, $05, $0A, $0B shots
+  and effects (spare slots at X 2048/3840). Types 1 (level 1 objects 1, 13, 14, 16; level 2 19;
+  level 4 11; level 8 11, 12) and 8 (level 1 object 22) never came on screen in the run — not known.
+  (Corrected in §33: type 1 is the egg, which the run never wakes on screen; type 8 does come on
+  screen, frames 2972-3188, outside the crops' window.)
+- The aliens' sprites: a box of 32 × 32 from (X−16, Y−15). Over the whole run, every outline wholly in
+  the field held a sprite in 99.6-100 % of frames (types 2, 7, 9, $0C, $0D, $0E); the exception, level 1
+  object 4 (type 2 on the surface, X 998), stays asleep and never drawn.
+- **Items**: the level header's `$2A/$2B` (→ zero page `$22/$23`) points into the blocks bank at a table
+  of 16 items: X lo, X hi, Y lo, Y hi, kind, 16 bytes apart (B13:$B095, $B130); X ≥ 2048 unused. Flags
+  `$071B + i`: bit 1 the item near enough to be drawn (B13:$B095 each frame, bank 0 $9CCF draws it),
+  bit 0 taken. Taking (B13:$B16D): the kind → `$8E`, `$071B,Y` = 1, then by kind (B13:$B191): 0 rifle
+  ammo +100 (`$6F` counted into `$074B`), 1 +50 into `$074C`, 2 +100 into `$074D`, 3 (`$0756` = 4),
+  4 health (`$06B7` = 8, `$70` = 1: `$074A` refills), 5 +50 into `$074E` (kind 3 read right in §33:
+  +110 into `$074F`, the motion tracker). Checked by putting the player
+  on level 1's items 3 and 4 (pick.ts): `$071B+3/4` → 1, health 23 → 24 for kind 4.
+- The items' sprites: 16 × 16 from (X, Y+1); every item wholly in the field held a sprite in 100 % of
+  the frames in play. Randil's run takes no item; the tally after a level reuses `$071B`.
+- In world.json (src/world.ts): `ahead.slots` (types 1, 2, 7, 8, 9, $0C, $0D, $0E — 1 the egg and 8 the thing
+  on the ceiling once §33 named them, with their own boxes; hidden in states 8-11) and each level's
+  `ahead` (its items, gone when `$071B+i` & 1 = 1).
+
+## 33. The objects taken apart: every kind named and drawn (the Objects chapter, `src/objects-table.ts`, `src/kinds-public.ts`)
+
+2026-12-08. Builds on §14 and §32.
+- **Handlers by type** (B13:$A5D5, run by B14:$C5A3 while the slot's state has none of bits 1-3):
+  0, 4, $0A, $0B, $0E → $D3AB; 1 and $0D → $DFCE (only sets state bit 0, awake); 2, 7, 8, $0C →
+  $B547; 3 → $F7FE; 5 → $CD85; 6 → $DFBB (§14); 9 → $B7BC. Asleep (bit 0 clear), B13:$B5A2 wakes a
+  slot when the player is within the table's field 5 (low nibble X, high nibble Y, 32-px steps;
+  B15:$F398) — the field the loader leaves in the table (it copies fields 6 → `$04A0`, 7 → `$04C0`).
+  Awake, $B547 walks types 2, 7, $0C 4 px a frame toward `$04A0`'s side when the player is near and
+  the animation is 0; type 8 is not moved.
+- **Animations by type** (B13:$A599 → per animation `$04C0` → frames, $FF + the next animation; the
+  frame drawn by B12:$9F4C: 11 header bytes, then dx, dy, attribute, tile). Animation 1 is dying for
+  every alien kind (frames $8E54…). Type 8 shares 7's and 9's: 0 a stub (tile $7B), 2 opening
+  ($7C-$7F) and back to 0; Randil passes under it at frames 3073-3095 and it opens.
+- **Hit points** `$03A5` (the loader: the level's byte `($16) + type`, B15:$EAB4): aliens (2, 7, 8, 9,
+  $0C) 5 on levels 1-3, 6 on 4-6, 8 on 7-9, 10 on 10-12; the boss $0D 200/210/220/230; the egg 1. A
+  shot takes `$C085 + kind` (B13:$BFA8: 2, 4, 15, 15, 3); checked: a rifle round 2, a launcher shell 4
+  (`/private/tmp` harness dmg.ts, level 1's first alien, slot 11).
+- **Type 1 = the egg** (`src/experiments/type-1-8.ts 1 1 13 14 16`, no-clip): 16 × 16, tiles
+  $C1/$C2 (closed), $C3-$C6 (opening, animation 1 → 2, open), $C9/$CA (animation 3); field 5 = $22,
+  so it opens when the player is within two blocks. On level 1 objects 1 and 13 stand side by side
+  on a ledge. Put on one for 60 frames: objects 1, 13, 16 did nothing; on 14 the player was hit
+  (`$03C8` 0 → 100) — the egg or something near it, not settled.
+- **Type 8 = the thing on the ceiling** (level 1 object 22 only): on screen in the run at frames
+  2972-3188 (§32's crops missed it); touching it does nothing.
+- **Type $0D, the boss**: state 2 all through the fight (not 3); **$0E** its spit, five slots launched
+  from its mouth together, 15 px apart as they fly. **$0A**: a launcher shell's blast where it hits
+  (state 0 → 3 → 8 in ~10 frames; a rifle kill makes none). Types 4, 5, $0B: spare slots, not drawn in
+  the run.
+- **Weapons and items**. Fire is the pad's bit 1 on this machine (`src/experiments/weapons.ts`);
+  Select steps `$0755` through the weapons owned (`$0753` bits, B13:$AC4C): 8 pulse rifle `$074B`
+  (99 at the start), 2 grenade launcher `$074C` (50; a small shell), 6 hand grenades `$074E` (40;
+  thrown overhand), 7 flamethrower `$074D` (80; a red flame), and the motion tracker while `$074F` >
+  0. Item kinds (B13:$B191): 0 rifle +100, 1 launcher +50, 2 flamethrower +100, 3 the motion tracker
+  +110 into `$074F` (capped at 99; `$0753` |= 8; B13:$AA29 spends one every $32 frames and turns the
+  tracker on, `$0384`, around the player's X/Y − $180), 4 first aid (+8 life), 5 grenades +50
+  (`$0753` |= 4). Checked: level 1's item 3 taken → `$074F` 0 → 85 after 300 frames, the GUN box
+  showing the tracker.
+- **The pictures** (`src/objects-table.ts`, ~4 min): Randil's TAS on the game-kit machine; each
+  sprite of the buffer is given to the slot that wrote it — at the write, the frame being laid
+  `($54)` is matched with `$072B + 2X`, so drawer X, slot `$F6,X` (`$03` when two show the same frame);
+  items are laid with bank 0 at $8000. Per kind, animation and level the frame with the most sprites
+  wholly in the field is drawn with the next frame's palette and CHR lines → out/levels/kinds/,
+  kinds-found.json. The egg from a no-clip flight to level 1's object 1. Kind $02 has three looks by
+  the animation it starts in: 0 (28 placed), 4 lying flat (21), 3 rearing up (3).
+- **For xrom**: `src/kinds-public.ts` → out/levels/kinds.json + kinds-xrom/ (copied by public.ts as
+  kinds.json + kinds/); `src/objects-preview.ts <dir>` → objects.webp. On the local xrom: the
+  Objects chapter in games.ts (alien-3), es/ru blurbs. Not committed, not deployed.
