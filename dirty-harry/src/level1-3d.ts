@@ -45,11 +45,22 @@
  * - the sewer's stretches under the street (z 0), their 2D layout from sewer.ts, each group of stretches
  *   joined by pipes shifted so its manholes' street columns lie over their sewer columns (the majority).
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { prgAt, PRG } from './level.ts';
 import { catalogue } from './rooms.ts';
 import { pieces as corridorPieces, floorOf, type Floor } from './corridors.ts';
 import { layout, stretches, pipes, pipeDir } from './sewer.ts';
+import { homedir } from 'node:os';
+import { resolve } from 'node:path';
+import { decodePng } from './png-decode.ts';
+
+// The rooms' boxes are measured with the browser player's own measures (the one copy: its games/
+// dirty-harry.js, the box builders the scene folds the pieces with).
+const DH = (await import(resolve(process.env.XROM_PLAYER ?? resolve(homedir(), 'xrom-libs/player'), 'src/games/dirty-harry.js'))) as {
+  officeRoom(p: { w: number; h: number; d: ArrayLike<number> }): { front: number[][]; back: number[][]; D: number };
+  corridorGeometry(p: { w: number; h: number; d: ArrayLike<number> }): { frontTop: number; LF: number; RF: number; backTop: number; X0: number; X1: number; foot: number; front: number; W: number; H: number; D1: number } | null;
+  OFFICE_SCALE: number;
+};
 
 const OUT = new URL('../out/levels/', import.meta.url);
 const b5 = (a: number) => prgAt(5, a);
@@ -139,7 +150,12 @@ for (const p of pipes) {
 }
 
 // ---- Placement.
-interface Pos { x: number; y: number; z: number }
+/**
+ * A piece's place: its top left (x, y, z); `m`, when it is turned (the seams set by eye), its axes in
+ * the world — the columns of its turn, [ux, uy, uz, vx, vy, vz, nx, ny, nz]: a point (a, b) of its
+ * picture at (x, y, z) + a u + b v.
+ */
+interface Pos { x: number; y: number; z: number; m?: number[] }
 const pos = new Map<string, Pos>();
 const conflicts: string[] = [];
 const notes: string[] = [];
@@ -366,6 +382,98 @@ for (const [c, row] of rows) {
   }
 }
 notes.push(`offices as rooms: ${homeOf.size} offices behind ${rows.size} corridor floors, ${deep} in a second or deeper layer`);
+
+// ---- The offices turned to their doors (the user, 2026-12-08, office 1 set by hand on the room page
+// src/play/room-editor.html: "the room's way in must be across from the door", the size 0.9 against the
+// corridor, "the others after this one"): each office's box (the player's roomBox of officeRoom) turned
+// about the upright axis so that the wall its own door is in — the left one, where the player comes in
+// (its entry column, first + 2) — faces the door it is entered by, right behind that room's wall, its
+// floor level with that room's, OFFICE_SCALE times its picture's size. Entered from a corridor: the
+// corridor's door in its back wall (or a side wall, by the column). Entered only from another office
+// (table 2's /$A0 exits, recorded at that office's own entry column): the middle of that office's back
+// wall. Every corridor and office box as the scene folds it (the same measures, its picture's own px).
+type V3 = [number, number, number];
+interface Geo { bx: number; by: number; W: number; H: number; D: number; f: number[][]; b: number[][] }
+const pictureOf = (pid: string) => {
+  const f = flat.get(pid) as MapPiece & { src?: string };
+  const im = decodePng(readFileSync(new URL(f.src ?? `${pid}.png`, OUT)));
+  return { w: im.width, h: im.height, d: im.data };
+};
+const geoOf = new Map<string, Geo | null>();
+const geo = (pid: string): Geo | null => {
+  if (geoOf.has(pid)) return geoOf.get(pid)!;
+  let g: Geo | null = null;
+  if (pid.startsWith('level-1-corridor')) {
+    const c = DH.corridorGeometry(pictureOf(pid));
+    if (c) g = { bx: c.LF, by: c.frontTop, W: c.W, H: c.H, D: c.D1, f: [[c.LF, c.frontTop], [c.RF, c.frontTop], [c.RF, c.front], [c.LF, c.front]], b: [[c.X0, c.backTop], [c.X1, c.backTop], [c.X1, c.foot], [c.X0, c.foot]] };
+  } else if (pid.startsWith('level-1-office')) {
+    const r = DH.officeRoom(pictureOf(pid)), [f0, f1, f2, f3] = r.front;
+    // As roomBox builds it: W, H the front's mean width and height, at its top left.
+    g = { bx: Math.min(f0[0], f3[0]), by: Math.min(f0[1], f1[1]), W: Math.max(1, Math.round((f1[0] - f0[0] + f2[0] - f3[0]) / 2)), H: Math.max(1, Math.round((f3[1] - f0[1] + f2[1] - f1[1]) / 2)), D: Math.max(1, Math.round(r.D)), f: r.front, b: r.back };
+  }
+  geoOf.set(pid, g);
+  return g;
+};
+/** A door's point on a room's floor (its picture's coordinates, z 0 its front) for a picture column, and the way out through it. */
+const doorLocal = (g: Geo, x: number, wall?: 'back'): { p: V3; n: V3 } => {
+  const [f0, f1] = g.f, [b0, b1] = g.b, floor = g.by + g.H;
+  const clamp = (t: number) => Math.max(0, Math.min(1, t));
+  if (wall === 'back' || (x >= b0[0] && x <= b1[0])) {
+    const xx = wall === 'back' ? (b0[0] + b1[0]) / 2 : x;
+    return { p: [g.bx + ((xx - b0[0]) * g.W) / Math.max(1, b1[0] - b0[0]), floor, -g.D], n: [0, 0, -1] };
+  }
+  if (x < b0[0]) return { p: [g.bx, floor, -clamp((x - f0[0]) / Math.max(1, b0[0] - f0[0])) * g.D], n: [-1, 0, 0] };
+  return { p: [g.bx + g.W, floor, -clamp((f1[0] - x) / Math.max(1, f1[0] - b1[0])) * g.D], n: [1, 0, 0] };
+};
+const I3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+const apply = (q: Pos, p: V3): V3 => { const m = q.m ?? I3; return [0, 1, 2].map((k) => [q.x, q.y, q.z][k] + p[0] * m[k] + p[1] * m[3 + k] + p[2] * m[6 + k]) as V3; };
+const turnOf = (q: Pos, n: V3): V3 => { const m = q.m ?? I3; const v = [0, 1, 2].map((k) => n[0] * m[k] + n[1] * m[3 + k] + n[2] * m[6 + k]); const l = Math.hypot(...v) || 1; return v.map((c) => c / l) as V3; };
+/** A picture column of a piece as its x in its picture (a column's middle). */
+const colX = (pid: string, c: number) => (c - col0.get(pid)!) * 16 + 8;
+/** The doors' points in the world, by link (both ends): the office links' lines drawn door to door. */
+const doorSpots = new Map<Link, { f: V3; t: V3 }>();
+const turned = new Set<string>();
+const placeBehind = (o: string, l: Link, wall?: 'back') => {
+  const gF = geo(l.from), gO = geo(o), pF = pos.get(l.from);
+  if (!gF || !gO || !pF) return false;
+  const d = doorLocal(gF, colX(l.from, l.fc), wall);
+  const door = apply(pF, d.p), n = turnOf(pF, d.n);
+  const k = DH.OFFICE_SCALE, th = Math.atan2(-n[2], n[0]), c = Math.cos(th), si = Math.sin(th);
+  const m = [k * c, 0, -k * si, 0, k, 0, k * si, 0, k * c];
+  // The office's own door: in its left wall at its entry column.
+  const dO = doorLocal(gO, colX(o, l.tc));
+  const at = [0, 1, 2].map((j) => door[j] + n[j] - (dO.p[0] * m[j] + dO.p[1] * m[3 + j] + dO.p[2] * m[6 + j]));
+  const q: Pos = { x: at[0], y: at[1], z: at[2], m };
+  pos.set(o, q);
+  turned.add(o);
+  doorSpots.set(l, { f: door, t: apply(q, dO.p) });
+  return true;
+};
+{
+  let fromCorridors = 0, fromOffices = 0;
+  for (const o of offices) {
+    const l = links.find((k) => k.kind === 'office' && k.to === o.id && k.from.startsWith('level-1-corridor') && pos.has(k.from));
+    if (l && placeBehind(o.id, l)) fromCorridors++;
+  }
+  for (let pass = 0; pass < 6; pass++)
+    for (const o of offices) {
+      if (turned.has(o.id)) continue;
+      const l = links.find((k) => k.kind === 'office' && k.to === o.id && turned.has(k.from));
+      if (l && placeBehind(o.id, l, 'back')) fromOffices++;
+    }
+  // An office's exits back to its corridor: from its own door to the corridor's door at that column.
+  for (const l of links) {
+    if (l.kind !== 'office' || doorSpots.has(l) || !turned.has(l.from) || !l.to.startsWith('level-1-corridor')) continue;
+    const gO = geo(l.from), gC = geo(l.to);
+    if (!gO || !gC) continue;
+    doorSpots.set(l, { f: apply(pos.get(l.from)!, doorLocal(gO, colX(l.from, l.fc)).p), t: apply(pos.get(l.to)!, doorLocal(gC, colX(l.to, l.tc)).p) });
+  }
+  for (const l of links) {
+    if (l.kind !== 'office' || doorSpots.has(l) || !turned.has(l.from) || !turned.has(l.to)) continue;
+    doorSpots.set(l, { f: apply(pos.get(l.from)!, doorLocal(geo(l.from)!, colX(l.from, l.fc)).p), t: apply(pos.get(l.to)!, doorLocal(geo(l.to)!, colX(l.to, l.tc)).p) });
+  }
+  notes.push(`offices turned to their doors: ${fromCorridors} behind a corridor's, ${fromOffices} behind another office's back wall, ${offices.length - turned.size} left as they were`);
+}
 // The sewer: sewer.ts' layout, each group (stretches joined by pipes) shifted so its manholes' street
 // columns lie over their sewer columns.
 const { placed } = layout();
@@ -399,6 +507,19 @@ for (const st of stretches) {
   pos.set(id('sewer', st.n), { x: p.ox + st.c0 * 16 + sewerShift.get(group.get(st.n)!)!, y: Y_SEWER + p.row * 216, z: 0 });
 }
 
+// ---- The seams set by eye (the user, 2026-12-08: the sewer's stretches put under their manholes by
+// hand): the workshop's 3D page moves a piece with the arrows and saves { "<piece id>": { dx, dy } }
+// through the kit's maps server (POST /seams, game.json maps.seams) into seams.json, which moves the
+// piece from the place given above — before the links' spots, so the lines go with it.
+// A record may also move it in depth (dz) and turn it (m: its axes, as Pos.m — the page turns a piece
+// or a group about an axis through their middle, 2026-12-08).
+const SEAMS: Record<string, { dx: number; dy: number; dz?: number; m?: number[] }> = existsSync('seams.json') ? JSON.parse(readFileSync('seams.json', 'utf8')) : {};
+for (const [pid, d] of Object.entries(SEAMS)) {
+  const p = pos.get(pid);
+  if (!p) { conflicts.push(`seams.json: ${pid} is no placed piece`); continue; }
+  pos.set(pid, { x: p.x + d.dx, y: p.y + d.dy, z: p.z + (d.dz ?? 0), ...(d.m ? { m: d.m } : {}) });
+}
+
 // ---- The links' spots in world pixels: a column's centre at the piece's floor line (the sewer: the
 // stretch's top for a manhole, its bottom or top by the pipe's way).
 const SEWER_H = 200;
@@ -410,19 +531,25 @@ const spot = (pid: string, c: number, role: 'from' | 'to', l: Link) => {
     const down = l.note === 'down';
     y = l.kind === 'manhole' ? p.y : p.y + ((role === 'from') === down ? SEWER_H : 0);
   }
-  return { x, y, z: p.z };
+  if (!p.m) return { x, y, z: p.z };
+  // A turned piece: the spot's offset in its picture along its axes.
+  const a = x - p.x, b = y - p.y, m = p.m;
+  return { x: p.x + a * m[0] + b * m[3], y: p.y + a * m[1] + b * m[4], z: p.z + a * m[2] + b * m[5] };
 };
 const unplacedLinks = links.filter((l) => !pos.has(l.from) || !pos.has(l.to));
 if (unplacedLinks.length) conflicts.push(`${unplacedLinks.length} links touch an unplaced piece: ${unplacedLinks.slice(0, 8).map((l) => `${l.at} ${l.from}→${l.to}`).join(', ')}`);
 const outLinks = links.filter((l) => pos.has(l.from) && pos.has(l.to)).map((l) => {
-  const f = spot(l.from, l.fc, 'from', l), t = spot(l.to, l.tc, 'to', l);
-  return { kind: l.kind, from: l.from, fx: f.x, fy: f.y, to: l.to, tx: t.x, ty: t.y, at: l.at.toLowerCase(), ...(l.note ? { note: l.note } : {}) };
+  // (An office link between turned rooms: door to door, moved with any seam of either room.)
+  const ds = doorSpots.get(l), moved = (pid: string, v: V3) => { const d = SEAMS[pid]; return d && !d.m ? { x: v[0] + d.dx, y: v[1] + d.dy, z: v[2] + (d.dz ?? 0) } : { x: v[0], y: v[1], z: v[2] }; };
+  const f = ds ? moved(l.from, ds.f) : spot(l.from, l.fc, 'from', l), t = ds ? moved(l.to, ds.t) : spot(l.to, l.tc, 'to', l);
+  // (fz, tz: the spots' depth — a turned piece's are not at its z.)
+  return { kind: l.kind, from: l.from, fx: f.x, fy: f.y, fz: f.z, to: l.to, tx: t.x, ty: t.y, tz: t.z, at: l.at.toLowerCase(), ...(l.note ? { note: l.note } : {}) };
 });
 const missing = [...flat.keys()].filter((k) => !k.startsWith('level-1-') ? false : !pos.has(k));
 if (missing.length) conflicts.push(`pieces without a place: ${missing.join(' ')}`);
 const piecesOut: Record<string, Pos> = {};
 for (const k of flat.keys()) if (pos.has(k)) piecesOut[k] = pos.get(k)!;
-writeFileSync(new URL('level1-3d.json', OUT), JSON.stringify({ pieces: piecesOut, links: outLinks }, null, 1) + '\n');
+writeFileSync(new URL('level1-3d.json', OUT), JSON.stringify({ pieces: piecesOut, links: outLinks, seams: SEAMS }, null, 1) + '\n');
 
 // ---- Report.
 const count = (k: Kind) => links.filter((l) => l.kind === k).length;

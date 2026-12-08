@@ -26,7 +26,10 @@
     "levelCell": "",
     "place": "src/place.ts",
     "player": "src/play/player.js",
-    "run": false
+    "run": false,
+    "seams": true,
+    "mapsScript": "src/plan-save.ts",
+    "files": ["rooms.json"]
   },
   "finish": {
     "previews": {

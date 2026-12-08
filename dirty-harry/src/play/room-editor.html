@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room by hand</title>
+<!--
+  One room set right by hand (the user, 2026-12-08: "the rooms are made wrong — a page apart where we put
+  one room together, and after the one put together right you put together all the others"; the first
+  building, its first door: corridor 1, entered from street A at $95B0, and office 1 behind it). A room
+  is 8 points of its picture — the front's corners and the back wall's — and a depth: the box the
+  player's module builds from them (~/xrom-libs/player/src/games/dirty-harry.js roomBox: back wall, side
+  walls, floor, the ceiling if asked, the furniture stood up; the rest of the picture flat at the front).
+  Left: the picture, its points dragged (or chosen and moved with the arrows: 1 px, Shift 8 px). Right:
+  the box, turned by dragging, zoomed by the wheel. Save writes rooms.json ({ "<piece id>": room }) through
+  the kit's maps server (GET/POST /file/rooms.json, game.json maps.files). The workshop's only.
+-->
+<style>
+  :root { --bg: #111317; --fg: #e6e6e6; --dim: #8a8f98; --line: #2a2d33; --front: #4cc9f0; --back: #f9c74f; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 13px/1.4 system-ui, sans-serif; overflow: hidden; }
+  header { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--line); }
+  header b { font-size: 14px; }
+  header label { display: inline-flex; gap: 5px; align-items: center; color: var(--dim); }
+  header select, header input[type=number], header button { background: #1b1e24; color: var(--fg); border: 1px solid var(--line); border-radius: 5px; padding: 3px 7px; font: inherit; }
+  header button { cursor: pointer; }
+  header button:hover { border-color: var(--front); }
+  #status { color: var(--dim); }
+  main { position: absolute; top: 46px; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #pic { position: relative; overflow: auto; border-right: 1px solid var(--line); }
+  #pic canvas { display: block; margin: 16px; image-rendering: pixelated; cursor: crosshair; }
+  #legend { position: absolute; left: 16px; bottom: 10px; color: var(--dim); }
+  #legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 10px; vertical-align: -1px; }
+  #view { position: relative; overflow: hidden; perspective: 1400px; cursor: grab; touch-action: none; }
+  #view.drag { cursor: grabbing; }
+  #world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+  #hint { position: absolute; right: 10px; bottom: 8px; color: var(--dim); pointer-events: none; }
+</style>
+</head>
+<body>
+<header>
+  <b>Room by hand</b>
+  <label>piece <select id="piece"></select></label>
+  <label title="How deep the box is, px (the arrows of the field: 4 px)">depth <input id="depth" type="number" min="1" max="600" step="4" style="width:64px"></label>
+  <label title="The box's size against the room it is entered from (1: the picture's own pixels; its door stays across that room's door)">scale <input id="scale" type="number" min="0.2" max="4" step="0.05" style="width:64px"></label>
+  <label><input id="ceiling" type="checkbox"> ceiling</label>
+  <label><input id="furniture" type="checkbox" checked> furniture</label>
+  <label title="The room this one is entered from (an office: the corridor whose door leads in), with this one behind its door"><input id="behind" type="checkbox" checked> behind its door</label>
+  <button id="measured" title="The points as the measures find them (the box the scene has now)">as measured</button>
+  <button id="game" title="The box seen square, as the game draws it">square</button>
+  <button id="save">Save</button>
+  <span id="status"></span>
+</header>
+<main>
+  <div id="pic"><canvas id="cv"></canvas><div id="legend"><i style="background:var(--front)"></i>front <i style="background:var(--back)"></i>back wall · drag a point, or click it and use the arrows (Shift: 8 px)</div></div>
+  <div id="view"><div id="world"></div><div id="hint">drag: turn · wheel: zoom</div></div>
+</main>
+<script type="module">
+  import { officeBox, corridorBox, roomBox, BOX_CSS } from '/xrom-libs/player/src/games/dirty-harry.js';
+
+  const $ = (id) => document.getElementById(id);
+  const style = document.createElement('style');
+  style.textContent = BOX_CSS;
+  document.head.append(style);
+
+  // The pieces a room can be made of: the offices and the corridor floors of maps.json's level 1.
+  const maps = await (await fetch('/levels/maps.json')).json();
+  const pieces = maps.levels.find((l) => l.label === 'Level 1').pieces.filter((p) => /^level-1-(office|corridor)-/.test(p.id) && p.id !== 'level-1-corridor-45');
+  // The first building first: corridor 1 (street A's door $95B0) and office 1 (its door $97CE).
+  const FIRST = ['level-1-corridor-00', 'level-1-office-00'];
+  pieces.sort((a, b) => (FIRST.includes(b.id) ? 1 : 0) - (FIRST.includes(a.id) ? 1 : 0) || FIRST.indexOf(a.id) - FIRST.indexOf(b.id));
+  for (const p of pieces) $('piece').append(new Option(`${p.label}${FIRST.includes(p.id) ? ' — building 1' : ''}`, p.id));
+  let rooms = await (await fetch('/file/rooms.json', { cache: 'no-store' })).json();
+  // The plan (src/level1-3d.ts): which door leads into a piece, at which column of the room it is in.
+  const plan = await (await fetch('/levels/level1-3d.json', { cache: 'no-store' })).json();
+
+  const S = 4; // screen pixels a picture pixel
+  const cv = $('cv'), g = cv.getContext('2d');
+  let img = null, id = '', room = null, measured = null, pick = -1, drag = false;
+  // The room this one is entered from: its id, picture, room, and the door's column in its picture.
+  let outer = null;
+  const load = (src) => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+  const clone = (r) => JSON.parse(JSON.stringify(r));
+  const points = () => [...room.front, ...room.back];
+
+  async function open(pid) {
+    id = pid;
+    const piece = pieces.find((p) => p.id === pid);
+    img = await load(`/levels/${piece.src ?? piece.file}`);
+    const built = (pid.includes('office') ? officeBox : corridorBox)(img);
+    measured = built?.meta?.room ? { ...clone(built.meta.room), ceiling: false, furniture: pid.includes('office') } : null;
+    room = clone(rooms[pid] ?? measured ?? { front: [[0, 0], [img.width, 0], [img.width, img.height], [0, img.height]], back: [[img.width / 4, img.height / 4], [(img.width * 3) / 4, img.height / 4], [(img.width * 3) / 4, (img.height * 3) / 4], [img.width / 4, (img.height * 3) / 4]], D: 64 });
+    outer = null;
+    const door = (plan.links ?? []).find((l) => l.kind === 'office' && l.to === pid && plan.pieces[l.from]);
+    if (door) {
+      const from = pieces.find((p) => p.id === door.from);
+      const im = await load(`/levels/${from.src ?? from.file}`);
+      const fb = (door.from.includes('office') ? officeBox : corridorBox)(im);
+      const r = rooms[door.from] ?? (fb?.meta?.room ? { ...clone(fb.meta.room), furniture: door.from.includes('office') } : null);
+      // x: the door's column in that room's picture; into: the column of this one's where its door is
+      // (where the player comes in).
+      if (r) outer = { id: door.from, label: from.label, img: im, room: r, x: door.fx - plan.pieces[door.from].x, into: door.tx - plan.pieces[pid].x };
+    }
+    $('behind').parentElement.title = outer ? `${outer.label}, its door at column ${outer.x} — this room behind it` : 'no door leads here from another room';
+    cv.width = img.width * S;
+    cv.height = img.height * S;
+    pick = -1;
+    fields();
+    draw();
+    build();
+    status(rooms[pid] ? 'as saved' : 'as measured');
+    history.replaceState(null, '', `?piece=${pid}`);
+  }
+  const status = (t) => ($('status').textContent = t);
+  const fields = () => { $('depth').value = Math.round(room.D); $('scale').value = room.scale ?? 1; $('ceiling').checked = !!room.ceiling; $('furniture').checked = room.furniture !== false; };
+
+  // ---- The picture and its points.
+  function draw() {
+    g.imageSmoothingEnabled = false;
+    g.clearRect(0, 0, cv.width, cv.height);
+    g.drawImage(img, 0, 0, cv.width, cv.height);
+    const quad = (q, colour, dash) => {
+      g.setLineDash(dash);
+      g.strokeStyle = colour;
+      g.lineWidth = 2;
+      g.beginPath();
+      q.forEach(([x, y], i) => (i ? g.lineTo(x * S, y * S) : g.moveTo(x * S, y * S)));
+      g.closePath();
+      g.stroke();
+    };
+    const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v);
+    for (let i = 0; i < 4; i++) quad([room.front[i], room.back[i]], '#ffffff88', [4, 4]);
+    quad(room.front, css('--front'), []);
+    quad(room.back, css('--back'), []);
+    g.setLineDash([]);
+    points().forEach(([x, y], i) => {
+      g.fillStyle = i < 4 ? css('--front') : css('--back');
+      g.beginPath();
+      g.arc(x * S, y * S, i === pick ? 8 : 6, 0, Math.PI * 2);
+      g.fill();
+      g.strokeStyle = i === pick ? '#fff' : '#000';
+      g.lineWidth = 2;
+      g.stroke();
+    });
+    if (pick >= 0) {
+      const [x, y] = points()[pick];
+      g.fillStyle = '#fff';
+      g.font = '12px system-ui';
+      g.fillText(`${pick < 4 ? 'front' : 'back'} ${['top left', 'top right', 'bottom right', 'bottom left'][pick % 4]} ${x}, ${y}`, Math.min(cv.width - 190, x * S + 12), Math.max(14, y * S - 10));
+    }
+  }
+  const at = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / S, (e.clientY - r.top) / S]; };
+  const set = (i, x, y) => {
+    const q = i < 4 ? room.front : room.back;
+    q[i % 4] = [Math.max(0, Math.min(img.width, Math.round(x))), Math.max(0, Math.min(img.height, Math.round(y)))];
+    changed();
+  };
+  cv.addEventListener('pointerdown', (e) => {
+    const [x, y] = at(e);
+    let best = -1, bd = 12 / S;
+    points().forEach(([px, py], i) => { const d = Math.hypot(px - x, py - y); if (d < bd) (bd = d), (best = i); });
+    pick = best;
+    drag = best >= 0;
+    if (drag) cv.setPointerCapture(e.pointerId);
+    draw();
+  });
+  cv.addEventListener('pointermove', (e) => { if (drag) { const [x, y] = at(e); set(pick, x, y); } });
+  cv.addEventListener('pointerup', () => (drag = false));
+  addEventListener('keydown', (e) => {
+    if (pick < 0 || !e.key.startsWith('Arrow') || e.target.tagName === 'INPUT') return;
+    e.preventDefault();
+    const s = e.shiftKey ? 8 : 1, [x, y] = points()[pick];
+    set(pick, x + (e.key === 'ArrowLeft' ? -s : e.key === 'ArrowRight' ? s : 0), y + (e.key === 'ArrowUp' ? -s : e.key === 'ArrowDown' ? s : 0));
+  });
+
+  // ---- The box.
+  const view = $('view'), world = $('world');
+  let rx = -30, ry = -35, zoom = 0, box = null, queued = false;
+  const fit = () => (zoom ||= Math.max(1, Math.min(6, (view.clientWidth * 0.8) / img.width)));
+  // Seen with the room it is entered from: that room's box where it is, this one behind its back wall,
+  // turned so that the wall its own door is in faces that room's door (the user, 2026-12-08: "the room's
+  // way in must be across from the door"): an office's door is in its left wall, so it is turned a
+  // quarter (its left wall to the front), the door's place on that wall — the column the player comes in
+  // at, between the wall's front and back edge in the picture — right behind the other room's door.
+  const boxOf = (r) => { const [f0, f1, f2, f3] = r.front; return { bx: Math.min(f0[0], f3[0]), by: Math.min(f0[1], f1[1]), W: Math.round((f1[0] - f0[0] + f2[0] - f3[0]) / 2), H: Math.round((f3[1] - f0[1] + f2[1] - f1[1]) / 2) }; };
+  let shift = [0, 0, 0];
+  function camera() {
+    fit();
+    const cx = img.width / 2 + shift[0], cy = img.height / 2 + shift[1], cz = -room.D / 2 + shift[2];
+    world.style.transform = `scale(${zoom}) rotateX(${rx}deg) rotateY(${ry}deg) translate3d(${-cx}px, ${-cy}px, ${-cz}px)`;
+  }
+  function build() {
+    box?.remove();
+    let mine;
+    try { mine = roomBox(img, room); } catch (e) { status(`not built: ${e.message}`); return; }
+    shift = [0, 0, 0];
+    if (outer && $('behind').checked) {
+      const o = roomBox(outer.img, outer.room), ob = boxOf(outer.room), me = boxOf(room);
+      const [b0, b1] = outer.room.back;
+      const door = ob.bx + ((outer.x - b0[0]) * ob.W) / Math.max(1, b1[0] - b0[0]);
+      // Along the left wall from its front edge (f0) to its back (b0): how far back the door is.
+      const [f0] = room.front, [bk0] = room.back;
+      const t = Math.max(0, Math.min(1, (outer.into - f0[0]) / Math.max(1, bk0[0] - f0[0])));
+      // rotateY(90deg) takes (x, y, z) to (z, y, −x): the left wall (x = bx) to the plane z = −bx, the
+      // door (bx, ·, −t D) to x = −t D.
+      // Scaled by k about its own origin first (room.scale): the door's point (bx, floor, −t D) at k times.
+      const k = room.scale ?? 1;
+      const at = [door + k * t * room.D, ob.by + ob.H - k * (me.by + me.H), -outer.room.D - 1 + k * me.bx];
+      mine.style.transform = `translate3d(${at[0]}px, ${at[1]}px, ${at[2]}px) rotateY(90deg) scale3d(${k}, ${k}, ${k})`;
+      // (What lies outside its front, flat at its front, would stand out sideways now.)
+      for (const c of mine.querySelectorAll(':scope > canvas.boxface')) c.style.display = 'none';
+      box = document.createElement('div');
+      box.className = 'box3d';
+      box.append(o, mine);
+      // The camera on the door, from above and aside: the two rooms meet there.
+      shift = [door - img.width / 2, ob.by + ob.H / 2 - img.height / 2, -outer.room.D + room.D / 2];
+    } else box = mine;
+    world.append(box);
+    camera();
+  }
+  function changed() {
+    draw();
+    status('not saved');
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; build(); });
+  }
+  let turning = null;
+  view.addEventListener('pointerdown', (e) => { turning = { x: e.clientX, y: e.clientY, rx, ry }; view.classList.add('drag'); view.setPointerCapture(e.pointerId); });
+  view.addEventListener('pointermove', (e) => {
+    if (!turning) return;
+    ry = turning.ry + (e.clientX - turning.x) * 0.3;
+    rx = Math.max(-85, Math.min(85, turning.rx - (e.clientY - turning.y) * 0.3));
+    camera();
+  });
+  view.addEventListener('pointerup', () => { turning = null; view.classList.remove('drag'); });
+  view.addEventListener('wheel', (e) => { e.preventDefault(); zoom *= e.deltaY < 0 ? 1.1 : 1 / 1.1; camera(); }, { passive: false });
+  $('game').onclick = () => { rx = 0; ry = 0; camera(); };
+  view.addEventListener('dblclick', () => { rx = -30; ry = -35; zoom = 0; camera(); });
+
+  // ---- The controls.
+  $('piece').onchange = () => void open($('piece').value);
+  $('depth').oninput = () => { room.D = Math.max(1, Number($('depth').value) || 1); changed(); };
+  $('scale').oninput = () => { room.scale = Math.max(0.2, Number($('scale').value) || 1); changed(); };
+  $('ceiling').onchange = () => { room.ceiling = $('ceiling').checked; changed(); };
+  $('furniture').onchange = () => { room.furniture = $('furniture').checked; changed(); };
+  $('behind').onchange = () => build();
+  $('measured').onclick = () => { if (measured) { room = clone(measured); fields(); changed(); status('as measured — not saved'); } };
+  $('save').onclick = async () => {
+    rooms = await (await fetch('/file/rooms.json', { cache: 'no-store' })).json();
+    rooms[id] = clone(room);
+    const r = await fetch('/file/rooms.json', { method: 'POST', body: JSON.stringify(rooms) });
+    status(r.ok ? `saved (${Object.keys(rooms).length} in rooms.json)` : `not saved: ${await r.text()}`);
+  };
+
+  const want = new URLSearchParams(location.search).get('piece');
+  $('piece').value = pieces.some((p) => p.id === want) ? want : FIRST[0];
+  await open($('piece').value);
+</script>
+</body>
+</html>

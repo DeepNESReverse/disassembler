@@ -12,6 +12,7 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
+import { homedir } from 'node:os';
 
 const REPO = resolve(import.meta.dirname, '..');
 const out = process.argv[2];
@@ -25,6 +26,8 @@ const roots = {
   name: 'roots',
   setup(b: { onResolve: (o: { filter: RegExp }, f: (a: { path: string }) => { path: string }) => void }) {
     b.onResolve({ filter: /^\/(src|libs)\// }, (a) => ({ path: resolve(REPO, a.path.slice(1)) }));
+    // The one 3D engine: the browser player's scene3d.ts (the kit's serve.ts serves it at this path).
+    b.onResolve({ filter: /^\/xrom-libs\/player\// }, (a) => ({ path: resolve(process.env.XROM_PLAYER ?? resolve(homedir(), 'xrom-libs/player'), a.path.slice('/xrom-libs/player/'.length)) }));
   },
 };
 const MODULE = /<script type="module">([\s\S]*?)<\/script>/;

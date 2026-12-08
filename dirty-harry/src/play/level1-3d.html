@@ -5,31 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Level 1 in 3D</title>
 <!--
-  Dirty Harry's level 1 in 3D on the kit's scene (libs/kit/maps/scene3d.js; the user, 2026-12-06, after
-  The Terminator's police station): the street in front, each building's corridors behind its doors,
-  floor over floor by their stairs, the offices behind the corridors' doors, the street's rooms behind
-  theirs, the sewer under the street — each piece of maps.json's "Level 1" moved to its place in
-  out/levels/level1-3d.json (src/level1-3d.ts, from the cartridge's door, stair and pipe tables), the
-  links between them drawn as lines — the stairs as flights of steps from the corridors' passages, cut
-  open into tunnels (box3d.js). No run: no TAS of the game exists (noRun).
+  Dirty Harry's level 1 in 3D on the kit's scene (libs/kit/maps/scene3d.js, which shows it with the one
+  3D engine, the browser player's scene3d.ts; the user, 2026-12-06, after The Terminator's police
+  station): the street in front, each building's corridors behind its doors, floor over floor by their
+  stairs, the offices behind the corridors' doors, the street's rooms behind theirs, the sewer under the
+  street — each piece of maps.json's "Level 1" moved to its place in out/levels/level1-3d.json
+  (src/level1-3d.ts, from the cartridge's door, stair and pipe tables), the links between them drawn as
+  lines — the stairs as flights of steps from the corridors' passages, cut open into tunnels (box3d.js).
+  No run: no TAS of the game exists (noRun).
 -->
 </head>
 <body>
 <script type="module">
   import { mountScene3d } from '/libs/kit/maps/scene3d.js';
   import { fetchJson } from '/libs/kit/maps/adapter.js';
-  import { officeBox, corridorBox, BOX_CSS } from '/src/play/box3d.js';
+  import { Scene3d } from '/xrom-libs/player/src/scene3d.ts';
+  // The boxes' one copy, the browser player's (its scene folds the same pieces: worlds.mjs, boxOf).
+  import { BOXES, BOX_CSS, boxOf } from '/xrom-libs/player/src/games/dirty-harry.js';
 
   const plan = await fetchJson('level1-3d.json');
-  const at = (p) => plan.pieces[p.id];
-  const { pieces, world, X, Y } = await mountScene3d({
+  const P = (id) => plan.pieces[id];
+  // The offices and the corridor floors as boxes folded from their own pictures (box3d.js; the user,
+  // 2026-12-06): the engine swaps each flat piece for its box at the same place; a piece whose walls
+  // the measures do not find stays flat. Corridor piece 45 is no corridor (no record leads there).
+  Object.assign(Scene3d.boxes, BOXES);
+  const style = document.createElement('style');
+  style.textContent = BOX_CSS;
+  document.head.append(style);
+
+  // The links but the stairs: a line from one side's spot to the other's, coloured by kind.
+  const COLOUR = { door: '#4cc9f0', room: '#4cc9f0', stairs: '#f9c74f', office: '#90be6d', manhole: '#f94144', pipe: '#f8961e' };
+  const z = (id) => P(id)?.z ?? 0;
+  const lines = (plan.links ?? [])
+    .filter((l) => P(l.from) && P(l.to) && l.kind !== 'stairs')
+    .map((l) => ({ a: [l.fx, l.fy, l.fz ?? z(l.from)], b: [l.tx, l.ty, l.tz ?? z(l.to)], color: COLOUR[l.kind] ?? '#fff', title: `${l.kind} ${l.at ?? ''}` }));
+
+  const page = await mountScene3d({
     title: 'Dirty Harry — level 1 in 3D',
     level: 'Level 1',
     noRun: true,
-    depth: (p) => at(p)?.z ?? 0,
-    // Each piece from its place on the flat map to its place in the plan (scene3d translates to the
-    // flat place first; this moves it on from there).
-    turn: (p) => (at(p) ? `translate3d(${at(p).x - p.x}px, ${at(p).y - p.y}px, 0)` : ''),
+    // Each piece at its place in the plan; the pieces the plan does not place left out.
+    at: (p) => (P(p.id) ? [P(p.id).x, P(p.id).y, P(p.id).z] : null),
+    box: (p) => boxOf(p.id),
+    lines,
+    // The level is 12 000 px wide; the police station the kit's 1 800 px perspective was made for a few
+    // hundred: from this far the street's ends would swing past the eye.
+    perspective: 20000,
     // The plan's parts (out/levels/level1-3d.json): the street x 0-11 840 at y 0 (street B 336 px up),
     // the buildings behind it to z −1 024, the sewer under it to y 4 808.
     views: {
@@ -38,77 +59,35 @@
       buildings: { rx: -28, ry: -55, zoom: 0.16, at: [5900, 0, -600] },
       above: { rx: -80, ry: -5, zoom: 0.12, at: [5900, 0, -500] },
       sewer: { rx: -10, ry: -6, zoom: 0.13, at: [4500, 2500, 0] },
+      // Square to the street and the sewer under it: the manholes' lines straight down when they meet.
+      manholes: { rx: 0, ry: 0, zoom: 0.16, at: [3600, 1500, 0] },
       // A close look at the rooms: the block round x 6 400, its floors 32-40 and their offices.
       rooms: { rx: -16, ry: -24, zoom: 1.1, at: [6560, 0, -500] },
     },
   });
-  // The level is 12 000 px wide, the police station the kit's 1 800 px perspective was made for a few
-  // hundred: from this far the street's ends would swing past the eye.
-  document.getElementById('view').style.perspective = '20000px';
-  // The kit opens on "angled" without its point: open on it whole.
-  [...document.querySelectorAll('#views button')].find((b) => b.textContent === 'angled')?.click();
-  for (const p of pieces) if (!at(p)) p.im.style.display = 'none';
 
-  // The offices and the corridor floors as boxes folded from their own pictures (box3d.js; the user,
-  // 2026-12-06): each flat piece swapped for its box at the same place; a piece whose walls the
-  // measures do not find stays flat.
-  const style = document.createElement('style');
-  style.textContent = BOX_CSS;
-  document.head.append(style);
-  let boxed = 0, kept = [];
+  // The boxes made: what each one's measures found (its floor line, depths, passages), by piece.
+  const planes = await page.scene.planesShown();
+  // A piece turned by the seams (the plan's m: its axes in the world, src/level1-3d.ts) stood so: its
+  // plane (and box) by a matrix instead of the place alone.
+  const M3 = (at, m) => [m[0], m[1], m[2], 0, m[3], m[4], m[5], 0, m[6], m[7], m[8], 0, at[0], at[1], at[2], 1];
+  const pose = (q, at, m) => {
+    q.plane.at = [...at];
+    q.plane.matrix = m ? M3(at, m) : undefined;
+    const t = m ? `matrix3d(${q.plane.matrix.join(', ')})` : `translate3d(${at[0]}px, ${at[1]}px, ${at[2]}px)`;
+    q.el.style.transform = t;
+    if (q.box) q.box.style.transform = t;
+  };
+  planes.forEach((q, i) => { const p = P(page.pieces[i].id); if (p?.m) pose(q, [p.x, p.y, p.z], p.m); });
   const metaOf = new Map();
-  for (const p of pieces) {
-    const kind = /level-1-(office|corridor)-/.exec(p.id)?.[1];
-    // Corridor piece 45 is no corridor (no record leads there: rooms.ts), it stays flat.
-    if (!kind || !at(p) || p.id === 'level-1-corridor-45') continue;
-    if (!p.im.complete) await new Promise((ok) => ((p.im.onload = ok), (p.im.onerror = ok)));
-    let b = null;
-    try {
-      b = kind === 'office' ? officeBox(p.im) : corridorBox(p.im);
-    } catch (e) {
-      console.warn(p.id, e);
-    }
-    if (!b) {
-      kept.push(p.id);
-      continue;
-    }
-    const wrap = document.createElement('div');
-    wrap.className = 'box3d';
-    wrap.style.transform = p.t;
-    wrap.append(b);
-    world.append(wrap);
-    p.im.style.display = 'none';
-    if (b.meta) metaOf.set(p.id, b.meta);
-    boxed++;
-  }
-  console.log(`boxes: ${boxed}; flat: ${kept.join(' ')}`);
-
-  // The links: a line from one side's spot to the other's, coloured by kind.
-  const COLOUR = { door: '#4cc9f0', room: '#4cc9f0', stairs: '#f9c74f', office: '#90be6d', manhole: '#f94144', pipe: '#f8961e' };
-  const z = (id) => plan.pieces[id]?.z ?? 0;
-  for (const l of plan.links ?? []) {
-    if (!plan.pieces[l.from] || !plan.pieces[l.to] || l.kind === 'stairs') continue;
-    const a = [X(l.fx), Y(l.fy), z(l.from)], b = [X(l.tx), Y(l.ty), z(l.to)];
-    const [dx, dy, dz] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
-    const h = Math.hypot(dx, dz), len = Math.hypot(dx, dy, dz);
-    if (len < 1) continue;
-    const line = document.createElement('div');
-    line.title = `${l.kind} ${l.at ?? ''}`;
-    Object.assign(line.style, {
-      position: 'absolute', width: `${len}px`, height: '3px', background: COLOUR[l.kind] ?? '#fff', opacity: '0.8',
-      transformOrigin: '0 0', pointerEvents: 'none',
-      // +x turned onto the link: about z by its rise, then about y by its heading.
-      transform: `translate3d(${a[0]}px, ${a[1]}px, ${a[2]}px) rotateY(${Math.atan2(-dz, dx)}rad) rotateZ(${Math.atan2(dy, h)}rad)`,
-    });
-    world.append(line);
-  }
+  planes.forEach((q, i) => { if (q.box?.meta) metaOf.set(page.pieces[i].id, q.box.meta); });
+  console.log(`boxes: ${metaOf.size}`);
 
   // The stairs: each flight (the two records between a pair of corridor floors, one each way) one
   // ribbon of steps — from the lower floor's passage's far end (its tunnel, where the stairs go up)
   // or, with no passage there, from behind its back wall, up to behind the upper floor's back wall
   // where the flight lands. No stairs are drawn in the game: the steps (the walls' two greys, 8 px a
   // step) stand for the link, as the lines do.
-  const P = (id) => plan.pieces[id];
   const flights = new Map();
   for (const l of plan.links ?? []) {
     if (l.kind !== 'stairs' || !P(l.from) || !P(l.to)) continue;
@@ -127,8 +106,8 @@
     const ps = ml.passages.find((s) => lx >= s.x0 - 24 && lx <= s.x1 + 24);
     const a0 = ps ? [(ps.x0 + ps.x1) / 2, ml.floorY, -ps.D2 + 16] : [lx, ml.floorY, -ml.D1 - 16];
     const b0 = [ux, mu.floorY, -mu.D1 - 16];
-    const A = [X(P(lo).x + a0[0]), Y(P(lo).y + a0[1]), P(lo).z + a0[2]];
-    const B = [X(P(up).x + b0[0]), Y(P(up).y + b0[1]), P(up).z + b0[2]];
+    const A = [P(lo).x + a0[0], P(lo).y + a0[1], P(lo).z + a0[2]];
+    const B = [P(up).x + b0[0], P(up).y + b0[1], P(up).z + b0[2]];
     const [dx, dy, dz] = [B[0] - A[0], B[1] - A[1], B[2] - A[2]];
     const len = Math.hypot(dx, dy, dz), wide = 40;
     if (len < 1) continue;
@@ -148,10 +127,208 @@
       position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', imageRendering: 'pixelated', backfaceVisibility: 'visible',
       transform: `translate3d(${A[0] + ox}px, ${A[1]}px, ${A[2] + oz}px) rotateY(${psi}rad) rotateX(${theta}rad)`,
     });
-    world.append(steps);
+    page.scene.add(steps);
     drawn++;
   }
   console.log(`stair flights: ${drawn} of ${flights.size}`);
+
+  // ---- The seams, set by eye (the workshop only, never on xrom: the site's build sets CART_PACK; the
+  // user, 2026-12-08: the sewer's stretches under their manholes, as Cliffhanger's and The Terminator's
+  // seams). "seams" on: click a piece, the arrows move it (8 px; Shift 1 px, Alt 64 px), its links'
+  // lines go with it and the manholes' misses are shown. With "group" (on by default; the user: one
+  // by one is too many) a click takes the piece's whole group — the sewer's stretches joined by pipes,
+  // as src/level1-3d.ts groups them —, Ctrl/Cmd + click takes one piece out of it or adds one, and the
+  // arrows move them all together. Save posts every piece's shift to the kit's
+  // server (POST /seams, game.json maps.seams) — seams.json, src/plan-save.ts lays the plan anew
+  // (src/level1-3d.ts) and passes it on to the site's 3D page and the browser player's world file.
+  if (!window.CART_PACK) {
+    const head = document.querySelector('header');
+    const ui = document.createElement('span');
+    ui.innerHTML = '<label title="Move the pieces by eye: click one, the arrows move it (8 px; Shift 1 px, Alt 64 px); with R held (or Ctrl, where the system leaves it to the page) ←/→ turn it left and right (about the upright axis), ↑/↓ tip it forward and back (about the horizontal axis along the street) (2°; Shift 0.5°, Alt 15°), [ and ] as ←/→; with Q held ↑/↓ move it in depth (↑ away); Save lays the plan anew (seams.json)"><input type="checkbox" id="seamBox"> seams</label>'
+      + '<span id="seamUi" hidden> <label title="A click takes the whole group: the sewer stretches joined by pipes. Ctrl/Cmd + click takes one piece out of what is chosen, or adds it"><input type="checkbox" id="seamGroup" checked> group</label>'
+      + ' <span id="seamInfo"></span> <button id="seamSave">Save</button> <button id="seamUndo">Reset these</button></span>';
+    head.append(ui);
+    const box = document.getElementById('seamBox'), seamUi = document.getElementById('seamUi'), info = document.getElementById('seamInfo');
+    const groupBox = document.getElementById('seamGroup');
+    const saved = structuredClone(plan.seams ?? {});
+    const entries = planes.map((q, i) => ({ ...q, piece: page.pieces[i] }));
+    const byId = new Map(entries.map((e) => [e.piece.id, e]));
+    // The groups: pieces joined by pipes (the sewer's three); any other piece is a group of its own.
+    const groupOf = new Map(entries.map((e) => [e.piece.id, e.piece.id]));
+    const root = (id) => { while (groupOf.get(id) !== id) id = groupOf.get(id); return id; };
+    for (const l of plan.links ?? []) if (l.kind === 'pipe' && byId.has(l.from) && byId.has(l.to)) groupOf.set(root(l.from), root(l.to));
+    const groupEntries = (e) => entries.filter((q) => root(q.piece.id) === root(e.piece.id));
+
+    // Each piece's pose: as the plan laid it (init), as it is now (cur), and as it was before any seam
+    // (base: the plan's place less the saved shift, not turned).
+    const I = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+    const init = new Map(entries.map((e) => { const p = P(e.piece.id); return [e.piece.id, { at: p ? [p.x, p.y, p.z] : [...e.plane.at], m: p?.m ?? I }]; }));
+    const cur = new Map([...init].map(([k, v]) => [k, { at: [...v.at], m: [...v.m] }]));
+    const base = (id) => { const a = init.get(id).at, d = saved[id] ?? {}; return [a[0] - (d.dx ?? 0), a[1] - (d.dy ?? 0), a[2] - (d.dz ?? 0)]; };
+    const turned = (m) => m.some((v, i) => Math.abs(v - I[i]) > 1e-9);
+    const same = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 1e-6);
+    const changed = (id) => !same(init.get(id).at, cur.get(id).at) || !same(init.get(id).m, cur.get(id).m);
+    // What Save last sent (the page's count of what is not saved yet).
+    let last = new Map([...cur].map(([k, v]) => [k, { at: [...v.at], m: [...v.m] }]));
+    const unsavedOf = (id) => !same(last.get(id).at, cur.get(id).at) || !same(last.get(id).m, cur.get(id).m);
+    const set = (e) => { const c = cur.get(e.piece.id); pose(e, c.at, turned(c.m) ? c.m : null); };
+    // A world point of a piece as the plan laid it, where it is now (its offset along the piece's axes kept).
+    const follow = (id, w) => {
+      const a = init.get(id), b = cur.get(id), am = a.m, bm = b.m;
+      const d = [w[0] - a.at[0], w[1] - a.at[1], w[2] - a.at[2]];
+      const l = [0, 1, 2].map((k) => d[0] * am[3 * k] + d[1] * am[3 * k + 1] + d[2] * am[3 * k + 2]);
+      return [0, 1, 2].map((r) => b.at[r] + l[0] * bm[r] + l[1] * bm[3 + r] + l[2] * bm[6 + r]);
+    };
+    const own = new Map();
+    const ends = (l) => [follow(l.from, [l.fx, l.fy, l.fz ?? z(l.from)]), follow(l.to, [l.tx, l.ty, l.tz ?? z(l.to)])];
+    const drawLine = (l) => {
+      const [a, b] = ends(l);
+      const [dx, dy, dz] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+      const len = Math.max(1, Math.hypot(dx, dy, dz));
+      let el = own.get(l);
+      if (!el) {
+        el = document.createElement('div');
+        el.className = 'l3';
+        el.title = `${l.kind} ${l.at ?? ''}`;
+        own.set(l, el);
+        page.scene.add(el);
+      }
+      el.style.cssText = `width:${len}px;opacity:1;background:${COLOUR[l.kind] ?? '#fff'};transform:translate3d(${a[0]}px, ${a[1]}px, ${a[2]}px) rotateY(${Math.atan2(-dz, dx)}rad) rotateZ(${Math.atan2(dy, Math.hypot(dx, dz))}rad)`;
+    };
+    const relines = () => {
+      const movedIds = new Set(entries.map((e) => e.piece.id).filter(changed));
+      const ls = (plan.links ?? []).filter((l) => l.kind !== 'stairs' && P(l.from) && P(l.to) && (movedIds.has(l.from) || movedIds.has(l.to)));
+      const titles = new Set(ls.map((l) => `${l.kind} ${l.at ?? ''}`));
+      const mine = new Set(own.values());
+      for (const el of document.querySelectorAll('#scene3d .l3')) if (!mine.has(el)) el.style.display = titles.has(el.title) ? 'none' : '';
+      for (const l of ls) drawLine(l);
+      for (const [l, el] of own) el.style.display = ls.includes(l) ? '' : 'none';
+    };
+    const sel = new Set();
+    const mark = () => {
+      for (const e of entries) {
+        const id = e.piece.id, on = box.checked && sel.has(e);
+        const was = box.checked && (!same(base(id), cur.get(id).at) || turned(cur.get(id).m));
+        const style = on ? '3px solid #4cc9f0' : was ? '2px dashed #4cc9f0aa' : '';
+        if (e.box) e.box.querySelectorAll('canvas').forEach((c) => (c.style.outline = style));
+        else e.el.style.outline = style;
+      }
+      if (!box.checked) return void (info.textContent = '');
+      const unsaved = entries.filter((e) => unsavedOf(e.piece.id)).length;
+      const tail = unsaved ? ` — ${unsaved} not saved` : '';
+      if (!sel.size) return void (info.textContent = `click a piece${tail}`);
+      const first = [...sel][0], c = cur.get(first.piece.id), b = base(first.piece.id);
+      // The manholes' misses: the sewer's spot against the street's, across (0: right under it).
+      const ids = new Set([...sel].map((e) => e.piece.id));
+      const miss = (plan.links ?? []).filter((l) => l.kind === 'manhole' && (ids.has(l.from) || ids.has(l.to)) && P(l.from) && P(l.to))
+        .map((l) => { const [a, t] = ends(l); return `${l.at} ${Math.round(t[0] - a[0])} px`; });
+      const name = sel.size === 1 ? first.piece.label ?? first.piece.id : `${sel.size} pieces (${first.piece.label ?? first.piece.id}…)`;
+      // The turn as seen: the tilt of its upright axis toward the viewer, the turn of its across axis.
+      const tilt = Math.round((Math.atan2(-c.m[5], c.m[4]) * 1800) / Math.PI) / 10, yaw = Math.round((Math.atan2(c.m[2], c.m[0]) * 1800) / Math.PI) / 10;
+      info.textContent = `${name}: moved ${Math.round(c.at[0] - b[0])}, ${Math.round(c.at[1] - b[1])}, ${Math.round(c.at[2] - b[2])}${tilt || yaw ? ` · turned ${tilt}° / ${yaw}°` : ''}${miss.length ? ' · manholes ' + miss.join(', ') : ''}${tail}`;
+    };
+    const move = (dx, dy, dz = 0) => {
+      for (const e of sel) { const c = cur.get(e.piece.id); c.at = [c.at[0] + dx, c.at[1] + dy, c.at[2] + dz]; set(e); }
+      relines();
+      mark();
+    };
+    // Turned about an axis through the middle of what is chosen (the corners of its pieces): `axis` 0
+    // the horizontal one along the street (x), 1 the upright one (y); a positive angle tips the top
+    // toward the viewer (x) or brings the right side forward (y).
+    const turn = (axis, deg) => {
+      const r = (deg * Math.PI) / 180, co = Math.cos(r), si = Math.sin(r);
+      const rot = axis === 0 ? (v) => [v[0], v[1] * co + v[2] * si, -v[1] * si + v[2] * co] : (v) => [v[0] * co - v[2] * si, v[1], v[0] * si + v[2] * co];
+      const pts = [];
+      for (const e of sel) {
+        const c = cur.get(e.piece.id), [w, h] = [e.piece.w, e.piece.h];
+        for (const [a, b] of [[0, 0], [w, 0], [0, h], [w, h]]) pts.push([0, 1, 2].map((k) => c.at[k] + a * c.m[k] + b * c.m[3 + k]));
+      }
+      const mid = [0, 1, 2].map((k) => (Math.min(...pts.map((p) => p[k])) + Math.max(...pts.map((p) => p[k]))) / 2);
+      for (const e of sel) {
+        const c = cur.get(e.piece.id);
+        const d = rot([c.at[0] - mid[0], c.at[1] - mid[1], c.at[2] - mid[2]]);
+        c.at = [mid[0] + d[0], mid[1] + d[1], mid[2] + d[2]];
+        c.m = [...rot(c.m.slice(0, 3)), ...rot(c.m.slice(3, 6)), ...rot(c.m.slice(6, 9))];
+        set(e);
+      }
+      relines();
+      mark();
+    };
+    box.onchange = () => { seamUi.hidden = !box.checked; sel.clear(); mark(); };
+    // A click (not a drag) on the scene picks the piece under it (with its group); Cmd/Ctrl + click adds
+    // it or takes it away; a click on nothing lets go. The scene's own drag turns it as ever.
+    let down = null;
+    addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; }, true);
+    addEventListener('pointerup', (e) => {
+      if (!box.checked || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4 || e.target.closest?.('header')) return;
+      const hit = document.elementsFromPoint(e.clientX, e.clientY)
+        .map((el) => entries.find((q) => q.el === el || (q.box && q.box.contains(el))))
+        .find(Boolean);
+      // Ctrl/Cmd + click: that one piece alone in or out of what is chosen (the user, 2026-12-08: a group
+      // taken, then some of its pieces left behind while it moves); a plain click: the piece's group.
+      const one = e.metaKey || e.ctrlKey;
+      if (one) { if (hit) sel.has(hit) ? sel.delete(hit) : sel.add(hit); }
+      else {
+        sel.clear();
+        if (hit) for (const q of groupBox.checked ? groupEntries(hit) : [hit]) sel.add(q);
+      }
+      mark();
+    }, true);
+    // (Ctrl + click is the context menu's on macOS: not while the seams are set.)
+    addEventListener('contextmenu', (e) => { if (box.checked && e.ctrlKey) e.preventDefault(); }, true);
+    // The arrows move; with R held (or Ctrl) they turn (←/→ left and right about the upright axis, ↑/↓
+    // forward and back about the horizontal one). macOS keeps Ctrl + the arrows for its desktops and
+    // Mission Control — they never reach the page (the user, 2026-12-08: "не работает через Ctrl") —,
+    // hence R; [ and ] as ←/→.
+    // With Q held ↑/↓ move in depth instead (↑ away from the viewer, ↓ toward him; the user, 2026-12-08:
+    // turned about an axis, a piece must also go back or forward from its point).
+    let rHeld = false, qHeld = false;
+    addEventListener('keyup', (e) => { if (e.code === 'KeyR') rHeld = false; if (e.code === 'KeyQ') qHeld = false; });
+    addEventListener('blur', () => (rHeld = qHeld = false));
+    addEventListener('keydown', (e) => {
+      if (e.code === 'KeyR') { rHeld = true; if (box.checked) e.preventDefault(); return; }
+      if (e.code === 'KeyQ') { qHeld = true; if (box.checked) e.preventDefault(); return; }
+      if (!box.checked || !sel.size) return;
+      // Small steps (the user, 2026-12-08: 15° was too coarse to set a piece by eye).
+      const deg = e.shiftKey ? 0.5 : e.altKey ? 15 : 2;
+      if (e.code === 'BracketLeft' || e.code === 'BracketRight') { e.preventDefault(); return turn(1, e.code === 'BracketLeft' ? -deg : deg); }
+      if (!e.key.startsWith('Arrow')) return;
+      e.preventDefault();
+      if (e.ctrlKey || rHeld) {
+        // ←/→ swing it left and right (about the upright axis), ↑/↓ tip it (about the horizontal one):
+        // as the user sees the turn (2026-12-08, the other way round at first).
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') turn(1, e.key === 'ArrowLeft' ? -deg : deg);
+        else turn(0, e.key === 'ArrowUp' ? -deg : deg);
+        return;
+      }
+      const step = e.shiftKey ? 1 : e.altKey ? 64 : 8;
+      const across = e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0, along = e.key === 'ArrowUp' ? -step : e.key === 'ArrowDown' ? step : 0;
+      if (qHeld) move(across, 0, along); // (z grows toward the viewer: ↑ is −z)
+      else move(across, along);
+    });
+    // Each piece chosen back to where the plan was laid without seams, not turned.
+    document.getElementById('seamUndo').onclick = () => {
+      for (const e of sel) { cur.set(e.piece.id, { at: base(e.piece.id), m: [...I] }); set(e); }
+      relines();
+      mark();
+    };
+    document.getElementById('seamSave').onclick = async () => {
+      const out = {};
+      for (const e of entries) {
+        const id = e.piece.id, c = cur.get(id), b = base(id);
+        const d = [0, 1, 2].map((k) => Math.round(c.at[k] - b[k]));
+        if (!d[0] && !d[1] && !d[2] && !turned(c.m)) continue;
+        out[id] = { dx: d[0], dy: d[1], ...(d[2] ? { dz: d[2] } : {}), ...(turned(c.m) ? { m: c.m.map((v) => Math.round(v * 1e6) / 1e6) } : {}) };
+      }
+      info.textContent = 'saving…';
+      const r = await fetch('/seams', { method: 'POST', body: JSON.stringify(out) });
+      if (!r.ok) return void (info.textContent = `not saved: ${await r.text()}`);
+      last = new Map([...cur].map(([k, v]) => [k, { at: [...v.at], m: [...v.m] }]));
+      mark();
+      info.textContent += ' — saved: the plan laid anew, the site\'s 3D page and the player\'s world file too (reload to see the plan as laid)';
+    };
+    mark();
+  }
 </script>
 </body>
 </html>

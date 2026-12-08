@@ -173,6 +173,27 @@ view, and a side wall's back part stretches few pixels — left so (the user's c
   slants next to the front wall (taken as 16 px where a passage going back is further in — the
   passages stay drawn on the back wall); depth at most 64 px. Piece 45 (no corridor) stays flat.
 
+**The boxes in the browser player** (2026-12-08): the builders' one copy is now the player's
+`~/xrom-libs/player/src/games/dirty-harry.js` (`src/play/box3d.js` re-exports it; level1-3d.html imports it
+whole): `BOXES`, `boxOf(id)` (which pieces fold), `STAND` (the rows the sprites stand on: corridor 77,
+office 76), each box's `meta.floorAt(row)` (the row's depth and width by the floor's homography), `DARK`
+(the dark sewer: `$18` → `$00`, the rest black) and `whereOf(piece)` (`$CA`, and for a corridor floor the
+camera column `$E6/$E7` against its columns). The player's world file (scripts/worlds.mjs) folds the same
+pieces; in a box the game's sprites stand on its floor, the room is the box; the dark sewer is found by its
+grey lines and shown lit.
+
+**Offices turned to their doors** (the user, 2026-12-08, on the room page `src/play/room-editor.html`: office 1
+set by hand — its measured 8 points, size 0.9 against the corridor, "the room's way in across from the
+door" — and "the others after this one"): every office is the player's `roomBox` of `officeRoom` (front from
+the side walls' front edges to the floor's front row, back wall y 13-56; furniture stood against the back
+wall), `OFFICE_SCALE` 0.9, turned about the upright axis so that its left wall — its door, at its entry
+column — faces the door it is entered by, right behind that room's wall, floors level (`src/level1-3d.ts`,
+the boxes measured in Node with the player's own measures; the plan's pieces carry `m`). 47 offices behind
+their corridor's door, 15 entered only from another office behind the middle of that office's back wall
+(table 2 records those exits at the office's own entry column: no door place of their own). The player
+stands Harry on the turned office's floor and turns the camera to its open front. rooms.json keeps the
+room page's rooms (office 1); seams.json the pieces moved by eye on the 3D page (the sewer).
+
 **Passages and stairs** (the user, 2026-12-06; trial `src/play/stairs-proto.html`): a corridor floor's
 passages going back — the stairwells — are found as runs of columns where the floor shows higher than
 the back wall's foot (at least 4 rows, 10 columns); the far wall is the run's highest floor, the
