@@ -198,7 +198,10 @@ function cardMarks() {
     const when = [{ address: '$0736', value: f }, { address: '$072F', value: 2 * k }];
     marks.push(
       { kind: 'card', x: door - 6, y: feet[f] - 48, w: 36, h: 48, z: 0, label: 'card', title: `The elevator's key card is in the office behind this door (floor ${f + 1})`, when },
-      { kind: 'card', x: x - 8, y: ys[f] - 12, w: 16, h: 16, z: -ROOM, image: L + 'kinds/2d.png', title: `The elevator's key card (floor ${f + 1})`, when },
+      // The card where the game draws it: its sprite's top left is (x − 6, y − 15) in the camera's
+      // pixels (OAM, frames 13 180 and 13 760), and the offices' map lies 14-16 px right of the camera
+      // (the level's shift): at x − 8 the mark stood a card's width left of the game's own card.
+      { kind: 'card', x: x + 8, y: ys[f] - 15, w: 16, h: 16, z: -ROOM, image: L + 'kinds/2d.png', title: `The elevator's key card (floor ${f + 1})`, when },
     );
   }));
   return marks;

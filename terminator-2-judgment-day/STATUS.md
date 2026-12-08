@@ -1987,6 +1987,14 @@ bottom) its x is the word at `$FCC7 + 8·$0736 + $072F`, its y `$FCEF/$FCF4,$073
 world.json's hospital marks: per place the office's door (between the offices' walls) and the card in the
 office, each shown only while `$0736` and `$072F` (the mark's `when`) say it is that one. Checked live: `$072F`
 2 → the door at 544 lit; in that office the object `$2D` at 656, 560; taken, the light went to floor 2's place.
+- The roll (2026-12-08, for the short's caption): `$FC7D` is `JSR $C76E / AND #$03 / ASL A / STA $072F` — the
+  office is the random routine's two low bits. Two callers: `$B57F` in the level's setup (frame 12 663, the first
+  floor's) and `$A8AE` right after `STA $0737` in the ride (`src/who-writes.ts 12600 17442 72F`: 13 382, 13 938,
+  15 174, 15 562, 16 587 — each ride the TAS takes). `$C76E` adds and XORs `$06FC/$06FD` (seeded at power-on,
+  above); between 13 200 and 13 382 it ran only on frames 13 218, 13 250, 13 282 (every 32 frames) and at the
+  ride — so where a card lies hangs on the power-on seed and on how long and how the floor was played: random
+  to a player, not to a TAS. Of the 20 places, 6 are seen in the game (the TAS's 5, `$072F` 2 on floor 1);
+  the other 14 doors are put by the offices' walls read off 1.png (roomWalls).
 - Also (§61): the scene stays up within its scene while the field is against the map for under 5 s (100 checks):
   through the bar's "GET READY" it never went out (sampled every 20 ms, 7 s).
 
@@ -2010,3 +2018,24 @@ hospital's card door lit as the TAS's.
   chapter got the "3D" switch beside its levels (src/play/player.js, xrom only): on levels 1-4 the scene's page
   in a frame over the map (3d/?s=…&remote) fed each drawn frame (postMessage xromFrame), as terminator-the's.
   The engine (scene3d.ts): a mark with `when` starts hidden (a still scene showed all twenty card places).
+
+## §66 The hospital's short (`src/play/hospital-story.*`, `src/hospital-story.ts`, 2026-12-08)
+
+A vertical short (YouTube Shorts + TikTok, the xrom channel) of level 3 on the 3D scene, made with the user
+the way The Terminator's police station was. `node --experimental-strip-types --no-warnings src/hospital-story.ts`
+bundles the page's module with the player's scene3d.ts into out/levels/hospital-story/ (with the take and CHR
+from xrom's maps folder, world.json, and the workshop's /music/terminator2 #05 as music.json); the page is
+`/src/play/hospital-story.html` on src/play/server.ts (`?t=`, `?clean`, `?short` for the workshop's
+render-short.mjs and short-thumb.mjs). Rendered 2026-12-08: 75 s, files in the workshop's
+youtube/terminator-2-hospital/short.
+- The story: inside the elevator shaft looking up, out of it, the offices then the corridors put together a floor
+  at a time, every office door outlined, the TAS's five lit; then goofydylan8's TAS (frames 12 989-17 442; the
+  corridors ×2.5, the offices ×1.5, the rides ×2.5, a door or a card at the game's speed) and an end card.
+- Seamless: in the corridors and offices only the game's sprites are laid on the scene (places 2 and 3 get
+  `sprites: true, top: 32` in the page), so the T-800 walks on the map itself.
+- An office (the user's idea): its wall with the door is the corridor's wall, so while `$D1` = 2 the office's
+  picture (1.png between that floor's partitions) is laid just behind the corridors' wall (z −2, the door on the
+  door), that floor's corridor wall goes see-through at once and every mark is hidden. (A mirrored room with
+  the camera turning round inside was tried first and turned down.)
+- The card's mark was a card's width left of the game's own card (world.json in the camera's pixels, the map
+  14-16 px right of them): now at x + 8, y − 15 of the table's place (OAM of frames 13 180 and 13 760).

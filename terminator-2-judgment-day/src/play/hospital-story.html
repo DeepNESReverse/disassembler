@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital story</title>
+<!--
+  The hospital's short (the user, 2026-12-08: "like The Terminator's police station, for T2's level 3:
+  a flight over the level and the game"). 9:16, one animation, everything a function of the time t:
+  window.storyAt(t), ?t=12 stops at 12 s, ?clean hides the controls, ?short is the workshop's
+  render-short.mjs (window.__short). The scene is the browser player's (scene3d.ts, world.json by
+  src/world.ts, STATUS §61, §64); the run is goofydylan8's TAS from the take, as the 3D chapter plays it
+  (src/play/t2-3d.js). The module is bundled by src/hospital-story.ts into out/levels/hospital-story/.
+-->
+<style>
+  :root { --bg: #0b0c0f; --fg: #f2f2f2; --dim: #8a8f98; --line: #2a2e35; --accent: #4cc9f0; --card: #ffd166; }
+  html, body { margin: 0; height: 100%; background: #050608; color: var(--fg); font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
+  #stage, #shStage { position: fixed; left: 50%; top: 50%; width: 540px; height: 960px; background: var(--bg); overflow: hidden; transform-origin: 50% 50%; }
+  #scene3d .hint3d { display: none; }
+  /* While the building is put together the page sets every opacity itself: no transitions to lag it. */
+  #scene3d.story .p3, #scene3d.story .p3box, #scene3d.story .m3 { transition: none; }
+  #scene3d.run .p3, #scene3d.run .p3box, #scene3d.run .m3 { transition: none; }
+  #hud .speed { transition: none; }
+  #caption { position: absolute; z-index: 3; left: 28px; right: 28px; top: 92px; text-align: center; font: 800 36px/1.15 system-ui, sans-serif; letter-spacing: -0.01em; text-shadow: 0 2px 0 #000, 0 0 18px #000; pointer-events: none; }
+  #caption .small { display: block; margin-top: 10px; font-size: 24px; font-weight: 600; color: #cfd3da; }
+  #hud { position: absolute; z-index: 3; left: 0; right: 0; top: 676px; display: flex; justify-content: center; align-items: center; gap: 18px; font: 800 18px system-ui, sans-serif; letter-spacing: 0.08em; color: #fff; text-shadow: 0 2px 0 #000, 0 0 12px #000; pointer-events: none; opacity: 0; }
+  #hud .pips { display: flex; gap: 6px; }
+  #hud .pip { width: 16px; height: 22px; border-radius: 3px; box-shadow: inset 0 0 0 2px var(--card); }
+  #hud .pip.on { background: var(--card); box-shadow: 0 0 10px var(--card); }
+  #hud .speed { min-width: 56px; color: var(--accent); font-variant-numeric: tabular-nums; }
+  #title { position: absolute; z-index: 3; left: 0; right: 0; top: 724px; text-align: center; font: 700 20px system-ui; color: var(--dim); letter-spacing: 0.04em; text-shadow: 0 0 10px #000; }
+  #controls { position: fixed; left: 12px; bottom: 12px; display: flex; gap: 8px; align-items: center; z-index: 5; color: var(--dim); }
+  #controls button { font: inherit; color: var(--fg); background: #1a1d22; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+  #seek { width: 320px; }
+  body.clean #controls { display: none; }
+  #card { position: absolute; z-index: 4; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 64px 120px 40px; background: rgba(7,8,13,0.94); opacity: 0; text-align: center; }
+  #card .game { font: 600 13px ui-monospace, Menlo, monospace; letter-spacing: 0.3em; color: #9aa3b8; }
+  #card .head { font: 800 32px/1.15 system-ui, sans-serif; margin-top: 6px; }
+  #card .sub { font: 500 16px system-ui, sans-serif; margin-top: 6px; color: #9aa3b8; }
+  #card .pill { margin-top: 26px; padding: 14px 30px; border-radius: 18px; background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px rgba(63,216,255,0.4); font: 800 46px system-ui, sans-serif; color: #3fd8ff; letter-spacing: -0.01em; }
+  #card .path { margin-top: 12px; font: 600 15px ui-monospace, Menlo, monospace; color: #cfd3dc; }
+  #cover { position: absolute; z-index: 5; inset: 0; display: none; pointer-events: none; }
+  #cover .hook { position: absolute; left: 22px; right: 22px; top: 70px; text-align: center; font: 900 64px/0.98 system-ui, sans-serif; letter-spacing: -0.02em; color: var(--card); text-shadow: 0 4px 0 #000, 0 0 30px #000; }
+  #cover .hook span { display: block; color: #fff; font-size: 30px; font-weight: 800; letter-spacing: 0; margin-top: 14px; }
+  #cover .tag { position: absolute; left: 0; right: 0; top: 690px; text-align: center; font: 800 26px system-ui, sans-serif; color: #fff; letter-spacing: 0.06em; text-shadow: 0 2px 0 #000, 0 0 14px #000; }
+  #cover .tag b { color: var(--card); }
+  #loading { position: absolute; z-index: 6; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--dim); background: var(--bg); }
+</style>
+</head>
+<body>
+<div id="stage" data-short-root>
+  <div id="caption"></div>
+  <div id="hud"><span>KEY CARDS</span><span class="pips"></span><span class="speed"></span></div>
+  <div id="title">TERMINATOR 2 · NES · 1992</div>
+  <div id="card">
+    <div class="game">TERMINATOR 2: JUDGMENT DAY</div>
+    <div class="head">Play your favorite NES games from a new angle</div>
+    <div class="sub">Terminator 2 in 3D · the speedrun over every level · maps</div>
+    <div class="pill">xrom.dev</div>
+    <div class="path">/games/terminator-2-judgment-day/3d</div>
+  </div>
+  <div id="cover"><div class="hook">TERMINATOR 2<br>IN 3D<span>Rebuilt from the NES cartridge</span></div><div class="tag">WHERE’S THE <b>KEY CARD</b>?</div></div>
+  <div id="loading">loading…</div>
+</div>
+<div id="controls">
+  <button id="play">❚❚</button>
+  <input id="seek" type="range" min="0" step="0.01">
+  <span id="time" style="font-variant-numeric:tabular-nums">0.0 s</span>
+</div>
+<script type="module" src="/levels/hospital-story/story.js"></script>
+</body>
+</html>
