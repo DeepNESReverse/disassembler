@@ -553,6 +553,10 @@ Found on Randil's TAS played on the game-kit machine (frames' OAM against the RA
 - In world.json (src/world.ts): `ahead.slots` (types 1, 2, 7, 8, 9, $0C, $0D, $0E — 1 the egg and 8 the thing
   on the ceiling once §33 named them, with their own boxes; hidden in states 8-11) and each level's
   `ahead` (its items, gone when `$071B+i` & 1 = 1).
+- The enemies beyond the screen are drawn as their own sprites (§33's pictures, by type, animation `$04C0`
+  and level), mirrored by `$04A0` (2 unmirrored, 4 mirrored in 90-95 % of on-screen frames of types 2, 7,
+  $0C); which way each picture was taken: out/levels/kinds-facing.json (OAM attribute bit 6 at its frame).
+  The player lays them under the game's picture, so the picture hides what is already on screen.
 
 ## 33. The objects taken apart: every kind named and drawn (the Objects chapter, `src/objects-table.ts`, `src/kinds-public.ts`)
 
