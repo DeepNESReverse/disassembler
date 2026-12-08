@@ -66,6 +66,17 @@
     },
   });
 
+  // A draft (the user, 2026-12-08: "a note that it is a draft, in the files and on the site, so that we
+  // can come back to it"): said in the header, on the site too. What is left: STATUS.md §4b.
+  {
+    const b = document.querySelector('header b');
+    const tag = document.createElement('span');
+    tag.textContent = 'Draft';
+    tag.title = 'A draft: the rooms, the corridors and the sewer\'s place are still being set';
+    tag.style.cssText = 'margin:0 10px 0 -2px;padding:1px 7px;border-radius:9px;font:700 11px/16px system-ui,sans-serif;color:#111317;background:#f9c74f;vertical-align:1px';
+    b?.after(tag);
+  }
+
   // The boxes made: what each one's measures found (its floor line, depths, passages), by piece.
   const planes = await page.scene.planesShown();
   // A piece turned by the seams (the plan's m: its axes in the world, src/level1-3d.ts) stood so: its

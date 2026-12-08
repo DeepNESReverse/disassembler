@@ -75,6 +75,17 @@ line each); the doors were walked through on the machine with `src/experiments/d
 
 ## 4b. Level 1 in 3D
 
+> **DRAFT** (the user, 2026-12-08: "a note that it is a draft, in the files and on the site, so that we can
+> come back to it"). Marked so on xrom (the 3D chapter's blurb in all three languages, a "Draft" tag in
+> the 3D page's header) and in the player's `src/games/dirty-harry.js`. Left to come back to:
+> - the corridors: still the measured boxes (`corridorBox`), never set by hand on the room page;
+> - the 15 offices entered only from another office: put behind the middle of its back wall — a guess
+>   (table 2 gives no door place of their own); offices of neighbouring doors may overlap;
+> - the street's rooms (`level-1-street-02…11`): flat, no box;
+> - the stairs: drawn on the 3D page only, not in the player's scene;
+> - in the player looked at by eye only on street A, corridor 1, office 1 and sewer 1 (dark and lit);
+> - the sewer: placed by eye (seams.json), 6 of 9 manholes within 16 px.
+
 `src/level1-3d.ts` → `out/levels/level1-3d.json` (`{ pieces: {id: {x, y, z}}, links: [{kind, from, fx, fy, to,
 tx, ty, at, note?}] }`, world px: x right, y down, z toward the viewer): every piece of the maps' "Level 1"
 placed in space and every way between them, one link per record of the cartridge.
