@@ -1,0 +1,384 @@
+{
+  "game": "Alien 3",
+  "for": "the USA cartridge",
+  "roms": [
+    "6e14d69218f890d5b4806e19c599329f1b5079a1"
+  ],
+  "source": "~/disassembler/alien-3 STATUS §8, §16 and the old player (src/play/client.ts): the same cells and the same exit; known codes: almarsguides.com Alien 3 (USA) Game Genie and Action Replay pages, checked here (src/experiments/start-level.ts, knock.ts, tas-knock.ts)",
+  "groups": [
+    "Start",
+    "Ripley",
+    "Weapons",
+    "Level"
+  ],
+  "cheats": [
+    {
+      "id": "start-1",
+      "name": "Level 1",
+      "pick": "start",
+      "note": "a new game begins there (B15:$E06E, the new game's LDA #$00 / STA $A8; LAVVTAAE, the known \"start on the last stage\", is level 12)",
+      "genie": [
+        "AAVVTAAA"
+      ],
+      "group": "Start"
+    },
+    {
+      "id": "start-2",
+      "name": "Level 2",
+      "pick": "start",
+      "note": "a new game begins there (B15:$E06E, the new game's LDA #$00 / STA $A8; LAVVTAAE, the known \"start on the last stage\", is level 12)",
+      "genie": [
+        "PAVVTAAA"
+      ],
+      "group": "Start"
+    },
+    {
+      "id": "start-3",
+      "name": "Level 3 (boss)",
+      "pick": "start",
+      "note": "a new game begins there (B15:$E06E, the new game's LDA #$00 / STA $A8; LAVVTAAE, the known \"start on the last stage\", is level 12)",
+      "genie": [
+        "ZAVVTAAA"
+      ],
+      "group": "Start"
+    },
+    {
+      "id": "start-4",
+      "name": "Level 4",
+      "pick": "start",
+      "note": "a new game begins there (B15:$E06E, the new game's LDA #$00 / STA $A8; LAVVTAAE, the known \"start on the last stage\", is level 12)",
+      "genie": [
+        "LAVVTAAA"
+      ],
+      "group": "Start"
+    },
+    {
+      "id": "start-5",
+      "name": "Level 5",
+      "pick": "start",
+      "note": "a new game begins there (B15:$E06E, the new game's LDA #$00 / STA $A8; LAVVTAAE, the known \"start on the last stage\", is level 12)",
+      "genie": [
+        "GAVVTAAA"
+      ],
+      "group": "Start"
+    },
+    {
+      "id": "start-6",
+      "name": "Level 6 (boss)",
+      "pick": "start",
+      "note": "a new game begins there (B15:$E06E, the new game's LDA #$00 / STA $A8; LAVVTAAE, the known \"start on the last stage\", is level 12)",
+      "genie": [
+        "IAVVTAAA"
+      ],
+      "group": "Start"
+    },
+    {
+      "id": "start-7",
+      "name": "Level 7",
+      "pick": "start",
+      "note": "a new game begins there (B15:$E06E, the new game's LDA #$00 / STA $A8; LAVVTAAE, the known \"start on the last stage\", is level 12)",
+      "genie": [
+        "TAVVTAAA"
+      ],
+      "group": "Start"
+    },
+    {
+      "id": "start-8",
+      "name": "Level 8",
+      "pick": "start",
+      "note": "a new game begins there (B15:$E06E, the new game's LDA #$00 / STA $A8; LAVVTAAE, the known \"start on the last stage\", is level 12)",
+      "genie": [
+        "YAVVTAAA"
+      ],
+      "group": "Start"
+    },
+    {
+      "id": "start-9",
+      "name": "Level 9 (boss)",
+      "pick": "start",
+      "note": "a new game begins there (B15:$E06E, the new game's LDA #$00 / STA $A8; LAVVTAAE, the known \"start on the last stage\", is level 12)",
+      "genie": [
+        "AAVVTAAE"
+      ],
+      "group": "Start"
+    },
+    {
+      "id": "start-10",
+      "name": "Level 10",
+      "pick": "start",
+      "note": "a new game begins there (B15:$E06E, the new game's LDA #$00 / STA $A8; LAVVTAAE, the known \"start on the last stage\", is level 12)",
+      "genie": [
+        "PAVVTAAE"
+      ],
+      "group": "Start"
+    },
+    {
+      "id": "start-11",
+      "name": "Level 11",
+      "pick": "start",
+      "note": "a new game begins there (B15:$E06E, the new game's LDA #$00 / STA $A8; LAVVTAAE, the known \"start on the last stage\", is level 12)",
+      "genie": [
+        "ZAVVTAAE"
+      ],
+      "group": "Start"
+    },
+    {
+      "id": "start-12",
+      "name": "Level 12 (boss)",
+      "pick": "start",
+      "note": "a new game begins there (B15:$E06E, the new game's LDA #$00 / STA $A8; LAVVTAAE, the known \"start on the last stage\", is level 12)",
+      "genie": [
+        "LAVVTAAE"
+      ],
+      "group": "Start"
+    },
+    {
+      "id": "immortal",
+      "name": "Immortal",
+      "note": "Blows never land and Ripley stays in sight: the game's own invulnerability timer answers $4A ($03C8; bit 3 set, so her blink shows her, B12:$9C9A — the known Action Replay value), health stays full ($074A); a high fall no longer throws her down (AASGKNYA, B14:$CF54)",
+      "ram": [
+        {
+          "address": "$03C8",
+          "value": 74
+        },
+        {
+          "address": "$074A",
+          "value": 24
+        }
+      ],
+      "genie": [
+        "AASGKNYA"
+      ],
+      "group": "Ripley"
+    },
+    {
+      "id": "walk-3",
+      "name": "Faster",
+      "pick": "walk",
+      "note": "walking 3 px a step instead of 2 (every walk's frames: animations 4, 5, 6 — B12:$8028…$80BC, $8118…$81AC, $8204, $8260, $828C, dx), ladders 2 px instead of 1 (animation 9: $8654, $867C, $86A8, dy), crawling in the ducts 2 px instead of 1 (animation $14: $8820, $8844, $886C, dx) — scratchpad a3/anim-steps.ts, climb-fast.ts, crawl-fast.ts",
+      "genie": [
+        "LAXEGAZA",
+        "LASEGAZA",
+        "LEOAAAZA",
+        "LEKAAAZA",
+        "ZASEZTPA",
+        "ZEEAZTPA",
+        "ZEXETTPA",
+        "LAOEGPZA",
+        "LAKEGPZA",
+        "LEEAAPZA",
+        "LEUAAPZA",
+        "LAEEAZZA",
+        "LAVAGZZA",
+        "LEOAAZZA",
+        "ZAXAKAPA",
+        "ZAKEEAPA",
+        "ZANAEAPA"
+      ],
+      "group": "Ripley"
+    },
+    {
+      "id": "walk-4",
+      "name": "Much faster",
+      "pick": "walk",
+      "note": "walking 4 px a step (twice), ladders and ducts 3 px (three times)",
+      "genie": [
+        "GAXEGAZA",
+        "GASEGAZA",
+        "GEOAAAZA",
+        "GEKAAAZA",
+        "LASEZTPA",
+        "LEEAZTPA",
+        "LEXETTPA",
+        "GAOEGPZA",
+        "GAKEGPZA",
+        "GEEAAPZA",
+        "GEUAAPZA",
+        "GAEEAZZA",
+        "GAVAGZZA",
+        "GEOAAZZA",
+        "LAXAKAPA",
+        "LAKEEAPA",
+        "LANAEAPA"
+      ],
+      "group": "Ripley"
+    },
+    {
+      "id": "jump-5",
+      "name": "Jump higher",
+      "pick": "height",
+      "note": "the rise's first six frames 5 px instead of 3 (B13:$A036 table, taken off Y while $6C < $16)",
+      "genie": [
+        "IAUZTALA",
+        "IAUZYALA",
+        "IAUXAALA",
+        "IAUXPALA",
+        "IAUXZALA",
+        "IAUXLALA"
+      ],
+      "group": "Ripley"
+    },
+    {
+      "id": "jump-super",
+      "name": "Jump much higher",
+      "pick": "height",
+      "note": "the known Super Jump (IPUZTALA + IPUXPALA): two frames of the rise 21 px",
+      "genie": [
+        "IPUZTALA",
+        "IPUXPALA"
+      ],
+      "group": "Ripley"
+    },
+    {
+      "id": "noclip",
+      "name": "Through walls",
+      "note": "The pad flies Ripley anywhere, B held is twice as fast; the exit is off while flying (it would end the level on the way)",
+      "fly": {
+        "x": [
+          "$0420",
+          "$0440"
+        ],
+        "y": [
+          "$0460",
+          "$0480"
+        ],
+        "camera": {
+          "x": "$001A",
+          "y": "$001C"
+        },
+        "keep": [
+          24,
+          24,
+          232,
+          168
+        ],
+        "speed": 2
+      },
+      "needs": [
+        "noexit"
+      ],
+      "group": "Ripley"
+    },
+    {
+      "id": "lives",
+      "name": "Lives never run out",
+      "note": "$07FE held at 9 (known Action Replay code)",
+      "ram": [
+        {
+          "address": "$07FE",
+          "value": 9
+        }
+      ],
+      "group": "Ripley"
+    },
+    {
+      "id": "ammo",
+      "name": "Ammo never runs out",
+      "note": "every weapon full: pulse rifle $074B, grenade launcher $074C, flame thrower $074D, hand grenades $074E (known Action Replay codes)",
+      "ram": [
+        {
+          "address": "$074B",
+          "value": 99
+        },
+        {
+          "address": "$074C",
+          "value": 50
+        },
+        {
+          "address": "$074D",
+          "value": 80
+        },
+        {
+          "address": "$074E",
+          "value": 40
+        }
+      ],
+      "group": "Weapons"
+    },
+    {
+      "id": "cool",
+      "name": "Pulse rifle never overheats",
+      "note": "$0749 held at 0 (known Action Replay code)",
+      "ram": [
+        {
+          "address": "$0749",
+          "value": 0
+        }
+      ],
+      "group": "Weapons"
+    },
+    {
+      "id": "radar",
+      "name": "Radar always on",
+      "note": "NNKVNPAE (known Game Genie code, B15:$E9CF)",
+      "genie": [
+        "NNKVNPAE"
+      ],
+      "group": "Level"
+    },
+    {
+      "id": "timer",
+      "name": "Timer stopped at 4:00",
+      "note": "The level's countdown held ($0741-$0744)",
+      "ram": [
+        {
+          "address": "$0741",
+          "value": 0
+        },
+        {
+          "address": "$0742",
+          "value": 4
+        },
+        {
+          "address": "$0743",
+          "value": 0
+        },
+        {
+          "address": "$0744",
+          "value": 0
+        }
+      ],
+      "group": "Level"
+    },
+    {
+      "id": "skip",
+      "name": "Level skip",
+      "note": "pause, then press any button but Left: the level ends (TUVUYLZG, known Game Genie code)",
+      "genie": [
+        "TUVUYLZG"
+      ],
+      "group": "Level"
+    },
+    {
+      "id": "noexit",
+      "name": "Exit off",
+      "note": "B13:$B9CB (JMP to the level's end) made an RTS: walking into the exit no longer ends the level",
+      "genie": [
+        "AVKUUOGG"
+      ],
+      "group": "Level"
+    }
+  ],
+  "picks": {
+    "start": "Start on",
+    "walk": "Speed (walking, ladders, ducts)",
+    "height": "Jump height"
+  },
+  "go": {
+    "button": "start",
+    "after": 120,
+    "every": 40,
+    "hold": 2,
+    "max": 2400,
+    "until": [
+      {
+        "address": "$0400",
+        "not": 0
+      },
+      {
+        "address": "$074A",
+        "not": 0
+      }
+    ]
+  }
+}

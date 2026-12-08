@@ -606,3 +606,41 @@ Found on Randil's TAS played on the game-kit machine (frames' OAM against the RA
 - **For xrom**: `src/kinds-public.ts` → out/levels/kinds.json + kinds-xrom/ (copied by public.ts as
   kinds.json + kinds/); `src/objects-preview.ts <dir>` → objects.webp. On the local xrom: the
   Objects chapter in games.ts (alien-3), es/ru blurbs. Not committed, not deployed.
+
+## 34. Cheats made right: the known codes first (cheats.json, 2026-12-08)
+
+Known codes from almarsguides.com (Alien 3 USA, Game Genie and Action Replay pages), checked here:
+- **Immortal showed nobody.** The blink (B12:$9C8E) draws Ripley only while `$03C8` has bit 3 set
+  ($9C9A `AND #$08`); held at 100 ($64) she was never drawn. Now `$03C8` answers $4A (the known
+  Action Replay value) — always drawn; health `$074A` held; AASGKNYA (no hurt from a high fall).
+- **Knocked down.** Every blow goes through B14:$C78C (`$03C8` = 0 needed): $C7DD sets $04C0 = $15/$16
+  (thrown) or $0E/$0F, and the landing after it is the long stun (B14:$D6B7: `$E6` = $32, a point of
+  health). `src/experiments/tas-knock.ts`, and Randil's TAS on the player's own Machine and Cheats
+  (frames 0–4300, in step): no cheat — 10 knock-downs, 21 health lost; Immortal — none, 0 lost.
+  All 5 stuns in 20000 frames came after blows (`src/experiments/hard-landing.ts`); NNUIGVAO
+  ($D6B4 $18 → $FF) is not used: its compare also hits another bank and the game went elsewhere.
+- **Start on level n.** LAVVTAAE ("start on the last stage") is B15:$E06E, the new game's
+  `LDA #$00` / `STA $A8`; the same code with 1…11 starts on levels 2…12 — all 12 tried from power-on
+  (`src/experiments/start-level.ts`). The panel's pick "Start on".
+- Also from the known lists: lives ($07FE), every weapon's ammo ($074B-$074E), the rifle never
+  overheats ($0749), the radar on (NNKVNPAE), level skip (TUVUYLZG: pause, then any button but Left).
+  These four are taken as published, not tried one by one.
+- **Straight into a level.** The file's `go` (the player's cheats.ts `CheatFile.go`): choosing a
+  level in "Start on" resets the game and runs it unseen from power-on, Start pressed 2 frames in
+  every 40 from frame 120, until `$0400` and `$074A` are not 0 — frame 784 for all 12 levels, ~1.3 s,
+  then Ripley walks (`scratchpad a3/goto.ts`; in the browser: level 7, "Level 7: playing").
+- **Walk speed and jump height** (picks). The walk moves Ripley by her animation's frames (B12:$9D86
+  adds the frame record's dx at ($54)+4; walk = animation 4, records B12:$8028/$8058/$808C/$80BC, dx 2):
+  dx 3 / 4 → 1.90 → 2.85 → 3.80 px a frame (`src/experiments/walk-dx.ts`). The jump's rise takes
+  B13:$A036,X off Y while `$6C` < $16 (B14:$D514); the first six 3 → 5: 44 → 56 px; the known Super
+  Jump (two frames 21 px): 80 px; she lands where she left (`scratchpad a3/moves.ts`, level 2, B = jump).
+- **Ladders too.** The climb is animation 9, moved by its frames' dy (records B12:$8654, $867C, $86A8,
+  dy 1; up takes it away). dy 2 / 3 on the three ladders Randil climbs first (player's Machine fed as
+  FCEUX, `scratchpad a3/climb-fast.ts`): 2× / 3× as fast, off at the same Y going down; going up
+  she stands 8 px higher at the top (552 for 560) — left as it is. Part of the speed pick.
+- **Every walk and the ducts.** Over the whole run (in-step kit machine, `scratchpad a3/anim-steps.ts`)
+  Ripley's moving frames are: walks 4/5/6/$0D at B12:$8028…$80BC and $8118…$81AC, $8204, $8260, $828C
+  (dx 2), the ladder 9 (dy 1), the crawl $14 at $8820, $8844, $886C (dx 1). All in the speed pick; the
+  crawl at 2 / 3: 60 → 120 → 180 px in 60 frames on level 2's duct, to its end as without
+  (`scratchpad a3/crawl-fast.ts`).
+
