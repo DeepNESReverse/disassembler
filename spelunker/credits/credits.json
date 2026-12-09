@@ -1,0 +1,22 @@
+{
+  "game": "spelunker",
+  "none": true,
+  "method": "ROM text search (romtext.py: STAFF MUSIC SOUND PROGRAM DESIGN DIRECTOR PRODUCER GRAPHIC PRESENTED THANK SPECIAL COMPOSER) — only the copyright block and the ending message; the TAS ending not run (NOTES.md)",
+  "pages": [],
+  "roles": [],
+  "composer": null,
+  "textInRom": [
+    "MICRO GRAPHIC IMAGE",
+    "IREM CORP.",
+    "LICENSED FROM BRODERBUND",
+    "CONGRATULATIONS !!",
+    "YOU'VE GAINED ALL THE",
+    "TREASURES AT LAST !",
+    "LET'S START ON",
+    "ANOTHER ADVENTURE !!",
+    "GAME",
+    "OVER",
+    "YOUR SCORE",
+    "HIGH SCORE"
+  ]
+}
