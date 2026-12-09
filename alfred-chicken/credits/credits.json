@@ -1,63 +1,150 @@
 {
   "game": "alfred-chicken",
-  "gaveUp": true,
-  "method": "static read of the ROM list at PRG $17D0A; the ending was not started (see NOTES.md)",
-  "read": "rom (not checked on screen)",
-  "pages": [],
-  "lines": [
-    "CAST",
-    "ALFRED CHICKEN",
-    "MR  PEKLES",
-    "MEKA  CHICKENS",
-    "BILLY EGG AND BROS",
-    "FLOELLA  CHICKEN",
-    "STUNTS BY:",
-    "MR PEKLES STUNTS INC",
-    "EXTRAS BY:",
-    "MEKA MONSTER INC",
-    "CREDITS:",
-    "ORIGINAL  GAME",
-    "AND CHARACTERS",
-    "CREATED  BY:",
-    "JASON MCGANN",
-    "PETE  TATTERSALL",
-    "NES  VERSION",
-    "PROGRAMMED BY:",
-    "JAMES  SMART",
-    "GRAPHICS BY:",
-    "PETE  TATTERSALL",
-    "WAYNE BILLINGHAM",
-    "MUSIC AND  SFX BY:",
-    "DAVID  WHITTAKER",
-    "SPECIAL THANKS",
-    "GO TO:",
-    "JOHN  COOK",
-    "BUCK  IRVING",
-    "JAMES THORNTON III",
-    "RICKY  SMART",
-    "SAMANTHA  BULL",
-    "CHRIS CARR",
-    "PHIL  AND JANE",
-    "STEVE BEDSER",
-    "AND:",
-    "EVERYONE  AT",
-    "TWILIGHT",
-    "DEDICATED TO",
-    "G.TOFT",
-    "I. FITTOCK",
-    "C.B.LAWRENCE",
-    "THANKS FOR",
-    "PLAYING."
+  "method": "poke at the main loop ($C728, the level running): $072C = 18 (the ending state, a far call of $ABDC), $D1 = $0F, $C2/$C3 = $E0/$00",
+  "trigger": {
+    "pokes": [
+      {
+        "address": "$072C",
+        "value": "18"
+      },
+      {
+        "address": "$D1",
+        "value": "$0F"
+      },
+      {
+        "address": "$C2",
+        "value": "$E0"
+      },
+      {
+        "address": "$C3",
+        "value": "$00"
+      }
+    ],
+    "at": "exec $C728",
+    "pokedOnFrame": 1026,
+    "creditsOnFrame": 1026,
+    "frames": 5314
+  },
+  "read": "nametable",
+  "encoding": "ASCII tiles, \":\" is \".\" and \"@\" is \":\"; the list at PRG $17D0A",
+  "pages": [
+    {
+      "frame": 1546,
+      "png": "page-1.png",
+      "lines": [
+        "CAST"
+      ]
+    },
+    {
+      "frame": 2074,
+      "png": "page-2.png",
+      "lines": [
+        "CAST",
+        "ALFRED CHICKEN",
+        "MR PEKLES",
+        "MEKA CHICKENS",
+        "BILLY EGG AND BROS",
+        "FLOELLA CHICKEN",
+        "STUNTS BY:",
+        "MR PEKLES STUNTS INC",
+        "EXTRAS BY:",
+        "MEKA MONSTER INC"
+      ]
+    },
+    {
+      "frame": 2602,
+      "png": "page-3.png",
+      "lines": [
+        "MR PEKLES STUNTS INC",
+        "EXTRAS BY:",
+        "MEKA MONSTER INC",
+        "CREDITS:",
+        "ORIGINAL GAME",
+        "AND CHARACTERS",
+        "CREATED BY:",
+        "JASON MCGANN",
+        "PETE TATTERSALL"
+      ]
+    },
+    {
+      "frame": 3130,
+      "png": "page-4.png",
+      "lines": [
+        "AND CHARACTERS",
+        "CREATED BY:",
+        "JASON MCGANN",
+        "PETE TATTERSALL",
+        "NES VERSION",
+        "PROGRAMMED BY:",
+        "JAMES SMART",
+        "GRAPHICS BY:",
+        "PETE TATTERSALL"
+      ]
+    },
+    {
+      "frame": 3658,
+      "png": "page-5.png",
+      "lines": [
+        "GRAPHICS BY:",
+        "PETE TATTERSALL",
+        "WAYNE BILLINGHAM",
+        "MUSIC AND SFX BY:",
+        "DAVID WHITTAKER",
+        "SPECIAL THANKS",
+        "GO TO:"
+      ]
+    },
+    {
+      "frame": 4186,
+      "png": "page-6.png",
+      "lines": [
+        "SPECIAL THANKS",
+        "GO TO:",
+        "JOHN COOK",
+        "BUCK IRVING",
+        "JAMES THORNTON III",
+        "RICKY SMART",
+        "SAMANTHA BULL",
+        "CHRIS CARR",
+        "PHIL AND JANE",
+        "STEVE BEDSER",
+        "AND:"
+      ]
+    },
+    {
+      "frame": 4714,
+      "png": "page-7.png",
+      "lines": [
+        "STEVE BEDSER",
+        "AND:",
+        "EVERYONE AT",
+        "TWILIGHT",
+        "DEDICATED TO",
+        "G.TOFT",
+        "I. FITTOCK",
+        "C.B.LAWRENCE"
+      ]
+    },
+    {
+      "frame": 5242,
+      "png": "page-8.png",
+      "lines": [
+        "I. FITTOCK",
+        "C.B.LAWRENCE",
+        "THANKS FOR",
+        "PLAYING."
+      ]
+    }
   ],
   "roles": [
     {
       "role": "CAST",
       "names": [
         "ALFRED CHICKEN",
-        "MR  PEKLES",
-        "MEKA  CHICKENS",
+        "MR PEKLES",
+        "MEKA CHICKENS",
         "BILLY EGG AND BROS",
-        "FLOELLA  CHICKEN"
+        "FLOELLA CHICKEN"
       ]
     },
     {
@@ -73,67 +160,48 @@
       ]
     },
     {
-      "role": "CREDITS",
-      "names": []
-    },
-    {
-      "role": "ORIGINAL  GAME",
-      "names": [
-        "AND CHARACTERS"
-      ]
-    },
-    {
-      "role": "CREATED  BY",
+      "role": "ORIGINAL GAME AND CHARACTERS CREATED BY",
       "names": [
         "JASON MCGANN",
-        "PETE  TATTERSALL"
+        "PETE TATTERSALL"
       ]
     },
     {
-      "role": "NES  VERSION",
-      "names": []
-    },
-    {
-      "role": "PROGRAMMED BY",
+      "role": "NES VERSION PROGRAMMED BY",
       "names": [
-        "JAMES  SMART"
+        "JAMES SMART"
       ]
     },
     {
       "role": "GRAPHICS BY",
       "names": [
-        "PETE  TATTERSALL",
+        "PETE TATTERSALL",
         "WAYNE BILLINGHAM"
       ]
     },
     {
-      "role": "MUSIC AND  SFX BY",
+      "role": "MUSIC AND SFX BY",
       "names": [
-        "DAVID  WHITTAKER"
+        "DAVID WHITTAKER"
       ]
     },
     {
-      "role": "SPECIAL THANKS",
-      "names": []
-    },
-    {
-      "role": "GO TO",
+      "role": "SPECIAL THANKS GO TO",
       "names": [
-        "JOHN  COOK",
-        "BUCK  IRVING",
+        "JOHN COOK",
+        "BUCK IRVING",
         "JAMES THORNTON III",
-        "RICKY  SMART",
-        "SAMANTHA  BULL",
+        "RICKY SMART",
+        "SAMANTHA BULL",
         "CHRIS CARR",
-        "PHIL  AND JANE",
+        "PHIL AND JANE",
         "STEVE BEDSER"
       ]
     },
     {
       "role": "AND",
       "names": [
-        "EVERYONE  AT",
-        "TWILIGHT"
+        "EVERYONE AT TWILIGHT"
       ]
     },
     {
@@ -141,13 +209,11 @@
       "names": [
         "G.TOFT",
         "I. FITTOCK",
-        "C.B.LAWRENCE",
-        "THANKS FOR",
-        "PLAYING."
+        "C.B.LAWRENCE"
       ]
     }
   ],
   "composer": [
-    "DAVID  WHITTAKER"
+    "DAVID WHITTAKER"
   ]
 }
