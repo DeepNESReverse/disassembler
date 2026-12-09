@@ -1,0 +1,8 @@
+{
+  "game": "adventures-of-tom-sawyer",
+  "gaveUp": true,
+  "method": "title attract watched 5 000 frames (static title, 'Seta USA' copyright line only); TAS 6386M's own encode (~/roms/tas/encodes/tom-sawyer-6386M.mp4) watched from the last stage on: boss, Tom and Becky, 'The End' card, then the STAGE CLEAR TIME table to the last frame of the movie, no staff roll; the stage cell $B2 poked to 7 and 8 gives a black screen; the ending's code (stage-clear state machine in PRG bank 6, `$75` steps, `INC $B2` at $A822) not traced to the end",
+  "pages": [],
+  "roles": [],
+  "composer": null
+}
