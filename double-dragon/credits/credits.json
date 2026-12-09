@@ -1,0 +1,8 @@
+{
+  "game": "double-dragon",
+  "gaveUp": true,
+  "method": "step 1 found the staff roll text in the ROM (file 0x3A7A-0x3B87, A=$D0), the scroller code at $BBBE (PRG bank 0) and its line drawer at $BBF8; no caller was found and the TAS's ending never runs it; see NOTES.md",
+  "pages": [],
+  "roles": [],
+  "composer": null
+}
