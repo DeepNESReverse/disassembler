@@ -1,0 +1,130 @@
+{
+  "game": "defenders-of-dynatron-city",
+  "method": "end of the TAS: run to movie frame 37560, then 1873 frames without input — the ending's credit loop (6 pages) comes by itself",
+  "trigger": {
+    "tasFrame": 37560,
+    "frames": 1873
+  },
+  "read": "nametable",
+  "encoding": "ASCII in the ROM; tile = ASCII + $91 for capitals (A = $D2), 0 for a space; page lists of [len, ptr lo, hi, PPU lo, hi] at $B63F… (PRG bank 9), text in the fixed bank at $E659-$E783",
+  "pages": [
+    {
+      "frame": 37792,
+      "png": "page-1.png",
+      "lines": [
+        "DESIGNED BY",
+        "GARY WINNICK"
+      ]
+    },
+    {
+      "frame": 38095,
+      "png": "page-2.png",
+      "lines": [
+        "PROGRAMMED BY",
+        "JOHN VIFIAN",
+        "TOSHIYASU MORITA",
+        "MATT HUBBARD",
+        "TECH SUPPORT BY",
+        "EDWARD KILHAM"
+      ]
+    },
+    {
+      "frame": 38392,
+      "png": "page-3.png",
+      "lines": [
+        "MUSIC BY",
+        "GEORGE SANGER",
+        "SOUND FX AND",
+        "ARRANGEMENTS BY",
+        "DAVE WARHOL"
+      ]
+    },
+    {
+      "frame": 38854,
+      "png": "page-4.png",
+      "lines": [
+        "PRODUCED BY",
+        "KALANI STREICHER"
+      ]
+    },
+    {
+      "frame": 39115,
+      "png": "page-5.png",
+      "lines": [
+        "ART AND ANIMATION BY",
+        "GARY WINNICK",
+        "HARRISON FONG",
+        "ARMAND CABRERA",
+        "JON KNOLES"
+      ]
+    },
+    {
+      "frame": 39433,
+      "png": "page-6.png",
+      "lines": [
+        "EXECUTIVE PRODUCERS",
+        "A.J. REDMER",
+        "HOWARD PHILLIPS"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "DESIGNED BY",
+      "names": [
+        "GARY WINNICK"
+      ]
+    },
+    {
+      "role": "PROGRAMMED BY",
+      "names": [
+        "JOHN VIFIAN",
+        "TOSHIYASU MORITA",
+        "MATT HUBBARD"
+      ]
+    },
+    {
+      "role": "TECH SUPPORT BY",
+      "names": [
+        "EDWARD KILHAM"
+      ]
+    },
+    {
+      "role": "MUSIC BY",
+      "names": [
+        "GEORGE SANGER"
+      ]
+    },
+    {
+      "role": "SOUND FX AND ARRANGEMENTS BY",
+      "names": [
+        "DAVE WARHOL"
+      ]
+    },
+    {
+      "role": "PRODUCED BY",
+      "names": [
+        "KALANI STREICHER"
+      ]
+    },
+    {
+      "role": "ART AND ANIMATION BY",
+      "names": [
+        "GARY WINNICK",
+        "HARRISON FONG",
+        "ARMAND CABRERA",
+        "JON KNOLES"
+      ]
+    },
+    {
+      "role": "EXECUTIVE PRODUCERS",
+      "names": [
+        "A.J. REDMER",
+        "HOWARD PHILLIPS"
+      ]
+    }
+  ],
+  "composer": [
+    "GEORGE SANGER"
+  ]
+}
