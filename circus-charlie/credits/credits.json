@@ -1,0 +1,29 @@
+{
+  "game": "circus-charlie",
+  "method": "title read by eye (frame 120); TAS played to its last frame (12101) and 2 400 frames on: the game plays on in stage 6, no ending; no credit word in the ROM",
+  "trigger": {
+    "frames": 120
+  },
+  "read": "by eye",
+  "pages": [
+    {
+      "frame": 120,
+      "png": "page-1.png",
+      "lines": [
+        "(C) 1986 KONAMI",
+        "CIRCUS CHARLIE",
+        "BY SOFT PRO",
+        "PLAY SELECT"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "BY",
+      "names": [
+        "SOFT PRO"
+      ]
+    }
+  ],
+  "composer": null
+}
