@@ -1,0 +1,9 @@
+{
+  "game": "predator",
+  "none": true,
+  "method": "ROM text search (no staff word in any code) + the TAS (6861M, 48618 frames) run on past its end for 9000 frames: the ending story pages, then a still \"Congratulations. You have survived.\" for 5000+ frames - no staff list",
+  "pages": [],
+  "roles": [],
+  "composer": null,
+  "textHits": []
+}
