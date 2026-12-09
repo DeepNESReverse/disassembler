@@ -1,0 +1,46 @@
+{
+  "game": "thexder",
+  "method": "jump: power on, 400 frames of title, then call the staff screen routine $8FA7 (push a return, PC = $8FA7) at the first main-thread instruction; no caller found in the ROM, not shown in the movie",
+  "trigger": {
+    "jump": {
+      "to": "$8FA7",
+      "afterFrame": 400,
+      "at": "the first main-thread instruction in $8000-$BFFF",
+      "note": "return address pushed; the routine ends with RTS"
+    },
+    "frames": 700
+  },
+  "read": "nametable",
+  "encoding": "A-Z = tile $DE-$F7, blank $94, strings zero-ended at $909C (file 0x10AC)",
+  "pages": [
+    {
+      "frame": 700,
+      "png": "page-1.png",
+      "lines": [
+        "PROGRAMMED BY",
+        "MOTO KANAYAMA",
+        "SHOJI SATOH",
+        "CREATED BY",
+        "HIBIKI GODAI",
+        "SATOSHI UESAKA"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "PROGRAMMED BY",
+      "names": [
+        "MOTO KANAYAMA",
+        "SHOJI SATOH"
+      ]
+    },
+    {
+      "role": "CREATED BY",
+      "names": [
+        "HIBIKI GODAI",
+        "SATOSHI UESAKA"
+      ]
+    }
+  ],
+  "composer": null
+}
