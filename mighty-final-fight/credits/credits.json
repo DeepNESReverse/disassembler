@@ -1,0 +1,184 @@
+{
+  "game": "mighty-final-fight",
+  "method": "end of the TAS: run to movie frame 29217 (state-cache) and press nothing; the game plays the ending by itself",
+  "trigger": {
+    "tasFrame": 29217,
+    "frames": 6000,
+    "note": "no pokes, no buttons after the movie"
+  },
+  "read": "nametable",
+  "encoding": "A=$10 (A..Z consecutive), \".\"=$2B, space=$00; lines end $FE, pages $FF; PRG bank 9 near file 0x127F5; the screen tile is the same byte",
+  "pages": [
+    {
+      "frame": 33000,
+      "png": "page-1.png",
+      "lines": [
+        "S T A F F"
+      ]
+    },
+    {
+      "frame": 33205,
+      "png": "page-2.png",
+      "lines": [
+        "PLANNER",
+        "K.O"
+      ]
+    },
+    {
+      "frame": 33400,
+      "png": "page-3.png",
+      "lines": [
+        "PROGRAMMER"
+      ]
+    },
+    {
+      "frame": 33615,
+      "png": "page-4.png",
+      "lines": [
+        "CHIPS",
+        "EACUM",
+        "NIWANO"
+      ]
+    },
+    {
+      "frame": 33813,
+      "png": "page-5.png",
+      "lines": [
+        "OBJECT DESIGNER"
+      ]
+    },
+    {
+      "frame": 34030,
+      "png": "page-6.png",
+      "lines": [
+        "ARASHI.KAI",
+        "TSUBO PI",
+        "ZENDEN"
+      ]
+    },
+    {
+      "frame": 34249,
+      "png": "page-7.png",
+      "lines": [
+        "SCROLL DESIGNER",
+        "YUKI",
+        "LINDA"
+      ]
+    },
+    {
+      "frame": 34464,
+      "png": "page-8.png",
+      "lines": [
+        "RYUGO",
+        "ARNIE",
+        "MAMIMU"
+      ]
+    },
+    {
+      "frame": 34685,
+      "png": "page-9.png",
+      "lines": [
+        "SOUND COMPOSE",
+        "SETSUO",
+        "YUKO"
+      ]
+    },
+    {
+      "frame": 34906,
+      "png": "page-10.png",
+      "lines": [
+        "SPECIAL THANKS",
+        "MANASHI",
+        "USHI"
+      ]
+    },
+    {
+      "frame": 35113,
+      "png": "page-11.png",
+      "lines": [
+        "BLACK.I",
+        "PROFESSOR.K"
+      ]
+    },
+    {
+      "frame": 35321,
+      "png": "page-12.png",
+      "lines": [
+        "AND",
+        "CAPCOM ALL STAFF"
+      ]
+    },
+    {
+      "frame": 35541,
+      "png": "page-13.png",
+      "lines": [
+        "THANK YOU",
+        "FOR",
+        "YOUR PLAYING"
+      ]
+    },
+    {
+      "frame": 35861,
+      "png": "page-14.png",
+      "lines": [
+        "PRESENTED BY CAPCOM"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "PLANNER",
+      "names": [
+        "K.O"
+      ]
+    },
+    {
+      "role": "PROGRAMMER",
+      "names": [
+        "CHIPS",
+        "EACUM",
+        "NIWANO"
+      ]
+    },
+    {
+      "role": "OBJECT DESIGNER",
+      "names": [
+        "ARASHI.KAI",
+        "TSUBO PI",
+        "ZENDEN"
+      ]
+    },
+    {
+      "role": "SCROLL DESIGNER",
+      "names": [
+        "YUKI",
+        "LINDA",
+        "RYUGO",
+        "ARNIE",
+        "MAMIMU"
+      ]
+    },
+    {
+      "role": "SOUND COMPOSE",
+      "names": [
+        "SETSUO",
+        "YUKO"
+      ]
+    },
+    {
+      "role": "SPECIAL THANKS",
+      "names": [
+        "MANASHI",
+        "USHI",
+        "BLACK.I",
+        "PROFESSOR.K",
+        "AND",
+        "CAPCOM ALL STAFF"
+      ]
+    }
+  ],
+  "composer": [
+    "SETSUO",
+    "YUKO"
+  ]
+}
