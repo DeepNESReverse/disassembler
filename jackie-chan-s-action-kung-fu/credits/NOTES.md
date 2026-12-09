@@ -1,0 +1,8 @@
+# Титры Jackie Chan's Action Kung Fu
+
+- Ступень, что сработала: 4 (конец TAS), с подсказкой ступени 0 (STATUS: «ending is in the take» — `take-pack.ts` уже играл после TAS ещё `ENDING_FRAMES` = 10 045 кадров без нажатий; титры — область $22, режим игры 7, около +3 350). TAS 4632M (59 427 кадров) кончается на последнем ударе; `runNear(59427)` берёт ближайшее сохранённое состояние из `runs/states/` (через 2 500 кадров, уже были) и доигрывает; ~37 секунд на прогон. Титры идут с кадра ~63 600 до ~69 800.
+- Текст простой ASCII в PRG (`GAME DESIGN` на файловом 0x1F23): элементы `27 26 длина текст` / `27 6C длина текст`, `$FF` — конец списка сцены. Тайл шрифта = ASCII, роль лежит в ряду 25, имя в ряду 27 nametable 1 (страница 3 зеркальна), последняя строка «PRESENTED BY HUDSON» — ряд 13 nametable 0.
+- Страница = сцена одного уровня с двумя строками внизу (роль и имя); сцена плавно проявляется и гаснет, поэтому кадр — самый яркий, пока пара в nametable цела. Каждая строка сверена с ASCII-текстом ПЗУ (иначе строка отбрасывается).
+- Роли: PRODUCE (URADESU), GAME DESIGN (DIONYSUS HAL), PROGRAM (TOSHI SAN, MTX), SOUND DESIGN (SINKON KIYOSHI), CHARACTER DESIGN (HIROPON OZAKI), SUB CHARACTER DESIGN (IKA TARO), VISUAL DESIGN (MAGUMA TAIJI, GO KYO), SPECIAL THANKS (OH CHAN), PRESENTED BY HUDSON. «PRODUCE» — без R на конце, как в игре.
+- Композитор: роли MUSIC нет, есть SOUND DESIGN — SINKON KIYOSHI. По правилу композитора нет (composer: null); основной сессии: SOUND DESIGN — единственная звуковая роль, возможно это и есть музыка. На xrom у игры нет `music.composer`, расхождения нет.
+- Тупик: первый заход брал только ряды 25/27 и обрывался на кадре 8 500 (не хватало кадров: титры до +10 000); «PRESENTED BY HUDSON» оказался в другом ряду другой страницы.

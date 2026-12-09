@@ -1,0 +1,157 @@
+{
+  "game": "jackie-chan-s-action-kung-fu",
+  "method": "end of the TAS: run to movie frame 59427 (state-cache runNear) and press nothing; the game plays the ending and the credits by itself",
+  "trigger": {
+    "tasFrame": 59427,
+    "frames": 9832,
+    "note": "no pokes, no buttons after the movie"
+  },
+  "read": "nametable",
+  "encoding": "ASCII tiles; role on row 25, name on row 27 of nametable 1; the list in PRG as `27 26 len text` / `27 6C len text`",
+  "pages": [
+    {
+      "frame": 63610,
+      "png": "page-1.png",
+      "lines": [
+        "PRODUCE",
+        "URADESU"
+      ]
+    },
+    {
+      "frame": 64179,
+      "png": "page-2.png",
+      "lines": [
+        "GAME DESIGN",
+        "DIONYSUS HAL"
+      ]
+    },
+    {
+      "frame": 64748,
+      "png": "page-3.png",
+      "lines": [
+        "PROGRAM",
+        "TOSHI SAN"
+      ]
+    },
+    {
+      "frame": 65259,
+      "png": "page-4.png",
+      "lines": [
+        "PROGRAM",
+        "MTX"
+      ]
+    },
+    {
+      "frame": 65886,
+      "png": "page-5.png",
+      "lines": [
+        "SOUND DESIGN",
+        "SINKON KIYOSHI"
+      ]
+    },
+    {
+      "frame": 66449,
+      "png": "page-6.png",
+      "lines": [
+        "CHARACTER DESIGN",
+        "HIROPON OZAKI"
+      ]
+    },
+    {
+      "frame": 67025,
+      "png": "page-7.png",
+      "lines": [
+        "SUB CHARACTER DESIGN",
+        "IKA TARO"
+      ]
+    },
+    {
+      "frame": 67594,
+      "png": "page-8.png",
+      "lines": [
+        "VISUAL DESIGN",
+        "MAGUMA TAIJI"
+      ]
+    },
+    {
+      "frame": 68141,
+      "png": "page-9.png",
+      "lines": [
+        "VISUAL DESIGN",
+        "GO KYO"
+      ]
+    },
+    {
+      "frame": 68732,
+      "png": "page-10.png",
+      "lines": [
+        "SPECIAL THANKS",
+        "OH CHAN"
+      ]
+    },
+    {
+      "frame": 69259,
+      "png": "page-11.png",
+      "lines": [
+        "PRESENTED BY HUDSON"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "PRODUCE",
+      "names": [
+        "URADESU"
+      ]
+    },
+    {
+      "role": "GAME DESIGN",
+      "names": [
+        "DIONYSUS HAL"
+      ]
+    },
+    {
+      "role": "PROGRAM",
+      "names": [
+        "TOSHI SAN",
+        "MTX"
+      ]
+    },
+    {
+      "role": "SOUND DESIGN",
+      "names": [
+        "SINKON KIYOSHI"
+      ]
+    },
+    {
+      "role": "CHARACTER DESIGN",
+      "names": [
+        "HIROPON OZAKI"
+      ]
+    },
+    {
+      "role": "SUB CHARACTER DESIGN",
+      "names": [
+        "IKA TARO"
+      ]
+    },
+    {
+      "role": "VISUAL DESIGN",
+      "names": [
+        "MAGUMA TAIJI",
+        "GO KYO"
+      ]
+    },
+    {
+      "role": "SPECIAL THANKS",
+      "names": [
+        "OH CHAN"
+      ]
+    },
+    {
+      "role": "PRESENTED BY HUDSON",
+      "names": []
+    }
+  ],
+  "composer": null
+}
