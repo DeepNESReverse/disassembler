@@ -1,0 +1,13 @@
+{
+  "game": "super-mario-bros",
+  "none": true,
+  "method": "ROM text search (STAFF MUSIC SOUND PROGRAM DESIGN DIRECTOR PRODUCER GRAPHIC PRESENTED THANK SPECIAL COMPOSER CREDIT CAST) + the ending text read in STATUS section 15: THANK YOU MARIO / YOUR QUEST IS OVER - no staff list",
+  "pages": [],
+  "roles": [],
+  "composer": null,
+  "textHits": [
+    "THANK @PRG $d57 (A=$a) Y.MF..K.FQ.....GTHANK.YOU.MARIO....GTHANK.YOU.LU",
+    "THANK @PRG $d6b (A=$a) K.YOU.MARIO....GTHANK.YOU.LUIGI....MBUT.OUR.PRIN",
+    "CAST @PRG $da0 (A=$a) IS.IN..FANOTHER.CASTLE....JYOUR.QUEST.IS.OVER..."
+  ]
+}
