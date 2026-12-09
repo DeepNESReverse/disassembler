@@ -1,0 +1,68 @@
+{
+  "game": "sky-shark",
+  "method": "no poke: the title attract cycle shows the credit pages by itself (frame ~20 and ~860 from power-on, no input)",
+  "trigger": {
+    "pokes": [],
+    "frames": 886,
+    "firstSeen": [
+      13,
+      855
+    ]
+  },
+  "read": "nametable",
+  "encoding": "digits $00-$09, A-Z $0A-$23, \".\" $24, space $28; title text list at PRG $0830-$095E ($81 x y text)",
+  "pages": [
+    {
+      "frame": 43,
+      "png": "page-1.png",
+      "lines": [
+        "1988 TAITO AMERICA CORP.",
+        "LICENSED  BY",
+        "NINTENDO OF AMERICA INC.",
+        "CONVERSION",
+        "SOFTWARE CREATIONS"
+      ]
+    },
+    {
+      "frame": 885,
+      "png": "page-2.png",
+      "lines": [
+        "PROGRAMMER",
+        "STEPHEN  RUDDY",
+        "ARTIST",
+        "ANDREW THRELFALL",
+        "MUSICIAN",
+        "TIM FOLLIN"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "PROGRAMMER",
+      "names": [
+        "STEPHEN  RUDDY"
+      ]
+    },
+    {
+      "role": "ARTIST",
+      "names": [
+        "ANDREW THRELFALL"
+      ]
+    },
+    {
+      "role": "MUSICIAN",
+      "names": [
+        "TIM FOLLIN"
+      ]
+    },
+    {
+      "role": "CONVERSION",
+      "names": [
+        "SOFTWARE CREATIONS"
+      ]
+    }
+  ],
+  "composer": [
+    "TIM FOLLIN"
+  ]
+}
