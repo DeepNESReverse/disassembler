@@ -1,0 +1,38 @@
+{
+  "game": "robocop-3",
+  "method": "end of the TAS (movie frame 18 500) plus the ending running on its own; the credits are the default names of the HIGHSCORES table (no credits screen exists)",
+  "trigger": {
+    "tasFrame": 18500,
+    "frames": 1233
+  },
+  "read": "nametable",
+  "encoding": "tile $01-$1A = A-Z, $24 = \".\", $00 space; names at PRG $1FC9A and $15A9C",
+  "note": "staff initials and surnames only, no roles; not a credits roll",
+  "pages": [
+    {
+      "frame": 19733,
+      "png": "page-1.png",
+      "lines": [
+        "HIGHSCORES",
+        ". OO OOOO   G.HARRISON",
+        ". OO OOOO   S.NICOL",
+        ". OOO OOO   S.CROW",
+        ". OOO OOO   J.BONAR",
+        ". OOO OOO   J.TEL"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "(default high-score names; no role on screen)",
+      "names": [
+        "G.HARRISON",
+        "S.NICOL",
+        "S.CROW",
+        "J.BONAR",
+        "J.TEL"
+      ]
+    }
+  ],
+  "composer": null
+}
