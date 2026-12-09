@@ -1,0 +1,48 @@
+{
+  "game": "raid-2020",
+  "method": "poke: scene cell $0500 = $87 when $CEEF (PRG $4EEF) first reads $81 (the way into briefing 1); the ending text is the only credit",
+  "trigger": {
+    "pokes": [
+      {
+        "address": "$0500",
+        "value": "$87",
+        "at": "exec $CEEF with $0500 = $81"
+      }
+    ],
+    "frames": 300,
+    "pokedOnFrame": 29
+  },
+  "read": "nametable",
+  "encoding": "ASCII ($41 = A, tile = byte - $37); $25 = \"!\", $26 = \",\", $27 = \".\"; $0C start, $0D line break, $00 end; text at PRG $0303B",
+  "pages": [
+    {
+      "frame": 300,
+      "png": "page-1.png",
+      "lines": [
+        "CONGRATULATIONS SHADOW!",
+        "YOU HAVE OVERCOME",
+        "TREACHEROUS OBSTACLES",
+        "AND DESTROYED PITBULLS",
+        "EVIL DRUG EMPIRE.",
+        "YOUR SUCCESS WILL CARRY",
+        "US INTO A NEW HEIGHT IN",
+        "OUR FIGHT AGAINST DRUGS.",
+        "REMEMBER,",
+        "WINNERS NEED NO DRUGS.",
+        "RAID 2020",
+        "IS A",
+        "WAUNG AND BURKE",
+        "PRODUCTION"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "PRODUCTION",
+      "names": [
+        "WAUNG AND BURKE"
+      ]
+    }
+  ],
+  "composer": null
+}
