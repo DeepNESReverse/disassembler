@@ -1,0 +1,13 @@
+{
+  "game": "die-hard",
+  "none": true,
+  "method": "ROM text search + the ending played on past the TAS (src/experiments/after-end.ts, runs/after-end: frames 6085-10285 show only the still HOLLY IS SAFE AND ALIVE / THANKS TO YOU / YOU WIN. GAME OVER) - no staff list",
+  "pages": [],
+  "roles": [],
+  "composer": null,
+  "textHits": [
+    "THANK @PRG $130a8 (A=$61) D.ALIVE.........THANKS.TO.YOU...................",
+    "THANK @PRG $134ae (A=$61) D.JUMP.OFF...O..THANKS...AN.T.GO.TO.THE...TH.FLO",
+    "CAST @PRG $3da6 (A=$19) ............DEAUCASTAA..B...BA.....A..AAQ.APR..."
+  ]
+}
