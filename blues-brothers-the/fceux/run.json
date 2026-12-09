@@ -1,0 +1,21 @@
+{
+  "rom": "~/roms/dendy/nes/Blues Brothers, The (USA).nes",
+  "romSha1": "4b5835a98735a2d2233aa9be5b1c85e21b940c80",
+  "prgChrMd5": "4b73a0499a798a4b754cf337a3dca291",
+  "movie": "~/disassembler/blues-brothers-the/fceux/j.y-blues-brothers-the.fm2",
+  "movieSha1": "edc34608853f062cc71a91c54fa17bef61cb54ba",
+  "movieFrames": 13208,
+  "capture": "movie_capture.play.txt",
+  "captureFrames": 13208,
+  "captured": "2026-12-05",
+  "fceux": {
+    "args": "",
+    "genie": "",
+    "ram": ""
+  },
+  "tas": {
+    "id": "1390M",
+    "author": "J.Y",
+    "url": "https://tasvideos.org/1390M"
+  }
+}

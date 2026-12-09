@@ -1,0 +1,21 @@
+{
+  "rom": "~/roms/dendy/nes/Predator (USA).nes",
+  "romSha1": "3a297b593053d6571db576d4c626ce9cc686ff27",
+  "prgChrMd5": "4aee9ad0ab740224fa4b2a624049d596",
+  "movie": "~/disassembler/predator/fceux/tompa-predator.fm2",
+  "movieSha1": "f5034e17555363d0a08fe9b24183d9aa89a855d9",
+  "movieFrames": 48621,
+  "capture": "movie_capture.play.txt",
+  "captureFrames": 48621,
+  "captured": "2026-12-04",
+  "fceux": {
+    "args": "",
+    "genie": "",
+    "ram": ""
+  },
+  "tas": {
+    "id": "6861M",
+    "author": "Tompa",
+    "url": "https://tasvideos.org/6861M"
+  }
+}

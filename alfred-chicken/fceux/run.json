@@ -1,0 +1,21 @@
+{
+  "rom": "~/roms/dendy/nes/Alfred Chicken (USA).nes",
+  "romSha1": "a912e553b44ab419ba32c53d857a7e741fb59fff",
+  "prgChrMd5": "2eecae9e49165a67f2015cbe946dcc98",
+  "movie": "~/disassembler/alfred-chicken/fceux/induviel-alfred-chicken.fm2",
+  "movieSha1": "d336f4dfb05db471da0f35b9b851b9616fab6812",
+  "movieFrames": 41010,
+  "capture": "movie_capture.play.txt",
+  "captureFrames": 41010,
+  "captured": "2026-12-05",
+  "fceux": {
+    "args": "",
+    "genie": "",
+    "ram": ""
+  },
+  "tas": {
+    "id": "5767M",
+    "author": "Induviel",
+    "url": "https://tasvideos.org/5767M"
+  }
+}

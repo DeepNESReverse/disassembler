@@ -5,6 +5,11 @@
  *   node ~/disassembler/game-kit/bin/new-game.mjs <slug> <rom> <fm2> [--title "Name"] [--author tompa] [--tas 6861M] [--dry-run]
  *   node ~/disassembler/game-kit/bin/new-game.mjs <slug> <rom> -        (no TAS: maps only — fceux/own-<slug>.fm2,
  *                                                                       our own pad script, empty to start)
+ *   node ~/disassembler/game-kit/bin/new-game.mjs <slug> <rom> --from <dir>   (a run captured already, by /ya
+ *                        or an earlier pass: its run.json, ../RUN.md — the movie, the capture cloned in, the
+ *                        TAS and the song starts; §2 needs no capture. Refused when that capture's PRG+CHR is
+ *                        not this ROM's.) Without --from, a run.json of the slug (`run-json.mjs find`) stops
+ *                        the script: pass --from <dir>, or --fresh to capture again.
  *
  * Writes ~/disassembler/<slug>/ (refuses if it exists):
  *   game.json            slug, title, the ROM read in place, the movie, the machine's flags for the
@@ -17,6 +22,7 @@
  *   src/place.ts         the maps' place(f) to fill in (libs/kit/maps/place.ts)
  *   src/play/index.html, src/play/player.js   the maps page on the kit's adapter
  *   fceux/<author>-<slug>.fm2   the movie, copied in
+ *   fceux/movie_capture.play.txt, fceux/run.json   with --from: the capture (an APFS clone) and its run.json
  *   STATUS.md            §1: the cartridge (header, hashes of the file and of PRG+CHR) and the TAS
  *                        (its header, frames, pads, whether its romChecksum is this PRG+CHR)
  * and outside it:
@@ -27,11 +33,12 @@
  * romChecksum is not this cartridge's PRG+CHR (find the dump the TAS lists before going on).
  */
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs';
+import { constants as fsConst, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findRuns, readRun, tilde, untilde } from './run-json.mjs';
 
 const KIT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // NEW_GAME_ROOT / NEW_GAME_LAUNCH: another repo folder and launch.json, for trying the script out.
@@ -41,15 +48,31 @@ const LAUNCH = resolve(process.env.NEW_GAME_LAUNCH ?? resolve(WORKSHOP, '.claude
 const argv = process.argv.slice(2);
 const opt = (k, d) => (argv.includes(k) ? argv[argv.indexOf(k) + 1] : d);
 const dry = argv.includes('--dry-run');
-const WITH_VALUE = new Set(['--title', '--author', '--tas']);
+const WITH_VALUE = new Set(['--title', '--author', '--tas', '--from']);
 const positional = [];
 for (let i = 0; i < argv.length; i++) {
   if (WITH_VALUE.has(argv[i])) i++;
   else if (!argv[i].startsWith('--')) positional.push(argv[i]);
 }
-const [slug, romArg, fm2Arg] = positional;
+const [slug, romArg] = positional;
+// --from <dir>: a run captured already (run.json beside the capture, ../RUN.md).
+const fromDir = opt('--from') ? dirname(resolve(untilde(opt('--from')), 'run.json')) : null;
+if (fromDir && !existsSync(resolve(fromDir, 'run.json'))) {
+  console.error(`${fromDir}: no run.json there (run-json.mjs find ${slug ?? '<slug>'})`);
+  process.exit(1);
+}
+const fromRun = fromDir ? readRun(fromDir) : null;
+const fm2Arg = positional[2] ?? fromRun?.movie;
+if (slug && !fromRun && !argv.includes('--fresh') && fm2Arg !== '-') {
+  const runs = findRuns(slug);
+  if (runs.length) {
+    console.error(`${slug} has been captured already — start from it with --from <dir> (or --fresh to capture again):`);
+    for (const { f, run } of runs) console.error(`  --from ${tilde(dirname(f))}   captured ${run.captured}, ${run.captureFrames} frames, ${basename(run.movie)}, music: ${run.music ? `${run.music.starts?.length ?? 0} song starts` : 'none'}`);
+    process.exit(1);
+  }
+}
 if (!slug || !romArg || !fm2Arg) {
-  console.error('usage: new-game.mjs <slug> <rom> <fm2> [--title "Name"] [--author name] [--tas 1234M] [--dry-run]');
+  console.error('usage: new-game.mjs <slug> <rom> <fm2> [--title "Name"] [--author name] [--tas 1234M] [--dry-run]\n       new-game.mjs <slug> <rom> --from <dir with run.json>');
   process.exit(1);
 }
 const dir = resolve(REPO, slug);
@@ -97,7 +120,16 @@ for (const line of fm2Text.split('\n')) {
 }
 const sum = header.romChecksum?.replace(/^base64:/, '');
 const sumOk = sum ? Buffer.from(sum, 'base64').equals(md5Body) : null;
-const author = noTas ? 'own' : opt('--author', basename(fm2Arg).split('-')[0].toLowerCase());
+if (fromRun && createHash('sha1').update(readFileSync(untilde(fm2Arg))).digest('hex') !== fromRun.movieSha1) {
+  console.error(`${fm2Arg}: not the movie ${fromDir}'s capture was made of (${fromRun.movie}): leave the movie out with --from`);
+  process.exit(1);
+}
+if (fromRun && fromRun.prgChrMd5 !== md5Body.toString('hex')) {
+  console.error(`${fromDir}: that capture was made on another dump (PRG+CHR MD5 ${fromRun.prgChrMd5}, this ROM ${md5Body.toString('hex')}): not reused`);
+  process.exit(1);
+}
+const tasId = opt('--tas', fromRun?.tas?.id ?? '');
+const author = noTas ? 'own' : opt('--author', fromRun?.tas?.author || basename(fm2Arg).split('-')[0].toLowerCase());
 const fm2Name = noTas ? `own-${slug}.fm2` : basename(fm2Arg).toLowerCase().startsWith(`${author.toLowerCase()}-`) ? basename(fm2Arg) : `${author.toLowerCase()}-${slug}.fm2`;
 
 // ---------------------------------------------------------------- the title
@@ -136,6 +168,14 @@ function freePort() {
 const port = freePort();
 
 const today = new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD, the local day
+const music = fromRun?.music;
+const reused = fromRun
+  ? `- **The capture** (§2) was made already: \`${tilde(fromDir)}\` (captured ${fromRun.captured}, ${fromRun.captureFrames} frames${fromRun.fceux?.args || fromRun.fceux?.genie || fromRun.fceux?.ram ? `, FCEUX ${JSON.stringify(fromRun.fceux)}` : ''}), cloned into \`fceux/movie_capture.play.txt\` with its \`fceux/run.json\` (game-kit RUN.md).\n` +
+    (music
+      ? `- **The music** (${music.by ?? 'run.json'}): driver ${Object.entries(music.driver ?? {}).filter(([k, v]) => v && k !== 'how').map(([k, v]) => `${k} \`${v}\``).join(', ')}; ${music.driver?.how ?? ''}\n` +
+        (music.starts ?? []).map((t) => `  - ${t.from === 'run' ? `frame ${t.frame}` : t.from}: song ${t.song}${t.track ? ` (track ${t.track}${t.name ? `, ${t.name}` : ''})` : ''} — ${t.screen ?? ''}${t.how ? `; ${t.how}` : ''}\n`).join('')
+      : '')
+  : '';
 const files = new Map();
 const put = (rel, text) => files.set(rel, text);
 
@@ -147,7 +187,7 @@ put(
       title,
       rom: romPath.replace(homedir(), '~'),
       fm2: `fceux/${fm2Name}`,
-      tas: { id: opt('--tas', ''), author: opt('--author', author), frames, url: opt('--tas') ? `https://tasvideos.org/${opt('--tas')}` : '' },
+      tas: { id: tasId, author: author, frames, url: tasId ? `https://tasvideos.org/${tasId}` : '' },
       machine: openBus ? { openBus: true } : {},
       run: { first: 0, stateEvery: 1000 },
       sync: { off: 0, at240: true, ignore: [] },
@@ -197,11 +237,11 @@ proved by an experiment in \`src/experiments/\` or a kit tool (\`libs/kit/src/\`
   - The whole file: SHA-1 \`${hash('sha1', rom)}\`, MD5 \`${hash('md5', rom)}\`.
   - PRG+CHR: SHA-1 \`${hash('sha1', body)}\`, MD5 \`${hash('md5', body)}\`.
   - The machine: ${openBus ? '`openBus` on (this board has no PRG RAM at `$6000-$7FFF` in FCEUX)' : 'the kit\'s defaults (FCEUX gives this board PRG RAM)'}.
-${noTas ? `- **No TAS** of this game exists (TASVideos: no publication, no submission; ${today}). Maps only: the\n  levels drawn from the cartridge and checked against the game, which is driven by our own pad script\n  \`fceux/${fm2Name}\` (empty to start) and pokes on the headless NES. No Run chapter.\n` : ''}- **The ${noTas ? 'pad script' : 'TAS'}**: \`fceux/${fm2Name}\`${opt('--tas') ? ` — TASVideos [${opt('--tas')}](https://tasvideos.org/${opt('--tas')})` : ''}${noTas ? '' : `, by ${opt('--author', author)}`}.
+${noTas ? `- **No TAS** of this game exists (TASVideos: no publication, no submission; ${today}). Maps only: the\n  levels drawn from the cartridge and checked against the game, which is driven by our own pad script\n  \`fceux/${fm2Name}\` (empty to start) and pokes on the headless NES. No Run chapter.\n` : ''}- **The ${noTas ? 'pad script' : 'TAS'}**: \`fceux/${fm2Name}\`${tasId ? ` — TASVideos [${tasId}](https://tasvideos.org/${tasId})` : ''}${noTas ? '' : `, by ${author}`}.
   - ${frames} frames${resets ? `, ${resets} soft reset(s)` : ''}${pad2 ? `, pad 2 pressed on ${pad2} frames` : ''}${header.fourscore === '1' ? ', four score on' : ''}; rerecords ${header.rerecordCount ?? '?'}; emulator ${header.emuVersion ?? '?'}.
   - Its romChecksum ${sum ? `\`${header.romChecksum}\`` : '(none)'}: ${sumOk === null ? 'not given' : sumOk ? '**this cartridge\'s PRG+CHR**' : '**NOT this cartridge\'s PRG+CHR** — find the dump the TAS lists before the capture'}.
   - The ROM it names: ${header.romFilename ?? '(none)'}.
-`,
+${reused}`,
 );
 
 if (dry) {
@@ -217,6 +257,13 @@ for (const [rel, text] of files) {
 mkdirSync(resolve(dir, 'fceux'), { recursive: true });
 if (noTas) writeFileSync(resolve(dir, 'fceux', fm2Name), fm2Text);
 else copyFileSync(resolve(fm2Arg.replace(/^~(?=\/)/, homedir())), resolve(dir, 'fceux', fm2Name));
+if (fromRun) {
+  // The capture as an APFS clone (no second 40 MB), and its run.json pointing at the movie copied in.
+  copyFileSync(resolve(fromDir, fromRun.capture), resolve(dir, 'fceux/movie_capture.play.txt'), fsConst.COPYFILE_FICLONE);
+  const run = { ...fromRun, movie: tilde(resolve(dir, 'fceux', fm2Name)), capture: 'movie_capture.play.txt', from: tilde(fromDir) };
+  if (tasId) run.tas = { id: tasId, author, url: `https://tasvideos.org/${tasId}` };
+  writeFileSync(resolve(dir, 'fceux/run.json'), JSON.stringify(run, null, 2) + '\n');
+}
 mkdirSync(resolve(dir, 'libs'), { recursive: true });
 // Relative links when the game sits beside the kit (the repo), absolute ones elsewhere (a trial).
 const kitFrom = (d) => (resolve(d, '..') === resolve(KIT, '..') ? '../game-kit' : KIT);
@@ -233,7 +280,7 @@ const rd = readFileSync(readme, 'utf8');
 if (!rd.includes(`[\`${slug}/\`](${slug})`)) {
   const row = noTas
     ? `| [\`${slug}/\`](${slug}) | ${title}: no TAS exists, so maps only — the levels drawn from the cartridge and checked against the game (/game-v2). |\n`
-    : `| [\`${slug}/\`](${slug}) | ${opt('--author', author)}'s TAS of ${title}; the capture, the sync and the levels next (/game-v2). |\n`;
+    : `| [\`${slug}/\`](${slug}) | ${author}'s TAS of ${title}; the capture, the sync and the levels next (/game-v2). |\n`;
   const at = rd.indexOf('\n## Getting it');
   writeFileSync(readme, rd.slice(0, at).replace(/\n*$/, '\n') + row + rd.slice(at));
 }
@@ -254,5 +301,6 @@ if (existsSync(LAUNCH)) {
 
 console.log(`${dir}: ${title}, mapper ${mapper}, PRG ${prgSize / 1024} KB, CHR ${chrSize ? chrSize / 1024 + ' KB' : 'RAM'}; ${frames} movie frames; maps port ${port}`);
 console.log(`romChecksum: ${sumOk === null ? 'none in the movie' : sumOk ? 'matches PRG+CHR' : 'DOES NOT MATCH — stop: find the dump the TAS lists'}`);
-console.log(`commit: git -C ${REPO} add ${slug}/game.json ${slug}/package.json ${slug}/tsconfig.json ${slug}/.gitignore ${slug}/STATUS.md ${slug}/src ${slug}/libs ${slug}/fceux/${fm2Name} README.md`);
+console.log(`commit: git -C ${REPO} add ${slug}/game.json ${slug}/package.json ${slug}/tsconfig.json ${slug}/.gitignore ${slug}/STATUS.md ${slug}/src ${slug}/libs ${slug}/fceux/${fm2Name}${fromRun ? ` ${slug}/fceux/run.json` : ''} README.md`);
+if (fromRun) console.log(`capture: reused from ${tilde(fromDir)} — §2 done, go to §3 (sync)${music ? `; ${music.starts?.length ?? 0} song starts in STATUS §1` : ''}`);
 process.exit(sumOk === false ? 2 : 0);

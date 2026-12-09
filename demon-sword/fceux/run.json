@@ -1,0 +1,21 @@
+{
+  "rom": "~/roms/dendy/nes/Demon Sword (USA).nes",
+  "romSha1": "c213baecd412c9ad3dcb84263b3c8e1944b168ab",
+  "prgChrMd5": "e734ad3125a2dc0d1d1f07becd2b6478",
+  "movie": "~/disassembler/demon-sword/fceux/xipo-alyosha-demon-sword.fm2",
+  "movieSha1": "b829f4d26878dcac403921f2ff041c911d2704ae",
+  "movieFrames": 22070,
+  "capture": "movie_capture.play.txt",
+  "captureFrames": 22070,
+  "captured": "2026-12-06",
+  "fceux": {
+    "args": "",
+    "genie": "",
+    "ram": ""
+  },
+  "tas": {
+    "id": "6782M",
+    "author": "Xipo & Alyosha",
+    "url": "https://tasvideos.org/6782M"
+  }
+}

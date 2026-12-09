@@ -38,7 +38,8 @@ of the maps page (6 commits, nothing links it); `xrom-maps-run` (here in `libs/m
 | `maps/adapter.js` | the default run adapter of the maps page (the PPU drawn from the take) + the slider's section marks |
 | `maps/serve.ts` | the game's maps page on its port (`launch.json` "maps-&lt;slug&gt;") |
 | `maps/public.ts`, `maps/previews.ts`, `maps/vgmaps.py` | xrom's static maps (no ROM), the chapter cards' pictures, VGMaps' copies |
-| `bin/new-game.mjs` | a new game folder from `template/` |
+| `bin/new-game.mjs` | a new game folder from `template/`; `--from <dir>` starts from a run captured already (by `/ya`) |
+| `bin/run-json.mjs`, `RUN.md` | `run.json` beside every FCEUX capture: the run (ROM, movie, hashes, TAS) and the music's song starts, so `/ya` and `/game-v2` capture and catch the driver once (`find <slug>`, `check`, `show`) |
 | `bin/finish.mjs` | the mechanical finish: pack → public → repack → previews → art → tile → VGMaps → games.ts/es/ru stubs → build → seo-check |
 | `DESYNC.md` | which flag for which desync |
 

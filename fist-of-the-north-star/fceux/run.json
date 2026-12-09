@@ -1,0 +1,21 @@
+{
+  "rom": "~/roms/dendy/nes/Fist of the North Star (USA).nes",
+  "romSha1": "c3051cc517d661c164cedb4fc15d2958ab862ccc",
+  "prgChrMd5": "5560ab6bd04c8738728f55bbc23c992d",
+  "movie": "~/disassembler/fist-of-the-north-star/fceux/alyosha_kyman-fist-of-the-north-star.fm2",
+  "movieSha1": "c3f136d8ddb2607be185fa3cca955edc3c9ad707",
+  "movieFrames": 26549,
+  "capture": "movie_capture.play.txt",
+  "captureFrames": 26549,
+  "captured": "2026-12-06",
+  "fceux": {
+    "args": "",
+    "genie": "",
+    "ram": ""
+  },
+  "tas": {
+    "id": "2873M",
+    "author": "Alyosha & Kaylee",
+    "url": "https://tasvideos.org/2873M"
+  }
+}

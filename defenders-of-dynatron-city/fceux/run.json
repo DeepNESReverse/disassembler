@@ -1,0 +1,21 @@
+{
+  "rom": "~/roms/dendy/nes/Defenders of Dynatron City (USA).nes",
+  "romSha1": "e500c60f712d9e2bde8cabe093c308aa7f5f27d2",
+  "prgChrMd5": "6a63c8fbf5e574dc180bca95077e20a2",
+  "movie": "~/disassembler/defenders-of-dynatron-city/fceux/sheschardcore-defenders-of-dynatron-city.fm2",
+  "movieSha1": "5b3d2d26a65bf4475dfc162beeab89e33eeeb317",
+  "movieFrames": 37642,
+  "capture": "movie_capture.play.txt",
+  "captureFrames": 37642,
+  "captured": "2026-12-05",
+  "fceux": {
+    "args": "",
+    "genie": "",
+    "ram": ""
+  },
+  "tas": {
+    "id": "5035M",
+    "author": "ShesChardcore",
+    "url": "https://tasvideos.org/5035M"
+  }
+}

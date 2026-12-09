@@ -1,0 +1,21 @@
+{
+  "rom": "~/roms/dendy/nes/Terminator, The (USA, Europe).nes",
+  "romSha1": "aa97b923de879b42dd70d00335c8196cff38d6a8",
+  "prgChrMd5": "81bdec267b0a1793e2af6b4d9f236148",
+  "movie": "~/disassembler/terminator-the/fceux/akheon-terminator.fm2",
+  "movieSha1": "b7db74d49b11dae68ec36a811c9e333817c0a267",
+  "movieFrames": 22741,
+  "capture": "movie_capture.play.txt",
+  "captureFrames": 22741,
+  "captured": "2026-12-05",
+  "fceux": {
+    "args": "",
+    "genie": "",
+    "ram": ""
+  },
+  "tas": {
+    "id": "1725M",
+    "author": "AKheon",
+    "url": "https://tasvideos.org/1725M"
+  }
+}
