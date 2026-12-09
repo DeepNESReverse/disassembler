@@ -1,0 +1,79 @@
+{
+  "game": "terminator-the",
+  "method": "none needed: the attract loop from power-on (frames 0-1400) shows the legal page, the Radical Entertainment logo page and the \"Produced by\" page; the ending (TAS to its end, +360 frames) is one card without names",
+  "trigger": {
+    "frames": 1400
+  },
+  "read": "by eye",
+  "encoding": "bitmap tiles (no letter table found in the ROM)",
+  "pages": [
+    {
+      "frame": 90,
+      "png": "page-1.png",
+      "lines": [
+        "LICENSED BY NINTENDO"
+      ]
+    },
+    {
+      "frame": 340,
+      "png": "page-2.png",
+      "lines": [
+        "THE TERMINATOR (C) 1984 Cinema'84",
+        "A Greenberg Brothers Partnership",
+        "All Rights Reserved",
+        "Licensed by Hemdale Film Corporation",
+        "The TERMINATOR TM",
+        "TM designates a trademark or Cinema'84",
+        "A Greenberg Brothers Partnership",
+        "Sublicensed by Bethesda Softworks."
+      ]
+    },
+    {
+      "frame": 1100,
+      "png": "page-3.png",
+      "lines": [
+        "THE TERMINATOR",
+        "PRESS START",
+        "CREATED BY:",
+        "Radical Entertainment"
+      ]
+    },
+    {
+      "frame": 1340,
+      "png": "page-4.png",
+      "lines": [
+        "Produced by:",
+        "Chris Robertson",
+        "Alan Blouin",
+        "Rory Armes",
+        "Paul Wilkinson",
+        "Executive Producer",
+        "Ian Mc Gee"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "CREATED BY",
+      "names": [
+        "Radical Entertainment"
+      ]
+    },
+    {
+      "role": "Produced by",
+      "names": [
+        "Chris Robertson",
+        "Alan Blouin",
+        "Rory Armes",
+        "Paul Wilkinson"
+      ]
+    },
+    {
+      "role": "Executive Producer",
+      "names": [
+        "Ian Mc Gee"
+      ]
+    }
+  ],
+  "composer": null
+}
