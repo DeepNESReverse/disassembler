@@ -1,8 +1,9 @@
 {
   "game": "xevious",
   "none": true,
-  "method": "title and attract mode watched 6 000 frames from power-on (copyright line only); no TAS exists; endless shooter, no ending; no credit word in the ROM",
+  "method": "every string of the ROM in the game's font (A=$0A) and in ASCII listed: the screen's words and a hidden ASCII signature; the game has no ending (it loops after area 16)",
   "pages": [],
   "roles": [],
-  "composer": null
+  "composer": null,
+  "hidden": "A developers' signature in plain ASCII at PRG $7F20 (CR between lines), never shown (no pointer; the game's font is A=$0A): COPYRIGHT 1983 1984 NAMCO LTD. ALL RIGHTS RESERVED / MAIN: KEI CROSS. / SOUND: UHOHOY OHNOGI. / ASSIST: EVEZOO END & HAL UDAGAWA. / TESTER: SHIDASHI YAMAMO"
 }
