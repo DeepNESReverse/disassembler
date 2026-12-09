@@ -1,0 +1,153 @@
+{
+  "game": "alfred-chicken",
+  "gaveUp": true,
+  "method": "static read of the ROM list at PRG $17D0A; the ending was not started (see NOTES.md)",
+  "read": "rom (not checked on screen)",
+  "pages": [],
+  "lines": [
+    "CAST",
+    "ALFRED CHICKEN",
+    "MR  PEKLES",
+    "MEKA  CHICKENS",
+    "BILLY EGG AND BROS",
+    "FLOELLA  CHICKEN",
+    "STUNTS BY:",
+    "MR PEKLES STUNTS INC",
+    "EXTRAS BY:",
+    "MEKA MONSTER INC",
+    "CREDITS:",
+    "ORIGINAL  GAME",
+    "AND CHARACTERS",
+    "CREATED  BY:",
+    "JASON MCGANN",
+    "PETE  TATTERSALL",
+    "NES  VERSION",
+    "PROGRAMMED BY:",
+    "JAMES  SMART",
+    "GRAPHICS BY:",
+    "PETE  TATTERSALL",
+    "WAYNE BILLINGHAM",
+    "MUSIC AND  SFX BY:",
+    "DAVID  WHITTAKER",
+    "SPECIAL THANKS",
+    "GO TO:",
+    "JOHN  COOK",
+    "BUCK  IRVING",
+    "JAMES THORNTON III",
+    "RICKY  SMART",
+    "SAMANTHA  BULL",
+    "CHRIS CARR",
+    "PHIL  AND JANE",
+    "STEVE BEDSER",
+    "AND:",
+    "EVERYONE  AT",
+    "TWILIGHT",
+    "DEDICATED TO",
+    "G.TOFT",
+    "I. FITTOCK",
+    "C.B.LAWRENCE",
+    "THANKS FOR",
+    "PLAYING."
+  ],
+  "roles": [
+    {
+      "role": "CAST",
+      "names": [
+        "ALFRED CHICKEN",
+        "MR  PEKLES",
+        "MEKA  CHICKENS",
+        "BILLY EGG AND BROS",
+        "FLOELLA  CHICKEN"
+      ]
+    },
+    {
+      "role": "STUNTS BY",
+      "names": [
+        "MR PEKLES STUNTS INC"
+      ]
+    },
+    {
+      "role": "EXTRAS BY",
+      "names": [
+        "MEKA MONSTER INC"
+      ]
+    },
+    {
+      "role": "CREDITS",
+      "names": []
+    },
+    {
+      "role": "ORIGINAL  GAME",
+      "names": [
+        "AND CHARACTERS"
+      ]
+    },
+    {
+      "role": "CREATED  BY",
+      "names": [
+        "JASON MCGANN",
+        "PETE  TATTERSALL"
+      ]
+    },
+    {
+      "role": "NES  VERSION",
+      "names": []
+    },
+    {
+      "role": "PROGRAMMED BY",
+      "names": [
+        "JAMES  SMART"
+      ]
+    },
+    {
+      "role": "GRAPHICS BY",
+      "names": [
+        "PETE  TATTERSALL",
+        "WAYNE BILLINGHAM"
+      ]
+    },
+    {
+      "role": "MUSIC AND  SFX BY",
+      "names": [
+        "DAVID  WHITTAKER"
+      ]
+    },
+    {
+      "role": "SPECIAL THANKS",
+      "names": []
+    },
+    {
+      "role": "GO TO",
+      "names": [
+        "JOHN  COOK",
+        "BUCK  IRVING",
+        "JAMES THORNTON III",
+        "RICKY  SMART",
+        "SAMANTHA  BULL",
+        "CHRIS CARR",
+        "PHIL  AND JANE",
+        "STEVE BEDSER"
+      ]
+    },
+    {
+      "role": "AND",
+      "names": [
+        "EVERYONE  AT",
+        "TWILIGHT"
+      ]
+    },
+    {
+      "role": "DEDICATED TO",
+      "names": [
+        "G.TOFT",
+        "I. FITTOCK",
+        "C.B.LAWRENCE",
+        "THANKS FOR",
+        "PLAYING."
+      ]
+    }
+  ],
+  "composer": [
+    "DAVID  WHITTAKER"
+  ]
+}
