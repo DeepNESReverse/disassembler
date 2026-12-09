@@ -1,0 +1,15 @@
+{
+  "game": "blues-brothers-the",
+  "none": true,
+  "method": "TAS 1390M played to its last frame (13208), then 6000 frames on (A and Start tapped from frame 300): the band screen only (the film's band, characters, not staff) and it stays; no staff roll; no credit word in the ROM",
+  "read": "by eye",
+  "endScreen": [
+    "THE BLUES BROTHERS",
+    "WELCOME TO THE BAND",
+    "YOU CAN REALLY PLAY THE BLUES.",
+    "BAND: BOB, CHRIS, ERIC, FLYNN, HUBERT, VINCENT."
+  ],
+  "pages": [],
+  "roles": [],
+  "composer": null
+}
