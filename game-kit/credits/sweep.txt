@@ -1,0 +1,154 @@
+## adventures-of-tom-sawyer  (0 hits)
+## alfred-chicken  (6 hits)
+  MUSIC     A=$41  x1   0x17ea3  AYNE.BILLINGHAM.........MUSIC.AND..SFX.BY....DAVID..WHITTAKER...
+  PROGRAM   A=$41  x1   0x17e40  .........NES..VERSION...PROGRAMMED.BY.....JAMES..SMART.........G
+  GRAPHIC   A=$41  x1   0x17e67  ...JAMES..SMART.........GRAPHICS.BY.....PETE..TATTERSALL...WAYNE
+  THANK     A=$41  x2   0x17ed9  ITTAKER.........SPECIAL.THANKS...GO.TO.....JOHN..COOK...BUCK..IR
+  SPECIAL   A=$41  x1   0x17ed1  AVID..WHITTAKER.........SPECIAL.THANKS...GO.TO.....JOHN..COOK...
+## alien-3  (8 hits)
+  MUSIC     A=$41  x1   0x1539b  N.NICOL.................MUSIC.AND.SOUND.EFFECTS....JEROEN.TEL...
+  SOUND     A=$41  x1   0x153a5  ..............MUSIC.AND.SOUND.EFFECTS....JEROEN.TEL.............
+  SOUND     A=$61  x1   0x15de7  MODE....LAY.TUNE....LAY.SOUND.I..RIES....XIT.F..................
+  PROGRAM   A=$41  x2   0x00037  DO.ENTERTAINMENT.SYSTEM.PROGRAMMED.BY.DARYL.BOWERS.FOR.PROBE.SOF
+  DESIGN    A=$41  x2   0x1528e  THE.GAME................DESIGN.AND.PRODUCTION.BY.PROBE.SOFTWARE.
+  PRODUCER  A=$41  x1   0x152c4  .SOFTWARE...............PRODUCER....JOE.BONAR..................P
+## bad-dudes  (8 hits)
+  SOUND     A=$0b  x1   0x0d429  ............M.IWASAKI...SOUNDS..............................S.SA
+  PROGRAM   A=$0b  x1   0x0d381  ............M.HONDA.....PROGRAMS............................N.KA
+  PRODUCER  A=$0b  x1   0x0d4d1  ............Y.NAKAMURA..PRODUCERS...........................T.KA
+  GRAPHIC   A=$0b  x2   0x0d309  ............T.WATANABE..GRAPHICS............................E.NA
+  THANK     A=$8b  x1   0x0d0d0  .............HEY.DUDES..THANKS.FOR.RESCUING.ME..LET.S.GO.FOR.A.B
+  THANK     A=$0b  x1   0x0d525  T.EBI...........SPECIAL.THANKS......K.ABEMATSU..M.IWAO......T.IS
+  SPECIAL   A=$0b  x1   0x0d51d  NNER....T.EBI...........SPECIAL.THANKS......K.ABEMATSU..M.IWAO..
+## battletoads-double-dragon  (0 hits)
+## battletoads  (0 hits)
+## blues-brothers-the  (0 hits)
+## chip-n-dale-s-rescue-rangers-2  (0 hits)
+## chip-n-dale-s-rescue-rangers  (1 hits)
+  THANK     A=$8a  x1   0x09b51  E.ALMOST.AT.THE.CASINO..THANKS.GUYS..I.KNEW.YOU.COULD.DO.IT..FAT
+## circus-charlie  (0 hits)
+## cliffhanger  (8 hits)
+  MUSIC     A=$41  x1   0x1fed4  PHICS.BY.R......L.......MUSIC.BY.M....C.........................
+  PROGRAM   A=$41  x1   0x1fe8e  T.MANAGER.M....T........PROGRAMMING.BY.M......E.......D....C....
+  PRODUCER  A=$41  x3   0x1fd32  Y.IMAGESOFT...EXECUTIVE.PRODUCER.R....R..........PRODUCER.M....A
+  GRAPHIC   A=$41  x1   0x1feb9  ...E.......D....C.......GRAPHICS.BY.R......L.......MUSIC.BY.M...
+  THANK     A=$41  x1   0x1ff0b  ................SPECIAL.THANKS.TO...A......T......R.....M.M.....
+  SPECIAL   A=$41  x1   0x1ff03  ........................SPECIAL.THANKS.TO...A......T......R.....
+## darkwing-duck  (0 hits)
+## defenders-of-dynatron-city  (9 hits)
+  MUSIC     A=$41  x2   0x3dcc4  RON.CITYPUBLISHED.BYJVC.MUSICAL.INDUSTRIES..INC.DESIGNED.AND.DEV
+  SOUND     A=$41  x1   0x3e72b  ES.MUSIC.BYGEORGE.SANGERSOUND.FX.ANDARRANGEMENTS.BYDAVE.WARHOLPR
+  PROGRAM   A=$41  x1   0x3e680  DDESIGNED.BYGARY.WINNICKPROGRAMMED.BYJOHN.VIFIANTOSHIYASU.MORITA
+  DESIGN    A=$41  x2   0x3dcdc  MUSICAL.INDUSTRIES..INC.DESIGNED.AND.DEVELOPED.BYLUCASFILM.GAMES
+  PRODUCER  A=$41  x1   0x3e776  LANI.STREICHEREXECUTIVE.PRODUCERSA.J..REDMERHOWARD.PHILLIPS...SO
+  THANK     A=$41  x1   0x3dc00  ATION.IS.A.WAY.OFLIFE...THANKS.TO.THE.EVILDR..MAYHEM..ONE.GROUP.
+  SPECIAL   A=$41  x1   0x3e2d6  STROY.ROBOSAURSSHOP.FOR.SPECIAL.ITEMSDESTROY.ATOM.ED.ANDCOLLECT.
+## demon-sword  (0 hits)
+## die-hard  (2 hits)
+  THANK     A=$61  x2   0x130b8  .SAFE.AND.ALIVE.........THANKS.TO.YOU...........................
+## dirty-harry  (1 hits)
+  MUSIC     A=$f6  x1   0x2b655  RJCJVYNCELRRKHKLGCEGHFDFMUSICEIPUQHCJTTHEHKNNICCHKIGIIKPNCDPWVQG
+## double-dragon-2  (7 hits)
+  SOUND     A=$d0  x1   0x1b05e  ..GRAPHIC.....K.MUKAI...SOUND....COMPOSED.BY......K.YAMANE..PROG
+  PROGRAM   A=$d0  x2   0x1afac  .............S.T.A.F.F..PROGRAMMED.BY......S.KUMAGAI.....K.SONOD
+  DESIGN    A=$d0  x1   0x1b002  .OBINATA..CHARACTER.....DESIGNED.BY......K.OGATA.....N.SAWADA..B
+  GRAPHIC   A=$d0  x1   0x1b048  ..K.KAI.....M.WATANABE..GRAPHIC.....K.MUKAI...SOUND....COMPOSED.
+  THANK     A=$d0  x1   0x1b0c6  ....H.SEKIMOTO..SPECIAL.THANKS.....T.ANDO....N.FUJITA....M.KIDO.
+  SPECIAL   A=$d0  x1   0x1b0be  TED.BY......H.SEKIMOTO..SPECIAL.THANKS.....T.ANDO....N.FUJITA...
+## double-dragon-3  (4 hits)
+  SOUND     A=$41  x1   0x1f55c  MER.....SATO...SHIN.....SOUND.....INOUE...NAZAKI...HIRARIN...KAM
+  PROGRAM   A=$41  x1   0x1f53d  I...ANDO.L.KATAGIRI.....PROGRAMMER.....SATO...SHIN.....SOUND....
+  DESIGN    A=$41  x1   0x1f50e  ONES.OF.POWER......GAME.DESIGN.....SAWADA...YOSI...ANDO.L.KATAGI
+  THANK     A=$41  x1   0x1f58a  KI...HIRARIN...KAME.....THANKS.....OSUMI...HIRABAYASHI...ISHIDA.
+## double-dragon  (1 hits)
+  PRESENTED A=$d0  x1   0x03b7e  EGAMI..POINT.HIRASAWA...PRESENTED.BY............................
+## ducktales-2  (0 hits)
+## ducktales  (1 hits)
+  THANK     A=$0a  x1   0x13918  NAPPED..SAVE.HIM.PLEASE.THANKS.UNCLE.SCR..GE..GUESS.WHAT..THIS.H
+## fist-of-the-north-star  (6 hits)
+  MUSIC     A=$0b  x1   0x1561c  ASUHIDE.SAKAKURA.YXGAME.MUSIC.Y.J.WALK.MITSUYASU.V.........V....
+  PROGRAM   A=$0b  x1   0x155e1  OTO.HIGA.X.NAOMI.SATO.X.PROGRAMMER.X.MASAHIRO.YOSHIHARA.X.YASUHI
+  DESIGN    A=$0b  x2   0x15595  YOSHIHIKO.TAKEDA.W.GAME.DESIGNER.W.KENICHI.SUZUKI.XXCHARACTER.DE
+  PRODUCER  A=$0b  x2   0x15532  X.......X...V.EXECUTIVE.PRODUCER.V.MIKI.HIRAO.W.PRODUCER.WZSHUIC
+## front-line  (0 hits)
+## gyrodine  (0 hits)
+## jackie-chan-s-action-kung-fu  (12 hits)
+  SOUND     A=$41  x1   0x03f3c  ....F...............F...SOUND.DESIGN...SINKON.KIYOSHI.....N.....
+  PROGRAM   A=$41  x2   0x057e1  ....................M...PROGRAM.......TOSHI.SAN.................
+  DESIGN    A=$41  x6   0x01f23  ...............P...GAME.DESIGN...DIONYSUS.HAL...................
+  PRESENTED A=$41  x1   0x01f69  ........................PRESENTED.BY.HUDSON.....................
+  THANK     A=$41  x1   0x07f8e  ............I...SPECIAL.THANKS...OH.CHAN........................
+  SPECIAL   A=$41  x1   0x07f86  ....................I...SPECIAL.THANKS...OH.CHAN................
+## menace-beach  (3 hits)
+  PROGRAM   A=$41  x1   0x0b06e  ........................PROGRAMMING.....VANCE.KOZIK.............
+  GRAPHIC   A=$41  x1   0x0b09f  IK......................GRAPHICS..........NINA..................
+  THANK     A=$41  x1   0x0f91f  GE.TIME.....I.D.LIKE.TO.THANK.THE.FOLLOWING..GOOFBALLS.FOR.BEING
+## mighty-final-fight  (10 hits)
+  STAFF     A=$10  x1   0x12966  ........AND..CAPCOM.ALL.STAFF.....THANK.YOU........FOR.....YOUR.
+  SOUND     A=$10  x1   0x128de  ..ARNIE.......MAMIMU....SOUND.COMPOSE........SETSUO........YUKO.
+  PROGRAM   A=$10  x1   0x12820  LANNER.........K.O......PROGRAMMER.........CHIPS.......EACUM....
+  DESIGN    A=$10  x2   0x1285b  M.......NIWANO...OBJECT.DESIGNER.......ARASHI.KAI.....TSUBO.PI..
+  PRESENTED A=$10  x1   0x12997  ..FOR.....YOUR.PLAYING..PRESENTED.BY.CAPCOM...L..Y.............Q
+  THANK     A=$10  x2   0x12911  ........YUKO....SPECIAL.THANKS.......MANASHI.......USHI......BLA
+  SPECIAL   A=$10  x2   0x0a409  ...RELAX..JESSICA.IS.MY.SPECIAL......GUEST.......SHE.IS.IN.THE.N
+## predator  (0 hits)
+## punisher-the  (2 hits)
+  PROGRAM   A=$41  x1   0x1e53f  ........................PROGRAMMING.BY.JAMIE.RIVETT.............
+  SPECIAL   A=$41  x1   0x13c63  RACY.IS.IMPORTANT...FOR.SPECIAL.BONUSES...IN.SEWERS.SOME.WALLS..
+## raid-2020  (0 hits)
+## river-city-ransom  (12 hits)
+  STAFF     A=$90  x1   0x1bbc3  ........................STAFF...........PROGRAMMED.BY........TOM
+  SOUND     A=$da  x1   0x05143  ............HAT....LICK.SOUNDS.DUMBER.THAN..IMON.............HUT
+  SOUND     A=$90  x2   0x1bc9e  .......K.TOHGOH.........SOUND.COMPOSED.BY..........K.SAWA.......
+  PROGRAM   A=$90  x2   0x1bbd3  ........STAFF...........PROGRAMMED.BY........TOMMY.TANI.........
+  DESIGN    A=$90  x3   0x1bc38  IN............CHARACTER.DESIGNED.BY........M.SHIROTO...........B
+  THANK     A=$da  x1   0x0f5c7  .HUGGED..AND.KNELT.DOWN.THANKED.FERMERS.DEEPLY........HAT...Y.BO
+  THANK     A=$90  x1   0x1bd32  .MUKAI..........SPECIAL.THANKS.........S.SAITO...........M.OHATA
+  SPECIAL   A=$90  x1   0x1bd2a  .......K.MUKAI..........SPECIAL.THANKS.........S.SAITO..........
+## robocop-3  (1 hits)
+  DESIGN    A=$41  x1   0x17c6c  L.RIGHTS.RESERVED....TM.DESIGNATES.A.TRADEMARK.OF..ORION.PICTURE
+## simpsons-the-bart-vs-the-world  (0 hits)
+## sky-shark  (60 hits)
+  MUSIC     A=$0a  x30  0x008f0  BDPROGRAMMER.DHARTIST.CLMUSICIAN....SPRESS.START.TO.BEGIN....EST
+  PROGRAM   A=$0a  x30  0x008da  ........O....W..W.....BDPROGRAMMER.DHARTIST.CLMUSICIAN....SPRESS
+## spelunker  (1 hits)
+  GRAPHIC   A=$3a  x1   0x058a8  ..................MICRO.GRAPHIC.IMAGE.....................IREM.C
+## super-mario-bros  (2 hits)
+  THANK     A=$0a  x2   0x00d67  F..G....Y.MF..K.FQ.....GTHANK.YOU.MARIO....GTHANK.YOU.LUIGI....M
+## teenage-mutant-ninja-turtles-2  (12 hits)
+  STAFF     A=$41  x1   0x27550  ...............T.M.N.T..STAFF.......................DIRECTOR....
+  MUSIC     A=$41  x1   0x27667  ........Y.MANNO.........MUSIC.DESIGN.......K.NAKAMURA...........
+  SOUND     A=$41  x1   0x27643  NT.....K.FUJIOKA........SOUND.DESIGN........Y.MANNO.........MUSI
+  PROGRAM   A=$41  x2   0x27591  .....H.TOYODA......MAIN.PROGRAMMER.....K.YA.MASHITA......SUB.PRO
+  DESIGN    A=$41  x5   0x275df  .SHIBATA......CHARACTER.DESIGN......J.MARUO........VISUAL.DESIGN
+  DIRECTOR  A=$41  x1   0x2756c  F.......................DIRECTOR..........H.TOYODA......MAIN.PRO
+  PRESENTED A=$41  x1   0x2769b  A.......................PRESENTED.BY.........ULTRA..............
+## teenage-mutant-ninja-turtles-3  (11 hits)
+  STAFF     A=$90  x1   0x17668  ........................STAFF..PROGRAMED.BY..SATOSHI.KISHIWADA..
+  SOUND     A=$90  x2   0x176f6  .EGUCHI..TETSUYA.SATOU..SOUND.DESIGNED.BY..YUICHI.SAKAKURA..TOMO
+  PROGRAM   A=$90  x1   0x1766f  .................STAFF..PROGRAMED.BY..SATOSHI.KISHIWADA..TAKASHI
+  DESIGN    A=$90  x3   0x176ba  UHIRO.YAMAMOTO..GRAPHIC.DESIGNED.BY..YASUJI.TERADA..TETSUROU.EGU
+  GRAPHIC   A=$90  x1   0x176b2  NDO..YASUHIRO.YAMAMOTO..GRAPHIC.DESIGNED.BY..YASUJI.TERADA..TETS
+  PRESENTED A=$90  x1   0x1778a  DIRECTED.BY.............PRESENTED.BY.................THANK.YOU.F
+  THANK     A=$90  x2   0x1353a  ..............X.........THANK.YOU..........LOOK...ISN.T..THAT.KR
+## teenage-mutant-ninja-turtles  (2 hits)
+  THANK     A=$10  x2   0x13dc4  S.BACK.TO.HUMAN.FORM..S.THANKS..YOU.GUYS.S.HAVE.EXCELLED.MY.S.SK
+## terminator-2-judgment-day  (12 hits)
+  PROGRAM   A=$39  x4   0x054d8  RELS...........SEARCH...PROGRAM.LOCATE...AND...DEPOSIT........BA
+  PROGRAM   A=$0a  x5   0x07b84  OFTWARE.CREATIONS.LTD...PROGRAMMER...STEPHEN.RUDDY....SOFTWARE.C
+  PROGRAM   A=$41  x3   0x07c85  OFTWARE.CREATIONS.LTD...PROGRAMMER...STEPHEN.RUDDY....SOFTWARE.C
+## terminator-the  (0 hits)
+## thexder  (1 hits)
+  PROGRAM   A=$de  x1   0x010ac  ........................PROGRAMMED.BY.MOTO.KANAYAMA.SHOJI.SATOH.
+## tiny-toon-adventures  (11 hits)
+  STAFF     A=$41  x1   0x02c13  S.......................STAFF....................CHIEF.DIRECTOR.
+  SOUND     A=$41  x1   0x02d20  FUKUDA..................SOUND.DESIGNERS.................JUN.FUNA
+  PROGRAM   A=$41  x1   0x02c70  ...................MAIN.PROGRAMMER................YUJI.SHIBATA..
+  DESIGN    A=$41  x3   0x02cae  ..............CHARACTER.DESIGNER...........KAZUMICHI.ISHIHARA...
+  DIRECTOR  A=$41  x1   0x02c32  ..................CHIEF.DIRECTOR............KAZUYUKI.YAMASHITA..
+  PRESENTED A=$41  x1   0x02e18  ........................PRESENTED................BY.............
+  THANK     A=$41  x2   0x02d9a  ................SPECIAL.THANKS...............KENJI.SHIMOIDE.....
+  SPECIAL   A=$41  x1   0x02d92  O.MINAMI................SPECIAL.THANKS...............KENJI.SHIMO
+## total-recall  (0 hits)
+## xevious  (1 hits)
+  SOUND     A=$41  x1   0x07f73  ERVED..MAIN..KEI.CROSS..SOUND..UHOHOY.OHNOGI.ASSIST..EVEZOO.END.
