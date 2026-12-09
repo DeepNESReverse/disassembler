@@ -22,8 +22,10 @@
   подпись ASCII: MAIN KEI CROSS, SOUND UHOHOY OHNOGI, ASSIST EVEZOO END & HAL UDAGAWA, TESTER SHIDASHI YAMAMO.
   Gyrodine — в ROM нет текста, кроме надписей счёта. Simpsons — текст сжат (таблица $E59C); два простых обрывка
   «CHRISTINE» и «ROBERT, SCOTT, VICTOR» не объяснены, скрытый экран не исключён.
-- **Скрытые подписи, игрой не показываемые:** Terminator 2 (Stephen Ruddy, Software Creations), Xevious (Namco).
-  На сайт не шли — можно показать отдельным блоком, решение пользователя.
+- **Скрытое в картридже — отдельным блоком главы (решение пользователя 2026-12-09):** Terminator 2 (подпись
+  Software Creations, Stephen Ruddy), Xevious (подпись Namco: KEI CROSS, UHOHOY OHNOGI…), Double Dragon (неиспользуемый
+  свиток с прозвищами Technos). Поле `hidden` в credits.json, блок «Hidden in the cartridge»; глав Credits на
+  локальном xrom теперь 22.
 
 ## Самый дешёвый универсальный путь
 
