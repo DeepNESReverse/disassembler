@@ -7,7 +7,7 @@
 Пользователь сузил проход до игр, которые реально на xrom (`origin/main`): 34 из 45 папок. Плюс Double Dragon II —
 первая игра, сделанная до сужения; её запись в games.ts ещё не выложена, глава ждёт вместе с игрой.
 
-- **С титрами, выложено главой Credits на локальный xrom — 18:** Alien 3, Bad Dudes, Cliffhanger, Defenders of
+- **С титрами, выложено главой Credits на локальный xrom — 19:** Alfred Chicken, Alien 3, Bad Dudes, Cliffhanger, Defenders of
   Dynatron City, Dirty Harry, Double Dragon III, Fist of the North Star, Jackie Chan's Action Kung Fu, Menace Beach,
   Mighty Final Fight, The Punisher, Raid 2020, Sky Shark, TMNT II, TMNT III, The Terminator, Thexder, Tiny Toon
   Adventures. Коммит на игру в xrom и в `~/disassembler`, ничего не запушено.
@@ -15,10 +15,15 @@
   Front Line, Gyrodine, Predator, Simpsons: Bart vs. the World, Spelunker, Super Mario Bros., Total Recall, Xevious.
   Плюс RoboCop 3 (лишь имена по умолчанию в таблице рекордов) и Circus Charlie («BY SOFT PRO» на титуле) — на сайт
   не пошли.
-- **Сдались — 3:** Double Dragon (полный список в ROM, банк 0 $BBBE, вызывающий не найден), Alfred Chicken (список
-  ASCII в ROM прочитан, экран не запущен), Adventures of Tom Sawyer (TAS не идёт дальше кадра 3 277).
-- Не до конца проверены «нет»: Gyrodine и Xevious — вывод по устройству игры (бесконечные стрелялки), пок не
-  пробовали; Simpsons — текст сжат, скрытый ролл за неизвестной кнопкой не исключён.
+- **Второй заход (основная сессия):** Alfred Chicken — найден (пок состояния `$072C = 18`, выложен). Double Dragon —
+  свиток титров в картридже есть (US, Japan, Europe), но его не вызывает ничто; вызванный вручную идёт на экране
+  титула без текста — не выложен, решение пользователя. Adventures of Tom Sawyer — титров нет (кодировка TAS до
+  конца: «The End» и таблица времени; после таблицы не проверено). Xevious — нет на экране, но в ROM скрытая
+  подпись ASCII: MAIN KEI CROSS, SOUND UHOHOY OHNOGI, ASSIST EVEZOO END & HAL UDAGAWA, TESTER SHIDASHI YAMAMO.
+  Gyrodine — в ROM нет текста, кроме надписей счёта. Simpsons — текст сжат (таблица $E59C); два простых обрывка
+  «CHRISTINE» и «ROBERT, SCOTT, VICTOR» не объяснены, скрытый экран не исключён.
+- **Скрытые подписи, игрой не показываемые:** Terminator 2 (Stephen Ruddy, Software Creations), Xevious (Namco).
+  На сайт не шли — можно показать отдельным блоком, решение пользователя.
 
 ## Самый дешёвый универсальный путь
 
@@ -45,7 +50,7 @@
 | Sky Shark | MUSICIAN | TIM FOLLIN |
 | TMNT II | MUSIC DESIGN | K.NAKAMURA |
 | Double Dragon II (не выложена) | SOUND COMPOSED BY | K.YAMANE |
-| Alfred Chicken (не снято) | MUSIC AND SFX BY | DAVID WHITTAKER |
+| Alfred Chicken | MUSIC AND SFX BY | DAVID WHITTAKER |
 
 Только роль «sound» (у Konami, Technos, Data East, Hudson так подписаны композиторы; глава показывает их строкой
 «The sound, by the cartridge's own credits»): Tiny Toon — JUN FUNAHASHI, MASAE NAKASHIMA, SATOKO MINAMI; TMNT III —
@@ -53,7 +58,7 @@ YUICHI SAKAKURA, TOMOYA TOMITA, KOUZOU NAKAMURA; Bad Dudes — M.IWASAKI, S.SAKA
 I.UCHIDA; Jackie Chan — SINKON KIYOSHI; Double Dragon III — INOUE NAZAKI, HIRARIN KAME.
 
 На xrom стоит композитор, титры его не называют (по гибкому правилу 2026-12-09 — остаётся, если так пишут люди):
-Super Mario Bros. (Koji Kondo), Circus Charlie (Shinya Sakamoto), Xevious (Yuriko Keino), Raid 2020 (Dan Burke;
+Super Mario Bros. (Koji Kondo), Circus Charlie (Shinya Sakamoto), Xevious (Yuriko Keino, arranged by Nobuyuki Ohnogi — скрытая подпись в ROM называет SOUND: UHOHOY OHNOGI), Raid 2020 (Dan Burke;
 титры: «a Waung and Burke production»), The Punisher (Gavan Anderson and Tania Smith — оба среди «THE PUNISHERS»
 без ролей).
 
@@ -65,8 +70,8 @@ Super Mario Bros. (Koji Kondo), Circus Charlie (Shinya Sakamoto), Xevious (Yurik
 
 | Игра | Итог | На сайте | Музыка по титрам | Как запущено |
 |---|---|---|---|---|
-| adventures-of-tom-sawyer | сдался | — | — | title attract watched 5 000 frames (static title, 'Seta USA' copyright line only); TAS 6386M's own encode (… |
-| alfred-chicken | сдался | — | DAVID  WHITTAKER | static read of the ROM list at PRG $17D0A; the ending was not started (see NOTES.md) |
+| adventures-of-tom-sawyer | нет | — | — | the TAS's own encode watched to its end (the FCEUX replay desyncs at frame 3 277): the dragon, Tom and Beck… |
+| alfred-chicken | 8 стр. | да | DAVID WHITTAKER | poke at the main loop ($C728, the level running): $072C = 18 (the ending state, a far call of $ABDC), $D1 =… |
 | alien-3 | 29 стр. | да | JEROEN TEL | poke at the level-card loop: $A8 = 11 and PC = $E272 at the first $E077 — the ending scenes (bonus, ticker)… |
 | bad-dudes | 15 стр. | да | — | end of the TAS: run to movie frame 48401 (state-cache) and press nothing; the game plays the ending and the… |
 | blues-brothers-the | нет | — | — | TAS 1390M played to its last frame (13208), then 6000 frames on (A and Start tapped from frame 300): the ba… |
@@ -76,7 +81,7 @@ Super Mario Bros. (Koji Kondo), Circus Charlie (Shinya Sakamoto), Xevious (Yurik
 | demon-sword | нет | — | — | poke $44 = $85 at the stage loop ($DE6F, frame 500) → dispatch entry 5 = the ending ($DF1A, script $5A); wa… |
 | die-hard | нет | — | — | ROM text search + the ending played on past the TAS (src/experiments/after-end.ts, runs/after-end: frames 6… |
 | dirty-harry | 2 стр. | да | STEVEN SAMLER, ELLIOT DELMAN | none needed: the attract loop from power-on shows the legal page (frame ~868) and the credits page (frame ~… |
-| double-dragon | сдался | — | — | step 1 found the staff roll text in the ROM (file 0x3A7A-0x3B87, A=$D0), the scroller code at $BBBE (PRG ba… |
+| double-dragon | не используется | — | — | never called by the game (no caller in the USA, Japan or Europe cartridge); called by hand it runs but the … |
 | double-dragon-2 | 4 стр. | ждёт игру | K.YAMANE | poke at the mode dispatch: $35 /= 1 when the main thread first reaches $EDF2 after the title |
 | double-dragon-3 | 4 стр. | да | — | end of the TAS: run to movie frame 36286 (state-cache) and press nothing; the game plays the epilogue and t… |
 | fist-of-the-north-star | 1 стр. | да | J-WALK MITSUYASU | poke at the main loop: $6B /= $40 and $EE = last stage − 1 (7, or 6 when $FF != 0) when the loop first reac… |
@@ -99,5 +104,5 @@ Super Mario Bros. (Koji Kondo), Circus Charlie (Shinya Sakamoto), Xevious (Yurik
 | thexder | 1 стр. | да | — | jump: power on, 400 frames of title, then call the staff screen routine $8FA7 (push a return, PC = $8FA7) a… |
 | tiny-toon-adventures | 5 стр. | да | — | poke at the mode dispatch: $4C = $10, $05BA = 0 when the NMI first reaches $D5BB in mode 5 (after the title) |
 | total-recall | нет | — | — | TAS played to its last frame (17195) and 3500 frames on with Start tapped: only the ending story text, then… |
-| xevious | нет | — | — | title and attract mode watched 6 000 frames from power-on (copyright line only); no TAS exists; endless sho… |
+| xevious | нет | — | — | every string of the ROM in the game's font (A=$0A) and in ASCII listed: the screen's words and a hidden ASC… |
 | terminator-2-judgment-day | нет | — | — | экрана нет; скрытая подпись Software Creations (Stephen Ruddy) в ROM |
