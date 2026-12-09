@@ -1,0 +1,149 @@
+{
+  "game": "double-dragon-2",
+  "method": "poke at the mode dispatch: $35 |= 1 when the main thread first reaches $EDF2 after the title",
+  "trigger": {
+    "pokes": [
+      {
+        "address": "$35",
+        "or": "$01",
+        "at": "exec $EDF2"
+      }
+    ],
+    "frames": 6192,
+    "pokedOnFrame": 687,
+    "staffOnFrame": 3612
+  },
+  "read": "nametable",
+  "encoding": "A=$D0 (A..Z consecutive), \".\"=$F6, \"<\"=$FD, \">\"=$FE, space=$00; text $FF-ended; pages listed at $B11F (PRG bank 13 at $A000)",
+  "pages": [
+    {
+      "frame": 4220,
+      "png": "page-1.png",
+      "lines": [
+        "S T A F F",
+        "<PROGRAMMED BY>",
+        "S.KUMAGAI",
+        "K.SONODA",
+        "G.FUKUHARA",
+        "T.OBINATA"
+      ]
+    },
+    {
+      "frame": 4877,
+      "png": "page-2.png",
+      "lines": [
+        "<CHARACTER",
+        "DESIGNED BY>",
+        "K.OGATA",
+        "N.SAWADA",
+        "<B.G.",
+        "DESIGNED BY>",
+        "K.KAI",
+        "M.WATANABE"
+      ]
+    },
+    {
+      "frame": 5533,
+      "png": "page-3.png",
+      "lines": [
+        "<GRAPHIC",
+        "DESIGNED BY>",
+        "K.MUKAI",
+        "<SOUND",
+        "COMPOSED BY>",
+        "K.YAMANE",
+        "<SOUND",
+        "PROGRAMMED BY>",
+        "M.HIRASAWA",
+        "<DIRECTED BY>",
+        "H.SEKIMOTO"
+      ]
+    },
+    {
+      "frame": 6191,
+      "png": "page-4.png",
+      "lines": [
+        "<SPECIAL THANKS>",
+        "T.ANDO",
+        "N.FUJITA",
+        "M.KIDO",
+        "K.KISHIMOTO",
+        "<SPECIAL THANKS>",
+        "M.SHIROTO",
+        "W.LITTLE",
+        "M.YOSHIDA",
+        "S.TAMAI"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "PROGRAMMED BY",
+      "names": [
+        "S.KUMAGAI",
+        "K.SONODA",
+        "G.FUKUHARA",
+        "T.OBINATA"
+      ]
+    },
+    {
+      "role": "CHARACTER DESIGNED BY",
+      "names": [
+        "K.OGATA",
+        "N.SAWADA"
+      ]
+    },
+    {
+      "role": "B.G. DESIGNED BY",
+      "names": [
+        "K.KAI",
+        "M.WATANABE"
+      ]
+    },
+    {
+      "role": "GRAPHIC DESIGNED BY",
+      "names": [
+        "K.MUKAI"
+      ]
+    },
+    {
+      "role": "SOUND COMPOSED BY",
+      "names": [
+        "K.YAMANE"
+      ]
+    },
+    {
+      "role": "SOUND PROGRAMMED BY",
+      "names": [
+        "M.HIRASAWA"
+      ]
+    },
+    {
+      "role": "DIRECTED BY",
+      "names": [
+        "H.SEKIMOTO"
+      ]
+    },
+    {
+      "role": "SPECIAL THANKS",
+      "names": [
+        "T.ANDO",
+        "N.FUJITA",
+        "M.KIDO",
+        "K.KISHIMOTO"
+      ]
+    },
+    {
+      "role": "SPECIAL THANKS",
+      "names": [
+        "M.SHIROTO",
+        "W.LITTLE",
+        "M.YOSHIDA",
+        "S.TAMAI"
+      ]
+    }
+  ],
+  "composer": [
+    "K.YAMANE"
+  ]
+}
