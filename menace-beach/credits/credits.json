@@ -1,0 +1,38 @@
+{
+  "game": "menace-beach",
+  "method": "the title screen: power on, no input, 400 frames (the credits box is on the title nametable); no staff roll or ending reached",
+  "trigger": {
+    "frames": 400,
+    "note": "no pokes, no buttons"
+  },
+  "read": "nametable",
+  "encoding": "ASCII tiles in rows 17-25 of nametable 0, $D2 = blank, $2F = ©; PRG file 0x0B06E",
+  "pages": [
+    {
+      "frame": 400,
+      "png": "page-1.png",
+      "lines": [
+        "PROGRAMMING",
+        "VANCE KOZIK",
+        "GRAPHICS",
+        "NINA",
+        "©1990 COLOR DREAMS"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "PROGRAMMING",
+      "names": [
+        "VANCE KOZIK"
+      ]
+    },
+    {
+      "role": "GRAPHICS",
+      "names": [
+        "NINA"
+      ]
+    }
+  ],
+  "composer": null
+}
