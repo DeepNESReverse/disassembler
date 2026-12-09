@@ -1,0 +1,8 @@
+{
+  "game": "simpsons-the-bart-vs-the-world",
+  "none": true,
+  "method": "TAS 6760M played to its last frame (36286), then 12000 frames on (A and Start tapped from frame 5300): the game's own ending (Krusty's count, the sponsors Burns and Smithers congratulate Bart) and a last looping picture; no staff roll; no credit word in the ROM (text compressed)",
+  "pages": [],
+  "roles": [],
+  "composer": null
+}
