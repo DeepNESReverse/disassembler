@@ -1,0 +1,53 @@
+{
+  "game": "punisher-the",
+  "method": "jump to the ending routine $E63A (S=$FF) from the title wait loop $E862 after frame 400; the credit page is drawn by $90F0",
+  "trigger": {
+    "jump": {
+      "pc": "$E63A",
+      "sp": "$FF",
+      "at": "exec $E862, frame > 400"
+    },
+    "frames": 3375,
+    "jumpedOnFrame": 401,
+    "pageWaitsOnFrame": 3335
+  },
+  "read": "nametable",
+  "encoding": "tile $01-$1A = A-Z, $34 = space; the page is a PPU stream at $B87A (PRG bank 13): count+bytes or $80+count runs",
+  "pages": [
+    {
+      "frame": 3375,
+      "png": "page-1.png",
+      "lines": [
+        "THE PUNISHERS:",
+        "JAMIE RIVETT",
+        "RUSSEL COMTE",
+        "EVE MARKS",
+        "GREGG BARNETT",
+        "HOLGER LIEBNITZ",
+        "TANIA SMITH",
+        "GRANT ARTHUR",
+        "ANN DAVIE",
+        "GAVAN ANDERSON",
+        "PAUL KIDD"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "THE PUNISHERS",
+      "names": [
+        "JAMIE RIVETT",
+        "RUSSEL COMTE",
+        "EVE MARKS",
+        "GREGG BARNETT",
+        "HOLGER LIEBNITZ",
+        "TANIA SMITH",
+        "GRANT ARTHUR",
+        "ANN DAVIE",
+        "GAVAN ANDERSON",
+        "PAUL KIDD"
+      ]
+    }
+  ],
+  "composer": null
+}
