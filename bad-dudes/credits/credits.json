@@ -1,0 +1,195 @@
+{
+  "game": "bad-dudes",
+  "method": "end of the TAS: run to movie frame 48401 (state-cache) and press nothing; the game plays the ending and the roll by itself",
+  "trigger": {
+    "tasFrame": 48401,
+    "frames": 8626,
+    "note": "no pokes, no buttons after the movie"
+  },
+  "read": "nametable",
+  "encoding": "A-Z = tile $0B-$24, \".\" $29, \",\" $2A, space $D0; PRG file 0x0D2F0: rows of 32 tiles; the roll writes a block into nametable 1 rows 6-8",
+  "pages": [
+    {
+      "frame": 50549,
+      "png": "page-1.png",
+      "lines": [
+        "T.WATANABE",
+        "GRAPHICS",
+        "E.NAKATSU"
+      ]
+    },
+    {
+      "frame": 51034,
+      "png": "page-2.png",
+      "lines": [
+        "GRAPHICS | T.NAMIKI"
+      ]
+    },
+    {
+      "frame": 51455,
+      "png": "page-3.png",
+      "lines": [
+        "M.HONDA",
+        "PROGRAMS",
+        "N.KAWAMOTO"
+      ]
+    },
+    {
+      "frame": 51908,
+      "png": "page-4.png",
+      "lines": [
+        "K.ASAHARA",
+        "PROGRAMS",
+        "K.TSUCHIDA"
+      ]
+    },
+    {
+      "frame": 52361,
+      "png": "page-5.png",
+      "lines": [
+        "T.URATA",
+        "PROGRAMS",
+        "K.SIMIADA"
+      ]
+    },
+    {
+      "frame": 52814,
+      "png": "page-6.png",
+      "lines": [
+        "M.IWASAKI",
+        "SOUNDS",
+        "S.SAKAI"
+      ]
+    },
+    {
+      "frame": 53267,
+      "png": "page-7.png",
+      "lines": [
+        "T.MIURA",
+        "SOUNDS",
+        "Y.SUZUKI"
+      ]
+    },
+    {
+      "frame": 53720,
+      "png": "page-8.png",
+      "lines": [
+        "Y.TAKAHAMA",
+        "SOUNDS",
+        "I.UCHIDA"
+      ]
+    },
+    {
+      "frame": 54173,
+      "png": "page-9.png",
+      "lines": [
+        "Y.NAKAMURA",
+        "PRODUCERS",
+        "T.KANEYASU"
+      ]
+    },
+    {
+      "frame": 54658,
+      "png": "page-10.png",
+      "lines": [
+        "PLANNER | T.EBI"
+      ]
+    },
+    {
+      "frame": 55111,
+      "png": "page-11.png",
+      "lines": [
+        "SPECIAL THANKS"
+      ]
+    },
+    {
+      "frame": 55532,
+      "png": "page-12.png",
+      "lines": [
+        "K.ABEMATSU | M.IWAO",
+        "T.ISIRO | H.NAKAMOTO"
+      ]
+    },
+    {
+      "frame": 55985,
+      "png": "page-13.png",
+      "lines": [
+        "T.SAHARA | M.WATANABE",
+        "K.SATO | H.OISHI"
+      ]
+    },
+    {
+      "frame": 56470,
+      "png": "page-14.png",
+      "lines": [
+        "DATA EAST USA, INC."
+      ]
+    },
+    {
+      "frame": 57027,
+      "png": "page-15.png",
+      "lines": [
+        "THE END"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "GRAPHICS",
+      "names": [
+        "T.WATANABE",
+        "E.NAKATSU",
+        "T.NAMIKI"
+      ]
+    },
+    {
+      "role": "PROGRAMS",
+      "names": [
+        "M.HONDA",
+        "N.KAWAMOTO",
+        "K.ASAHARA",
+        "K.TSUCHIDA",
+        "T.URATA",
+        "K.SIMIADA"
+      ]
+    },
+    {
+      "role": "SOUNDS",
+      "names": [
+        "M.IWASAKI",
+        "S.SAKAI",
+        "T.MIURA",
+        "Y.SUZUKI",
+        "Y.TAKAHAMA",
+        "I.UCHIDA"
+      ]
+    },
+    {
+      "role": "PRODUCERS",
+      "names": [
+        "Y.NAKAMURA",
+        "T.KANEYASU"
+      ]
+    },
+    {
+      "role": "PLANNER",
+      "names": [
+        "T.EBI"
+      ]
+    },
+    {
+      "role": "SPECIAL THANKS",
+      "names": [
+        "K.ABEMATSU",
+        "M.IWAO",
+        "T.ISIRO",
+        "H.NAKAMOTO",
+        "T.SAHARA",
+        "M.WATANABE",
+        "K.SATO",
+        "H.OISHI"
+      ]
+    }
+  ],
+  "composer": null
+}
