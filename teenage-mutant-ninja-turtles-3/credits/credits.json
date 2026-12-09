@@ -1,0 +1,119 @@
+{
+  "game": "teenage-mutant-ninja-turtles-3",
+  "method": "end of the TAS: run to movie frame 97137 (state-cache) and press nothing; the game plays the ending, the cast and the staff roll by itself",
+  "trigger": {
+    "tasFrame": 97137,
+    "frames": 9785,
+    "note": "no pokes, no buttons after the movie"
+  },
+  "read": "nametable (text); the director’s name and the Konami logo are tile pictures, read by eye",
+  "encoding": "A-Z = tile $90-$A9, space $00, \".\" $AB, quote $B5; PRG file 0x17667: items `col text 20`",
+  "pages": [
+    {
+      "frame": 103527,
+      "png": "page-1.png",
+      "lines": [
+        "STAFF"
+      ]
+    },
+    {
+      "frame": 104218,
+      "png": "page-2.png",
+      "lines": [
+        "PROGRAMED BY",
+        "SATOSHI KISHIWADA",
+        "TAKASHI KONDO",
+        "YASUHIRO YAMAMOTO",
+        "GRAPHIC DESIGNED BY"
+      ]
+    },
+    {
+      "frame": 104914,
+      "png": "page-3.png",
+      "lines": [
+        "YASUJI TERADA",
+        "TETSUROU EGUCHI",
+        "TETSUYA SATOU",
+        "MASAAKI KISHIMOTO",
+        "FUMIMASA KATAKAMI",
+        "SOUND DESIGNED BY",
+        "YUICHI SAKAKURA",
+        "TOMOYA TOMITA",
+        "KOUZOU NAKAMURA"
+      ]
+    },
+    {
+      "frame": 105609,
+      "png": "page-4.png",
+      "lines": [
+        "VISUAL DESIGNED BY",
+        "HIROMI SUMIDA",
+        "HIROKO FUNABIKI",
+        "DIRECTED BY"
+      ]
+    },
+    {
+      "frame": 106305,
+      "png": "page-5.png",
+      "lines": [
+        "\" THANK YOU FOR",
+        "YOUR PLAYING. \""
+      ]
+    },
+    {
+      "frame": 106922,
+      "png": "page-6.png",
+      "lines": [
+        "PRESENTED BY"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "PROGRAMED BY",
+      "names": [
+        "SATOSHI KISHIWADA",
+        "TAKASHI KONDO",
+        "YASUHIRO YAMAMOTO"
+      ]
+    },
+    {
+      "role": "GRAPHIC DESIGNED BY",
+      "names": [
+        "YASUJI TERADA",
+        "TETSUROU EGUCHI",
+        "TETSUYA SATOU",
+        "MASAAKI KISHIMOTO",
+        "FUMIMASA KATAKAMI"
+      ]
+    },
+    {
+      "role": "SOUND DESIGNED BY",
+      "names": [
+        "YUICHI SAKAKURA",
+        "TOMOYA TOMITA",
+        "KOUZOU NAKAMURA"
+      ]
+    },
+    {
+      "role": "VISUAL DESIGNED BY",
+      "names": [
+        "HIROMI SUMIDA",
+        "HIROKO FUNABIKI"
+      ]
+    },
+    {
+      "role": "DIRECTED BY",
+      "names": [
+        "くうねるあそぶ"
+      ]
+    },
+    {
+      "role": "PRESENTED BY",
+      "names": [
+        "KONAMI"
+      ]
+    }
+  ],
+  "composer": null
+}
