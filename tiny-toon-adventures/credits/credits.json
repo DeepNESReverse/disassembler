@@ -1,0 +1,127 @@
+{
+  "game": "tiny-toon-adventures",
+  "method": "poke at the mode dispatch: $4C = $10, $05BA = 0 when the NMI first reaches $D5BB in mode 5 (after the title)",
+  "trigger": {
+    "pokes": [
+      {
+        "address": "$4C",
+        "value": "$10",
+        "at": "exec $D5BB, $18 = 5"
+      },
+      {
+        "address": "$05BA",
+        "value": "$00"
+      }
+    ],
+    "frames": 7771,
+    "pokedOnFrame": 464,
+    "rollOnFrame": 3029
+  },
+  "read": "nametable",
+  "encoding": "ASCII in PRG bank 1 from $ABCD (file 0x2BDD); $FE n colour, $FD end of line, $FF end; tile = letter-$41+$0B, digits 1-10, * = ©",
+  "pages": [
+    {
+      "frame": 3833,
+      "png": "page-1.png",
+      "lines": [
+        "TINY TOON ADVENTURES",
+        "STAFF",
+        "CHIEF DIRECTOR",
+        "KAZUYUKI YAMASHITA",
+        "MAIN PROGRAMMER"
+      ]
+    },
+    {
+      "frame": 4633,
+      "png": "page-2.png",
+      "lines": [
+        "MAIN PROGRAMMER",
+        "YUJI SHIBATA",
+        "CHARACTER DESIGNER",
+        "KAZUMICHI ISHIHARA",
+        "CHARACTER DESIGNER",
+        "HIROTAKA FUKUDA"
+      ]
+    },
+    {
+      "frame": 5433,
+      "png": "page-3.png",
+      "lines": [
+        "SOUND DESIGNERS",
+        "JUN FUNAHASHI",
+        "MASAE NAKASHIMA",
+        "SATOKO MINAMI",
+        "SPECIAL THANKS",
+        "KENJI SHIMOIDE",
+        "HIROMI SUMIDA"
+      ]
+    },
+    {
+      "frame": 6233,
+      "png": "page-4.png",
+      "lines": [
+        "HIROMI SUMIDA",
+        "THANK YOU FOR PLAYING",
+        "PRESENTED",
+        "BY"
+      ]
+    },
+    {
+      "frame": 6739,
+      "png": "page-5.png",
+      "lines": [
+        "PRESENTED",
+        "BY",
+        "1991 *KONAMI"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "CHIEF DIRECTOR",
+      "names": [
+        "KAZUYUKI YAMASHITA"
+      ]
+    },
+    {
+      "role": "MAIN PROGRAMMER",
+      "names": [
+        "YUJI SHIBATA"
+      ]
+    },
+    {
+      "role": "CHARACTER DESIGNER",
+      "names": [
+        "KAZUMICHI ISHIHARA"
+      ]
+    },
+    {
+      "role": "CHARACTER DESIGNER",
+      "names": [
+        "HIROTAKA FUKUDA"
+      ]
+    },
+    {
+      "role": "SOUND DESIGNERS",
+      "names": [
+        "JUN FUNAHASHI",
+        "MASAE NAKASHIMA",
+        "SATOKO MINAMI"
+      ]
+    },
+    {
+      "role": "SPECIAL THANKS",
+      "names": [
+        "KENJI SHIMOIDE",
+        "HIROMI SUMIDA"
+      ]
+    },
+    {
+      "role": "PRESENTED BY",
+      "names": [
+        "1991 *KONAMI"
+      ]
+    }
+  ],
+  "composer": null
+}
