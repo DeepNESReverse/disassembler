@@ -1,0 +1,90 @@
+{
+  "game": "dirty-harry",
+  "method": "none needed: the attract loop from power-on shows the legal page (frame ~868) and the credits page (frame ~1187); pages taken 40 frames after the nametable stops changing",
+  "trigger": {
+    "frames": 1187
+  },
+  "read": "by eye",
+  "encoding": "bitmap tiles: every 8x8 piece of a text line is its own tile (no font)",
+  "pages": [
+    {
+      "frame": 868,
+      "png": "page-1.png",
+      "lines": [
+        "MINDSCAPE PRESENTS",
+        "DIRTY HARRY",
+        "(C) 1971 WARNER BROS. INC.",
+        "GAME COPYRIGHT 1990",
+        "GRAY MATTER INC.",
+        "ALL RIGHTS RESERVED",
+        "LICENSED BY NINTENDO",
+        "OF AMERICA INC."
+      ]
+    },
+    {
+      "frame": 1187,
+      "png": "page-2.png",
+      "lines": [
+        "CREATED BY CHRIS GRAY",
+        "PROGRAMMING BY",
+        "CHRIS GRAY",
+        "ED ZOLNIERYK",
+        "GRAPHICS BY",
+        "ROB ANDERSON",
+        "DENNIS TURNER",
+        "CHRIS ARSENAULT",
+        "THANKS TO",
+        "NICK GRAY",
+        "CHRISTINE TURNER",
+        "MARK FLITMAN",
+        "NICK EASTRIDGE",
+        "MUSIC BY",
+        "STEVEN SAMLER",
+        "ELLIOT DELMAN"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "CREATED BY",
+      "names": [
+        "CHRIS GRAY"
+      ]
+    },
+    {
+      "role": "PROGRAMMING BY",
+      "names": [
+        "CHRIS GRAY",
+        "ED ZOLNIERYK"
+      ]
+    },
+    {
+      "role": "GRAPHICS BY",
+      "names": [
+        "ROB ANDERSON",
+        "DENNIS TURNER",
+        "CHRIS ARSENAULT"
+      ]
+    },
+    {
+      "role": "THANKS TO",
+      "names": [
+        "NICK GRAY",
+        "CHRISTINE TURNER",
+        "MARK FLITMAN",
+        "NICK EASTRIDGE"
+      ]
+    },
+    {
+      "role": "MUSIC BY",
+      "names": [
+        "STEVEN SAMLER",
+        "ELLIOT DELMAN"
+      ]
+    }
+  ],
+  "composer": [
+    "STEVEN SAMLER",
+    "ELLIOT DELMAN"
+  ]
+}
