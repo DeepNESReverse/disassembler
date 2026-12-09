@@ -1,0 +1,212 @@
+{
+  "game": "teenage-mutant-ninja-turtles-2",
+  "method": "end of the TAS: run to movie frame 97405 (state-cache) and press nothing; the game plays the ending, the epilogue and the roll by itself",
+  "trigger": {
+    "tasFrame": 97405,
+    "frames": 9460,
+    "note": "no pokes, no buttons after the movie"
+  },
+  "read": "nametable",
+  "encoding": "ASCII in PRG (file 0x274FC…, lines of 32 chars ended FE C0); sign tiles A-N = $C0-$CD, O-Z = $E0-$EB, ! = $EC, . = $ED, space = $00",
+  "pages": [
+    {
+      "frame": 100475,
+      "png": "page-1.png",
+      "lines": [
+        "CONGRATULATIONS!"
+      ]
+    },
+    {
+      "frame": 101123,
+      "png": "page-2.png",
+      "lines": [
+        "T.M.N.T. STAFF"
+      ]
+    },
+    {
+      "frame": 101561,
+      "png": "page-3.png",
+      "lines": [
+        "DIRECTOR"
+      ]
+    },
+    {
+      "frame": 101838,
+      "png": "page-4.png",
+      "lines": [
+        "H.TOYODA"
+      ]
+    },
+    {
+      "frame": 102143,
+      "png": "page-5.png",
+      "lines": [
+        "MAIN PROGRAMMER"
+      ]
+    },
+    {
+      "frame": 102455,
+      "png": "page-6.png",
+      "lines": [
+        "K.YAMASHITA"
+      ]
+    },
+    {
+      "frame": 102760,
+      "png": "page-7.png",
+      "lines": [
+        "SUB PROGRAMMER"
+      ]
+    },
+    {
+      "frame": 103058,
+      "png": "page-8.png",
+      "lines": [
+        "Y.SHIBATA"
+      ]
+    },
+    {
+      "frame": 103363,
+      "png": "page-9.png",
+      "lines": [
+        "CHARACTER DESIGN"
+      ]
+    },
+    {
+      "frame": 103675,
+      "png": "page-10.png",
+      "lines": [
+        "J.MARUO"
+      ]
+    },
+    {
+      "frame": 103980,
+      "png": "page-11.png",
+      "lines": [
+        "VISUAL DESIGN"
+      ]
+    },
+    {
+      "frame": 104278,
+      "png": "page-12.png",
+      "lines": [
+        "M.KISHIMOTO"
+      ]
+    },
+    {
+      "frame": 104583,
+      "png": "page-13.png",
+      "lines": [
+        "DESIGN ASSISTANT"
+      ]
+    },
+    {
+      "frame": 104902,
+      "png": "page-14.png",
+      "lines": [
+        "K.FUJIOKA"
+      ]
+    },
+    {
+      "frame": 105207,
+      "png": "page-15.png",
+      "lines": [
+        "SOUND DESIGN"
+      ]
+    },
+    {
+      "frame": 105512,
+      "png": "page-16.png",
+      "lines": [
+        "Y.MANNO"
+      ]
+    },
+    {
+      "frame": 105817,
+      "png": "page-17.png",
+      "lines": [
+        "MUSIC DESIGN"
+      ]
+    },
+    {
+      "frame": 106129,
+      "png": "page-18.png",
+      "lines": [
+        "K.NAKAMURA"
+      ]
+    },
+    {
+      "frame": 106539,
+      "png": "page-19.png",
+      "lines": [
+        "PRESENTED BY"
+      ]
+    },
+    {
+      "frame": 106865,
+      "png": "page-20.png",
+      "lines": [
+        "ULTRA"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "DIRECTOR",
+      "names": [
+        "H.TOYODA"
+      ]
+    },
+    {
+      "role": "MAIN PROGRAMMER",
+      "names": [
+        "K.YAMASHITA"
+      ]
+    },
+    {
+      "role": "SUB PROGRAMMER",
+      "names": [
+        "Y.SHIBATA"
+      ]
+    },
+    {
+      "role": "CHARACTER DESIGN",
+      "names": [
+        "J.MARUO"
+      ]
+    },
+    {
+      "role": "VISUAL DESIGN",
+      "names": [
+        "M.KISHIMOTO"
+      ]
+    },
+    {
+      "role": "DESIGN ASSISTANT",
+      "names": [
+        "K.FUJIOKA"
+      ]
+    },
+    {
+      "role": "SOUND DESIGN",
+      "names": [
+        "Y.MANNO"
+      ]
+    },
+    {
+      "role": "MUSIC DESIGN",
+      "names": [
+        "K.NAKAMURA"
+      ]
+    },
+    {
+      "role": "PRESENTED BY",
+      "names": [
+        "ULTRA"
+      ]
+    }
+  ],
+  "composer": [
+    "K.NAKAMURA"
+  ]
+}
