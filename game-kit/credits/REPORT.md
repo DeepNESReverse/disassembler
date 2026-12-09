@@ -57,7 +57,7 @@ Super Mario Bros. (Koji Kondo), Circus Charlie (Shinya Sakamoto), Xevious (Yurik
 титры: «a Waung and Burke production»), The Punisher (Gavan Anderson and Tania Smith — оба среди «THE PUNISHERS»
 без ролей).
 
-**Спорные — решает пользователь:**
+**Спорные — пользователь решил оставить как есть (2026-12-09):**
 - **Menace Beach:** на xrom «Vance Kozik and Roger Deforest»; титры называют Kozik только программистом, Deforest — нигде.
 - **Thexder:** на xrom «Hibiki Godai»; в титрах он под CREATED BY, музыки там нет.
 
