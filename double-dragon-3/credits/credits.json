@@ -1,0 +1,84 @@
+{
+  "game": "double-dragon-3",
+  "method": "end of the TAS: run to movie frame 36286 (state-cache) and press nothing; the game plays the epilogue and the staff pages by itself",
+  "trigger": {
+    "tasFrame": 36286,
+    "frames": 4178,
+    "note": "no pokes, no buttons after the movie"
+  },
+  "read": "nametable",
+  "encoding": "ASCII (tile = byte); the list at file 0x1F504: 00 lo hi text = first item of a page, 01 lo hi text = next item (lo/hi = PPU address)",
+  "pages": [
+    {
+      "frame": 39675,
+      "png": "page-1.png",
+      "lines": [
+        "( GAME DESIGN )",
+        "SAWADA   YOSI",
+        "ANDO",
+        "KATAGIRI"
+      ]
+    },
+    {
+      "frame": 39938,
+      "png": "page-2.png",
+      "lines": [
+        "( PROGRAMMER )",
+        "SATO",
+        "SHIN"
+      ]
+    },
+    {
+      "frame": 40201,
+      "png": "page-3.png",
+      "lines": [
+        "( SOUND )",
+        "INOUE   NAZAKI",
+        "HIRARIN   KAME"
+      ]
+    },
+    {
+      "frame": 40464,
+      "png": "page-4.png",
+      "lines": [
+        "( THANKS )",
+        "OSUMI   HIRABAYASHI",
+        "ISHIDA    SAKUMA",
+        "SEKIKAWA   BOB"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "GAME DESIGN",
+      "names": [
+        "SAWADA   YOSI",
+        "ANDO",
+        "KATAGIRI"
+      ]
+    },
+    {
+      "role": "PROGRAMMER",
+      "names": [
+        "SATO",
+        "SHIN"
+      ]
+    },
+    {
+      "role": "SOUND",
+      "names": [
+        "INOUE   NAZAKI",
+        "HIRARIN   KAME"
+      ]
+    },
+    {
+      "role": "THANKS",
+      "names": [
+        "OSUMI   HIRABAYASHI",
+        "ISHIDA    SAKUMA",
+        "SEKIKAWA   BOB"
+      ]
+    }
+  ],
+  "composer": null
+}
