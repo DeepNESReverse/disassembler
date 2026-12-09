@@ -1,0 +1,301 @@
+{
+  "game": "alien-3",
+  "method": "poke at the level-card loop: $A8 = 11 and PC = $E272 at the first $E077 — the ending scenes (bonus, ticker) follow",
+  "trigger": {
+    "pokes": [
+      {
+        "address": "$A8",
+        "value": 11,
+        "at": "exec $E077"
+      },
+      {
+        "pc": "$E272",
+        "sp": "$FF"
+      }
+    ],
+    "frames": 9141,
+    "pokedOnFrame": 847,
+    "tickerDoneOnFrame": 9140
+  },
+  "read": "nametable",
+  "encoding": "ASCII ticker on nametable row 24 (tile = ASCII - $20); the whole string is at PRG $151B1 ($91B1 in bank 10), $FF-ended; segments separated by runs of spaces",
+  "pages": [
+    {
+      "frame": 1748,
+      "png": "page-1.png",
+      "lines": [
+        "AS RIPLEY LEAVES FURY 161 SHE TURNS BACK ONE LAST TIME."
+      ]
+    },
+    {
+      "frame": 1940,
+      "png": "page-2.png",
+      "lines": [
+        "AS RIPLEY LEAVES FURY 161 SHE TURNS BACK ONE LAST TIME."
+      ]
+    },
+    {
+      "frame": 2188,
+      "png": "page-3.png",
+      "lines": [
+        "IT IS DONE..."
+      ]
+    },
+    {
+      "frame": 2540,
+      "png": "page-4.png",
+      "lines": [
+        "WELL DONE, YOU HAVE RID THE PLANET OF THE ALIEN MENACE AND WON THE GAME."
+      ]
+    },
+    {
+      "frame": 2868,
+      "png": "page-5.png",
+      "lines": [
+        "WELL DONE, YOU HAVE RID THE PLANET OF THE ALIEN MENACE AND WON THE GAME."
+      ]
+    },
+    {
+      "frame": 3236,
+      "png": "page-6.png",
+      "lines": [
+        "DESIGN AND PRODUCTION BY PROBE SOFTWARE."
+      ]
+    },
+    {
+      "frame": 3308,
+      "png": "page-7.png",
+      "lines": [
+        "DESIGN AND PRODUCTION BY PROBE SOFTWARE."
+      ]
+    },
+    {
+      "frame": 3492,
+      "png": "page-8.png",
+      "lines": [
+        "PRODUCER"
+      ]
+    },
+    {
+      "frame": 3596,
+      "png": "page-9.png",
+      "lines": [
+        "JOE BONAR"
+      ]
+    },
+    {
+      "frame": 3820,
+      "png": "page-10.png",
+      "lines": [
+        "PROGRAMMER"
+      ]
+    },
+    {
+      "frame": 3916,
+      "png": "page-11.png",
+      "lines": [
+        "SQUIDGY"
+      ]
+    },
+    {
+      "frame": 4116,
+      "png": "page-12.png",
+      "lines": [
+        "ARTWORK"
+      ]
+    },
+    {
+      "frame": 4348,
+      "png": "page-13.png",
+      "lines": [
+        "MARK WILSON and JOE BONAR"
+      ]
+    },
+    {
+      "frame": 4604,
+      "png": "page-14.png",
+      "lines": [
+        "WORLD CREATION"
+      ]
+    },
+    {
+      "frame": 4876,
+      "png": "page-15.png",
+      "lines": [
+        "MARK WILSON, JOE BONAR, SQUIDGY and SIMON NICOL"
+      ]
+    },
+    {
+      "frame": 5004,
+      "png": "page-16.png",
+      "lines": [
+        "MARK WILSON, JOE BONAR, SQUIDGY and SIMON NICOL"
+      ]
+    },
+    {
+      "frame": 5332,
+      "png": "page-17.png",
+      "lines": [
+        "MUSIC AND SOUND EFFECTS"
+      ]
+    },
+    {
+      "frame": 5444,
+      "png": "page-18.png",
+      "lines": [
+        "JEROEN TEL"
+      ]
+    },
+    {
+      "frame": 5692,
+      "png": "page-19.png",
+      "lines": [
+        "DESIGN SUPPORT"
+      ]
+    },
+    {
+      "frame": 5964,
+      "png": "page-20.png",
+      "lines": [
+        "FERGUS MCGOVERN, TONY BECKWITH, KEITH BURKHILL, TIM ROUND and MIKE ARCHER"
+      ]
+    },
+    {
+      "frame": 6300,
+      "png": "page-21.png",
+      "lines": [
+        "FERGUS MCGOVERN, TONY BECKWITH, KEITH BURKHILL, TIM ROUND and MIKE ARCHER"
+      ]
+    },
+    {
+      "frame": 6660,
+      "png": "page-22.png",
+      "lines": [
+        "QUALITY ASSURANCE IN THE UK"
+      ]
+    },
+    {
+      "frame": 6916,
+      "png": "page-23.png",
+      "lines": [
+        "ADRIAN CURRY and SIMON BLAND"
+      ]
+    },
+    {
+      "frame": 7292,
+      "png": "page-24.png",
+      "lines": [
+        "AND IN THE US   DAN FEINSTEIN, TOM GIBSON, DON NAUERT, JANE BIDDLE, JOE LIBERTELLA and JAMES FINK"
+      ]
+    },
+    {
+      "frame": 7820,
+      "png": "page-25.png",
+      "lines": [
+        "AND IN THE US   DAN FEINSTEIN, TOM GIBSON, DON NAUERT, JANE BIDDLE, JOE LIBERTELLA and JAMES FINK"
+      ]
+    },
+    {
+      "frame": 8100,
+      "png": "page-26.png",
+      "lines": [
+        "TECHNICAL SUPPORT"
+      ]
+    },
+    {
+      "frame": 8348,
+      "png": "page-27.png",
+      "lines": [
+        "CARL MULLER and SIMON NICOL"
+      ]
+    },
+    {
+      "frame": 8620,
+      "png": "page-28.png",
+      "lines": [
+        "PLEASE PLAY AGAIN"
+      ]
+    },
+    {
+      "frame": 8812,
+      "png": "page-29.png",
+      "lines": [
+        "THE END"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "PRODUCER",
+      "names": [
+        "JOE BONAR"
+      ]
+    },
+    {
+      "role": "PROGRAMMER",
+      "names": [
+        "SQUIDGY"
+      ]
+    },
+    {
+      "role": "ARTWORK",
+      "names": [
+        "MARK WILSON",
+        "JOE BONAR"
+      ]
+    },
+    {
+      "role": "WORLD CREATION",
+      "names": [
+        "MARK WILSON",
+        "JOE BONAR",
+        "SQUIDGY",
+        "SIMON NICOL"
+      ]
+    },
+    {
+      "role": "MUSIC AND SOUND EFFECTS",
+      "names": [
+        "JEROEN TEL"
+      ]
+    },
+    {
+      "role": "DESIGN SUPPORT",
+      "names": [
+        "FERGUS MCGOVERN",
+        "TONY BECKWITH",
+        "KEITH BURKHILL",
+        "TIM ROUND",
+        "MIKE ARCHER"
+      ]
+    },
+    {
+      "role": "QUALITY ASSURANCE IN THE UK",
+      "names": [
+        "ADRIAN CURRY",
+        "SIMON BLAND"
+      ]
+    },
+    {
+      "role": "AND IN THE US",
+      "names": [
+        "DAN FEINSTEIN",
+        "TOM GIBSON",
+        "DON NAUERT",
+        "JANE BIDDLE",
+        "JOE LIBERTELLA",
+        "JAMES FINK"
+      ]
+    },
+    {
+      "role": "TECHNICAL SUPPORT",
+      "names": [
+        "CARL MULLER",
+        "SIMON NICOL"
+      ]
+    }
+  ],
+  "composer": [
+    "JEROEN TEL"
+  ]
+}
