@@ -2,7 +2,22 @@
   "game": "terminator-2-judgment-day",
   "none": true,
   "method": "ROM text search (romtext.py) + the ending already known (STATUS §54-57: the TAS's end played out 8 000 frames, the ending's text and the red picture, then the screen cuts): no staff screen",
-  "hidden": "Five copies of a developer's signature in plain ASCII in data banks, never shown by the game (file 0x7b84 on): TERMINATOR 2. COPYRIGHT 1990 SOFTWARE CREATIONS LTD. PROGRAMMER STEPHEN RUDDY. SOFTWARE CREATIONS LTD. FIRST FLOOR 2/4 OXFORD ROAD MANCHESTER M1 5QA GREAT BRITAIN TEL 061 236 1154 FAX 061 236 8248 WIGAN RUGBY LEAGUE FOOTBALL CLUB",
+  "hidden": {
+    "title": "A developer’s signature the game never shows",
+    "where": "Plain ASCII in the data banks, five copies (file 0x7B84 on); the game’s own font is another code, and nothing points at it.",
+    "lines": [
+      "TERMINATOR 2.",
+      "COPYRIGHT 1990 SOFTWARE CREATIONS LTD.",
+      "PROGRAMMER STEPHEN RUDDY.",
+      "SOFTWARE CREATIONS LTD.",
+      "FIRST FLOOR 2/4 OXFORD ROAD",
+      "MANCHESTER M1 5QA",
+      "GREAT BRITAIN",
+      "TEL 061 236 1154",
+      "FAX 061 236 8248",
+      "WIGAN RUGBY LEAGUE FOOTBALL CLUB"
+    ]
+  },
   "pages": [],
   "roles": [],
   "composer": null

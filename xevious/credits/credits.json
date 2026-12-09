@@ -5,5 +5,15 @@
   "pages": [],
   "roles": [],
   "composer": null,
-  "hidden": "A developers' signature in plain ASCII at PRG $7F20 (CR between lines), never shown (no pointer; the game's font is A=$0A): COPYRIGHT 1983 1984 NAMCO LTD. ALL RIGHTS RESERVED / MAIN: KEI CROSS. / SOUND: UHOHOY OHNOGI. / ASSIST: EVEZOO END & HAL UDAGAWA. / TESTER: SHIDASHI YAMAMO"
+  "hidden": {
+    "title": "A developers’ signature the game never shows",
+    "where": "Plain ASCII at PRG $7F20, a line ended by a carriage return; the game writes its words in its own font (A = $0A), and nothing points at it.",
+    "lines": [
+      "COPYRIGHT 1983 1984 NAMCO LTD. ALL RIGHTS RESERVED",
+      "MAIN: KEI CROSS.",
+      "SOUND: UHOHOY OHNOGI.",
+      "ASSIST: EVEZOO END & HAL UDAGAWA.",
+      "TESTER: SHIDASHI YAMAMO"
+    ]
+  }
 }

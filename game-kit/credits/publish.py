@@ -17,7 +17,8 @@ XROM = os.path.expanduser('~/xrom')
 game, preview, blurbs = sys.argv[1], int(sys.argv[2]), json.load(open(sys.argv[3]))
 src = os.path.expanduser(f'~/disassembler/{game}/credits')
 data = json.load(open(f'{src}/credits.json'))
-assert not data.get('none') and data['pages'], 'no pages: nothing to publish'
+# A game with no credits on the screen goes only with text hidden in the cartridge (preview 0: no card picture).
+assert data['pages'] or data.get('hidden'), 'no pages and nothing hidden: nothing to publish'
 
 
 def git(*a, input=None):
@@ -40,7 +41,8 @@ def with_chapter(ts: str) -> str:
         + "'" + blurbs['en'].replace('\\', '\\\\').replace("'", '’') + "',\n"
         + "        status: 'live',\n"
         + f"        credits: 'credits/{game}/credits.json',\n"
-        + f"        preview: 'credits/{game}/{data['pages'][preview - 1]['png']}',\n      }},"
+        + (f"        preview: 'credits/{game}/{data['pages'][preview - 1]['png']}',\n" if preview else '')
+        + "      },"
     )
     end = m.end(1)
     return ts[:end] + '\n' + entry + ts[end:]

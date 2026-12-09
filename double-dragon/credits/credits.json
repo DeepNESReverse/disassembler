@@ -5,5 +5,26 @@
   "pages": [],
   "roles": [],
   "composer": null,
-  "unused": true
+  "unused": true,
+  "hidden": {
+    "title": "A staff roll the game never plays",
+    "where": "PRG bank 0: the roll’s code at $BBBE with its own tune, the names at $3A6C in the roll’s font (A = $D0) between the tiles of small portraits. No code calls it, in the USA, Japan or Europe cartridge; called by hand it runs, but the screen it needs is gone and the names never appear. The names as the cartridge spells them, the Technos team’s nicknames:",
+    "lines": [
+      "YOSHIBO SAIKO",
+      "HIN HIN KOHJIK",
+      "GBSS JOE SAITO",
+      "TOMMY TANI",
+      "TOKIMEKI TAKA SAN",
+      "ZET GEN",
+      "SHINTARO",
+      "SHARMY NOMURA",
+      "LASALU YAMNE",
+      "SHIROCHAN",
+      "KUMIKO",
+      "SLEEPY AADO",
+      "AIZOME IKEGAMI",
+      "POINT HIRASAWA",
+      "PRESENTED BY"
+    ]
+  }
 }
