@@ -1,0 +1,98 @@
+{
+  "game": "fist-of-the-north-star",
+  "method": "poke at the main loop: $6B |= $40 and $EE = last stage − 1 (7, or 6 when $FF != 0) when the loop first reaches $C196 in stage 1 (movie frame 1000)",
+  "trigger": {
+    "pokes": [
+      {
+        "address": "$6B",
+        "or": "$40",
+        "at": "exec $C196"
+      },
+      {
+        "address": "$EE",
+        "value": "$07 ($FF = 0) or $06",
+        "at": "exec $C196"
+      }
+    ],
+    "fromMovieFrame": 1000,
+    "pokedOnFrame": 1000,
+    "pageOnFrame": 1020
+  },
+  "read": "nametable",
+  "encoding": "A-Z = tile $0B-$24, space $00, \"-\" $28; the page is rows 6-26 of nametable 0 (text beside a portrait of tiles $B0-$D8); PRG file 0x15532",
+  "pages": [
+    {
+      "frame": 1020,
+      "png": "page-1.png",
+      "lines": [
+        "EXECUTIVE PRODUCER",
+        "MIKI HIRAO",
+        "PRODUCER",
+        "SHUICHI SATO",
+        "TADAO OKUBO",
+        "DIRECTER",
+        "YOSHIHIKO TAKEDA",
+        "GAME DESIGNER",
+        "KENICHI SUZUKI",
+        "CHARACTER DESIGNER",
+        "MAKOTO HIGA",
+        "NAOMI SATO",
+        "PROGRAMMER",
+        "MASAHIRO YOSHIHARA",
+        "YASUHIDE SAKAKURA",
+        "GAME MUSIC",
+        "J-WALK MITSUYASU"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "EXECUTIVE PRODUCER",
+      "names": [
+        "MIKI HIRAO"
+      ]
+    },
+    {
+      "role": "PRODUCER",
+      "names": [
+        "SHUICHI SATO",
+        "TADAO OKUBO"
+      ]
+    },
+    {
+      "role": "DIRECTER",
+      "names": [
+        "YOSHIHIKO TAKEDA"
+      ]
+    },
+    {
+      "role": "GAME DESIGNER",
+      "names": [
+        "KENICHI SUZUKI"
+      ]
+    },
+    {
+      "role": "CHARACTER DESIGNER",
+      "names": [
+        "MAKOTO HIGA",
+        "NAOMI SATO"
+      ]
+    },
+    {
+      "role": "PROGRAMMER",
+      "names": [
+        "MASAHIRO YOSHIHARA",
+        "YASUHIDE SAKAKURA"
+      ]
+    },
+    {
+      "role": "GAME MUSIC",
+      "names": [
+        "J-WALK MITSUYASU"
+      ]
+    }
+  ],
+  "composer": [
+    "J-WALK MITSUYASU"
+  ]
+}
