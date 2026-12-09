@@ -1,0 +1,24 @@
+{
+  "game": "demon-sword",
+  "none": true,
+  "method": "poke $44 = $85 at the stage loop ($DE6F, frame 500) → dispatch entry 5 = the ending ($DF1A, script $5A); watched 14000 frames: castle falls, night, dawn, the kanji 完 and the TAITO logo, then the title; no staff roll; no credit word in the ROM",
+  "trigger": {
+    "pokes": [
+      {
+        "address": "$44",
+        "value": "$85",
+        "at": "exec $DE6F after frame 500"
+      }
+    ],
+    "frames": 14000,
+    "pokedOnFrame": 500
+  },
+  "read": "by eye",
+  "endScreen": [
+    "完",
+    "TAITO"
+  ],
+  "pages": [],
+  "roles": [],
+  "composer": null
+}
