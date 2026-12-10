@@ -31,7 +31,7 @@ import { Run } from './run.ts';
 import { areaMap, type AreaMap } from './level.ts';
 import { cameraOf, mapY } from './camera.ts';
 import { matching } from './seen.ts';
-import { MISSIONS, mapArea, missionOf, type Piece } from './maps.ts';
+import { MISSIONS, TANK_CAMERA, mapArea, missionOf, type Piece } from './maps.ts';
 import { BANKS, MAP, NT, OAM, PAL, RUNS, SCROLL, SIZE } from './take-pack-layout.ts';
 
 const run = new Run();
@@ -114,6 +114,8 @@ const cur = new Uint8Array(SIZE);
 const prev = new Uint8Array(SIZE);
 const shownCount = new Map<number, number>();
 const trails = new Map<number, [number, number, number][][]>();
+/** The camera x of the frame before (the chopper fix below). */
+let lastCamX: number | null = null;
 let lastPt: [number, number, number] | null = null;
 let lastN = 0;
 let shownFrames = 0;
@@ -141,6 +143,14 @@ for (let f = 0; f <= total; f++) {
   if (n && state[7] & 0x08) {
     const c = cameraOf(m);
     const event = (area === 1 || area === 5) && (r[0x644] | (r[0x645] << 8)) >= 0x400;
+    // The tank fight: the camera stands (maps.ts TANK_CAMERA), the field's scroll is the tank driving
+    // in; `$D0:$D1` holds the event's own column x on some frames (1 068, 912, …).
+    if (area === 5 && event) c.x = TANK_CAMERA;
+    // The chopper flying in (area 1): on the frames a column is drawn `$D0:$D1` is that column's x
+    // (1 044, 1 052, … every 16th frame from 6 285, `$0400` and up: no x of a 4-page area) — the
+    // camera is the frame before's.
+    if (area === 1 && event && (r[0xd0] | (r[0xd1] << 8)) >= 0x400 && lastCamX !== null) c.x = lastCamX;
+    lastCamX = c.x;
     if (c.bottom >= 150 && c.bottom <= 190 && (event || matching(m, a, c) > 0.5)) {
       piece = maps[n - 1].pieces.find((p) => p.area === mapArea(area))!;
       // The frame's line 0 on the mission's picture (area 13 on area 14's map: the same rows).

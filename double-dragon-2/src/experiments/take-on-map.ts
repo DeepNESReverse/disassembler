@@ -152,7 +152,7 @@ for (const [n, c] of [...checked].sort((a, b) => a[0] - b[0])) {
   const list = off.get(n) ?? [];
   const moved = list.filter((e) => e.dx || e.dy);
   console.log(`mission ${n}: ${c} frames, ${list.length} under 90 %, ${moved.length} better elsewhere`);
-  for (const e of moved.slice(0, 12)) console.log(`  frame ${e.f}: at ${e.x},${e.y} ${(e.at * 100).toFixed(0)} %, at ${e.dx > 0 ? '+' : ''}${e.dx},${e.dy > 0 ? '+' : ''}${e.dy} ${(e.best * 100).toFixed(0)} %`);
+  for (const e of moved.slice(0, Number(process.env.SHOW ?? 12))) console.log(`  frame ${e.f}: at ${e.x},${e.y} ${(e.at * 100).toFixed(0)} %, at ${e.dx > 0 ? '+' : ''}${e.dx},${e.dy > 0 ? '+' : ''}${e.dy} ${(e.best * 100).toFixed(0)} %`);
   const low = list.filter((e) => !e.dx && !e.dy);
-  for (const e of low.slice(0, 4)) console.log(`  frame ${e.f}: at ${e.x},${e.y} ${(e.at * 100).toFixed(0)} %, no better place`);
+  for (const e of low.slice(0, Number(process.env.SHOW ?? 4))) console.log(`  frame ${e.f}: at ${e.x},${e.y} ${(e.at * 100).toFixed(0)} %, no better place`);
 }

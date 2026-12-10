@@ -13,7 +13,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
 import { Run } from './run.ts';
-import { areaMap, type AreaMap } from './level.ts';
+import { NES_RGB } from '../libs/nes/src/palette.ts';
+import { CHR, areaMap, pageChr, type AreaMap } from './level.ts';
 import { LOOK, drawArea } from './render.ts';
 import type { Seen } from './seen.ts';
 
@@ -105,13 +106,60 @@ export function playerMap(area: number): AreaMap {
   return m;
 }
 
+/**
+ * Area 5's tank fight (STATUS §6): the game's camera stays at x 768 (`$D0:$D1`, but for the event's
+ * own writes) and Billy at x 1 007, while the field scrolls 0 → 240 (`$0644` = `$0400` + the scroll):
+ * the tank drives in, the camera does not move. On the fight's last frames (from 19 347, `$0644` =
+ * `$04F0`) the screen shows the ring's columns 30-31 (sky and ground) and then the tank's columns
+ * 0-29: so on the map the tank page stands 16 px right of its page, and those two columns, as the
+ * ring has them then, fill the 16 px before it.
+ */
+export const TANK_CAMERA = 768;
+export const TANK_END = 19400;
+const TANK_SHIFT = 16;
+
+function placeTank(run: Run, pic: ReturnType<typeof drawArea>) {
+  run.to(TANK_END);
+  const nt = run.m.ppu.snapshot().nametables;
+  // The fight's own palette (the tank is brown in it, green in the forest's).
+  const palette = run.m.ppu.palette.slice();
+  const m = playerMap(5);
+  const tank = drawArea({ ...m, pages: m.pages.map((p, i) => (i === 4 + 3 ? p : -1)) }, palette);
+  const x0 = TANK_CAMERA; // the tank page's left edge on the area's map (page column 3, the upper row)
+  // The page 16 px right of its place.
+  for (let y = 0; y < 240; y++)
+    for (let x = TANK_SHIFT; x < 256; x++) pic.pixels[y * pic.width + x0 + x] = tank.pixels[y * tank.width + x0 + x - TANK_SHIFT];
+  // The ring's columns 30-31 on that frame (the tank page lies in its rows 0-29 as is), with the
+  // page's CHR banks and the ring's own attributes.
+  for (let ty = 0; ty < 30; ty++)
+    for (let c = 30; c < 32; c++) {
+      const tile = nt[ty * 32 + c];
+      const attr = nt[0x3c0 + (ty >> 2) * 8 + (c >> 2)];
+      const q = (attr >> ((((ty >> 1) & 1) << 2) | (((c >> 1) & 1) << 1))) & 3;
+      const banks = pageChr(m, 96, ty);
+      const base = banks[tile >> 6] * 0x400 + (tile & 63) * 16;
+      for (let y = 0; y < 8; y++)
+        for (let x = 0; x < 8; x++) {
+          const v = ((CHR[base + y] >> (7 - x)) & 1) | (((CHR[base + y + 8] >> (7 - x)) & 1) << 1);
+          pic.pixels[(ty * 8 + y) * pic.width + x0 + (c - 30) * 8 + x] = NES_RGB[(v ? palette[q * 4 + v] : palette[0]) & 0x3f];
+        }
+    }
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const run = new Run();
   const all = pieces();
   const seen: Seen[] = JSON.parse(readFileSync('out/levels/seen.json', 'utf8'));
   const levels = [];
   const drawn = new Map<number, ReturnType<typeof drawArea>>();
+  let tankPlaced = false;
   for (let area = 0; area < LOOK.length; area++) {
+    // Area 5's tank where the fight leaves it, read off the ring on the fight's last frame (on the way
+    // to the next area's look: the run only goes forward).
+    if (!tankPlaced && drawn.has(5) && LOOK[area] > TANK_END) {
+      placeTank(run, drawn.get(5)!);
+      tankPlaced = true;
+    }
     run.to(LOOK[area]);
     const m = playerMap(area);
     const pic = drawArea(m, run.m.ppu.palette.slice());

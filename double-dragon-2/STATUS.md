@@ -161,6 +161,25 @@ and the nametable's tile and attribute quarter there are compared with the area'
 - **One map a mission** (`maps.ts`), its areas left to right: 1 (area 0), 2 (1), 3 (2), 4 (3, 4), 5
   (5), 6 (6), 7 (7-11), 8 (12), 9 (14, with 13 on its first page). Area 5's tank is drawn in place of
   its upper row's last page, area 1's chopper over the roof's sky.
+- **The tank fight: the camera stands, the tank drives in** (the user saw the window jerk sideways
+  and the page lag there). In frames 18 440-19 480 the camera `$D0:$D1` stays at 768 and Billy stands
+  at x 1 007 (frames 18 880-19 320), while the field's scroll goes 0 → 240 and `$0644` goes `$0400` →
+  `$04F0`, the scroll plus `$0400`. Sky and ground are one colour, so the scroll is the tank (screen
+  `$1E`) coming in from the right. On some frames `$D0:$D1` holds the event's own column x (1 068,
+  912, 1 100 …). The camera taken mod 256 from the scroll had put the frame at 812 … 895, then 640 …
+  767, and 1 068 on those frames: 274 jumps of 256 px back and forth. `take-pack.ts` now keeps the
+  frame at the camera, `TANK_CAMERA` 768, while the event is on. On the fight's last frames (from
+  19 347, scroll 240) the screen shows the ring's columns 30-31 (sky and ground) and then the tank's
+  columns 0-29. So `maps.ts` `placeTank` draws the tank page 16 px right of its page, in the
+  fight's palette (the tank is brown; green in the forest's palette of frame 16 000), with those two
+  columns as the ring holds them on frame 19 400 in front of it. From frame 19 350 on, the frames
+  match the map over 90 % at 768 (`take-on-map.ts`). Before that the tank is still driving in, over
+  its own parked picture.
+- **The chopper flying in (mission 2) the same way**: on the frames the event draws a column
+  (every 16th from 6 285), `$D0:$D1` is that column's x (1 044, 1 052, …), while the camera stays
+  at 255. `take-pack.ts` keeps the camera of the frame before when `$D0:$D1` ≥ `$0400`, an x no
+  4-page area has: 42 jumps gone. The whole run now has no jump of 64 px or more between two shown
+  frames of a mission.
 - **Mission 4's escalator room lies behind its door** (by the user's word, as Terminator 2's offices):
   area 4 is entered through the door at the end of the corridor, area 3. Billy and the camera keep
   their places on screen through it. In frames 14 700-14 767 the corridor's camera stands at x 768,
