@@ -201,38 +201,6 @@ const run = {
 
 let page = null;
 
-// A room behind a door (src/maps.ts DOORS: mission 4's escalator room, entered through the door at
-// the corridor's end): its own picture, laid where the corridor's frame stood at the door. While the
-// run is in it (the take's area, byte 14) the room shows and the corridor in front of it turns
-// see-through; the blend slider holds either plan at will ("auto" follows the run again).
-const blend = { manual: false, value: 0 };
-const roomOf = (n) => MAPS[n - 1]?.pieces.find((p) => p.overlay) ?? null;
-/** The room's picture and the map's opacity for a blend of `v` (0 the corridor, 1 the room). */
-function showRoom(v) {
-  const room = document.getElementById('room'), map = document.getElementById('iLevel');
-  if (!room || !map) return;
-  room.style.opacity = String(v);
-  map.style.opacity = String(1 - 0.65 * v);
-}
-function placeRoom() {
-  const o = page && roomOf(page.cur), room = document.getElementById('room');
-  if (!room) return;
-  room.hidden = !o;
-  document.getElementById('blendGrp').hidden = !o;
-  if (!o) { document.getElementById('iLevel').style.opacity = ''; return; }
-  if (room.dataset.src !== o.src) (room.dataset.src = o.src), (room.src = LEVELS + o.src);
-  Object.assign(room.style, { left: o.x * page.z + 'px', top: o.y * page.z + 'px', width: o.w * page.z + 'px', height: o.h * page.z + 'px' });
-}
-run.onFrame = () => {
-  if (blend.manual || !page) return;
-  const o = roomOf(page.cur);
-  const v = o && state[1] && state[14] === o.area ? 1 : 0;
-  if (v === blend.value) return;
-  blend.value = v;
-  document.getElementById('blend').value = String(v * 100);
-  showRoom(v);
-};
-
 page = mountRunPage({
   title: 'Double Dragon II: The Revenge',
   levelWord: 'mission',
@@ -249,34 +217,7 @@ page = mountRunPage({
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
   effectsTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
-  layersBelow: '<img id="room" alt="" hidden>',
-  css: '#room{position:absolute;image-rendering:pixelated;pointer-events:none;opacity:0;transition:opacity .35s}#iLevel{transition:opacity .35s}#blendGrp[hidden]{display:none}#blend{width:110px;accent-color:#dfe4ee}#blendAuto{padding:2px 8px;font-size:12px}',
-  headerHtml:
-    '<span class="grp" id="blendGrp" hidden title="The room behind the door at the corridor&#39;s end: how much of it shows over the corridor (the corridor turning see-through)"><span class="cap">Corridor</span><input type="range" id="blend" min="0" max="100" value="0"><span class="cap">Room</span><button id="blendAuto" class="on" title="Follow the run: the room while Billy is in it">auto</button></span>',
-  onPick: () => {
-    placeRoom();
-    if (!blend.manual) (blend.value = 0), (document.getElementById('blend').value = '0'), showRoom(0);
-  },
-  onZoom: () => placeRoom(),
   onMouse: (x, y) => {
     document.getElementById('pos').textContent = `x ${x} y ${y}`;
   },
 });
-
-// The blend slider: moved, it holds the room's plan at its opacity; "auto" lets go.
-{
-  const slider = document.getElementById('blend'), auto = document.getElementById('blendAuto');
-  slider.oninput = () => {
-    blend.manual = true;
-    auto.classList.remove('on');
-    showRoom(+slider.value / 100);
-  };
-  auto.onclick = () => {
-    blend.manual = false;
-    auto.classList.add('on');
-    blend.value = -1;
-    if (window.takeFrame === undefined) (blend.value = 0), (slider.value = '0'), showRoom(0);
-    else run.onFrame();
-  };
-  placeRoom();
-}
