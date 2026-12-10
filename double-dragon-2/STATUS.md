@@ -168,6 +168,19 @@ and the nametable's tile and attribute quarter there are compared with the area'
   bytes `$80`, `$B6` found by the same fit).
 - Page on port 4362 (`.claude/launch.json` "maps-double-dragon-2"); checked in the browser: mission 1
   and 2 play with the frame on the map without a seam.
+- **The frames lie where the maps are** (`src/experiments/take-on-map.ts 10 8`: every 10th frame on a
+  map, its background as the page draws it, against the mission's map): mission 1 has 464 frames, 2
+  under 90 % at the take's place, none better ±8 px off. The frames under 90 % elsewhere are fades,
+  the darker palette against the map's (`PNG=14780,22880` draws them); mission 8's mirror room
+  (31 050-31 160) is still to look at (Debt).
+- **Lines 0-7 are not drawn** (the user saw "HI SCORE" flash at the top of the window). While the
+  camera climbs onto the other nametable, the game's old copy of the status bar is still there, at
+  rows 26-29 of the page it leaves, for 4-6 frames: frames 2 252, 3 037, 5 932, 16 967. The field's
+  line 0 then shows the "HI SCORE" row (tiles `F5`-`FC`); it reaches line 5 at most, and no other
+  status-bar row reaches the field. The game draws it too: `run-stills.ts 16969` has "HI SCORE" on its
+  top lines, as `take-on-map.ts` with `PNG=16969` does. A TV, and FCEUX's NTSC picture, cut lines 0-7,
+  so the player never sees it. The page leaves them clear, with the map showing through
+  (`player.js`, `OVERSCAN`).
 
 ## 7. The enemies and the things (`src/objects.ts`, `src/objects-table.ts` → `out/levels/kinds.json`)
 
@@ -255,6 +268,8 @@ and the nametable's tile and attribute quarter there are compared with the area'
 
 ## Debt
 
+- **Mission 8's mirror room on the page**: frames 31 050-31 160 match their map at 0-55 %
+  (`take-on-map.ts`, §6). Not looked at yet.
 - **The background patches** (PRG `$1A800-$1BBFF`: doors that open, torches, traps, cogs, §5) are not
   decoded; they are not in the objects table.
 - **Three kinds never drawn in the run** (`$19`, `$1A`, `$1C` in slots 4-6) have no picture.

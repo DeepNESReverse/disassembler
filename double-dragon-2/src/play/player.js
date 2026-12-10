@@ -12,7 +12,7 @@ import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
 import { isBlack, litOf, shownOf } from '/src/maps-run/shown.js';
 
-const W = 256, TOP = 0, H = 186;
+const W = 256, TOP = 0, H = 186, OVERSCAN = 8;
 const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88, SCROLL = 4480;
 const PUBLIC = !!window.CART_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
@@ -119,8 +119,11 @@ const run = {
     const backdrop = rgb(pal(0));
     const bgTable = (ctrl & 0x10) << 8;
     // The lines above the field's first (state[13]) are drawn before the field's IRQ — on the street
-    // 48-58, black under the status bar: left clear, the map showing through.
-    const first = state[13] || TOP;
+    // 48-58, black under the status bar: left clear, the map showing through. So are lines 0-7, the
+    // ones a TV (and FCEUX's NTSC picture) cuts off: while the camera climbs onto the other
+    // nametable, the game's old copy of the status bar is still there for a few frames (frames
+    // 2252, 3037, 5932, 16967: "HI SCORE" at the top; src/experiments/take-on-map.ts PNG=16969).
+    const first = Math.max(state[13] || TOP, OVERSCAN);
     for (let y = 0; y < H; y++) {
       const line = TOP + y;
       if (line < first) { px.fill(0, y * W, (y + 1) * W); bgOpaque.fill(0, y * W, (y + 1) * W); continue; }
