@@ -291,6 +291,19 @@ and the nametable's tile and attribute quarter there are compared with the area'
   `public/hacks/double-dragon-2` (`src/hacks.ts`). Checked in the browser on :4100: the four chapters
   open, the run plays on the maps, the hacks' clips and the mission stills show, the objects table has
   22 rows with pictures. Not committed (the user's word).
+- 2026-12-10, the game's own art and credits on its page, by the user's word:
+  - `~/xrom-art-prep/recipes/double-dragon-2.json` (that folder's `cut.mjs`, Rev 1) cuts the art into
+    `public/art/double-dragon-2`: the title's logo with the II drawn in sprites (frame 300), Billy
+    walking in on mission 1 (frame 765), the B11 street (frame 1 125) and the mission card's font
+    (A = `$D0` …, §2).
+  - The entry's `art` has the colours `$22`, the kanji's blue, and `$16`, the red of "The Revenge".
+  - `music.composer` is "Kazunaka Yamane". The staff roll reads "SOUND COMPOSED BY K.YAMANE", VGMPF
+    lists "K. Yamane" among his names, and Wikipedia's article on the NES game names him.
+  - Bios of Technos Japan and Kazunaka Yamane are in `src/components/site/bios.ts`, `checked: false`
+    until the user has read the sources.
+  - The cartridge draws no Technos logo of its own (the title's line beside Acclaim reads "PRESENTS"),
+    so the studio has no logo picture.
+  - `maps.webp` was made again from the new mission 5 map, which has the brown tank.
 
 ## Debt
 
