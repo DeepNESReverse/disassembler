@@ -7,7 +7,8 @@
  *   0 the page level (the mission, maps.ts; 0 off a map)   1 shown: 1 while the frame is the map at
  *   the place below   2-3 x, 4-5 y: where the frame's top-left lies on the mission's map, int16
  *   6 PPUCTRL   7 PPUMASK (line 140)   8-11 line 140's plane x and y at line 0   12 the number of CHR
- *   bank runs   13 the field's first line (0)   16-87 the runs: 9 bytes each, the first line and the
+ *   bank runs   13 the field's first line (0)   14 the area `$0422` (a room behind a door is shown
+ *   by it, maps.ts DOORS)   16-87 the runs: 9 bytes each, the first line and the
  *   1 KB CHR bank in each slot $0000-$1FFF   88-91 x, y (int16) on the page's level   96-351 the sprite
  *   memory   352-383 the palette   384-4479 the four nametables (mirroring applied)   4480-4510 the
  *   scroll by lines: a count and up to 6 runs (first line, x u16, y at line 0 u16)
@@ -126,6 +127,7 @@ for (let f = 0; f <= total; f++) {
   const a = areas.get(area)!;
   const n = f >= 309 ? missionOf(area).n : 0;
   state[0] = n;
+  state[14] = area;
   state[12] = runs;
   const planeX = m.lineX[140];
   const planeY = (((m.lineY[140] - 140) % 480) + 480) % 480;

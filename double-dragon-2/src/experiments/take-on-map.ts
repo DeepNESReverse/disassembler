@@ -46,10 +46,16 @@ function readPng(file: string) {
   return { w, h, px };
 }
 
-const maps = new Map<number, ReturnType<typeof readPng>>();
-const mapOf = (n: number) => {
-  if (!maps.has(n)) maps.set(n, readPng(`out/levels/${n}.png`));
-  return maps.get(n)!;
+const maps = new Map<string, ReturnType<typeof readPng>>();
+const pic = (src: string) => {
+  if (!maps.has(src)) maps.set(src, readPng(`out/levels/${src}`));
+  return maps.get(src)!;
+};
+/** A room behind a door (maps.ts DOORS) has its own picture at x, y of the mission's map. */
+const levels = JSON.parse(readFileSync('out/levels/maps.json', 'utf8')).levels as { n: number; pieces: { area: number; x: number; y: number; overlay?: boolean; src?: string }[] }[];
+const mapOf = (n: number, area: number) => {
+  const room = levels[n - 1].pieces.find((p) => p.overlay && p.area === area);
+  return room ? { m: pic(room.src!), dx: room.x, dy: room.y } : { m: pic(`${n}.png`), dx: 0, dy: 0 };
 };
 
 const data = gunzipSync(readFileSync('out/levels/take.bin.gz'));
@@ -126,8 +132,8 @@ for (let f = 0; f < frames; f++) {
   }
   if (f % STEP || !n || !s[1]) continue;
   draw();
-  const m = mapOf(n);
-  const X = i16(s[MAP], s[MAP + 1]), Y = i16(s[MAP + 2], s[MAP + 3]);
+  const { m, dx: ox, dy: oy } = mapOf(n, s[14]);
+  const X = i16(s[MAP], s[MAP + 1]) - ox, Y = i16(s[MAP + 2], s[MAP + 3]) - oy;
   const at = match(m, X, Y);
   if (at < 0) continue;
   checked.set(n, (checked.get(n) ?? 0) + 1);

@@ -161,6 +161,15 @@ and the nametable's tile and attribute quarter there are compared with the area'
 - **One map a mission** (`maps.ts`), its areas left to right: 1 (area 0), 2 (1), 3 (2), 4 (3, 4), 5
   (5), 6 (6), 7 (7-11), 8 (12), 9 (14, with 13 on its first page). Area 5's tank is drawn in place of
   its upper row's last page, area 1's chopper over the roof's sky.
+- **Mission 4's escalator room lies behind its door** (by the user's word, as Terminator 2's offices):
+  area 4 is entered through the door at the end of the corridor, area 3. Billy and the camera keep
+  their places on screen through it. In frames 14 700-14 767 the corridor's camera stands at x 768,
+  y 0, with Billy (x `$77:$80` 981) at screen x 213. From frame 14 770 the room's camera is at 0, 0,
+  and Billy (x 208) comes out of its right door at screen x 208, 203 on the first lit frame 14 780.
+  `maps.ts` `DOORS` therefore lays the room's picture (`4-area-4.png`) where the corridor's frame
+  stood, at 768, 480 of mission 4's map, instead of beside the corridor. It is not part of the
+  mission's picture. The page shows the room while the take's area (byte 14) is 4, with the
+  corridor turned see-through, and its blend slider holds either plan.
 - **The run** (`take-pack.ts`): 32 639 of 33 522 frames lie on the maps. Billy's route: x `$77:$80`,
   the feet's map y = the map's height + 1 − (depth `$92` + height `$AD:$B6`) — the lowest sprite near
   him ends on screen line 241 − (depth + height − camera y): of the frames sampled every 61st, 221 at 241, 74 at 242, 23 at 240

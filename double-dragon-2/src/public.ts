@@ -46,8 +46,9 @@ const kept = keep.reduce((a, b) => a + b, 0);
 console.log(`cart.bin.gz: ${kept} of ${keep.length} CHR banks kept (${((100 * kept) / keep.length).toFixed(0)} %), no PRG`);
 
 // The maps' pictures, the run, the route, the items, the objects table and its pictures.
-const maps = JSON.parse(readFileSync(resolve(levels, 'maps.json'), 'utf8')).levels as { n: number; label: string; src: string; w: number; h: number }[];
-for (const l of maps) copyFileSync(resolve(levels, l.src), resolve(out, l.src));
+const maps = JSON.parse(readFileSync(resolve(levels, 'maps.json'), 'utf8')).levels as { n: number; label: string; src: string; w: number; h: number; pieces: { src?: string }[] }[];
+// Each mission's picture, and a room behind a door's own (maps.ts DOORS).
+for (const l of maps) for (const src of [l.src, ...l.pieces.flatMap((p) => (p.src ? [p.src] : []))]) copyFileSync(resolve(levels, src), resolve(out, src));
 for (const f of ['maps.json', 'items.json', 'kinds.json']) if (existsSync(resolve(levels, f))) copyFileSync(resolve(levels, f), resolve(out, f));
 // The run's path packed (maps-run's trail-codec.js): the same points, ~1 % of the JSON once gzipped.
 const { packTrail } = await import(resolve(import.meta.dirname, 'maps-run/trail-codec.js'));

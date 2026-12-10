@@ -43,7 +43,26 @@ export interface Piece {
   sy: number;
   w: number;
   h: number;
+  /**
+   * A room entered through a door (`DOORS`): not part of the mission's picture but a picture of its
+   * own (`src`), laid over the area it is entered from where the camera stood at the door, and shown
+   * while the run is in it (src/play/player.js).
+   */
+  overlay?: boolean;
+  src?: string;
 }
+
+/**
+ * The rooms behind a door (by the user's word, as Terminator 2's hospital offices): mission 4's
+ * escalator room (area 4) is entered through the door at the corridor's end (area 3). Billy and the
+ * camera keep their places on screen through it: at the door the camera stands at x 768, y 0 of the
+ * corridor with Billy at screen x 213 (frames 14 700-14 767); in the room it stands at 0, 0 and he
+ * comes out of its right door at screen x 208 (frame 14 770, STATUS §6). So the room is laid where
+ * the corridor's frame stood: `at` is the camera there, `inside` the room's.
+ */
+export const DOORS: Record<number, { from: number; at: { x: number; y: number }; inside: { x: number; y: number } }> = {
+  4: { from: 3, at: { x: 768, y: 0 }, inside: { x: 0, y: 0 } },
+};
 
 const GAP = 16;
 
@@ -59,7 +78,19 @@ export function pieces(): Map<number, Piece[]> {
       const own = seen.find((v) => v.area === 13);
       let [x0, y0, x1, y1] = s.box;
       if (area === 14 && own) x0 = Math.min(x0, own.box[0]);
-      list.push({ area, x, y: 0, sx: x0 * 8, sy: y0 * 8, w: (x1 - x0) * 8, h: (y1 - y0) * 8 });
+      const cut = { area, sx: x0 * 8, sy: y0 * 8, w: (x1 - x0) * 8, h: (y1 - y0) * 8 };
+      const door = DOORS[area];
+      if (door) {
+        // The frame's top-left in the corridor at the door, and the room's cut put under it so that
+        // its camera (`inside`) lands there too (take-pack.ts: piece + camera − cut).
+        const from = list.find((p) => p.area === door.from)!;
+        const fx = from.x + door.at.x - from.sx;
+        const fy = from.y + areaMap(door.from).rows * 240 - 240 - door.at.y - from.sy;
+        const rows = areaMap(area).rows;
+        list.push({ ...cut, x: fx - door.inside.x + cut.sx, y: fy - (rows * 240 - 240 - door.inside.y) + cut.sy, overlay: true, src: `${ms.n}-area-${area}.png` });
+        continue;
+      }
+      list.push({ ...cut, x, y: 0 });
       x += (x1 - x0) * 8 + GAP;
     }
     out.set(ms.n, list);
@@ -100,10 +131,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   for (const ms of MISSIONS) {
     const list = all.get(ms.n)!;
-    const w = Math.max(...list.map((p) => p.x + p.w));
-    const h = Math.max(...list.map((p) => p.y + p.h));
-    const pixels = new Uint32Array(w * h).fill(0x1000000);
-    for (const p of list) {
+    const base = list.filter((p) => !p.overlay);
+    const w = Math.max(...base.map((p) => p.x + p.w));
+    const h = Math.max(...base.map((p) => p.y + p.h));
+    /** A piece's pixels into `pixels` (`pw` wide), its top-left at ox, oy. */
+    const put = (p: Piece, pixels: Uint32Array, pw: number, ox: number, oy: number) => {
       const pic = drawn.get(p.area)!;
       // A tile the run never shows stays clear (the lists' filler pages, seen.ts); area 14's first page
       // is area 13's.
@@ -111,11 +143,19 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const shown = (tx: number, ty: number) => masks.some((mk) => mk[ty]?.[tx] === '1');
       for (let y = 0; y < p.h; y++)
         for (let x = 0; x < p.w; x++)
-          if (shown((p.sx + x) >> 3, (p.sy + y) >> 3)) pixels[(p.y + y) * w + p.x + x] = pic.pixels[(p.sy + y) * pic.width + p.sx + x];
-    }
+          if (shown((p.sx + x) >> 3, (p.sy + y) >> 3)) pixels[(oy + y) * pw + ox + x] = pic.pixels[(p.sy + y) * pic.width + p.sx + x];
+    };
+    const pixels = new Uint32Array(w * h).fill(0x1000000);
+    for (const p of base) put(p, pixels, w, p.x, p.y);
     writeFileSync(`out/levels/${ms.n}.png`, encodePng(pixels, w, h, 1));
+    // A room behind a door: its own picture (the page lays it over the map at x, y).
+    for (const p of list.filter((q) => q.overlay)) {
+      const own = new Uint32Array(p.w * p.h).fill(0x1000000);
+      put(p, own, p.w, 0, 0);
+      writeFileSync(`out/levels/${p.src}`, encodePng(own, p.w, p.h, 1));
+    }
     levels.push({ n: ms.n, label: ms.label, src: `${ms.n}.png`, w, h, pieces: list });
-    console.log(`${ms.n} ${ms.label}: ${w} × ${h}, areas ${ms.areas.join(', ')}`);
+    console.log(`${ms.n} ${ms.label}: ${w} × ${h}, areas ${ms.areas.join(', ')}${list.filter((p) => p.overlay).map((p) => `; area ${p.area} behind its door at ${p.x}, ${p.y}`).join('')}`);
   }
   writeFileSync('out/levels/maps.json', JSON.stringify({ levels }, null, 1) + '\n');
 }
