@@ -287,9 +287,10 @@ showLayers();
 // another, as the page has them.
 const frames3d = {};
 let show3d = false;
-// A level with no overhead map (the dam under water, the Technodrome: rooms only) is flat: no 3D,
-// and no switch on it (the user, 2026-12-11: "если уровень не 3D, там не должно быть переключателя").
-const has3d = (n) => !!MAPS[n - 1]?.pieces.some((p) => p.id.startsWith('top-'));
+// A level of one map with no way to another (the dam under water) is flat: no 3D, and no switch on it
+// (the user, 2026-12-11: "если уровень не 3D, там не должно быть переключателя"). The Technodrome has no
+// overhead map but its rooms open one into another: in 3D they stand door to door (the user, same day).
+const has3d = (n) => !!MAPS[n - 1] && (MAPS[n - 1].pieces.some((p) => p.id.startsWith('top-')) || MAPS[n - 1].links.length > 0);
 function sceneAt(f) {
   const n = page?.cur;
   const on = show3d && !!n && has3d(n);
