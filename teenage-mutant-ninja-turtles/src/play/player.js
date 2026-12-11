@@ -248,6 +248,7 @@ page = mountRunPage({
 /** The passages and the maps' names of the page level, scaled to the zoom. */
 function showLayers() {
   if (!page) return;
+  window.sceneAt?.(); // the 3D frame of the level picked (below)
   const z = page.z;
   const lv = MAPS[page.cur - 1];
   const pass = document.getElementById('passLayer');
@@ -277,3 +278,44 @@ function showLayers() {
 document.getElementById('passBox').onchange = showLayers;
 document.getElementById('capBox').onchange = showLayers;
 showLayers();
+
+// The 2D / 3D switch (the user, 2026-12-10: as Terminator 2's Run has it). 3D: the area's scene
+// (src/play/area-3d.html; on xrom the maps folder's 3d/) in a frame over the map (?remote), fed the
+// run's frame each time one is drawn, so the run goes on inside the scene; 2D: the flat maps, one under
+// another, as the page has them.
+const frames3d = {};
+let show3d = false;
+function sceneAt(f) {
+  const n = page?.cur;
+  for (const [k, fr] of Object.entries(frames3d)) fr.style.display = Number(k) === n && show3d ? 'block' : 'none';
+  if (!n || !show3d) return;
+  let fr = frames3d[n];
+  if (!fr) {
+    fr = document.createElement('iframe');
+    fr.src = `${PUBLIC ? '3d/index.html' : '/play/area-3d.html'}?n=${n}&remote`;
+    fr.title = '3D';
+    Object.assign(fr.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', border: '0', zIndex: 5, background: '#111317' });
+    document.getElementById('mapBox').append(fr);
+    frames3d[n] = fr;
+    if (f === undefined) fr.addEventListener('load', () => fr.contentWindow?.postMessage({ xromFrame: window.takeFrame ?? 0 }, '*'));
+  }
+  const g = f ?? window.takeFrame;
+  if (g) fr.contentWindow?.postMessage({ xromFrame: g }, '*');
+}
+run.onFrame = (f) => sceneAt(f);
+window.sceneAt = sceneAt;
+{
+  const seg = document.createElement('span');
+  seg.className = 'grp seg';
+  seg.innerHTML = '<button id="v2d" class="on" title="The flat maps, one under another">2D</button><button id="v3d" title="The area as a 3D scene: the street laid flat, its buildings stood up, the sewers and rooms under and in them; the run going through it">3D</button>';
+  document.getElementById('lvlNav')?.after(seg);
+  const set = (on) => {
+    show3d = on;
+    document.getElementById('v2d').classList.toggle('on', !on);
+    document.getElementById('v3d').classList.toggle('on', on);
+    sceneAt();
+  };
+  document.getElementById('v2d').onclick = (e) => (set(false), e.currentTarget.blur());
+  document.getElementById('v3d').onclick = (e) => (set(true), e.currentTarget.blur());
+  document.getElementById('lvl')?.addEventListener('change', () => sceneAt());
+}
