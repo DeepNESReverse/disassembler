@@ -140,14 +140,16 @@
         const b = point(top.id, l2.from.x, l2.from.y);
         const dx = b[0] - door[0], dz = b[2] - door[2], len = Math.hypot(dx, dz);
         const inside = l2.to.x - l.to.x;
-        // Squeezed along its length (the user: "сузь, чтобы лестницы были идеально под люками"): the
-        // second place inside comes right under the second hatch too.
+        // Scaled so (the user: "сузь, чтобы лестницы были идеально под люками") that the second place
+        // inside comes right under the second hatch too — as much upright as along (the user,
+        // 2026-12-11: stretched only along, the turtle came out flattened; "ровный масштаб"): the
+        // sewer just hangs deeper, its turtle larger than in the buildings' rooms.
         if (len > 1 && Math.abs(inside) > 1) (e = [(dx / len) * Math.sign(inside), (dz / len) * Math.sign(inside)]), (k = len / Math.abs(inside));
       }
       // Come into at its top half (a sewer, down the hatch's ladder): hangs whole under the street, its
       // top just below it, that place right under the hatch; lower (a building's door): stands on the
       // street with that place at the door.
-      const y = ay < p.h / 2 ? DEEP : -ay * SIN;
+      const y = ay < p.h / 2 ? DEEP : -ay * k;
       // A building's interior is that building (the user, 2026-12-10: "внутренность нужно впихивать в
       // размеры структуры"): inside its box, in the middle of its front and halfway back, on the
       // street (a second door in the same building, or none).
@@ -159,26 +161,31 @@
         continue;
       }
       // A building with one door the boxes do not have (area 5's): stood as its front (FRONTS),
-      // squeezed to the front's width, its foot on the street at the door's depth.
+      // scaled to the front's width — as much upright (the user: "ровный масштаб", nothing flattened) —
+      // with the door's place on the street at the door's depth.
       const front = !l2 && y < 0 ? FRONTS[p.id] : undefined;
       if (front) {
         const k = (S * (front[1] - front[0])) / p.w;
-        at.set(p.id, { o: [S * front[0], y, door[2]], e: [1, 0], k, ky: SIN });
+        at.set(p.id, { o: [S * front[0], -ay * k, door[2]], e: [1, 0], k, ky: k });
         continue;
       }
-      at.set(p.id, { o: [door[0] - e[0] * k * ax, y, door[2] - e[1] * k * ax], e, k, ky: SIN });
+      at.set(p.id, { o: [door[0] - e[0] * k * ax, y, door[2] - e[1] * k * ax], e, k, ky: k });
     }
   // The rest (anything no passage leads into): as on the flat map, square, at the origin's depth.
   for (const p of level.pieces) if (p !== top && !at.has(p.id)) at.set(p.id, { o: [p.x, p.y, 0], e: [1, 0], k: SIN, ky: SIN });
 
-  // The groups: the street, what stands up over it (buildings), what hangs under it (sewers). On the
-  // street the buildings fade (they would hide the turtle); inside, the street does.
+  // The groups: the street, the buildings' boxes, and each interior its own (its id). On the street
+  // the interiors standing up in the buildings fade (they would hide the turtle); inside one, the
+  // street, the boxes and every other interior do (the user, 2026-12-11: scaled evenly, a long sewer
+  // hangs deep and a neighbour's came out in front of it).
+  const ups = level.pieces.filter((p) => p !== top && top && at.get(p.id).o[1] < 0).map((p) => p.id);
+  const inners = level.pieces.filter((p) => p !== top).map((p) => p.id);
   const planes = level.pieces.map((p) => {
     // Laid with its rows coming toward the viewer (its y to the scene's +z), as the walls face: the
     // fronts the map draws on a building's near side face the viewer as the interiors do.
     if (p === top) return { src: p.src, at: [0, 0, 0], size: [S * p.w, S * p.h], face: 'floor', title: p.label, group: 'street', matrix: FLAT(0, 0, 0) };
     const { o, e, k, ky = 1 } = at.get(p.id);
-    const group = top && o[1] < 0 ? 'up' : 'down';
+    const group = p.id;
     // Square: an upright wall; turned: its own matrix (x along e, y down, the normal e × y).
     if (e[0] === 1 && e[1] === 0 && k === 1 && ky === 1) return { src: p.src, at: o, size: [p.w, p.h], face: 'wall', title: p.label, group };
     return { src: p.src, at: o, size: [p.w, p.h], face: 'wall', title: p.label, group, matrix: [k * e[0], 0, k * e[1], 0, 0, ky, 0, 0, -e[1], 0, e[0], 0, o[0], o[1], o[2], 1] };
@@ -209,12 +216,12 @@
       // The picture's part over a building's front onto the front, over its roof onto the roof (the
       // engine's decals): the turtle walking in front of a building drawn on its wall, not under it.
       if (p === top)
-        return [p.id, { z: 0, frame: [S, 0, -S * p.x, 0, 0, -1, 0, S, -S * p.y], fade: ['up'], decals: BLDS.flatMap((b) => { const { roof: [x0, y0, x1], front: [f0, f1] } = b, H = S * (f1 - f0); return [
+        return [p.id, { z: 0, frame: [S, 0, -S * p.x, 0, 0, -1, 0, S, -S * p.y], fade: ups, decals: BLDS.flatMap((b) => { const { roof: [x0, y0, x1], front: [f0, f1] } = b, H = S * (f1 - f0); return [
           { fx: [p.x + x0, p.x + x1], fy: [p.y + f0, p.y + f1], map: [S, 0, -S * p.x, 0, S, -S * (p.y + f1), 0, 0, S * f1 + 1] },
           { fx: [p.x + x0, p.x + x1], fy: [p.y + y0, p.y + f0], map: [S, 0, -S * p.x, 0, 0, -H - 1, 0, S, S * (f1 - f0) - S * p.y] },
         ]; }) }];
       const { o, e, k, ky = 1 } = at.get(p.id);
-      return [p.id, { z: o[2], frame: [k * e[0], 0, o[0] - k * e[0] * p.x, 0, ky, o[1] - ky * p.y, k * e[1], 0, o[2] - k * e[1] * p.x], fade: ['street', 'box'], fadeNearer: true }];
+      return [p.id, { z: o[2], frame: [k * e[0], 0, o[0] - k * e[0] * p.x, 0, ky, o[1] - ky * p.y, k * e[1], 0, o[2] - k * e[1] * p.x], fade: ['street', 'box', ...inners.filter((id) => id !== p.id)], fadeNearer: true }];
     }),
   );
   const lines = level.links
