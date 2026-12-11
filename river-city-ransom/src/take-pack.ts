@@ -5,7 +5,7 @@
  *
  * Per movie frame f, the state the page draws the game's frame from (layout: take-pack-layout.ts):
  *   0 the page level (1: the world map; 0 off it)   1 shown: 1 while the frame is the map at the place
- *   below   2-3 x, 4-5 y: where the field's top-left (line 32) lies on the map, int16   6 PPUCTRL   7 PPUMASK
+ *   below   2-3 x, 4-5 y: where the frame's top-left (line 0; the field's line 32 at y + 32) lies on the map, int16   6 PPUCTRL   7 PPUMASK
  *   (line 140)   8-11 line 140's plane x and y at line 0   12 the number of CHR bank runs   13 the
  *   field's first line (32)   16-87 the runs: 9 bytes each, the first line and the 1 KB CHR bank in
  *   each slot $0000-$1FFF   88-91 x, y (int16) on the page's level   96-351 the sprite memory   352-383
@@ -28,7 +28,7 @@ import { gzipSync } from 'node:zlib';
 import { Run } from './run.ts';
 import { field } from './level.ts';
 import type { Piece } from './maps.ts';
-import { BANKS, MAP, NT, OAM, PAL, RUNS, SCROLL, SIZE } from './take-pack-layout.ts';
+import { BANKS, FIELD_TOP, MAP, NT, OAM, PAL, RUNS, SCROLL, SIZE } from './take-pack-layout.ts';
 
 const run = new Run();
 const m = run.m;
@@ -146,8 +146,9 @@ for (let f = 0; f <= total; f++) {
   if (n && state[7] & 0x08 && !otherScreen) {
     piece = maps[0].pieces.find((p) => p.area === area)!;
     const cam = nearest(m.lineX[100] & 511, r[0xdc] | (r[0xdd] << 8), 512);
-    // The field's top-left on the map (the page draws lines 32-191, the piece's rows).
-    at = { x: piece.x + cam, y: piece.y };
+    // The frame's top-left on the map: the page draws the whole frame, lines 0-239 — the HUD (0-31),
+    // the field on the piece's rows (32-191) and the status bar with the game's words (192-239).
+    at = { x: piece.x + cam, y: piece.y - FIELD_TOP };
     shown = 1;
   }
   cur[1] = shown;

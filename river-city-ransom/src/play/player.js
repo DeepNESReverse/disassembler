@@ -2,8 +2,8 @@
 // over the world map. The run is packed by src/take-pack.ts from this NES's replay of the movie (in
 // step with FCEUX, STATUS §3): per frame the frame's place on the map, the PPU's control and mask, the
 // scroll by lines, the CHR banks line by line, the sprite memory, the palette and the four nametables,
-// and the sound chip's writes. The field (lines 32-191, between the HUD and the status bar) is drawn
-// as the PPU draws it and laid on the map.
+// and the sound chip's writes. The whole frame is drawn as the PPU draws it — the HUD (lines 0-31),
+// the field (32-191) laid on the map, and the status bar under it with what people say (192-239).
 //
 // The page's one level is src/maps.ts's world map: every area of the town, row after row.
 import { NES_RGB } from '/libs/nes/src/palette.ts';
@@ -12,7 +12,7 @@ import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
 import { unpackTake } from '/src/maps-run/take-codec.js';
 import { litOf, shownOf } from '/src/maps-run/shown.js';
 
-const W = 256, TOP = 32, H = 160;
+const W = 256, TOP = 0, H = 240;
 const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88, SCROLL = 4480;
 const PUBLIC = !!window.CART_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
@@ -107,7 +107,7 @@ const run = {
   draw(f, ctx) {
     if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
     // Off the map (a shop, the menu, a fade) the window keeps its place, dark — unless it is drawn as
-    // a cutscene (scene below): then the game's own screen, the same lines 32-191.
+    // a cutscene (scene below): then the game's own screen, the whole frame.
     if (!state[1] && !scening) {
       px.fill(0xff000000);
       ctx.putImageData(image, 0, 0);
@@ -170,7 +170,7 @@ const run = {
       }
     }
     ctx.putImageData(image, 0, 0);
-    // Where the field lies on the scene's map: the camera (src/take-pack.ts); a cutscene's place is
+    // Where the frame lies on the scene's map: the camera (src/take-pack.ts); a cutscene's place is
     // the page's.
     if (!state[1]) return run.last;
     run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };

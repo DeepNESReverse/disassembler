@@ -146,6 +146,13 @@ a284,9c69 2c,2d,2a,2b,46,42`: every area change of the run).
   map (in play, rendering on, not a shop's or the menu's screen). The field's top-left is the area's
   piece + the camera; Ryan's feet: x `$83:$8C`, map y = 215 − `$9E` (the lowest sprite near him ends on
   screen line 247 − `$9E` on frames 600, 900, 1 500 and 6 000; the field's line 32 is the map's 0).
+- **The whole frame on the map** (2026-12-11, the user's word: the words people say were missing): the
+  page draws lines 0-239, not the field alone — the HUD (0-31: the name, the money or the stamina) above
+  the field and the status bar (192-239: what people say, "The … turf.", the districts) under it, from
+  the same nametables and scroll runs (`runs/stills/f-04400.png`: "Doug: "BARF!""). The frame's top-left
+  is the field's − 32 (`take-pack.ts`); the bands cover the map's gap and a little of the next row while
+  the run is there. Checked in the browser on :4371 and the local xrom: "RYAN $ 21.50" over the
+  warehouse, "ROCKO: "Blade is in Sherman Park. He's waiting."" under it.
 - Page on port 4371 (`.claude/launch.json` "maps-river-city-ransom"); checked in the browser (2026-11-22):
   the frame lies on the map with no seam in area 0 and on the Capitol Ave. Bridge, the route under
   Ryan's feet.
