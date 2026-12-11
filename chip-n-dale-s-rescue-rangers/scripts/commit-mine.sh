@@ -45,7 +45,12 @@ git update-index --add --cacheinfo 100644,$(git hash-object -w "$rd"),README.md
 for s in nes maps-run; do
   git update-index --add --cacheinfo 160000,$(git -C $G/libs/$s rev-parse HEAD),$G/libs/$s
 done
-git add --all -- $G ':!'$G/libs
+# ONLY="a b …": just these paths of the folder (another session's changes in it left out).
+if [ -n "${ONLY:-}" ]; then
+  for f in $ONLY; do git add --all -- "$G/$f"; done
+else
+  git add --all -- $G ':!'$G/libs
+fi
 tree=$(git write-tree)
 old=$(git rev-parse HEAD)
 commit=$(git commit-tree "$tree" -p HEAD -m "$msg")

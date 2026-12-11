@@ -306,3 +306,45 @@ the game as FCEUX had it after movie frame f.
   the camera window, Maps, the Objects table (zones counted 1-11 by the table: its intro says which
   is which), Hacks with the clips and the zone stills, `/studios/capcom`. Prettier, eslint and tsc
   have nothing on the changed lines.
+
+## 13. The zones joined as a player walks them (`src/compose.ts`, the page's "rooms joined" switch)
+
+The cartridge lays a zone out as a grid of screens, and a door or a gap takes the player to a screen
+far off in it (zone 0: the end of the wires, cell 13, to the laboratory's first screen, cell 0,
+three rows up and six screens left). The page now shows either: the grid as the cartridge has it, or
+the zone joined — each room a door leads to laid right of the door's screen (the user, 2026-12-11:
+"входишь в щель, и дальше экран должен стоять справа … через переключатель").
+
+- **Rooms, from the camera's own tests** (fixed bank): right `$DA02-$DA09` — from cell `$22` only if
+  the flag of `$22 + 1` has bit 6; left `$DA5C-$DA62` — while the flag of its left cell `$22` has
+  bit 5; down `$DAAF-$DAC1` — whenever the cell below holds a screen; up `$DB23-$DB27` — not across
+  out of a cell whose flag has bit 7. Down has no flag (the player's fall drives it: `$DB50`/`$DB6F`
+  test no place), so two cells one above the other are one room unless the lower one's flag has
+  bit 7. (§4's "the high bits are about the camera" stands: these are its scroll stops.)
+- **Against the run** (`src/experiments/rooms-check.ts`, the FCEUX capture): 149 pairs of cells the
+  camera scrolls between, 148 in one room; the one apart is zone D's cell 0 and the empty cell 1
+  (frame 13 098: the dark boss room, which `$D9F6` lets scroll on its own terms). All 23 jumps of
+  `$22` that are not a scroll (the doors) go from one room to another.
+- **Doors** (a flag's low five bits, §4): the start's room keeps its place; breadth-first from it,
+  the room of each door's target is laid with the target right of the door's screen, its row the
+  door's — unless the target is the door's neighbour in the grid already (zone J: the door at the
+  end of the bottom row leads to the screen right above it), when the room keeps its grid place. A
+  room that would lie over another moves down a screen at a time. The joined map is as big as its
+  rooms. Zone 0: wires → laboratory (cells 0-5) → the room with the big crate (20) → the boss (18),
+  one band to the right; B, C, D, E, G, H, I likewise, F's shaft right of the factory floor, J as in
+  the grid.
+- **Out**: `out/levels/compose.json` (per zone the rooms and their moves), `out/levels/<zone>-joined.png`;
+  `maps.json` gives each zone's `joined` picture; the take has the frame's place on the joined map at
+  bytes 92-95 (`take-pack-layout.ts JOINED`: moved with the room under the frame's middle);
+  `out/levels/tas-joined.json` the route moved with the room of each point's screen; `items.json`
+  `jx`, `jy`.
+- **The page** (`src/play/player.js`): the switch "rooms joined" (on when the page opens, the
+  viewer's choice kept in the browser) swaps the picture, the route (`reloadTrail` of the shared
+  page with the other file), the items and the frame's place at once. Checked on local xrom
+  (2026-12-11): zone 0 joined, the run past the door at frame ~2 809 has its window in the
+  laboratory right of the wires' end; off, the same frame in the grid's top row; the route on the
+  joined laboratory.
+- **The workshop's page on port 4352** did not answer once started from the app (2026-12-11): its
+  process sat in `open()` on the cartridge — `~/roms` is now a link to `/Volumes/Work`, and macOS
+  holds a process the app starts until access to that volume is allowed. The same server started
+  from a shell serves at once. The public page (no ROM) works.

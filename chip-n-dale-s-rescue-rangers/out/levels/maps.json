@@ -7,6 +7,11 @@
    "src": "0.png",
    "w": 1792,
    "h": 1440,
+   "joined": {
+    "src": "0-joined.png",
+    "w": 3840,
+    "h": 1200
+   },
    "pieces": [
     {
      "zone": 0,
@@ -24,6 +29,11 @@
    "src": "A.png",
    "w": 768,
    "h": 1920,
+   "joined": {
+    "src": "A-joined.png",
+    "w": 1024,
+    "h": 1680
+   },
    "pieces": [
     {
      "zone": 1,
@@ -41,6 +51,11 @@
    "src": "B.png",
    "w": 2048,
    "h": 720,
+   "joined": {
+    "src": "B-joined.png",
+    "w": 5632,
+    "h": 240
+   },
    "pieces": [
     {
      "zone": 2,
@@ -58,6 +73,11 @@
    "src": "C.png",
    "w": 2048,
    "h": 720,
+   "joined": {
+    "src": "C-joined.png",
+    "w": 4096,
+    "h": 480
+   },
    "pieces": [
     {
      "zone": 3,
@@ -75,6 +95,11 @@
    "src": "D.png",
    "w": 2048,
    "h": 960,
+   "joined": {
+    "src": "D-joined.png",
+    "w": 6400,
+    "h": 720
+   },
    "pieces": [
     {
      "zone": 4,
@@ -92,6 +117,11 @@
    "src": "E.png",
    "w": 2048,
    "h": 720,
+   "joined": {
+    "src": "E-joined.png",
+    "w": 5632,
+    "h": 240
+   },
    "pieces": [
     {
      "zone": 5,
@@ -109,6 +139,11 @@
    "src": "F.png",
    "w": 2048,
    "h": 1200,
+   "joined": {
+    "src": "F-joined.png",
+    "w": 2304,
+    "h": 960
+   },
    "pieces": [
     {
      "zone": 6,
@@ -126,6 +161,11 @@
    "src": "G.png",
    "w": 2048,
    "h": 960,
+   "joined": {
+    "src": "G-joined.png",
+    "w": 6144,
+    "h": 480
+   },
    "pieces": [
     {
      "zone": 7,
@@ -143,6 +183,11 @@
    "src": "H.png",
    "w": 2048,
    "h": 1200,
+   "joined": {
+    "src": "H-joined.png",
+    "w": 3840,
+    "h": 960
+   },
    "pieces": [
     {
      "zone": 8,
@@ -160,6 +205,11 @@
    "src": "I.png",
    "w": 2048,
    "h": 720,
+   "joined": {
+    "src": "I-joined.png",
+    "w": 4352,
+    "h": 480
+   },
    "pieces": [
     {
      "zone": 9,
@@ -177,6 +227,11 @@
    "src": "J.png",
    "w": 2048,
    "h": 960,
+   "joined": {
+    "src": "J-joined.png",
+    "w": 2048,
+    "h": 960
+   },
    "pieces": [
     {
      "zone": 10,

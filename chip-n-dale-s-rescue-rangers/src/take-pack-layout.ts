@@ -3,6 +3,8 @@ export const SIZE = 4512;
 export const BANKS = 16;
 /** The field's top-left on the page's map, int16 x then y. */
 export const MAP = 88;
+/** The same on the joined map (src/compose.ts: the rooms laid by their doors), int16 x then y. */
+export const JOINED = 92;
 export const OAM = 96;
 export const PAL = 352;
 export const NT = 384;

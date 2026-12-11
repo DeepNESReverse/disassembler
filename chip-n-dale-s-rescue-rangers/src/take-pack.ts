@@ -8,7 +8,7 @@
  *   7 PPUMASK (line 140)   8-9 the nametable x (0-511), 10-11 y (0-479) at line 0, from line 140's
  *   scroll   12 the number of CHR bank runs   13 the field's first line (0)   16-87 the runs: 9 bytes
  *   each, the first line and the 1 KB CHR bank in each slot $0000-$1FFF   88-91 x, y (int16) on the
- *   page's level   96-351 the sprite memory   352-383 the palette   384-4479 the four nametables
+ *   page's level   92-95 x, y (int16) on the joined map (src/compose.ts)   96-351 the sprite memory   352-383 the palette   384-4479 the four nametables
  *   (mirroring applied)   4480-4510 the scroll by lines: a count and up to 6 runs (first line,
  *   x u16, y at line 0 u16)
  * and the frame's sound-chip writes (owner 0: music and effects are not told apart yet, STATUS debt).
@@ -21,7 +21,7 @@
  * count × (u16 index, u8 value) changed since the frame before; u16 writes, writes × (u8 register
  * - $4000 | owner, u8 value). And out/levels/tas.json, Chip's path per page level: segments of
  * [x, y, frame] (`$0500:$04F0` across the zone's grid, `$0520` × 240 + `$0510` down it, STATUS §6),
- * cut where it jumps.
+ * cut where it jumps; and out/levels/tas-joined.json, the same path on the joined maps.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
@@ -29,7 +29,8 @@ import { Run } from './run.ts';
 import { inPlay, tileAt, zone, ZONES, type Zone } from './level.ts';
 import { cameraOf } from './camera.ts';
 import { LEVELS, pageOf } from './maps.ts';
-import { BANKS, MAP, NT, OAM, PAL, RUNS, SCROLL, SIZE } from './take-pack-layout.ts';
+import { BANKS, JOINED, MAP, NT, OAM, PAL, RUNS, SCROLL, SIZE } from './take-pack-layout.ts';
+import { joined, joinedPlace } from './compose.ts';
 
 const run = new Run();
 const m = run.m;
@@ -114,6 +115,7 @@ function matching(zn: Zone, x: number, y: number): number {
 }
 
 const zones = Array.from({ length: ZONES }, (_, z) => zone(z));
+const places = zones.map((zn) => joinedPlace(joined(zn.z), zn));
 const total = run.pads.length;
 const chunks: Buffer[] = [];
 let chunk = Buffer.alloc(1 << 20);
@@ -135,6 +137,8 @@ const prev = new Uint8Array(SIZE);
 const shownCount = new Map<number, number>();
 const trails = new Map<number, [number, number, number][][]>();
 let lastPt: [number, number, number] | null = null;
+let lastJ: [number, number, number] | null = null;
+const trailsJ = new Map<number, [number, number, number][][]>();
 let lastN = 0;
 let shownFrames = 0;
 const put16 = (i: number, v: number) => ((cur[i] = v & 255), (cur[i + 1] = (v >> 8) & 255));
@@ -164,6 +168,9 @@ for (let f = 0; f <= total; f++) {
   }
   cur[1] = shown;
   put16(2, at.x), put16(4, at.y), put16(MAP, at.x), put16(MAP + 2, at.y);
+  // On the joined map: moved with the room under the frame's middle.
+  const [jx, jy] = shown ? places[z](at.x + 128, at.y + 120) : [128, 120];
+  put16(JOINED, jx - 128), put16(JOINED + 2, jy - 120);
   const diff: number[] = [];
   for (let i = 0; i < SIZE; i++) if (cur[i] !== prev[i]) diff.push(i);
   prev.set(cur);
@@ -173,6 +180,7 @@ for (let f = 0; f <= total; f++) {
   for (const v of writes) push(v);
   if (!shown) {
     lastPt = null;
+    lastJ = null;
   } else {
     shownFrames++;
     shownCount.set(n, (shownCount.get(n) ?? 0) + 1);
@@ -181,6 +189,14 @@ for (let f = 0; f <= total; f++) {
     const segs = trails.get(n)!;
     if (!lastPt || n !== lastN || f - lastPt[2] > 2 || Math.abs(pt[0] - lastPt[0]) > 24 || Math.abs(pt[1] - lastPt[1]) > 24) segs.push([]);
     segs[segs.length - 1].push(pt);
+    // The joined map's: each point moved with the room of the screen it lies in.
+    const [px, py] = places[z](pt[0], pt[1] - 8);
+    const jp: [number, number, number] = [px, py + 8, f];
+    if (!trailsJ.has(n)) trailsJ.set(n, []);
+    const segsJ = trailsJ.get(n)!;
+    if (!lastJ || n !== lastN || f - lastJ[2] > 2 || Math.abs(jp[0] - lastJ[0]) > 24 || Math.abs(jp[1] - lastJ[1]) > 24) segsJ.push([]);
+    segsJ[segsJ.length - 1].push(jp);
+    lastJ = jp;
     lastPt = pt;
     lastN = n;
   }
@@ -196,6 +212,12 @@ for (const [n, segs] of trails) paths[n] = { segments: segs.filter((g) => g.leng
 writeFileSync(
   'out/levels/tas.json',
   JSON.stringify({ source: "Aglar's TAS (TASVideos 1816M, fceux/aglar-chipndalerescuerangers-1p.fm2), replayed on the headless NES in step with FCEUX", levels: paths }) + '\n',
+);
+const pathsJ: Record<number, { segments: [number, number, number][][]; frames: number }> = {};
+for (const [n, segs] of trailsJ) pathsJ[n] = { segments: segs.filter((g) => g.length > 1), frames: shownCount.get(n) ?? 0 };
+writeFileSync(
+  'out/levels/tas-joined.json',
+  JSON.stringify({ source: "Aglar's TAS on the joined maps (src/compose.ts)", levels: pathsJ }) + '\n',
 );
 console.log(`${total} frames, ${shownFrames} shown on the maps; ${(raw.length / 1e6).toFixed(1)} MB raw → out/levels/take.bin.gz`);
 for (const [n, k] of [...shownCount].sort((p, q) => p[0] - q[0])) console.log(`   page level ${n} (${LEVELS[n - 1].label}): ${k} frames shown`);

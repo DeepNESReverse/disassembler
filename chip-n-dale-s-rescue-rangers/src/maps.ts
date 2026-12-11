@@ -1,10 +1,12 @@
 /**
  * The maps the page shows (its levels) in the game's order: one a zone (`$31`, STATUS §4), the
- * zone's whole grid of screens (out/levels/<zone>.png, src/render.ts).
+ * zone's whole grid of screens (out/levels/<zone>.png, src/render.ts), and the zone joined as a
+ * player walks it (`joined`: out/levels/<zone>-joined.png, src/compose.ts).
  *   node --experimental-strip-types --no-warnings src/maps.ts   → out/levels/maps.json
  */
 import { writeFileSync } from 'node:fs';
 import { zone } from './level.ts';
+import { joined } from './compose.ts';
 
 /**
  * The page's levels: the zone (`$31`) and its name — the letter the game's map and its "ZONE x
@@ -32,7 +34,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const zn = zone(l.zone);
     const w = zn.cols * 256;
     const h = zn.rows * 240;
-    return { n: i + 1, zone: l.zone, label: l.label, src: `${zn.name}.png`, w, h, pieces: [{ zone: l.zone, x: 0, y: 0, w, h }] };
+    const j = joined(l.zone);
+    // The joined map (src/compose.ts): the rooms laid by their doors, the page's switch.
+    const join = { src: `${zn.name}-joined.png`, w: j.cols * 256, h: j.rows * 240 };
+    return { n: i + 1, zone: l.zone, label: l.label, src: `${zn.name}.png`, w, h, joined: join, pieces: [{ zone: l.zone, x: 0, y: 0, w, h }] };
   });
   writeFileSync('out/levels/maps.json', JSON.stringify({ levels }, null, 1) + '\n');
   for (const l of levels) console.log(`${l.n} ${l.src} ${l.label}: ${l.w} × ${l.h}`);

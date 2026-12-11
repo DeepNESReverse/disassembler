@@ -13,13 +13,20 @@ import { unpackTake } from '/src/maps-run/take-codec.js';
 import { litOf, shownOf } from '/src/maps-run/shown.js';
 
 const W = 256, TOP = 0, H = 240;
-const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88, SCROLL = 4480;
+const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88, JOINED = 92, SCROLL = 4480;
 const PUBLIC = !!window.CART_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
 /** The page's levels (src/maps.ts → maps.json). */
 const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
 /** The things to pick up the zones' lists place (src/items.ts): where each lies, when the run takes it. */
 const ITEMS = (await (await fetch(LEVELS + 'items.json')).json()).items;
+/**
+ * The maps as the cartridge lays the zone's screens out, or joined as a player walks them (src/compose.ts:
+ * the room a door leads to laid right of the door's screen) — the page's switch, joined when it opens.
+ * The frame's place, the route and the items have both places (src/take-pack.ts, src/items.ts).
+ */
+let joinedOn = true;
+try { joinedOn = localStorage.getItem('cnd-joined') !== '0'; } catch {}
 
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
@@ -175,7 +182,8 @@ const run = {
     // Where the field lies on the scene's map: the camera (src/take-pack.ts); a cutscene's place is
     // the page's.
     if (!state[1]) return run.last;
-    run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
+    const at = joinedOn ? JOINED : MAP;
+    run.last = { x: i16(state[at], state[at + 1]), y: i16(state[at + 2], state[at + 3]) };
     return run.last;
   },
   /** A frame off the map (the title, the screens between scenes, a fade): the game's own screen. */
@@ -196,18 +204,20 @@ const run = {
 
 let page = null;
 
+const trailUrl = () => (PUBLIC ? (joinedOn ? 'tas-joined.trail.gz' : 'tas.trail.gz') : LEVELS + (joinedOn ? 'tas-joined.json' : 'tas.json'));
+const trail = { url: trailUrl(), label: 'route', title: 'TAS by Aglar (TASVideos 1816M), played in FCEUX and replayed here frame for frame: Chip&#39;s way' };
 page = mountRunPage({
   title: 'Chip \u2019n Dale Rescue Rangers',
   levelWord: 'zone',
   levels: MAPS.map((l) => ({ n: l.n, label: l.label })),
-  image: (n) => LEVELS + MAPS[n - 1].src,
+  image: (n) => LEVELS + (joinedOn ? MAPS[n - 1].joined.src : MAPS[n - 1].src),
   field: { w: W, h: H },
   zoom: 'fith',
   run,
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
   runName: 'Aglar\u2019s TAS',
-  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by Aglar (TASVideos 1816M), played in FCEUX and replayed here frame for frame: Chip&#39;s way' },
+  trail,
   runTitle: 'Aglar&#39;s TAS as the game plays it: the camera window shows the game&#39;s frame (as the PPU draws it, from our replay of the movie)',
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
@@ -215,6 +225,13 @@ page = mountRunPage({
   css: '.isp{position:absolute;image-rendering:pixelated;pointer-events:none}.isp.glow{filter:drop-shadow(0 0 2px #ffcf3a) drop-shadow(0 0 4px #ffcf3a)}.item{position:absolute;border:3px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #0008,0 0 14px #ffcf3a;pointer-events:none}.item b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#ffcf3a;color:#000;font:bold 12px system-ui;padding:0 5px;border-radius:3px}.item.off{border-style:dashed;opacity:.8}',
   layersBelow: '<div id="itemLayer"></div>',
   headerHtml: iconToggle({
+    id: 'joinBox',
+    icon: '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="4" width="5" height="8"/><rect x="9.5" y="4" width="5" height="8"/><path d="M6.5 8h3"/></svg>',
+    label: 'rooms joined',
+    colour: '#4fc3f7',
+    checked: joinedOn,
+    title: 'Off: the zone as the cartridge lays its screens out, a grid. On: as a player walks it — the room a door or a gap leads to laid right of the door&#39;s screen, as the room it walks into (the camera&#39;s own scroll tests cut the grid into rooms)',
+  }) + iconToggle({
     id: 'itemBox',
     icon: `<img src="${LEVELS}kinds/0b.png" alt="">`,
     label: 'items',
@@ -252,10 +269,12 @@ function showItems() {
   const ring = Math.max(32, 32 * z);
   lay.innerHTML = list
     .map((it) => {
-      const pic = `<img class="isp${mark ? ' glow' : ''}" src="${LEVELS}${it.img}" alt="" style="left:${it.x * z}px;top:${it.y * z}px;width:${it.w * z}px;height:${it.h * z}px">`;
+      const x = joinedOn ? it.jx : it.x;
+      const y = joinedOn ? it.jy : it.y;
+      const pic = `<img class="isp${mark ? ' glow' : ''}" src="${LEVELS}${it.img}" alt="" style="left:${x * z}px;top:${y * z}px;width:${it.w * z}px;height:${it.h * z}px">`;
       if (!mark) return pic;
-      const cx = it.x + it.w / 2;
-      const cy = it.y + it.h / 2;
+      const cx = x + it.w / 2;
+      const cy = y + it.h / 2;
       const id = it.kind.toString(16).toUpperCase().padStart(2, '0');
       const title = `${it.name} ($${id}), entry ${it.entry} of the zone&#39;s list, at x ${it.x}, y ${it.y}${it.taken !== null ? `, taken on frame ${it.taken}` : ', left by the run'}`;
       return pic + `<div class="item${it.n ? '' : ' off'}" style="left:${cx * z - ring / 2}px;top:${cy * z - ring / 2}px;width:${ring}px;height:${ring}px" title="${title}">${it.n ? `<b>${it.n}</b>` : ''}</div>`;
@@ -264,3 +283,13 @@ function showItems() {
 }
 document.getElementById('itemBox').onchange = showItems;
 showItems();
+
+// The switch: the level's picture, the route, the items and the frame's place, all at once.
+document.getElementById('joinBox').onchange = (e) => {
+  joinedOn = e.target.checked;
+  try { localStorage.setItem('cnd-joined', joinedOn ? '1' : '0'); } catch {}
+  trail.url = trailUrl();
+  page.pick(page.cur);
+  page.reloadTrail();
+  page.zoomed();
+};
