@@ -20,7 +20,9 @@
     ],
     "dx": 0,
     "dy": 0,
-    "how": "start"
+    "how": "start",
+    "name": "part 1",
+    "run": true
    },
    {
     "header": 47566,
@@ -37,7 +39,9 @@
     ],
     "dx": 2048,
     "dy": -1232,
-    "how": "right"
+    "how": "right",
+    "name": "part 2",
+    "run": true
    },
    {
     "header": 47591,
@@ -52,7 +56,9 @@
     ],
     "dx": 4096,
     "dy": -992,
-    "how": "right"
+    "how": "right",
+    "name": "part 3",
+    "run": true
    },
    {
     "header": 47616,
@@ -61,7 +67,9 @@
     ],
     "dx": 5888,
     "dy": -784,
-    "how": "right"
+    "how": "right",
+    "name": "part 4",
+    "run": true
    },
    {
     "header": 47641,
@@ -70,14 +78,17 @@
     ],
     "dx": 5120,
     "dy": 64,
-    "how": "right"
+    "how": "right",
+    "name": "the boss",
+    "run": true
    }
-  ]
+  ],
+  "links": []
  },
  "2": {
   "stage": 2,
   "width": 4096,
-  "height": 1440,
+  "height": 1024,
   "ox": 0,
   "oy": -1440,
   "rooms": [
@@ -95,7 +106,9 @@
     ],
     "dx": 0,
     "dy": 0,
-    "how": "start"
+    "how": "start",
+    "name": "part 1",
+    "run": true
    },
    {
     "header": 47691,
@@ -111,7 +124,9 @@
     ],
     "dx": 2048,
     "dy": 720,
-    "how": "right"
+    "how": "right",
+    "name": "part 2",
+    "run": true
    },
    {
     "header": 47716,
@@ -120,7 +135,9 @@
     ],
     "dx": 2048,
     "dy": 960,
-    "how": "right"
+    "how": "right",
+    "name": "the boss",
+    "run": true
    },
    {
     "header": 48441,
@@ -129,24 +146,61 @@
     ],
     "dx": 0,
     "dy": 1680,
-    "how": "apart"
+    "how": "apart",
+    "name": "basketball",
+    "run": false,
+    "noWayIn": true
    },
    {
     "header": 48466,
     "cells": [
      24
     ],
-    "dx": 0,
-    "dy": 1920,
-    "how": "apart"
+    "dx": 256,
+    "dy": 1504,
+    "how": "branch",
+    "name": "choose a box",
+    "run": false
+   }
+  ],
+  "links": [
+   {
+    "from": {
+     "x": 255,
+     "y": 912
+    },
+    "to": {
+     "x": 296,
+     "y": 912
+    },
+    "fromHeader": 48441,
+    "toHeader": 48466,
+    "by": "the part's end",
+    "run": false,
+    "label": "→ choose a box"
+   },
+   {
+    "from": {
+     "x": 511,
+     "y": 912
+    },
+    "to": {
+     "x": 2072,
+     "y": 432
+    },
+    "fromHeader": 48466,
+    "toHeader": 47691,
+    "by": "the part's end",
+    "run": false,
+    "label": "→ part 2"
    }
   ]
  },
  "3": {
   "stage": 3,
-  "width": 2304,
-  "height": 2160,
-  "ox": 256,
+  "width": 3840,
+  "height": 2112,
+  "ox": 1792,
   "oy": -960,
   "rooms": [
    {
@@ -173,7 +227,9 @@
     ],
     "dx": 0,
     "dy": 0,
-    "how": "start"
+    "how": "start",
+    "name": "part 1",
+    "run": true
    },
    {
     "header": 47791,
@@ -182,7 +238,9 @@
     ],
     "dx": -2048,
     "dy": -656,
-    "how": "left"
+    "how": "left",
+    "name": "the boss",
+    "run": true
    },
    {
     "header": 47616,
@@ -191,7 +249,10 @@
     ],
     "dx": -256,
     "dy": 1200,
-    "how": "apart"
+    "how": "apart",
+    "name": "rooftop",
+    "run": false,
+    "noWayIn": true
    },
    {
     "header": 47766,
@@ -206,9 +267,43 @@
      39,
      47
     ],
-    "dx": -256,
-    "dy": 1680,
-    "how": "apart"
+    "dx": -1792,
+    "dy": 1632,
+    "how": "branch, 2 rows down",
+    "name": "ship, other way",
+    "run": false
+   }
+  ],
+  "links": [
+   {
+    "from": {
+     "x": 1726,
+     "y": 1392
+    },
+    "to": {
+     "x": 1816,
+     "y": 2064
+    },
+    "fromHeader": 47616,
+    "toHeader": 47766,
+    "by": "the part's end",
+    "run": false,
+    "label": "→ ship, other way"
+   },
+   {
+    "from": {
+     "x": 16,
+     "y": 1824
+    },
+    "to": {
+     "x": 1560,
+     "y": 192
+    },
+    "fromHeader": 47766,
+    "toHeader": 47791,
+    "by": "exit $20",
+    "run": false,
+    "label": "→ the boss"
    }
   ]
  },
@@ -239,14 +334,17 @@
     ],
     "dx": 0,
     "dy": 0,
-    "how": "start"
+    "how": "start",
+    "name": "part 1",
+    "run": true
    }
-  ]
+  ],
+  "links": []
  },
  "5": {
   "stage": 5,
-  "width": 4352,
-  "height": 3584,
+  "width": 5376,
+  "height": 2160,
   "ox": 0,
   "oy": -976,
   "rooms": [
@@ -265,7 +363,9 @@
     ],
     "dx": 0,
     "dy": 0,
-    "how": "start"
+    "how": "start",
+    "name": "part 1",
+    "run": true
    },
    {
     "header": 47891,
@@ -282,7 +382,9 @@
     ],
     "dx": 2048,
     "dy": 144,
-    "how": "right"
+    "how": "right",
+    "name": "part 2",
+    "run": true
    },
    {
     "header": 47966,
@@ -291,34 +393,53 @@
     ],
     "dx": 2560,
     "dy": 496,
-    "how": "right"
+    "how": "right",
+    "name": "the boss",
+    "run": true
    },
    {
     "header": 47916,
     "cells": [
      38
     ],
-    "dx": -1536,
+    "dx": 2560,
     "dy": 1200,
-    "how": "apart"
+    "how": "branch",
+    "name": "portrait room",
+    "run": false
    },
    {
     "header": 48416,
     "cells": [
      8
     ],
-    "dx": 0,
-    "dy": 2400,
-    "how": "apart"
+    "dx": 4352,
+    "dy": 1904,
+    "how": "branch",
+    "name": "timed climb",
+    "run": false
+   },
+   {
+    "header": 47616,
+    "cells": [
+     32
+    ],
+    "dx": 4352,
+    "dy": 1536,
+    "how": "branch, 1 rows down",
+    "name": "rooftop",
+    "run": false
    },
    {
     "header": 48466,
     "cells": [
      24
     ],
-    "dx": 0,
-    "dy": 2400,
-    "how": "apart"
+    "dx": 4608,
+    "dy": 2176,
+    "how": "branch, 2 rows down",
+    "name": "choose a box",
+    "run": false
    },
    {
     "header": 47941,
@@ -327,18 +448,118 @@
      46,
      47
     ],
-    "dx": -1536,
-    "dy": 2640,
-    "how": "apart"
+    "dx": 3328,
+    "dy": 1696,
+    "how": "branch",
+    "name": "mansion, other way",
+    "run": false
+   }
+  ],
+  "links": [
+   {
+    "from": {
+     "x": 4064,
+     "y": 560
+    },
+    "to": {
+     "x": 4208,
+     "y": 1376
+    },
+    "fromHeader": 47891,
+    "toHeader": 47916,
+    "by": "skipping exit $23",
+    "run": false,
+    "label": "→ portrait room"
    },
    {
-    "header": 47616,
-    "cells": [
-     32
-    ],
-    "dx": 0,
-    "dy": 3360,
-    "how": "apart"
+    "from": {
+     "x": 4351,
+     "y": 1376
+    },
+    "to": {
+     "x": 4392,
+     "y": 1376
+    },
+    "fromHeader": 47916,
+    "toHeader": 48416,
+    "by": "exit $0E",
+    "run": false,
+    "label": "→ timed climb"
+   },
+   {
+    "from": {
+     "x": 4351,
+     "y": 1376
+    },
+    "to": {
+     "x": 4376,
+     "y": 1712
+    },
+    "fromHeader": 47916,
+    "toHeader": 47616,
+    "by": "the portrait $0E",
+    "run": false,
+    "label": "→ rooftop"
+   },
+   {
+    "from": {
+     "x": 4607,
+     "y": 1376
+    },
+    "to": {
+     "x": 4648,
+     "y": 2048
+    },
+    "fromHeader": 48416,
+    "toHeader": 48466,
+    "by": "the part's end",
+    "run": false,
+    "label": "→ choose a box"
+   },
+   {
+    "from": {
+     "x": 4863,
+     "y": 2048
+    },
+    "to": {
+     "x": 4888,
+     "y": 2048
+    },
+    "fromHeader": 48466,
+    "toHeader": 47941,
+    "by": "the part's end",
+    "run": false,
+    "label": "→ mansion, other way"
+   },
+   {
+    "from": {
+     "x": 5344,
+     "y": 1744
+    },
+    "to": {
+     "x": 4120,
+     "y": 192
+    },
+    "fromHeader": 47941,
+    "toHeader": 47966,
+    "by": "exit $21",
+    "run": false,
+    "label": "→ the boss"
+   },
+   {
+    "from": {
+     "x": 4542,
+     "y": 1712
+    },
+    "to": {
+     "x": 4888,
+     "y": 2048
+    },
+    "fromHeader": 47616,
+    "toHeader": 47941,
+    "by": "the part's end",
+    "run": false,
+    "label": "→ mansion, other way"
    }
   ]
  },
@@ -368,7 +589,9 @@
     ],
     "dx": 0,
     "dy": 0,
-    "how": "start"
+    "how": "start",
+    "name": "part 1",
+    "run": true
    },
    {
     "header": 47841,
@@ -377,9 +600,12 @@
     ],
     "dx": -256,
     "dy": -32,
-    "how": "right"
+    "how": "right",
+    "name": "the boss",
+    "run": true
    }
-  ]
+  ],
+  "links": []
  },
  "7": {
   "stage": 7,
@@ -398,7 +624,9 @@
     ],
     "dx": 0,
     "dy": 0,
-    "how": "start"
+    "how": "start",
+    "name": "part 1",
+    "run": true
    },
    {
     "header": 48041,
@@ -414,7 +642,9 @@
     ],
     "dx": 768,
     "dy": 1363,
-    "how": "right"
+    "how": "right",
+    "name": "part 2",
+    "run": true
    },
    {
     "header": 48066,
@@ -430,7 +660,9 @@
     ],
     "dx": 2816,
     "dy": 1174,
-    "how": "right"
+    "how": "right",
+    "name": "part 3",
+    "run": true
    },
    {
     "header": 48091,
@@ -446,7 +678,9 @@
     ],
     "dx": 4864,
     "dy": 985,
-    "how": "right"
+    "how": "right",
+    "name": "part 4",
+    "run": true
    },
    {
     "header": 48116,
@@ -455,9 +689,12 @@
     ],
     "dx": 6912,
     "dy": 265,
-    "how": "right"
+    "how": "right",
+    "name": "the boss",
+    "run": true
    }
-  ]
+  ],
+  "links": []
  },
  "8": {
   "stage": 8,
@@ -479,7 +716,9 @@
     ],
     "dx": 0,
     "dy": 0,
-    "how": "start"
+    "how": "start",
+    "name": "part 1",
+    "run": true
    },
    {
     "header": 48166,
@@ -494,7 +733,9 @@
     ],
     "dx": 1280,
     "dy": 240,
-    "how": "right"
+    "how": "right",
+    "name": "part 2",
+    "run": true
    },
    {
     "header": 48191,
@@ -508,7 +749,9 @@
     ],
     "dx": 3072,
     "dy": 416,
-    "how": "right"
+    "how": "right",
+    "name": "part 3",
+    "run": true
    },
    {
     "header": 48216,
@@ -518,16 +761,52 @@
     ],
     "dx": 3072,
     "dy": 864,
-    "how": "right"
+    "how": "right",
+    "name": "the boss",
+    "run": true
    },
    {
     "header": 47616,
     "cells": [
      32
     ],
-    "dx": 0,
+    "dx": 3072,
     "dy": 1200,
-    "how": "apart"
+    "how": "branch",
+    "name": "rooftop",
+    "run": false
+   }
+  ],
+  "links": [
+   {
+    "from": {
+     "x": 3056,
+     "y": 288
+    },
+    "to": {
+     "x": 3096,
+     "y": 1248
+    },
+    "fromHeader": 48166,
+    "toHeader": 47616,
+    "by": "exit $21",
+    "run": false,
+    "label": "→ rooftop"
+   },
+   {
+    "from": {
+     "x": 3262,
+     "y": 1248
+    },
+    "to": {
+     "x": 3096,
+     "y": 192
+    },
+    "fromHeader": 47616,
+    "toHeader": 48191,
+    "by": "the part's end",
+    "run": false,
+    "label": "→ part 3"
    }
   ]
  },
@@ -552,7 +831,9 @@
     ],
     "dx": 0,
     "dy": 0,
-    "how": "start"
+    "how": "start",
+    "name": "part 1",
+    "run": true
    },
    {
     "header": 48266,
@@ -567,7 +848,9 @@
     ],
     "dx": 1792,
     "dy": 240,
-    "how": "right"
+    "how": "right",
+    "name": "part 2",
+    "run": true
    },
    {
     "header": 47616,
@@ -576,7 +859,9 @@
     ],
     "dx": 3584,
     "dy": 480,
-    "how": "right"
+    "how": "right",
+    "name": "part 3",
+    "run": true
    },
    {
     "header": 48291,
@@ -591,7 +876,9 @@
     ],
     "dx": 3840,
     "dy": 480,
-    "how": "right"
+    "how": "right",
+    "name": "part 4",
+    "run": true
    },
    {
     "header": 48316,
@@ -604,7 +891,9 @@
     ],
     "dx": 5632,
     "dy": 688,
-    "how": "right"
+    "how": "right",
+    "name": "part 5",
+    "run": true
    },
    {
     "header": 48341,
@@ -616,7 +905,9 @@
     ],
     "dx": 6912,
     "dy": 896,
-    "how": "right"
+    "how": "right",
+    "name": "part 6",
+    "run": true
    },
    {
     "header": 48366,
@@ -625,8 +916,11 @@
     ],
     "dx": 6656,
     "dy": 896,
-    "how": "right"
+    "how": "right",
+    "name": "the boss",
+    "run": true
    }
-  ]
+  ],
+  "links": []
  }
 }

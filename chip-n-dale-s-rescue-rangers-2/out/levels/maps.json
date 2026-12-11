@@ -12,7 +12,9 @@
    "joined": {
     "src": "1-joined.png",
     "w": 6400,
-    "h": 544
+    "h": 544,
+    "links": [],
+    "captions": []
    },
    "pieces": [
     {
@@ -36,7 +38,51 @@
    "joined": {
     "src": "2-joined.png",
     "w": 4096,
-    "h": 1440
+    "h": 1024,
+    "links": [
+     {
+      "from": {
+       "x": 255,
+       "y": 912
+      },
+      "to": {
+       "x": 296,
+       "y": 912
+      },
+      "label": "→ choose a box",
+      "by": "the part's end",
+      "run": false,
+      "fromHeader": 48441,
+      "toHeader": 48466
+     },
+     {
+      "from": {
+       "x": 511,
+       "y": 912
+      },
+      "to": {
+       "x": 2072,
+       "y": 432
+      },
+      "label": "→ part 2",
+      "by": "the part's end",
+      "run": false,
+      "fromHeader": 48466,
+      "toHeader": 47691
+     }
+    ],
+    "captions": [
+     {
+      "x": 0,
+      "y": 720,
+      "text": "basketball, a bonus game — the way in is not known"
+     },
+     {
+      "x": 256,
+      "y": 784,
+      "text": "choose a box, a bonus game"
+     }
+    ]
    },
    "pieces": [
     {
@@ -59,8 +105,52 @@
    "oy": 960,
    "joined": {
     "src": "3-joined.png",
-    "w": 2304,
-    "h": 2160
+    "w": 3840,
+    "h": 2112,
+    "links": [
+     {
+      "from": {
+       "x": 1726,
+       "y": 1392
+      },
+      "to": {
+       "x": 1816,
+       "y": 2064
+      },
+      "label": "→ ship, other way",
+      "by": "the part's end",
+      "run": false,
+      "fromHeader": 47616,
+      "toHeader": 47766
+     },
+     {
+      "from": {
+       "x": 16,
+       "y": 1824
+      },
+      "to": {
+       "x": 1560,
+       "y": 192
+      },
+      "label": "→ the boss",
+      "by": "exit $20",
+      "run": false,
+      "fromHeader": 47766,
+      "toHeader": 47791
+     }
+    ],
+    "captions": [
+     {
+      "x": 1536,
+      "y": 1200,
+      "text": "the rooftop in the rain — the way in is not known"
+     },
+     {
+      "x": 0,
+      "y": 1632,
+      "text": "the ship, the other way"
+     }
+    ]
    },
    "pieces": [
     {
@@ -84,7 +174,9 @@
    "joined": {
     "src": "4-joined.png",
     "w": 1024,
-    "h": 1440
+    "h": 1440,
+    "links": [],
+    "captions": []
    },
    "pieces": [
     {
@@ -107,8 +199,142 @@
    "oy": 0,
    "joined": {
     "src": "5-joined.png",
-    "w": 4352,
-    "h": 3584
+    "w": 5376,
+    "h": 2160,
+    "links": [
+     {
+      "from": {
+       "x": 4064,
+       "y": 560
+      },
+      "to": {
+       "x": 4208,
+       "y": 1376
+      },
+      "label": "→ portrait room",
+      "by": "skipping exit $23",
+      "run": false,
+      "fromHeader": 47891,
+      "toHeader": 47916
+     },
+     {
+      "from": {
+       "x": 4351,
+       "y": 1376
+      },
+      "to": {
+       "x": 4392,
+       "y": 1376
+      },
+      "label": "→ timed climb",
+      "by": "exit $0E",
+      "run": false,
+      "fromHeader": 47916,
+      "toHeader": 48416
+     },
+     {
+      "from": {
+       "x": 4351,
+       "y": 1376
+      },
+      "to": {
+       "x": 4376,
+       "y": 1712
+      },
+      "label": "→ rooftop",
+      "by": "the portrait $0E",
+      "run": false,
+      "fromHeader": 47916,
+      "toHeader": 47616
+     },
+     {
+      "from": {
+       "x": 4607,
+       "y": 1376
+      },
+      "to": {
+       "x": 4648,
+       "y": 2048
+      },
+      "label": "→ choose a box",
+      "by": "the part's end",
+      "run": false,
+      "fromHeader": 48416,
+      "toHeader": 48466
+     },
+     {
+      "from": {
+       "x": 4863,
+       "y": 2048
+      },
+      "to": {
+       "x": 4888,
+       "y": 2048
+      },
+      "label": "→ mansion, other way",
+      "by": "the part's end",
+      "run": false,
+      "fromHeader": 48466,
+      "toHeader": 47941
+     },
+     {
+      "from": {
+       "x": 5344,
+       "y": 1744
+      },
+      "to": {
+       "x": 4120,
+       "y": 192
+      },
+      "label": "→ the boss",
+      "by": "exit $21",
+      "run": false,
+      "fromHeader": 47941,
+      "toHeader": 47966
+     },
+     {
+      "from": {
+       "x": 4542,
+       "y": 1712
+      },
+      "to": {
+       "x": 4888,
+       "y": 2048
+      },
+      "label": "→ mansion, other way",
+      "by": "the part's end",
+      "run": false,
+      "fromHeader": 47616,
+      "toHeader": 47941
+     }
+    ],
+    "captions": [
+     {
+      "x": 4096,
+      "y": 1184,
+      "text": "the portrait room"
+     },
+     {
+      "x": 4352,
+      "y": 1168,
+      "text": "the timed climb, a bonus game"
+     },
+     {
+      "x": 4352,
+      "y": 1520,
+      "text": "the rooftop in the rain"
+     },
+     {
+      "x": 4608,
+      "y": 1920,
+      "text": "choose a box, a bonus game"
+     },
+     {
+      "x": 5120,
+      "y": 1680,
+      "text": "the mansion, the other way"
+     }
+    ]
    },
    "pieces": [
     {
@@ -132,7 +358,9 @@
    "joined": {
     "src": "6-joined.png",
     "w": 1792,
-    "h": 1952
+    "h": 1952,
+    "links": [],
+    "captions": []
    },
    "pieces": [
     {
@@ -156,7 +384,9 @@
    "joined": {
     "src": "7-joined.png",
     "w": 7168,
-    "h": 557
+    "h": 557,
+    "links": [],
+    "captions": []
    },
    "pieces": [
     {
@@ -180,7 +410,46 @@
    "joined": {
     "src": "8-joined.png",
     "w": 5120,
-    "h": 1296
+    "h": 1296,
+    "links": [
+     {
+      "from": {
+       "x": 3056,
+       "y": 288
+      },
+      "to": {
+       "x": 3096,
+       "y": 1248
+      },
+      "label": "→ rooftop",
+      "by": "exit $21",
+      "run": false,
+      "fromHeader": 48166,
+      "toHeader": 47616
+     },
+     {
+      "from": {
+       "x": 3262,
+       "y": 1248
+      },
+      "to": {
+       "x": 3096,
+       "y": 192
+      },
+      "label": "→ part 3",
+      "by": "the part's end",
+      "run": false,
+      "fromHeader": 47616,
+      "toHeader": 48191
+     }
+    ],
+    "captions": [
+     {
+      "x": 3072,
+      "y": 1056,
+      "text": "the rooftop in the rain"
+     }
+    ]
    },
    "pieces": [
     {
@@ -204,7 +473,9 @@
    "joined": {
     "src": "9-joined.png",
     "w": 8192,
-    "h": 544
+    "h": 544,
+    "links": [],
+    "captions": []
    },
    "pieces": [
     {

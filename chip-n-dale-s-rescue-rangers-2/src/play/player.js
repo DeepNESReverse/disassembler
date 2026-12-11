@@ -225,9 +225,18 @@ page = mountRunPage({
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
   effectsTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
-  css: '.isp{position:absolute;image-rendering:pixelated;pointer-events:none}.isp.glow{filter:drop-shadow(0 0 2px #ffcf3a) drop-shadow(0 0 4px #ffcf3a)}.item{position:absolute;border:3px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #0008,0 0 14px #ffcf3a;pointer-events:none}.item b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#ffcf3a;color:#000;font:bold 12px system-ui;padding:0 5px;border-radius:3px}.item.off{border-style:dashed;opacity:.8}',
+  css: '.isp{position:absolute;image-rendering:pixelated;pointer-events:none}.isp.glow{filter:drop-shadow(0 0 2px #ffcf3a) drop-shadow(0 0 4px #ffcf3a)}.item{position:absolute;border:3px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #0008,0 0 14px #ffcf3a;pointer-events:none}.item b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#ffcf3a;color:#000;font:bold 12px system-ui;padding:0 5px;border-radius:3px}.item.off{border-style:dashed;opacity:.8}.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}#passLayer svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}#passLayer .ln{fill:none;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:.9}#passLayer .ln.other{stroke:#ff9d3a;stroke-width:2;stroke-dasharray:6 5;opacity:.85}#passLayer .lnb{fill:none;stroke:#000;stroke-width:5;vector-effect:non-scaling-stroke;opacity:.5}#passLayer .door{fill:#3ad1ff33;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .door.other{stroke:#ff9d3a;fill:#ff9d3a33}#passLayer .out{fill:#ffcf3a;stroke:#000;stroke-width:1.5;vector-effect:non-scaling-stroke}#passLayer .num{font:bold 13px system-ui;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px}',
   layersBelow: '<div id="itemLayer"></div>',
+  layersAbove: '<div id="passLayer"></div><div id="capLayer"></div>',
   headerHtml: iconToggle({
+    id: 'passBox',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3.2"/><path d="M8.5 8.5 16 16"/><path d="M12 17h5v-5"/></svg>',
+    label: 'ways',
+    colour: '#3ad1ff',
+    count: 'passN',
+    checked: true,
+    title: 'On the stages joined: where Chip goes out of a part (a ring, labelled with the part it leads to) and where he comes in (a yellow dot) — blue the way feos&#39;s run goes where the two do not touch, orange dashed the ways it never takes (a second exit, the portrait room, the bonus games). The stage&#39;s list of parts (from $DA46) and the parts&#39; exits; the names of the parts the run never plays over them',
+  }) + iconToggle({
     id: 'joinBox',
     icon: '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="4" width="5" height="8"/><rect x="9.5" y="4" width="5" height="8"/><path d="M6.5 8h3"/></svg>',
     label: 'parts joined',
@@ -243,8 +252,8 @@ page = mountRunPage({
     checked: false,
     title: 'What the stages&#39; spawn lists place to pick up — the stars — as the game draws each, where it lies; numbered in the order feos&#39;s run takes them (a dashed ring: one the run leaves). The crates are part of the map',
   }),
-  onPick: () => showItems(),
-  onZoom: () => showItems(),
+  onPick: () => (showItems(), showWays()),
+  onZoom: () => (showItems(), showWays()),
   onMouse: (x, y) => {
     document.getElementById('pos').textContent = `x ${x} y ${y}`;
   },
@@ -288,6 +297,41 @@ function showItems() {
 }
 document.getElementById('itemBox').onchange = showItems;
 showItems();
+
+/** The ways between the stage's parts and the names of those the run never plays (joined maps only). */
+function showWays() {
+  const pass = document.getElementById('passLayer');
+  const cap = document.getElementById('capLayer');
+  if (!pass || !page) return;
+  const j = MAPS[page.cur - 1]?.joined;
+  const links = joinedOn && j ? j.links : [];
+  document.getElementById('passN').textContent = `(${links.length})`;
+  const on = document.getElementById('passBox').checked;
+  const z = page.z;
+  const r = 12;
+  const lines = links
+    .map((l) => {
+      const x1 = l.from.x * z, y1 = l.from.y * z, x2 = l.to.x * z, y2 = l.to.y * z;
+      const mx = (x1 + x2) / 2 + (y2 - y1) * 0.15, my = (y1 + y2) / 2 - (x2 - x1) * 0.15;
+      const d = `M${x1},${y1} Q${mx},${my} ${x2},${y2}`;
+      return `<path class="lnb" d="${d}"/><path class="ln${l.run ? '' : ' other'}" d="${d}"><title>${l.label.slice(2)}: ${l.by}${l.run ? ' (the run goes this way)' : ''}</title></path>`;
+    })
+    .join('');
+  // Two ways out of one place (the portrait room's): their labels one above another.
+  const seen = new Map();
+  const marks = links
+    .map((l) => {
+      const key = `${l.from.x},${l.from.y}`;
+      const k = seen.get(key) ?? 0;
+      seen.set(key, k + 1);
+      return `<circle class="door${l.run ? '' : ' other'}" cx="${l.from.x * z}" cy="${l.from.y * z}" r="${r}"/><text class="num" x="${l.from.x * z + r + 2}" y="${l.from.y * z - r - 16 * k}">${l.label}</text><circle class="out" cx="${l.to.x * z}" cy="${l.to.y * z}" r="4"/>`;
+    })
+    .join('');
+  pass.innerHTML = on && links.length ? `<svg width="${j.w * z}" height="${j.h * z}">${lines}${marks}</svg>` : '';
+  cap.innerHTML = on && joinedOn && j ? j.captions.map((c) => `<div class="pcap" style="left:${c.x * z}px;top:${c.y * z - 22}px">${c.text}</div>`).join('') : '';
+}
+document.getElementById('passBox').onchange = showWays;
+showWays();
 
 // The switch: the page anew, on the level and the frame it stood at.
 document.getElementById('joinBox').onchange = (e) => {

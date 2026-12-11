@@ -277,8 +277,7 @@ its parts one after another as the run walks them (the user, 2026-12-11: "пос
   plays (stage 2 after its boss `$BD39 $BD52 $BA4B $BA64`, stage 3 `$BA00 $BA96`, stage 5 five,
   stage 8 the common room `$BA00` between parts 1 and 3). The joined map lays the run's parts in the
   run's order (`src/experiments/part-joins.ts` → `out/levels/exits.json`, `runs/part-joins.txt`) and
-  the list's others below them, a screen apart, in the list's order (where they join is not known:
-  debt).
+  the list's others by the ways §14 found (the ways and their layout: §14).
 - **The joins**: each next part's start cell beside the cell the last part was left from (the
   part's cell nearest Chip's last place before his slot is let go), on that side — right everywhere
   but the ship (stage 3), which Chip leaves going left out of cell 0,4 — and moved by pixels so that
@@ -339,6 +338,23 @@ as it would after the one before; Chip then stands (`runs/part-visit-*.txt`, pic
   and `$BA96` (entries 2-3: the ship's part laid again from cell 7,5) are reached — none of their
   stages' parts has a `$22`/`$23`; perhaps the two-player game (the basketball scores Chip and
   Dale), not tried.
+- **On the joined maps, the ways** (`compose.ts` `edgesOf`, `links`; the page's "ways" switch, as
+  TMNT's passages; the user, 2026-12-11: "линк типа точка входа и путь, как мы делали в Терминатор
+  1 или в Ниндзя Черепашки 1"): every edge of a stage's list — a play area that does not end the
+  stage to the next area entry, by its exit `$21`/`$20` (the part's last screen where it has none,
+  the portrait's floor in the portrait room); a part with `$22`/`$23` to the area entry after; the
+  portrait room to entry 8. A ring where Chip goes out (the run's place, else the exit object's,
+  else the run's in another stage — the rooftop's, x 190 — else the last screen's right edge), a
+  line to the yellow dot where he comes in (header bytes 4, 5), labelled with the part it leads to;
+  blue the run's ways where the two parts do not touch, orange dashed every way the run never
+  takes. The parts the run never plays are laid beside the way out that leads to them, in a band a
+  screen under the run's parts, 96 px from the rest, moved right where they would come nearer and a
+  second way from one part in a row under the first; a part no known way leads to (stage 2's
+  basketball, stage 3's rooftop) below everything, captioned "the way in is not known". 13 ways:
+  stage 2 basketball → choose a box → the pipes' part 2; stage 3 rooftop → the ship the other way
+  → the boss; stage 5 the lower exit → the portrait room → the timed climb → choose a box → the
+  mansion the other way → the boss, and the portrait room → the rooftop → the mansion the other way;
+  stage 8 the corridor's end → the rooftop → part 3. Seen on local xrom (stages 5 and 8).
 
 ## Debt (2026-11-22)
 

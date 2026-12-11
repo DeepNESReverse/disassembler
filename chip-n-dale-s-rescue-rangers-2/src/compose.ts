@@ -32,6 +32,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { encodePng } from '../libs/nes/src/png.ts';
 import { area, banked, fixed, type Area } from './level.ts';
 import { readOwners } from './looks.ts';
+import { spawns } from './objects.ts';
 
 /** The camera's scroll bits of a grid cell (the table at header bytes 9-10). */
 export const camBits = (a: Area, cell: number) => banked(3, a.gridB + cell);
@@ -84,8 +85,26 @@ export interface Room {
   /** Its move from its place on its grid, in px: grid (x, y) → joined (x + dx, y + dy) before the cut. */
   dx: number;
   dy: number;
-  /** How it was laid: 'start', 'right'/'left' of the part before (the run's way out), 'after' (no run), 'apart' (below). */
+  /** How it was laid: 'start', 'right'/'left' of the part before (the run's way out), 'branch' (a way the list gives, from its way out), 'apart' (no way in known: below). */
   how: string;
+  /** What the part is, for the page ("part 2", "the boss", "basketball (a bonus game)"…). */
+  name: string;
+  /** The run plays it. */
+  run: boolean;
+  /** No part's way out is known to lead here. */
+  noWayIn?: boolean;
+}
+/** A way from one part to another (an edge of the stage's list): where Chip goes out, where he comes in. */
+export interface Link {
+  from: { x: number; y: number };
+  to: { x: number; y: number };
+  fromHeader: number;
+  toHeader: number;
+  /** What takes him: the part's end (`$21`/`$20`, or its last screen), a skipping exit (`$22`/`$23`), the portrait (`$0E`). */
+  by: string;
+  /** The run goes this way. */
+  run: boolean;
+  label: string;
 }
 export interface Joined {
   stage: number;
@@ -95,68 +114,207 @@ export interface Joined {
   ox: number;
   oy: number;
   rooms: Room[];
+  /** The ways between parts the page draws: the ones the run does not take, and the run's whose ends do not touch. */
+  links: Link[];
 }
 
 type Exits = Record<string, { in: number[]; out: number[]; frames: number[] }>;
 const readExits = (): Exits => JSON.parse(readFileSync(new URL('../out/levels/exits.json', import.meta.url), 'utf8'));
 
+/** What the parts the run never plays are (STATUS §14: part-visit.ts). */
+export const BRANCH_NAMES: Record<number, string> = {
+  0xbd39: 'basketball',
+  0xbd52: 'choose a box',
+  0xbd20: 'timed climb',
+  0xba00: 'rooftop',
+  0xbb2c: 'portrait room',
+  0xbb45: 'mansion, other way',
+  0xba96: 'ship, other way',
+};
+/** The captions over them on the page. */
+export const BRANCH_NOTES: Record<number, string> = {
+  0xbd39: 'basketball, a bonus game',
+  0xbd52: 'choose a box, a bonus game',
+  0xbd20: 'the timed climb, a bonus game',
+  0xba00: 'the rooftop in the rain',
+  0xbb2c: 'the portrait room',
+  0xbb45: 'the mansion, the other way',
+  0xba96: 'the ship, the other way',
+};
+
+/**
+ * The portrait room's object `$0E` steps `$73` five times and the list's entry 8 loads (stage 5,
+ * from entry 3: part-visit.ts 4 3, frames 383-385); the other way from it is the next entry.
+ */
+const PORTRAIT = { stage: 5, entry: 3, to: 8, kind: 0x0e };
+
+interface Edge { from: number; to: number; by: string; obj?: { x: number; y: number } }
+
+/**
+ * The ways out of a stage's parts, from its list (`$DA46 + $DAAC[stage]`): from every play area
+ * that does not end the stage (flags `$90`, `$D5E5`), to the next area entry (`$D5E1`: `$73` + 1,
+ * story scenes passed), with the part's exit object `$21`/`$20` if it has one; where the part holds a
+ * skipping exit `$22`/`$23` (`$EC84`: one more), to the area entry after; the portrait room's two.
+ */
+export function edgesOf(stage: number): Edge[] {
+  const list = stageList(stage - 1);
+  const isArea = (h: number) => h >= 0x8000 && h !== 0xbd07;
+  const nextArea = (i: number) => {
+    while (i < list.length && !isArea(list[i])) i++;
+    return i < list.length ? i : -1;
+  };
+  const out: Edge[] = [];
+  const add = (e: Edge) => out.some((q) => q.from === e.from && q.to === e.to) || out.push(e);
+  list.forEach((h, i) => {
+    if (!isArea(h) || area(h).flags & 0x90) return;
+    const sp = spawns(h);
+    const end = sp.find((e) => e.kind === 0x21 || e.kind === 0x20) ?? sp.find((e) => e.kind === PORTRAIT.kind);
+    const j = nextArea(i + 1);
+    if (j >= 0) add({ from: h, to: list[j], by: end ? `exit $${end.kind.toString(16).toUpperCase().padStart(2, '0')}` : 'the part\'s end', obj: end });
+    const skip = sp.find((e) => e.kind === 0x22 || e.kind === 0x23);
+    const k = nextArea(i + 2);
+    if (skip && k >= 0) add({ from: h, to: list[k], by: `skipping exit $${skip.kind.toString(16).toUpperCase()}`, obj: skip });
+    if (stage === PORTRAIT.stage && i === PORTRAIT.entry) add({ from: h, to: list[PORTRAIT.to], by: 'the portrait $0E', obj: end });
+  });
+  return out;
+}
+
 export function joined(stage: number, exits = readExits()): Joined {
   const played = Object.keys(exits)
     .filter((k) => Number(k.split(':')[0]) === stage)
     .map((k) => parseInt(k.split(':')[1], 16));
-  const rest = [...new Set(stageList(stage - 1).filter((h) => h >= 0x8000 && !played.includes(h)))];
+  const edges = edgesOf(stage);
+  const areas = [...new Set(stageList(stage - 1).filter((h) => h >= 0x8000 && h !== 0xbd07))];
   const rooms: Room[] = [];
-  const rects: [number, number][] = [];
+  const rects: [number, number, number][] = [];
+  const roomOf = (h: number) => rooms.find((r) => r.header === h);
   const at = (c: number, r: { dx: number; dy: number }) => [(c & 7) * 256 + r.dx, (c >> 3) * 240 + r.dy];
-  const fits = (cells: number[], r: { dx: number; dy: number }) =>
+  /** No screen of the part over another's; with `gap`, none nearer than that either (but `next`'s, the part it is laid beside). */
+  const fits = (cells: number[], r: { dx: number; dy: number }, gap = 0, next = -1) =>
     cells.every((c) => {
       const [x, y] = at(c, r);
-      return rects.every(([X, Y]) => X + 256 <= x || X >= x + 256 || Y + 240 <= y || Y >= y + 240);
+      return rects.every(([X, Y, h]) => {
+        const g = h === next ? 0 : gap;
+        return X + 256 + g <= x || X >= x + 256 + g || Y + 240 + g <= y || Y >= y + 240 + g;
+      });
     });
-  const put = (header: number, r: { dx: number; dy: number }, how: string) => {
+  const nameOf = (h: number) => {
+    const i = played.indexOf(h);
+    if (i < 0) return BRANCH_NAMES[h] ?? `$${h.toString(16)}`;
+    return isBoss(area(h)) ? 'the boss' : `part ${i + 1}`;
+  };
+  /** How each part was laid: by which edge, and whether it had to move down (then it does not touch). */
+  const placedBy = new Map<number, { from: number; down: number }>();
+  const put = (header: number, r: { dx: number; dy: number }, how: string, from = -1) => {
     const cells = cellsOf(area(header));
     let down = 0;
     while (!fits(cells, r)) (r.dy += 240), down++;
-    for (const c of cells) rects.push(at(c, r) as [number, number]);
-    rooms.push({ header, cells, dx: r.dx, dy: r.dy, how: down ? `${how}, ${down} screens down` : how });
+    for (const c of cells) rects.push([...(at(c, r) as [number, number]), header]);
+    rooms.push({ header, cells, dx: r.dx, dy: r.dy, how: down ? `${how}, ${down} screens down` : how, name: nameOf(header), run: played.includes(header) });
+    placedBy.set(header, { from, down });
   };
-  // The run's parts, each beside the screen the one before was left from.
-  played.forEach((h, i) => {
-    if (!i) return put(h, { dx: 0, dy: 0 }, 'start');
-    const prev = rooms[rooms.length - 1];
-    const [ex, ey] = exits[`${stage}:${played[i - 1].toString(16)}`].out;
+  const isRun = (e: Edge) => played.indexOf(e.to) > 0 && played[played.indexOf(e.to) - 1] === e.from;
+  /** Where Chip goes out of `e.from` by edge e, on its grid: the run's place, else the exit object's, else the run's in another stage, else the right edge of its last screen at its way in's height. */
+  const wayOut = (e: Edge): [number, number] => {
+    if (isRun(e)) return exits[`${stage}:${e.from.toString(16)}`].out as [number, number];
+    // The portrait `$0E` hangs at its screen's top-left: Chip goes on from the room's floor, at his way in's height.
+    if (e.obj && (e.obj as { kind?: number }).kind === PORTRAIT.kind) {
+      const c = cellsOf(area(e.from)).at(-1)!;
+      return [(c & 7) * 256 + 255, (c >> 3) * 240 + area(e.from).bytes[5]];
+    }
+    if (e.obj) return [e.obj.x, e.obj.y];
+    const other = Object.entries(exits).find(([k]) => parseInt(k.split(':')[1], 16) === e.from);
+    if (other) return other[1].out as [number, number];
+    const a = area(e.from);
+    const last = cellsOf(a).at(-1)!;
+    return [(last & 7) * 256 + 255, (last >> 3) * 240 + a.bytes[5]];
+  };
+  /** Part `h` laid beside the cell of `prev` that Chip leaves at (ex, ey), on that side, his way in level with it. */
+  const beside = (h: number, prev: Room, [ex, ey]: [number, number], how: string, rightOnly = false) => {
     // The cell he left: the part's cell nearest his last place.
     let from = prev.cells.reduce((b, c) => {
       const d = (cc: number) => Math.hypot((cc & 7) * 256 + 128 - ex, (cc >> 3) * 240 + 120 - ey);
       return d(c) < d(b) ? c : b;
     });
-    const left = ex - (from & 7) * 256 < 64;
+    const left = !rightOnly && ex - (from & 7) * 256 < 64;
     // Where the part's screens go on past his way out, the way he went (stage 8's second part: the
     // run leaves it at the mouth of the corridor, `$73` 1 → 3 on frame 35 496, and the corridor
     // runs a screen on), the next part comes after the last of them (the user, 2026-12-11).
     const step = left ? -1 : 1;
     while (prev.cells.includes(from + step) && (from + step) >> 3 === from >> 3) from += step;
     const a = area(h);
-    const inY = a.bytes[5];
     const dx = prev.dx + (from & 7) * 256 + (left ? -256 : 256) - a.startCol * 256;
-    const dy = prev.dy + ey - inY - a.startRow * 240;
-    put(h, { dx, dy }, left ? 'left' : 'right');
+    let dy = prev.dy + ey - a.bytes[5] - a.startRow * 240;
+    if (how === 'branch') {
+      // A way the run never takes: in a band below the run's parts (a screen under the lowest), its
+      // parts on from the first to the right, floors level, a gap from the rest; moved right, not
+      // down, where it would come near another (the user, 2026-12-11: the mansion's crowded).
+      const cells = cellsOf(a);
+      if (prev.run) {
+        const band = Math.max(...rects.filter(([, , q]) => roomOf(q)?.run).map(([, y]) => y + 240)) + 240;
+        const top = Math.min(...cells.map((c) => (c >> 3) * 240));
+        dy = Math.max(dy, band - top);
+      }
+      // A second way from the same part goes in a row of its own under the first.
+      for (let right = 0; ; right++)
+        for (let down = 0; down < 4; down++) {
+          const r = { dx: dx + right * 256, dy: dy + down * 336 };
+          if (fits(cells, r, 96, prev.header)) return put(h, r, how + (right ? `, ${right} screens right` : '') + (down ? `, ${down} rows down` : ''), prev.header);
+        }
+    }
+    put(h, { dx, dy }, how === 'run' ? (left ? 'left' : 'right') : how, prev.header);
+  };
+  // The run's parts, each beside the screen the one before was left from.
+  played.forEach((h, i) => {
+    if (!i) return put(h, { dx: 0, dy: 0 }, 'start');
+    const e = edges.find((q) => q.from === played[i - 1] && q.to === h) ?? { from: played[i - 1], to: h, by: 'the run' };
+    beside(h, rooms[rooms.length - 1], wayOut(e), 'run');
   });
-  // The list's parts the run never plays: below everything, a screen apart, in the list's order.
-  for (const h of rest) {
+  // The list's other ways: each part the run never plays beside the way out that leads to it; a
+  // part no known way leads to below everything, a screen apart.
+  for (;;) {
+    const e = edges.find((q) => roomOf(q.from) && !roomOf(q.to));
+    if (e) {
+      // Out to the left only by the ship's exit `$20` (the portrait `$0E` stands at its screen's left edge).
+      beside(e.to, roomOf(e.from)!, wayOut(e), 'branch', !!e.obj && (e.obj as { kind?: number }).kind !== 0x20);
+      continue;
+    }
+    const h = areas.find((q) => !roomOf(q));
+    if (h === undefined) break;
     const a = area(h);
     const cells = cellsOf(a);
     const bottom = Math.max(...rects.map(([, y]) => y + 240));
     const left = Math.min(...rects.map(([x]) => x));
-    const c0 = Math.min(...cells.map((c) => c & 7));
-    const r0 = Math.min(...cells.map((c) => c >> 3));
-    put(h, { dx: left - c0 * 256, dy: bottom + 240 - r0 * 240 }, 'apart');
+    put(h, { dx: left - Math.min(...cells.map((c) => c & 7)) * 256, dy: bottom + 240 - Math.min(...cells.map((c) => c >> 3)) * 240 }, 'apart');
+    roomOf(h)!.noWayIn = true;
   }
   const xs = rects.map(([x]) => x);
   const ys = rects.map(([, y]) => y);
   const ox = -Math.min(...xs);
   const oy = -Math.min(...ys);
-  return { stage, width: Math.max(...xs) + 256 + ox, height: Math.max(...ys) + 240 + oy, ox, oy, rooms };
+  // The ways the page draws: every way the run does not take (where it goes in, where it leads), and
+  // the run's where its ends do not touch (a part laid beside the one before without moving down).
+  const links: Link[] = edges
+    .filter((e) => {
+      const p = placedBy.get(e.to);
+      return !isRun(e) || !(p && p.from === e.from && !p.down);
+    })
+    .map((e) => {
+      const fr = roomOf(e.from)!;
+      const tr = roomOf(e.to)!;
+      const [x, y] = wayOut(e);
+      const a = area(e.to);
+      return {
+        from: { x: x + fr.dx + ox, y: y + fr.dy + oy },
+        to: { x: a.startCol * 256 + a.bytes[4] + tr.dx + ox, y: a.startRow * 240 + a.bytes[5] + tr.dy + oy },
+        fromHeader: e.from,
+        toHeader: e.to,
+        by: e.by,
+        run: isRun(e),
+        label: `→ ${tr.name}`,
+      };
+    });
+  return { stage, width: Math.max(...xs) + 256 + ox, height: Math.max(...ys) + 240 + oy, ox, oy, rooms, links };
 }
 
 /** A place of header `h`'s grid → the same place on stage `stage`'s joined map (null: not laid there). */
@@ -209,6 +367,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       })
       .join('');
     console.log(`stage ${s}: ${j.rooms.map((r) => `$${r.header.toString(16)} ${r.how} [${r.cells.join(' ')}] at ${r.dx},${r.dy}`).join('; ')}; ${j.width} × ${j.height}${ins}`);
+    for (const l of j.links) console.log(`   link $${l.fromHeader.toString(16)} ${l.from.x},${l.from.y} → $${l.toHeader.toString(16)} ${l.to.x},${l.to.y} (${l.by}${l.run ? ', the run' : ''}) ${l.label}`);
   }
   writeFileSync('out/levels/compose.json', JSON.stringify(all, null, 1) + '\n');
 }

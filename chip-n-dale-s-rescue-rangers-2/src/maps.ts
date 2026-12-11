@@ -37,12 +37,21 @@ export function cropOf(grid: number) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   // Loaded here only: compose.ts draws through render.ts, which reads this file.
-  const { joined } = await import('./compose.ts');
+  const { joined, BRANCH_NOTES } = await import('./compose.ts');
   const levels = LEVELS.map((l, i) => {
     const { ox, oy, w, h } = cropOf(l.grid);
     // The stage joined (src/compose.ts): its parts laid one after another, the page's switch.
     const j = joined(i + 1);
-    const join = { src: `${i + 1}-joined.png`, w: j.width, h: j.height };
+    // Its ways (compose.ts links): where Chip goes in, where he comes out; and the names of the parts
+    // the run never plays, over their first screen.
+    const links = j.links.map((k) => ({ from: k.from, to: k.to, label: k.label, by: k.by, run: k.run, fromHeader: k.fromHeader, toHeader: k.toHeader }));
+    const captions = j.rooms
+      .filter((r) => !r.run)
+      .map((r) => {
+        const c = r.cells[0];
+        return { x: (c & 7) * 256 + r.dx + j.ox, y: (c >> 3) * 240 + r.dy + j.oy, text: (BRANCH_NOTES[r.header] ?? r.name) + (r.noWayIn ? ' — the way in is not known' : '') };
+      });
+    const join = { src: `${i + 1}-joined.png`, w: j.width, h: j.height, links, captions };
     return { n: i + 1, grid: l.grid, label: l.label, src: `${i + 1}.png`, w, h, ox, oy, joined: join, pieces: [{ grid: l.grid, x: 0, y: 0, w, h }] };
   });
   writeFileSync('out/levels/maps.json', JSON.stringify({ levels }, null, 1) + '\n');
