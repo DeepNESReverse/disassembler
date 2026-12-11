@@ -35,6 +35,13 @@
   // The street twice its size: the game draws it at half the interiors' scale (the turtle on the
   // overhead map is one 16-px sprite tall, in an interior two: 32 px; the user, 2026-12-10).
   const S = 2;
+  /**
+   * The fronts of the buildings come into by one door (their interiors stand up from the street): the
+   * left and right x of the front on the overhead map, read off the map (src/experiments/facades.ts
+   * finds the blocks; the windows' band around the door, scanned to the grey of the street or the
+   * plinth — for in-3-6 the band runs into a bush and in-5-0 has no grey, both read by eye).
+   */
+  const FRONTS = { 'in-1-5': [96, 178], 'in-1-4': [384, 466], 'in-3-0': [160, 249], 'in-3-6': [608, 705], 'in-5-0': [333, 419] };
   const BACK = 192; // how far behind its door an interior entered from another one hangs
   const FIELD = { top: 4, h: 192 };
   const MAP = 88;
@@ -122,6 +129,14 @@
       // top just below it, that place right under the hatch; lower (a building's door): stands on the
       // street with that place at the door.
       const y = ay < p.h / 2 ? DEEP : -ay;
+      // A building with one door: its interior is that building (the user, 2026-12-10), stood as its
+      // front, squeezed to the front's width (FRONTS), its foot on the street at the door's depth.
+      const front = !l2 && y < 0 ? FRONTS[p.id] : undefined;
+      if (front) {
+        const k = (S * (front[1] - front[0])) / p.w;
+        at.set(p.id, { o: [S * front[0], y, door[2]], e: [1, 0], k });
+        continue;
+      }
       at.set(p.id, { o: [door[0] - e[0] * k * ax, y, door[2] - e[1] * k * ax], e, k });
     }
   // The rest (anything no passage leads into): as on the flat map, square, at the origin's depth.
