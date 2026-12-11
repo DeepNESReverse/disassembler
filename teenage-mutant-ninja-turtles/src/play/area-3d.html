@@ -312,6 +312,15 @@
         }
       }
       scene.frame(p.id, { x: ax, y: ay }, { x: ax, y: ay }, pixels, true);
+      // The picture's 8 columns at each side are black (the left the game hides, PPUMASK bit 1; the
+      // right as it draws it): made clear, on the picture and on the parts laid on the buildings — the
+      // map under them is the same place (the user: "убрать эти чёрные полоски").
+      for (const c of [scene.win, ...(scene.decalCanvases ?? []).map((d) => d?.el)]) {
+        const g = c?.getContext('2d');
+        if (!g) continue;
+        g.clearRect(0, 0, 8, c.height);
+        g.clearRect(c.width - 8, 0, 8, c.height);
+      }
     };
     seek.oninput = () => ((f = Number(seek.value)), run.seek(f), place());
     if (remote)
