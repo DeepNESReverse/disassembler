@@ -18,8 +18,9 @@
  * apart (cell 7's flag `$E0`), the boss's rooms (18, 20: `$80`, `$98`) apart from the wires above.
  *
  * Doors: a flag's low five bits (level.ts `transitionsOf`): the room of the cell it leads to is laid
- * with that cell right of the door's cell, its row the door's — unless that cell is the door's
- * neighbour in the grid already (then the room keeps its grid place beside the door's room) — rooms in the order the doors are
+ * with that cell right of the door's cell, its row the door's — unless it would lie over another room
+ * there and that cell is the door's neighbour in the grid already (then the grid's own place beside
+ * the door's room) — rooms in the order the doors are
  * reached from the zone's start; a room that would lie over another goes down a screen at a time
  * until it is clear. Rooms no door leads to keep their place in the grid (moved down the same way
  * if taken).
@@ -111,14 +112,20 @@ export function joined(z: number): Joined {
       const r = rooms[tk];
       const gx = (t % zn.cols) - (door % zn.cols);
       const gy = Math.floor(t / zn.cols) - Math.floor(door / zn.cols);
-      if (Math.abs(gx) + Math.abs(gy) === 1) {
-        // The door's next screen in the grid already (zone J: the door at the end of the bottom
-        // row leads to the screen right above it): the room keeps its place by the door's room.
+      r.dx = doorX + 1 - (t % zn.cols);
+      r.dy = doorY - Math.floor(t / zn.cols);
+      // Right of the door, unless the room would lie over another there and the door's next screen
+      // in the grid is the target already: then the grid's own place beside the door's room (zone
+      // J: the door at the bottom row's end leads to the screen right above it, and the room runs
+      // left from there over the start's room). Zone G's slot machine, the screen above its door,
+      // goes right of the door: nothing is there.
+      if (!fits(r) && Math.abs(gx) + Math.abs(gy) === 1) {
         r.dx = rooms[k].dx;
         r.dy = rooms[k].dy;
-      } else {
-        r.dx = doorX + 1 - (t % zn.cols);
-        r.dy = doorY - Math.floor(t / zn.cols);
+        if (!fits(r)) {
+          r.dx = doorX + 1 - (t % zn.cols);
+          r.dy = doorY - Math.floor(t / zn.cols);
+        }
       }
       r.from = [door, x];
       put(tk);

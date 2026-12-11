@@ -327,12 +327,16 @@ the zone joined — each room a door leads to laid right of the door's screen (t
   `$22` that are not a scroll (the doors) go from one room to another.
 - **Doors** (a flag's low five bits, §4): the start's room keeps its place; breadth-first from it,
   the room of each door's target is laid with the target right of the door's screen, its row the
-  door's — unless the target is the door's neighbour in the grid already (zone J: the door at the
-  end of the bottom row leads to the screen right above it), when the room keeps its grid place. A
-  room that would lie over another moves down a screen at a time. The joined map is as big as its
+  door's. Only if it would lie over another room there and the target is the door's neighbour in the
+  grid already does it take the grid's own place beside the door's room (zone J: the door at the
+  bottom row's end leads to the screen right above it, and that room runs left from there over the
+  start's). Else a room that would lie over another moves down a screen at a time. (First the grid's
+  place won whenever the target was a neighbour: zone G's slot machine, the screen above its door,
+  stood over the casino with no way to it — the user, 2026-12-11, "а чего тут так?"; now it is right
+  of the door, and so is J's Fat Cat, above his door in the grid.) The joined map is as big as its
   rooms. Zone 0: wires → laboratory (cells 0-5) → the room with the big crate (20) → the boss (18),
-  one band to the right; B, C, D, E, G, H, I likewise, F's shaft right of the factory floor, J as in
-  the grid.
+  one band to the right; B, C, D, E, G, H, I likewise (G one band ending in the slot machine), F's
+  shaft right of the factory floor, J as in the grid but Fat Cat right of his door.
 - **Out**: `out/levels/compose.json` (per zone the rooms and their moves), `out/levels/<zone>-joined.png`;
   `maps.json` gives each zone's `joined` picture; the take has the frame's place on the joined map at
   bytes 92-95 (`take-pack-layout.ts JOINED`: moved with the room under the frame's middle);
@@ -343,7 +347,8 @@ the zone joined — each room a door leads to laid right of the door's screen (t
   page with the other file), the items and the frame's place at once. Checked on local xrom
   (2026-12-11): zone 0 joined, the run past the door at frame ~2 809 has its window in the
   laboratory right of the wires' end; off, the same frame in the grid's top row; the route on the
-  joined laboratory.
+  joined laboratory; zone G at the boss (frame ~20 650): Chip at the dark doorway, the slot machine's
+  room right of it.
 - **The workshop's page on port 4352** did not answer once started from the app (2026-12-11): its
   process sat in `open()` on the cartridge — `~/roms` is now a link to `/Volumes/Work`, and macOS
   holds a process the app starts until access to that volume is allowed. The same server started
