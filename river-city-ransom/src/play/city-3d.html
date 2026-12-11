@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River City 3D</title>
+<!--
+  River City in 3D (the user, 2026-12-11: "corridors and passages, like The Terminator's police
+  station"): every area's field stood upright as a wall, laid by src/city3d.ts (out/levels/city3d.json)
+  from how the run goes from one area into the next — on along the street, through a gap in the back
+  into the street behind, into a building through its door and out of another (the warehouse, the
+  malls: turned round, back to back with the street), up the school's stairs. The lines are the ways
+  between. willbobsled's TAS is played on the wall Ryan is on (src/play/run.js, the maps page's run),
+  the camera turning round where a street is seen from its other side; the game's whole screen — the
+  HUD, what people say, the shops — beside it. Shown by the one 3D engine (the browser player's
+  scene3d.ts). Drag turns, Space or Shift + drag moves, the wheel zooms, double click goes back.
+-->
+<style>
+  :root { --bg: #111317; --fg: #e6e6e6; --dim: #8a8f98; --line: #2a2e35; --accent: #4cc9f0; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #f4f4f2; --fg: #1b1d21; --dim: #5b616b; --line: #d7d7d2; --accent: #0a7ea4; } }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
+  header { position: fixed; inset: 0 0 auto 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 16px; z-index: 3; background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--line); }
+  header b { margin-right: 8px; }
+  header a { color: var(--accent); text-decoration: none; }
+  button { font: inherit; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  #note { color: var(--dim); font-size: 12px; margin-left: auto; }
+  #stage { position: absolute; inset: 0; }
+  #measure { position: absolute; width: 256px; visibility: hidden; }
+  #screen { position: fixed; right: 12px; bottom: 12px; width: 384px; height: 360px; image-rendering: pixelated; border: 1px solid var(--line); border-radius: 6px; z-index: 4; background: #000; }
+  #place { position: fixed; left: 16px; bottom: 14px; z-index: 4; font: 600 15px system-ui; color: var(--accent); text-shadow: 0 1px 2px #000; }
+  #scene3d .l3 { height: 5px; }
+  @media (max-width: 700px) { #screen { width: 192px; height: 180px; } }
+</style>
+</head>
+<body>
+<header>
+  <b id="title">River City Ransom — the town in 3D</b>
+  <span id="views"></span>
+  <button id="play">▶ Run</button>
+  <button id="speed" title="Speed">×1</button>
+  <input id="seek" type="range" min="0" max="1" value="0" style="width:220px">
+  <span id="time" style="font-variant-numeric:tabular-nums">…</span>
+  <label><input id="follow" type="checkbox" checked> follow</label>
+  <label><input id="screenBox" type="checkbox" checked> screen</label>
+  <span id="note">drag to turn · Space or Shift + drag to move · wheel to zoom</span>
+</header>
+<main id="stage"><canvas id="measure" width="256" height="240"></canvas></main>
+<canvas id="screen" width="256" height="240" title="The game's whole screen: the HUD, what people say, the shops"></canvas>
+<div id="place"></div>
+<script type="module">
+  import { Scene3d } from '/xrom-libs/player/src/scene3d.ts';
+  import { run, LEVELS, PUBLIC } from '/src/play/run.js';
+
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage'), measure = $('measure');
+  const city = await (await fetch(LEVELS + 'city3d.json', PUBLIC ? {} : { cache: 'no-store' })).json();
+  const TOP = city.field.top, H = city.field.h;
+  const key = (a) => `a${a.area.toString(16).padStart(2, '0')}`;
+  const [x0, x1] = city.box.x, [y0, y1] = city.box.y, [z0, z1] = city.box.z;
+  const middle = [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2];
+  const views = {
+    front: { rx: -10, ry: 0, zoom: 0.3, at: middle },
+    angled: { rx: -28, ry: -32, zoom: 0.32, at: middle },
+    above: { rx: -80, ry: 0, zoom: 0.3, at: middle },
+  };
+  const file = {
+    game: 'River City Ransom',
+    field: { x: 0, y: TOP, w: 256, h: H },
+    levels: Object.fromEntries(city.areas.map((a) => [key(a), { name: a.name, scene: 'city' }])),
+    scenes: {
+      city: {
+        name: 'River City',
+        size: [x1 - x0, y1 - y0],
+        images: Object.fromEntries(city.areas.map((a) => [a.src, [a.w, 240]])),
+        planes: [
+          ...city.areas.map((a) => ({ src: a.src, crop: [0, TOP, a.w, H], at: a.at, size: [a.w, H], face: 'wall', matrix: a.matrix, title: a.name })),
+          // The ways through a back: grey floors between the gap and the street behind.
+          ...city.passages.map((p) => ({ color: '#5b5f66', at: [0, 0, 0], size: p.size, face: 'floor', matrix: p.matrix, title: p.title, group: 'way' })),
+        ],
+        places: Object.fromEntries(city.areas.map((a) => [key(a), { z: a.at[2], frame: a.frame, turn: a.turn }])),
+        lines: city.lines,
+        views,
+        view: views.angled,
+        perspective: 2400,
+      },
+    },
+  };
+  const fit = () => {
+    measure.style.left = `${(stage.clientWidth - 256) / 2}px`;
+    measure.style.top = `${(stage.clientHeight - 240) / 2}px`;
+  };
+  fit();
+  addEventListener('resize', fit);
+  const scene = new Scene3d(stage, measure, file, (src) => LEVELS + src, new Uint8Array(0x800));
+  scene.setBright(1);
+  scene.setMarks(false);
+  for (const name of Object.keys(views)) {
+    const b = document.createElement('button');
+    b.textContent = name;
+    b.onclick = () => { scene.lookAt(views[name]); b.blur(); };
+    $('views').append(b);
+  }
+  scene.still('city', views.angled);
+
+  // The run: the frames over the world map's span, each on the area whose piece it is on.
+  const { spans } = await run.load();
+  const span = spans[0];
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 240;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const screen = $('screen').getContext('2d');
+  const pixels = new Uint32Array(256 * 240);
+  const seek = $('seek'), follow = $('follow'), playBtn = $('play'), speedBtn = $('speed');
+  [seek.min, seek.max, seek.value] = [span[1], span[2], span[1]];
+  let f = span[1], playing = false, speed = 1, current = null;
+  run.seek(f);
+  const MAP = 88;
+  const i16 = (lo, hi) => (((hi << 8) | lo) << 16) >> 16;
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+  /** The walls between the camera and the area Ryan is on faded: in front of it, or over it. */
+  function fade(area) {
+    const d = [Math.round(Math.cos((area.heading * Math.PI) / 180)), 0, -Math.round(Math.sin((area.heading * Math.PI) / 180))];
+    const n = [-d[2], 0, d[0]];
+    for (const { plane, el } of scene.scene?.planes ?? []) {
+      const a = city.areas.find((q) => q.src === plane.src);
+      if (!a) continue;
+      if (a === area) { el.classList.remove('faded'); continue; }
+      const ad = [Math.round(Math.cos((a.heading * Math.PI) / 180)), 0, -Math.round(Math.sin((a.heading * Math.PI) / 180))];
+      const c = [a.at[0] + (ad[0] * a.w) / 2 - area.at[0], a.at[1] + H / 2 - area.at[1] - H / 2, a.at[2] + (ad[2] * a.w) / 2 - area.at[2]];
+      el.classList.toggle('faded', dot(c, n) > 8 || a.at[1] < area.at[1] - 8);
+    }
+  }
+
+  function place() {
+    run.draw(f, ctx);
+    screen.drawImage(canvas, 0, 0);
+    const st = run.state;
+    $('time').textContent = `frame ${f}`;
+    if (!st[1]) return;
+    // The frame's top-left on the flat map (line 0), its field 32 lines lower.
+    const ax = i16(st[MAP], st[MAP + 1]), ay = i16(st[MAP + 2], st[MAP + 3]) + TOP;
+    const cx = ax + 128, cy = ay + H / 2;
+    const area = city.areas.find((a) => cx >= a.piece.x && cx < a.piece.x + a.w && cy >= a.piece.y && cy < a.piece.y + H);
+    if (!area) return;
+    const d = new Uint32Array(ctx.getImageData(0, 0, 256, 240).data.buffer);
+    for (let i = 0; i < d.length; i++) { const v = d[i]; pixels[i] = ((v & 0xff) << 16) | (v & 0xff00) | ((v >> 16) & 0xff); }
+    scene.follow = follow.checked;
+    if (follow.checked && scene.camera.zoom < 1.1) scene.turn(scene.camera.rx, scene.camera.ry, 1.1);
+    scene.frame(key(area), { x: ax, y: ay }, { x: ax, y: ay }, pixels, true);
+    if (area !== current) { current = area; $('place').textContent = area.name; }
+    fade(area);
+  }
+  seek.oninput = () => ((f = Number(seek.value)), run.seek(f), place());
+  playBtn.onclick = () => ((playing = !playing), (playBtn.textContent = playing ? '❚❚ Pause' : '▶ Run'), playBtn.blur());
+  speedBtn.onclick = () => ((speed = speed === 1 ? 4 : speed === 4 ? 16 : 1), (speedBtn.textContent = `×${speed}`), speedBtn.blur());
+  $('screenBox').onchange = (e) => ($('screen').style.display = e.target.checked ? '' : 'none');
+  addEventListener('keydown', (e) => { if (e.code === 'KeyP') playBtn.click(); });
+  // ?f=<frame>: the run there; ?view=<name>: the scene turned so (the chapter card's picture: ?f=4285&view=angled).
+  const q = new URLSearchParams(location.search);
+  // ?clean: the scene alone (the chapter card's picture).
+  if (q.has('clean')) for (const id of ['screen', 'place']) $(id).style.display = 'none';
+  if (q.has('clean')) document.querySelector('header').style.display = 'none';
+  if (q.has('f')) ((f = Math.max(span[1], Math.min(span[2], Number(q.get('f')) || span[1]))), (seek.value = f), run.seek(f));
+  let last = performance.now(), debt = 0;
+  (function tick(t) {
+    if (playing) {
+      debt += ((t - last) / 1000) * 60 * speed;
+      while (debt >= 1 && f < span[2]) f++, run.apply(f), (debt -= 1);
+      if (f >= span[2]) (playing = false), (playBtn.textContent = '▶ Run');
+      seek.value = f;
+      place();
+    }
+    last = t;
+    requestAnimationFrame(tick);
+  })(performance.now());
+  // At first the town from aside, the run's first frame in the screen; ▶ (or the slider) puts the
+  // picture on its wall and the camera after it.
+  if (q.has('f')) place();
+  else (run.draw(f, ctx), screen.drawImage(canvas, 0, 0));
+  if (views[q.get('view')]) {
+    follow.checked = false;
+    place();
+    // With a frame, the view about the area Ryan is on, nearer.
+    const v = views[q.get('view')], a = current;
+    const d = a && [Math.round(Math.cos((a.heading * Math.PI) / 180)), 0, -Math.round(Math.sin((a.heading * Math.PI) / 180))];
+    scene.lookAt(q.has('f') && a ? { ...v, ry: v.ry - a.heading, zoom: Number(q.get('zoom')) || 0.6, at: [a.at[0] + (d[0] * a.w) / 2, a.at[1] + H / 2, a.at[2] + (d[2] * a.w) / 2] } : v);
+  }
+</script>
+</body>
+</html>

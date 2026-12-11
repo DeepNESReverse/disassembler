@@ -286,7 +286,47 @@ writes `$04A3` +10 and `$04AF` +30), then reading the code (`src/dis.ts`, PRG ba
   stills show. Not committed (the user's word). prettier/eslint clean on the entry (the file's other
   entries have prettier warnings of their own); tsc clean.
 
+## 11. The town in 3D (`src/city3d.ts` → `out/levels/city3d.json`, `src/play/city-3d.html`, `src/public-3d.ts`)
+
+The user (2026-12-11): the town has corridors and passages like The Terminator's police station — stand it
+up in 3D. Each area's field (rows 4-23) is a wall; how one area leads into the next is the run's
+(`src/experiments/area-links.ts` → `runs/area-links.txt`: on each of the 50 area changes, Ryan's x and
+depth `$9E` on the last frame of the old area and 20 frames into the new one) read with the exits'
+depths of §6:
+
+- **On along the street** (off the right end, any depth, into the next's left end): 00→01, 02→03, the
+  thru-way, the malls' halves, the factory's three, Burb Village.
+- **Through a gap in the back into the street behind** (the exit's depth 110-159, the next entered at
+  its left end or front): Sticksville's gates into Grotto Mall (x 440-476 → x 20) and Sherman Park (376-408
+  → 21), Downtown's into the warehouse street (392-424), the thru-way's end into Downtown (344-368), the
+  factory yard's door into the factory (208-240 → 48, depth 56: its front), Burb Village into the school
+  yard, the yard into the gym, the gym's back door into the hallway.
+- **Into a building's back door** (the back gap into the next area's own door in its back, depth ~104):
+  Waterfront Mall from Sticksville (x 312-344 → 88; the mall's way back is that door, x 72-104), Flatirons
+  Mall from Downtown (472-504 → 88), Oak Hill Mall from Downtown (208-248 → 344; its door 328-360). Laid
+  turned round, the two back walls facing across the passage; the camera turns round there.
+- **The warehouse is a way round behind the street**, not floors: the street's warehouse door (x 440-456,
+  depth 96-103) into the inside's right door (x 459), its left door (40-56) out through the green door of
+  the street's next part (136-152, depth 90) — both turned-round links, so the inside lies behind the
+  street and the street goes on beside where it came in (pictures: area 0a's building and 0c's are the
+  W.S.L. Co.'s two doors).
+- **The school's floors** one over the other (1e, 1f, `$20`: the same hallway, up its stairs x 135-163),
+  the classroom behind the top floor's two doors (536-552 and 712-728 → 40-56 and 216-232: 176 px apart
+  in both), the roof over the top floor's exit (940-964); area 8 under the bridge, below area 7's stair.
+
+The game's town is not one flat plan (its streets fold back): a passage through a back is made longer,
+256 px at a time, until the street behind — with the street it goes on into — finds its line free (no
+two walls on one line overlapping; `city3d.ts` checks every pair). The page plays the run on the wall
+Ryan is on (`frame` maps from the flat map's pixel to the scene), fades the walls in front of it and over
+it, shows the game's whole screen beside it (HUD, what people say, shops); grey floors are the passages,
+blue lines the ways through a back, yellow the stairs. Checked in the browser on :4371/3d and in the local
+xrom's 3D chapter (2026-12-11): the overview, Waterfront Mall seen from its side, Ryan inside the
+warehouse at frame 4 285 with the corridors to both streets, the school's three floors at 17 789.
+
 ## Debt
+
+- The 3D town: the passages' lengths are made up (only their direction is the game's); the shops' insides
+  are not stood behind their doors; no sound on the 3D page.
 
 - **The password** is not read: where the "Present Password" screen builds it and what each character
   holds (stats, money, techniques, bosses) is left for later.

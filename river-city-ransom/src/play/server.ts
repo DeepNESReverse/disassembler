@@ -3,7 +3,8 @@
  *
  *   node --experimental-strip-types src/play/server.ts [--port 4371]
  *
- * GET / the page (src/play/index.html); /levels/… the maps and the packed run (out/levels);
+ * GET / the page (src/play/index.html); /3d the town in 3D (src/play/city-3d.html); /levels/… the maps
+ * and the packed run (out/levels); /xrom-libs/player/src/… the browser player's 3D engine (scene3d.ts);
  * /rom the cartridge;
  * /src/… this repo's modules; /xrom-libs/nes/… the palette and @xromdev/apu; /chr the cartridge's
  * pattern tables, read in place (the ROM is never copied).
@@ -11,6 +12,7 @@
 import { createServer, type ServerResponse } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, resolve, sep } from 'node:path';
+import { homedir } from 'node:os';
 import { stripTypeScriptTypes } from 'node:module';
 import { romFile } from '../rom.ts';
 
@@ -18,6 +20,7 @@ const args = process.argv.slice(2);
 const port = Number(args.includes('--port') ? args[args.indexOf('--port') + 1] : 4371);
 const repo = resolve(import.meta.dirname, '../..');
 const xrom = resolve(repo, 'libs/nes');
+const PLAYER_SRC = resolve(process.env.XROM_PLAYER ?? resolve(homedir(), 'xrom-libs/player'), 'src');
 
 const TYPES: Record<string, string> = {
   '.png': 'image/png',
@@ -46,6 +49,8 @@ function file(res: ServerResponse, root: string, rel: string) {
 createServer((req, res) => {
   const p = new URL(req.url ?? '/', 'http://localhost').pathname;
   if (p === '/' || p === '/index.html') return file(res, resolve(repo, 'src/play'), '/index.html');
+  if (p === '/3d') return file(res, resolve(repo, 'src/play'), '/city-3d.html');
+  if (p.startsWith('/xrom-libs/player/src/')) return file(res, PLAYER_SRC, p.slice('/xrom-libs/player/src'.length));
   if (p.startsWith('/levels/')) return file(res, resolve(repo, 'out/levels'), p.slice('/levels'.length));
   // The cartridge, read in place, on 127.0.0.1 only.
   if (p === '/rom') return send(res, 200, romFile(), 'application/octet-stream');
