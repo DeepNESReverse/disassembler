@@ -13,6 +13,18 @@ import { encode } from './game-genie.ts';
 import { SETS } from './hack-sets.ts';
 import { romFile } from './rom.ts';
 
+/**
+ * The players' panel (~/xrom-libs/player): each cheat's group — as src/hacks.ts groups them for
+ * xrom.dev, a pick group's members by 'pick:<key>' — the groups' order.
+ */
+const PANEL_GROUPS = ['Darkwing', 'The bosses'];
+const PANEL_GROUP_OF: Record<string, string> = {health: 'Darkwing', lives: 'Darkwing', 'lives-9': 'Darkwing', 'high-jump': 'Darkwing', 'boss-one-hit': 'The bosses'};
+const panel = <F extends { cheats: { id: string }[] }>(f: F) => ({
+  ...f,
+  groups: PANEL_GROUPS,
+  cheats: f.cheats.map((c) => ({ ...c, group: PANEL_GROUP_OF[c.id] ?? PANEL_GROUP_OF[`pick:${(c as { pick?: string }).pick}`] })),
+});
+
 const rom = romFile();
 const body = rom.subarray(16, 16 + rom[4] * 0x4000 + rom[5] * 0x2000);
 const sha1 = createHash('sha1').update(body).digest('hex');
@@ -37,6 +49,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     source: 'darkwing-duck/STATUS.md §10, fceux/GAME-GENIE.md',
     cheats: CHEATS,
   };
-  writeFileSync('cheats.json', JSON.stringify(file, null, 2) + '\n');
+  writeFileSync('cheats.json', JSON.stringify(panel(file), null, 2) + '\n');
   console.log(`cheats.json: ${CHEATS.length} cheats, ${CHEATS.reduce((n, c) => n + c.genie.length, 0)} codes, ROM ${sha1}`);
 }

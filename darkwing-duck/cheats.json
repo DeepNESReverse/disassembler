@@ -12,7 +12,8 @@
       "note": "a hit never empties a quarter of the heart (VisitntX’s code, §10)",
       "genie": [
         "SXNYUOSE"
-      ]
+      ],
+      "group": "Darkwing"
     },
     {
       "id": "lives",
@@ -20,7 +21,8 @@
       "note": "a life lost is not counted (Galoob’s code, §10)",
       "genie": [
         "GZOGSUVK"
-      ]
+      ],
+      "group": "Darkwing"
     },
     {
       "id": "lives-9",
@@ -28,7 +30,8 @@
       "note": "a new game’s lives digit `$78` for `$73` (Galoob’s code, §10)",
       "genie": [
         "AYSKXPLN"
-      ]
+      ],
+      "group": "Darkwing"
     },
     {
       "id": "high-jump",
@@ -36,7 +39,8 @@
       "note": "the jump’s first speed 6 for 4 (Letzter_wunsch’s code, §10)",
       "genie": [
         "TEKGULGA"
-      ]
+      ],
+      "group": "Darkwing"
     },
     {
       "id": "boss-one-hit",
@@ -44,7 +48,12 @@
       "note": "a boss falls at the first shot (Retrocheats’ code, §10)",
       "genie": [
         "PAVUILAP"
-      ]
+      ],
+      "group": "The bosses"
     }
+  ],
+  "groups": [
+    "Darkwing",
+    "The bosses"
   ]
 }
