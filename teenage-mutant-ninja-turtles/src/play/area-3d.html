@@ -85,9 +85,13 @@
   /**
    * Each interior's place: `o` the scene's point of its top left, `e` the way its x runs on the
    * street, (ex, ez) of unit length — (1, 0) square to the viewer, else turned about the upright — and
-   * `k` how much its x is squeezed (1: not).
+   * `k` how much its x is squeezed (1: not), `ky` its y (a building's interior fitted into its box).
    */
   const at = new Map();
+  // The street's buildings (src/buildings.ts): the roofs and fronts the overhead map draws at a slant.
+  const BLDS = top ? ((await fetchJson('buildings.json'))?.[top.id] ?? []) : [];
+  /** The building whose front a door (the street's pixels) is in, if any. */
+  const boxOf = (x, y) => BLDS.find(({ roof: [x0, , x1], front: [f0, f1] }) => x >= x0 - 8 && x <= x1 + 8 && y >= f0 - 8 && y <= f1 + 16);
   // The passages in, by the interior they lead into (the first is the one it hangs from).
   const ins = new Map();
   for (const l of level.links) if (l.way === 'in') (ins.get(l.to.piece) ?? ins.set(l.to.piece, []).get(l.to.piece)).push(l);
@@ -97,7 +101,7 @@
     if (p === top) return [S * (x - p.x), 0, S * (y - p.y)];
     if (!a) return null;
     const u = (x - p.x) * a.k;
-    return [a.o[0] + a.e[0] * u, a.o[1] + y - p.y, a.o[2] + a.e[1] * u];
+    return [a.o[0] + a.e[0] * u, a.o[1] + (a.ky ?? 1) * (y - p.y), a.o[2] + a.e[1] * u];
   };
   // With no street (the dam, area 6), the first interior at the origin, the rest behind its doors.
   if (!top) at.set(level.pieces[0].id, { o: [0, 0, 0], e: [1, 0], k: 1 });
@@ -131,8 +135,18 @@
       // top just below it, that place right under the hatch; lower (a building's door): stands on the
       // street with that place at the door.
       const y = ay < p.h / 2 ? DEEP : -ay;
-      // A building with one door: its interior is that building (the user, 2026-12-10), stood as its
-      // front, squeezed to the front's width (FRONTS), its foot on the street at the door's depth.
+      // A building's interior is that building (the user, 2026-12-10: "внутренность нужно впихивать в
+      // размеры структуры"): fitted into its box — as wide as its front, as high as the box — stood
+      // halfway back in it (a second door in the same building, or none).
+      const box = y < 0 ? boxOf(l.from.x - top.x, l.from.y - top.y) : undefined;
+      if (box && (!l2 || boxOf(l2.from.x - top.x, l2.from.y - top.y) === box)) {
+        const { roof: [x0, y0, x1], front: [f0, f1] } = box;
+        const hgt = f1 - f0, depth = f0 - y0;
+        at.set(p.id, { o: [S * x0, -S * hgt, S * (f1 - depth / 2)], e: [1, 0], k: (S * (x1 - x0)) / p.w, ky: (S * hgt) / p.h });
+        continue;
+      }
+      // A building with one door the boxes do not have (area 5's): stood as its front (FRONTS),
+      // squeezed to the front's width, its foot on the street at the door's depth.
       const front = !l2 && y < 0 ? FRONTS[p.id] : undefined;
       if (front) {
         const k = (S * (front[1] - front[0])) / p.w;
@@ -150,11 +164,11 @@
     // Laid with its rows coming toward the viewer (its y to the scene's +z), as the walls face: the
     // fronts the map draws on a building's near side face the viewer as the interiors do.
     if (p === top) return { src: p.src, at: [0, 0, 0], size: [S * p.w, S * p.h], face: 'floor', title: p.label, group: 'street', matrix: FLAT(0, 0, 0) };
-    const { o, e, k } = at.get(p.id);
+    const { o, e, k, ky = 1 } = at.get(p.id);
     const group = top && o[1] < 0 ? 'up' : 'down';
     // Square: an upright wall; turned: its own matrix (x along e, y down, the normal e × y).
-    if (e[0] === 1 && e[1] === 0 && k === 1) return { src: p.src, at: o, size: [p.w, p.h], face: 'wall', title: p.label, group };
-    return { src: p.src, at: o, size: [p.w, p.h], face: 'wall', title: p.label, group, matrix: [k * e[0], 0, k * e[1], 0, 0, 1, 0, 0, -e[1], 0, e[0], 0, o[0], o[1], o[2], 1] };
+    if (e[0] === 1 && e[1] === 0 && k === 1 && ky === 1) return { src: p.src, at: o, size: [p.w, p.h], face: 'wall', title: p.label, group };
+    return { src: p.src, at: o, size: [p.w, p.h], face: 'wall', title: p.label, group, matrix: [k * e[0], 0, k * e[1], 0, 0, ky, 0, 0, -e[1], 0, e[0], 0, o[0], o[1], o[2], 1] };
   });
   // The street's buildings as boxes (src/buildings.ts: the roofs and fronts the overhead map draws at a
   // slant). The front stood up at the foot of its band, as high as the band; the roof laid flat on it,
@@ -163,7 +177,7 @@
   const BOX_SIDE = '#5c5c62', SHADOW = '#4a4a4e';
 
   if (top)
-    for (const { roof: [x0, y0, x1], front: [f0, f1] } of (await fetchJson('buildings.json'))?.[top.id] ?? []) {
+    for (const { roof: [x0, y0, x1], front: [f0, f1] } of BLDS) {
       const w = x1 - x0, hgt = f1 - f0, depth = f0 - y0, back = S * (y0 + hgt), title = 'a building of the overhead map';
       planes.push(
         { color: SHADOW, at: [S * x0, -0.5, S * y0], size: [S * w, S * hgt], face: 'floor', group: 'box', matrix: FLAT(S * x0, -0.5, S * y0) },
@@ -178,9 +192,15 @@
   const places = Object.fromEntries(
     level.pieces.map((p) => {
       // Just over the street (the engine lifts the picture 1.5 px more, along u × v: up here).
-      if (p === top) return [p.id, { z: 0, frame: [S, 0, -S * p.x, 0, 0, -1, 0, S, -S * p.y], fade: ['up'] }];
-      const { o, e, k } = at.get(p.id);
-      return [p.id, { z: o[2], frame: [k * e[0], 0, o[0] - k * e[0] * p.x, 0, 1, o[1] - p.y, k * e[1], 0, o[2] - k * e[1] * p.x], fade: ['street', 'box'], fadeNearer: true }];
+      // The picture's part over a building's front onto the front, over its roof onto the roof (the
+      // engine's decals): the turtle walking in front of a building drawn on its wall, not under it.
+      if (p === top)
+        return [p.id, { z: 0, frame: [S, 0, -S * p.x, 0, 0, -1, 0, S, -S * p.y], fade: ['up'], decals: BLDS.flatMap(({ roof: [x0, y0, x1], front: [f0, f1] }) => [
+          { fx: [p.x + x0, p.x + x1], fy: [p.y + f0, p.y + f1], map: [S, 0, -S * p.x, 0, S, -S * (p.y + f1), 0, 0, S * f1 + 1] },
+          { fx: [p.x + x0, p.x + x1], fy: [p.y + y0, p.y + f0], map: [S, 0, -S * p.x, 0, 0, -S * (f1 - f0) - 1, 0, S, S * (f1 - f0) - S * p.y] },
+        ]) }];
+      const { o, e, k, ky = 1 } = at.get(p.id);
+      return [p.id, { z: o[2], frame: [k * e[0], 0, o[0] - k * e[0] * p.x, 0, ky, o[1] - ky * p.y, k * e[1], 0, o[2] - k * e[1] * p.x], fade: ['street', 'box'], fadeNearer: true }];
     }),
   );
   const lines = level.links
