@@ -16,7 +16,8 @@
   sewer, come into at its top, hangs whole under the street (its top 8 px down), its ladder under the
   hatch; a building, come into at its foot, stands on the street with that place at the door. One with
   a second way in from the street is turned about the upright to run toward it (the game's sewers are
-  1.5-9 times as long as the distance between their hatches, so the second hatch is only that way); an interior entered only from another interior (area 4's boss room, area 5's
+  1.5-9 times as long as the distance between their hatches: such a one is squeezed along its length
+  till its second ladder is right under the second hatch too); an interior entered only from another interior (area 4's boss room, area 5's
   rooms behind the sewers, area 6's rooms) hangs behind that one's door, 192 px further back. The
   passages are lines: blue going in, orange coming back. The run's frame lies on the street on the
   overhead map (the plane's `frame` map: the map's (X, Y) to the scene's (X, 0, −Y)) and stands on the
@@ -73,8 +74,9 @@
   const byId = new Map(level.pieces.map((p) => [p.id, p]));
   const top = level.pieces.find((p) => p.id.startsWith('top-'));
   /**
-   * Each interior's place: `o` the scene's point of its top left and `e` the way its x runs on the
-   * street, (ex, ez) of unit length — (1, 0) square to the viewer, else turned about the upright.
+   * Each interior's place: `o` the scene's point of its top left, `e` the way its x runs on the
+   * street, (ex, ez) of unit length — (1, 0) square to the viewer, else turned about the upright — and
+   * `k` how much its x is squeezed (1: not).
    */
   const at = new Map();
   // The passages in, by the interior they lead into (the first is the one it hangs from).
@@ -85,11 +87,11 @@
     const p = byId.get(id), a = at.get(id);
     if (p === top) return [S * (x - p.x), 0, -S * (y - p.y)];
     if (!a) return null;
-    const u = x - p.x;
+    const u = (x - p.x) * a.k;
     return [a.o[0] + a.e[0] * u, a.o[1] + y - p.y, a.o[2] + a.e[1] * u];
   };
   // With no street (the dam, area 6), the first interior at the origin, the rest behind its doors.
-  if (!top) at.set(level.pieces[0].id, { o: [0, 0, 0], e: [1, 0] });
+  if (!top) at.set(level.pieces[0].id, { o: [0, 0, 0], e: [1, 0], k: 1 });
   // Interiors placed after their parents (a few passes: area 6's rooms open one from another).
   for (let pass = 0; pass < 8; pass++)
     for (const p of level.pieces) {
@@ -101,45 +103,47 @@
       const ax = l.to.x - p.x, ay = l.to.y - p.y; // where the turtle comes out, in the interior
       if (l.from.piece !== top?.id) {
         // Behind a door of another interior.
-        at.set(p.id, { o: [door[0] - ax, door[1] - ay, door[2] - BACK], e: [1, 0] });
+        at.set(p.id, { o: [door[0] - ax, door[1] - ay, door[2] - BACK], e: [1, 0], k: 1 });
         continue;
       }
       // From the street. Turned so that it runs toward its second way in from the street, if it has
       // one: the two hatches' line on the street, the way the second place lies from the first inside.
-      let e = [1, 0];
+      let e = [1, 0], k = 1;
       const l2 = list.find((q) => q !== l && q.from.piece === top.id);
       if (l2) {
         const b = point(top.id, l2.from.x, l2.from.y);
         const dx = b[0] - door[0], dz = b[2] - door[2], len = Math.hypot(dx, dz);
         const inside = l2.to.x - l.to.x;
-        if (len > 1 && Math.abs(inside) > 1) e = [(dx / len) * Math.sign(inside), (dz / len) * Math.sign(inside)];
+        // Squeezed along its length (the user: "сузь, чтобы лестницы были идеально под люками"): the
+        // second place inside comes right under the second hatch too.
+        if (len > 1 && Math.abs(inside) > 1) (e = [(dx / len) * Math.sign(inside), (dz / len) * Math.sign(inside)]), (k = len / Math.abs(inside));
       }
       // Come into at its top half (a sewer, down the hatch's ladder): hangs whole under the street, its
       // top just below it, that place right under the hatch; lower (a building's door): stands on the
       // street with that place at the door.
       const y = ay < p.h / 2 ? DEEP : -ay;
-      at.set(p.id, { o: [door[0] - e[0] * ax, y, door[2] - e[1] * ax], e });
+      at.set(p.id, { o: [door[0] - e[0] * k * ax, y, door[2] - e[1] * k * ax], e, k });
     }
   // The rest (anything no passage leads into): as on the flat map, square, at the origin's depth.
-  for (const p of level.pieces) if (p !== top && !at.has(p.id)) at.set(p.id, { o: [p.x, p.y, 0], e: [1, 0] });
+  for (const p of level.pieces) if (p !== top && !at.has(p.id)) at.set(p.id, { o: [p.x, p.y, 0], e: [1, 0], k: 1 });
 
   // The groups: the street, what stands up over it (buildings), what hangs under it (sewers). On the
   // street the buildings fade (they would hide the turtle); inside, the street does.
   const planes = level.pieces.map((p) => {
     if (p === top) return { src: p.src, at: [0, 0, 0], size: [S * p.w, S * p.h], face: 'floor', title: p.label, group: 'street' };
-    const { o, e } = at.get(p.id);
+    const { o, e, k } = at.get(p.id);
     const group = top && o[1] < 0 ? 'up' : 'down';
     // Square: an upright wall; turned: its own matrix (x along e, y down, the normal e × y).
-    if (e[0] === 1 && e[1] === 0) return { src: p.src, at: o, size: [p.w, p.h], face: 'wall', title: p.label, group };
-    return { src: p.src, at: o, size: [p.w, p.h], face: 'wall', title: p.label, group, matrix: [e[0], 0, e[1], 0, 0, 1, 0, 0, -e[1], 0, e[0], 0, o[0], o[1], o[2], 1] };
+    if (e[0] === 1 && e[1] === 0 && k === 1) return { src: p.src, at: o, size: [p.w, p.h], face: 'wall', title: p.label, group };
+    return { src: p.src, at: o, size: [p.w, p.h], face: 'wall', title: p.label, group, matrix: [k * e[0], 0, k * e[1], 0, 0, 1, 0, 0, -e[1], 0, e[0], 0, o[0], o[1], o[2], 1] };
   });
   // The run's picture on each piece: the level's (X, Y) to the scene's point, [ax, ay, ac, bx, by, bc, cx, cy, cc].
   const places = Object.fromEntries(
     level.pieces.map((p) => {
       // 3 px over the street: the engine lifts the picture 1.5 px along u × v, which points down here.
       if (p === top) return [p.id, { z: 0, frame: [S, 0, -S * p.x, 0, 0, -3, 0, -S, S * p.y], fade: ['up'] }];
-      const { o, e } = at.get(p.id);
-      return [p.id, { z: o[2], frame: [e[0], 0, o[0] - e[0] * p.x, 0, 1, o[1] - p.y, e[1], 0, o[2] - e[1] * p.x], fade: ['street'], fadeNearer: true }];
+      const { o, e, k } = at.get(p.id);
+      return [p.id, { z: o[2], frame: [k * e[0], 0, o[0] - k * e[0] * p.x, 0, 1, o[1] - p.y, k * e[1], 0, o[2] - k * e[1] * p.x], fade: ['street'], fadeNearer: true }];
     }),
   );
   const lines = level.links
