@@ -12,7 +12,8 @@
       "note": "a hit never takes a dot of HP away (Galoob’s code, §10)",
       "genie": [
         "ATVVXLEZ"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "lives",
@@ -20,7 +21,8 @@
       "note": "a life lost is not counted (Galoob’s code, §10)",
       "genie": [
         "SXUIEKVK"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "lives-9",
@@ -28,7 +30,8 @@
       "note": "a new game counts 8 lives in reserve for 2 (Galoob’s code, §10)",
       "genie": [
         "AAESULZE"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "fast-2",
@@ -37,7 +40,8 @@
       "note": "2.5 px a frame for 1.5 (nolberto82’s code, §10)",
       "genie": [
         "ZEOVYGPA"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "fast-4",
@@ -46,7 +50,8 @@
       "note": "about 4.5 px a frame for 1.5 (nolberto82’s code, §10)",
       "genie": [
         "GEOVYGPA"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "jump-5",
@@ -55,7 +60,8 @@
       "note": "the jump starts at 5.BB px a frame for 4.BB: 83 px high for 59 (§11)",
       "genie": [
         "IAOSOAGA"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "jump-6",
@@ -64,7 +70,8 @@
       "note": "the jump starts at 6.BB px a frame: 108 px high for 59 (§11)",
       "genie": [
         "TAOSOAGA"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "air-jump",
@@ -76,7 +83,8 @@
         "AOUVILEY",
         "NAETLKLL",
         "GXOTPTEY"
-      ]
+      ],
+      "group": "Scrooge"
     },
     {
       "id": "freeze-time",
@@ -84,7 +92,8 @@
       "note": "the level’s time never runs down (Galoob’s code, §10)",
       "genie": [
         "OVUVAZSV"
-      ]
+      ],
+      "group": "Other"
     },
     {
       "id": "slow",
@@ -92,7 +101,12 @@
       "note": "the game runs at half speed (Mezmorize’s code, §10)",
       "genie": [
         "ENUKIAEI"
-      ]
+      ],
+      "group": "Other"
     }
+  ],
+  "groups": [
+    "Scrooge",
+    "Other"
   ]
 }

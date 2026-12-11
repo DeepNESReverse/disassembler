@@ -113,6 +113,14 @@ again** (70 `$03F1`, 9 294 `$041D`, both bytes of the screen builder's buffers).
   "LAND CLEAR" and the title screens; `$F6` 0-4. The boss room's scroll (`$CFCC-$D03F`, reached at
   `$D04D,L`/`$D052,L`, the room row and column) sets `$F6` to 5 for its 117 frames while the picture
   is the level's (frames 7 161, 11 637, 16 087, 19 526, 23 694).
+- **The grid's empty cells (`$FF`) are never shown, and falling into one loses a life.** The
+  camera does not go there: a vertical move starts only if the target cell is not `$FF`
+  (`$E8B0-$E8B4`), the horizontal one stops at the edge of such a cell (`$F07A-$F08B`,
+  `$F09E-$F0A8`), and the room builder skips it (`$DDA2-$DDA6`).
+  `src/experiments/fall-into-empty.ts 1650 1710`: Scrooge put between the Amazon's statues of room
+  row 3, column 6, where row 4 holds no room, falls out of the screen's bottom while `$F1` stays 3. A
+  life is lost 200 frames later (`$0361` 2 → 1, the level restarts). Stills: `runs/fall/`. The maps
+  leave such cells empty: the cartridge has nothing there to draw.
 - `src/render.ts` → `out/levels/<n>.png`, the grid with empty cells transparent.
 - **The check** (`src/check.ts 10`, `runs/check-10.txt`): every tile wholly in view on lines drawn
   with one scroll, tile and palette at two points, against the decoded level; a mismatch is tagged
