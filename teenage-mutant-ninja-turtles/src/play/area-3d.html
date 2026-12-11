@@ -50,7 +50,13 @@
    * start; read off top-2.png by its colours (the walk 152,150,152 from y 62, the face 84,84,84).
    */
   const MORE_BLDS = {
-    'top-2': [{ roof: [44, 62, 444, 97], front: [97, 142] }],
+    // The dam, and the two platforms at its foot (the user, 2026-12-11: the dam came out flat) —
+    // their tops the light grey (152,150,152) from y 142, their edges the dark rows under the white line.
+    'top-2': [
+      { roof: [44, 62, 444, 97], front: [97, 142] },
+      { roof: [30, 142, 176, 192], front: [192, 208] },
+      { roof: [293, 142, 512, 224], front: [224, 240] },
+    ],
     // Area 4's buildings (the user, 2026-12-11: area 1's 3D on the other maps): the teal roofs
     // (56,180,204; their details let in 3 px round), each down to the rows mostly street (grey,
     // yellow stripes, the shadow 32,42,0) — the teal windows inside a front are that front's.
