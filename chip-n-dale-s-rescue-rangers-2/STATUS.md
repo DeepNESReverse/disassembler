@@ -302,6 +302,44 @@ its parts one after another as the run walks them (the user, 2026-12-11: "пос
   common room `$BA00` in stage 9), so the switch loads the page anew on the level and the frame it
   stood at.
 
+## 14. The parts the run never plays: bonus games, the rooftop, the other ways (`src/experiments/part-visit.ts`)
+
+The user asked what the rooms laid below the joined stages are (2026-12-11: "Это что, бонусные
+комнаты?"). `part-visit.ts <stage> <part>` starts a stage from the title (stage-start.ts) and sets
+`$73` on the read that loads its first area (`$D8B6`), so the game loads that entry of the list
+as it would after the one before; Chip then stands (`runs/part-visit-*.txt`, pictures in
+`runs/part-visit/`).
+
+- **Three bonus games**, one screen each, flags `$0D`, the same music `$1C`, one object each that
+  is never drawn (§8's `$01`, `$02`, `$03` — their controllers):
+  - `$BD39` (stage 2, entry 3): basketball, "CHIP vs DALE", a score for each and TIME 59 (object
+    `$03`); standing, it does not end in 3 000 frames.
+  - `$BD52` (stage 2 entry 4, stage 5 entry 5): "choose a box", a row of boxes on a green field
+    (object `$01`); standing, it ends after 1 587 frames and the list goes on (stage 2: to `$BA4B`,
+    the pipes' second part again, then the boss).
+  - `$BD20` (stage 5, entry 4): a timed climb over four rails with a counter (26 on the picture;
+    object `$02`); standing, it ends after 2 068 frames and goes on to `$BD52`.
+- **The rooftop in the rain** `$BA00` (one screen, `$1B` "the cook" in its list, music `$03`): an
+  encounter that ends by itself — standing, 418 frames — and goes on with the list. Stages 1 and 9
+  always pass it (the run: entry 3 and 2); stage 8 has it between its second and third parts, stage 3
+  before `$BA96`, stage 5 before `$BB45`.
+- **Exits**, objects of the spawn lists: `$21` (handler `$A17E`) ends a part at its far end (every
+  part with an exit has one); `$20` (`$A177`) the ship's, at its left end; `$22` and `$23` (one
+  handler, `$A182`) a second exit that skips — the object's script steps `$73` on (`$EC84`: `INC
+  $73`) before the part ends (`$D5E1`). In the run: stage 8's second part has `$22` at the mouth of
+  the corridor (x 1 520) and `$21` at its end (x 1 776); the run takes `$22` (frame 35 495) and
+  skips the rooftop; through `$21` the list gives the rooftop, then `$BC3F` (part-visit 7 2: the
+  rooftop, 418 frames, then `$BC3F`). The mansion's second part `$BB13` has `$21` at the top right
+  (cell 7,4: the boss) and `$23` at the bottom right (cell 7,5): it leads to the portrait room
+  `$BB2C` (entry 3), and from there the list has two ways — the bonus games `$BD20`, `$BD52`, then
+  `$BB45` and the boss, or the rooftop, `$BB45` and the boss (entries 8-10). Started from the title,
+  the portrait room's object `$0E` steps `$73` five times in its first 7 frames (3 → 8): the
+  rooftop's way. What makes it choose the bonus games is not found yet.
+- **Not known yet**: how stage 2's bonus games (entries 3-6, after its boss) and stage 3's rooftop
+  and `$BA96` (entries 2-3: the ship's part laid again from cell 7,5) are reached — none of their
+  stages' parts has a `$22`/`$23`; perhaps the two-player game (the basketball scores Chip and
+  Dale), not tried.
+
 ## Debt (2026-11-22)
 
 - **The current TAS**: Tegron & feos's 6418M (BizHawk) desyncs in FCEUX after conversion (§2); the
