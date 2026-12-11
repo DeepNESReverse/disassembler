@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TMNT 3D</title>
+<!--
+  Teenage Mutant Ninja Turtles' areas in 3D (the user, 2026-12-10: "как Dirty Harry"), on the one 3D
+  engine (the browser player's Scene3d, ~/xrom-libs/player/src/scene3d.ts) with the run from the kit's
+  adapter (~/disassembler/game-kit/maps/adapter.js, the same take layout as src/take-pack.ts).
+
+  An area's page level of maps.json (src/maps.ts) stood up: the overhead map laid flat as the street,
+  each interior a wall stood at its way in, at the depth on the street of the hatch or the door the
+  turtle goes through, the place he comes out at (the passage record's camera + hero, STATUS §7) right
+  under or at it: a sewer, come into at its top, hangs whole under the street (its top 8 px down, a
+  line from the hatch down to that place); a building, come into at its foot, stands on the street
+  with that place at the door; an interior entered only from another interior (area 4's boss room, area 5's
+  rooms behind the sewers, area 6's rooms) hangs behind that one's door, 192 px further back. The
+  passages are lines: blue going in, orange coming back. The run's frame lies on the street on the
+  overhead map (the plane's `frame` map: the map's (X, Y) to the scene's (X, 0, −Y)) and stands on the
+  interior's wall inside; inside, the street fades so the turtle is seen under it.
+
+    /play/area-3d.html?n=1 … 7   (the page levels: areas 1, 2, the dam, 3, 4, 5, 6)
+-->
+</head>
+<body>
+<script type="module">
+  import { Scene3d } from '/xrom-libs/player/src/scene3d.ts';
+  import { ppuRun, fetchJson, LEVELS, PUBLIC } from '/libs/kit/maps/adapter.js';
+
+  const DEEP = 8; // a sewer's top under the street
+  const BACK = 192; // how far behind its door an interior entered from another one hangs
+  const FIELD = { top: 4, h: 192 };
+  const MAP = 88;
+
+  const CSS = `
+  :root { --bg: #111317; --fg: #e6e6e6; --dim: #8a8f98; --line: #2a2e35; --accent: #4cc9f0; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
+  header { position: fixed; inset: 0 0 auto 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 16px; z-index: 3; background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--line); }
+  header b { margin-right: 8px; }
+  button, select { font: inherit; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+  select option { background: var(--bg); }
+  #stage { position: absolute; inset: 0; }
+  #measure { position: absolute; width: 256px; visibility: hidden; }
+  .hint { color: var(--dim); font-size: 12px; }
+  `;
+  const style = document.createElement('style');
+  style.textContent = CSS;
+  document.head.append(style);
+  const remote = new URLSearchParams(location.search).has('remote');
+  const levels = (await fetchJson('maps.json')).levels;
+  const n = Math.max(1, Math.min(levels.length, Number(new URLSearchParams(location.search).get('n') ?? 1)));
+  const level = levels[n - 1];
+  document.title = `TMNT — ${level.label} in 3D`;
+  document.body.innerHTML = `<header><b>Teenage Mutant Ninja Turtles in 3D</b>
+    <select id="pick">${levels.map((l) => `<option value="${l.n}"${l.n === n ? ' selected' : ''}>${l.label}</option>`).join('')}</select>
+    <span id="views"></span>
+    <button id="play">▶ Run</button><input id="seek" type="range" min="0" max="1" value="0" style="width:220px">
+    <span id="time" style="font-variant-numeric:tabular-nums">…</span>
+    <label><input id="follow" type="checkbox" checked> follow</label>
+    <span class="hint">drag: turn · Space + drag: move · wheel: zoom</span></header>
+    <main id="stage"><canvas id="measure" width="256" height="240"></canvas></main>`;
+  const $ = (id) => document.getElementById(id);
+  if (remote) document.querySelector('header').style.display = 'none';
+  $('pick').onchange = () => { const u = new URL(location.href); u.searchParams.set('n', $('pick').value); location.href = u.href; };
+
+  // ---- The plan: where each piece stands. ----
+  const byId = new Map(level.pieces.map((p) => [p.id, p]));
+  const top = level.pieces.find((p) => p.id.startsWith('top-'));
+  /** Each piece's top left in the scene (x, y, z); the street's is (its x, 0, its y) laid back. */
+  const at = new Map();
+  // An interior's first passage in: [hatch on its parent, where it comes out inside].
+  const inFrom = new Map();
+  for (const l of level.links) if (l.way === 'in' && !inFrom.has(l.to.piece)) inFrom.set(l.to.piece, l);
+  /** A point of piece `id` (in the page level's pixels) in the scene. */
+  const point = (id, x, y) => {
+    const p = byId.get(id), a = at.get(id);
+    if (!a) return null;
+    return p.id.startsWith('top-') ? [x - p.x, 0, -(y - p.y)] : [a[0] + x - p.x, a[1] + y - p.y, a[2]];
+  };
+  // The street at the origin; with none (the dam, area 6), the first interior, the rest behind its doors.
+  at.set((top ?? level.pieces[0]).id, [0, 0, 0]);
+  // Interiors placed after their parents (a few passes: area 6's rooms open one from another).
+  for (let pass = 0; pass < 8; pass++)
+    for (const p of level.pieces) {
+      if (at.has(p.id) || p.id.startsWith('top-')) continue;
+      const l = inFrom.get(p.id);
+      if (!l) continue;
+      const door = point(l.from.piece, l.from.x, l.from.y);
+      if (!door) continue;
+      const ax = l.to.x - p.x, ay = l.to.y - p.y; // where the turtle comes out, in the interior
+      const under = l.from.piece.startsWith('top-');
+      // From the street: one come into at its top half (a sewer, down the hatch's ladder) hangs whole
+      // under the street, its top just below it; one come into lower (a building's door) stands on the
+      // street with that place at the door.
+      const y = ay < p.h / 2 ? DEEP : -ay;
+      at.set(p.id, under ? [door[0] - ax, y, door[2]] : [door[0] - ax, door[1] - ay, door[2] - BACK]);
+    }
+  // The rest (the dam, area 6's first room, anything no passage leads into): as on the flat map, a
+  // little further back each.
+  for (const p of level.pieces) if (!at.has(p.id)) at.set(p.id, [p.x, p.y, 0]);
+
+  // The groups: the street, what stands up over it (buildings), what hangs under it (sewers). On the
+  // street the buildings fade (they would hide the turtle); inside, the street does.
+  const planes = level.pieces.map((p) => {
+    const a = at.get(p.id);
+    return p.id.startsWith('top-')
+      ? { src: p.src, at: [0, 0, 0], size: [p.w, p.h], face: 'floor', title: p.label, group: 'street' }
+      : { src: p.src, at: a, size: [p.w, p.h], face: 'wall', title: p.label, group: top && a[1] < 0 ? 'up' : 'down' };
+  });
+  // The run's picture on each piece: the level's (X, Y) to the scene's point, [ax, ay, ac, bx, by, bc, cx, cy, cc].
+  const places = Object.fromEntries(
+    level.pieces.map((p) => {
+      const a = at.get(p.id);
+      // 3 px over the street: the engine lifts the picture 1.5 px along u × v, which points down here.
+      if (p.id.startsWith('top-')) return [p.id, { z: 0, frame: [1, 0, -p.x, 0, 0, -3, 0, -1, p.y], fade: ['up'] }];
+      return [p.id, { z: a[2], frame: [1, 0, a[0] - p.x, 0, 1, a[1] - p.y, 0, 0, a[2]], fade: ['street'], fadeNearer: true }];
+    }),
+  );
+  const lines = level.links
+    .map((l) => ({ a: point(l.from.piece, l.from.x, l.from.y), b: point(l.to.piece, l.to.x, l.to.y), l }))
+    .filter((q) => q.a && q.b)
+    .map(({ a, b, l }) => ({ a, b, color: l.way === 'in' ? '#3ad1ff' : '#ff9d3a', title: `${l.way === 'in' ? 'in to' : 'back to'} ${l.to.piece}` }));
+
+  // The views: from above the street, from under it, from the side; all looking at the middle.
+  const xs = [...at.values()].map((a) => a[0]), ys = [...at.values()].map((a) => a[1]), zs = [...at.values()].map((a) => a[2]);
+  const mid = [(Math.min(...xs) + Math.max(...level.pieces.map((p) => at.get(p.id)[0] + p.w))) / 2, top ? 0 : Math.max(...ys) / 2, top ? -top.h / 2 : (Math.min(...zs) + Math.max(...zs)) / 2];
+  const span = Math.max(level.w, level.h);
+  const zoom = Math.min(1.6, 1500 / span);
+  const views = top
+    ? { angled: { rx: -60, ry: -25, zoom, at: mid }, street: { rx: -60, ry: -15, zoom, at: mid }, under: { rx: 14, ry: -30, zoom, at: mid }, side: { rx: -6, ry: -80, zoom, at: mid } }
+    : { front: { rx: -10, ry: -20, zoom, at: mid }, above: { rx: -60, ry: -15, zoom, at: mid } };
+  const file = {
+    game: 'Teenage Mutant Ninja Turtles',
+    field: { x: 0, y: FIELD.top, w: 256, h: FIELD.h },
+    levels: Object.fromEntries(level.pieces.map((p) => [p.id, { name: p.label, scene: 'area' }])),
+    scenes: {
+      area: {
+        name: level.label,
+        size: [level.w, level.h],
+        images: Object.fromEntries(level.pieces.map((p) => [p.src, [p.w, p.h]])),
+        planes,
+        places,
+        views,
+        view: Object.values(views)[0],
+        lines,
+        perspective: Math.max(1800, span * 1.2),
+      },
+    },
+  };
+
+  // ---- The scene. ----
+  const stage = $('stage'), measure = $('measure');
+  const fit = () => {
+    measure.style.left = `${(stage.clientWidth - 256) / 2}px`;
+    measure.style.top = `${(stage.clientHeight - 240) / 2}px`;
+  };
+  fit();
+  addEventListener('resize', fit);
+  const scene = new Scene3d(stage, measure, file, (src) => LEVELS + src, new Uint8Array(0x800));
+  scene.setBright(1);
+  scene.setMarks(false);
+  for (const name of Object.keys(views)) {
+    const b = document.createElement('button');
+    b.textContent = name;
+    b.onclick = () => { scene.lookAt(views[name]); b.blur(); };
+    $('views').append(b);
+  }
+  scene.still('area', Object.values(views)[0]);
+  window.tmnt3d = { scene, file, at };
+  setTimeout(() => scene.lookAt(Object.values(views)[0]), 300);
+
+  // ---- The run over the area's span, each frame on the piece it is on. ----
+  const run = ppuRun(FIELD);
+  const { spans } = await run.load();
+  const span0 = spans.find((s) => s[0] === level.n);
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = FIELD.h;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const pixels = new Uint32Array(256 * 240);
+  const seek = $('seek'), follow = $('follow'), playBtn = $('play');
+  if (!span0) {
+    for (const id of ['play', 'seek', 'time']) $(id).style.display = 'none';
+  } else {
+    [seek.min, seek.max, seek.value] = [span0[1], span0[2], span0[1]];
+    let f = span0[1], playing = false;
+    run.seek(f);
+    const place = () => {
+      run.draw(f, ctx);
+      const st = run.state;
+      $('time').textContent = `frame ${f}`;
+      if (!st[1] || st[0] !== level.n) return;
+      const ax = ((st[MAP + 1] << 8) | st[MAP]) << 16 >> 16, ay = ((st[MAP + 3] << 8) | st[MAP + 2]) << 16 >> 16;
+      const cx = ax + 128, cy = ay + FIELD.h / 2;
+      const p = level.pieces.find((q) => cx >= q.x && cx < q.x + q.w && cy >= q.y && cy < q.y + q.h);
+      if (!p) return;
+      const d = new Uint32Array(ctx.getImageData(0, 0, 256, FIELD.h).data.buffer);
+      for (let i = 0; i < d.length; i++) { const v = d[i]; pixels[FIELD.top * 256 + i] = ((v & 0xff) << 16) | (v & 0xff00) | ((v >> 16) & 0xff); }
+      scene.follow = follow.checked;
+      if (follow.checked && scene.camera.zoom < 1.2) scene.turn(scene.camera.rx, scene.camera.ry, 1.2);
+      scene.frame(p.id, { x: ax, y: ay }, { x: ax, y: ay }, pixels, true);
+    };
+    seek.oninput = () => ((f = Number(seek.value)), run.seek(f), place());
+    if (remote)
+      addEventListener('message', (e) => {
+        const g = e.data?.xromFrame;
+        if (typeof g !== 'number' || g < 1) return;
+        if (g === f + 1) run.apply(g);
+        else if (g !== f) run.seek(g);
+        f = g;
+        place();
+      });
+    playBtn.onclick = () => ((playing = !playing), (playBtn.textContent = playing ? '❚❚ Pause' : '▶ Run'), playBtn.blur());
+    let last = performance.now(), debt = 0;
+    (function tick(t) {
+      if (playing) {
+        debt += ((t - last) / 1000) * 60;
+        while (debt >= 1 && f < span0[2]) f++, run.apply(f), (debt -= 1);
+        if (f >= span0[2]) (playing = false), (playBtn.textContent = '▶ Run');
+        seek.value = f;
+        place();
+      }
+      last = t;
+      requestAnimationFrame(tick);
+    })(performance.now());
+  }
+</script>
+</body>
+</html>

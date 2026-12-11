@@ -6,7 +6,9 @@
  * GET / the page (src/play/index.html); /levels/… the maps and the packed run (out/levels);
  * /rom the cartridge;
  * /src/… this repo's modules; /xrom-libs/nes/… the palette and @xromdev/apu; /chr the cartridge's
- * pattern tables, read in place (the ROM is never copied).
+ * pattern tables, read in place (the ROM is never copied). The 3D pages (src/play/area-3d.html):
+ * /xrom-libs/player/src/… the one 3D engine (~/xrom-libs/player, `XROM_PLAYER=`), /libs/kit/… the
+ * game kit's run adapter (~/disassembler/game-kit, `GAME_KIT=`).
  */
 import { createServer, type ServerResponse } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -18,6 +20,8 @@ const args = process.argv.slice(2);
 const port = Number(args.includes('--port') ? args[args.indexOf('--port') + 1] : 4364);
 const repo = resolve(import.meta.dirname, '../..');
 const xrom = resolve(repo, 'libs/nes');
+const player = process.env.XROM_PLAYER ?? resolve(process.env.HOME ?? '', 'xrom-libs/player');
+const kit = process.env.GAME_KIT ?? resolve(repo, '../game-kit');
 
 const TYPES: Record<string, string> = {
   '.png': 'image/png',
@@ -57,6 +61,9 @@ createServer((req, res) => {
   if (p.startsWith('/xrom-libs/nes/src/')) return file(res, resolve(xrom, 'src'), p.slice('/xrom-libs/nes/src'.length));
   if (p.startsWith('/xrom-libs/nes/node_modules/@xromdev/'))
     return file(res, resolve(xrom, 'node_modules/@xromdev'), p.slice('/xrom-libs/nes/node_modules/@xromdev'.length));
+  if (p.startsWith('/xrom-libs/player/src/')) return file(res, resolve(player, 'src'), p.slice('/xrom-libs/player/src'.length));
+  if (p.startsWith('/libs/kit/')) return file(res, kit, p.slice('/libs/kit'.length));
+  if (p.startsWith('/play/')) return file(res, resolve(repo, 'src/play'), p.slice('/play'.length));
   if (p.startsWith('/libs/')) return file(res, repo, p);
   send(res, 404, 'not found');
 }).listen(port, '127.0.0.1', () => console.log(`TMNT maps: http://127.0.0.1:${port}/`));
