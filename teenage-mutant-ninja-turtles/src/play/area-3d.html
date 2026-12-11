@@ -224,6 +224,12 @@
       return [p.id, { z: o[2], frame: [k * e[0], 0, o[0] - k * e[0] * p.x, 0, ky, o[1] - ky * p.y, k * e[1], 0, o[2] - k * e[1] * p.x], fade: ['street', 'box', ...inners.filter((id) => id !== p.id)], fadeNearer: true }];
     }),
   );
+  // A cutscene (the game's own screen between the play, the Run page's 2D draws it where the window
+  // stands): laid where it stands as the field would be, but on its own — no part of it laid on the
+  // buildings, and everything standing over it faded (the user, 2026-12-11: in 3D it fell under
+  // the street's buildings; held flat before the camera it was not in the scene).
+  for (const p of level.pieces)
+    places[`cut:${p.id}`] = { ...places[p.id], decals: undefined, fade: [...(p === top ? [] : ['street']), 'box', ...inners.filter((id) => id !== p.id)] };
   const lines = level.links
     .map((l) => ({ a: point(l.from.piece, l.from.x, l.from.y), b: point(l.to.piece, l.to.x, l.to.y), l }))
     .filter((q) => q.a && q.b)
@@ -241,7 +247,7 @@
   const file = {
     game: 'Teenage Mutant Ninja Turtles',
     field: { x: 0, y: FIELD.top, w: 256, h: FIELD.h },
-    levels: Object.fromEntries(level.pieces.map((p) => [p.id, { name: p.label, scene: 'area' }])),
+    levels: Object.fromEntries(level.pieces.flatMap((p) => [[p.id, { name: p.label, scene: 'area' }], [`cut:${p.id}`, { name: p.label, scene: 'area' }]])),
     scenes: {
       area: {
         name: level.label,
@@ -295,12 +301,14 @@
     [seek.min, seek.max, seek.value] = [span0[1], span0[2], span0[1]];
     let f = span0[1], playing = false, lastPiece = null;
     run.seek(f);
-    const place = () => {
-      run.draw(f, ctx);
+    /** `cut`: a cutscene's screen from the Run page ({ x, y, data } — where it stands, RGBA 256 × field). */
+    const place = (cut) => {
+      if (cut) ctx.putImageData(new ImageData(new Uint8ClampedArray(cut.data), 256, FIELD.h), 0, 0);
+      else run.draw(f, ctx);
       const st = run.state;
       $('time').textContent = `frame ${f}`;
-      if (!st[1] || st[0] !== level.n) return;
-      const ax = ((st[MAP + 1] << 8) | st[MAP]) << 16 >> 16, ay = ((st[MAP + 3] << 8) | st[MAP + 2]) << 16 >> 16;
+      if (!cut && (!st[1] || st[0] !== level.n)) return;
+      const ax = cut ? cut.x : ((st[MAP + 1] << 8) | st[MAP]) << 16 >> 16, ay = cut ? cut.y : ((st[MAP + 3] << 8) | st[MAP + 2]) << 16 >> 16;
       const cx = ax + 128, cy = ay + FIELD.h / 2;
       const p = level.pieces.find((q) => cx >= q.x && cx < q.x + q.w && cy >= q.y && cy < q.y + q.h);
       if (!p) return;
@@ -318,7 +326,8 @@
           scene.lookAt({ rx: -8, ry: (Math.atan2(e[1], e[0]) * 180) / Math.PI, zoom: 1.2 / ky });
         }
       }
-      scene.frame(p.id, { x: ax, y: ay }, { x: ax, y: ay }, pixels, true);
+      scene.frame(cut ? `cut:${p.id}` : p.id, { x: ax, y: ay }, { x: ax, y: ay }, pixels, true);
+      if (cut) return; // the game's whole screen, its sides black as in 2D
       // The picture's 8 columns at each side are black (the left the game hides, PPUMASK bit 1; the
       // right as it draws it): made clear, on the picture and on the parts laid on the buildings — the
       // map under them is the same place (the user: "убрать эти чёрные полоски").
@@ -337,7 +346,7 @@
         if (g === f + 1) run.apply(g);
         else if (g !== f) run.seek(g);
         f = g;
-        place();
+        place(e.data.xromCut);
       });
     playBtn.onclick = () => ((playing = !playing), (playBtn.textContent = playing ? '❚❚ Pause' : '▶ Run'), playBtn.blur());
     let last = performance.now(), debt = 0;

@@ -107,6 +107,7 @@ const run = {
   },
   last: { x: 0, y: 0 },
   draw(f, ctx) {
+    if (!scening) run.sceneFrame = -1;
     if (!image) { image = ctx.createImageData(W, H); px = new Uint32Array(image.data.buffer); }
     // Off the map (a fade, the screen between scenes) the window keeps its place, dark — unless it is
     // drawn as a cutscene (scene below): then the game's own screen.
@@ -186,6 +187,7 @@ const run = {
   },
   /** A frame off the map (the title, the screens between scenes, a fade): the game's own screen. */
   scene(f, ctx) {
+    run.sceneFrame = f; // the 3D view lays it in the scene where it stands (below)
     scening = true;
     run.draw(f, ctx);
     scening = false;
@@ -300,7 +302,13 @@ function sceneAt(f) {
     if (f === undefined) fr.addEventListener('load', () => fr.contentWindow?.postMessage({ xromFrame: window.takeFrame ?? 0 }, '*'));
   }
   const g = f ?? window.takeFrame;
-  if (g) fr.contentWindow?.postMessage({ xromFrame: g }, '*');
+  if (!g) return;
+  // A cutscene (drawn by run.scene, below): its screen sent along with where it stands, to be laid
+  // in the scene there (the 3D page draws only the field).
+  const cut = run.sceneFrame === g && page?.at
+    ? { x: page.at.x, y: page.at.y, data: document.getElementById('live').getContext('2d').getImageData(0, 0, W, H).data.buffer }
+    : undefined;
+  fr.contentWindow?.postMessage({ xromFrame: g, xromCut: cut }, '*', cut ? [cut.data] : []);
 }
 run.onFrame = (f) => sceneAt(f);
 window.sceneAt = sceneAt;
