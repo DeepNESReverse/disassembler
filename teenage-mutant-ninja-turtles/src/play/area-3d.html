@@ -184,6 +184,8 @@
   const SIN = Math.min(1, ...fits);
   // With no street (the dam, area 6), the first interior at the origin, the rest behind its doors.
   if (!top) at.set(level.pieces[0].id, { o: [0, 0, 0], e: [1, 0], k: SIN, ky: SIN });
+  /** How many rooms already stand behind a door (of another interior). */
+  const behind = new Map();
   // Interiors placed after their parents (a few passes: area 6's rooms open one from another).
   for (let pass = 0; pass < 8; pass++)
     for (const p of level.pieces) {
@@ -194,8 +196,11 @@
       if (!door) continue;
       const ax = l.to.x - p.x, ay = l.to.y - p.y; // where the turtle comes out, in the interior
       if (l.from.piece !== top?.id) {
-        // Behind a door of another interior.
-        at.set(p.id, { o: [door[0] - SIN * ax, door[1] - SIN * ay, door[2] - BACK], e: [1, 0], k: SIN, ky: SIN });
+        // Behind a door of another interior; a second room behind the same door (area 5's: room 5, or
+        // the Technodrome when the sewer is the one `$55` names) a step further back.
+        const key = `${l.from.piece}@${l.from.x},${l.from.y}`, nth = behind.get(key) ?? 0;
+        behind.set(key, nth + 1);
+        at.set(p.id, { o: [door[0] - SIN * ax, door[1] - SIN * ay, door[2] - BACK * (1 + nth)], e: [1, 0], k: SIN, ky: SIN });
         continue;
       }
       // From the street. Turned so that it runs toward its second way in from the street, if it has

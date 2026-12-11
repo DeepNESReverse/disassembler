@@ -185,6 +185,9 @@ drawer `$C0C3` takes y from `$0460,X` and x from `$0480,X`) and the camera (`$50
   the hero 8 px on, he walked on in the two frames); frame 48 728 (area 5's interior 2 to 6: the
   record leads to 5, and `$E747` makes it 6 when `$5D` equals `$55` — the sewer that leads to the
   Technodrome).
+  The maps draw that one as a passage of its own (`maps.ts`, 2026-12-11): interior 2's record into
+  room 5 also leads to room 6, the run's `$55` being 2 — before it room 6 had no way in at all, and
+  the 3D scene set it aside; there it stands behind the same door, a step further back than room 5.
 
 ## 8. The objects (`src/objects-table.ts`, `src/kind-names.ts`)
 

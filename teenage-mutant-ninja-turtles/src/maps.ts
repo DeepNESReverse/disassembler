@@ -84,6 +84,13 @@ function lay(maps: MapDef[]): { w: number; h: number; pieces: Piece[] } {
   return { w, h, pieces };
 }
 
+/**
+ * Area 5's room 6, the Technodrome (CODE_DRAWN): no record leads to it — `$E747` turns a record out of
+ * the sewer whose number is `$55` into it (STATUS §7). The run's `$55` is 2 (frame 48 728: interior 2 to
+ * 6), so interior 2's record into room 5 leads, in the run, to room 6 as well — at the same place.
+ */
+const TECHNODROME_SEWER = 'in-5-2';
+
 export const LEVELS: PageLevel[] = PAGES.map((p, i) => {
   const { w, h, pieces } = lay(p.maps);
   const at = new Map(pieces.map((q) => [q.id, q]));
@@ -103,6 +110,14 @@ export const LEVELS: PageLevel[] = PAGES.map((p, i) => {
         at: ps.at,
         way: !m.inside || (ps.inside === 1 && ps.index > m.index) ? 'in' : 'out',
       });
+      const t = at.get(CODE_DRAWN);
+      if (m.id === TECHNODROME_SEWER && ps.inside === 1 && ps.index > m.index && t)
+        links.push({
+          from: { piece: m.id, x: a.x + cx + ps.x, y: a.y + cy + ps.y },
+          to: { piece: CODE_DRAWN, x: t.x + ps.camX + ps.heroX, y: t.y + ps.camY + ps.heroY - 4 },
+          at: ps.at,
+          way: 'in',
+        });
     }
   }
   return { n: i + 1, label: p.label, w, h, pieces, links };
