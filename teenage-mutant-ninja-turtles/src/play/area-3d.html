@@ -35,6 +35,8 @@
   // The street twice its size: the game draws it at half the interiors' scale (the turtle on the
   // overhead map is one 16-px sprite tall, in an interior two: 32 px; the user, 2026-12-10).
   const S = 2;
+  /** A plane laid flat at (x, y, z), its rows toward the viewer: its own x to the scene's x, its y to +z. */
+  const FLAT = (x, y, z) => [1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, x, y, z, 1];
   /**
    * The fronts of the buildings come into by one door (their interiors stand up from the street): the
    * left and right x of the front on the overhead map, read off the map (src/experiments/facades.ts
@@ -92,7 +94,7 @@
   /** A point of piece `id` (in the page level's pixels) in the scene. */
   const point = (id, x, y) => {
     const p = byId.get(id), a = at.get(id);
-    if (p === top) return [S * (x - p.x), 0, -S * (y - p.y)];
+    if (p === top) return [S * (x - p.x), 0, S * (y - p.y)];
     if (!a) return null;
     const u = (x - p.x) * a.k;
     return [a.o[0] + a.e[0] * u, a.o[1] + y - p.y, a.o[2] + a.e[1] * u];
@@ -145,20 +147,40 @@
   // The groups: the street, what stands up over it (buildings), what hangs under it (sewers). On the
   // street the buildings fade (they would hide the turtle); inside, the street does.
   const planes = level.pieces.map((p) => {
-    if (p === top) return { src: p.src, at: [0, 0, 0], size: [S * p.w, S * p.h], face: 'floor', title: p.label, group: 'street' };
+    // Laid with its rows coming toward the viewer (its y to the scene's +z), as the walls face: the
+    // fronts the map draws on a building's near side face the viewer as the interiors do.
+    if (p === top) return { src: p.src, at: [0, 0, 0], size: [S * p.w, S * p.h], face: 'floor', title: p.label, group: 'street', matrix: FLAT(0, 0, 0) };
     const { o, e, k } = at.get(p.id);
     const group = top && o[1] < 0 ? 'up' : 'down';
     // Square: an upright wall; turned: its own matrix (x along e, y down, the normal e × y).
     if (e[0] === 1 && e[1] === 0 && k === 1) return { src: p.src, at: o, size: [p.w, p.h], face: 'wall', title: p.label, group };
     return { src: p.src, at: o, size: [p.w, p.h], face: 'wall', title: p.label, group, matrix: [k * e[0], 0, k * e[1], 0, 0, 1, 0, 0, -e[1], 0, e[0], 0, o[0], o[1], o[2], 1] };
   });
+  // The street's buildings as boxes (src/buildings.ts: the roofs and fronts the overhead map draws at a
+  // slant). The front stood up at the foot of its band, as high as the band; the roof laid flat on it,
+  // moved back by that height (the map draws it that much up the picture); the sides and the back plain;
+  // the piece of street behind the box, where the flat picture's roof lay, darkened as a shadow.
+  const BOX_SIDE = '#5c5c62', SHADOW = '#4a4a4e';
+
+  if (top)
+    for (const { roof: [x0, y0, x1], front: [f0, f1] } of (await fetchJson('buildings.json'))?.[top.id] ?? []) {
+      const w = x1 - x0, hgt = f1 - f0, depth = f0 - y0, back = S * (y0 + hgt), title = 'a building of the overhead map';
+      planes.push(
+        { color: SHADOW, at: [S * x0, -0.5, S * y0], size: [S * w, S * hgt], face: 'floor', group: 'box', matrix: FLAT(S * x0, -0.5, S * y0) },
+        { color: BOX_SIDE, at: [S * x0, -S * hgt, back], size: [S * w, S * hgt], face: 'wall', group: 'box', shade: 0.7 },
+        { color: BOX_SIDE, at: [S * x0, -S * hgt, S * f1], size: [S * depth, S * hgt], face: 'side', group: 'box', shade: 0.85 },
+        { color: BOX_SIDE, at: [S * x1, -S * hgt, S * f1], size: [S * depth, S * hgt], face: 'side', group: 'box', shade: 0.85 },
+        { src: top.src, crop: [x0, y0, w, depth], at: [S * x0, -S * hgt, back], size: [S * w, S * depth], face: 'floor', group: 'box', title, matrix: FLAT(S * x0, -S * hgt, back) },
+        { src: top.src, crop: [x0, f0, w, hgt], at: [S * x0, -S * hgt, S * f1], size: [S * w, S * hgt], face: 'wall', group: 'box', title },
+      );
+    }
   // The run's picture on each piece: the level's (X, Y) to the scene's point, [ax, ay, ac, bx, by, bc, cx, cy, cc].
   const places = Object.fromEntries(
     level.pieces.map((p) => {
-      // 3 px over the street: the engine lifts the picture 1.5 px along u × v, which points down here.
-      if (p === top) return [p.id, { z: 0, frame: [S, 0, -S * p.x, 0, 0, -3, 0, -S, S * p.y], fade: ['up'] }];
+      // Just over the street (the engine lifts the picture 1.5 px more, along u × v: up here).
+      if (p === top) return [p.id, { z: 0, frame: [S, 0, -S * p.x, 0, 0, -1, 0, S, -S * p.y], fade: ['up'] }];
       const { o, e, k } = at.get(p.id);
-      return [p.id, { z: o[2], frame: [k * e[0], 0, o[0] - k * e[0] * p.x, 0, 1, o[1] - p.y, k * e[1], 0, o[2] - k * e[1] * p.x], fade: ['street'], fadeNearer: true }];
+      return [p.id, { z: o[2], frame: [k * e[0], 0, o[0] - k * e[0] * p.x, 0, 1, o[1] - p.y, k * e[1], 0, o[2] - k * e[1] * p.x], fade: ['street', 'box'], fadeNearer: true }];
     }),
   );
   const lines = level.links
@@ -169,7 +191,7 @@
   // The views: from above the street, from under it, from the side; all looking at the middle.
   const corners = level.pieces.flatMap((p) => (p === top ? [point(p.id, p.x, p.y), point(p.id, p.x + p.w, p.y + p.h)] : [point(p.id, p.x, p.y), point(p.id, p.x + p.w, p.y + p.h)]));
   const lo = [0, 1, 2].map((k) => Math.min(...corners.map((c) => c[k]))), hi = [0, 1, 2].map((k) => Math.max(...corners.map((c) => c[k])));
-  const mid = top ? [S * top.w / 2, 0, -S * top.h / 2] : lo.map((v, k) => (v + hi[k]) / 2);
+  const mid = top ? [S * top.w / 2, 0, S * top.h / 2] : lo.map((v, k) => (v + hi[k]) / 2);
   const span = Math.max(hi[0] - lo[0], hi[2] - lo[2], hi[1] - lo[1]);
   const zoom = Math.min(1.6, 1500 / span);
   const views = top
