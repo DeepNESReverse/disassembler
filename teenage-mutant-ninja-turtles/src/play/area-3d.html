@@ -308,7 +308,7 @@
         if (p === top) scene.lookAt({ rx: -55, ry: -15, zoom: 1.2 });
         else {
           const { e, ky = 1 } = at.get(p.id);
-          scene.lookAt({ rx: -8, ry: (-Math.atan2(e[1], e[0]) * 180) / Math.PI, zoom: 1.2 / ky });
+          scene.lookAt({ rx: -8, ry: (Math.atan2(e[1], e[0]) * 180) / Math.PI, zoom: 1.2 / ky });
         }
       }
       scene.frame(p.id, { x: ax, y: ay }, { x: ax, y: ay }, pixels, true);
