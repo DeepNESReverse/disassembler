@@ -83,9 +83,10 @@
       { roof: [608, 0, 768, 64], front: [64, 96] },
     ],
   };
-  /** Interiors seen from behind (the user, 2026-12-11, area 2's dam: "она должна быть внутри, причём
-   *  отзеркалена"): left and right turned over, still facing the viewer. */
-  const MIRRORED = new Set(['in-2-0']);
+  /** Interiors that face away from the street (the user, 2026-12-11, area 2's dam: its doors on the
+   *  left inside, the hatch and the door on the left outside — the room turned 180° about the upright,
+   *  facing the reservoir, and the camera turned round to it inside; not mirrored). */
+  const TURNED = new Set(['in-2-0']);
   const BACK = 192; // how far behind its door an interior entered from another one hangs
   const FIELD = { top: 4, h: 192 };
   const MAP = 88;
@@ -143,7 +144,7 @@
     const p = byId.get(id), a = at.get(id);
     if (p === top) return [S * (x - p.x), 0, S * (y - p.y)];
     if (!a) return null;
-    const u = (x - p.x) * a.k * (a.m ?? 1);
+    const u = (x - p.x) * a.k;
     return [a.o[0] + a.e[0] * u, a.o[1] + (a.ky ?? 1) * (y - p.y), a.o[2] + a.e[1] * u];
   };
   // One scale for every interior of the area (the user, 2026-12-10: the sewers and the buildings'
@@ -230,15 +231,15 @@
       // A building's interior is that building (the user, 2026-12-10: "внутренность нужно впихивать в
       // размеры структуры"): inside its box (or boxes), as high as its front's band, standing on the
       // street, halfway back; one door: in the middle of its front; more: its doors' side at the middle
-      // of its doors, the room kept inside; turned over if MIRRORED (its doors' side then its right).
+      // of its doors, the room kept inside; TURNED: facing away, its x running right to left.
       const home = homes.get(p.id);
       if (home) {
-        const m = MIRRORED.has(p.id) ? -1 : 1, w = SIN * p.w;
+        const m = TURNED.has(p.id) ? -1 : 1, w = SIN * p.w;
         const mid = home.doors.length > 1 ? (S * home.doors.reduce((t, q) => t + q.from.x - top.x, 0)) / home.doors.length : null;
         const lo = home.x0 + (m < 0 ? w : 0), hi = home.x1 - (m < 0 ? 0 : w);
-        // The scene's x of the room's x = 0 (its left; turned over, its right).
+        // The scene's x of the room's x = 0 (its left; turned round, its right as the street sees it).
         const ox = mid === null ? (home.x0 + home.x1) / 2 - (m * w) / 2 : Math.min(hi, Math.max(lo, mid - m * SIN * ax));
-        at.set(p.id, { o: [ox, -SIN * p.h, home.z], e: [1, 0], k: SIN, ky: SIN, m });
+        at.set(p.id, { o: [ox, -SIN * p.h, home.z], e: [m, 0], k: SIN, ky: SIN });
         continue;
       }
       // A building with one door the boxes do not have (area 5's): stood as its front (FRONTS),
@@ -265,7 +266,7 @@
     // Laid with its rows coming toward the viewer (its y to the scene's +z), as the walls face: the
     // fronts the map draws on a building's near side face the viewer as the interiors do.
     if (p === top) return { src: p.src, at: [0, 0, 0], size: [S * p.w, S * p.h], face: 'floor', title: p.label, group: 'street', matrix: FLAT(0, 0, 0) };
-    const { o, e, k: k0, ky = 1, m = 1 } = at.get(p.id), k = m * k0;
+    const { o, e, k, ky = 1 } = at.get(p.id);
     const group = p.id;
     // Square: an upright wall; turned: its own matrix (x along e, y down, the normal e × y).
     if (e[0] === 1 && e[1] === 0 && k === 1 && ky === 1) return { src: p.src, at: o, size: [p.w, p.h], face: 'wall', title: p.label, group };
@@ -301,11 +302,7 @@
           { fx: [p.x + x0, p.x + x1], fy: [p.y + f0, p.y + f1], map: [S, 0, -S * p.x, 0, S, -S * (p.y + f1), 0, 0, S * f1 + 1] },
           { fx: [p.x + x0, p.x + x1], fy: [p.y + y0, p.y + f0], map: [S, 0, -S * p.x, 0, 0, -H - 1, 0, S, S * (f1 - f0) - S * p.y] },
         ]; }) }];
-      // Turned over (MIRRORED): the picture comes turned over (place, below), at the room's own x
-      // counted from its right — so laid as a room not turned over whose left is the turned one's
-      // right (the engine lifts the picture off its plane toward the viewer only so).
-      const { o: o1, e, k, ky = 1, m = 1 } = at.get(p.id);
-      const o = m < 0 ? [o1[0] - k * p.w * e[0], o1[1], o1[2] - k * p.w * e[1]] : o1;
+      const { o, e, k, ky = 1 } = at.get(p.id);
       return [p.id, { z: o[2], frame: [k * e[0], 0, o[0] - k * e[0] * p.x, 0, ky, o[1] - ky * p.y, k * e[1], 0, o[2] - k * e[1] * p.x], fade: ['street', 'box', ...inners.filter((id) => id !== p.id)], fadeNearer: true }];
     }),
   );
@@ -399,10 +396,7 @@
       const p = level.pieces.find((q) => cx >= q.x && cx < q.x + q.w && cy >= q.y && cy < q.y + q.h);
       if (!p) return;
       const d = new Uint32Array(ctx.getImageData(0, 0, 256, FIELD.h).data.buffer);
-      // In a room turned over (MIRRORED) the picture turned over too, at the turned room's x.
-      const flip = (at.get(p.id)?.m ?? 1) < 0;
-      for (let i = 0; i < d.length; i++) { const v = d[i]; pixels[FIELD.top * 256 + (flip ? i - (i & 255) + 255 - (i & 255) : i)] = ((v & 0xff) << 16) | (v & 0xff00) | ((v >> 16) & 0xff); }
-      const fx = flip ? 2 * p.x + p.w - ax - 256 : ax;
+      for (let i = 0; i < d.length; i++) { const v = d[i]; pixels[FIELD.top * 256 + i] = ((v & 0xff) << 16) | (v & 0xff00) | ((v >> 16) & 0xff); }
       scene.follow = follow.checked;
       // Into another piece: the camera turned square to it and near enough for its scale (the user:
       // going down a hatch, the sewer must face the viewer) — a wall straight on, a little from above;
@@ -415,7 +409,7 @@
           scene.lookAt({ rx: -8, ry: (Math.atan2(e[1], e[0]) * 180) / Math.PI, zoom: 1.2 / ky });
         }
       }
-      scene.frame(cut ? `cut:${p.id}` : p.id, { x: fx, y: ay }, { x: fx, y: ay }, pixels, true);
+      scene.frame(cut ? `cut:${p.id}` : p.id, { x: ax, y: ay }, { x: ax, y: ay }, pixels, true);
       if (cut) return; // the game's whole screen, its sides black as in 2D
       // The picture's 8 columns at each side are black (the left the game hides, PPUMASK bit 1; the
       // right as it draws it): made clear, on the picture and on the parts laid on the buildings — the
