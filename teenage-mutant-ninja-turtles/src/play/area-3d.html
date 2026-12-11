@@ -104,19 +104,18 @@
     return [a.o[0] + a.e[0] * u, a.o[1] + (a.ky ?? 1) * (y - p.y), a.o[2] + a.e[1] * u];
   };
   // One scale for every interior of the area (the user, 2026-12-10: the sewers and the buildings'
-  // rooms in the same proportions): as small as the narrowest building's rooms need to stand inside
-  // its front. The game's scales do not meet — a building's front is some 80 px of the overhead map,
-  // its rooms 512 — so the turtle inside is that much smaller than on the street, however large.
+  // rooms in the same proportions): as small as the buildings' rooms need to stand inside their
+  // buildings as the game draws them — as wide as the front, as high as its band, nothing drawn on
+  // (the user: "нельзя лишнего дорисовывать"). The game's scales do not meet — a front is some 80 ×
+  // 32 px of the overhead map, its rooms 512 × 384 — so the turtle inside is that much smaller.
   const firstIn = (p) => (ins.get(p.id) ?? [])[0];
   const fits = level.pieces.flatMap((p) => {
     const l = firstIn(p);
     if (!top || p === top || !l || l.from.piece !== top.id || l.to.y - p.y < p.h / 2) return [];
     const box = boxOf(l.from.x - top.x, l.from.y - top.y);
-    return box ? [(S * (box.roof[2] - box.roof[0])) / p.w] : [];
+    return box ? [Math.min((S * (box.roof[2] - box.roof[0])) / p.w, (S * (box.front[1] - box.front[0])) / p.h)] : [];
   });
   const SIN = Math.min(1, ...fits);
-  /** A building's box's height: its front's band, or as many bands (floors) as its rooms need. */
-  const boxH = new Map();
   // With no street (the dam, area 6), the first interior at the origin, the rest behind its doors.
   if (!top) at.set(level.pieces[0].id, { o: [0, 0, 0], e: [1, 0], k: SIN, ky: SIN });
   // Interiors placed after their parents (a few passes: area 6's rooms open one from another).
@@ -151,12 +150,11 @@
       const y = ay < p.h / 2 ? DEEP : -ay * SIN;
       // A building's interior is that building (the user, 2026-12-10: "внутренность нужно впихивать в
       // размеры структуры"): inside its box, in the middle of its front and halfway back, on the
-      // street; the box as many floors high as it needs (a second door in the same building, or none).
+      // street (a second door in the same building, or none).
       const box = y < 0 ? boxOf(l.from.x - top.x, l.from.y - top.y) : undefined;
       if (box && (!l2 || boxOf(l2.from.x - top.x, l2.from.y - top.y) === box)) {
         const { roof: [x0, y0, x1], front: [f0, f1] } = box;
-        const band = S * (f1 - f0), depth = f0 - y0, room = SIN * p.h;
-        boxH.set(box, Math.max(boxH.get(box) ?? band, Math.ceil(room / band) * band));
+        const depth = f0 - y0, room = SIN * p.h;
         at.set(p.id, { o: [(S * (x0 + x1)) / 2 - (SIN * p.w) / 2, -room, S * (f1 - depth / 2)], e: [1, 0], k: SIN, ky: SIN });
         continue;
       }
@@ -186,8 +184,7 @@
     return { src: p.src, at: o, size: [p.w, p.h], face: 'wall', title: p.label, group, matrix: [k * e[0], 0, k * e[1], 0, 0, ky, 0, 0, -e[1], 0, e[0], 0, o[0], o[1], o[2], 1] };
   });
   // The street's buildings as boxes (src/buildings.ts: the roofs and fronts the overhead map draws at a
-  // slant). The front stood up at the foot of its band, as high as the band (a building with rooms: as
-  // many bands, floors, as they need); the roof laid flat on it, its footprint moved back by the band's
+  // slant). The front stood up at the foot of its band, as high as the band; the roof laid flat on it, its footprint moved back by the band's
   // height (the map draws it that much up the picture); the sides and the back plain; the piece of
   // street behind the box, where the flat picture's roof lay, darkened as a shadow.
   const BOX_SIDE = '#5c5c62', SHADOW = '#4a4a4e';
@@ -195,7 +192,7 @@
   if (top)
     for (const b of BLDS) {
       const { roof: [x0, y0, x1], front: [f0, f1] } = b;
-      const w = x1 - x0, band = S * (f1 - f0), H = boxH.get(b) ?? band, depth = f0 - y0, back = S * (y0 + f1 - f0), title = 'a building of the overhead map';
+      const w = x1 - x0, band = S * (f1 - f0), H = band, depth = f0 - y0, back = S * (y0 + f1 - f0), title = 'a building of the overhead map';
       planes.push(
         { color: SHADOW, at: [S * x0, -0.5, S * y0], size: [S * w, band], face: 'floor', group: 'box', matrix: FLAT(S * x0, -0.5, S * y0) },
         { color: BOX_SIDE, at: [S * x0, -H, back], size: [S * w, H], face: 'wall', group: 'box', shade: 0.7 },
@@ -203,9 +200,7 @@
         { color: BOX_SIDE, at: [S * x1, -H, S * f1], size: [S * depth, H], face: 'side', group: 'box', shade: 0.85 },
         { src: top.src, crop: [x0, y0, w, depth], at: [S * x0, -H, back], size: [S * w, S * depth], face: 'floor', group: 'box', title, matrix: FLAT(S * x0, -H, back) },
       );
-      // The front: its band once a floor, the ground floor's the one with the door.
-      for (let y = band; y <= H; y += band)
-        planes.push({ src: top.src, crop: [x0, f0, w, f1 - f0], at: [S * x0, -y, S * f1], size: [S * w, band], face: 'wall', group: 'box', title });
+      planes.push({ src: top.src, crop: [x0, f0, w, f1 - f0], at: [S * x0, -H, S * f1], size: [S * w, band], face: 'wall', group: 'box', title });
     }
   // The run's picture on each piece: the level's (X, Y) to the scene's point, [ax, ay, ac, bx, by, bc, cx, cy, cc].
   const places = Object.fromEntries(
@@ -214,7 +209,7 @@
       // The picture's part over a building's front onto the front, over its roof onto the roof (the
       // engine's decals): the turtle walking in front of a building drawn on its wall, not under it.
       if (p === top)
-        return [p.id, { z: 0, frame: [S, 0, -S * p.x, 0, 0, -1, 0, S, -S * p.y], fade: ['up'], decals: BLDS.flatMap((b) => { const { roof: [x0, y0, x1], front: [f0, f1] } = b, H = boxH.get(b) ?? S * (f1 - f0); return [
+        return [p.id, { z: 0, frame: [S, 0, -S * p.x, 0, 0, -1, 0, S, -S * p.y], fade: ['up'], decals: BLDS.flatMap((b) => { const { roof: [x0, y0, x1], front: [f0, f1] } = b, H = S * (f1 - f0); return [
           { fx: [p.x + x0, p.x + x1], fy: [p.y + f0, p.y + f1], map: [S, 0, -S * p.x, 0, S, -S * (p.y + f1), 0, 0, S * f1 + 1] },
           { fx: [p.x + x0, p.x + x1], fy: [p.y + y0, p.y + f0], map: [S, 0, -S * p.x, 0, 0, -H - 1, 0, S, S * (f1 - f0) - S * p.y] },
         ]; }) }];
