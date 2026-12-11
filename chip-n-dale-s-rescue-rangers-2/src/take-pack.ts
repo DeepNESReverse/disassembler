@@ -14,9 +14,10 @@
  *   x u16, y at line 0 u16)
  * and the frame's sound-chip writes (owner 0: music and effects are not told apart yet, STATUS debt).
  *
- * The place: the camera (src/camera.ts) less the page level's cut (maps.ts cropOf). Shown: the game
+ * The place: the camera (src/camera.ts) less the page level's cut (maps.ts cropOf); in the two
+ * fights drawn in the background (compose.ts DRAWN_BOSSES), the boss room's cell. Shown: the game
  * plays (`$40` = 4) a play area (the last `$D903` header, looks.ts isPlayArea), rendering is on and
- * the frame's tiles agree with the area's on more than half of the screen.
+ * the frame's tiles agree with the area's on more than half of the screen (the two fights: rendering on).
  *
  * Out: out/levels/take.bin.gz — "T2TK", u32 frames, u16 state size, then per frame: u16 count,
  * count × (u16 index, u8 value) changed since the frame before; u16 writes, writes × (u8 register
@@ -33,7 +34,7 @@ import { cameraOf, ramCamera } from './camera.ts';
 import { LEVELS, cropOf, pageOf } from './maps.ts';
 import { isPlayArea } from './looks.ts';
 import { BANKS, JOINED, JOINED_LEVEL, MAP, NT, OAM, PAL, RUNS, SCROLL, SIZE } from './take-pack-layout.ts';
-import { joined, joinedPlace } from './compose.ts';
+import { DRAWN_BOSSES, joined, joinedPlace } from './compose.ts';
 
 const run = new Run();
 const m = run.m;
@@ -181,13 +182,21 @@ for (let f = 0; f <= total; f++) {
   let shown = 0;
   let at = { x: 0, y: 0 };
   let jat = { x: 0, y: 0 };
+  // Where the frame's top-left lies on the part's grid: the camera — or, in the two fights drawn in
+  // the background (the mansion's boss, the robot: STATUS §5), the boss room's cell, the scroll
+  // being the boss's: the game's frame is laid over its room while the picture is on.
+  let origin: { x: number; y: number } | null = null;
   if (a && n && state[7] & 0x08) {
-    const cam = cameraOf(m);
-    if (matching(a, cam.x, cam.y) > 0.5) {
-      shown = 1;
-      at = { x: cam.x - crops[n - 1].ox, y: cam.y - crops[n - 1].oy };
-      if (toJoined) [jat.x, jat.y] = toJoined(cam.x, cam.y);
+    if (DRAWN_BOSSES.includes(a.header)) origin = { x: a.startCol * 256, y: a.startRow * 240 };
+    else {
+      const cam = cameraOf(m);
+      if (matching(a, cam.x, cam.y) > 0.5) origin = cam;
     }
+  }
+  if (origin) {
+    shown = 1;
+    at = { x: origin.x - crops[n - 1].ox, y: origin.y - crops[n - 1].oy };
+    if (toJoined) [jat.x, jat.y] = toJoined(origin.x, origin.y);
   }
   cur[1] = shown;
   put16(2, at.x), put16(4, at.y), put16(MAP, at.x), put16(MAP + 2, at.y);
@@ -205,8 +214,10 @@ for (let f = 0; f <= total; f++) {
   } else {
     shownFrames++;
     shownCount.set(n, (shownCount.get(n) ?? 0) + 1);
-    const rc = ramCamera(r);
     const sxy = (lo: number, hi: number) => ((r[hi] << 8) | r[lo]) << 16 >> 16;
+    // Chip on the screen, from the frame's place (the RAM's camera is the first line's: in a fight
+    // drawn in the background, the room's cell).
+    const rc = DRAWN_BOSSES.includes(header) ? origin! : ramCamera(r);
     const pt: [number, number, number] = [rc.x + sxy(0x314, 0x320) - crops[n - 1].ox, rc.y + sxy(0x2fc, 0x308) - crops[n - 1].oy, f];
     if (!trails.has(n)) trails.set(n, []);
     const segs = trails.get(n)!;

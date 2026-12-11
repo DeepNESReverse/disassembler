@@ -135,8 +135,15 @@ movie frame f.
   names are read off the maps (the game shows none).
 - `src/take-pack.ts` → `out/levels/take.bin.gz`, `tas.json`: as part 1's, the place being the camera
   less the level's cut. A frame is shown while the game plays a play area and more than half of its
-  tiles agree with the area: **33 060 of 54 918 frames** (stage 1 7 099, 2 3 792, 3 3 351, 4 1 528,
-  5 2 363, 6 4 053, 7 4 281, 8 2 562, 9 4 031); the two bosses drawn in the background are left off.
+  tiles agree with the area: **45 943 of 54 918 frames** (by grid: stage 1 7 099, 2 3 792, 3 3 351,
+  4 1 528, 5 4 856, 6 4 053, 7 4 281, 8 2 562, 9 14 421). The two fights drawn in the background
+  (§5: the mansion's boss `$BB5E`, the robot `$BCEE`) have the boss's scroll, not the camera: their
+  frames are laid on the boss room's cell while the picture is on (Chip's route from that place
+  too). First they were left off, and the shared page played the mansion's fight (frames
+  18 837-21 344, after stage 5's last frame on the map) as a cutscene at the start of stage 6 (the
+  user, 2026-12-11: "А чего босса из этого уровня ты рендеришь только в следующем уровне, в
+  начале?"); now stage 5's frames run to 21 344 and stage 6 starts at 21 345, the robot's 10 390
+  frames at the end of stage 9 in its room (checked on the page on port 4353).
 - **The objects' slots** (`src/experiments/oam-writers.ts 600 601`: the sprite drawer `$F191-$F25E`):
   12, arrays 12 bytes apart from `$02FC` — `$02FC/$0308` the y on the screen (low/high), `$0314/$0320`
   the x, `$032C` the animation, `$0338` its frame, `$0344` the attributes. Slot 0 is Chip (the header's
@@ -293,8 +300,9 @@ its parts one after another as the run walks them (the user, 2026-12-11: "пос
 
 - **The current TAS**: Tegron & feos's 6418M (BizHawk) desyncs in FCEUX after conversion (§2); the
   maps carry the older 2044M. To try: the NesHawk lag frames against FCEUX's around the crane boss.
-- **The two bosses drawn in the background** (`$BB5E`, `$BCEE`): their fights are off the maps (the
-  scroll is the boss's); the robot's 10 000 frames of the run are not shown.
+- **The two bosses drawn in the background** (`$BB5E`, `$BCEE`): their fights play in a window
+  fixed on the boss room (§6), not where the boss's scroll would put the picture; the room's map
+  is the empty arena, not the boss.
 - **Music and effects apart** on the maps page: the sound's writes are not tagged by the driver's
   slot yet (both switches play the same).
 - **Objects**: 15 kinds of the lists draw nothing in the run (§8); `$01`, `$02`, `$03`, `$0E` were
