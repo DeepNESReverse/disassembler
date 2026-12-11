@@ -49,7 +49,34 @@
    * the roof (grey, the hatch on it), its face the front, down to where the ground's platforms
    * start; read off top-2.png by its colours (the walk 152,150,152 from y 62, the face 84,84,84).
    */
-  const MORE_BLDS = { 'top-2': [{ roof: [44, 62, 444, 97], front: [97, 142] }] };
+  const MORE_BLDS = {
+    'top-2': [{ roof: [44, 62, 444, 97], front: [97, 142] }],
+    // Area 4's buildings (the user, 2026-12-11: area 1's 3D on the other maps): the teal roofs
+    // (56,180,204; their details let in 3 px round), each down to the rows mostly street (grey,
+    // yellow stripes, the shadow 32,42,0) — the teal windows inside a front are that front's.
+    'top-4': [
+      { roof: [0, 0, 1024, 24], front: [24, 66] },
+      { roof: [896, 96, 942, 142], front: [142, 226] },
+      { roof: [832, 608, 974, 686], front: [686, 738] },
+      { roof: [193, 609, 256, 632], front: [632, 706] },
+      { roof: [0, 641, 127, 664], front: [664, 706] },
+      { roof: [832, 800, 942, 878], front: [878, 930] },
+      { roof: [352, 832, 462, 910], front: [910, 962] },
+      { roof: [0, 833, 223, 856], front: [856, 898] },
+      { roof: [704, 833, 736, 856], front: [856, 962] },
+      { roof: [545, 865, 639, 888], front: [888, 930] },
+    ],
+    // Area 5's: dark blue on black, read by eye on a 16 px grid — the "book" blocks (the striped top
+    // the roof, the 32 px of upright strokes under it the front) and the block at the top right.
+    'top-5': [
+      { roof: [80, 96, 160, 176], front: [176, 208] },
+      { roof: [272, 96, 352, 176], front: [176, 208] },
+      { roof: [304, 32, 416, 80], front: [80, 112] },
+      { roof: [336, 320, 416, 400], front: [400, 432] },
+      { roof: [560, 288, 672, 368], front: [368, 400] },
+      { roof: [608, 0, 768, 64], front: [64, 96] },
+    ],
+  };
   /** Interiors seen from behind (the user, 2026-12-11, area 2's dam: "она должна быть внутри, причём
    *  отзеркалена"): left and right turned over, still facing the viewer. */
   const MIRRORED = new Set(['in-2-0']);
@@ -99,10 +126,9 @@
   const at = new Map();
   // The street's buildings (src/buildings.ts): the roofs and fronts the overhead map draws at a slant.
   const BLDS = top ? [...((await fetchJson('buildings.json'))?.[top.id] ?? []), ...(MORE_BLDS[top.id] ?? [])] : [];
-  /** The building whose roof or front a place of the street is on, if any. */
-  const roofOf = (x, y) => BLDS.find(({ roof: [x0, y0, x1], front: [, f1] }) => x >= x0 && x <= x1 && y >= y0 && y <= f1 + 16);
-  /** The building whose front a door (the street's pixels) is in, if any. */
-  const boxOf = (x, y) => BLDS.find(({ roof: [x0, , x1], front: [f0, f1] }) => x >= x0 - 8 && x <= x1 + 8 && y >= f0 - 8 && y <= f1 + 16);
+  /** The building whose front a door (the street's pixels) is in, if any: the turtle comes out up to
+   *  24 px under it (area 3's, 17). */
+  const boxOf = (x, y) => BLDS.find(({ roof: [x0, , x1], front: [f0, f1] }) => x >= x0 - 8 && x <= x1 + 8 && y >= f0 - 8 && y <= f1 + 24);
   // The passages in, by the interior they lead into (the first is the one it hangs from).
   const ins = new Map();
   for (const l of level.links) if (l.way === 'in') (ins.get(l.to.piece) ?? ins.set(l.to.piece, []).get(l.to.piece)).push(l);
@@ -119,13 +145,42 @@
   // buildings as the game draws them — as wide as the front, as high as its band, nothing drawn on
   // (the user: "нельзя лишнего дорисовывать"). The game's scales do not meet — a front is some 80 ×
   // 32 px of the overhead map, its rooms 512 × 384 — so the turtle inside is that much smaller.
-  const firstIn = (p) => (ins.get(p.id) ?? [])[0];
-  const fits = level.pieces.flatMap((p) => {
-    const l = firstIn(p);
-    if (!top || p === top || !l || l.from.piece !== top.id || l.to.y - p.y < p.h / 2) return [];
-    const box = boxOf(l.from.x - top.x, l.from.y - top.y);
-    return box ? [Math.min((S * (box.roof[2] - box.roof[0])) / p.w, (S * (box.front[1] - box.front[0])) / p.h)] : [];
-  });
+  //
+  // An interior is a building's (stands in it) when every way into it from the street is that
+  // building's: a door in its front (come in at the room's lower half, or at the front's very foot —
+  // area 5's door into a room's second floor), or a hatch on its roof (area 2's dam). Its doors in two
+  // buildings side by side (area 3): in both; far apart (area 4's two domed halls): in the first's.
+  /** The building a way in from the street is a door or a hatch of, if any. */
+  const doorBox = (l, p) => {
+    if (!top || l.from.piece !== top.id) return null;
+    const x = l.from.x - top.x, y = l.from.y - top.y, b = boxOf(x, y);
+    if (b && (l.to.y - p.y >= p.h / 2 || y <= b.front[1] + 4)) return b;
+    return BLDS.find(({ roof: [x0, y0, x1], front: [f0] }) => x >= x0 && x <= x1 && y >= y0 && y < f0) ?? null;
+  };
+  const near = (a, b) => a.roof[0] <= b.roof[2] + 16 && b.roof[0] <= a.roof[2] + 16 && a.roof[1] <= b.front[1] + 16 && b.roof[1] <= a.front[1] + 16;
+  /** Interior id → where it stands: { boxes, doors (its ways in), x0, x1 (scene), band (its height), z }. */
+  const homes = new Map();
+  for (const p of level.pieces) {
+    if (p === top) continue;
+    const sl = (ins.get(p.id) ?? []).filter((l) => l.from.piece === top?.id);
+    const bs = sl.map((l) => doorBox(l, p));
+    if (!sl.length || !bs.every(Boolean)) continue;
+    const boxes = [bs[0]];
+    for (const b of bs) if (!boxes.includes(b) && boxes.some((q) => near(q, b))) boxes.push(b);
+    // Its depth: between the fronts and the backs of all its boxes (the roof's footprint drawn the
+    // band's height up the map), the middle; the first box's middle if they do not meet.
+    const zr = boxes.map(({ roof: [, y0], front: [f0, f1] }) => [S * (y0 + f1 - f0), S * f1]);
+    const z0 = Math.max(...zr.map((r) => r[0])), z1 = Math.min(...zr.map((r) => r[1]));
+    homes.set(p.id, {
+      boxes,
+      doors: sl.filter((l, i) => boxes.includes(bs[i])),
+      x0: S * Math.min(...boxes.map((b) => b.roof[0])),
+      x1: S * Math.max(...boxes.map((b) => b.roof[2])),
+      band: S * Math.min(...boxes.map((b) => b.front[1] - b.front[0])),
+      z: z1 > z0 ? (z0 + z1) / 2 : (zr[0][0] + zr[0][1]) / 2,
+    });
+  }
+  const fits = [...homes].map(([id, h]) => { const p = byId.get(id); return Math.min((h.x1 - h.x0) / p.w, h.band / p.h); });
   const SIN = Math.min(1, ...fits);
   // With no street (the dam, area 6), the first interior at the origin, the rest behind its doors.
   if (!top) at.set(level.pieces[0].id, { o: [0, 0, 0], e: [1, 0], k: SIN, ky: SIN });
@@ -162,29 +217,17 @@
       // street with that place at the door.
       const y = ay < p.h / 2 ? DEEP : -ay * k;
       // A building's interior is that building (the user, 2026-12-10: "внутренность нужно впихивать в
-      // размеры структуры"): inside its box, in the middle of its front and halfway back, on the
-      // street (a second door in the same building, or none).
-      const box = y < 0 ? boxOf(l.from.x - top.x, l.from.y - top.y) : undefined;
-      if (box && (!l2 || boxOf(l2.from.x - top.x, l2.from.y - top.y) === box)) {
-        const { roof: [x0, y0, x1], front: [f0, f1] } = box;
-        const depth = f0 - y0, room = SIN * p.h;
-        at.set(p.id, { o: [(S * (x0 + x1)) / 2 - (SIN * p.w) / 2, -room, S * (f1 - depth / 2)], e: [1, 0], k: SIN, ky: SIN });
-        continue;
-      }
-      // A building come into over its roof as well (area 2's dam: the hatch on its walk to the top
-      // floor, the door in its face to the bottom one): inside its box, as high as its front, halfway
-      // back; its doors' side at the middle of the ways in, the room kept inside the box; turned over
-      // if MIRRORED (its doors' side then its right).
-      const rb = roofOf(l.from.x - top.x, l.from.y - top.y);
-      if (rb && l2 && roofOf(l2.from.x - top.x, l2.from.y - top.y) === rb) {
-        const { roof: [x0, y0, x1], front: [f0, f1] } = rb;
-        const kb = Math.min(SIN, (S * (x1 - x0)) / p.w, (S * (f1 - f0)) / p.h), m = MIRRORED.has(p.id) ? -1 : 1;
-        const mid = (S * (l.from.x + l2.from.x - 2 * top.x)) / 2, w = kb * p.w;
+      // размеры структуры"): inside its box (or boxes), as high as its front's band, standing on the
+      // street, halfway back; one door: in the middle of its front; more: its doors' side at the middle
+      // of its doors, the room kept inside; turned over if MIRRORED (its doors' side then its right).
+      const home = homes.get(p.id);
+      if (home) {
+        const m = MIRRORED.has(p.id) ? -1 : 1, w = SIN * p.w;
+        const mid = home.doors.length > 1 ? (S * home.doors.reduce((t, q) => t + q.from.x - top.x, 0)) / home.doors.length : null;
+        const lo = home.x0 + (m < 0 ? w : 0), hi = home.x1 - (m < 0 ? 0 : w);
         // The scene's x of the room's x = 0 (its left; turned over, its right).
-        let ox = mid - m * kb * ax;
-        const lo = S * x0 + (m < 0 ? w : 0), hi = S * x1 - (m < 0 ? 0 : w);
-        ox = Math.min(hi, Math.max(lo, ox));
-        at.set(p.id, { o: [ox, -kb * p.h, S * (f1 - (f0 - y0) / 2)], e: [1, 0], k: kb, ky: kb, m });
+        const ox = mid === null ? (home.x0 + home.x1) / 2 - (m * w) / 2 : Math.min(hi, Math.max(lo, mid - m * SIN * ax));
+        at.set(p.id, { o: [ox, -SIN * p.h, home.z], e: [1, 0], k: SIN, ky: SIN, m });
         continue;
       }
       // A building with one door the boxes do not have (area 5's): stood as its front (FRONTS),
@@ -199,7 +242,7 @@
       at.set(p.id, { o: [door[0] - e[0] * k * ax, y, door[2] - e[1] * k * ax], e, k, ky: k });
     }
   // The rest (anything no passage leads into): as on the flat map, square, at the origin's depth.
-  for (const p of level.pieces) if (p !== top && !at.has(p.id)) at.set(p.id, { o: [p.x, p.y, 0], e: [1, 0], k: SIN, ky: SIN });
+  for (const p of level.pieces) if (p !== top && !at.has(p.id)) at.set(p.id, { o: [p.x, p.y, 0], e: [1, 0], k: SIN, ky: SIN, rest: true });
 
   // The groups: the street, the buildings' boxes, and each interior its own (its id). On the street
   // the interiors standing up in the buildings fade (they would hide the turtle); inside one, the
@@ -267,7 +310,8 @@
     .map(({ a, b, l }) => ({ a, b, color: l.way === 'in' ? '#3ad1ff' : '#ff9d3a', title: `${l.way === 'in' ? 'in to' : 'back to'} ${l.to.piece}` }));
 
   // The views: from above the street, from under it, from the side; all looking at the middle.
-  const corners = level.pieces.flatMap((p) => (p === top ? [point(p.id, p.x, p.y), point(p.id, p.x + p.w, p.y + p.h)] : [point(p.id, p.x, p.y), point(p.id, p.x + p.w, p.y + p.h)]));
+  // (Not the pieces no passage leads into: set aside, they would make the views far — area 5's interior 6.)
+  const corners = level.pieces.filter((p) => !at.get(p.id)?.rest).flatMap((p) => (p === top ? [point(p.id, p.x, p.y), point(p.id, p.x + p.w, p.y + p.h)] : [point(p.id, p.x, p.y), point(p.id, p.x + p.w, p.y + p.h)]));
   const lo = [0, 1, 2].map((k) => Math.min(...corners.map((c) => c[k]))), hi = [0, 1, 2].map((k) => Math.max(...corners.map((c) => c[k])));
   const mid = top ? [S * top.w / 2, 0, S * top.h / 2] : lo.map((v, k) => (v + hi[k]) / 2);
   const span = Math.max(hi[0] - lo[0], hi[2] - lo[2], hi[1] - lo[1]);

@@ -18,6 +18,7 @@ import { draw } from './render.ts';
 
 const WHITE = 0xffffff;
 const GREYS = new Set([0x989698, 0x545454]);
+const WATER = 0x084cc4, SHADOW = 0x202a00;
 
 export interface Building {
   roof: [number, number, number, number];
@@ -56,8 +57,18 @@ export function buildings(px: Uint32Array, W: number, H: number): Building[] {
       let f1 = f0;
       while (f1 < H && !mostly(f1, plain)) f1++;
       if (f1 - f0 < 8) continue; // no front under it (a white patch of something else)
-      // A front running on into water (as blue as windows): one block row, as the others are.
-      if (f1 - f0 > 40) f1 = f0 + 32;
+      // Longer than a block row: a tall building (area 3's blue and purple towers: windows, black
+      // between them, the rows past the first block row at least 15 % black and under 40 % the
+      // water's blue) down to its shadow (32,42,0) — the user, 2026-12-11: a room's door at the foot
+      // of one; else a front running on into water (as blue as windows): one block row, as the others.
+      if (f1 - f0 > 40) {
+        let n = 0, black = 0, water = 0;
+        for (let r = f0 + 32; r < f1; r++)
+          for (let c = x0 + 8; c < x1 - 8; c++, n++) (px[r * W + c] === 0 ? black++ : px[r * W + c] === WATER ? water++ : 0);
+        if (black / n >= 0.15 && water / n < 0.4) {
+          while (f1 > f0 + 32 && mostly(f1 - 1, (p) => p === SHADOW)) f1--;
+        } else f1 = f0 + 32;
+      }
       // The roof's grey frame, 4 px round the white, is the building's too.
       out.push({ roof: [Math.max(0, x0 - 4), Math.max(0, y0 - 4), Math.min(W, x1 + 5), f0], front: [f0, f1] });
     }

@@ -287,10 +287,16 @@ showLayers();
 // another, as the page has them.
 const frames3d = {};
 let show3d = false;
+// A level with no overhead map (the dam under water, the Technodrome: rooms only) is flat: no 3D,
+// and no switch on it (the user, 2026-12-11: "если уровень не 3D, там не должно быть переключателя").
+const has3d = (n) => !!MAPS[n - 1]?.pieces.some((p) => p.id.startsWith('top-'));
 function sceneAt(f) {
   const n = page?.cur;
-  for (const [k, fr] of Object.entries(frames3d)) fr.style.display = Number(k) === n && show3d ? 'block' : 'none';
-  if (!n || !show3d) return;
+  const on = show3d && !!n && has3d(n);
+  const seg = document.getElementById('v23');
+  if (seg) seg.style.display = n && has3d(n) ? '' : 'none';
+  for (const [k, fr] of Object.entries(frames3d)) fr.style.display = Number(k) === n && on ? 'block' : 'none';
+  if (!on) return;
   let fr = frames3d[n];
   if (!fr) {
     fr = document.createElement('iframe');
@@ -315,6 +321,7 @@ window.sceneAt = sceneAt;
 {
   const seg = document.createElement('span');
   seg.className = 'grp seg';
+  seg.id = 'v23';
   seg.innerHTML = '<button id="v2d" class="on" title="The flat maps, one under another">2D</button><button id="v3d" title="The area as a 3D scene: the street laid flat, its buildings stood up, the sewers and rooms under and in them; the run going through it">3D</button>';
   document.getElementById('lvlNav')?.after(seg);
   const set = (on) => {
