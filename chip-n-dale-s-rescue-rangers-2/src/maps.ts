@@ -5,7 +5,6 @@
  */
 import { writeFileSync } from 'node:fs';
 import { area, AREA_HEADERS, extent } from './level.ts';
-import { joined } from './compose.ts';
 
 /**
  * The page's levels: a grid (bank 3) and its name, read off the maps (the game names none on screen). The order is the run's: `$0072` counts the stages
@@ -37,6 +36,8 @@ export function cropOf(grid: number) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
+  // Loaded here only: compose.ts draws through render.ts, which reads this file.
+  const { joined } = await import('./compose.ts');
   const levels = LEVELS.map((l, i) => {
     const { ox, oy, w, h } = cropOf(l.grid);
     // The stage joined (src/compose.ts): its parts laid one after another, the page's switch.

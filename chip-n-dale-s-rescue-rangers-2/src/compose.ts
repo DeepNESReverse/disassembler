@@ -126,11 +126,16 @@ export function joined(stage: number, exits = readExits()): Joined {
     const prev = rooms[rooms.length - 1];
     const [ex, ey] = exits[`${stage}:${played[i - 1].toString(16)}`].out;
     // The cell he left: the part's cell nearest his last place.
-    const from = prev.cells.reduce((b, c) => {
+    let from = prev.cells.reduce((b, c) => {
       const d = (cc: number) => Math.hypot((cc & 7) * 256 + 128 - ex, (cc >> 3) * 240 + 120 - ey);
       return d(c) < d(b) ? c : b;
     });
     const left = ex - (from & 7) * 256 < 64;
+    // Where the part's screens go on past his way out, the way he went (stage 8's second part: the
+    // run leaves it at the mouth of the corridor, `$73` 1 → 3 on frame 35 496, and the corridor
+    // runs a screen on), the next part comes after the last of them (the user, 2026-12-11).
+    const step = left ? -1 : 1;
+    while (prev.cells.includes(from + step) && (from + step) >> 3 === from >> 3) from += step;
     const a = area(h);
     const inY = a.bytes[5];
     const dx = prev.dx + (from & 7) * 256 + (left ? -256 : 256) - a.startCol * 256;

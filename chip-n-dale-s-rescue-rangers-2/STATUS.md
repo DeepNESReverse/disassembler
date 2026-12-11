@@ -283,8 +283,14 @@ its parts one after another as the run walks them (the user, 2026-12-11: "пос
   part's cell nearest Chip's last place before his slot is let go), on that side — right everywhere
   but the ship (stage 3), which Chip leaves going left out of cell 0,4 — and moved by pixels so that
   his way in (header bytes 4, 5: his first `$0314`, `$02FC`; equal to the run's first place in all
-  31 parts it plays) lies level with his way out. A part that would lie over another goes down a
-  screen at a time (none had to).
+  31 parts it plays) lies level with his way out. Where the part's screens go on past his way out
+  in the same row, the way he went, the next part comes after the last of them: stage 8's second
+  part `$BC26` — the run leaves it at the mouth of the corridor of white columns (cell 37, x 236,
+  y 96: on frame 35 496 `$73` goes 1 → 3, the common room `$BA00` skipped, and the part ends), while
+  the corridor runs on through cell 38; `$BC3F` first stood beside cell 37, under the corridor, two
+  screens down, and the user put it after the corridor (2026-12-11, "это поставь после этого"): its
+  floor now goes on from the corridor's. No other join moved. A part that would lie over another
+  goes down a screen at a time (now none has to).
 - **Out**: `out/levels/compose.json` (per stage its parts, cells and moves), `out/levels/<n>-joined.png`;
   `maps.json` gives each stage's `joined` picture; the take has the frame's stage at byte 14 and its
   place on the joined map at bytes 92-95 (`take-pack-layout.ts` `JOINED_LEVEL`, `JOINED`);
