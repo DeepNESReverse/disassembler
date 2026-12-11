@@ -326,17 +326,30 @@ the zone joined — each room a door leads to laid right of the door's screen (t
   (frame 13 098: the dark boss room, which `$D9F6` lets scroll on its own terms). All 23 jumps of
   `$22` that are not a scroll (the doors) go from one room to another.
 - **Doors** (a flag's low five bits, §4): the start's room keeps its place; breadth-first from it,
-  the room of each door's target is laid with the target right of the door's screen, its row the
-  door's. Only if it would lie over another room there and the target is the door's neighbour in the
-  grid already does it take the grid's own place beside the door's room (zone J: the door at the
-  bottom row's end leads to the screen right above it, and that room runs left from there over the
-  start's). Else a room that would lie over another moves down a screen at a time. (First the grid's
-  place won whenever the target was a neighbour: zone G's slot machine, the screen above its door,
-  stood over the casino with no way to it — the user, 2026-12-11, "а чего тут так?"; now it is right
-  of the door, and so is J's Fat Cat, above his door in the grid.) The joined map is as big as its
-  rooms. Zone 0: wires → laboratory (cells 0-5) → the room with the big crate (20) → the boss (18),
-  one band to the right; B, C, D, E, G, H, I likewise (G one band ending in the slot machine), F's
-  shaft right of the factory floor, J as in the grid but Fat Cat right of his door.
+  the room of each door's target is laid with the target right of the door's screen, and moved up or
+  down by pixels so that the holes line up (the user, 2026-12-11, zone H: "надо выровнять
+  отверстия"): where Chip comes out — the transition's own `$E73B,X` (x) and `$E723,X` (y),
+  `$E5D8`/`$E5CF` — lies level with where he goes in.
+  - **Where he comes out**: `src/experiments/door-points.ts` (every jump of his place of more than 64
+    px in a frame of the capture: 19 doors) — his first place after each door is the tables' x and y,
+    19 of 19.
+  - **Where he goes in**: the door's own blocks — kind 5 (`$BEE0` high nibble) in the door's screen;
+    he stands 12 px above the top of the block under them (at 18 of the 19 doors the run takes, his
+    place before the jump is 12 px above the first solid block under him; the 19th was mid-jump). At
+    16 of the 17 doors with such blocks the run goes in at exactly that height; at zone G's door 23 the
+    run goes in mid-jump 8 px above it. Without door blocks (zone 0's door 20, zone I's door 5) where
+    the run went in (`out/levels/doors.json`); for a door neither has, a hole in the wall at x 200,
+    else a floor there. Zones A, C and E (no run) all have door blocks.
+  - Only if the room would lie over another there and the target is the door's neighbour in the grid
+    already does it take the grid's own place beside the door's room (zone J: the door at the bottom
+    row's end leads to the screen right above it, and that room runs left from there over the
+    start's). Else a room that would lie over another moves down a screen at a time. (First the
+    grid's place won whenever the target was a neighbour: zone G's slot machine stood over the casino
+    with no way to it — the user, "а чего тут так?"; now it is right of its door, and so is J's Fat
+    Cat.)
+  - The joined map is as big as its rooms. Zone 0: wires → laboratory (cells 0-5) → the room with the
+    big crate (20) → the boss (18), the floors level at each door; B, C, D, E, G, H, I likewise, F's
+    shaft right of the factory floor, J as in the grid but Fat Cat right of his door.
 - **Out**: `out/levels/compose.json` (per zone the rooms and their moves), `out/levels/<zone>-joined.png`;
   `maps.json` gives each zone's `joined` picture; the take has the frame's place on the joined map at
   bytes 92-95 (`take-pack-layout.ts JOINED`: moved with the room under the frame's middle);
@@ -348,7 +361,8 @@ the zone joined — each room a door leads to laid right of the door's screen (t
   (2026-12-11): zone 0 joined, the run past the door at frame ~2 809 has its window in the
   laboratory right of the wires' end; off, the same frame in the grid's top row; the route on the
   joined laboratory; zone G at the boss (frame ~20 650): Chip at the dark doorway, the slot machine's
-  room right of it.
+  room right of it; zone H past its door (frame ~24 400): the two holes on one floor line, the frame's
+  window on the joined room with no step.
 - **The workshop's page on port 4352** did not answer once started from the app (2026-12-11): its
   process sat in `open()` on the cartridge — `~/roms` is now a link to `/Volumes/Work`, and macOS
   holds a process the app starts until access to that volume is allowed. The same server started

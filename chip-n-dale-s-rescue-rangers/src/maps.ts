@@ -36,7 +36,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const h = zn.rows * 240;
     const j = joined(l.zone);
     // The joined map (src/compose.ts): the rooms laid by their doors, the page's switch.
-    const join = { src: `${zn.name}-joined.png`, w: j.cols * 256, h: j.rows * 240 };
+    const join = { src: `${zn.name}-joined.png`, w: j.width, h: j.height };
     return { n: i + 1, zone: l.zone, label: l.label, src: `${zn.name}.png`, w, h, joined: join, pieces: [{ zone: l.zone, x: 0, y: 0, w, h }] };
   });
   writeFileSync('out/levels/maps.json', JSON.stringify({ levels }, null, 1) + '\n');

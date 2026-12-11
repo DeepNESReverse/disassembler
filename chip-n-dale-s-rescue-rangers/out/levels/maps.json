@@ -98,7 +98,7 @@
    "joined": {
     "src": "D-joined.png",
     "w": 6400,
-    "h": 720
+    "h": 736
    },
    "pieces": [
     {
@@ -120,7 +120,7 @@
    "joined": {
     "src": "E-joined.png",
     "w": 5632,
-    "h": 240
+    "h": 304
    },
    "pieces": [
     {
@@ -164,7 +164,7 @@
    "joined": {
     "src": "G-joined.png",
     "w": 6400,
-    "h": 240
+    "h": 304
    },
    "pieces": [
     {
@@ -208,7 +208,7 @@
    "joined": {
     "src": "I-joined.png",
     "w": 4608,
-    "h": 240
+    "h": 368
    },
    "pieces": [
     {
