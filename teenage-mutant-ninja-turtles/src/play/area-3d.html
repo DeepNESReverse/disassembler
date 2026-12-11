@@ -244,7 +244,8 @@
         places,
         views,
         view: Object.values(views)[0],
-        lines,
+        // No lines for the passages here (the user, 2026-12-10): each ladder stands under its hatch,
+        // each room in its building — the 2D page keeps them.
         perspective: Math.max(1800, span * 1.2),
       },
     },
@@ -285,7 +286,7 @@
     for (const id of ['play', 'seek', 'time']) $(id).style.display = 'none';
   } else {
     [seek.min, seek.max, seek.value] = [span0[1], span0[2], span0[1]];
-    let f = span0[1], playing = false;
+    let f = span0[1], playing = false, lastPiece = null;
     run.seek(f);
     const place = () => {
       run.draw(f, ctx);
@@ -299,7 +300,17 @@
       const d = new Uint32Array(ctx.getImageData(0, 0, 256, FIELD.h).data.buffer);
       for (let i = 0; i < d.length; i++) { const v = d[i]; pixels[FIELD.top * 256 + i] = ((v & 0xff) << 16) | (v & 0xff00) | ((v >> 16) & 0xff); }
       scene.follow = follow.checked;
-      if (follow.checked && scene.camera.zoom < 1.2) scene.turn(scene.camera.rx, scene.camera.ry, 1.2);
+      // Into another piece: the camera turned square to it and near enough for its scale (the user:
+      // going down a hatch, the sewer must face the viewer) — a wall straight on, a little from above;
+      // the street from high over it. Turned by hand after, it stays so till the next piece.
+      if (follow.checked && p.id !== lastPiece) {
+        lastPiece = p.id;
+        if (p === top) scene.lookAt({ rx: -55, ry: -15, zoom: 1.2 });
+        else {
+          const { e, ky = 1 } = at.get(p.id);
+          scene.lookAt({ rx: -8, ry: (-Math.atan2(e[1], e[0]) * 180) / Math.PI, zoom: 1.2 / ky });
+        }
+      }
       scene.frame(p.id, { x: ax, y: ay }, { x: ax, y: ay }, pixels, true);
     };
     seek.oninput = () => ((f = Number(seek.value)), run.seek(f), place());
