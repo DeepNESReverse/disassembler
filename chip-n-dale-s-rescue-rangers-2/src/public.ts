@@ -47,14 +47,18 @@ const kept = keep.reduce((a, b) => a + b, 0);
 console.log(`cart.bin.gz: ${kept} of ${keep.length} CHR banks kept (${((100 * kept) / keep.length).toFixed(0)} %), no PRG`);
 
 // The maps' pictures, the run, the route, the items, the objects table and its pictures.
-const maps = JSON.parse(readFileSync(resolve(levels, 'maps.json'), 'utf8')).levels as { n: number; label: string; src: string; w: number; h: number }[];
-for (const l of maps) copyFileSync(resolve(levels, l.src), resolve(out, l.src));
+const maps = JSON.parse(readFileSync(resolve(levels, 'maps.json'), 'utf8')).levels as { n: number; label: string; src: string; w: number; h: number; joined: { src: string } }[];
+// Each stage twice: its grid as the cartridge lays it out, and joined as a player walks it (src/compose.ts).
+for (const l of maps) for (const src of [l.src, l.joined.src]) copyFileSync(resolve(levels, src), resolve(out, src));
 for (const f of ['maps.json', 'items.json', 'kinds.json']) if (existsSync(resolve(levels, f))) copyFileSync(resolve(levels, f), resolve(out, f));
 // The run's path packed (maps-run's trail-codec.js): the same points, ~1 % of the JSON once gzipped.
 const { packTrail } = await import(resolve(import.meta.dirname, 'maps-run/trail-codec.js'));
 const trailPacked = gzipSync(packTrail(JSON.parse(readFileSync(resolve(levels, 'tas.json'), 'utf8'))), { level: 9 });
 writeFileSync(resolve(out, 'tas.trail.gz'), trailPacked);
 console.log(`tas.trail.gz: ${(trailPacked.length / 1024) | 0} KB`);
+const joinedPacked = gzipSync(packTrail(JSON.parse(readFileSync(resolve(levels, 'tas-joined.json'), 'utf8'))), { level: 9 });
+writeFileSync(resolve(out, 'tas-joined.trail.gz'), joinedPacked);
+console.log(`tas-joined.trail.gz: ${(joinedPacked.length / 1024) | 0} KB`);
 // The run packed the way a cartridge keeps its data (maps-run's take-codec.js), unpacked by the
 // page back into the take, every frame the same (hidden sprites aside, which the page never draws).
 const { packTake } = await import(resolve(import.meta.dirname, 'maps-run/take-codec.js'));

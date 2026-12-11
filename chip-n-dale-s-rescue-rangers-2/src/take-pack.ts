@@ -6,9 +6,10 @@
  *   0 the page level (maps.ts; 0 off a map)   1 shown: 1 while the frame is the map at the place
  *   below   2-3 x, 4-5 y: where the frame's top-left lies on the page level's map, int16   6 PPUCTRL
  *   7 PPUMASK (line 140)   8-9 the nametable x (0-511), 10-11 y (0-479) at line 0, from line 140's
- *   scroll   12 the number of CHR bank runs   13 the field's first line (0)   16-87 the runs: 9 bytes
+ *   scroll   12 the number of CHR bank runs   13 the field's first line (0)   14 the stage (`$72` + 1)
+ *   whose joined map the frame is on (src/compose.ts; 0 none)   16-87 the runs: 9 bytes
  *   each, the first line and the 1 KB CHR bank in each slot $0000-$1FFF   88-91 x, y (int16) on the
- *   page's level   96-351 the sprite memory   352-383 the palette   384-4479 the four nametables
+ *   page's level   92-95 x, y (int16) on the stage joined   96-351 the sprite memory   352-383 the palette   384-4479 the four nametables
  *   (mirroring applied)   4480-4510 the scroll by lines: a count and up to 6 runs (first line,
  *   x u16, y at line 0 u16)
  * and the frame's sound-chip writes (owner 0: music and effects are not told apart yet, STATUS debt).
@@ -21,7 +22,8 @@
  * count × (u16 index, u8 value) changed since the frame before; u16 writes, writes × (u8 register
  * - $4000 | owner, u8 value). And out/levels/tas.json, Chip's path per page level: segments of
  * [x, y, frame] (slot 0's place on the screen, `$0320:$0314` and `$0308:$02FC`, plus the RAM's
- * camera, STATUS §6), cut where it jumps.
+ * camera, STATUS §6), cut where it jumps; and out/levels/tas-joined.json, the same per stage on the
+ * stages joined (src/compose.ts).
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
@@ -30,7 +32,8 @@ import { area, block, screenBlock, type Area } from './level.ts';
 import { cameraOf, ramCamera } from './camera.ts';
 import { LEVELS, cropOf, pageOf } from './maps.ts';
 import { isPlayArea } from './looks.ts';
-import { BANKS, MAP, NT, OAM, PAL, RUNS, SCROLL, SIZE } from './take-pack-layout.ts';
+import { BANKS, JOINED, JOINED_LEVEL, MAP, NT, OAM, PAL, RUNS, SCROLL, SIZE } from './take-pack-layout.ts';
+import { joined, joinedPlace } from './compose.ts';
 
 const run = new Run();
 const m = run.m;
@@ -127,6 +130,9 @@ function matching(a: Area, x: number, y: number): number {
 const areas = new Map<number, Area>();
 const areaOf = (h: number) => (areas.has(h) ? areas.get(h)! : areas.set(h, area(h)).get(h)!);
 const crops = LEVELS.map((l) => cropOf(l.grid));
+// The stages joined: a place of a part's grid → the stage's joined map (null: the part not laid there).
+const joins = Array.from({ length: 9 }, (_, i) => joined(i + 1));
+const joinedOf = (stage: number, h: number) => (stage >= 1 && stage <= 9 ? joinedPlace(joins[stage - 1], h) : null);
 const total = run.pads.length;
 const chunks: Buffer[] = [];
 let chunk = Buffer.alloc(1 << 20);
@@ -149,6 +155,9 @@ const shownCount = new Map<number, number>();
 const trails = new Map<number, [number, number, number][][]>();
 let lastPt: [number, number, number] | null = null;
 let lastN = 0;
+const trailsJ = new Map<number, [number, number, number][][]>();
+let lastJ: [number, number, number] | null = null;
+let lastS = 0;
 let shownFrames = 0;
 const put16 = (i: number, v: number) => ((cur[i] = v & 255), (cur[i + 1] = (v >> 8) & 255));
 for (let f = 0; f <= total; f++) {
@@ -158,7 +167,10 @@ for (let f = 0; f <= total; f++) {
   const play = r[0x40] === 4 && isPlayArea(header);
   const a = play ? areaOf(header) : null;
   const n = a ? pageOf(a.grid) : 0;
+  const stage = r[0x72] + 1;
+  const toJoined = a ? joinedOf(stage, header) : null;
   state[0] = n;
+  state[JOINED_LEVEL] = toJoined ? stage : 0;
   state[12] = runs;
   const planeX = m.lineX[140];
   const planeY = (((m.lineY[140] - 140) % 480) + 480) % 480;
@@ -168,15 +180,18 @@ for (let f = 0; f <= total; f++) {
   cur.set(state);
   let shown = 0;
   let at = { x: 0, y: 0 };
+  let jat = { x: 0, y: 0 };
   if (a && n && state[7] & 0x08) {
     const cam = cameraOf(m);
     if (matching(a, cam.x, cam.y) > 0.5) {
       shown = 1;
       at = { x: cam.x - crops[n - 1].ox, y: cam.y - crops[n - 1].oy };
+      if (toJoined) [jat.x, jat.y] = toJoined(cam.x, cam.y);
     }
   }
   cur[1] = shown;
   put16(2, at.x), put16(4, at.y), put16(MAP, at.x), put16(MAP + 2, at.y);
+  put16(JOINED, jat.x), put16(JOINED + 2, jat.y);
   const diff: number[] = [];
   for (let i = 0; i < SIZE; i++) if (cur[i] !== prev[i]) diff.push(i);
   prev.set(cur);
@@ -186,6 +201,7 @@ for (let f = 0; f <= total; f++) {
   for (const v of writes) push(v);
   if (!shown) {
     lastPt = null;
+    lastJ = null;
   } else {
     shownFrames++;
     shownCount.set(n, (shownCount.get(n) ?? 0) + 1);
@@ -198,6 +214,17 @@ for (let f = 0; f <= total; f++) {
     segs[segs.length - 1].push(pt);
     lastPt = pt;
     lastN = n;
+    // On the stage joined: the same place moved with its part.
+    if (toJoined) {
+      const [jx, jy] = toJoined(pt[0] + crops[n - 1].ox, pt[1] + crops[n - 1].oy);
+      const jp: [number, number, number] = [jx, jy, f];
+      if (!trailsJ.has(stage)) trailsJ.set(stage, []);
+      const segsJ = trailsJ.get(stage)!;
+      if (!lastJ || stage !== lastS || f - lastJ[2] > 2 || Math.abs(jp[0] - lastJ[0]) > 24 || Math.abs(jp[1] - lastJ[1]) > 24) segsJ.push([]);
+      segsJ[segsJ.length - 1].push(jp);
+      lastJ = jp;
+      lastS = stage;
+    }
   }
   if (f % 5000 === 0) console.log(`frame ${f}`);
 }
@@ -212,5 +239,8 @@ writeFileSync(
   'out/levels/tas.json',
   JSON.stringify({ source: "feos's TAS (TASVideos 2044M, fceux/feos-chipndale2-1player.fm2), replayed on the headless NES in step with FCEUX", levels: paths }) + '\n',
 );
+const pathsJ: Record<number, { segments: [number, number, number][][]; frames: number }> = {};
+for (const [s, segs] of trailsJ) pathsJ[s] = { segments: segs.filter((g) => g.length > 1), frames: segs.reduce((k, g) => k + g.length, 0) };
+writeFileSync('out/levels/tas-joined.json', JSON.stringify({ source: "feos's TAS on the stages joined (src/compose.ts)", levels: pathsJ }) + '\n');
 console.log(`${total} frames, ${shownFrames} shown on the maps; ${(raw.length / 1e6).toFixed(1)} MB raw → out/levels/take.bin.gz`);
 for (const [n, k] of [...shownCount].sort((p, q) => p[0] - q[0])) console.log(`   page level ${n} (${LEVELS[n - 1].label}): ${k} frames shown`);

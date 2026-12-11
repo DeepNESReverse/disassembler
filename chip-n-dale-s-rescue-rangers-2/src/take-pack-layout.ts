@@ -3,6 +3,10 @@ export const SIZE = 4512;
 export const BANKS = 16;
 /** The field's top-left on the page's map, int16 x then y. */
 export const MAP = 88;
+/** The same on the stage joined (src/compose.ts: the parts one after another), int16 x then y. */
+export const JOINED = 92;
+/** The stage (`$72` + 1) whose joined map the frame is on (0: none). */
+export const JOINED_LEVEL = 14;
 export const OAM = 96;
 export const PAL = 352;
 export const NT = 384;

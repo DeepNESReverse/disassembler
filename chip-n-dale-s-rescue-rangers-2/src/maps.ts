@@ -5,6 +5,7 @@
  */
 import { writeFileSync } from 'node:fs';
 import { area, AREA_HEADERS, extent } from './level.ts';
+import { joined } from './compose.ts';
 
 /**
  * The page's levels: a grid (bank 3) and its name, read off the maps (the game names none on screen). The order is the run's: `$0072` counts the stages
@@ -38,7 +39,10 @@ export function cropOf(grid: number) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const levels = LEVELS.map((l, i) => {
     const { ox, oy, w, h } = cropOf(l.grid);
-    return { n: i + 1, grid: l.grid, label: l.label, src: `${i + 1}.png`, w, h, ox, oy, pieces: [{ grid: l.grid, x: 0, y: 0, w, h }] };
+    // The stage joined (src/compose.ts): its parts laid one after another, the page's switch.
+    const j = joined(i + 1);
+    const join = { src: `${i + 1}-joined.png`, w: j.width, h: j.height };
+    return { n: i + 1, grid: l.grid, label: l.label, src: `${i + 1}.png`, w, h, ox, oy, joined: join, pieces: [{ grid: l.grid, x: 0, y: 0, w, h }] };
   });
   writeFileSync('out/levels/maps.json', JSON.stringify({ levels }, null, 1) + '\n');
   for (const l of levels) console.log(`${l.n} ${l.src} ${l.label}: ${l.w} × ${l.h} (from ${l.ox},${l.oy})`);

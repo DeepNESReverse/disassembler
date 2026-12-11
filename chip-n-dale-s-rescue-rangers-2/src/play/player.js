@@ -5,7 +5,8 @@
 // palette and the four nametables, and the sound chip's writes. The whole frame (240 lines: the game
 // has no status bar) is drawn as the PPU draws it and laid on the map.
 //
-// The page's levels are src/maps.ts's stage grids in the game's order.
+// The page's levels are the nine stages: as the cartridge lays out each stage's grid of screens
+// (src/maps.ts), or joined as a player walks the stage — its parts one after another (src/compose.ts).
 import { NES_RGB } from '/libs/nes/src/palette.ts';
 import { Apu, mixApu, OutputFilters } from '/libs/nes/node_modules/@xromdev/apu/dist/index.js';
 import { mountRunPage, iconToggle } from '/src/maps-run/run-page.js';
@@ -13,13 +14,22 @@ import { unpackTake } from '/src/maps-run/take-codec.js';
 import { litOf, shownOf } from '/src/maps-run/shown.js';
 
 const W = 256, TOP = 0, H = 240;
-const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88, SCROLL = 4480;
+const BANKS = 16, OAM = 96, PAL = 352, NT = 384, MAP = 88, JOINED = 92, JOINED_LEVEL = 14, SCROLL = 4480;
 const PUBLIC = !!window.CART_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
 /** The page's levels (src/maps.ts → maps.json). */
 const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
 /** The things to pick up the stages' lists place (src/items.ts): where each lies, when the run takes it. */
 const ITEMS = (await (await fetch(LEVELS + 'items.json')).json()).items;
+/**
+ * The stages as the cartridge lays out their grids, or joined as a player walks them (src/compose.ts:
+ * each part beside the screen the one before was left from) — the page's switch, joined when it
+ * opens. The frame's level and place, the route and the items have both (src/take-pack.ts,
+ * src/items.ts). A frame's level differs between the two (the crane's fight lies on stage 1's grid
+ * but in stage 8), so the switch loads the page anew on the frame it stood at.
+ */
+let joinedOn = true;
+try { joinedOn = localStorage.getItem('cnd2-joined') !== '0'; } catch {}
 
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
@@ -73,7 +83,7 @@ const run = {
       for (let k = 0; k < count; k++, o += 3) s[data[o] | (data[o + 1] << 8)] = data[o + 2];
       o += 2 + 2 * (data[o] | (data[o + 1] << 8));
       if (f % 600 === 0) keys.push(s.slice());
-      level[f] = s[0];
+      level[f] = joinedOn ? s[JOINED_LEVEL] : s[0];
       // The field on the map (the take's flag) and the picture lit (PPUMASK's background bit, a
       // background colour not black): the page's shown below (shown.js).
       flag[f] = s[1];
@@ -177,7 +187,8 @@ const run = {
     // Where the field lies on the scene's map: the camera (src/take-pack.ts); a cutscene's place is
     // the page's.
     if (!state[1]) return run.last;
-    run.last = { x: i16(state[MAP], state[MAP + 1]), y: i16(state[MAP + 2], state[MAP + 3]) };
+    const at = joinedOn ? JOINED : MAP;
+    run.last = { x: i16(state[at], state[at + 1]), y: i16(state[at + 2], state[at + 3]) };
     return run.last;
   },
   /** A frame off the map (the title, the screens between scenes, a fade): the game's own screen. */
@@ -202,14 +213,14 @@ page = mountRunPage({
   title: 'Chip \u2019n Dale Rescue Rangers 2',
   levelWord: 'stage',
   levels: MAPS.map((l) => ({ n: l.n, label: l.label })),
-  image: (n) => LEVELS + MAPS[n - 1].src,
+  image: (n) => LEVELS + (joinedOn ? MAPS[n - 1].joined.src : MAPS[n - 1].src),
   field: { w: W, h: H },
   zoom: 'fith',
   run,
   apu: { Apu, mixApu, OutputFilters },
   soundWorklet: PUBLIC ? new URL('maps-run/sound.js', import.meta.url).href : '/src/maps-run/sound.js',
   runName: 'feos\u2019s TAS',
-  trail: { url: PUBLIC ? 'tas.trail.gz' : LEVELS + 'tas.json', label: 'route', title: 'TAS by feos (TASVideos 2044M), played in FCEUX and replayed here frame for frame: Chip&#39;s way' },
+  trail: { url: PUBLIC ? (joinedOn ? 'tas-joined.trail.gz' : 'tas.trail.gz') : LEVELS + (joinedOn ? 'tas-joined.json' : 'tas.json'), label: 'route', title: 'TAS by feos (TASVideos 2044M), played in FCEUX and replayed here frame for frame: Chip&#39;s way' },
   runTitle: 'feos&#39;s TAS as the game plays it: the camera window shows the game&#39;s frame (as the PPU draws it, from our replay of the movie)',
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
@@ -217,6 +228,13 @@ page = mountRunPage({
   css: '.isp{position:absolute;image-rendering:pixelated;pointer-events:none}.isp.glow{filter:drop-shadow(0 0 2px #ffcf3a) drop-shadow(0 0 4px #ffcf3a)}.item{position:absolute;border:3px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #0008,0 0 14px #ffcf3a;pointer-events:none}.item b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#ffcf3a;color:#000;font:bold 12px system-ui;padding:0 5px;border-radius:3px}.item.off{border-style:dashed;opacity:.8}',
   layersBelow: '<div id="itemLayer"></div>',
   headerHtml: iconToggle({
+    id: 'joinBox',
+    icon: '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="4" width="5" height="8"/><rect x="9.5" y="4" width="5" height="8"/><path d="M6.5 8h3"/></svg>',
+    label: 'parts joined',
+    colour: '#4fc3f7',
+    checked: joinedOn,
+    title: 'Off: each stage&#39;s grid of screens as the cartridge lays it out (a grid can hold another stage&#39;s room). On: the stage as a player walks it — its parts one after another, each beside the screen the one before was left from, the floors level; the parts the run never reaches below',
+  }) + iconToggle({
     id: 'itemBox',
     icon: `<img src="${LEVELS}kinds/1f.png" alt="">`,
     label: 'items',
@@ -248,7 +266,11 @@ function showItems() {
   if (!lay || !page) return;
   const z = page.z;
   const f = window.takeFrame;
-  const list = ITEMS.filter((it) => it.level === page.cur && showing(it, f));
+  // On the stages joined an item lies once for every stage that lays its part.
+  const list = (joinedOn
+    ? ITEMS.flatMap((it) => it.joined.filter(([s]) => s === page.cur).map(([, x, y]) => ({ ...it, x, y, n: it.jn })))
+    : ITEMS.filter((it) => it.level === page.cur)
+  ).filter((it) => showing(it, f));
   document.getElementById('itemN').textContent = `(${list.length})`;
   const mark = document.getElementById('itemBox').checked;
   const ring = Math.max(32, 32 * z);
@@ -266,3 +288,20 @@ function showItems() {
 }
 document.getElementById('itemBox').onchange = showItems;
 showItems();
+
+// The switch: the page anew, on the level and the frame it stood at.
+document.getElementById('joinBox').onchange = (e) => {
+  try {
+    localStorage.setItem('cnd2-joined', e.target.checked ? '1' : '0');
+    if (window.takeFrame !== undefined) sessionStorage.setItem('cnd2-frame', String(page.frame()));
+  } catch {}
+  location.hash = `level=${page.cur}`;
+  location.reload();
+};
+try {
+  const f = sessionStorage.getItem('cnd2-frame');
+  if (f !== null) {
+    sessionStorage.removeItem('cnd2-frame');
+    page.load().then(() => page.seek(Number(f)));
+  }
+} catch {}

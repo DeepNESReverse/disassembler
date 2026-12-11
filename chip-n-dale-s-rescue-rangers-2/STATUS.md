@@ -243,6 +243,52 @@ movie frame f.
   the camera window, Hacks (6 hacks in 3 groups, the stage stills), the Objects table. Prettier has
   nothing on the entry's lines, eslint and tsc nothing at all.
 
+## 13. The stages joined as a player walks them (`src/compose.ts`, the page's "parts joined" switch)
+
+A stage's parts (its area headers, §4) lie on one grid of 8 × 8 screens wherever the cartridge put
+them: stage 1's diner on row 2, its first kitchen on rows 6-7, the second on row 5, the crane of
+stage 8 on stage 1's grid. The page now shows either the grids (as before) or each stage joined —
+its parts one after another as the run walks them (the user, 2026-12-11: "посмотри как мы делали в
+первой части … нужно посклеивать уровни правильно"; part 1's §13).
+
+- **A part's screens, from the camera's own tests** (bank 2): a second 8 × 8 table beside the grid
+  (header bytes 9-10, `$7D/$7E`, read by `$C8AC` for the cell `$AF`, `$B3`): `$B540` lets the camera
+  on right only into a cell after one whose byte has bit 7, `$B572` left only into a cell whose byte
+  has bit 6, `$B5BA` up only out of a cell whose byte has bit 4; nothing takes it down. So a part is
+  its start cell (header bytes 2, 3) and what those bits reach through cells holding a screen —
+  e.g. stage 1's second part: row 7 right to cell 5 (`$80`s), up (`$10`) to row 6, right to cell 7.
+  A boss's part (flags bit 7) has the fight's camera: its start cell and the cells the run's camera
+  showed (`looks.json`; the crane's room is cells 14 and 15), the two drawn in the background
+  (§5) their start cell.
+- **Against the run** (`src/experiments/rooms-check.ts` → `runs/rooms-check.txt`, the FCEUX capture,
+  every frame a part plays, every cell with 16 × 16 px or more in view): the 24 parts that are no
+  boss — 0 frames with a cell not the part's, and every cell of every part shown. Of the bosses,
+  five 0; the crane's camera runs over the empty cell 13 (969 frames); the mansion's and the robot's
+  are their fights' scroll (§5).
+- **The order**: the stage lists (`$DA46 + $DAAC[stage]`, §4) are walked by `$D5E1` (a part ends:
+  `$73` + 1), but an object skips one (`$EC84`: `INC $73`), and the lists name parts the run never
+  plays (stage 2 after its boss `$BD39 $BD52 $BA4B $BA64`, stage 3 `$BA00 $BA96`, stage 5 five,
+  stage 8 the common room `$BA00` between parts 1 and 3). The joined map lays the run's parts in the
+  run's order (`src/experiments/part-joins.ts` → `out/levels/exits.json`, `runs/part-joins.txt`) and
+  the list's others below them, a screen apart, in the list's order (where they join is not known:
+  debt).
+- **The joins**: each next part's start cell beside the cell the last part was left from (the
+  part's cell nearest Chip's last place before his slot is let go), on that side — right everywhere
+  but the ship (stage 3), which Chip leaves going left out of cell 0,4 — and moved by pixels so that
+  his way in (header bytes 4, 5: his first `$0314`, `$02FC`; equal to the run's first place in all
+  31 parts it plays) lies level with his way out. A part that would lie over another goes down a
+  screen at a time (none had to).
+- **Out**: `out/levels/compose.json` (per stage its parts, cells and moves), `out/levels/<n>-joined.png`;
+  `maps.json` gives each stage's `joined` picture; the take has the frame's stage at byte 14 and its
+  place on the joined map at bytes 92-95 (`take-pack-layout.ts` `JOINED_LEVEL`, `JOINED`);
+  `out/levels/tas-joined.json` the route per stage; `items.json` `joined` ([stage, x, y] for every
+  stage that lays the item's part) and `jn`.
+- **The page** (`src/play/player.js`): the switch "parts joined" (on when the page opens, the
+  viewer's choice kept in the browser) swaps the picture, the route, the items and the frame's place.
+  A frame's level is not the same in the two (the crane's fight is stage 1's grid but stage 8; the
+  common room `$BA00` in stage 9), so the switch loads the page anew on the level and the frame it
+  stood at.
+
 ## Debt (2026-11-22)
 
 - **The current TAS**: Tegron & feos's 6418M (BizHawk) desyncs in FCEUX after conversion (§2); the
