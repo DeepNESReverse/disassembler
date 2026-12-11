@@ -103,8 +103,22 @@
     const u = (x - p.x) * a.k;
     return [a.o[0] + a.e[0] * u, a.o[1] + (a.ky ?? 1) * (y - p.y), a.o[2] + a.e[1] * u];
   };
+  // One scale for every interior of the area (the user, 2026-12-10: the sewers and the buildings'
+  // rooms in the same proportions): as small as the narrowest building's rooms need to stand inside
+  // its front. The game's scales do not meet — a building's front is some 80 px of the overhead map,
+  // its rooms 512 — so the turtle inside is that much smaller than on the street, however large.
+  const firstIn = (p) => (ins.get(p.id) ?? [])[0];
+  const fits = level.pieces.flatMap((p) => {
+    const l = firstIn(p);
+    if (!top || p === top || !l || l.from.piece !== top.id || l.to.y - p.y < p.h / 2) return [];
+    const box = boxOf(l.from.x - top.x, l.from.y - top.y);
+    return box ? [(S * (box.roof[2] - box.roof[0])) / p.w] : [];
+  });
+  const SIN = Math.min(1, ...fits);
+  /** A building's box's height: its front's band, or as many bands (floors) as its rooms need. */
+  const boxH = new Map();
   // With no street (the dam, area 6), the first interior at the origin, the rest behind its doors.
-  if (!top) at.set(level.pieces[0].id, { o: [0, 0, 0], e: [1, 0], k: 1 });
+  if (!top) at.set(level.pieces[0].id, { o: [0, 0, 0], e: [1, 0], k: SIN, ky: SIN });
   // Interiors placed after their parents (a few passes: area 6's rooms open one from another).
   for (let pass = 0; pass < 8; pass++)
     for (const p of level.pieces) {
@@ -116,12 +130,12 @@
       const ax = l.to.x - p.x, ay = l.to.y - p.y; // where the turtle comes out, in the interior
       if (l.from.piece !== top?.id) {
         // Behind a door of another interior.
-        at.set(p.id, { o: [door[0] - ax, door[1] - ay, door[2] - BACK], e: [1, 0], k: 1 });
+        at.set(p.id, { o: [door[0] - SIN * ax, door[1] - SIN * ay, door[2] - BACK], e: [1, 0], k: SIN, ky: SIN });
         continue;
       }
       // From the street. Turned so that it runs toward its second way in from the street, if it has
       // one: the two hatches' line on the street, the way the second place lies from the first inside.
-      let e = [1, 0], k = 1;
+      let e = [1, 0], k = SIN;
       const l2 = list.find((q) => q !== l && q.from.piece === top.id);
       if (l2) {
         const b = point(top.id, l2.from.x, l2.from.y);
@@ -134,15 +148,16 @@
       // Come into at its top half (a sewer, down the hatch's ladder): hangs whole under the street, its
       // top just below it, that place right under the hatch; lower (a building's door): stands on the
       // street with that place at the door.
-      const y = ay < p.h / 2 ? DEEP : -ay;
+      const y = ay < p.h / 2 ? DEEP : -ay * SIN;
       // A building's interior is that building (the user, 2026-12-10: "внутренность нужно впихивать в
-      // размеры структуры"): fitted into its box — as wide as its front, as high as the box — stood
-      // halfway back in it (a second door in the same building, or none).
+      // размеры структуры"): inside its box, in the middle of its front and halfway back, on the
+      // street; the box as many floors high as it needs (a second door in the same building, or none).
       const box = y < 0 ? boxOf(l.from.x - top.x, l.from.y - top.y) : undefined;
       if (box && (!l2 || boxOf(l2.from.x - top.x, l2.from.y - top.y) === box)) {
         const { roof: [x0, y0, x1], front: [f0, f1] } = box;
-        const hgt = f1 - f0, depth = f0 - y0;
-        at.set(p.id, { o: [S * x0, -S * hgt, S * (f1 - depth / 2)], e: [1, 0], k: (S * (x1 - x0)) / p.w, ky: (S * hgt) / p.h });
+        const band = S * (f1 - f0), depth = f0 - y0, room = SIN * p.h;
+        boxH.set(box, Math.max(boxH.get(box) ?? band, Math.ceil(room / band) * band));
+        at.set(p.id, { o: [(S * (x0 + x1)) / 2 - (SIN * p.w) / 2, -room, S * (f1 - depth / 2)], e: [1, 0], k: SIN, ky: SIN });
         continue;
       }
       // A building with one door the boxes do not have (area 5's): stood as its front (FRONTS),
@@ -150,13 +165,13 @@
       const front = !l2 && y < 0 ? FRONTS[p.id] : undefined;
       if (front) {
         const k = (S * (front[1] - front[0])) / p.w;
-        at.set(p.id, { o: [S * front[0], y, door[2]], e: [1, 0], k });
+        at.set(p.id, { o: [S * front[0], y, door[2]], e: [1, 0], k, ky: SIN });
         continue;
       }
-      at.set(p.id, { o: [door[0] - e[0] * k * ax, y, door[2] - e[1] * k * ax], e, k });
+      at.set(p.id, { o: [door[0] - e[0] * k * ax, y, door[2] - e[1] * k * ax], e, k, ky: SIN });
     }
   // The rest (anything no passage leads into): as on the flat map, square, at the origin's depth.
-  for (const p of level.pieces) if (p !== top && !at.has(p.id)) at.set(p.id, { o: [p.x, p.y, 0], e: [1, 0], k: 1 });
+  for (const p of level.pieces) if (p !== top && !at.has(p.id)) at.set(p.id, { o: [p.x, p.y, 0], e: [1, 0], k: SIN, ky: SIN });
 
   // The groups: the street, what stands up over it (buildings), what hangs under it (sewers). On the
   // street the buildings fade (they would hide the turtle); inside, the street does.
@@ -171,22 +186,26 @@
     return { src: p.src, at: o, size: [p.w, p.h], face: 'wall', title: p.label, group, matrix: [k * e[0], 0, k * e[1], 0, 0, ky, 0, 0, -e[1], 0, e[0], 0, o[0], o[1], o[2], 1] };
   });
   // The street's buildings as boxes (src/buildings.ts: the roofs and fronts the overhead map draws at a
-  // slant). The front stood up at the foot of its band, as high as the band; the roof laid flat on it,
-  // moved back by that height (the map draws it that much up the picture); the sides and the back plain;
-  // the piece of street behind the box, where the flat picture's roof lay, darkened as a shadow.
+  // slant). The front stood up at the foot of its band, as high as the band (a building with rooms: as
+  // many bands, floors, as they need); the roof laid flat on it, its footprint moved back by the band's
+  // height (the map draws it that much up the picture); the sides and the back plain; the piece of
+  // street behind the box, where the flat picture's roof lay, darkened as a shadow.
   const BOX_SIDE = '#5c5c62', SHADOW = '#4a4a4e';
 
   if (top)
-    for (const { roof: [x0, y0, x1], front: [f0, f1] } of BLDS) {
-      const w = x1 - x0, hgt = f1 - f0, depth = f0 - y0, back = S * (y0 + hgt), title = 'a building of the overhead map';
+    for (const b of BLDS) {
+      const { roof: [x0, y0, x1], front: [f0, f1] } = b;
+      const w = x1 - x0, band = S * (f1 - f0), H = boxH.get(b) ?? band, depth = f0 - y0, back = S * (y0 + f1 - f0), title = 'a building of the overhead map';
       planes.push(
-        { color: SHADOW, at: [S * x0, -0.5, S * y0], size: [S * w, S * hgt], face: 'floor', group: 'box', matrix: FLAT(S * x0, -0.5, S * y0) },
-        { color: BOX_SIDE, at: [S * x0, -S * hgt, back], size: [S * w, S * hgt], face: 'wall', group: 'box', shade: 0.7 },
-        { color: BOX_SIDE, at: [S * x0, -S * hgt, S * f1], size: [S * depth, S * hgt], face: 'side', group: 'box', shade: 0.85 },
-        { color: BOX_SIDE, at: [S * x1, -S * hgt, S * f1], size: [S * depth, S * hgt], face: 'side', group: 'box', shade: 0.85 },
-        { src: top.src, crop: [x0, y0, w, depth], at: [S * x0, -S * hgt, back], size: [S * w, S * depth], face: 'floor', group: 'box', title, matrix: FLAT(S * x0, -S * hgt, back) },
-        { src: top.src, crop: [x0, f0, w, hgt], at: [S * x0, -S * hgt, S * f1], size: [S * w, S * hgt], face: 'wall', group: 'box', title },
+        { color: SHADOW, at: [S * x0, -0.5, S * y0], size: [S * w, band], face: 'floor', group: 'box', matrix: FLAT(S * x0, -0.5, S * y0) },
+        { color: BOX_SIDE, at: [S * x0, -H, back], size: [S * w, H], face: 'wall', group: 'box', shade: 0.7 },
+        { color: BOX_SIDE, at: [S * x0, -H, S * f1], size: [S * depth, H], face: 'side', group: 'box', shade: 0.85 },
+        { color: BOX_SIDE, at: [S * x1, -H, S * f1], size: [S * depth, H], face: 'side', group: 'box', shade: 0.85 },
+        { src: top.src, crop: [x0, y0, w, depth], at: [S * x0, -H, back], size: [S * w, S * depth], face: 'floor', group: 'box', title, matrix: FLAT(S * x0, -H, back) },
       );
+      // The front: its band once a floor, the ground floor's the one with the door.
+      for (let y = band; y <= H; y += band)
+        planes.push({ src: top.src, crop: [x0, f0, w, f1 - f0], at: [S * x0, -y, S * f1], size: [S * w, band], face: 'wall', group: 'box', title });
     }
   // The run's picture on each piece: the level's (X, Y) to the scene's point, [ax, ay, ac, bx, by, bc, cx, cy, cc].
   const places = Object.fromEntries(
@@ -195,10 +214,10 @@
       // The picture's part over a building's front onto the front, over its roof onto the roof (the
       // engine's decals): the turtle walking in front of a building drawn on its wall, not under it.
       if (p === top)
-        return [p.id, { z: 0, frame: [S, 0, -S * p.x, 0, 0, -1, 0, S, -S * p.y], fade: ['up'], decals: BLDS.flatMap(({ roof: [x0, y0, x1], front: [f0, f1] }) => [
+        return [p.id, { z: 0, frame: [S, 0, -S * p.x, 0, 0, -1, 0, S, -S * p.y], fade: ['up'], decals: BLDS.flatMap((b) => { const { roof: [x0, y0, x1], front: [f0, f1] } = b, H = boxH.get(b) ?? S * (f1 - f0); return [
           { fx: [p.x + x0, p.x + x1], fy: [p.y + f0, p.y + f1], map: [S, 0, -S * p.x, 0, S, -S * (p.y + f1), 0, 0, S * f1 + 1] },
-          { fx: [p.x + x0, p.x + x1], fy: [p.y + y0, p.y + f0], map: [S, 0, -S * p.x, 0, 0, -S * (f1 - f0) - 1, 0, S, S * (f1 - f0) - S * p.y] },
-        ]) }];
+          { fx: [p.x + x0, p.x + x1], fy: [p.y + y0, p.y + f0], map: [S, 0, -S * p.x, 0, 0, -H - 1, 0, S, S * (f1 - f0) - S * p.y] },
+        ]; }) }];
       const { o, e, k, ky = 1 } = at.get(p.id);
       return [p.id, { z: o[2], frame: [k * e[0], 0, o[0] - k * e[0] * p.x, 0, ky, o[1] - ky * p.y, k * e[1], 0, o[2] - k * e[1] * p.x], fade: ['street', 'box'], fadeNearer: true }];
     }),
