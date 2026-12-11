@@ -121,6 +121,13 @@ again** (70 `$03F1`, 9 294 `$041D`, both bytes of the screen builder's buffers).
   row 3, column 6, where row 4 holds no room, falls out of the screen's bottom while `$F1` stays 3. A
   life is lost 200 frames later (`$0361` 2 → 1, the level restarts). Stills: `runs/fall/`. The maps
   leave such cells empty: the cartridge has nothing there to draw.
+- **Sideways, an empty cell is a wall.** The camera's step right (`$F067-$F08E`) stops when the next
+  cell is `$FF`, past the grid's last column or above its first row (`$F06A-$F07E`), and then holds
+  Scrooge's x within the room at `$F0` (`$F084-$F08B`: screen x 240); the step left (`$F091-$F0B2`)
+  does the same at `$10` (screen x 16) for the grid's first column or an `$FF` cell — one branch for
+  both. `src/experiments/wall-at-empty.ts 5240 64 180`: Left held from Transylvania's start, the
+  camera stops at 0 and Scrooge at x 16 from frame 5 376 on. The run never walks into an `$FF`
+  cell's side (a scan of the capture for a pad held against one finds none).
 - `src/render.ts` → `out/levels/<n>.png`, the grid with empty cells transparent.
 - **The check** (`src/check.ts 10`, `runs/check-10.txt`): every tile wholly in view on lines drawn
   with one scroll, tile and palette at two points, against the decoded level; a mismatch is tagged
