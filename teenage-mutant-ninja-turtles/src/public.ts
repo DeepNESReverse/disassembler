@@ -49,7 +49,7 @@ console.log(`cart.bin.gz: ${kept} of ${keep.length} CHR banks kept (${((100 * ke
 // The maps' pictures, the run, the route, the items, the objects table and its pictures.
 const maps = JSON.parse(readFileSync(resolve(levels, 'maps.json'), 'utf8')).levels as { n: number; label: string; w: number; h: number; pieces: { src: string }[] }[];
 for (const l of maps) for (const p of l.pieces) copyFileSync(resolve(levels, p.src), resolve(out, p.src));
-for (const f of ['maps.json', 'items.json', 'kinds.json']) if (existsSync(resolve(levels, f))) copyFileSync(resolve(levels, f), resolve(out, f));
+for (const f of ['maps.json', 'items.json', 'kinds.json', 'run-marks.json']) if (existsSync(resolve(levels, f))) copyFileSync(resolve(levels, f), resolve(out, f));
 // The run's path packed (maps-run's trail-codec.js): the same points, ~1 % of the JSON once gzipped.
 const { packTrail } = await import(resolve(import.meta.dirname, 'maps-run/trail-codec.js'));
 const trailPacked = gzipSync(packTrail(JSON.parse(readFileSync(resolve(levels, 'tas.json'), 'utf8'))), { level: 9 });

@@ -19,6 +19,8 @@ const PUBLIC = !!window.CART_PACK;
 const LEVELS = PUBLIC ? '' : '/levels/';
 /** The page's levels (src/maps.ts → maps.json). */
 const MAPS = (await (await fetch(LEVELS + 'maps.json')).json()).levels;
+/** The run's spans and its marks: each frame it comes onto another map (src/run-marks.ts). */
+const MARKS = await fetch(LEVELS + 'run-marks.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
 let image, px;
 const bgOpaque = new Uint8Array(W * H);
@@ -220,7 +222,8 @@ page = mountRunPage({
   soundTitle: 'The run&#39;s music and sound effects: the game&#39;s sound-chip writes, played through @xromdev/apu. At ×1 only',
   musicTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
   effectsTitle: 'The songs and the effects together: the run&#39;s sound-chip writes are not told apart yet',
-  css: '.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}#passLayer svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}#passLayer .ln{fill:none;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:.9}#passLayer .ln.back{stroke:#ff9d3a;stroke-width:1.8;stroke-dasharray:6 5;opacity:.75}#passLayer .door.back{stroke:#ff9d3a;fill:#ff9d3a33}#passLayer .lnb{fill:none;stroke:#000;stroke-width:5;vector-effect:non-scaling-stroke;opacity:.5}#passLayer .door{fill:#3ad1ff33;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .out{fill:#ffcf3a;stroke:#000;stroke-width:1.5;vector-effect:non-scaling-stroke}#passLayer .num{font:bold 13px system-ui;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px}',
+  spans: MARKS?.spans,
+  css: '#mapTicks{position:absolute;pointer-events:none}#mapTicks i{position:absolute;top:0;width:2px;margin-left:-1px;background:#e6e9ef;opacity:.55;border-radius:1px}#mapTicks b{position:absolute;transform:translateX(-50%);font:600 10px/1 system-ui,sans-serif;color:#cfc8dc;pointer-events:auto;cursor:pointer;padding:1px 2px;border-radius:3px;white-space:nowrap}#mapTicks b:hover{background:#3ad1ff;color:#06121a}.pcap{position:absolute;color:#cfd4de;font:600 13px system-ui;background:#000a;padding:1px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}#passLayer svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}#passLayer .ln{fill:none;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke;opacity:.9}#passLayer .ln.back{stroke:#ff9d3a;stroke-width:1.8;stroke-dasharray:6 5;opacity:.75}#passLayer .door.back{stroke:#ff9d3a;fill:#ff9d3a33}#passLayer .lnb{fill:none;stroke:#000;stroke-width:5;vector-effect:non-scaling-stroke;opacity:.5}#passLayer .door{fill:#3ad1ff33;stroke:#3ad1ff;stroke-width:2.5;vector-effect:non-scaling-stroke}#passLayer .out{fill:#ffcf3a;stroke:#000;stroke-width:1.5;vector-effect:non-scaling-stroke}#passLayer .num{font:bold 13px system-ui;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px}',
   layersAbove: '<div id="passLayer"></div><div id="capLayer"></div>',
   headerHtml:
     iconToggle({
@@ -251,6 +254,7 @@ page = mountRunPage({
 function showLayers() {
   if (!page) return;
   window.sceneAt?.(); // the 3D frame of the level picked (below)
+  setTimeout(mapTicks); // the slider's marks of the level picked (below)
   const z = page.z;
   const lv = MAPS[page.cur - 1];
   const pass = document.getElementById('passLayer');
@@ -335,3 +339,50 @@ window.sceneAt = sceneAt;
   document.getElementById('v3d').onclick = (e) => (set(true), e.currentTarget.blur());
   document.getElementById('lvl')?.addEventListener('change', () => sceneAt());
 }
+
+// ---------------------------------------------------------------- the maps on the run's slider
+// (the user, 2026-12-11: as Cliffhanger's sections) a mark where the run comes onto another map of
+// the area — the street, a sewer, a building's room, the Technodrome's next room — its name under it
+// (the street; an interior's number; a click takes the run there). Before the run is first played
+// too (the page's spans from run-marks.json).
+function mapTicks() {
+  const seek = document.getElementById('tkSeek');
+  if (!seek || !MARKS) return;
+  let lay = document.getElementById('mapTicks');
+  if (!lay) {
+    lay = document.createElement('div');
+    lay.id = 'mapTicks';
+    seek.parentElement.style.position = 'relative';
+    seek.parentElement.append(lay);
+    new ResizeObserver(() => mapTicks()).observe(seek);
+  }
+  const min = Number(seek.min), max = Number(seek.max);
+  if (!page || seek.offsetParent === null || !(max > min)) { lay.hidden = true; return; }
+  lay.hidden = false;
+  const THUMB = 16;
+  Object.assign(lay.style, { left: seek.offsetLeft + 'px', top: seek.offsetTop + 'px', width: seek.offsetWidth + 'px', height: seek.offsetHeight + 'px' });
+  const at = (v) => THUMB / 2 + ((v - min) / (max - min)) * (seek.offsetWidth - THUMB);
+  const lv = MAPS[page.cur - 1];
+  lay.textContent = '';
+  let lastX = -1e9;
+  for (const [f, n, id] of MARKS.marks) {
+    if (n !== page.cur || f < min || f > max) continue;
+    const x = at(f);
+    const line = document.createElement('i');
+    Object.assign(line.style, { left: x + 'px', height: seek.offsetHeight + 'px' });
+    lay.append(line);
+    // A name where there is room for it (area 4 comes back to its street often).
+    if (x - lastX < 22) continue;
+    lastX = x;
+    const piece = lv?.pieces.find((p) => p.id === id);
+    const label = document.createElement('b');
+    label.textContent = id.startsWith('top-') ? 'street' : id.split('-')[2];
+    label.title = piece?.label ?? id;
+    Object.assign(label.style, { left: x + 'px', top: seek.offsetHeight + 1 + 'px' });
+    label.onclick = () => { seek.value = String(f); seek.dispatchEvent(new Event('input')); };
+    lay.append(label);
+  }
+}
+for (const id of ['lvl', 'tkScenes']) document.getElementById(id)?.addEventListener('change', () => setTimeout(mapTicks, 50));
+document.getElementById('tkSeek')?.addEventListener('input', () => mapTicks());
+setTimeout(mapTicks, 100);
