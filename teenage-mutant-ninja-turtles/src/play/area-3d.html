@@ -44,6 +44,15 @@
    * plinth — for in-3-6 the band runs into a bush and in-5-0 has no grey, both read by eye).
    */
   const FRONTS = { 'in-1-5': [96, 178], 'in-1-4': [384, 466], 'in-3-0': [160, 249], 'in-3-6': [608, 705], 'in-5-0': [333, 419] };
+  /**
+   * Buildings src/buildings.ts does not find (it reads white roofs only): area 2's dam — its walk
+   * the roof (grey, the hatch on it), its face the front, down to where the ground's platforms
+   * start; read off top-2.png by its colours (the walk 152,150,152 from y 62, the face 84,84,84).
+   */
+  const MORE_BLDS = { 'top-2': [{ roof: [44, 62, 444, 97], front: [97, 142] }] };
+  /** Interiors seen from behind (the user, 2026-12-11, area 2's dam: "она должна быть внутри, причём
+   *  отзеркалена"): left and right turned over, still facing the viewer. */
+  const MIRRORED = new Set(['in-2-0']);
   const BACK = 192; // how far behind its door an interior entered from another one hangs
   const FIELD = { top: 4, h: 192 };
   const MAP = 88;
@@ -89,7 +98,9 @@
    */
   const at = new Map();
   // The street's buildings (src/buildings.ts): the roofs and fronts the overhead map draws at a slant.
-  const BLDS = top ? ((await fetchJson('buildings.json'))?.[top.id] ?? []) : [];
+  const BLDS = top ? [...((await fetchJson('buildings.json'))?.[top.id] ?? []), ...(MORE_BLDS[top.id] ?? [])] : [];
+  /** The building whose roof or front a place of the street is on, if any. */
+  const roofOf = (x, y) => BLDS.find(({ roof: [x0, y0, x1], front: [, f1] }) => x >= x0 && x <= x1 && y >= y0 && y <= f1 + 16);
   /** The building whose front a door (the street's pixels) is in, if any. */
   const boxOf = (x, y) => BLDS.find(({ roof: [x0, , x1], front: [f0, f1] }) => x >= x0 - 8 && x <= x1 + 8 && y >= f0 - 8 && y <= f1 + 16);
   // The passages in, by the interior they lead into (the first is the one it hangs from).
@@ -100,7 +111,7 @@
     const p = byId.get(id), a = at.get(id);
     if (p === top) return [S * (x - p.x), 0, S * (y - p.y)];
     if (!a) return null;
-    const u = (x - p.x) * a.k;
+    const u = (x - p.x) * a.k * (a.m ?? 1);
     return [a.o[0] + a.e[0] * u, a.o[1] + (a.ky ?? 1) * (y - p.y), a.o[2] + a.e[1] * u];
   };
   // One scale for every interior of the area (the user, 2026-12-10: the sewers and the buildings'
@@ -160,6 +171,22 @@
         at.set(p.id, { o: [(S * (x0 + x1)) / 2 - (SIN * p.w) / 2, -room, S * (f1 - depth / 2)], e: [1, 0], k: SIN, ky: SIN });
         continue;
       }
+      // A building come into over its roof as well (area 2's dam: the hatch on its walk to the top
+      // floor, the door in its face to the bottom one): inside its box, as high as its front, halfway
+      // back; its doors' side at the middle of the ways in, the room kept inside the box; turned over
+      // if MIRRORED (its doors' side then its right).
+      const rb = roofOf(l.from.x - top.x, l.from.y - top.y);
+      if (rb && l2 && roofOf(l2.from.x - top.x, l2.from.y - top.y) === rb) {
+        const { roof: [x0, y0, x1], front: [f0, f1] } = rb;
+        const kb = Math.min(SIN, (S * (x1 - x0)) / p.w, (S * (f1 - f0)) / p.h), m = MIRRORED.has(p.id) ? -1 : 1;
+        const mid = (S * (l.from.x + l2.from.x - 2 * top.x)) / 2, w = kb * p.w;
+        // The scene's x of the room's x = 0 (its left; turned over, its right).
+        let ox = mid - m * kb * ax;
+        const lo = S * x0 + (m < 0 ? w : 0), hi = S * x1 - (m < 0 ? 0 : w);
+        ox = Math.min(hi, Math.max(lo, ox));
+        at.set(p.id, { o: [ox, -kb * p.h, S * (f1 - (f0 - y0) / 2)], e: [1, 0], k: kb, ky: kb, m });
+        continue;
+      }
       // A building with one door the boxes do not have (area 5's): stood as its front (FRONTS),
       // scaled to the front's width — as much upright (the user: "ровный масштаб", nothing flattened) —
       // with the door's place on the street at the door's depth.
@@ -184,7 +211,7 @@
     // Laid with its rows coming toward the viewer (its y to the scene's +z), as the walls face: the
     // fronts the map draws on a building's near side face the viewer as the interiors do.
     if (p === top) return { src: p.src, at: [0, 0, 0], size: [S * p.w, S * p.h], face: 'floor', title: p.label, group: 'street', matrix: FLAT(0, 0, 0) };
-    const { o, e, k, ky = 1 } = at.get(p.id);
+    const { o, e, k: k0, ky = 1, m = 1 } = at.get(p.id), k = m * k0;
     const group = p.id;
     // Square: an upright wall; turned: its own matrix (x along e, y down, the normal e × y).
     if (e[0] === 1 && e[1] === 0 && k === 1 && ky === 1) return { src: p.src, at: o, size: [p.w, p.h], face: 'wall', title: p.label, group };
@@ -220,7 +247,11 @@
           { fx: [p.x + x0, p.x + x1], fy: [p.y + f0, p.y + f1], map: [S, 0, -S * p.x, 0, S, -S * (p.y + f1), 0, 0, S * f1 + 1] },
           { fx: [p.x + x0, p.x + x1], fy: [p.y + y0, p.y + f0], map: [S, 0, -S * p.x, 0, 0, -H - 1, 0, S, S * (f1 - f0) - S * p.y] },
         ]; }) }];
-      const { o, e, k, ky = 1 } = at.get(p.id);
+      // Turned over (MIRRORED): the picture comes turned over (place, below), at the room's own x
+      // counted from its right — so laid as a room not turned over whose left is the turned one's
+      // right (the engine lifts the picture off its plane toward the viewer only so).
+      const { o: o1, e, k, ky = 1, m = 1 } = at.get(p.id);
+      const o = m < 0 ? [o1[0] - k * p.w * e[0], o1[1], o1[2] - k * p.w * e[1]] : o1;
       return [p.id, { z: o[2], frame: [k * e[0], 0, o[0] - k * e[0] * p.x, 0, ky, o[1] - ky * p.y, k * e[1], 0, o[2] - k * e[1] * p.x], fade: ['street', 'box', ...inners.filter((id) => id !== p.id)], fadeNearer: true }];
     }),
   );
@@ -313,7 +344,10 @@
       const p = level.pieces.find((q) => cx >= q.x && cx < q.x + q.w && cy >= q.y && cy < q.y + q.h);
       if (!p) return;
       const d = new Uint32Array(ctx.getImageData(0, 0, 256, FIELD.h).data.buffer);
-      for (let i = 0; i < d.length; i++) { const v = d[i]; pixels[FIELD.top * 256 + i] = ((v & 0xff) << 16) | (v & 0xff00) | ((v >> 16) & 0xff); }
+      // In a room turned over (MIRRORED) the picture turned over too, at the turned room's x.
+      const flip = (at.get(p.id)?.m ?? 1) < 0;
+      for (let i = 0; i < d.length; i++) { const v = d[i]; pixels[FIELD.top * 256 + (flip ? i - (i & 255) + 255 - (i & 255) : i)] = ((v & 0xff) << 16) | (v & 0xff00) | ((v >> 16) & 0xff); }
+      const fx = flip ? 2 * p.x + p.w - ax - 256 : ax;
       scene.follow = follow.checked;
       // Into another piece: the camera turned square to it and near enough for its scale (the user:
       // going down a hatch, the sewer must face the viewer) — a wall straight on, a little from above;
@@ -326,7 +360,7 @@
           scene.lookAt({ rx: -8, ry: (Math.atan2(e[1], e[0]) * 180) / Math.PI, zoom: 1.2 / ky });
         }
       }
-      scene.frame(cut ? `cut:${p.id}` : p.id, { x: ax, y: ay }, { x: ax, y: ay }, pixels, true);
+      scene.frame(cut ? `cut:${p.id}` : p.id, { x: fx, y: ay }, { x: fx, y: ay }, pixels, true);
       if (cut) return; // the game's whole screen, its sides black as in 2D
       // The picture's 8 columns at each side are black (the left the game hides, PPUMASK bit 1; the
       // right as it draws it): made clear, on the picture and on the parts laid on the buildings — the
